@@ -1,5 +1,7 @@
 # Banking Lab
 
+**For any agent** — read the [shared instructions](AGENTS.md) and [session handoff](START.md). The handoff includes a prompt for tools without automatic instruction discovery.
+
 A fictional banking system for studying how coding agents build and operate software, and how independent checks catch mistakes. This repository holds research and specifications. The first implementation has yet to start.
 
 Open this folder as a vault in Obsidian. Start with the [research plan](01-Research/Research-Plan.md) and the [decision log](07-Decisions/Decision-Log.md). The first worked example is a transfer whose confirmation arrives late.

@@ -1,0 +1,41 @@
+"""Check local note links and agent entry points using the Python standard library."""
+from pathlib import Path
+import re
+from urllib.parse import unquote
+
+root = Path(__file__).resolve().parents[1]
+notes = {}
+errors = []
+for file in root.rglob("*.md"):
+    if any(part in {".git", ".obsidian", ".trash"} for part in file.relative_to(root).parts):
+        continue
+    if file.stem in notes:
+        errors.append(f"Duplicate note name: {file.stem}")
+    notes[file.stem] = file
+
+for name in ("README", "AGENTS", "START"):
+    if notes.get(name) != root / (name + ".md"):
+        errors.append(f"Missing root note: {name}")
+for file in notes.values():
+    text = file.read_text(encoding="utf-8")
+    for link in re.findall(r"\[\[([^\]]+)\]\]", text):
+        name = link.split("|")[0].split("#")[0]
+        if name and name not in notes:
+            errors.append(f"{file.name}: missing note {name}")
+    for link in re.findall(r"\]\(([^)]+)\)", text):
+        if link.startswith(("http://", "https://", "mailto:", "#")):
+            continue
+        target = (file.parent / unquote(link.split("#")[0])).resolve()
+        if root not in target.parents or not target.is_file():
+            errors.append(f"{file.name}: invalid path {link}")
+
+for name in ("CLAUDE.md", "GEMINI.md"):
+    file = root / name
+    if not file.exists() or file.read_text().strip() != "@AGENTS.md":
+        errors.append(f"{name} should only import AGENTS.md")
+copilot = root / ".github/copilot-instructions.md"
+if not copilot.exists() or "(../AGENTS.md)" not in copilot.read_text():
+    errors.append("Missing Copilot pointer to AGENTS.md")
+if errors:
+    raise SystemExit("\n".join(errors))
+print(f"Verified local note links and agent pointers across {len(notes)} Markdown files.")
