@@ -92,6 +92,20 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E379 | G015 | FR | reproduction | unconfirmed | December 2026 ruling, appeal not checked | S425 on a public case law site | S377 gives the article it applies |
 | E380 | G015 | MA | official | unconfirmed | Ministry of Justice text of March 2026 | S350 | S357 quotes the same articles |
 | E381 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E390 | G016 | FR | reproduction | historical | 1988 ruling under the old code | S430 in full in the Juricaf copy | S433 follows the same article in 2024 |
+| E391 | G016 | FR | reproduction | historical | 1984 ruling under the old code | S431 in full in the Juricaf copy | S430 takes a narrower view |
+| E392 | G016 | FR | reproduction | unconfirmed | 2017 ruling | S432 in full in the Juricaf copy | Légifrance refused access on earlier attempts |
+| E393 | G016 | FR | reproduction | unconfirmed | 2024 ruling on the old articles | S433 in full in the Juricaf copy | Légifrance refused access on earlier attempts |
+| E397 | G016 | MA | reproduction | unconfirmed | 2019 judgment, appeal not checked | S437 on a private site | First instance only |
+| E399 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S373 | Articles 94 and 95. Flanders has its own code, which was not read |
+| E400 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Article XX.32. The official Justel page was not used |
+| E401 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Articles VII.32 and VII.43. The official Justel page was not used |
+| E402 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 | Légifrance refused access on earlier attempts |
+| E403 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 73 and 79. National law applies them |
+| E404 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Article 477. Légifrance refused access on earlier attempts |
+| E405 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 490, 490/2 and 499/4. The official Justel page was not used |
+| E406 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
+| E407 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
 | E386 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
 | E383 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S355 quotes L211-2 |
 | E384 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused automated access |
