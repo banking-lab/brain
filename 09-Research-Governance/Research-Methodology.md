@@ -56,6 +56,10 @@ The first command checks local links and instruction files. The second checks ru
 5. **Reviewer** — [Review the specification](../.agents/skills/review-specification/SKILL.md) and [analyze gaps](../.agents/skills/analyze-gaps/SKILL.md). Reconstruct expected behavior from primary evidence. Compare two possible implementations at equality, a unit either side, restart, simultaneous actions and loss of evidence. Test each claim against its exclusions. File conflicts, missing outcomes and resolution evidence in [[Knowledge-Gaps]]. Self-review can identify gaps. It cannot count as independent review.
 6. **Knowledge maintainer** — [Assess readiness](../.agents/skills/assess-readiness/SKILL.md). Follow [[Definition-Of-Ready]], refresh [[START]] when project state changes, and report exactly what was checked. A human or an authorized agent can perform any role. Independent review needs a reviewer other than the author.
 
+## Reassess independent progress
+
+Use [[Readiness-Dimensions]] when an unresolved decision blocks handoff. Run --status for each affected end-to-end rule. Check the new boundary against an indexed public trigger, fixed obligations and the actual simulation design. Treat missing or contradictory evidence as inconclusive and record what remains outside the model. Run --ready separately.
+
 ## Example and manual fallback
 
 For S051 inspect the citing notes, follow the instant rules to REC-02, and compare the restoration requirement with proposed inquiry and limit behavior in [[Payment-Rules]]. The impact list only follows declared edges. Search the vault for the source URL, aliases, topic and changed threshold as well. If one change affects a whole domain, inspect every affected rule before accepting an unchanged outcome.

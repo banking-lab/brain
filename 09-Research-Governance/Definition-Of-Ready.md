@@ -28,6 +28,10 @@ In the dated [[Decision-Log]] entry identify the reviewer, owner decision, ratio
 
 The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Remove an active attestation on withdrawal by marking the historical line withdrawn and record the reason. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
 
+## Separate assessments
+
+Run `python3 -B scripts/research.py --status RULE` for the dependency set before --ready. Follow [[Readiness-Dimensions]] to distinguish incomplete behavior, a conditional specification, a comparison design and unresolved legal application. Record controlled inputs, protected outcomes and evidence gaps separately. Keep release attestations independent.
+
 ## Release boundary
 
 A blocked check produces a list of missing evidence and decisions. If records pass, independently confirm actual approval, exact content and outstanding gaps. Supply only the approved scope and public examples through an already authorized isolated workspace. A note may contain other drafts. Never export whole notes by default. No harness command publishes, changes permissions, copies builder material or creates private tests.

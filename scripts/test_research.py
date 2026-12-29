@@ -49,6 +49,7 @@ class HarnessTests(unittest.TestCase):
                      "Configuration-Review", "Market-Comparison", "Research-Expansion", "Simulation-Review"):
             self.gov(name, "# Empty")
         self.gov("Evidence-Search", "# Empty")
+        self.gov("Readiness-Dimensions", "# Empty")
         self.gov("Decision-Research", "# Empty")
         self.gov("Knowledge-Gaps", "# Empty")
 
@@ -418,6 +419,67 @@ class HarnessTests(unittest.TestCase):
         self.write("05-Specifications/Example.md", self.profiles)
         self.write("05-Specifications/Cases.md", self.cases.replace("Other input | Log refusal", "A1 | EARLY refusal") +
                    "\n| outcome | ZZ-02 | A2 | LATE pass | Dispatch | No log |")
+
+    def dimension_fixture(self):
+        self.simulation_fixture()
+        self.boundaries = (
+            "| G001/ZZ-01 | Q001 | fixed | Authorized input | Retry | One | Replay | Lost trace |\n"
+            "| G001/ZZ-02 | Q002 | profile | A1 | Swap timing | Check refusal | Live use | No profile |")
+        self.gov("Readiness-Dimensions", self.boundaries)
+        self.write("05-Specifications/Cases.md", self.cases.replace(
+            "outcome authority", "outcome authority logging tracing monitoring audit privacy proof").replace(
+            "Other input | Log refusal", "A1 | EARLY refusal") +
+            "\n| outcome recovery | ZZ-02 | A2 | LATE pass once after recovery | Repeat | No log |")
+
+    def dimension_status(self, expected=2):
+        with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()) as out:
+            self.assertEqual(research.main(["--as-of", "2026-01-01", "--status", "ZZ-02"]), expected)
+        return out.getvalue()
+
+    def test_conditional_coverage_never_clears_legal_or_release_gates(self):
+        self.dimension_fixture()
+        report = self.dimension_status(0)
+        self.assertIn("Assessment records: COMPLETE", report)
+        self.assertIn("ZZ-02 G001", self.audit().readiness("ZZ-02")[1])
+        for label in ("completeness: CONDITIONAL", "2/2 rules", "readiness: DESIGN ONLY",
+                      "certainty: G001 OPEN", "Release: BLOCKED"):
+            self.assertIn(label, report)
+        self.gov("Readiness-Dimensions", self.boundaries.splitlines()[1])
+        self.assertIn("unassessed boundary G001/ZZ-01", self.dimension_status())
+
+    def test_missing_finding_or_unassessed_scope_cannot_pass_status(self):
+        self.assertIn("UNASSESSED", self.dimension_status())
+        self.dimension_fixture()
+        self.gov("Legal-Findings", "# Empty")
+        self.assertIn("Assessment records: INCOMPLETE", self.dimension_status())
+
+    def test_simulation_controls_independent_of_case_coverage(self):
+        self.dimension_fixture()
+        self.write("05-Specifications/Example.md", self.profiles.replace("A2", "B2"))
+        report = self.dimension_status()
+        self.assertIn("completeness: CONDITIONAL", report)
+        self.assertIn("readiness: INCOMPLETE", report)
+        self.assertIn("B2 needs its variant", report)
+
+    def test_boundary_rejects_wrong_rule_question_mode_and_case(self):
+        self.dimension_fixture()
+        for old, new in [("G001/", "G099/"), ("ZZ-01", "ZZ-99"), ("Q002", "Q099"),
+                         ("fixed", "profile"), ("profile | A1", "input | A1"),
+                         ("fixed", "input"), ("A1", "A"), ("A1", "EARLY refusal"),
+                         ("Lost trace", "-")]:
+            self.gov("Readiness-Dimensions", self.boundaries.replace(old, new))
+            self.assertTrue(self.audit().errors, old)
+
+    def test_conditional_input_is_not_a_profile(self):
+        self.dimension_fixture()
+        self.gov("Simulation-Review", "")
+        self.register("legal", "incomplete")
+        self.write("05-Specifications/Example.md", self.profiles.split("\n\n")[0])
+        self.gov("Readiness-Dimensions", self.boundaries.replace("profile | A1", "input | A1"))
+        report = self.dimension_status(0)
+        self.assertIn("ZZ-02 input", report)
+        self.assertIn("certainty: G001 OPEN", report)
+        self.assertIn("Release: BLOCKED", report)
 
     def test_silent_question_needs_isolation_decision_or_deferral(self):
         self.work_fixture()
