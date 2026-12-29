@@ -8,7 +8,7 @@ The unit of work is the original question. A harness change is an intermediate r
 2. Discovery. What existing domain mechanism could the question be hiding?
 3. Evidence. Does the source establish this event, actor, version and jurisdiction?
 4. Coverage. Which boundary, contrary outcome or interaction is missing?
-5. Verification. Can a plausible wrong answer pass? Can a correct answer fail?
+5. Verification. Can a plausible wrong answer pass? Can a correct answer fail? What does the tool say when it finds nothing, and what did it not search?
 6. Transfer. Which earlier rules or other domains share this failure mode?
 7. Automation. Can a deterministic check distinguish the cases, or is an independent reader needed?
 
@@ -24,19 +24,30 @@ The unit of work is the original question. A harness change is an intermediate r
 
 Keep reasoning checks separate from structural tests. A prompt firing does not show that a researcher acted on it. Use a blinded comparison in evals for that claim. An independent content review and an exact-head PR review serve different purposes.
 
+## Apply it to this method
+
+Give the harness the same treatment as a banking rule. Ask an independent reader for counterexamples before showing a fix. Check these four cases for each command.
+
+- **Silence.** Name the relations or words searched. An empty result or an unmatched prompt is not clearance.
+- **Stand-ins.** A record, index or handoff represents something else. Compare it with what it represents and fall back to the source when they differ.
+- **Allowlists.** Cover new folders and wording by default. List the exceptions.
+- **Weak tests.** Break the tool on purpose. A suite that still passes is part of the defect. Prefer real temporary repositories over mocked output.
+
 ## Public record
 
-Use [[Harness-Findings]] for reusable lessons. For changes to specifications, harness code or skills, append a short entry under the shift-left heading in the handoff or findings log. Give the task, attempted counterexample, disposition, concrete evidence and resumed work or precise blocker. Never paste private transcripts. Commit only sanitized evidence. The delivery check verifies record structure, not its truth.
+Use [[Harness-Findings]] for reusable lessons. For any change covered by the delivery check below, append a short entry under the shift-left heading in the handoff or findings log. Give the task, attempted counterexample, disposition, concrete evidence and resumed work or precise blocker. Never paste private transcripts. Commit only sanitized evidence. The delivery check verifies the form of a record and that its evidence exists, not its truth.
 
 ## Queue
 
 [Work queue](Work-Queue.json) holds durable tasks in priority order. Run `python3 -B scripts/shift_left.py next`. An explicit user task takes precedence. Claim work by changing its state to active in a reviewed branch and checking for competing open PRs. A blocked task needs a reopening condition. Record evidence for done tasks. Select only queued work whose prerequisites are done. When none qualifies, report why. The daily GitHub workflow only recommends work. It does not launch a model, assign an issue or authorize a change.
 
-The optional SQLite index speeds up repeated impact lookups. It is rebuilt locally from Markdown when inputs, checker code or the day change. Use `python3 -B scripts/shift_left.py assess ACC-01` for a focused review or add `--fresh` to bypass the index. Always use [[Definition-Of-Ready]] directly for release. A cache is never approval evidence.
+The queue owns task order. The Next task line in START.md must start with an active or the next eligible queue ID and name no other, and local and hosted validation compare them.
+
+The optional SQLite index speeds up repeated impact lookups. It is rebuilt locally from Markdown when inputs, checker code or the day change. A damaged, incomplete, outdated or unwritable index prints a notice and the command computes a fresh result. The checksum catches accidental damage, not a deliberate local edit. Use `python3 -B scripts/shift_left.py assess ACC-01` for a focused review or add `--fresh` to bypass the index. Always use [[Definition-Of-Ready]] directly for release. A cache is never approval evidence.
 
 ## Delivery check
 
-Changes under `01-Research/`, `04-Architecture/`, `05-Specifications/`, `scripts/` or `.agents/skills/` require one new line in START.md or [[Harness-Findings]]. Replace each placeholder in this template and check the staged change with `python3 -B scripts/shift_left.py delivery origin/main --staged`.
+Every change needs one new record in START.md or [[Harness-Findings]], except changes limited to README.md, LICENSE, START.md or [[Harness-Findings]]. Give it a Task not used before. Start the Disposition with a finding from the table above. Fill every field with specific words. Resume may be None when nothing remains. In Evidence name an existing file, note, indexed ID, test or commit, or a pull request. Relative links and wikilinks count. The four files above do not. Pull requests need PR or a Banking Lab link. Their numbers are not checked offline. Replace each placeholder in this template and check the staged change with `python3 -B scripts/shift_left.py delivery origin/main --staged`.
 
 ```
 - Task: question Counterexample: attempted case Disposition: classification Evidence: result Resume: next action

@@ -33,7 +33,7 @@ The Belgian ruling and code text were found after that review. They added two so
 
 ## Limits
 
-- G015 is open. A Belgian ruling answers when an incoming transfer is owed to an attached payee. No answer for the payer's own transfer in progress was found in the sources read. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
+- G015 is open. A Belgian ruling answers when an incoming transfer is owed to an attached payee. No answer for the payer's own transfer in progress was found in the sources read. A French ruling found afterwards, [20-12.241 of 24 March 2022](https://www.courdecassation.fr/decision/623c219f2df83f0576e9d863), bears on it. The next queued task records it and rechecks ACC-10. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
 - ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
 - Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
 - G015 has two recorded attempts. Its bank comparison, configuration review, discovery review, legal interpretations and independent challenge have not been done. `--work G015` lists them.

@@ -7,7 +7,7 @@ description: Trace a changed banking source or rule through dependent specificat
 
 Read the [shared instructions](../../../AGENTS.md) and [Coverage matrix](../../../09-Research-Governance/Coverage-Matrix.md). Work within the requested scope.
 
-Run python3 scripts/research.py --impact ID from the root or follow source and dependency cells in reverse. Check linked examples, decisions and unnumbered prose too. Explain the effect on each affected group. Preserve existing approvals as history and request renewed review for changed scope.
+Run python3 scripts/research.py --impact ID from the root or follow source and dependency cells in reverse. Treat rules listed as unlinked as possible missing dependencies. Add an edge only when the behavior depends on it. Check linked examples, decisions and unnumbered prose too. Explain the effect on each affected group. Preserve existing approvals as history and request renewed review for changed scope.
 
 Report the evidence checked and any limits. For edits follow the vault checks and handoff rules.
 
