@@ -28,12 +28,12 @@ Record the kind. Never store a bare “frozen” flag.
 Caution points in different directions for each side, so apply it to each one separately:
 
 - **Customer, heir or other holder.** Take the result that lets this person spend or receive the least. The part that every result allows stays available. Money that these rules or a decision have already freed as protected stays free.
-- **Creditor or authority.** Pay only what every result allows and what **Paying the creditor** permits. Keep the difference for them on the account. If a last day to pay is known, decide before it, because late payment can harm the creditor and make the bank liable.
+- **Creditor or authority.** Pay only what every result allows and what **Paying the creditor** permits. Keep the difference on the account. Late payment can harm the creditor and make the bank liable.
 - **Bank.** Contest a sent payment that one of the results would contest, and complete no customer debit from the difference. The bank carries that open amount and takes nothing from the difference for its own claims.
 
 An express rule for the situation comes first. Doubt about the law behind a clear rule is not a doubt here. Record the results, their amounts and the rule behind each. Escalate the same day to a named person with a recorded review time, and tell the customer under **Timing** which amount is held and how to claim it.
 
-Decide possible protected income first, at the latest on the next working day. Decide the rest within five working days, or earlier if a last day to pay requires it. Both limits are proposed values. Passing one frees and pays nothing, because only a decision or a court can. It opens an incident and goes to the next level at once. The decision names one amount and the reason. Feed it back into these rules, so that the next case has an express answer.
+Decide possible protected income first, at the latest on the next working day. Decide the rest within five working days, or before any earlier deadline that one of the results would set, such as a refund, a restoration, a due date or a last day to pay. Both limits are proposed values. Passing one frees and pays nothing, because only a decision or a court can. It opens an incident and goes to the next level at once. The decision names one amount and the reason. Feed it back into these rules, so that the next case has an express answer.
 
 **Shared money.** Work out the money that restrictions can reach before adding amounts. Two attachments of €100 on €700 with €650 protected restrict the same €50, not €100.
 
