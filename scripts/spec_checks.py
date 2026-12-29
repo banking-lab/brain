@@ -6,16 +6,16 @@ import json
 import re
 
 if __package__:
-    from . import history_checks
+    from . import evidence_checks, history_checks
     from .review import case_rows
 else:
-    import history_checks
+    import evidence_checks, history_checks
     from review import case_rows
 
 
-ROOTS = {"DLT-13": "D", "DLT-08": "D", "DLT-10": "D", "REC-02": "I", "SCT-20": "O", "COR-06": "C", "MAD-10": "X"}
-LABEL = {"D": "Dispatch", "I": "Instant", "O": "Ordinary", "C": "Correspondent", "X": "Expanded corridor"}
-WIDTH = {"Race": 5, "Orders": 2, "Boundary": 7, "Witness": 4, "Causal": 6,
+ROOTS = {"MSG-09": "M", "ADP-07": "A", "DLT-13": "D", "DLT-08": "D", "DLT-10": "D", "REC-02": "I", "SCT-20": "O", "COR-06": "C", "MAD-10": "X"}
+LABEL = {"P": "Issuer", "M": "Messages", "A": "Adapters", "D": "Dispatch", "I": "Instant", "O": "Ordinary", "C": "Correspondent", "X": "Expanded corridor"}
+WIDTH = {"Proposition": 6, "Record": 5, "Race": 5, "Orders": 2, "Boundary": 7, "Witness": 4, "Causal": 6,
          "Path": 6, "Sequence": 4, "Role": 3, "Gate": 4, "Branch": 4, "Oracle": 2,
          "Clock": 9, "Claim": 5, "Link": 6, "Fault": 8, "Trace": 6, "Entry": 8, "Probe": 9}
 MODEL = "Verification-Model"
@@ -39,7 +39,7 @@ def tables(notes):
             key = cells[0]
             if kind is None:
                 kind = key
-                public = {"Checks", "Probe", "Entry", "Trace", "Orders", "Witness"}
+                public = {"Checks", "Probe", "Entry", "Trace", "Orders", "Witness", "Record"}
                 if kind not in WIDTH.keys() | {"Checks"} or (kind in public) != (note == TRACES):
                     raise ValueError(f"{note}:{n} unexpected table {kind}")
                 continue
@@ -271,6 +271,7 @@ class Verification:
                           zip((signal, forbidden, missing), row[3:])))
             self.record(group, "faults", boundary + "/" + key, [] if ok else ["boundary"])
         history_checks.assess(self)
+        evidence_checks.check(self)
         for group in sorted(self.active):
             ids = {r for g, r, *_ in d["Path"].values() if g == group}
             ids.update(r for g, r, *_ in d["Clock"].values() if g == group)
@@ -281,6 +282,8 @@ class Verification:
             bindings.update({key: row for key, row in observed.items() if d["Path"][key][0] == group})
             bindings.update({"opening/" + key: d["Trace"][key][:4]
                              for key, (g, *_) in d["Sequence"].items() if g == group})
+            bindings.update({"record/" + key: row for key, row in d["Record"].items()
+                             if d["Path"][d["Proposition"][row[0]][0]][0] == group})
             self.pins[group] = digest(json.dumps(bindings, sort_keys=True))
             if self.pins[group] != self.baseline["bindings"].get(group):
                 self.record(group, "inventory", "bindings", ["review-rule-or-example " + self.pins[group]])
@@ -339,6 +342,12 @@ def load(audit):
 def scope_for(rule):
     if rule == "*":
         return set(LABEL)
+    if rule == "ADP-07":
+        return {"A", "M", "P"}
+    if rule == "MSG-09":
+        return {"M", "P"}
+    if rule == "REC-02":
+        return {"I", "P"}
     if rule == "MAD-10":
         return {"C", "X"}
     return {ROOTS[rule]} if rule in ROOTS else set()

@@ -426,6 +426,7 @@ def main(argv=None):
         missing = verification and any(
             any(verification.results[g]["faults"].values())
             or any(verification.results[g]["contracts"].values())
+            or any(verification.results[g]["evidence"].values())
             or verification.results[g].get("inventory")
             for g in groups)
         return 0 if all(cases.values()) and not missing else 2

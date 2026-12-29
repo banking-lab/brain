@@ -63,3 +63,10 @@ Draft controls for G007. Run as paper comparisons now. External execution awaits
 Freeze build, adapter, role roster, config digest, order and terms, clock bounds, original reference, expected bank legs and injected cut per trial. Reconstruct intake, authorisation, generation, decision and durable work, attempts, gateway egress, recipient outcome, ledger entries, customer access, alert and handoff with independent bank records. Compare tracing on, off and degraded. Join retries with opaque links. Preserve restricted evidence under applicable retention and access rules. Exclude raw parties, credentials and agent reasoning from diagnostics.
 
 Count prohibited sends per suppressed order, missing work per dispatch, extra debits or releases per resource, missing independent records per expected record, and unowned cases per unresolved order. Target zero each. Zero trials gives no rate. Record delays in ms and report missing intervals separately. Stop on a proven prohibited effect even if other signals are missing. A failed monitor or absent evidence cannot yield a pass. The investigation owner remains accountable through the next review, including after an escalation.
+
+## Adapter evidence controls
+
+| Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
+|---|---|---|---|---|---|
+| outcome sequence proof recovery | ADP-01 | Opening €500, booked credit €100, pending debit €20, closing €600. Remove page two or replay the first | Pending stays separate. One complete import on intact replay. Halt at the missing page even with matching totals | Infer available funds, fill a gap with zero or post from a statement | Source identity, account or complete page roster missing |
+| outcome proof inquiry sequence recovery | ADP-03 | Lost subscription, duplicate at saved height, tentative removal, then contradictory finalized hash | Verify network and trusted prefix before backfill. One application of a proven event. Halt and open inquiry on finality conflict.| Trust receipt alone, skip the boundary or unwind bank credit from a removal | No trusted head or full archive range |

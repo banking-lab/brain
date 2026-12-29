@@ -4,12 +4,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 
 | Rule | Owner | Kind | Sources | Depends on | Public example |
 |---|---|---|---|---|---|
-| ADP-01 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | [[Ledger-Trials]] |
+| ADP-01 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S319 | - | [[Ledger-Trials]] |
 | ADP-02 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S309 S313 | - | [[Ledger-Trials]] |
-| ADP-03 | [[Bank-Adapter-Contract]] | policy | S018 | - | [[Ledger-Trials]] |
+| ADP-03 | [[Bank-Adapter-Contract]] | policy | S018 S322 | - | [[Ledger-Trials]] |
 | ADP-04 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S308 S311 | ADP-02 | [[Ledger-Trials]] |
-| ADP-05 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S310 S308 | ADP-02 | [[Ledger-Trials]] |
+| ADP-05 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S310 S308 S321 | ADP-02 | [[Ledger-Trials]] |
 | ADP-06 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S307 | - | [[Ledger-Trials]] |
+| ADP-07 | [[Bank-Adapter-Contract]] | policy | S018 S308 S319 S320 S321 S322 | ADP-01 ADP-02 ADP-03 ADP-04 ADP-05 ADP-06 MSG-09 OPS-09 | [[Message-Trials]] |
 | CFG-01 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-02 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-03 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
@@ -82,14 +83,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DLT-17 | [[Ledger-Coordination]] | mixed | S016 S017 | ADP-02 | - |
 | DLT-18 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 | - |
 | PRF-01 | [[Message-Contracts]] | external | S061 S063 S068 S067 | - | [[Delayed-Confirmation]] |
-| MSG-01 | [[Message-Contracts]] | policy | S053 S062 S063 S078 | - | [[Delayed-Confirmation]] |
+| MSG-01 | [[Message-Contracts]] | policy | S053 S062 S063 S078 S318 S317 | - | [[Delayed-Confirmation]] |
 | MSG-02 | [[Message-Contracts]] | policy | S060 S061 S069 S074 S075 S076 S077 S078 S082 S083 S084 | MSG-01 CFG-05 | [[Delayed-Confirmation]] |
-| MSG-03 | [[Message-Contracts]] | policy | S030 S062 S063 S065 S068 | - | [[Delayed-Confirmation]] |
-| MSG-04 | [[Message-Contracts]] | policy | S062 S063 S068 | - | [[Delayed-Confirmation]] |
-| MSG-05 | [[Message-Contracts]] | policy | S062 S063 S068 | - | [[Delayed-Confirmation]] |
-| MSG-06 | [[Message-Contracts]] | policy | S067 | MSG-01 PRF-02 | [[Ordinary-Cases]] |
-| MSG-07 | [[Message-Contracts]] | policy | S067 S068 | MSG-01 PRF-02 | [[Ordinary-Cases]] |
-| MSG-08 | [[Message-Contracts]] | policy | S064 | OPS-09 | [[Corridor-Cases]] |
+| MSG-03 | [[Message-Contracts]] | policy | S030 S062 S063 S065 S068 S315 S316 S317 | MSG-01 | [[Delayed-Confirmation]] |
+| MSG-04 | [[Message-Contracts]] | policy | S062 S063 S068 S067 | MSG-01 PRF-01 PRF-02 | [[Delayed-Confirmation]] |
+| MSG-05 | [[Message-Contracts]] | policy | S062 S063 S068 S067 | MSG-01 PRF-01 PRF-02 | [[Delayed-Confirmation]] |
+| MSG-06 | [[Message-Contracts]] | policy | S067 S068 | MSG-01 PRF-02 PRF-01 | [[Ordinary-Cases]] |
+| MSG-07 | [[Message-Contracts]] | policy | S067 S068 S179 | MSG-01 PRF-02 PRF-01 | [[Ordinary-Cases]] |
+| MSG-08 | [[Message-Contracts]] | policy | S064 S319 | MSG-01 OPS-09 | [[Corridor-Cases]] |
+| MSG-09 | [[Message-Contracts]] | policy | S038 S039 S065 S067 S068 S179 S180 S315 S316 S317 S318 S033 S030 | MSG-01 MSG-02 MSG-03 MSG-04 MSG-05 MSG-06 MSG-07 MSG-08 PRF-03 OPS-09 | [[Message-Trials]] |
 | MAD-01 | [[Moroccan-Exchange-Controls]] | policy | S066 S252 S253 | CFG-01 ACC-01 MAD-11 OPS-09 | [[Corridor-Cases]] |
 | MAD-02 | [[Moroccan-Exchange-Controls]] | policy | S035 S066 S238 S245 S246 S278 S279 | CFG-01 MAD-11 MAD-12 OPS-09 | [[Corridor-Cases]] |
 | MAD-03 | [[Moroccan-Exchange-Controls]] | policy | S066 S035 S238 | CFG-01 MAD-12 OPS-09 | [[Corridor-Cases]] |

@@ -1,12 +1,47 @@
 {
   "bindings": {
+    "A": "fefc6a2b6bfa328d2b71ac46729361e53c762dcbbda294e4ea8ab20ed0c60367",
     "C": "db7b81c95b77fe96d122dffa991976e4f0215b38b6c515f8ee2d3f8f55bf153e",
     "D": "bd22848647edcadb52d0dde618139472cdc84ad1e174ff8bc2a7904a9655afc5",
     "I": "b7c8258c79633e99d1b02aedf0f63684cd86322ce0748da91df706724896c81a",
+    "M": "395f8f0d47e5b2921ef8daa40b36643ab1df0b7baf230d0a74ced3048a7717e1",
     "O": "5f3a78afc123651faadbb5f05997072322c603a442b794ee50336e04a1af1088",
+    "P": "3fc9711c124d5e019ed0352164062717905031ee3b6b57463dedd1083763fa94",
     "X": "84a2e4ae9ca30b93351df7b5e4456458bc4a7a3605c6b0d79f90faa25b7475a0"
   },
   "coverage": {
+    "A": {
+      "claims": [
+        "external-position"
+      ],
+      "consistency": [
+        "durable-output",
+        "event-proof"
+      ],
+      "evidence": [
+        "all-pages",
+        "chain-proof",
+        "lost-page",
+        "offset-only",
+        "output-proved",
+        "tentative"
+      ],
+      "faults": [
+        "agent/revoked-agent",
+        "importer/missing-page",
+        "ledger/removed-log",
+        "remote/lost-reply-bank"
+      ],
+      "paths": [
+        "agent-repair",
+        "backfill",
+        "disconnected",
+        "external-output",
+        "hidden-debit",
+        "lost-offset",
+        "pages"
+      ]
+    },
     "C": {
       "accounting": [
         "direct",
@@ -203,6 +238,57 @@
         "instant-success"
       ]
     },
+    "M": {
+      "claims": [
+        "epc-timing",
+        "instant-direction",
+        "ordinary-part",
+        "swift-timing"
+      ],
+      "consistency": [
+        "case-binding",
+        "distinct-roles",
+        "item-binding",
+        "reverse-leg"
+      ],
+      "evidence": [
+        "awaiting-fee",
+        "batch-only",
+        "claim-answer",
+        "confirmed-date",
+        "item-four",
+        "journal-fr",
+        "missing-map",
+        "new-window",
+        "other-case",
+        "premature",
+        "same-tracker",
+        "timeout-down",
+        "timeout-up"
+      ],
+      "faults": [
+        "agent/denied-query",
+        "file/unlisted",
+        "issuer/relay-wrong"
+      ],
+      "paths": [
+        "item-identity",
+        "no-cover",
+        "original-name",
+        "reason-route",
+        "relay-check",
+        "reminder",
+        "report-owner",
+        "resolution",
+        "restricted",
+        "retired-date",
+        "revoked-role",
+        "route-check",
+        "service-leg",
+        "timeline",
+        "version-check"
+      ]
+    },
     "O": {
       "accounting": [
         "ordinary-credit",
@@ -288,6 +374,16 @@
         "ordinary-return"
       ]
     },
+    "P": {
+      "evidence": [
+        "inst-confirm",
+        "inst-impostor",
+        "inst-lost"
+      ],
+      "paths": [
+        "issuer-control"
+      ]
+    },
     "X": {
       "accounting": [
         "serial-out"
@@ -358,12 +454,17 @@
       ]
     }
   },
-  "model": "aa80d6d76a0e3ded61f2660749b8c655ae49229f7e0e80e456c1fd2a0e62575d",
+  "model": "e696c9a9b8656eec76cc44456aa4622eaa9938e5d2f8979bbd3c071a6894cf26",
   "sources": {
     "S051": "7fdb994f77dd2f5e0dccacd4d5830b9cc9a4319a0c7b53b0613b8ce817bd821a",
     "S066": "a2e1c1b6d859ad55c9d959d00baee156f0597057db9a11da24d6f9ba64a8f8c8",
+    "S067": "0f2727bcdab147b59dd680a741fb3ff4b3efaa84df6bda9fce873fc9a7805e79",
+    "S068": "32ba7f9d117275c188be2dfc640f3188e4842eba7daff28ef28844dd40aff11d",
     "S077": "d2f4940c364dbd535b58a90aae74a34ccb885a67510a7d8426834429446d3fe1",
     "S160": "44d34e7b460fd7f766b5ed0a08553bca0cce2acb5e2562b09548915a983f76e0",
-    "S270": "b9478e11c0072f1028cd3b66f22778373b4139f53ad579e310586d5d7f82653d"
+    "S270": "b9478e11c0072f1028cd3b66f22778373b4139f53ad579e310586d5d7f82653d",
+    "S315": "96eb8936bfe0bee81a815670363756bd09d8ab5960512b60dedcbdb4c86a8338",
+    "S316": "867df9eb2d8db96a764ca892608372453bb601a9b7902e0d23b0c367d33259cc",
+    "S321": "a1a17b2b2df23d540b6d6a68d21573ada94f3cd69d6edab3fa16958c4aaf4f3f"
   }
 }

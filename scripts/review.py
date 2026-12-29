@@ -69,6 +69,10 @@ def draft_questions(path):
         if line.startswith(("#", "Draft for owner review")):
             continue
         flags = cues(line)
+        if re.search(r"issuer|profile|message|status|acknowledg|receipt|notification|statement", line, re.I):
+            print("Evidence review: keep the payload fixed and change the issuer, role, "
+                  "direction, release, original, purpose, stage or authority. Which precise "
+                  "claim survives? Remove one binding and repeat with a proven conflict.")
         if re.search(r"dispatch|withdraw|cancel|revok|expir|outbox|replay|retry", line, re.I):
             print("Race review: swap durable decisions and insert a crash at every cut. "
                   "Test stale workers, lost replies, changed identity, missing capabilities "

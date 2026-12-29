@@ -1,0 +1,37 @@
+# What a message proves
+
+Research checked 29 December 2026. S identifiers resolve in [[Source-Registry]]. Apply with [[Payment-Messages]], [[European-Credit-Transfers]], [[Correspondent-Payments]] and [[Dispatch-Evidence]]. The independent source-first review challenged the assumption that equal XML names mean equal outcomes. It also identified the revised Swift timetable before drafting. Dates below are publication or planned milestones. None certifies a live counterparty.
+
+## Which version applies?
+
+- S038 and S039 are the 2025 EPC rulebooks v1.2, effective 30 September 2026. The address amendment takes precedence over older notes in the 2025 v1.0 implementation guides. S315 records the 29 October decision to reconsider the end date by February 2027. That is a decision point. No new cutoff follows. Preserve applicable payer and payee information duties independently under [[European-Corridor]].
+- S316 revision 2026.12, 18 December, pp2–7, and the updated rolling S065 supersede the former November 2026 CBPR+ address deadline. Structured or hybrid use is scheduled as a textual rule for November 2027. The FAQ distinguishes that milestone from technical validation. Absence of rejection is insufficient evidence of compliance. Do not assign the Swift timetable to SCT or vice versa. Keep town, country and other structured facts when supplied. Check each message and party role against its actual usage guide.
+- S316 pp7–8 and S180 Payment Cancellations distinguish current bilateral and subscribed paths from the planned universal Tracker exchange of camt.056/029 in November 2029. Receiving camt.110 is scheduled for June 2027 on the deferred SR2026 timetable. Universal exchange of camt.110 and camt.111 through Case Orchestrator is scheduled separately for June 2028. A cancellation, a case investigation and an original payment status have separate purposes. No participant capability is inferred from a milestone.
+- S317 self-attestation lists pacs.008.001.08 and STP, plus distinct CORE, ADV and COV usages of pacs.009.001.08. Compare S062 and S063. An overlapping namespace cannot select the service. S318 pp8–9 discusses overlapping business header and body elements. Resolve the profile-defined semantics and expected roles first. Header sender, instructing agent and underlying customer need not coincide. The lab holds unexplained conflicts rather than silently rewriting payloads. Independently validate authentication and sender authority.
+
+## Same message, different outcomes
+
+| Evidence checked | Narrow interpretation | Counterexample |
+|---|---|---|
+| S060 and S061 §2.1, S067 and S068 §2.1 | Profiled initiation, interbank instruction and processing status belong to different exchanges | A pain.002 status or accepted file can coexist with an unpaid item |
+| S068 §§2.2–2.3, PDF pp39 and 51–53 | One positive confirmation uses group ACCP, original name beginning pacs.008 and INST. The original variant and version suffix may be absent. Negative RJCT can be at group or transaction level | A relay can convey an authorised result. Its own transport acknowledgement cannot replace the result or prove availability |
+| S068 §2.2, PDF pp39,49–50 | TM01 is restricted to the beneficiary-facing direction. AB05 or AB06 can apply toward the originator according to the timed-out actor | Forwarding an unchanged reason to the opposite party can misstate both authority and stage |
+| S067 §2.3, PDF pp58–69 | Group PART or RJCT, transaction-level RJCT for the Reject path. Check the reason originator and exact scope. TM01 here has its own SCT usage | A partial file response cannot resolve an unlisted item. Do not convert silence to an acceptance. Multi-item processing is outside the local one-item slice |
+| S067 §§2.7, 2.11 and S068 §§2.7–2.8 | Distinguish reminders following cancellation from an original instant investigation. For a recall reminder check the related camt.056 cancellation identification in the prescribed original instruction reference | Same pacs.028 version and same payer reference can refer to different cases |
+| S067 §§2.5–2.6, 2.13–2.14 and 2.17–2.18, PDF pp176, 208 and 224 | camt.029 can carry a negative recall response or an inquiry resolution such as ACNR for non-receipt or ACVA requesting fees or interest before value-date adjustment. MODI reports the confirmed correction | A positive inquiry resolution does not by itself move funds. The running heading on PDF p208 says 2023. Check the pinned 2025 publication and dataset before wire use |
+| S067 ordinary and S068 instant §2.6, S179 serial scenarios | pacs.004 can be a positive recovery response, also an ordinary Return. Match the affected instruction and reverse funding independently | On a serial payment the first INDA leg may be rejected before funding. After FR booking a failed onward INGA leg needs recovery. Rejection of the original cannot erase a funded leg |
+
+For the instant lab keep original statutory receipt, payee response, service receipt, funds availability and payer receipt separate under [[Instant-Transfers]]. The simulated evidence of usability is local. It does not add an EPC field. Missing telemetry cannot prove no confirmation. A qualified late result after restoration still follows the notice and exposure branches, with no new collection authority.
+
+For either correspondent direction preserve original UETR through forwarding under S030, changing the sending and receiving agents at each hop. Distinguish a linked return from an independent new order. Compare customer and cover legs under S033 and S179 without using a plain financial institution transfer as cover. Preserve one economic effect per role through status messages, retransmissions, corrections and inquiries. Only the direct and serial examples are in the proposed service.
+
+## What survives the adapter?
+
+| Source and locus | Observation | Limit on reuse |
+|---|---|---|
+| S319 ISO V03 scope and S064 catalogue | A debit or credit notification can concern pending or booked entries, potentially more than one, to the owner or authorised party | Historical type semantics only. A notification, booked correspondent entry and beneficiary access are three separate facts. No current wire version selected |
+| S320 Mambu gateway, incoming and outgoing views | Processing lists distinguish scheduler progress from transaction status | The view references older scheme material. Processed does not establish settlement |
+| S321 Kafka 4.1 design, delivery semantics and S308 outbox | Coordination of input position and external effect is needed even with broker transaction support | A committed offset plus a lost bank reply can hide an unresolved posting. Preserve the stable lookup reference before submitting |
+| S018 Besu high availability and S322 Geth real-time events | A subscription depends on connection or node. Geth describes missed past events and removed logs on reorganisation | Do not transpose public-chain reorganisation assumptions into a finalized private network. Replay from trusted history, independently verify finality and stop on inconsistent checkpoints |
+
+These are published capabilities and design constraints. No bank, production gateway, node, XML validator or third-party environment was exercised. A bilateral implementation requires dated release artifacts, accepted headers and codes, endpoint entitlements and independently observed histories. Record and challenge those before attempting a conformance claim. See [[Message-Trials]].

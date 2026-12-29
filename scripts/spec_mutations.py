@@ -1,8 +1,8 @@
 """One deliberate defect per copy. Only the intended diagnostic counts."""
 if __package__:
-    from .spec_checks import MODEL, TRACES, Verification
+    from .spec_checks import MODEL, TRACES, Verification, evidence_checks
 else:
-    from spec_checks import MODEL, TRACES, Verification
+    from spec_checks import MODEL, TRACES, Verification, evidence_checks
 
 
 def edits(v, groups):
@@ -18,6 +18,8 @@ def edits(v, groups):
                  and trigger in line and rid in line]
         return note, line
 
+    for g, key, before, after in evidence_checks.variants(d, groups, v.notes[TRACES]):
+        yield g, "evidence", key, "authority", TRACES, before, after
     for path, (g, *_) in d["Path"].items():
         if g not in groups:
             continue
