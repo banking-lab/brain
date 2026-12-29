@@ -11,7 +11,7 @@ Technical evidence checked 29 December 2026. These are source findings and desig
 - S207 [OTel sampling, October 2025](https://opentelemetry.io/docs/concepts/sampling/). Head selection can lose later errors. Tail selection needs sufficient spans and memory. Neither supplies an audit population.
 - S208 [Prometheus instrumentation, rolling](https://prometheus.io/docs/practices/instrumentation/). Offline processing and label guidance support end-to-end heartbeats and bounded cardinality. A healthy scrape cannot prove completion.
 - S209 [Google SRE Workbook ch. 5 §6](https://sre.google/workbook/alerting-on-slos/). Multiple windows can separate sustained error-budget consumption from spikes. Low-volume flows need separate handling. Example targets are workload dependent.
-- S210 [OTel sensitive data, December 2026](https://opentelemetry.io/docs/security/handling-sensitive-data/). Minimize collection and restrict fields before transport. Filtering at the final sink leaves queues exposed.
+- S210 [OTel sensitive data, December 2026](https://opentelemetry.io/docs/security/handling-sensitive-data/). Data minimization comes first. Collector processors can remove or transform fields, and hashing small predictable inputs is reversible in practice. Lab inference: filtering later leaves earlier queues exposed.
 - S211 [OTel performance benchmark guidance, rolling](https://opentelemetry.io/docs/specs/otel/performance-benchmark/). Compare instrumentation costs under controlled load. SDK benchmarks omit application logic and cannot prove end-to-end budgets.
 
 ### Agent actions
