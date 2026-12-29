@@ -178,7 +178,7 @@ The first draft of these answers made the replaced order end in part. A reader n
 
 A fourth throwaway model then ran an attachment, a European order, its replacement, an added amount, an asset freeze, an instant payment under a hold, a credit, a payment to the creditor, its return and the releases. It covered every order up to six events on seven sets of amounts, some with protected money, one with a block of the whole balance and three with a measure smaller than the order. A replacement never lowered the restricted and contested money. A creditor payment that came back in full always led to the same spendable amount as no payment. The spendable amount otherwise differed only where money left the account before or after a restriction ended and another arrived.
 
-The model left out the French 15-day block, conversion, insolvency, returned customer payments, partial returns, the early debit under a European order, and a creditor payment while a customer payment is still on hold or while a freeze is in place. The cases show the first two and partial returns by hand.
+The model left out a block of the whole balance beside protected money, the French 15-day block, conversion, insolvency, returned customer payments, partial returns, the early debit under a European order, and a creditor payment while a customer payment is still on hold or while a freeze is in place. The cases show the first three and partial returns by hand.
 
 ## Limits
 
