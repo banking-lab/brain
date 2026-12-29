@@ -189,7 +189,7 @@ A seventh agent, new to the notes, found the sixth answers sound in the cases th
 | A block of the whole balance that resumes after a returned creditor payment had no stated reach | None found | It covers the returned sum and nothing else, a local choice |
 | The limit for one claim named one order and one measure only | S346 Articles 16 and 20 | It now applies to every restriction for the claim, a local choice |
 | The French 15-day block could be added to a claim | S334 L162-1 | It stands outside the limit |
-| A payment debited before a restriction and then returned had two results | None found | Only a payment debited after it returns as free money, a local choice |
+| A payment debited before a restriction and then returned had two results | None found | The return of an earlier payment is a new credit, tested for protected income like any other, a local choice |
 | Paying in full during the French 15 days | S334 L162-1 | The block runs to its end, a cautious local choice |
 | Paying from frozen money | S332 Article 5 | Only with the authority's authorisation |
 | A creditor payment returned in part | None found | It counts net |
@@ -197,7 +197,9 @@ A seventh agent, new to the notes, found the sixth answers sound in the cases th
 
 Each round had found a combination that the text did not foresee, and each answer had added sentences. The reviewing thread proposed one fallback. **When the rules leave a doubt** in [[Account-Lifecycle]] now takes the result with the least spendable money, pays nothing from the difference and asks for a decision that names the amount. The holder bears the wait, so money already freed as protected stays free and possible protected income is decided first. The rule can restrict more than the law requires. It does not hide a conflict between two express rules, which is still a defect to correct.
 
-The new amounts are in three new cases in [[Lifecycle-Cases]] and were worked out by hand. No new model was run.
+The first draft of these answers refused protection to the return of a payment made from benefits before the attachment. A reviewer new to the change found that this contradicted **Protected income**, and it was corrected.
+
+The new amounts are in five new cases in [[Lifecycle-Cases]] and were worked out by hand. No new model was run.
 
 ## Limits
 
