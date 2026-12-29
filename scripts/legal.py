@@ -97,14 +97,21 @@ class LegalReview:
                 tasks.append(f"{ref} record legal provenance and applicability")
                 continue
             source = audit.sources.get(e[3])
-            usable = (row.provenance == "official" and row.currency == "applicable"
+            option = e[2].startswith("option:")
+            complete = not any(map(blank, e[5:]))
+            if not complete and (option or e[2] in {"context", "binding", "discretion"}):
+                tasks.append(f"{ref} complete legal issuer, locator, scope and finding")
+            usable = (complete and row.provenance == "official"
+                      and row.currency == "applicable"
                       and row.period == self.scope[gap][3]
-                      and e[2] in {"context", "binding", "discretion"}
+                      and (option or e[2] in {"context", "binding", "discretion"})
                       and source and e[3] not in audit.source_issues and source[1] == e[4])
             if usable:
-                verified[ref] = row.area
+                # A named permission cannot support the parent legal question.
+                if not option:
+                    verified[ref] = row.area
             else:
-                if e[2] in {"binding", "discretion"}:
+                if option or e[2] in {"binding", "discretion"}:
                     tasks.append(f"{ref} cannot establish binding authority or discretion")
                 if blank(row.fallback) or row.primary.casefold() == row.fallback.casefold():
                     tasks.append(f"{ref} document distinct alternative access and outcome")

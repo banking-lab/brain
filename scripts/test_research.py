@@ -277,6 +277,33 @@ class HarnessTests(unittest.TestCase):
             self.gov("Legal-Authorities", self.authority.replace("official", "index"))
             self.assertFalse(self.audit().blockers.report("legal", "G001"))
 
+    def test_named_legal_option_requires_usable_authority_and_stays_scoped(self):
+        self.work_fixture()
+        self.gov("Evidence-Search", self.search.replace("discretion", "context")
+                 .replace("scheme | context", "law | option:K002"))
+        option = self.authority.replace("E001", "E003")
+        self.gov("Legal-Authorities", self.authority + "\n" + option)
+        self.assertFalse(self.audit().blockers.legal.tasks("G001"))
+        self.gov("Legal-Findings", self.finding.replace("E001", "E003"))
+        self.assertIn("Q001/timing/XX verify applicable official authority for XX",
+                      self.audit().blockers.legal.tasks("G001"))
+        self.gov("Legal-Findings", self.finding)
+        self.gov("Legal-Authorities", self.authority + "\n" +
+                 option.replace("official", "reproduction").replace(" - ", " Archive failed "))
+        self.assertIn("E003 cannot establish binding authority or discretion",
+                      self.audit().blockers.documentary("G001"))
+
+    def test_incomplete_legal_claim_blocks_questions_and_legal_report(self):
+        self.work_fixture()
+        for field in ("Issuer 1", "§1", "Local EUR", "Leaves timing open"):
+            with self.subTest(field=field):
+                self.gov("Evidence-Search", self.search.replace(field, "TBD", 1))
+                b = self.audit().blockers
+                self.assertIn("E001 complete legal issuer, locator, scope and finding",
+                              b.investigations.tasks("G001"))
+                self.assertIn("Q001/timing/XX verify applicable official authority for XX",
+                              b.legal.tasks("G001", deciding=True))
+
     def simulation_fixture(self):
         self.work_fixture()
         self.gov("Knowledge-Gaps", "| G001 | ZZ-01 ZZ-02 | Which policy? | Verify scope |")
