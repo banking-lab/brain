@@ -115,3 +115,9 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E357 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 492/3, 493 and 1939. The official Justel page was not used |
 | E358 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Article L641-9 as changed in 2022. Légifrance refused access on earlier attempts |
 | E359 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Article XX.110, paragraph 3. The official page was not used |
+| E362 | G016 | MA | reproduction | unconfirmed | Consolidated 4 February 2016 | S417 from the ministry site | Articles 220 to 224. Amendments after 2016 were not checked |
+| E363 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Article 1940. The official Justel page was not used |
+| E364 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Articles XX.111 and XX.112. The official page was not used |
+| E365 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Articles L622-13, L632-1 and L632-2. Légifrance refused access on earlier attempts |
+| E366 | G016 | MA | reproduction | unconfirmed | Consolidated 19 December 2019 | S250 from the ministry site | Articles 712 to 715. Later changes not compared in full |
+| E367 | G017 | EU | official | applicable | 2026-12-29 | S077 Article 80 | - |
