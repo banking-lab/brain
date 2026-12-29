@@ -1,0 +1,2 @@
+# Records are appended, so a merge keeps both sides. The handoff check finds an entry kept twice.
+09-Research-Governance/Harness-Findings.md merge=union

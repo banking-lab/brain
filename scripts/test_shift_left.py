@@ -488,3 +488,19 @@ class CommandTests(TestCase):
                 with patch.object(sys, "argv", ["x", "delivery", "main", *extra]):
                     sl.main()
                 self.assertEqual(check.call_args.args, ("main", staged))
+
+    def test_parallel_commands_refuse_and_signal(self):
+        import parallel
+        for argv, name in ((["ids", "S"], "report_ids"), (["changes", "G014"], "report_changes")):
+            for clear in (True, False):
+                with patch.object(parallel, name, return_value=clear), patch.object(sys, "argv", ["x", *argv]):
+                    if clear:
+                        sl.main()
+                    else:
+                        with self.assertRaises(SystemExit) as stop:
+                            sl.main()
+                        self.assertEqual(stop.exception.code, 2)
+        with patch.object(sys, "argv", ["x", "handoff"]), patch.object(sl, "check_handoff"), \
+                patch.object(parallel, "check_findings", side_effect=ValueError("repeats")), \
+                self.assertRaisesRegex(ValueError, "repeats"):
+            sl.main()
