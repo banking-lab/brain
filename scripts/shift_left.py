@@ -187,7 +187,7 @@ def check_diff(base, staged=False, root=ROOT):
         return
     # First, so that a missing record below cannot hide it.
     import approvals
-    approvals.warn(root, base, git("write-tree").strip() if staged else "HEAD")
+    approvals.warn(root, base, staged)
     listing = ["ls-files", "-z"] if staged else ["ls-tree", "-r", "-z", "--name-only", "HEAD"]
     files = set(git(*listing).split("\0")) - {""}
 

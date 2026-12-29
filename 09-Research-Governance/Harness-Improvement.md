@@ -59,6 +59,6 @@ Every change needs one new record in START.md or [[Harness-Findings]], except ch
 - Task: question Counterexample: attempted case Disposition: classification Evidence: result Resume: next action
 ```
 
-The same command prints a WARNING when the change moves the revision of a rule set that the owner approved in [[Decision-Log]], and names each file and row that moved it. It also reports a new approval that names another revision. The warning appears on the pull request too. It never blocks. Read it, then undo that part or plan a new review and a new approval under [[Definition-Of-Ready]]. No warning means only that the recorded inputs are unchanged. Rules outside the approved set that depend on it are not reported.
+The same command prints a WARNING when the change moves the revision of a rule set that the owner approved in [[Decision-Log]], and names each file and row that moved it. It also reports a new approval that names another revision and an approval line that was damaged or dropped. A line that starts with Withdrawn is ignored. The warning appears in the pull request's checks too. It never blocks. Read it, then undo that part or plan a new review and a new approval under [[Definition-Of-Ready]]. No warning means only that the recorded inputs are unchanged. Rules outside the approved set that depend on it are not reported.
 
 Run `python3 -B scripts/benchmark_impact.py` to compare fresh and cached results and median elapsed time locally.
