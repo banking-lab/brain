@@ -1,0 +1,45 @@
+# Lifecycle audit
+
+29 December 2026. Public specification audit of accounts, people and closing records that change while a payment is outstanding. It covers the three queued tasks after [[Book-Review]]. See [[Lifecycle-Evidence]], [[Account-Lifecycle]] and [[Lifecycle-Cases]]. No legal clearance, policy approval, execution or builder release.
+
+## Method
+
+An independent reader derived counterexamples from primary texts before opening the drafts. The lookup from ACC-01 on main does not list ACC-05 or ACC-06, so the reading used the improved lookup in pull request 15, which names both as unlinked rules in the same note. That change is not part of this work.
+
+## Findings
+
+| Counterexample | Earlier drafts | Now |
+|---|---|---|
+| One word “frozen” for sanctions, attachment, bank block and card block | Undefined, although the outcomes differ | ACC-08 records the kind and decides debit, credit and release separately |
+| Restriction before sending | Sending rechecked the account, but release did not say the money stays restricted | ACC-09 and ACC-11 |
+| Restriction after sending, then success | ACC-06 debited without considering the restriction | ACC-10 keeps the amount contested. G015 holds the legal question |
+| Restoration or remedy to a restricted account | SCT-18 allowed access without an exception | ACC-11 restores the balance, not spendable money |
+| Payer closes, then the debit is rejected | SCT-04 credited the deposit, SCT-06 used suspense | One path under ACC-11 |
+| Frozen payee after settlement | SCT-05 needed an eligible account and SCT-06 covered only closure | ACC-12 |
+| Ordinary payment already debited, then frozen before settlement | Nothing between dispatch and result | ACC-10 keeps the payable and escalates |
+| Instant payment to a frozen payee | Success needed usable funds | Restricted credit evidence, effect under G015 |
+| Freeze and closure together | No precedence, a payout could follow closure | Strictest kind applies and the restriction follows the money |
+| Holder closes with a hold outstanding | No rule | ACC-13 |
+| Correction on a restricted account | Safe stop only, no approver or closed-account outcome | ACC-14 |
+| Signatory loses authority after a valid order | “Recheck permissions” could be read as cancelling it | CFG-06 |
+| Approver or agent loses a grant with a task open | Later requests denied, unused approvals and the open duty not covered | CFG-07 |
+| Closed or contested items at closing | Rosters did not name them | BKS-05 |
+
+## Independent review
+
+A second reader, who had not written the draft, reported four blocking and eight further defects against the first version, then two blocking and four further defects against the correction. The first version missed the ordinary debit already booked, the frozen instant payee, combined freeze and closure, and refused valid orders during a notice period. The second round added the gap between a known result and the final posting, and a paused sender that could still deliver. The same reader confirmed the corrected text before the fingerprints in [Reviewed scope](Reviewed-Scope.json) changed.
+
+The Belgian ruling and code text were found after that review. They added two sources and one case and made ACC-12 record the settlement time. A separate review of the pull request then found that a new order could still spend attached money, that the balance formula caught later credits and that two correspondent rules disagreed with ACC-12. These were corrected.
+
+## Limits
+
+- G015 is open. A Belgian ruling answers when an incoming transfer is owed to an attached payee. No answer for the payer's own transfer in progress was found in the sources read. Two French rulings were found afterwards and are summarised in [[Lifecycle-Evidence]]. One holds that transfers ordered before an attachment cannot reduce the attached balance to the creditor's detriment, which weighs against completing the debit from attached money. The next queued task applies both and rechecks ACC-10 and ACC-12. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
+- ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
+- Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
+- G015 has two recorded attempts. Its bank comparison, configuration review, discovery review, legal interpretations and independent challenge have not been done. `--work G015` lists them.
+- Structured review of BKS-05 stays blocked by open gaps in its dependencies.
+- Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
+- Death, incapacity, insolvency and closure by the bank stop at REVIEW.
+- The existing payment examples were not executed. Tags and structure checks do not show that a case is legally correct.
+
+Reopen on a ruling on transfers in progress, a new restriction kind or a change to the closing model.

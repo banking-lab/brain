@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-29 — Independent review of the operational evidence rules
+
+This entry records a review, not an owner decision. Two agent reviewers other than the author examined OPS-01 to OPS-09 in [[Operational-Evidence]]. The first derived expectations from the primary sources before seeing the draft. The second reviewed the corrected text and passed it at the revision below. [[Evidence-Control-Review]] owns the findings, the limits and the choices left to the owner. Nothing was executed.
+
+- Independent review passed OPS-09 0d0bbbd97975c3d621dd58e95520cc7000213fd8a410d5c6a1b20634e6447727
+
+The line covers OPS-09 and its eight prerequisites at that revision only. The owner has not approved these rules. No builder release follows.
+
 ## 2026-12-29 — Public repositories under the MIT License
 
 The owner confirmed that both Banking Lab repositories, this vault and the separate evaluation repository, are intentionally public and MIT-licensed. This lets anyone inspect and reuse the research, specifications and public checks. See the [license](../LICENSE).
