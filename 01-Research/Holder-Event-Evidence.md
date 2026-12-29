@@ -72,7 +72,7 @@ The three objections to G016 share one cause with those to G015. A rule named an
 | Order sent and settled | The held amount or exposure | Receipt, event and settlement times, and first notice where a cell needs it | The tables, or a recorded decision if contested |
 | Hold, return or new credit | The full amount, less open exposure | Origin and cause | Recorded decision before any payment |
 | Payment to heirs or a representative | Amount named in the document | Scope and force were missing. The document must name acts and money | Recorded decision |
-| B's money on a joint account | Only the amount that B proves | Origin of the money | Was missing. Qualified reviewer |
+| B's money on a joint account | Only the amount that B proves | Origin of the money | Was missing. Qualified reviewer for the proof, then agreement of all concerned or a court for payment |
 | Objection to separate signing | None is divided | Verified right to object | None to stop, all concerned to return |
 | Event ends | Was missing. Nothing already contested or kept apart is freed | Same proof as the start | Recorded decision for each amount |
 | Bank ends the account | Each open item | Notice, period and ground | Recorded decision without full notice |
