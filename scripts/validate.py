@@ -39,7 +39,7 @@ def validate():
                      ["scripts/shift_left.py", "handoff"],
                      ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]):
             result = subprocess.run([sys.executable, "-B", *args], cwd=directory,
-                                    env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
+                                    env={k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "GITHUB_"))},
                                     stdout=subprocess.PIPE)
             if result.returncode:
                 sys.stderr.buffer.write(result.stdout)
