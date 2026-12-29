@@ -27,7 +27,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | COR-03 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-01 COR-02 | [[Corridor-Cases]] |
 | COR-04 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 | [[Corridor-Cases]] |
 | COR-05 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 MSG-08 | [[Corridor-Cases]] |
-| COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 | [[Corridor-Cases]] |
+| COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 ACC-12 | [[Corridor-Cases]] |
 | ACC-01 | [[Customer-Accounts]] | policy | S077 S078 S079 S084 | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-08 | [[Delayed-Confirmation]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
