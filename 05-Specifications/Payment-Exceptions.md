@@ -23,7 +23,7 @@ This note covers three subjects that the other rules leave open. They are money 
 3. **Restricted customer.** The money names a payee, or for a return the original payer, whose account at this bank is under any other legal restriction, and point 2 does not apply. The item stays and compliance decides. Neither a request nor silence sends it back.
 4. **Asked back, with no match.** The sending bank authenticates a request for the money, or states that it was not meant for this bank. EXC-03 applies.
 5. **Both a match and a request.** The item stays, however long it takes. Two operators ask the sending bank what it wants, and its next clear answer decides. They escalate when the holding period ends.
-6. **Anything else.** This includes no answer, an answer that explains another amount and one that contradicts an earlier one. Ask again if an answer is unclear. When the holding period has ended, two operators decide whether to return the item. This does not apply to money that arrived as a return, which goes back only when it is asked back. Otherwise two banks could send the same money back and forth. The holding period is a setting that the owner has not chosen. The suggestion is ten business days after the booking day. While it is not set, nothing goes back under this point.
+6. **Anything else.** This includes no answer, an answer that explains another amount and one that contradicts an earlier one. Ask again if an answer is unclear. When the holding period has ended, two operators decide whether to return the item. This does not apply to money that arrived as a return, which goes back only when it is asked back. Otherwise two banks could send the same money back and forth. The holding period is ten business days after the booking day, as the owner chose. No source sets it.
 
 A bank in Morocco returns nothing before MAD-06 and MAD-09 allow it. If the period in MAD-15 ends first, the item stays and is escalated.
 
@@ -47,7 +47,7 @@ An item with no decision stays listed with its owner, age and last answer. At th
 
 1. If the original is unknown or was rejected, refuse with the reason that applies.
 2. If the payment has settled but the payee has not been credited, finish the original under its own rules first. The answer period keeps running.
-3. Ask the payee on the day of receipt. This lab always seeks the payee's agreement, also where the law or the contract would allow a debit without it. The payee can agree until the end of day 14, so that the bank can still answer in time.
+3. Ask the payee on the day of receipt. The payee's agreement is always needed, also where the law or the contract would allow a debit without it. The owner chose this. The payee can agree until the end of day 14, so that the bank can still answer in time.
 4. Once the payee has agreed and has enough spendable money, debit the payee once for the full amount and open a payable, in one step. If the money is not there yet, look again until the end of day 14.
 5. Without that debit, refuse on day 15 with a true and permitted reason. If the payee refuses, do so at once.
 6. If the payee account is restricted, or its holder has died or lost control, it is not debited without the decision that its own rule requires. Without it, step 5 applies. The refusal does not disclose the restriction, death or insolvency. If no permitted reason is both true and safe to give, the assigned operator settles the wording with the other bank. If that is not done by day 15, the operator tells that bank over the agreed contact channel that the answer is negative. On a joint account the agreement must come from everyone whose signature the account needs.
@@ -94,12 +94,9 @@ An objection to later orders of the other holder is a separate request under **O
 3. If the denied order has not been sent, end it in the same durable step that would send it, and lift its hold once. This closes the case. If no signer has denied it and the bank only has signs of misuse, CFG-06 stops it until the signer or REVIEW has answered.
 4. If it was sent, trace the original. Never send it again and never reverse a settlement.
 
-**Decision at BE and FR.** The payment counts as lacking consent from the time of the denial. **Orders without valid consent** then gives the deadline for the refund and the treatment of a report after 13 months. For a report in time the bank may hold the refund back only on one of these facts:
+**Decision at BE and FR.** The payment counts as lacking consent from the time of the denial. **Orders without valid consent** then gives the deadline for the refund and the treatment of a report after 13 months. For a report in time the bank may hold the refund back only on reasonable grounds to suspect fraud by the customer, with proof that they reached the FPS Economy in Belgium or the Banque de France in France before the deadline.
 
-- Reasonable grounds to suspect fraud by the customer, with proof that they reached the FPS Economy in Belgium or the Banque de France in France before the deadline.
-- As a proposal of this lab and not a ground named in the law, evidence beyond the login record that the customer agreed. Two operators record it before the deadline. It comes first, because the other paragraph applies only to a payment that lacked consent.
-
-Suspected gross negligence, a slow report within the 13 months, a running recall or a missing answer from another bank is no reason to wait. As a local choice, whether the customer reported too slowly is examined after the refund. A delay on purpose or by gross negligence counts as a broken duty in the table below. Any other delay leads to no debit. While the refund is held back the payment follows its own rules. The bank tells the customer why, unless the law forbids that, and how to complain. REVIEW keeps the case with a named owner and a recorded date for the next check, and the bank refunds at once when the fact no longer holds. A French refund that is late is escalated, because the law adds interest that this lab does not calculate.
+Evidence that the customer did order the payment does not stop the refund. The owner chose this, because the law names no such ground. The evidence counts afterwards, see **After the refund**. Suspected gross negligence, a slow report within the 13 months, a running recall or a missing answer from another bank is no reason to wait. As a local choice, whether the customer reported too slowly is examined after the refund. A delay on purpose or by gross negligence counts as a broken duty in the table below. Any other delay leads to no debit. While the refund is held back the payment follows its own rules. The bank tells the customer why, unless the law forbids that, and how to complain. REVIEW keeps the case with a named owner and a recorded date for the next check, and the bank refunds at once when the fact no longer holds. A French refund that is late is escalated, because the law adds interest that this lab does not calculate.
 
 **Other costs at BE and FR.** The account must be as if the payment had never been made. Reverse any fee or interest that the payment caused, and give money that came back before the refund the value date of the debit. Belgian law also makes the bank pay other financial consequences, such as what it cost the customer to establish the damage. This lab has no fees or interest, so it records such a claim and escalates it.
 
@@ -124,13 +121,18 @@ Suspected gross negligence, a slow report within the 13 months, a running recall
 | Only FR. No personal security data were used, or the means of payment or its data were misused without the payer's knowledge, or it was counterfeited while the payer still had it | Nothing |
 | Lost or stolen means of payment, at BE also other misuse | At most €50 |
 
-## Choices left to the owner
+## Choices of the owner
 
-- How long unmatched money is held before a return may be decided. Suggested ten business days.
-- Whether to always ask the payee before giving an instant transfer back. Suggested yes, as for ordinary transfers.
-- Whether evidence that the customer agreed may stop a refund at the deadline in BE and FR. The law names only suspected fraud.
-- Whether a payment that the payee later makes of their own should count against the refund. Suggested no, so the customer can end up with both.
+On 29 December 2026 the owner chose the following. [[Decision-Log]] records it. The rules themselves are not approved.
+
+- Unmatched money is held for ten business days before a return may be decided.
+- The payee is always asked before an instant transfer is given back.
+- At BE and FR a refund is made at the legal deadline, even if the bank has evidence that the customer agreed.
+- REVIEW has ten business days to decide on a Moroccan report.
+- A payment that the payee later makes of their own does not count against the refund, so the customer can end up with both.
+
+One choice is still open:
+
 - Whether the silence of the person whose login was used leaves the order standing when another holder reports it, or when the only holder reports an order of an agent, and there are no signs of misuse. Suggested yes.
-- How long REVIEW has for a Moroccan report. Suggested ten business days.
 
 The new EU regulation will change the reporting period and the refund rules when it applies. Review EXC-07 to EXC-10 before that date.

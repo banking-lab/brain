@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-29 — Five choices for the payment exception rules
+
+The owner accepted the five suggestions for [[Payment-Exceptions]] by choosing “Use the five suggestions”. The choices are the owner's. The offer said that the 11 rules themselves stay unapproved drafts.
+
+- Unmatched money is held for ten business days before a return is considered.
+- The payee is always asked before an instant transfer is returned.
+- At BE and FR a refund is made at the legal deadline, even if the bank has evidence that the customer agreed. The law allows only suspected fraud as a reason to wait.
+- A bank in MA has ten business days to decide on a refund. The owner was told that circular 10/W/16 gives 40 working days to answer a complaint and sets no deadline for the refund.
+- A later voluntary repayment by the payee is not deducted from the refund.
+
+No source sets the first and the fourth number. This entry approves no text of EXC-01 to EXC-11, no legal conclusion, no run and no handoff to builders. Whether an order stands when the person whose login was used does not answer is still open.
+
 ## 2026-12-29 — Message rules approved
 
 The owner approved MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]] at the revision below. The choice offered was to approve the 13 rules as reviewed. The rules had passed the independent review recorded in the next entry. [[Message-Rules-Review]] lists the known limits the owner was pointed to.
