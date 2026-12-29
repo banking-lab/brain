@@ -35,7 +35,7 @@ The three life cycle reviewers each passed the whole set. Later points were then
 MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 ```
 
-`python3 -B scripts/research.py --ready MSG-09` prints the current revision. If it differs, this result no longer applies.
+`python3 -B scripts/research.py --ready MSG-09` prints the current revision. If it differs, this result no longer applies. The owner approved the set at this revision on the same day. [[Decision-Log]] holds that decision.
 
 ## Known limits
 
@@ -51,4 +51,4 @@ MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 - CFG-05 relies on the alert course in OPS-03, but its row in [[Coverage-Matrix]] does not list that dependency. MSG-09 includes both.
 - Some branches have text but no public case. Examples are an outage in which it is unproven whether an order was recorded, extra money with a repeated instruction and a repeated instant instruction.
 - Some registry links open older copies of the scheme documents. The message and code rules checked are the same in the copies reissued in September 2026.
-- Approving this set would approve no other rule that uses it. CFG-06, CFG-07 and the payment product rules remain drafts.
+- Approving this set approves no other rule that uses it. CFG-06, CFG-07 and the payment product rules remain drafts.
