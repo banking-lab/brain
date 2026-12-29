@@ -114,6 +114,18 @@ The three objections to G016 share one cause with those to G015. A rule named an
 
 **Not found.** No Belgian or Moroccan limit for small balances like the French one was found. Belgium has only the advance for a surviving partner. The text of the French order of 7 May 2015 could not be opened. S438 summarises it.
 
+### A spouse with the usufruct
+
+A deed or certificate can give rights that are not fractions of the same thing. The usufruct is the use of the estate for life. The bare owners receive full ownership when it ends.
+
+| Country | What the texts say | What stays open |
+|---|---|---|
+| BE | A spouse with descendants receives the usufruct of the whole estate (S406, Article 4.17). A usufructuary may dispose of consumables and returns their value or an equal quantity (Articles 3.148 and 3.159). The bare owner may suspend delivery until the goods are described, unless the usufructuary holds the estate by operation of law (Article 3.150). S454 says that banks often put the account in the survivor's name | Whether a bank may do so without the bare owners. The code does not name money or banks in these articles |
+| FR | The spouse may choose the usufruct of everything if all the children are common to both (S378, Article 757). A usufructuary may use money and returns as much at the end (Article 587), after an inventory (Article 600). S453 reports that a ruling of 2020 applied this to bank accounts | Whether a bank may pay the spouse alone |
+| MA | Not researched. ACC-18 already sends an estate with legatees to the judge | Rights of use over money |
+
+The simplest reading of both codes favours paying the spouse. No text or ruling found says that a bank must do so or is freed by it, so the draft waits for everyone named or a recorded decision.
+
 ## An order given after the holder's death
 
 Research of 29 December 2026. [[Account-Holder-Events]] now separates these cases under “Orders given after an event”. Refunding a dead holder's login first is a local choice.
@@ -147,6 +159,34 @@ The date of the order is not enough. Who gave it matters too. Five cases differ.
 
 **Moroccan safeguard.** The manager keeps running the business, and disposals stand under the control of the court officer, who reports to the judge (S250, Article 566). The judgment takes effect on its date (Articles 563 and 584). Debts from before it may not be paid, although the judge can allow the officer to pay some of them (Article 690, in the rules common to all three procedures). A payment against that ban can be annulled within three years (Article 691). Article 503 does not name safeguard among the events that close an account. Articles 588 to 593, which can give the officer the accounts, belong to reorganisation and were not found to extend to safeguard. The code does not say whether a transfer is an act of management or of disposal, or whether the officer must approve it first.
 
+## An order still pending when the bank ends the account
+
+Research of 29 December 2026. The rule on closure in [[Account-Holder-Events]] did not have to change. It now names this evidence and the contrary reading.
+
+| Country | What the texts say | What stays open |
+|---|---|---|
+| MA | A Bank Al-Maghrib circular sets minimum clauses for every account agreement (S442). A transfer can be cancelled until the debit. After that the money belongs to the payee and the bank carries the order out (model Article 38). A client who asked for closure keeps enough money for operations in progress during the liquidation, or the bank may refuse them (model Article 57). Debts from operations in progress on the closing day may be entered (model Article 58) or are entered (S250, Article 505), and are extinguished only as far as the balance covers them. Closure also ends standing instructions (model Article 56). The bank gives 60 days' notice (S442, directive 2/W/2022, Article 8) | “Operations in progress” is not defined. No text says what closure does to a transfer that is sent but not yet debited, and Article 57 does not say whether it applies when the bank ends the account |
+| FR | Five banks settle operations in progress after closure. Crédit Agricole, Banque Populaire and Crédit Mutuel ask the client to keep money for them (S443, S445, S450 and S345). Banque Populaire deducts them from the balance, and LCL may delay paying it until they are settled (S446). Société Générale settles them in a liquidation period but refuses what is presented after closure (S444) | None names a sent transfer, and the Société Générale notice does not say which of its two sentences covers one. No law or ruling was found |
+| BE | Crelan, Attijariwafa, ING, Argenta and Keytrade settle operations in progress or keep their terms in force until then (S390, S411, S384, S447 and S448). At the client's own request Argenta closes an account only after all orders are carried out, and stops transfers with a later execution date (Article II.1.8.1) | Argenta's article on closure by the bank does not repeat this. Belfius and ABN AMRO do not mention an ordinary transfer (S342, S449). No law or ruling was found |
+
+**What this suggests.** Completing a transfer that was sent before the end agrees with most of the terms read and with the Moroccan code. Holding the money for it agrees too. These are bank terms and one official model, not a ruling on that question. The nearest text is Argenta's, but it covers closure by the client. No bank describes the exact case, so there is no direct match.
+
+**The Moroccan model on other points.** The bank's accounting entries prove an operation until the client shows otherwise. Electronic records are sufficient proof, and the model does not say whether they can be rebutted (model Article 40). The client has 30 days from receipt to dispute a statement (model Article 43). After a death the bank takes what it is owed after the costs that rank first by law, and the heirs receive the rest (model Article 55). The model names death, incapacity, reorganisation and liquidation as closing the account, not safeguard. In a reorganisation the bank may ask the court's officer whether the agreement must continue. These are minimum clauses since 19 September 2019, with two years to adapt older agreements. Whether the 30 days bind heirs who never received a statement is open.
+
+**A Belgian bank that stops transfers after a death.** Once told, Argenta blocks the accounts of the client and the spouse, and carries out no transfer while they are blocked (S447, Article I.11.2). It does not say whether that includes a transfer already sent. This is a contrary reading for the row on a death before settlement.
+
+## All rules traced together
+
+On 29 December 2026 three throwaway models ran the rules of [[Account-Holder-Events]] and [[Joint-Account-Events]] with combined events. They are not kept in this vault, and no test bank was run. The events ran in groups, not all at once.
+
+- *One payment on a sole account.* Settlement or rejection, a partial return, an unverified report, its proof or disproof, a decision, shares for two heirs, a credit and a cost, for an order of the holder and for one with a dead holder's login. Each group held up to nine of these events in every order. In every order the account, the money paid out and the bank's exposure added up. The end result differed only by whether the payment was debited before or after the bank knew of the death, which is the difference the table intends.
+- *Shares.* Up to six events in every order, among requests, a new heir, a small balance payment, a repayment, money added by the bank, a credit, a cost and a contested amount. Free money plus net payments, less what the bank had added, always equalled the base. Results without a stop or a decision differed only when the small balance right was used before or after another change. A small balance payment after a share was left out, because the rule forbids it. Costs above the free money were left out too.
+- *Joint account.* B's sent order at BE, FR and MA with A's reported, proved or disproved death, an objection, a decision, a return, a credit and a decision that a Moroccan account continues. BE and FR gave one end result for each set of events. MA differed by whether the debit came before the report or objection, and by whether a credit came before the account closed.
+
+The trace found that a hold released before settlement could be paid to the heirs although the bank might still claim it. Reading each pair of rules beside the models showed four more: contested money under the small balance right, claimable money in the Belgian advance, a repayment after the bank had added the money, and an account that the bank ends around a death. An independent reviewer then reran the models and found that the first fix left out a payment to all heirs together, and that money added by the bank could stay on the account without an owner. The rules now answer all of these.
+
+**Not covered.** Loss of capacity and insolvency, the Moroccan safeguard, petitions, currency differences, an unproved agreement, orders by an agent, unsent orders, the 13 months, the usufruct, attachments and freezes, instant payments, more than three heirs and events on the same day. These were read by hand only.
+
 ## Not established
 
 - French and Moroccan consumer debt settlement and other procedures. The French and Moroccan safeguards were read only for who controls the assets.
@@ -158,4 +198,4 @@ The date of the order is not enough. Who gave it matters too. Five cases differ.
 - Whether later laws changed the cited Moroccan articles. The only later change found to the commercial code concerns cheques (S392), and S393 describes the insolvency book as unchanged. No change to the cited articles of the code of obligations was found. Neither check was exhaustive.
 - How an heir's right to a share fits with a bank account and undivided ownership at BE and FR, and which moment the articles on ignorance protect.
 - Joint accounts, which [[Joint-Account-Evidence]] covers. Matrimonial property, estates under foreign law and insolvency opened in another country. S398 was read only for its general rule.
-- A legal rule in Belgium or France on pending items when the bank ends the account. S390 and S411 are bank terms.
+- A legal rule or ruling in Belgium or France on pending items when the bank ends the account. Only bank terms were found.
