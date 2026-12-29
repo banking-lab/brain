@@ -6,16 +6,17 @@ import json
 import re
 
 if __package__:
-    from . import evidence_checks, history_checks
+    from . import book_checks, evidence_checks, history_checks
     from .review import case_rows
 else:
-    import evidence_checks, history_checks
+    import book_checks, evidence_checks, history_checks
     from review import case_rows
 
 
-ROOTS = {"MSG-09": "M", "ADP-07": "A", "DLT-13": "D", "DLT-08": "D", "DLT-10": "D", "REC-02": "I", "SCT-20": "O", "COR-06": "C", "MAD-10": "X"}
-LABEL = {"P": "Issuer", "M": "Messages", "A": "Adapters", "D": "Dispatch", "I": "Instant", "O": "Ordinary", "C": "Correspondent", "X": "Expanded corridor"}
-WIDTH = {"Proposition": 6, "Record": 5, "Race": 5, "Orders": 2, "Boundary": 7, "Witness": 4, "Causal": 6,
+ROOTS = {"BKS-04": "B", "MSG-09": "M", "ADP-07": "A", "DLT-13": "D", "DLT-08": "D", "DLT-10": "D", "REC-02": "I", "SCT-20": "O", "COR-06": "C", "MAD-10": "X"}
+LABEL = {"B": "Books", "P": "Issuer", "M": "Messages", "A": "Adapters", "D": "Dispatch", "I": "Instant", "O": "Ordinary", "C": "Correspondent", "X": "Expanded corridor"}
+WIDTH = {"Pair": 7, "Close": 5, "Ticket": 3, "Amount": 2, "Outstanding": 2, "Roster": 2,
+         "Contrast": 5, "Proposition": 6, "Record": 5, "Race": 5, "Orders": 2, "Boundary": 7, "Witness": 4, "Causal": 6,
          "Path": 6, "Sequence": 4, "Role": 3, "Gate": 4, "Branch": 4, "Oracle": 2,
          "Clock": 9, "Claim": 5, "Link": 6, "Fault": 8, "Trace": 6, "Entry": 8, "Probe": 9}
 MODEL = "Verification-Model"
@@ -39,7 +40,7 @@ def tables(notes):
             key = cells[0]
             if kind is None:
                 kind = key
-                public = {"Checks", "Probe", "Entry", "Trace", "Orders", "Witness", "Record"}
+                public = {"Close", "Roster", "Amount", "Checks", "Probe", "Entry", "Trace", "Orders", "Witness", "Record"}
                 if kind not in WIDTH.keys() | {"Checks"} or (kind in public) != (note == TRACES):
                     raise ValueError(f"{note}:{n} unexpected table {kind}")
                 continue
@@ -272,6 +273,7 @@ class Verification:
             self.record(group, "faults", boundary + "/" + key, [] if ok else ["boundary"])
         history_checks.assess(self)
         evidence_checks.check(self)
+        book_checks.assess(self)
         for group in sorted(self.active):
             ids = {r for g, r, *_ in d["Path"].values() if g == group}
             ids.update(r for g, r, *_ in d["Clock"].values() if g == group)
@@ -342,6 +344,8 @@ def load(audit):
 def scope_for(rule):
     if rule == "*":
         return set(LABEL)
+    if rule == "BKS-04":
+        return {"A", "B", "C", "I", "M", "O", "P", "X"}
     if rule == "ADP-07":
         return {"A", "M", "P"}
     if rule == "MSG-09":

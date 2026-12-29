@@ -31,7 +31,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-01 | [[Customer-Accounts]] | policy | S077 S078 S079 S084 | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
-| ACC-04 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Business-Specifications]] |
+| ACC-04 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Book-Cases]] |
 | ACC-05 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-06 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-07 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
@@ -178,3 +178,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | MAD-13 | [[Moroccan-Exchange-Controls]] | external | S066 | - | [[Corridor-Cases]] |
 | MAD-14 | [[Moroccan-Exchange-Controls]] | external | S270 | - | [[Corridor-Cases]] |
 | MAD-15 | [[Moroccan-Exchange-Controls]] | external | S066 | - | [[Corridor-Cases]] |
+| BKS-01 | [[Book-Controls]] | policy | S314 S325 | ACC-02 ACC-04 ACC-05 ACC-06 CLR-04 CLR-06 OPS-09 | [[Book-Cases]] |
+| BKS-02 | [[Book-Controls]] | policy | S323 S324 | BKS-01 ADP-07 COR-06 | [[Book-Cases]] |
+| BKS-03 | [[Book-Controls]] | policy | S323 S325 | BKS-01 FX-02 FX-03 FX-04 FX-05 | [[Book-Cases]] |
+| BKS-04 | [[Book-Controls]] | policy | S326 | BKS-02 BKS-03 REC-02 SCT-20 MAD-10 | [[Book-Cases]] |

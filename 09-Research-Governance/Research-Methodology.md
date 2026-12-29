@@ -1,6 +1,6 @@
 # Research methodology
 
-Use [[Message-Audit]] for evidence scope, issuer authority, release transitions and the updated verification record.
+Use [[Book-Review]] for financial boundaries and preservation of counterexamples. Use [[Message-Audit]] for evidence scope, issuer authority, release transitions and the updated verification record.
 
 Before drafting, obtain an independent reading of primary evidence without showing the proposed model. Preserve the counterexamples and compare them against the draft using [[Specification-Verification]]. Test changes against prior cases before updating any review fingerprint.
 

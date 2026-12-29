@@ -42,6 +42,22 @@ def check(v):
         v.record(group, "evidence", name, [] if actual == expected else ["authority"])
         if actual == expected == "supports":
             seen.add(key)
+    for name, (key, wrong, missing, window) in v.data["Contrast"].items():
+        path, start, stop, _, conditions = scopes[key]
+        group = v.data["Path"][path][0]
+        actual = records.get(name)
+        valid = False
+        if actual and actual[0] == key:
+            _, anchor, facts, outcome = actual
+            required, observed = fields(conditions), fields(facts)
+            conflicts = {k for k, value in observed.items() if value not in ("?", required[k])}
+            unknown = {k for k, value in observed.items() if value == "?"}
+            interval = ("unknown" if anchor == "?" else "before" if anchor < start else
+                        "after" if stop != "-" and anchor >= stop else "in")
+            valid = (outcome != "supports" and interval == window
+                     and conflicts == set(wrong.split()) - {"-"}
+                     and unknown == set(missing.split()) - {"-"})
+        v.record(group, "contrasts", name, [] if valid else ["lost-counterexample"])
     if seen != scopes.keys():
         for key in scopes.keys() - seen:
             group = v.data["Path"][scopes[key][0]][0]
