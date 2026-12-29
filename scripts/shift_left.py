@@ -281,11 +281,14 @@ def main():
     sub.add_argument("prefixes", nargs="+")
     sub = cmd.add_parser("changes", help="what changed since the recorded challenge of a gap")
     sub.add_argument("gap")
+    sub = cmd.add_parser("update", help="what a branch took in from main since its reviewed commit")
+    sub.add_argument("reviewed")
     args = parser.parse_args()
-    if args.command in ("ids", "changes"):
+    if args.command in ("ids", "changes", "update"):
         import parallel
         current = (parallel.report_ids(ROOT, args.prefixes) if args.command == "ids"
-                   else parallel.report_changes(ROOT, args.gap))
+                   else parallel.report_changes(ROOT, args.gap) if args.command == "changes"
+                   else parallel.report_update(ROOT, args.reviewed))
         if not current:
             raise SystemExit(2)
         return

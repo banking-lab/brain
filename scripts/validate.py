@@ -1,10 +1,12 @@
 """Run vault checks on the staged snapshot, including partially staged changes."""
+import hashlib
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+from datetime import date
 
 SECRET = re.compile(
     rb"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|(?:AKIA|ASIA)[A-Z0-9]{16}|"
@@ -27,7 +29,22 @@ def scan_history(head):
             sys.exit(f"Possible credential in outgoing Git object {oid.decode()}")
 
 
+def memory():
+    """Name this snapshot, day and checker. The hosted run never reads the remembered name.
+
+    A pass is reused by the commit, push and merge of the same files. The day matters because sources expire.
+    This file runs from the working tree, so an unstaged edit to it is part of the name."""
+    path = Path(subprocess.check_output(["git", "rev-parse", "--git-path", "validated"], text=True).strip())
+    tree = subprocess.check_output(["git", "write-tree"], text=True).strip()
+    checker = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    return path, f"{tree} {date.today()} {sys.version.split()[0]} {checker}\n".encode()
+
+
 def validate():
+    remembered, name = memory()
+    if "CI" not in os.environ and remembered.is_file() and remembered.read_bytes() == name:
+        print("The same snapshot passed these checks earlier today. Nothing was run again.")
+        return
     with tempfile.TemporaryDirectory() as directory:
         subprocess.run(["git", "checkout-index", "--all", "--prefix", directory + "/"], check=True)
         for path in Path(directory).rglob("*"):
@@ -44,6 +61,10 @@ def validate():
             if result.returncode:
                 sys.stderr.buffer.write(result.stdout)
                 sys.exit(result.returncode)
+        # Files marked with git add -N were checked but are in no tree. Neither the index nor the day may move meanwhile.
+        planned = subprocess.check_output(["git", "diff", "--name-only", "--diff-filter=A"])
+        if not planned and memory()[1] == name:
+            remembered.write_bytes(name)
         print("Snapshot passed credential patterns, vault, research, handoff and unit checks.")
 
 
