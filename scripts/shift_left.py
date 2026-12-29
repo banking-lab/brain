@@ -246,6 +246,10 @@ def check_handoff(root):
     others = {t["id"] for t in tasks} - {lead[1]}
     if any(re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", lines[0]) for i in others):
         raise ValueError("START.md Next task must name one queue ID. Leave the order to the queue.")
+    stray = set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", lines[0])) - {lead[1]}
+    stray = {s for s in stray if not (root / ".agents/skills" / s).is_dir()}
+    if stray:
+        raise ValueError("START.md Next task names something not in the queue: " + ", ".join(sorted(stray)))
     # Only prefixes in use, so standards such as SHA-256 are not mistaken for rules.
     prefixes = {re.match("[A-Z]+", r)[0] for r in rules}
     unknown = {r for r in re.findall(r"\b" + research.RULE + r"\b", text)

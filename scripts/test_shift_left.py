@@ -93,7 +93,7 @@ class ImpactTests(TestCase):
             self.assertLessEqual(direct, set(row["impact"]), rid)
 
     def test_cited_sources_never_look_unused(self):
-        self.assertIn("G002", self.data["S091"]["open_gaps"])
+        self.assertIn("G002", self.data["S091"]["open_gaps"]["evidence_records"])
         self.assertIn("Ordinary-Liability", self.data["S186"]["named_or_cited_in"])
 
     def test_named_notes_match_the_files(self):
@@ -113,7 +113,7 @@ class ImpactTests(TestCase):
         self.assertIn("Knowledge-Gaps", self.data["ACC-01"]["governance_notes"])
         for sid in self.audit.sources:
             row = self.data[sid]
-            if not any(row[n] for n in ("impact", "named_or_cited_in", "governance_notes", "open_gaps")):
+            if not any([*row["open_gaps"].values(), row["impact"], row["named_or_cited_in"], row["governance_notes"]]):
                 for folder in (sl.GOV, "07-Decisions"):
                     for path in (sl.ROOT / folder).glob("*.md"):
                         if path.stem not in research.INDEXES:
@@ -122,9 +122,9 @@ class ImpactTests(TestCase):
     def test_open_gaps_and_flags(self):
         table = (sl.ROOT / sl.GOV / "Knowledge-Gaps.md").read_text(encoding="utf-8")
         for gap, rules in re.findall(r"^\| (G\d+) \| ([^|]+) \|", table, re.M):
-            self.assertIn(gap, self.data[gap]["open_gaps"])
+            self.assertEqual(self.data[gap]["open_gaps"]["direct"], [gap])
             for rid in rules.split():
-                self.assertIn(gap, self.data[rid]["open_gaps"])
+                self.assertIn(gap, self.data[rid]["open_gaps"]["direct"])
                 self.assertIn(gap, self.data[rid]["direct_flags"][rid])
         # Independent of the audit's maps: a source shows every gap on a rule it directly supports.
         gaps = {rid: {g for g, rules in re.findall(r"^\| (G\d+) \| ([^|]+) \|", table, re.M) if rid in rules.split()}
@@ -134,18 +134,52 @@ class ImpactTests(TestCase):
             cells = [c.strip() for c in line.strip("|").split("|")]
             if cells[0] in gaps:
                 for sid in re.findall(r"S\d+", cells[3]):
-                    self.assertLessEqual(gaps[cells[0]], set(self.data[sid]["open_gaps"]), (sid, cells[0]))
-            if cells[0] in gaps:
-                for sid in re.findall(r"S\d+", cells[3]):
-                    self.assertLessEqual(set(self.data[cells[0]]["open_gaps"]), set(self.data[sid]["open_gaps"]))
-        # A gap reached only through prerequisites also counts, for a rule and for its sources.
-        self.assertIn("G002", self.data["S326"]["open_gaps"])
-        self.assertEqual(gaps["BKS-04"], set())
-        self.assertIn("G002", self.data["BKS-04"]["open_gaps"])
-        self.assertEqual(self.data["CFG-01"]["open_gaps"], [])
+                    self.assertLessEqual(gaps[cells[0]], set(self.data[sid]["open_gaps"]["direct"]), (sid, cells[0]))
+                    near = self.data[cells[0]]["open_gaps"]
+                    far = self.data[sid]["open_gaps"]
+                    self.assertLessEqual({*near["direct"], *near["only_via_prerequisites"]},
+                                         {*far["direct"], *far["only_via_prerequisites"]}, (sid, cells[0]))
+        # Gaps reached only through prerequisites stay separate and name the rule that carries them.
+        self.assertNotIn("G002", gaps["BKS-04"])
+        for key in ("BKS-04", "S326"):
+            self.assertNotIn("G002", self.data[key]["open_gaps"]["direct"])
+            self.assertIn("INS-07", self.data[key]["open_gaps"]["only_via_prerequisites"]["G002"])
+        self.assertFalse(any(self.data["CFG-01"]["open_gaps"].values()))
+        for row in self.data.values():
+            for gap, rules in row["open_gaps"]["only_via_prerequisites"].items():
+                self.assertTrue(rules and all(gap in gaps[r] for r in rules))
+                self.assertNotIn(gap, row["open_gaps"]["direct"])
+        # A gap that is both direct and reached through a prerequisite is listed once, so the label must say so.
+        with redirect_stdout(StringIO()) as out:
+            research.main(["--impact", "BKS-04"])
+        self.assertIn("Further open gaps, only through prerequisites:", out.getvalue())
+
+    def test_survey_background_is_not_evidence(self):
+        table = (sl.ROOT / sl.GOV / "Evidence-Search.md").read_text(encoding="utf-8")
+        rows = re.findall(r"^\| E\d+ \| (G\d+) \| [^|]+ \| [^|]+ \| (S\d+) \|", table, re.M)
+        self.assertTrue(rows)
+        for sid in self.audit.sources:
+            links = self.data[sid]["open_gaps"]
+            self.assertEqual(set(links["evidence_records"]), {g for g, s in rows if s == sid and g in self.audit.gaps}, sid)
+            self.assertFalse(set(links["evidence_records"]) & set(links["survey_background"]))
+        # A source cited only in a surveyed note is labelled background.
+        self.assertTrue(any(self.data[s]["open_gaps"]["survey_background"] for s in self.audit.sources))
+
+    def test_scanned_sources_are_questioned_by_rule(self):
+        # The rule has an authority case, so wording and case prompts stay silent. The source form does not.
+        for args in (["--review", "MAD-06"], ["--impact", "S251"]):
+            with redirect_stdout(StringIO()) as out:
+                research.main(args)
+            self.assertRegex(out.getvalue(), r"Page image check:.*S251 \(amending scan\)")
+        self.assertRegex(out.getvalue(), "struck-through")
+        with redirect_stdout(StringIO()) as out:
+            research.main(["--impact", "S326"])
+        self.assertIn("PDF links with no recorded form: S326", out.getvalue())
+
+    def test_direct_flags_are_printed(self):
         with redirect_stdout(StringIO()) as out:
             research.main(["--impact", "INS-07"])
-        self.assertRegex(out.getvalue(), r"Open gaps .*\bG002\b.*\nDirect flags INS-07: .*\bG002\b")
+        self.assertRegex(out.getvalue(), r"Open gaps, direct: .*\bG002\b(.*\n)*Direct flags INS-07: .*\bG002\b")
 
     def test_commands_show_the_same_relations(self):
         # Pick any rule with unlinked neighbours, so adding a real dependency does not break this.
@@ -414,6 +448,8 @@ class QueueTests(TemporaryCase):
         self.handoff("- **Next task** — `first` for R1", queued)
         self.handoff("- **Next task** — `other`, already started", active, queued)
         self.handoff("- **Next task** — none eligible", self.first)
+        self.write(".agents/skills/shift-left/SKILL.md", "x")
+        self.handoff("- **Next task** — `first`, using `shift-left`", queued)
         self.handoff("- **Next task** — `first`, starting from `main`. Uses SHA-256, ISO-20022, PR-15, "
                      "R2026 and CT-01. Run `python3 -B scripts/shift_left.py next`", queued)
         for line, *listed in [("- **Next task** — repeat the finished audit", queued),
@@ -425,6 +461,7 @@ class QueueTests(TemporaryCase):
                            ("- **Next task** — `first`. Finished. Do `second` instead", queued,
                             dict(queued, id="second", after=["first"])),
                            ("- **Next task** — none eligible", queued),
+                           ("- **Next task** — `first`. Finished. Do `not-in-queue` instead", queued),
                            ("- **Next task** — `first`", dict(queued, rule="ZZ-99")),
                            ("- **Next task** — `first`", dict(queued, state="odd"))]:
             with self.subTest(line), self.assertRaises(ValueError):
