@@ -182,13 +182,18 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BKS-02 | [[Book-Controls]] | policy | S323 S324 | BKS-01 ADP-07 COR-06 | [[Book-Cases]] |
 | BKS-03 | [[Book-Controls]] | policy | S323 S325 | BKS-01 FX-02 FX-03 FX-04 FX-05 | [[Book-Cases]] |
 | BKS-04 | [[Book-Controls]] | policy | S326 | BKS-02 BKS-03 REC-02 SCT-20 MAD-10 BKS-05 | [[Book-Cases]] |
-| ACC-08 | [[Account-Lifecycle]] | policy | S077 S332 S334 S335 S253 S341 S342 S336 S344 | CFG-05 | [[Lifecycle-Cases]] |
-| ACC-09 | [[Account-Lifecycle]] | policy | S332 S334 S253 S338 S340 S341 | ACC-08 ACC-10 | [[Lifecycle-Cases]] |
-| ACC-10 | [[Account-Lifecycle]] | policy | S051 S332 S334 S337 S253 S338 S340 S341 S343 | ACC-08 ACC-11 | [[Lifecycle-Cases]] |
+| ACC-08 | [[Account-Lifecycle]] | policy | S077 S332 S334 S335 S253 S341 S342 S336 S344 S346 S348 S350 S250 S337 S377 S400 S401 S402 S403 S404 | CFG-05 | [[Lifecycle-Cases]] |
+| ACC-09 | [[Account-Lifecycle]] | policy | S332 S334 S253 S338 S340 S341 S346 S350 | ACC-08 ACC-10 | [[Lifecycle-Cases]] |
+| ACC-10 | [[Account-Lifecycle]] | policy | S051 S332 S334 S337 S253 S338 S340 S341 S343 S346 S348 S349 S350 S351 S377 S400 S401 S403 S404 | ACC-08 ACC-11 | [[Lifecycle-Cases]] |
 | ACC-11 | [[Account-Lifecycle]] | policy | S176 S332 S250 | ACC-08 | [[Lifecycle-Cases]] |
-| ACC-12 | [[Account-Lifecycle]] | policy | S176 S332 S333 S335 S253 S051 S334 S336 S339 S340 | ACC-08 ACC-11 | [[Lifecycle-Cases]] |
+| ACC-12 | [[Account-Lifecycle]] | policy | S176 S332 S333 S335 S253 S051 S334 S336 S339 S340 S346 S347 S350 S352 | ACC-08 ACC-11 | [[Lifecycle-Cases]] |
 | ACC-13 | [[Account-Lifecycle]] | policy | S077 S250 S340 | ACC-02 ACC-10 ACC-11 | [[Lifecycle-Cases]] |
-| ACC-14 | [[Account-Lifecycle]] | policy | S334 | ACC-08 ACC-11 REC-07 CFG-07 | [[Lifecycle-Cases]] |
+| ACC-14 | [[Account-Lifecycle]] | policy | S332 S334 S349 | ACC-08 ACC-11 REC-07 CFG-07 | [[Lifecycle-Cases]] |
+| ACC-15 | [[Account-Holder-Events]] | policy | S250 S337 S371 S377 S386 | ACC-08 | [[Holder-Event-Cases]] |
+| ACC-16 | [[Account-Holder-Events]] | policy | S370 S371 S372 S374 S376 S377 S378 S380 S384 S385 S390 S396 | ACC-15 ACC-09 | [[Holder-Event-Cases]] |
+| ACC-17 | [[Account-Holder-Events]] | policy | S250 S335 S337 S370 S371 S372 S374 S375 S377 S378 S379 S380 S382 S383 S386 S387 S388 S389 S390 S391 S396 S397 | ACC-15 ACC-10 ACC-18 INS-08 SCT-18 | [[Holder-Event-Cases]] |
+| ACC-18 | [[Account-Holder-Events]] | policy | S176 S250 S333 S335 S345 S371 S373 S376 S377 S378 S379 S380 S381 S386 S387 S397 | ACC-15 ACC-07 ACC-11 INS-07 INS-12 SCT-06 | [[Holder-Event-Cases]] |
+| ACC-19 | [[Account-Holder-Events]] | policy | S250 S335 S345 S371 S381 S390 | ACC-15 ACC-13 | [[Holder-Event-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
 | BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |

@@ -9,6 +9,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Configuration]] | CFG | Membership, account currencies, service permissions and configuration changes |
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with [[Lifecycle-Cases]] |
+| [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Payment-Rules]] | R, ENT, LIM, VOP | Eligibility, verification, refusal priority and limit consumption |
 | [[Operational-Evidence]] | OPS | Logging, monitoring, tracing, audit, privacy and independent proof |
 | [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]] |

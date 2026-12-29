@@ -14,7 +14,7 @@ Local ledger proposal for each bank. Only an authorized account holder can initi
 | ACC-06 | Authoritative success with outstanding hold | Replace the hold with the final debit in one local transaction. If the account was restricted after sending follow ACC-10. After timeout restoration follow [[Instant-Transfers]] instead. |
 | ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. A freeze that still permits crediting follows ACC-12. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
 
-If an account is restricted or closed, or a person loses authority, while an order is outstanding, use [[Account-Lifecycle]].
+If an account is restricted or closed, or a person loses authority, while an order is outstanding, use [[Account-Lifecycle]]. If the holder dies, loses capacity or becomes insolvent, or the bank ends the account, [[Account-Holder-Events]] prevails over any conflicting rule.
 
 For ordinary transfers see [[Ordinary-Transfers]] for consumption at pre-send debit. No hold remains to convert on settlement.
 
