@@ -63,4 +63,6 @@ Both rulebooks define a banking business day as a T2 day. A national bank holida
 
 The terms and the ruling point in different directions. A builder must not copy the EU deadline into Morocco as law, nor treat a login record as final proof.
 
+**Two holders.** The texts speak of the payer and do not say what a bank must do when one holder reports an order that carries the login of another holder or of an agent. S077 Article 72 says that a recorded login is not necessarily proof that the payer agreed. That supports looking for signs of misuse within the refund deadline. No text or ruling was searched for that says whether the silence of the other holder is enough to keep the payment.
+
 **Not found.** No ruling was found that says what a Belgian or French bank must do by the next business day if it believes that the customer did order the payment. S190 leaves that open. The search covered the texts above, the press release and judgment of S190, and four web searches on Moroccan law and terms in French and Arabic.
