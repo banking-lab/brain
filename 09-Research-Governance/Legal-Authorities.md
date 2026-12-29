@@ -116,7 +116,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E411 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 2005, 2008 and 2009. The official Justel page was not used |
 | E412 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 1156, 2005, 2008 and 2009. Légifrance refused access on earlier attempts |
 | E414 | G016 | MA | official | unconfirmed | 2019 consolidation | S250 | Articles 509, 510, 519, 560 to 574, 584, 690 and 691. Complete list of later changes not confirmed |
-| E415 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Articles 417-1, 417-2, 794, 795, 798, 800, 806 and 807. No newer consolidation found |
+| E415 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Articles 417-1, 417-2, 794, 795, 798, 800 and 806 to 808. No newer consolidation found |
 | E416 | G016 | MA | reproduction | unconfirmed | 2012 rulings, further appeal not checked | S440 | Nos. 768 and 420 of 2012. Read on a private site |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
