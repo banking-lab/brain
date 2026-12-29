@@ -4,7 +4,7 @@
 
 ## Why this set
 
-Impact and readiness reports show no open gap in these nine rules or their prerequisites. They depend on no account, entitlement or reconciliation rule. In [[Coverage-Matrix]] 62 other rules depend on OPS-09, so an error here spreads widely.
+Impact and readiness reports show no open gap in these nine rules or their prerequisites. They depend on no account, entitlement or reconciliation rule. At review time 62 other rules in [[Coverage-Matrix]] depended on OPS-09, so an error here spreads widely.
 
 ## Method
 

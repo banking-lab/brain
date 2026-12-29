@@ -454,6 +454,13 @@ Use [[Book-Review]]. Scope fixes owner, servicer, currency, cut and revision. Us
 | net-zero-open | B | BKS-04 | Book-Cases | Opposite €100 | only K2 with unchanged age |
 | roll-close | B | BKS-04 | Book-Cases | Correction arrives | Preserve earlier revision |
 | book-access | B | BKS-04 | Book-Cases | Revoke agent | Independent roster detects loss |
+| frozen-after-send | B | ACC-10 | Lifecycle-Cases | Asset freeze at 2 s, valid success | €50 contested |
+| closed-then-rejected | B | ACC-11 | Lifecycle-Cases | The payer closes, then clearing rejects | €50 named obligation once |
+| frozen-payable | B | ACC-10 | Lifecycle-Cases | already debited and queued unfunded | with €50 payable |
+| frozen-payee | B | ACC-12 | Lifecycle-Cases | Instant €50 from BE to a frozen FR payee | holds €50 exposure |
+| closed-frozen | B | ACC-13 | Lifecycle-Cases | gives one month's notice | stay frozen after closure |
+| lost-signatory | B | CFG-06 | Lifecycle-Cases | A signatory validly authorises | order continues once |
+| restricted-roster | B | BKS-05 | Book-Cases | €50 contested after an asset freeze | Independent roster finds the missing item |
 
 | Claim | Path | Source | Locator | Assertion |
 |---|---|---|---|---|
