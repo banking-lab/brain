@@ -252,9 +252,13 @@ class VerifiedRuleTests(TestCase):
                 self.assertEqual(approvals.unrelated(old, new, "MSG-09"), expected)
                 with patch.dict(new.verification.pins, P="changed"):
                     self.assertEqual(approvals.unrelated(old, new, "MSG-09"), [])
-        with patch.object(approvals, "load", side_effect=[new, old]), \
-                patch.object(approvals, "read_log", return_value=f"- Owner approved MSG-09 {old.attested('MSG-09')}\n"), \
-                patch.dict(new.verification.baseline, bindings=dict(new.verification.baseline["bindings"], B="changed")):
-            (text,) = approvals.warnings(root, "base", "tree")
-        self.assertIn("Only the recorded state of other checks moved it (Books)", text)
-        self.assertIn("still no longer counts", text)
+        approved = f"- Owner approved MSG-09 {old.attested('MSG-09')}\n"
+        bindings = dict(old.verification.baseline["bindings"], B="changed")
+        # A line that was stale before, or names a wrong revision, covers another text.
+        for line, covered in ((approved, True), ("- Owner approved MSG-09 " + "a" * 64 + "\n", False)):
+            with self.subTest(covered=covered), patch.object(approvals, "load", side_effect=[new, old]), \
+                    patch.object(approvals, "read_log", return_value=line), \
+                    patch.dict(new.verification.baseline, bindings=bindings):
+                (text,) = approvals.warnings(root, "base", "tree")
+                self.assertEqual("Only the recorded state of other checks moved it (Books)" in text, covered)
+                self.assertEqual("but the owner approval no longer counts" in text, covered)

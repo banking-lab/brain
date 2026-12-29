@@ -125,9 +125,10 @@ def warnings(root, base, tree):
                 advice = f" {again[0].upper()}{again[1:]}, or mark the line withdrawn."
             if was and was != current:
                 text += " Changed here: " + "; ".join(causes(old, now, rule)) + "."
-                if others := unrelated(old, now, rule):
+                # Measured from the text that the line covers, never from one that was already stale.
+                if was in revisions and (others := unrelated(old, now, rule)):
                     text += (f" Only the recorded state of other checks moved it ({', '.join(others)}). The rules and "
-                             f"checks of {rule} are unchanged, but the line still no longer counts.")
+                             f"checks of {rule} are unchanged, but the {name} no longer counts.")
         except (ValueError, KeyError, OSError) as error:
             text += f" The cause is unknown because the earlier files cannot be read ({error})."
         result.append(text + advice)
