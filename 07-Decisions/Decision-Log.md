@@ -1,12 +1,20 @@
 # Decision log
 
+## 2026-12-29 — Message rules approved
+
+The owner approved MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]] at the revision below. The choice offered was to approve the 13 rules as reviewed. The rules had passed the independent review recorded in the next entry. [[Message-Rules-Review]] lists the known limits the owner was pointed to.
+
+- Owner approved MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
+
+The approval covers MSG-09 and its prerequisites at that revision only. The nine operational evidence rules among them were already approved below. It approves no other rule that depends on these 13, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval.
+
 ## 2026-12-29 — Independent review of the message rules
 
 This entry records a review, not an owner decision. Five agent reviewers who proposed no wording examined MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]]. Four followed each order, message, request and sum of money from start to finish, the last without having seen an earlier version. One compared the external claims with the scheme documents. The last readings found nothing that must be fixed first. [[Message-Rules-Review]] owns the findings, the readings behind the final text and the known limits. Nothing was executed.
 
 - Independent review passed MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 
-The line covers MSG-09 and its prerequisites at that revision only. The owner has not approved these 13 rules. The approval of OPS-01 to OPS-09 below is unchanged. No builder release follows.
+The line covers MSG-09 and its prerequisites at that revision only. When this review was recorded the owner had not approved these 13 rules. The entry above holds the later approval. The approval of OPS-01 to OPS-09 below is unchanged. No builder release follows.
 
 ## 2026-12-29 — Operational evidence rules approved
 
