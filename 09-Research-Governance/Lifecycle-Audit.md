@@ -115,6 +115,20 @@ The two missing proofs were added to ACC-08 and to the paragraph on proof. Both 
 
 Two blind readers in a later harness test found a case the check had missed. A returned payment was credited in full although the customer had never been debited, so €200 became €250. ACC-18 already prevented this after a holder event. ACC-11 now does the same through the paragraph on returned payments in [[Account-Lifecycle]].
 
+## Fourth independent challenge of G015
+
+A fourth agent found the earlier points answered and objected to five defects in the rules. All five held.
+
+| Objection | Source | Change |
+|---|---|---|
+| A later credit was contested although a capped attachment was already covered | S334 L211-2 and L523-1 | Every restriction with an amount contests only the missing part |
+| Nothing said how two amounts add up | S334 L211-2, S355, S346 Article 32 | Amounts are added up to the balance until a ranking decision, a local choice |
+| Paying the creditor never lowered the restriction | S334 R. 211‑7 | Each payment lowers it, and full payment with a receipt ends it |
+| Ordinary cases began with a hold after sending, which SCT-03 excludes | SCT-03 | The cases now use instant or international payments, and ordinary runs start already debited |
+| The Belgian computation step was missing | S337 Article 1411quater | Cited. Freeing a later coded credit rests on a reviewer's computation, a local choice |
+
+The table above asked one question at a time and always with one restriction. It missed states that need two rules together, and it did not check that a case can start where it says it starts.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
