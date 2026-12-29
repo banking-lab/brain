@@ -179,7 +179,11 @@ class ImpactTests(TestCase):
     def test_direct_flags_are_printed(self):
         with redirect_stdout(StringIO()) as out:
             research.main(["--impact", "INS-07"])
-        self.assertRegex(out.getvalue(), r"Open gaps, direct: .*\bG002\b(.*\n)*Direct flags INS-07: .*\bG002\b")
+        self.assertRegex(out.getvalue(), r"Open gaps on this rule: .*\bG002\b(.*\n)*Direct flags INS-07: .*\bG002\b")
+        with redirect_stdout(StringIO()) as out:
+            research.main(["--impact", "S039"])
+        self.assertIn("Open gaps on rules this source supports:", out.getvalue())
+        self.assertNotIn("Open gaps on this rule:", out.getvalue())
 
     def test_commands_show_the_same_relations(self):
         # Pick any rule with unlinked neighbours, so adding a real dependency does not break this.
