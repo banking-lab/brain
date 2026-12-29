@@ -71,7 +71,7 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M079 | G017 | K034 | E346 | French business accounts, Crédit Mutuel | different | unclear | documented | The survivor goes on under one signature and answers to the heirs. A sent order is not singled out |
 | M080 | G017 | K034 | E348 | Belgian accounts, Crelan | different | unclear | documented | No blame for a co-holder's orders before notice, then a block. An order pending at notice is not described |
 | M081 | G017 | K034 | E349 | Belgian accounts, bankB | different | unclear | documented | No blame for a co-holder's orders carried out before notice, then a block |
-| M082 | G017 | K034 | E350 | Belgian accounts, Beobank | different | unclear | silent | Blocks the account on knowledge of the death, and later acts need the heirs |
+| M082 | G017 | K034 | E350 | Belgian accounts, Beobank | different | unclear | documented | No liability for a co-holder's operations after a death without timely notice. Blocks the account on knowledge of the death, and later acts need the heirs |
 | M083 | G017 | K034 | E340 | Dutch accounts, Rabobank | different | unclear | documented | Heirs act together. Orders given before joint signing starts may be carried out if they can no longer be prevented |
 | M084 | G016 | K033 | E361 | Belgian accounts, Attijariwafa bank Europe | different | unclear | documented | Operations in progress are settled after the relationship ends. A sent transfer is not singled out |
 | M085 | G016 | K030 | E361 | Belgian accounts, Attijariwafa bank Europe | different | unclear | silent | Accepts no blame for carrying out orders the holder gave before death. An order pending at notice is not described |
