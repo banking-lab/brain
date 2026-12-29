@@ -2,7 +2,7 @@
 
 Checked 29 December 2026. Question: what happens to an accepted, sent, debited or incoming payment when the account holder dies, loses capacity or becomes insolvent, or when the bank ends the account? Belgium, France and Morocco were read separately. An independent reader worked from the texts before any rule was written. See [[Account-Holder-Events]] for the proposals and [[Holder-Event-Cases]] for the public cases.
 
-No text or ruling read here expressly decides an order already sent to another bank but not yet debited to the customer. The closest rulings point in opposite directions in Belgium and France. Morocco has a general rule for operations in progress. One rule for all three countries would therefore be wrong.
+No text or ruling read here expressly decides an order already sent to another bank but not yet debited to the customer. The closest rulings point in opposite directions in Belgium and France. Morocco has a general rule for operations in progress. The texts do not support one legal answer for all three countries.
 
 ## Sources
 

@@ -79,6 +79,7 @@ class Audit:
         self.reverse = defaultdict(set)
         self.evidence = {}
         self.source_issues = {}
+        self.forms = {}
         self.governance = defaultdict(set)
         for folder in (self.gov, root / "07-Decisions"):
             for path in folder.glob("*.md"):
@@ -158,6 +159,13 @@ class Audit:
             if not re.fullmatch(r"S[0-9]{3,}", key) or len(link) != 1:
                 self.errors.append(f"{key} invalid source ID or URL")
                 continue
+            form = re.search(r"(?:^|[ .])Form: (scan|amending|scan amending|text)$", scope)
+            rest = scope[:form.start()] if form else scope
+            # One exact mark at the end. A second mark or a near miss would silently drop the reminder.
+            if re.search(r"\bforms?\s*[:;]|\b(?:forms?|from)\W*(?:scan|amending|text)", rest, re.I):
+                self.errors.append(f"{key} source form must end the scope once as Form: scan, amending, scan amending or text")
+            elif form:
+                self.forms[key] = set(form[1].split())
             url = link[0].split("#")[0]
             if url in registered:
                 self.errors.append(f"{key} duplicate URL")
@@ -300,6 +308,7 @@ class Audit:
         places += [((name, n), self.notes[name].splitlines()[n - 1])
                    for name in sorted({self.defs[r] for r in scope}) for n, _ in self.prose[name]]
         print_prompts(places)
+        self.print_forms(set().union(*(self.evidence[r] for r in scope)))
         return any(self.blocks[r] for r in scope)
 
     def check_gaps(self):
@@ -324,12 +333,20 @@ class Audit:
         siblings = {r for r in self.defs if self.defs[r] in {self.defs[s] for s in rules}}
         cased = set().union(*(self.shared[r] for r in rules))
         named = set(self.mentions[key])
-        gaps = {b for r in rules | needed for b in self.blocks[r]} & self.gaps.keys()
+        direct, sources = set(rules), set()
         if key in self.sources:
             named |= self.urls[URL.search(self.sources[key][0])[1].split("#")[0]]
-            gaps |= self.decisions.by_source.get(key, set())
-            supported = closure(self.reverse[key] & self.defs.keys(), self.dependencies)
-            gaps |= {b for r in supported for b in self.blocks[r]} & self.gaps.keys()
+            sources = self.decisions.by_source.get(key, set())
+            direct = self.reverse[key] & self.defs.keys()
+        near = {b for r in direct for b in self.blocks[r]} & self.gaps.keys()
+        if key in self.gaps:
+            near.add(key)
+        via = defaultdict(list)
+        for r in sorted(closure(direct, self.dependencies) - direct):
+            for gap in self.blocks[r] & self.gaps.keys() - near:
+                via[gap].append(r)
+        # Expansion surveys cite whole notes, so a source there is background, not evidence on the gap.
+        recorded = {gap for gap in sources if any(row[3] == key for row in self.decisions.records[gap].values())}
         return {"impact": sorted(affected),
                 "notes": sorted({self.defs[r] for r in affected}),
                 "direct_flags": {r: sorted(self.blocks[r]) for r in sorted(seeds) if self.blocks[r]},
@@ -339,7 +356,19 @@ class Audit:
                 "examples": sorted({self.matrix[r][-1][2:-2] for r in rules if self.matrix[r][-1] != "-"}),
                 "named_or_cited_in": sorted(named),
                 "governance_notes": sorted(self.governance[key]),
-                "open_gaps": sorted(gaps)}
+                "open_gaps": {"direct": sorted(near), "only_via_prerequisites": dict(sorted(via.items())),
+                              "evidence_records": sorted(recorded), "survey_background": sorted(sources - recorded)}}
+
+    def print_forms(self, sources):
+        """Ask by source form. The rule's wording cannot show that its source is a scan."""
+        marked = sorted(s for s in sources if self.forms.get(s, set()) & {"scan", "amending"})
+        unknown = sorted(s for s in sources if s not in self.forms
+                         and ".pdf" in URL.search(self.sources[s][0])[1].lower())
+        if marked:
+            print("Page image check:", ", ".join(f"{s} ({' '.join(sorted(self.forms[s]))})" for s in marked) +
+                  ". View enlarged pages for struck-through words before relying on the wording.")
+        if unknown:
+            print("PDF links with no recorded form:", ", ".join(unknown) + ". Check whether each is a scan or amending text.")
 
     def revision(self, rid):
         parts = []
@@ -507,7 +536,14 @@ def main(argv=None):
         links = audit.links(key)
         if verification and key in audit.sources:
             verification.impact(key)
-        print("Open gaps in linked research, its rules and their prerequisites:", ", ".join(links["open_gaps"]) or "none found")
+        gaps = links["open_gaps"]
+        print("Open gaps, direct:", ", ".join(gaps["direct"]) or "none found")
+        print("Further open gaps, only through prerequisites:", ", ".join(
+            f"{gap} via {' '.join(rules)}" for gap, rules in gaps["only_via_prerequisites"].items()) or "none found")
+        if key in audit.sources:
+            print("Open gaps with an Evidence-Search record of it:", ", ".join(gaps["evidence_records"]) or "none found")
+            print("Background in a survey for open gaps:", ", ".join(gaps["survey_background"]) or "none found")
+            audit.print_forms({key})
         for rid, flags in links["direct_flags"].items():
             print(f"Direct flags {rid}:", ", ".join(flags))
         print("Named or cited in domain notes:", ", ".join(links["named_or_cited_in"]) or "none found")

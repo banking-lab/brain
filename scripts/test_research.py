@@ -114,6 +114,18 @@ class HarnessTests(unittest.TestCase):
         with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
             return research.main(["--as-of", "2026-01-01", "--decision", "G001"])
 
+    def test_source_form_marks(self):
+        for mark, form in (("", None), (". Form: scan", {"scan"}), (". Form: scan amending", {"scan", "amending"}),
+                           (" Form: text", {"text"})):
+            self.gov("Source-Registry", self.source.replace("Section 1", "Section 1" + mark))
+            audit = self.audit()
+            self.assertFalse(audit.errors, mark)
+            self.assertEqual(audit.forms.get("S001"), form)
+        for mark in ("Form: Amending", "Form: amending, scan", "form: scan", "Form: scanned", "Form: scan. Later note", "Form:",
+                     "Form: scan amending. Form: text", "Forms: amending", "Form scan", "From: scan", "Form; scan"):
+            self.gov("Source-Registry", self.source.replace("Section 1", "Section 1. " + mark))
+            self.assertTrue(any("source form" in e for e in self.audit().errors), mark)
+
     def test_new_gap_defaults_to_research(self):
         self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
         route, flags = self.audit().decisions.check("G001")
