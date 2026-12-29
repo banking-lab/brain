@@ -108,3 +108,11 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M116 | G017 | K038 | E508 | Belgian undivided accounts, Argenta | different | same | silent | May block and declare shared assets. The amount is not stated |
 | M117 | G017 | K038 | E509 | Belgian undivided accounts, Crelan | different | same | silent | May meet its legal duties on shared assets. The amount is not stated |
 | M118 | G017 | K038 | E346 | French business joint accounts, Crédit Mutuel | different | same | documented | Will block the whole balance |
+| M119 | G017 | K039 | E547 | Belgian accounts, Belfius | different | different | documented | From 2027 joins every account of a co-holder and allows transfers between them |
+| M120 | G017 | K039 | E548 | Belgian accounts, Beobank | different | unclear | documented | Moves a sole balance to accounts shared with solidary holders. The opposite direction is not named |
+| M121 | G017 | K039 | E549 | Belgian accounts, Argenta | different | unclear | documented | Uses balances of solidary debtors as far as contract and law allow |
+| M122 | G017 | K039 | E550 | Belgian accounts, Crelan | different | unclear | documented | Uses balances of persons who owe the debt. Joint money for one holder's debt is not named |
+| M123 | G017 | K039 | E551 | Belgian accounts, ING | different | unclear | silent | Set-off covers accounts in the client's name. Joint balances are not named |
+| M124 | G017 | K039 | E552 | French consumer accounts, Banque Populaire | different | same | documented | Only the client's individual accounts, after a formal notice |
+| M125 | G017 | K039 | E553 | French consumer accounts, Crédit Agricole | different | unclear | silent | Accounts of which the client is holder, after telling the client |
+| M126 | G017 | K039 | E554 | French private bank accounts, Oddo BHF | different | different | documented | One general balance from individual and collective accounts |

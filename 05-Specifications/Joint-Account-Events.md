@@ -109,7 +109,7 @@ B claims before a court. At BE an owner can oppose the enforcement before the ju
 ## Limits
 
 - At BE the accounts that a surviving spouse holds alone can also be caught (S373, Article 96, applied by Article 97). This note does not cover them. Send them to REVIEW and do not treat them as unaffected.
-- The effect of matrimonial property, of A's debts for a joint overdraft and of consumer debt settlement on B is not researched here.
+- The effect of matrimonial property on orders and of consumer debt settlement on B is not researched here. [[Joint-Account-Claims]] covers what A or B owes the bank itself.
 - B's hardship while access is stopped is a reason for a fast decision, never for an automatic release.
 - No ruling was found on a Moroccan joint account under attachment, or a recent one at BE. The French rulings on spouses do not say what the bank must do meanwhile.
 - G017 owns the open legal questions. If the record cannot show who gave an order, which signatures were needed or when the bank first heard, the affected verdict is inconclusive.
