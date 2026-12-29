@@ -175,6 +175,18 @@ Research of 29 December 2026. The rule on closure in [[Account-Holder-Events]] d
 
 **A Belgian bank that stops transfers after a death.** Once told, Argenta blocks the accounts of the client and the spouse, and carries out no transfer while they are blocked (S447, Article I.11.2). It does not say whether that includes a transfer already sent. This is a contrary reading for the row on a death before settlement.
 
+## All rules traced together
+
+On 29 December 2026 three throwaway models ran the rules of [[Account-Holder-Events]] and [[Joint-Account-Events]] with combined events. They are not kept in this vault, and no test bank was run.
+
+- *One payment on a sole account.* Every order of settlement or rejection, a partial return, an unverified report, its proof or disproof, a decision, shares for two heirs, a credit and a cost, for an order of the holder and for one with a dead holder's login. In every order the account, the money paid out and the bank's exposure added up. The end result differed only by whether the payment was debited before or after the bank knew of the death, which is the difference the table intends.
+- *Shares.* Every order of up to six events among requests, a new heir, a small balance payment, a repayment, money added by the bank, a credit, a cost and a contested amount. Free money plus net payments always equalled the base. Results without a stop or a decision differed only when the small balance right was used before or after another change.
+- *Joint account.* B's sent order at BE, FR and MA with A's reported, proved or disproved death, an objection, a decision, a return, a credit and a decision that a Moroccan account continues. BE and FR gave one end result for each set of events. MA differed by whether the debit came before the report or objection, and by whether a credit came before the account closed.
+
+The trace found that a hold released before settlement could be paid to the heirs although the bank might still claim it. Reading each pair of rules beside the models showed four more gaps: contested money under the small balance right, claimable money in the Belgian advance, a repayment after the bank had added the money, and an account that the bank ends around a death. The rules now answer all five.
+
+**Not covered.** Loss of capacity and insolvency, the Moroccan safeguard, petitions, currency differences, an unproved agreement, orders by an agent, unsent orders, the 13 months, the usufruct, attachments and freezes, instant payments, more than three heirs and events on the same day. These were read by hand only.
+
 ## Not established
 
 - French and Moroccan consumer debt settlement and other procedures. The French and Moroccan safeguards were read only for who controls the assets.
