@@ -90,12 +90,12 @@ A third agent found the earlier points answered, except the discharged payer, an
 
 | Objection | Source | Change |
 |---|---|---|
-| A later credit of protected income was contested in full | S337 Articles 1411bis and 1411ter, S334 L112-4, S414 | A protected part is freed first, with the proof each country uses |
-| Nothing said what proves that a restriction ended | S410, S411, S337 Articles 1458 and 1459, S334 R. 511‑7 and R. 511‑8 | Proof is named. A lapse shown only by the bank's calendar counts as an unknown ending |
+| A later credit of protected income was contested in full | S337 Articles 1411bis and 1411ter, S334 L112-4, S424 | The protected part is computed and freed first at BE and FR. Morocco and a European order need a decision |
+| Nothing said what proves that a restriction ended | S420, S421, S337 Articles 1458 and 1459, S334 R. 511‑7 and R. 511‑8 | Proof is named. A lapse shown only by the bank's calendar counts as an unknown ending |
 | The opinions left out the discharged payer | S333 question 42 | Weighed in both availability opinions, with its limit |
-| Two French rulings were missing | S412, S413 | Added. A transfer both sent and received later points to staying free |
+| Two French rulings were missing | S422, S423 | Added. A transfer both sent and received later points to staying free |
 
-Smaller points were added too: a notice to the holder, an enforcement measure that replaces a European order, money held for an order that may still be sent, the label on the Moroccan tax notice and S415 on insolvency.
+Smaller points were added too: a notice to the holder, an enforcement measure that replaces a European order, money held for an order that may still be sent, the label on the Moroccan tax notice and S425 on insolvency.
 
 ## Limits
 

@@ -80,16 +80,18 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E326 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S400 | The reform bill was listed by a search but not compared |
 | E327 | G015 | MA | official | unconfirmed | 2023 consolidation | S402 | A second Ministry copy was listed but not compared |
 | E329 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
-| E350 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
-| E351 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S414 applies the same articles |
-| E352 | G015 | FR | reproduction | unconfirmed | 2022 ruling, later rulings not searched | S414 on a public case law site | The court site was not tried |
-| E353 | G015 | BE | official | unconfirmed | 2019 ruling, later rulings not searched fully | S410 on the official case law portal | S411 is consistent with it |
-| E354 | G015 | BE | official | unconfirmed | 2000 ruling, official summary | S411 on the official case law portal | S410 is consistent with it |
-| E355 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
-| E356 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access |
-| E357 | G015 | FR | reproduction | unconfirmed | October 2026 judgment, appeal not checked | S412 on a public case law site | The court site was not tried |
-| E358 | G015 | FR | reproduction | unconfirmed | 2023 ruling, appeal not checked | S413 on a public case law site | The court site was not tried |
-| E359 | G015 | FR | reproduction | unconfirmed | December 2026 ruling, appeal not checked | S415 on a public case law site | S377 gives the article it applies |
+| E370 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
+| E371 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S424 applies the same articles |
+| E372 | G015 | FR | reproduction | unconfirmed | 2022 ruling, later rulings not searched | S424 on a public case law site | The court site was not tried |
+| E373 | G015 | BE | official | unconfirmed | 2019 ruling, later rulings not searched fully | S420 on the official case law portal | S421 is consistent with it |
+| E374 | G015 | BE | official | unconfirmed | 2000 ruling, official summary | S421 on the official case law portal | S420 is consistent with it |
+| E375 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
+| E376 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access |
+| E377 | G015 | FR | reproduction | unconfirmed | October 2026 judgment, appeal not checked | S422 on a public case law site | The court site was not tried |
+| E378 | G015 | FR | reproduction | unconfirmed | 2023 ruling, appeal not checked | S423 on a public case law site | The court site was not tried |
+| E379 | G015 | FR | reproduction | unconfirmed | December 2026 ruling, appeal not checked | S425 on a public case law site | S377 gives the article it applies |
+| E380 | G015 | MA | official | unconfirmed | Ministry of Justice text of March 2026 | S350 | S357 quotes the same articles |
+| E381 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
 | E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
