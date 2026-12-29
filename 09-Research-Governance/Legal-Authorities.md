@@ -70,7 +70,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E247 | G015 | MA | official | unconfirmed | Ministry of Justice text of March 2026 | S350 | The official bulletin file 7485 opened but its text could not be extracted. S357 quotes the same articles |
 | E249 | G015 | BE | reproduction | unconfirmed | 2009 ruling, later rulings not searched fully | S352 in a law review | S336 on the official portal gives the later cited principle |
 | E252 | G015 | FR | reproduction | unconfirmed | 2026 ruling | S355 on a public case law site | The court site was not tried for this ruling |
-| E280 | G016 | FR | reproduction | unconfirmed | 2021 ruling, later rulings not found | S370 in full in the Juricaf copy | Court and Légifrance sites refused access |
+| E280 | G016 | FR | reproduction | unconfirmed | 2021 ruling, followed in 2022 and 2024 (E312 and E313) | S370 in full in the Juricaf copy | Court and Légifrance sites refused access |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
 | E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
