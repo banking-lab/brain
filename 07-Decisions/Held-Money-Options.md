@@ -26,7 +26,7 @@ Example: €150 may be part of the sum that a French bank must leave to the hold
 ## What the owner would decide
 
 1. Which option applies.
-2. With B, the limits. They are the next working day and the third working day for possible protected income, five and ten working days for the rest, and a review every ten working days after that. A French one-off sum also needs two: two months after the attachment if no creditor asks for payment, and ten working days after an objection without a court case. A Belgian case with no computation starts on the eighth day after the bank's declaration, and a French tax attachment at the end of the 15 working days. All are proposed values with no source behind them.
+2. With B, the limits. They are the next working day and the third working day for possible protected income, five and ten working days for the rest, and a review every ten working days after that. A French one-off sum also needs two: two months after the attachment, or after a later credit, if no creditor asks for payment, and ten working days after an objection without a court case. A Belgian case with no computation starts on the eighth day after the bank's declaration, and a French tax attachment at the end of the 15 working days. All are proposed values with no source behind them.
 3. Whether the bank carries the risk for income that is released without a decision.
 4. Whether the bank pays a refund from its own money when a legal deadline comes before the decision.
 5. Which role is the last decision maker.
