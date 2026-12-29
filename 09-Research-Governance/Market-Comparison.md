@@ -66,3 +66,11 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M074 | G016 | K030 | E304 | Belgian accounts, Crelan | different | unclear | silent | No blame for orders carried out before notice. Standing orders may continue after a death. A single order pending at notice is not described |
 | M075 | G016 | K030 | E305 | Belgian accounts, bankB | different | unclear | silent | No blame for orders given before death and carried out before notice. An order pending at notice is not described |
 | M076 | G016 | K030 | E309 | Dutch accounts, Rabobank | different | unclear | documented | Orders given before death may be carried out until notice, and for some time after it if they could not reasonably be stopped |
+| M077 | G017 | K034 | E336 | Belgian accounts, Attijariwafa bank Europe | different | unclear | silent | Calls continued use the main advantage of a joint account and also blocks the account at death. A sent order is not described |
+| M078 | G017 | K034 | E337 | Belgian accounts, CBC | different | unclear | silent | Blocks accounts of both spouses for payments out. A sent order is not described |
+| M079 | G017 | K034 | E346 | French business accounts, Crédit Mutuel | different | unclear | documented | The survivor goes on under one signature and answers to the heirs. A sent order is not singled out |
+| M080 | G017 | K034 | E348 | Belgian accounts, Crelan | different | unclear | documented | No blame for a co-holder's orders before notice, then a block. An order pending at notice is not described |
+| M081 | G017 | K034 | E349 | Belgian accounts, bankB | different | unclear | documented | No blame for a co-holder's orders carried out before notice, then a block |
+| M082 | G017 | K034 | E350 | Belgian accounts, Beobank | different | unclear | silent | Blocks the account on knowledge of the death, and later acts need the heirs |
+| M083 | G017 | K034 | E340 | Dutch accounts, Rabobank | different | unclear | documented | Heirs act together. Orders given before joint signing starts may be carried out if they can no longer be prevented |
+| M084 | G016 | K033 | E361 | Belgian accounts, Attijariwafa bank Europe | different | unclear | documented | Operations in progress are settled after the relationship ends. A sent transfer is not singled out |
