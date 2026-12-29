@@ -42,7 +42,7 @@ No ruling read here decides a transfer that was sent from a joint account but no
 | S443 Crédit Agricole, consumer accounts, August 2025 | After a death the other holders continue unless the heirs object | One regional bank |
 | S447 Argenta, Belgium, version in force from 1 January 2026 | Once told of a death, the bank blocks all accounts of the client and the spouse and carries out no transfer while they are blocked | One bank. A co-holder's transfer already sent is not mentioned |
 
-**The Moroccan model and the draft disagree.** [[Joint-Account-Events]] keeps a Moroccan joint account open after one holder's death as a provisional choice. The model closes it. The model also needs every signature unless a mandate exists, which matters when no agreement can be found. The rules are unchanged until the next independent challenge of G017 is recorded.
+**The Moroccan model changed the draft.** [[Joint-Account-Events]] first kept a Moroccan joint account open after one holder's death as a provisional choice. The model closes it, so the draft now does too. The model also needs every signature unless a mandate exists, which matters when no agreement can be found.
 
 ## What this supports
 

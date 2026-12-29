@@ -114,6 +114,18 @@ The three objections to G016 share one cause with those to G015. A rule named an
 
 **Not found.** No Belgian or Moroccan limit for small balances like the French one was found. Belgium has only the advance for a surviving partner. The text of the French order of 7 May 2015 could not be opened. S438 summarises it.
 
+### A spouse with the usufruct
+
+A deed or certificate can give rights that are not fractions of the same thing. The usufruct is the use of the estate for life. The bare owners receive full ownership when it ends.
+
+| Country | What the texts say | What stays open |
+|---|---|---|
+| BE | A spouse with descendants receives the usufruct of the whole estate (S406, Article 4.17). A usufructuary may dispose of consumables and returns their value or an equal quantity (Articles 3.148 and 3.159). The bare owner may suspend delivery until the goods are described, unless the usufructuary holds the estate by operation of law (Article 3.150). S452 says that banks often put the account in the survivor's name | Whether a bank may do so without the bare owners. The code does not name money or banks in these articles |
+| FR | The spouse may choose the usufruct of everything if all the children are common to both (S378, Article 757). A usufructuary may use money and returns as much at the end (Article 587), after an inventory (Article 600). S451 reports that a ruling of 2020 applied this to bank accounts | Whether a bank may pay the spouse alone |
+| MA | Not researched. ACC-18 already sends an estate with legatees to the judge | Rights of use over money |
+
+The simplest reading of both codes favours paying the spouse. No text or ruling found says that a bank must do so or is freed by it, so the draft waits for everyone named or a recorded decision.
+
 ## An order given after the holder's death
 
 Research of 29 December 2026. [[Account-Holder-Events]] now separates these cases under “Orders given after an event”. Refunding a dead holder's login first is a local choice.
@@ -149,7 +161,7 @@ The date of the order is not enough. Who gave it matters too. Five cases differ.
 
 ## An order still pending when the bank ends the account
 
-Research of 29 December 2026. The rules in [[Account-Holder-Events]] are unchanged until the next independent challenge of G016 is recorded.
+Research of 29 December 2026. The rule on closure in [[Account-Holder-Events]] did not have to change. It now names this evidence and the contrary reading.
 
 | Country | What the texts say | What stays open |
 |---|---|---|
