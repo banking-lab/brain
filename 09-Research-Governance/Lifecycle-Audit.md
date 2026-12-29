@@ -67,13 +67,30 @@ A third agent, new to the text, found that a refused debit could restrict more t
 
 The European order was missed because the first search went country by country. The discovery review that asks for the kind of instrument had not been done, and `--work G015` had listed it as missing.
 
+## Second independent challenge of G015
+
+A new agent challenged G015 after those corrections and objected again. Each point was checked in the source. All held.
+
+| Objection | Source | Change |
+|---|---|---|
+| The end of an attachment released the debit even if the creditor had been paid | S334 L211-2, R. 211‑6, S337 Article 1543 | Record how a restriction ended. Only a release or expiry with nothing paid settles contested money. A payment rule was added. It asks for a recorded decision, because the documents and the effect of an objection differ by country |
+| The European order does bear on later credits | S346 Articles 24(2) and 24(6) | ACC-12 contests at most the missing part. The draft had wrongly said the text was silent |
+| Insolvency changes the attachment itself | S403, S377 L622-21, S250 Article 686, S346 Article 46 | A “suspended by insolvency” mark and one line per country and form |
+| A restored payer may also be discharged | S333 question 42 | Stated as a risk under G015 |
+| The order may reach the bank as a national instruction | S346 Article 24(2) | ACC-10 wording |
+| Protection for someone unaware of a freeze was not cited | S332 Article 10(2) | Added to “Two times”, with its limit |
+
+The tax attachment the reviewer named was then read for all three countries. France limits the block to the claimed amount below €2,000, so the same €50 is debited there and contested in Belgium.
+
+The first correction looked at how a restriction starts and narrows and never followed it to payment. A legal question has no simulation that could settle it, so no experiment is recorded for G015.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
 - ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
 - Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
-- G015 now has its discovery review, interpretations and wider search. No position is direct authority. The objection above is answered but the corrected version needs a new independent challenge before reliance.
-- Tax attachments, criminal seizures and pledges can also restrict an account. They were not searched. ACC-08 sends an unknown kind to REVIEW.
+- G015 now has its discovery review, interpretations and wider search. No position is direct authority. Both objections above are answered but the corrected version needs a new independent challenge before reliance.
+- Criminal seizures, confiscation and pledges can also restrict an account. They were not searched. Tax attachments were read in one text per country. ACC-08 sends an unknown kind to REVIEW.
 - Structured review of BKS-05 stays blocked by open gaps in its dependencies.
 - Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
 - Death, incapacity, insolvency and closure by the bank were outside this audit. They now follow [[Account-Holder-Events]] under G016.

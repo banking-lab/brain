@@ -71,6 +71,15 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E249 | G015 | BE | reproduction | unconfirmed | 2009 ruling, later rulings not searched fully | S352 in a law review | S336 on the official portal gives the later cited principle |
 | E252 | G015 | FR | reproduction | unconfirmed | 2026 ruling | S355 on a public case law site | The court site was not tried for this ruling |
 | E280 | G016 | FR | reproduction | unconfirmed | 2021 ruling, followed in 2022 and 2024 (E312 and E313) | S370 in full in the Juricaf copy | Court and Légifrance sites refused access |
+| E320 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access. Read in one consolidated edition |
+| E321 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access. No official copy of R. 211‑6 compared |
+| E322 | G015 | FR | reproduction | unconfirmed | Edition of December 2026, unofficial | S377 | Légifrance refused automated access |
+| E323 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S403 | Official Justel page not retried |
+| E324 | G015 | MA | official | unconfirmed | 2019 consolidation | S250 | No later consolidation found |
+| E325 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S401 | S404 describes the same effect before the 2026 amendment |
+| E326 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S400 | The reform bill was listed by a search but not compared |
+| E327 | G015 | MA | official | unconfirmed | 2023 consolidation | S402 | A second Ministry copy was listed but not compared |
+| E329 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
 | E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
