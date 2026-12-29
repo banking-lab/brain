@@ -6,6 +6,8 @@ Prepared 29 December 2026 for the project owner. Not decided. Nothing here is an
 
 An account is attached, frozen or under another legal restriction. The rules in [[Account-Lifecycle]] sometimes allow two results for the same facts. The proposed fallback then gives nobody the difference until a recorded decision. What happens if nobody decides in time?
 
+The limits would also apply when a rule asks for a recorded decision about held or contested money and names no time. An example is a dead holder's account whose heirs do not agree. No attachment is needed for that.
+
 The first version only moved the case up a level. An independent challenge showed that protected income could then stay held and that a refund deadline could pass.
 
 ## Options
