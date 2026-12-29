@@ -12,8 +12,8 @@ QUESTIONS = {
     "proof": "Which issuer and event prove each state? Separate acceptance, settlement and availability. Try conflicting evidence.",
     "capacity": "Can a second order proceed while unresolved, after either result and across rollover? Check concurrent reservations.",
     "inquiry": "Trace non-delivery, a cached answer, forwarding and silence. Can a query delay restoration or duplicate dispatch?",
-    "recovery": "Reverse result and posting order. Replay after restart. Who can collect, and what prevents double booking?",
-    "consent": "Change the payee, limit or route between verification, authorization, receipt and dispatch. When must consent be renewed?",
+    "recovery": "Reverse result and posting order. Replay after restart. What proves an error, a debt and the right to collect by this method? What prevents double booking?",
+    "consent": "Change the payee, limit or route between verification, authorization, receipt and dispatch. When must consent be renewed? Vary the channel, accepted terms and communicated revocation window.",
 }
 CONTROLS = {
     "logging": "Which events and fields must be captured? How are lost events detected?",
@@ -32,8 +32,8 @@ CUES = {
     "proof": r"confirm\w*|accept\w*|settl\w*|availability|proof|evidence|result|finality",
     "capacity": r"limits?|capacity|daily|ceiling|restor\w*|quota",
     "inquiry": r"inquir\w*|quer(?:y|ies)|investigat\w*|pacs\.028|unresolved",
-    "recovery": r"recalls?|returns? of funds|recredit\w*|late|belated|recovery|exposure|discrepancy|revers\w*|refund\w*|restor\w*",
-    "consent": r"authori[sz]\w*|consent|eligib\w*|route|verification|payee check",
+    "recovery": r"recalls?|returns? of funds|recredit\w*|late|belated|recovery|exposure|discrepancy|revers\w*|set[- ]off|re-?debit\w*|restitution|refund\w*|restor\w*",
+    "consent": r"authori[sz]\w*|consent|revok(?:e[ds]?|ing)|(?:ir)?revocab(?:le|ility)|revocations?|eligib\w*|route|verification|payee check",
 }
 PATTERNS = {key: re.compile(r"\b(?:" + pattern + r")\b", re.I) for key, pattern in CUES.items()}
 HEADER = ["Checks", "Rules", "Trigger", "Expected evidence", "Forbidden", "Inconclusive if"]
