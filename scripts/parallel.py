@@ -16,6 +16,8 @@ ATTEMPTS = GOV + "/Resolution-Attempts.md"
 # Revision column, then the columns that must say what a renewal looked at.
 RENEWED = {CHALLENGES: (4, (5, 6)), ATTEMPTS: (9, (5, 6)), GOV + "/Opinion-Challenges.md": (5, (6, 7))}
 FINDINGS = GOV + "/Harness-Findings.md"
+IDS = re.compile(r"\b(?:" + research.RULE + r"|[A-Z]{1,2}\d{3,})\b")
+SPANS = re.compile(r"\b([A-Z]{1,8}-?)(\d+)(?:[ \t]*(?:[-–—…]|\.\.+)[ \t]*|\s+(?:to|through|until|up to)\s+)(?:\1)?(\d+)\b")
 ROW = re.compile(r"^\| ([A-Z]{1,8}-?\d+) \|.*$", re.M)
 
 
@@ -263,14 +265,67 @@ def report_changes(root, gap):
     return True
 
 
+def named_ids(text):
+    """Return every record or rule ID in a text. A range such as MSG-01 to MSG-09 or A424–40 names each one in it."""
+    text = re.sub("[*`]", "", research.URL.sub("]", text))
+    ids = set(IDS.findall(text))
+    for prefix, first, last in SPANS.findall(text):
+        end = int(first[:-len(last)] + last) if len(last) < len(first) else int(last)
+        # A far larger second number is a year or an amount, not the end of a range.
+        if int(first) < end < int(first) + 1000:
+            ids |= {f"{prefix}{n:0{len(first)}d}" for n in range(int(first), end + 1)}
+    return {i for i in ids if IDS.fullmatch(i)}
+
+
+def linked(text):
+    return set(re.findall(r"\[\[([^\]|#]+)", text)) | {
+        Path(x).stem for x in re.findall(r"\]\(([^):#]+)[)#]", text)}
+
+
+def around(lines, number):
+    """Return a changed line with its paragraph and heading, which may name the rule. A table row stands alone."""
+    if lines[number].startswith("|") or not lines[number].strip():
+        return lines[number]
+    first = last = number
+    while first and lines[first - 1].strip() and not lines[first - 1].startswith("|"):
+        first -= 1
+    while last + 1 < len(lines) and lines[last + 1].strip() and not lines[last + 1].startswith("|"):
+        last += 1
+    heading = next((x for x in reversed(lines[:first]) if x.startswith("#")), "")
+    return "\n".join([heading, *lines[first:last + 1]])
+
+
+def show(root, revision, path):
+    run = subprocess.run(["git", "-C", str(root), "show", f"{revision}:{path}"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return "" if run.returncode else run.stdout.decode("utf-8", "replace")
+
+
+def edited(root, base, tip, path):
+    """Return the changed lines of one file, those lines with their surroundings, and everything it now says."""
+    diff = git(root, "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0", base, tip, "--", path,
+               text=False).decode("utf-8", "replace")
+    exact, near = [], []
+    versions = [show(root, r, path).split("\n") for r in (base, tip)]
+    for hunk in re.finditer(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", diff, re.M):
+        for which, start, count in ((0, hunk[1], hunk[2]), (1, hunk[3], hunk[4])):
+            for number in range(int(start) - 1, int(start) - 1 + int(count or 1)):
+                lines = versions[which]
+                exact.append(lines[number])
+                near.append(around(lines, number) if path.endswith(".md") else lines[number])
+    return "\n".join(exact), "\n".join(near), "\n".join(versions[1])
+
+
 def side(root, base, tip):
     """Collect what one side changed. The findings log is appended by everyone, so it says nothing here."""
     files = {f for f in git(root, "diff", "--no-renames", "--name-only", "-z", base, tip).split("\0") if f} - {FINDINGS}
-    diff = git(root, "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0", base, tip, "--", ".", ":(exclude)" + FINDINGS)
-    lines = "\n".join(x for x in diff.splitlines() if re.match(r"[+-](?!\+\+ |-- )", x))
-    ids = set(re.findall(r"\b(?:" + research.RULE + r"|[A-Z]{1,2}\d{3,})\b", research.URL.sub("]", lines)))
-    links = re.findall(r"\[\[([^\]|#]+)", lines) + [Path(x).stem for x in re.findall(r"\]\(([^):#]+)[)#]", lines)]
-    return files, ids, set(links)
+    ids, links, rest = set(), set(), defaultdict(set)
+    for path in files:
+        exact, near, whole = edited(root, base, tip, path)
+        ids |= named_ids(near)
+        links |= linked(exact)
+        for key in named_ids(whole):
+            rest[key].add(Path(path).name)
+    return files, ids, links, rest
 
 
 def report_update(root, reviewed):
@@ -298,14 +353,23 @@ def report_update(root, reviewed):
             return False
     main = git(root, "merge-base", "HEAD", "refs/remotes/origin/main").strip()
     base = git(root, "merge-base", reviewed, main).strip()
-    (files, ids, links), (theirs, their_ids, their_links) = side(root, base, reviewed), side(root, base, main)
+    files, ids, links, rest = side(root, base, reviewed)
+    theirs, their_ids, their_links, their_rest = side(root, base, main)
     print(f"Only automatic merges of main since {reviewed[:9]}. Main changed {len(theirs)} files, this branch {len(files)}.")
     meet = {"Same files": files & theirs, "Same IDs": ids & their_ids,
             "Linked notes": links & {Path(f).stem for f in theirs} | their_links & {Path(f).stem for f in files}}
     for label, names in meet.items():
         print(f"{label}:", ", ".join(sorted(names)) or "none")
-    print("The reviewer of that commit confirms this update by reading where the sides meet. The list covers changed lines only "
-          "and can miss a conflict in meaning. The hosted check still runs on the new head.")
+    # One side changed text about these rules. The other changed a file that names them on a line it left alone.
+    for label, keys, unchanged in (("Changed by main and named in a file changed here", their_ids - ids, rest),
+                                   ("Changed here and named in a file changed by main", ids - their_ids, their_rest)):
+        named = defaultdict(set)
+        for key in keys & unchanged.keys():
+            for name in unchanged[key]:
+                named[name].add(key)
+        print(f"{label}:", "; ".join(f"{n}: {', '.join(sorted(k))}" for n, k in sorted(named.items())) or "none")
+    print("This list helps a reviewer. It does not replace the full review of the new head, and it can miss a conflict in "
+          "meaning. The hosted check still runs on the new head.")
     return True
 
 

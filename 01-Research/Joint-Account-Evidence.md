@@ -97,6 +97,9 @@ Read on 29 December 2026 for [[Joint-Account-Claims]].
 - Whether a bank may pay one holder's own debt from a joint balance, and whether a general clause that allows it is fair to a consumer.
 - Whether a bank balance is a deposit that the codes exclude from set-off.
 - Whether a French bank may refuse to pay on an attachment of an account that needs every signature.
+- Whether a creditor of an heir can attach a joint account, and more than that heir's part. S347, paragraph 60, speaks against it for an account that became undivided.
+- How many French automatic sums are due if the debtor has a sole and a joint account, or if both holders owe the debt.
+- Whether one holder's gross negligence can put a loss on the joint account, and whether one holder can agree to a recall for both.
 
 ## Search limits
 
