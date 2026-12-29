@@ -3,6 +3,9 @@ import re
 
 # Include questions about omissions even when the draft describes only the happy path.
 QUESTIONS = {
+    "comparison": "Search by business effect across products, rails and settlement models. Which actors, authority, finality and clocks differ? Give a counterexample to reuse.",
+    "sequence": "Who decides, sends, receives and books? Delay each across the deadline. Distinguish a hold release from recredit after debit and replay after a remedy.",
+    "priority": "Which gate wins two simultaneous failures? Try equality and adjacent units, invalid precision and a retry under changed inputs.",
     "outcome": "Who acts, under what authority, and what observable result distinguishes refusal from success?",
     "authority": "Which clause requires each action? Separate optional choices and show what happens without them.",
     "deadline": "Whose clock and receipt govern? Compare one unit before, at and after, early impossibility and restart.",
@@ -13,11 +16,14 @@ QUESTIONS = {
     "consent": "Change the payee, limit or route between verification, authorization, receipt and dispatch. When must consent be renewed?",
 }
 CUES = {
-    "deadline": r"deadline|time[ -]?out|expir\w*|cut-off|\d[\d,.]*\s*(?:ms|seconds?|minutes?|hours?|days?|months?)",
+    "comparison": r"recalls?|recredit\w*|reimburs\w*|refund\w*|reversals?|compensat\w*|chargebacks?|clawbacks?|restore|returns? of funds|pacs\.004",
+    "sequence": r"queue[ds]?|overdue|recredit\w*|reject(?:s|ed|ion)? before settlement|before dispatch|after settlement",
+    "priority": r"fractional digits|decimal places|field range|first blocking reason|refusal priority",
+    "deadline": r"overdue|windows?|end of (?:the )?(?:open |business )?day|\d{1,2}:\d{2}|deadline|time[ -]?out|expir\w*|cut-off|\d[\d,.]*\s*(?:ms|seconds?|minutes?|hours?|days?|months?)",
     "proof": r"confirm\w*|accept\w*|settl\w*|availability|proof|evidence|result|finality",
     "capacity": r"limits?|capacity|daily|ceiling|restor\w*|quota",
     "inquiry": r"inquir\w*|quer(?:y|ies)|investigat\w*|pacs\.028|unresolved",
-    "recovery": r"late|belated|recovery|exposure|discrepancy|revers\w*|refund\w*|restor\w*",
+    "recovery": r"recalls?|returns? of funds|recredit\w*|late|belated|recovery|exposure|discrepancy|revers\w*|refund\w*|restor\w*",
     "consent": r"authori[sz]\w*|consent|eligib\w*|route|verification|payee check",
 }
 PATTERNS = {key: re.compile(r"\b(?:" + pattern + r")\b", re.I) for key, pattern in CUES.items()}
@@ -49,7 +55,7 @@ def incomplete(cells):
 
 def draft_questions(path):
     """Read one note before IDs, sources or even the vault indexes exist."""
-    pending = {"outcome", "authority"}
+    pending = {"outcome", "authority", "comparison"}
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.startswith(("#", "Draft for owner review")):
             continue

@@ -198,6 +198,12 @@ class Audit:
                 for rid in ids:
                     if self.matrix[rid][-1] != f"[[{name}]]":
                         self.errors.append(f"{name}:{n} {rid} case outside indexed example")
+                    if "comparison" in checks:
+                        refs = set(re.findall(r"\bS[0-9]{3,}\b", cells[3]))
+                        if len(refs) < 2 or not refs <= self.evidence[rid]:
+                            self.errors.append(f"{name}:{n} {rid} comparison needs two distinct mapped sources")
+                        if "authority" in checks:
+                            self.errors.append(f"{name}:{n} separate comparison from authority")
                     if "authority" in checks:
                         cited = set(re.findall(r"\bS[0-9]{3,}\b", " ".join(cells[2:])))
                         if not cited or not cited <= self.evidence[rid]:
@@ -242,6 +248,17 @@ class Audit:
             for n, flags in self.prose[name]:
                 excerpt = self.notes[name].splitlines()[n - 1][:90]
                 print(f"{name}:{n} inspect prose [{', '.join(flags)}] {excerpt}")
+        # Operator checklists and walkthroughs may live outside every rule owner.
+        # Surface matching control questions without adding artificial dependencies.
+        active = set().union(*(cues(self.drafts[r][1]) for r in scope))
+        for name, body in sorted(self.notes.items()):
+            cases = {n for n, _ in case_rows(body)}
+            for n, cells in rows(body):
+                if n in cases or re.fullmatch(RULE, cells[0]):
+                    continue
+                flags = active & cues(" ".join(cells)) & {"sequence", "priority", "comparison"}
+                if flags:
+                    print(f"{name}:{n} inspect related table [{', '.join(sorted(flags))}] {cells[0][:90]}")
         return any(self.blocks[r] for r in scope)
 
     def check_gaps(self):

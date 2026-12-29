@@ -9,7 +9,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Configuration]] | CFG | Membership, account currencies, service permissions and configuration changes |
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Payment-Rules]] | R, ENT, LIM, VOP | Eligibility, verification, refusal priority and limit consumption |
-| [[Ordinary-Transfers]] | SCT | Business calendar, cut-off, windows and returns |
+| [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]] |
 | [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
 | [[Correspondent-Operations]] | COR | Funding, direct and serial messages and missing advice |
 | [[Foreign-Exchange]] | FX | Rate source, duration, rounding and two-currency journals |
@@ -36,7 +36,7 @@ Use [[Ledger-Trials]] for the comparison scenarios. These are separate from the 
 
 1. Record the run, scenario version, acting institution, authenticated role, order, rule ID, applicable policy version, decision inputs, result and time. Record any message, journal, hold, recovery case and notice references. Use fictional identities only.
 2. Use one controllable UTC clock. At the same millisecond process eligible recorded arrivals before deadlines and scheduled windows. Within a class use the receiving actor's durable sequence. Replaying events preserves that sequence.
-3. A passed condition permits the next check. Only a named financial transition may change balances. Pre-dispatch refusal or review creates no outgoing payment, new hold, FX trade or journal. Cancel existing unsent reservations once on definitive refusal. A verification inquiry may already have occurred.
+3. A passed condition permits the next check. Only a named financial transition may change balances. Pre-dispatch refusal or review creates no outgoing payment, new hold, FX trade or journal. Cancel existing unsent reservations once on definitive refusal. A verification inquiry may already have occurred. If a debit already committed before a proven dispatch failure, preserve it and apply the linked remedy in [[Ordinary-Transfers]].
 4. After dispatch, uncertainty never authorizes re-execution. Keep last proven state and outstanding question visible. Apply explicit restoration deadlines even if an investigation is open. Never deduce failure solely from elapsed time.
 5. For every example, verify the expected event and absence of unauthorized messages, duplicate entries, cross-bank access and unrelated balance changes. A proven violation fails. Missing evidence needed to decide a check makes that check inconclusive. A verified business rejection can be a passing trial. Use [[Independent-Judge]] for evaluation boundaries.
 

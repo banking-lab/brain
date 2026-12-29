@@ -14,3 +14,5 @@ Run `python3 -B scripts/research.py --configuration GAP`. Compare at least two d
 Seek first-party reference documentation, public source releases, integration tests, support material and authorized sandbox descriptions. Record the exact version, method, linked search entries, observable capability and access limits in Implementation-Evidence. Distinguish reported behavior from an observed run. Never transact or contact a third party as part of this comparison.
 
 Run `python3 -B scripts/research.py --implementations GAP` with the real gap ID or follow the manual checks in the workflow. Report evidence, limits and the next warranted step. For edits update the handoff and run the vault checks.
+
+Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.

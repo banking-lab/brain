@@ -412,6 +412,15 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("assess reservation", " ".join(b.work("G001")[0]))
         self.assertIn("stale independent challenge", b.review_flags("G001"))
 
+    def test_comparison_finds_other_vocabulary_without_shared_terms(self):
+        self.work_fixture()
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-02 | Reimburse? | Verify scope |")
+        self.write("04-Architecture/Peer.md", "A clawback requires authority.")
+        self.write("01-Research/Other.md", "[Link](https://example.org/refund)")
+        leads = list(self.audit().blockers.discovery.comparisons("G001"))
+        self.assertIn(("recover value", "Peer", 1, "clawback"), leads)
+        self.assertFalse(any(name == "Other" for _, name, _, _ in leads))
+
     def test_discovery_follows_dependencies_and_decisions(self):
         self.work_fixture()
         self.gov("Knowledge-Gaps", "| G001 | ZZ-02 | Which policy? | Verify scope |")
@@ -738,15 +747,19 @@ class HarnessTests(unittest.TestCase):
 
     def test_unindexed_prose_before_inventory(self):
         path = self.root / "New.md"
-        path.write_text("Restore after 10 seconds. Send an inquiry. Count unresolved daily usage.")
+        path.write_text("Restore after 10 seconds. Send an inquiry. Count unresolved daily usage. Queued until 16:00. Check decimal places.")
         output = StringIO()
         with patch.object(research, "ROOT", self.root / "absent"), redirect_stdout(output):
             self.assertEqual(research.main(["--draft", str(path)]), 0)
-        for tag in ("capacity", "authority", "deadline", "inquiry", "recovery"):
+        for tag in ("capacity", "authority", "deadline", "inquiry", "recovery", "sequence", "priority", "comparison"):
             self.assertIn(f"[{tag}]", output.getvalue())
 
     def test_prior_failure_patterns_without_registered_gaps(self):
         drafts = [
+            ("Queued until 16:00", "Recredit after settlement", {"sequence", "deadline", "recovery"}),
+            ("Overdue", "Check final window", {"deadline", "sequence"}),
+            ("Two fractional digits", "Check refusal priority", {"priority"}),
+            ("Recall", "Check date", {"recovery"}),
             ("No confirmation by T + 10,000 ms", "Restore the account and send pacs.028",
              {"deadline", "capacity", "proof", "inquiry", "recovery"}),
             ("Beneficiary acceptance", "Commit settlement and credit", {"proof"}),
@@ -763,6 +776,33 @@ class HarnessTests(unittest.TestCase):
                 self.assertFalse(a.gaps)
                 self.assertTrue(expected <= a.missing["ZZ-01"])
                 self.assertTrue(any("ZZ-01 missing review case" in s for s in a.readiness("ZZ-02")[1]))
+
+    def test_comparison_requires_mapped_contrast_separate_from_authority(self):
+        self.write("05-Specifications/Example.md",
+                   "| ZZ-01 | Reimburse | Record credit |\n| ZZ-02 | Other | Effect |")
+        self.assertIn("comparison", self.audit().missing["ZZ-01"])
+        row = "\n| comparison | ZZ-01 | Same loss | S001 holds vs S002 debits | Import deadline | No proof |"
+        self.gov("Source-Registry", self.source + "\n" + self.source.replace(
+            "S001", "S002").replace("document", "peer"))
+        self.write("01-Research/Peer.md", "[Peer](https://example.org/peer)")
+        self.write("05-Specifications/Cases.md", self.cases + row)
+        self.assertTrue(self.audit().errors)
+        self.gov("Coverage-Matrix", self.matrix.replace("S001", "S001 S002"))
+        self.assertFalse(self.audit().errors)
+        self.assertNotIn("comparison", self.audit().missing["ZZ-01"])
+        for invalid in (row.replace("S002", "S001"), row.replace("comparison", "comparison authority")):
+            self.write("05-Specifications/Cases.md", self.cases + invalid)
+            self.assertTrue(self.audit().errors)
+
+    def test_review_surfaces_unnumbered_operator_table_outside_owners(self):
+        self.write("05-Specifications/Example.md",
+                   "| ZZ-01 | Overdue | Check result |\n| ZZ-02 | Other | Effect |")
+        self.write("05-Specifications/Checklist.md",
+                   "| Rejection before settlement | Release a hold | No movement |")
+        output = StringIO()
+        with redirect_stdout(output):
+            self.audit().review({"ZZ-01"})
+        self.assertIn("Checklist:1 inspect related table [sequence]", output.getvalue())
 
     def test_case_evidence_validation(self):
         for old, new in [("S001", "S999"), ("Log lost", "-"), ("Resend", "TBD"),

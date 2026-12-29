@@ -21,3 +21,13 @@ Use [[Blocker-Resolution]] for the procedure. This is a dated search record, sep
 | P015 | G002 | language | sl | E055 E057 E058 | 2026-12-29 | takojšnja plačila / ponovno rezervira / dnevni limit | Renewal and daily terms occur in different passages. | checked |
 | P016 | G002 | language | de | E059 E061 | 2026-12-29 | Echtzeitüberweisung / erneut reserviert / Tageslimit | Separate contract language from business controls. | checked |
 | P017 | G002 | language | en | E050 E063 | 2026-12-29 | instant credit transfer / reserve again / daily limit | Check rights after success separately from pending usage. | checked |
+| P018 | G014 | domestic | BE FR | E072 E073 E075 | 2026-12-29 | Compare consumer clauses and Friday example | Liability and visibility differ | checked |
+| P019 | G014 | peers | DE | E074 E079 | 2026-12-29 | Compare closed-account recovery and clearing | A Return does not decide unknown execution | checked |
+| P020 | G014 | footprint | Scope BE FR national liability | E065 E066 E069 | 2026-12-29 | EU scheme rule and German counterexample | Only the two account jurisdictions can govern these assumed retail relationships. Widen if another issuer or applicable law enters scope | bounded |
+| P021 | G014 | language | fr | E073 E075 | 2026-12-29 | virement SEPA / preuve de réception | Transfer receipts do not prove settlement | checked |
+| P022 | G014 | language | nl | E072 | 2026-12-29 | klassieke overschrijving / niet-uitvoering | Retailer terms screened out | checked |
+| P023 | G014 | language | de | E074 | 2026-12-29 | SEPA-Überweisung / nicht ausgeführt | Direct debit refund provisions excluded | checked |
+| P024 | G014 | mechanism | D016 D017 D018 D019 D020 D021 D022 D023 | E065 E069 E070 E072 E073 E076 E078 E079 | 2026-12-29 | Compare retry, customer debit, limits, funding, trace and handoff by stage | A second ledger or API cannot decide national liability | checked |
+| P025 | G014 | history | EPC and retail | E069 E072 E073 | 2026-12-29 | S170 versus S160 and dated regional terms in [[Ordinary-Evidence]] | Same reject bound, historical retail publication cannot certify current terms | checked |
+| P026 | G014 | authority | BE FR EU | E065 E066 E068 | 2026-12-29 | EBA Article 89 proof, Ombudsfin VII.55/3, médiateur FBF mal exécuté, CURIA liability | Wrong identifier and unauthorized payment leads concern different facts. No specific interim deadline found | checked |
+| P027 | G014 | stop | Await applicable authority | E065 E072 E073 | 2026-12-29 | Compare actual trigger with available texts | Further software runs cannot determine duty. Reopen on accessible consolidated authority, new case law or qualified interpretation. No exhaustion claim | checked |

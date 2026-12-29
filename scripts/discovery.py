@@ -35,6 +35,14 @@ def words(text):
     return set(re.findall(r"[a-z]{4,}", text.casefold())) - STOP
 
 
+# Search by the effect on value, including terms a sibling product may use.
+EFFECTS = {
+    "recover value": r"reject\w*|refund\w*|recall\w*|reimburs\w*|chargebacks?|clawbacks?|recredit\w*|reversal\w*|compensat\w*|returns? of funds|forced transfer\w*",
+    "restrict access": r"freez\w*|frozen|earmark\w*|reservations?|locks?|encumber\w*|holds?",
+    "commit value": r"finality|settles?|settlement|booked|irrevocable|retirement|redeem\w*",
+}
+
+
 class Discovery:
     def __init__(self, b):
         self.b = b
@@ -128,7 +136,30 @@ class Discovery:
             tasks.append("challenge two distinct assumptions and record what changes")
         return tasks
 
+    def comparisons(self, gap):
+        """Advisory leads outside the affected owners, even with zero shared words."""
+        rules, issue, _ = self.b.audit.gaps[gap]
+        owners = {self.b.audit.defs.get(r) for r in rules.split()}
+        seed = " ".join([issue, *(self.b.audit.drafts.get(r, (0, ""))[1]
+                                  for r in rules.split())])
+        for effect, expr in EFFECTS.items():
+            pattern = re.compile(r"\b(?:" + expr + r")\b", re.I)
+            if not pattern.search(seed):
+                continue
+            for name, body in sorted(self.notes.items()):
+                if name in owners:
+                    continue
+                for n, line in enumerate(body.splitlines(), 1):
+                    match = pattern.search(re.sub(r"https?://[^) ]+", "", line))
+                    if match:
+                        yield effect, name, n, match[0]
+                        break
+
     def report(self, gap):
+        print("Compare business effects across products and settlement models. "
+              "Check authority, finality and failed analogies. Advisory leads only.")
+        for effect, note, line, term in self.comparisons(gap):
+            print(f"  {effect} — {note}:{line} ({term})")
         for topic, hits in self.scan(gap).items():
             print(topic, MECHANISMS[topic][1] if topic in MECHANISMS else "Inspect for additional mechanisms")
             print("  Matching notes:", ", ".join(sorted({hit[1] for hit in hits})))

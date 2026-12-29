@@ -10,6 +10,9 @@ Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.
 
 | Check | Challenge |
 |---|---|
+| comparison | Identify the same business effect under another product, rail or ledger model. What would break if its rule were copied? |
+| sequence | Vary decision, send, receipt and posting independently. Reconcile before and after compensation. Does resolving an alert erase a missed duty? |
+| priority | Fail two gates simultaneously, vary precision and replay the original identity. Identify the first visible refusal and effects already allowed. |
 | outcome | Identify the actor and authority, initial state, refusal, success and evidence unavailable to the observer. |
 | authority | For each action find the applicable clause, exceptions and effective dates. Remove an optional step and check whether the duty still holds. Split local policy from the external duty. |
 | deadline | Name the receiving actor and clock. Try one unit before, at and after the boundary, known impossibility before expiry and restart. |
@@ -32,3 +35,13 @@ The checker validates table fields, IDs and source mapping. It cannot verify tha
 ## Rollout · 2026-12-28
 
 The first run found no structured case tables for the 112 existing rules. Existing links and narrative scenarios remain useful. Migrate them as each scope is reviewed. The scoped check also found that INS-07 refers to INS-06 outside its declared prerequisites. Review that edge before resuming [[Instant-Audit]]. The [synthetic regression tests](../scripts/test_research.py) exercise timeout, capacity, proof, recovery and consent prompts with an empty gap register, plus an unindexed draft and a missing dependency. No payment policy was changed.
+## Ordering and competing failures · 2026-12-29
+
+The earlier detector missed clocks written as 16:00, queues, overdue states and precision rules. A proof example could show only final balances and conceal the wrong posting order. Check intermediate balances against primary process steps. Split business deadlines from message deadlines and customer remedies. Map every gate in procedural prose and test paired failures. Synthetic regressions exercise these cues before and after indexing. Tags still require substantive review.
+The scoped report also shows unnumbered tables across domain notes when they share a sequence, priority or comparison cue with the reviewed scope. Check the operator and account views even outside the rule owners. A stale hold-release checklist survived the initial ordinary review because it was outside those owners. The report is advisory. Confirm the product, phase and applicable posting before changing an example.
+
+## Search by effect before selecting a mechanism
+
+Discovery retrieved related words but a shared keyword did not force anyone to inspect the other system. The ordinary audit initially missed this comparison. Always ask the comparison question before indexing, even with no lexical match. For each material mechanism search the vault and primary documents for the same economic event under different names and the same name with different effects. Cover relevant sibling products, intermediated routes and alternative settlement models. Explain exclusions. Change the actor, authority, point of commitment, available information or clock while keeping the loss fixed. Record the reusable invariant, the incompatible rule and the observation distinguishing them.
+
+For the compensation cues in scripts/review.py use a separate **comparison** public case. Put distinct mapped source IDs for the focal and contrasting evidence in Expected evidence. Include a failed analogy even if the answer is to exclude a product. Put imported effects that must never occur in Forbidden. Keep authority in another row. Comparison citations in the matrix are background only. Two identifiers check traceability, never independence or relevance. If evidence is missing keep the case outstanding. Review scope manually for omitted systems, ordinary words with other meanings and untriggered aliases. See [[Exception-Comparison]].

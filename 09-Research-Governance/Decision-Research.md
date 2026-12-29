@@ -3,6 +3,7 @@
 | Gap | Route | Evidence revision | Binding constraints | Conflict analysis | Remaining uncertainty | Disposition or residual choice |
 |---|---|---|---|---|---|---|
 | G002 | research | - | Restore funds and respect user limits. | Successful usage and interbank reservation are different. | None of the nine banks compared in [[Market-Comparison]] documents the K001 second-order decision. K002 and K003 permissions do not answer it. | Compare the two fictional variants under [[Simulation-Review]]. Seek applicable authority before any live policy choice. |
+| G014 | research | - | Prompt remedy where liable | Separate delayed proof from delayed execution | Current national authority and trigger | Keep Q013 open. No policy recommendation |
 
 ## When this applies
 

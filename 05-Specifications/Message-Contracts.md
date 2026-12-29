@@ -10,6 +10,15 @@ Proposed semantic contract for the simulator. [[Payment-Messages]] owns the vers
 |---|---|---|
 | PRF-01 | Single immediate SCT Inst under the 2025 EPC profiles | Use pain.001.001.09 for the profiled customer initiation, pacs.008.001.08 for the instruction, pacs.002.001.10 for confirmation (ACCP positive, RJCT negative) and pacs.028.001.03 for status investigation. Distinguish recall follow-up by purpose. |
 
+### External ordinary mapping
+
+| Rule | Exchange | Profile constraint |
+|---|---|---|
+| PRF-02 | Ordinary SCT instruction and exceptions | Use pacs.008.001.08, pacs.002.001.10 for Reject and pacs.004.001.09 for Return or positive recall response. Distinguish Recall and customer request in camt.056.001.08 and negative resolution in camt.029.001.09. Use camt.027.001.07 for non-receipt, camt.087.001.06 for value correction, camt.029.001.09 for answers and pacs.028.001.03 for status follow-up. |
+| PRF-03 | Ordinary exception | Match purpose, actor and settlement phase before interpreting the reason. ED05 for failed originator interbank funding. AM04 for insufficient beneficiary funds in a negative recovery answer. AM05 can accompany Reject or Return. Use AC04 for a closed-account Return only where disclosure allowed. |
+
+Keep local reasons separate from wire codes. Unknown code authority, conflicting phase or privacy uncertainty blocks automatic reliance and requires immediate investigation without pausing applicable duties. See [[Exception-Comparison]].
+
 ### Local semantic records
 
 The following fields support audit and replay even for direct channels without XML. A record can join an authenticated envelope, payment history and a status body. The simulator requires these data locally. Only the profile determines what may be serialized. For other profiles see [[Payment-Messages]] and [[Correspondent-Payments]].

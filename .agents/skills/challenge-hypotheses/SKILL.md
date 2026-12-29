@@ -16,3 +16,5 @@ Record rival predictions, sources, regulatory uncertainty, operational costs, fi
 Use Resolution-Questions and Counterexample-Checks to compare every alternative on each shared case and invariant. State what is known at decision time and what is revealed later. Keep deductions separate from observations. Run `python3 -B scripts/research.py --questions GAP` and inspect any unassigned evidence or reviewer objection.
 
 Run `python3 -B scripts/research.py --hypotheses GAP` with the real gap ID or follow the manual checks in the workflow. Report evidence, limits and the next warranted step. For edits update the handoff and run the vault checks.
+
+Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.

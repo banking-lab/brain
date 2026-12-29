@@ -24,7 +24,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E041 | G002 | scheme | context | S092 | 2026-12-28 | EPC | Steps 1, 2 and 8 pp. 14–16 | No confirmation within ten seconds | Lift payer reservation and maintain bank cover. No retail usage transition specified here. |
 | E042 | G002 | implementation | context | S093 | 2026-12-28 | Oracle | PDF pp. 11, 29, 67 | Outgoing SCT Inst | Deposit amount block and missing-response investigation. No combined daily admission trace. |
 | E043 | G002 | implementation | excluded | S094 | 2026-12-28 | Marqeta | Velocity controls and pending status | Card transfer | Pending counts in rolling limit. Different rail, window and control. |
-| E044 | G002 | law | context | S077 | 2026-12-28 | EU | PSD2 Article 79(1)–(2) | Refusal of authorised order | Verify contractual conditions, legal prohibition and notification. Does not define daily aggregation. |
+| E044 | G002 | law | context | S077 | 2026-12-29 | EU | PSD2 Article 79(1)–(2) | Refusal of authorised order | Verify contractual conditions, legal prohibition and notification. Does not define daily aggregation. |
 | E045 | G002 | scheme | context | S092 | 2026-12-28 | EPC | §4.2.3 p. 32 and §4.4 pp. 47–48 | Missing SCT Inst confirmation | Optional inquiry just after nine seconds can recover a result or prove non-delivery. No guaranteed investigation completion or daily counter rule. |
 | E046 | G002 | guidance | context | S069 | 2026-12-28 | European Commission | Questions 63–65 | Customer or account scope | Either aggregation scope is possible. This separate design choice does not establish discretion over unresolved usage. |
 | E047 | G002 | bank | context | S095 | 2026-12-28 | KBC | Status after ten seconds and transaction limit | Belgian retail instant transfer FAQ | Unknown status followed by final notification. Customer transaction limit at account level applies across channels. No daily counter transition during silence. |
@@ -45,3 +45,18 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E062 | G002 | guidance | excluded | S158 | 2026-12-28 | Ombudsfin | Annual report 2025 §4.1.5 | Belgian fraud recovery | Different trigger from ordinary missing confirmation. |
 | E063 | G002 | implementation | excluded | S159 | 2026-12-28 | Oracle | Table 5-3 | Digital Experience retail limits | Shows utilized and available totals without an admission trace. |
 | E064 | G002 | scheme | excluded | S037 | 2026-12-28 | EPC | Geographic list v8.0 | Search perimeter | Lists countries and territories. Does not establish applicable conduct rules. |
+| E065 | G014 | law | context | S077 | 2026-12-29 | EU | Arts 78–89 | Direct consumer EUR | Burden and remedy distinguish failure and lateness. No specific message timer. |
+| E066 | G014 | law | context | S083 | 2026-12-29 | Belgium | VII.55/3 | Direct order | Prompt restoration where liable. Historical reproduction. |
+| E067 | G014 | law | unavailable | S171 | 2026-12-29 | France | L133-22 I | Direct order | Indexed passages only. Need current consolidated text and treatment of absent proof. |
+| E068 | G014 | guidance | context | S164 | 2026-12-29 | Banque de France | Délai | Electronic classic | D+1 without automatic proof rule |
+| E069 | G014 | scheme | context | S160 | 2026-12-29 | EPC | CT‑01.03R | Reject | CSM send can follow D+1 |
+| E070 | G014 | operator | context | S161 | 2026-12-29 | EBA CLEARING | CGS features | STEP2 | Funding queue, no retail liability decision |
+| E071 | G014 | standard | context | S067 | 2026-12-29 | EPC | §2 | Interbank | Reject or return purpose distinct from liability |
+| E072 | G014 | bank | context | S168 | 2026-12-29 | Belfius | §50 | BE payer | Proof and immediate remedy if responsible |
+| E073 | G014 | bank | context | S169 | 2026-12-29 | Crédit Agricole | §3-2-1-3 | FR retail historical | Prompt restoration after bad execution |
+| E074 | G014 | bank | context | S167 | 2026-12-29 | ING | Transfer FAQ | DE retail | Closed account return is different |
+| E075 | G014 | bank | context | S166 | 2026-12-29 | BoursoBank | Friday scenario | FR retail | Visibility and proof requests only |
+| E076 | G014 | implementation | context | S163 | 2026-12-29 | Oracle | Accounting Queue | 14.7.5 | Posting separately observable in documentation |
+| E077 | G014 | implementation | searched | - | 2026-12-29 | GitHub | SEPA pacs.002 SCT rejection test reversal pacs.008 refund delayed sandbox | Public source and integration tests | Results included Pix and instant examples. No combined ordinary liability trace in results inspected |
+| E078 | G014 | implementation | context | S075 | 2026-12-28 | Solaris | Transfer reference | SCT | Identity only. Rechecked public guide for sandbox and reject controls on 29 December |
+| E079 | G014 | operator | context | S162 | 2026-12-29 | Bundesbank | p. 21 | German service | Different settlement stage |

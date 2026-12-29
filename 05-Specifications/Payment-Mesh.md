@@ -68,7 +68,7 @@ Use separate prefunded balances for ordinary and instant settlement. Record star
 ### BE → FR ordinary, EUR 50
 
 1. On a working Monday before cut-off, the payer checks the recipient, authorizes and reserves €50 of €200. Available balance becomes €150 and booked balance remains €200.
-2. BE submits pacs.008. Clearing accepts the item. When settlement occurs, the service moves €50 from BE to FR and records one settlement reference. BE converts the hold to one debit.
+2. On D BE converts the hold to a €50 debit against outgoing payable, then submits pacs.008. Clearing accepts the item. At settlement the service moves €50 from BE to FR with one reference. BE clears the payable against its settlement asset.
 3. FR receives the settled item and makes €50 available to its customer, taking €20 to €70. Reconcile both bank statements to the settlement reference. If FR instead discovers a closed account, book the incoming value to suspense and initiate a linked return under [[European-Credit-Transfers]]. Credit the payer back once returned funds arrive.
 
 ### FR → BE instant, EUR 50
@@ -98,7 +98,7 @@ Track customer order, bank processing, message delivery, settlement, recipient a
 |---|---|---|
 | Missing mandate, expired quote, required document absent or insufficient customer funds | Explain refusal, review or requote before dispatch | No money movement or silent change of terms |
 | Customer retries or network redelivers | Same order or message result, separate attempt record | No second reservation, debit, FX trade or credit |
-| Rejection before settlement | Reason recorded and holds released | No booked interbank movement |
+| Rejection before settlement | Verify reason and posting state. Release only intact holds. For an ordinary booked debit verify one linked recredit or reuse a prior remedy under SCT-04 and SCT-18 in [[Ordinary-Transfers]] | No interbank settlement, second credit or release of a consumed hold |
 | FR has booked but MA has no matched advice | Show funds in transit and open an investigation | No second FR movement, speculative credit or claim of failure |
 | Recall denied or return pending | Show original result and separate recovery status | No promise of refund or deletion of history |
 | Apparent success | One authorized set of balanced entries, required notices and recipient availability | No unrelated account changes, hidden duplicate or compensating refund masking a duplicate |
