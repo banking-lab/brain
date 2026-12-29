@@ -147,6 +147,20 @@ The date of the order is not enough. Who gave it matters too. Five cases differ.
 
 **Moroccan safeguard.** The manager keeps running the business, and disposals stand under the control of the court officer, who reports to the judge (S250, Article 566). The judgment takes effect on its date (Articles 563 and 584). Debts from before it may not be paid, although the judge can allow the officer to pay some of them (Article 690, in the rules common to all three procedures). A payment against that ban can be annulled within three years (Article 691). Article 503 does not name safeguard among the events that close an account. Articles 588 to 593, which can give the officer the accounts, belong to reorganisation and were not found to extend to safeguard. The code does not say whether a transfer is an act of management or of disposal, or whether the officer must approve it first.
 
+## An order still pending when the bank ends the account
+
+Research of 29 December 2026. The rules in [[Account-Holder-Events]] are unchanged until the next independent challenge of G016 is recorded.
+
+| Country | What the texts say | What stays open |
+|---|---|---|
+| MA | A Bank Al-Maghrib circular sets minimum clauses for every account agreement (S442). During the liquidation the client keeps enough money for operations in progress, or the bank may refuse them (model Article 57). Debts from operations in progress on the closing day are entered (model Article 58, as in S250, Article 505). Closure also ends standing instructions (model Article 56). The bank gives 60 days' notice (S442, directive 2/W/2022, Article 8) | “Operations in progress” is not defined, and no text says what happens to a transfer that is already sent when the money is missing |
+| FR | Five banks settle operations in progress after closure. Crédit Agricole, Banque Populaire and Crédit Mutuel ask the client to keep money for them (S443, S445, S450 and S345). LCL pays the balance only after they are settled (S446). Société Générale refuses what is presented after that period (S444) | None names a sent transfer. No law or ruling was found |
+| BE | Crelan, Attijariwafa, ING, Argenta and Keytrade settle operations in progress or keep their terms in force until then (S390, S411, S384, S447 and S448) | Belfius and ABN AMRO do not mention an ordinary transfer (S342, S449). No law or ruling was found |
+
+**What this suggests.** Completing a transfer that was sent before the end agrees with most of the terms read and with the Moroccan code. Holding the money for it agrees too. These are bank terms and one official model, not a ruling on that question. No bank describes the exact case, so there is no direct match.
+
+**The Moroccan model on other points.** Electronic records prove an operation until the client shows otherwise (model Article 40). The client has 30 days from receipt to dispute a statement (model Article 43). After a death the bank first takes what it is owed, and the heirs receive the rest (model Article 55). The model names reorganisation and liquidation as closing the account, not safeguard. These are minimum clauses since 19 September 2019, with two years to adapt older agreements. Whether the 30 days bind heirs who never received a statement is open.
+
 ## Not established
 
 - French and Moroccan consumer debt settlement and other procedures. The French and Moroccan safeguards were read only for who controls the assets.
@@ -158,4 +172,4 @@ The date of the order is not enough. Who gave it matters too. Five cases differ.
 - Whether later laws changed the cited Moroccan articles. The only later change found to the commercial code concerns cheques (S392), and S393 describes the insolvency book as unchanged. No change to the cited articles of the code of obligations was found. Neither check was exhaustive.
 - How an heir's right to a share fits with a bank account and undivided ownership at BE and FR, and which moment the articles on ignorance protect.
 - Joint accounts, which [[Joint-Account-Evidence]] covers. Matrimonial property, estates under foreign law and insolvency opened in another country. S398 was read only for its general rule.
-- A legal rule in Belgium or France on pending items when the bank ends the account. S390 and S411 are bank terms.
+- A legal rule or ruling in Belgium or France on pending items when the bank ends the account. Only bank terms were found.

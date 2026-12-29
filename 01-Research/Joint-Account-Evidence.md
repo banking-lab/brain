@@ -37,12 +37,18 @@ No ruling read here decides a transfer that was sent from a joint account but no
 | S414 [Dutch complaints committee Kifid, 20 May 2026, 2026-0480](https://www.kifid.nl/media/ue0pjhzs/uitspraak-2026-0480.pdf) | A bank did not have to block a joint account at a death. The other holder could go on using it until the settlement, unless the bank had concrete signs of abuse or a clear conflict. The sole heir could not limit that power alone. That bank's terms let the heir and the other holder each use the balance alone | Dutch, non-binding and based on that bank's terms |
 | S415 [Kifid, 5 April 2022, 2022-281, with Rabobank terms 55 and 57](https://www.kifid.nl/media/rsdlirqn/uitspraak-2022-0281.pdf) | One holder's notice turns separate signing into joint signing. Heirs can give that notice only together. Orders given earlier may be carried out if the bank can no longer prevent them | Dutch terms quoted in an annex. The dispute itself concerned another point |
 
+| S442 [Bank Al-Maghrib circular 15/W/16, model agreement for a sight account, Articles 15 to 20](https://www.bkam.ma/content/download/814412/8935685/Recueil%20des%20textes%20l%C3%A9gislatifs%20et%20r%C3%A9glementaires%20de%20BAM%20_%20VF.pdf) | All holders sign, unless they gave each other or one of them a mandate. Ending one mutual mandate ends the others. The account closes when one holder dies. At closure the money is deemed to belong to the holders in equal parts, unless they agreed otherwise in writing and told the bank. In a dispute the bank may suspend the account until an agreement or a court decision | Official minimum clauses since 19 September 2019, with two years to adapt older agreements. A sent order is not mentioned. Later changes were not confirmed |
+| S445 Banque Populaire, consumer accounts, January 2023 | One holder's notice turns a joint account into one that needs every signature, except for operations being completed that day. After a death the other holder continues until an heir objects | One regional bank. The edition may be superseded |
+| S443 Crédit Agricole, consumer accounts, August 2025 | After a death the other holders continue unless the heirs object | One regional bank |
+
+**The Moroccan model and the draft disagree.** [[Joint-Account-Events]] keeps a Moroccan joint account open after one holder's death as a provisional choice. The model closes it. The model also needs every signature unless a mandate exists, which matters when no agreement can be found. The rules are unchanged until the next independent challenge of G017 is recorded.
+
 ## What this supports
 
 - Record who gave the order and which signatures the account needs. Titles do not show it.
 - Keep signing power, ownership and claims of heirs or creditors apart.
 - In France the other holder's power continues after a death or guardianship if the agreement is proved and nobody objected.
-- In Belgium and Morocco the draft stops new orders after a death. The Belgian reason is the tax list and most bank terms read. The Moroccan reason is uncertainty.
+- In Belgium and Morocco the draft stops new orders after a death. The Belgian reason is the tax list and most bank terms read. The Moroccan reason was uncertainty, and the official model now supports it for a death.
 - A sent order of the unaffected holder is not the affected holder's mandate. The draft therefore judges it by its own test in Belgium and France.
 
 ## Not established
@@ -51,9 +57,9 @@ No ruling read here decides a transfer that was sent from a joint account but no
 - Whether a Belgian bank that knows of a death may still debit a co-holder's order sent before it knew. The draft completes it. The contrary reading is that the debit takes money that passes to heirs before the list is filed.
 - How the default of equal parts between creditors fits with a bank balance and with money presumed undivided between spouses.
 - Whether a French objection reaches an order already received. S407 made a bank answer for later cheques, which supports the contrary reading.
-- Whether one holder's event closes a Moroccan collective account.
+- Whether a Moroccan agreement older than the official model closes a collective account at one holder's event, and whether incapacity or insolvency of one holder closes it. The model names only a death.
 - What a co-holder may do in Belgium or Morocco after the other loses capacity.
 
 ## Search limits
 
-One Moroccan ruling of 2022 on a transfer from a joint account appears in the case index of jurisprudence.ma, but the site refused access and it was not read. No terms of a bank in Morocco were found. Searches for Belgian rulings on a joint account in bankruptcy and for French rulings on the co-holder's orders in liquidation found only the material above. Matrimonial property law was not researched.
+One Moroccan ruling of 2022 on a transfer from a joint account appears in the case index of jurisprudence.ma, but the site refused access and it was not read. The official Moroccan model agreement was read, but no single bank's terms. Searches for Belgian rulings on a joint account in bankruptcy and for French rulings on the co-holder's orders in liquidation found only the material above. Matrimonial property law was not researched.
