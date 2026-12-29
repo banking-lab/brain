@@ -12,13 +12,13 @@ if __package__:
     from .blockers import Blockers, COMMANDS
     from .decision_research import DecisionResearch
     from .dimensions import Dimensions
-    from .review import CONTROLS, QUESTIONS, case_rows, cues, draft_questions, incomplete
+    from .review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, incomplete, print_prompts
 else:
     import spec_checks, spec_mutations
     from blockers import Blockers, COMMANDS
     from decision_research import DecisionResearch
     from dimensions import Dimensions
-    from review import CONTROLS, QUESTIONS, case_rows, cues, draft_questions, incomplete
+    from review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, incomplete, print_prompts
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
@@ -26,6 +26,16 @@ URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
 SKILLS = "shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+
+# Shaped like rule IDs in these notes but naming something else.
+NON_RULES = {
+    "European-Credit-Transfers": {"CT-01", "R2026"},
+    "Payment-Messages": {"INV-42"},
+    "Bank-Adapter-Contract": {"BE-42"},
+}
+# These two indexes list every ID, so naming one there says nothing.
+INDEXES = {"Coverage-Matrix", "Source-Registry"}
+ID = re.compile(r"\b(?:" + RULE + r"|[SG][0-9]{3,})\b")
 
 
 def items(cell):
@@ -61,12 +71,20 @@ class Audit:
         self.drafts = {}
         self.missing = {}
         self.controls = defaultdict(lambda: defaultdict(list))
+        self.shared = defaultdict(set)
+        self.mentions = defaultdict(set)
         self.prose = defaultdict(list)
         self.urls = defaultdict(set)
         self.dependencies = {}
         self.reverse = defaultdict(set)
         self.evidence = {}
         self.source_issues = {}
+        self.governance = defaultdict(set)
+        for folder in (self.gov, root / "07-Decisions"):
+            for path in folder.glob("*.md"):
+                if path.stem not in INDEXES:
+                    for ref in ID.findall(URL.sub("]", path.read_text(encoding="utf-8"))):
+                        self.governance[ref].add(path.stem)
         self.log = (root / "07-Decisions/Decision-Log.md").read_text(encoding="utf-8")
         for name in SKILLS:
             if not (root / ".agents/skills" / name / "SKILL.md").is_file():
@@ -97,14 +115,12 @@ class Audit:
 
     def inventory(self):
         references = defaultdict(set)
-        non_rules = {
-            "European-Credit-Transfers": {"CT-01", "R2026"},
-            "Payment-Messages": {"INV-42"},
-            "Bank-Adapter-Contract": {"BE-42"},
-        }
         for name, body in sorted(self.notes.items()):
             for link in URL.findall(body):
                 self.urls[link.split("#")[0]].add(name)
+            # Ignore URLs, whose paths can contain something shaped like an ID.
+            for ref in ID.findall(URL.sub("]", body)):
+                self.mentions[ref].add(name)
             for n, cells in rows(body):
                 rid = cells[0]
                 if re.fullmatch(RULE, rid):
@@ -115,7 +131,7 @@ class Audit:
                     self.defs[rid] = name
                     self.drafts[rid] = (n, " ".join(cells[1:]))
             for ref in re.findall(r"\b" + RULE + r"\b", URL.sub("]", body)):
-                if ref not in non_rules.get(name, set()):
+                if ref not in NON_RULES.get(name, set()):
                     references[ref].add(name)
         for ref in sorted(references.keys() - self.defs.keys()):
             self.errors.append(f"undefined {ref} in {sorted(references[ref])}")
@@ -214,6 +230,7 @@ class Audit:
                     self.errors.append(f"{name}:{n} unknown review rule or check")
                     continue
                 for rid in ids:
+                    self.shared[rid] |= ids - {rid}
                     if self.matrix[rid][-1] != f"[[{name}]]":
                         self.errors.append(f"{name}:{n} {rid} case outside indexed example")
                     if "comparison" in checks:
@@ -279,6 +296,10 @@ class Audit:
                 flags = active & cues(" ".join(cells)) & {"sequence", "priority", "comparison"}
                 if flags:
                     print(f"{name}:{n} inspect related table [{', '.join(sorted(flags))}] {cells[0][:90]}")
+        places = [((self.defs[r], self.drafts[r][0]), self.drafts[r][1]) for r in sorted(scope)]
+        places += [((name, n), self.notes[name].splitlines()[n - 1])
+                   for name in sorted({self.defs[r] for r in scope}) for n, _ in self.prose[name]]
+        print_prompts(places)
         return any(self.blocks[r] for r in scope)
 
     def check_gaps(self):
@@ -290,6 +311,35 @@ class Audit:
                     self.errors.append(f"{key} unknown affected rule {rid}")
                 for target in self.defs if rid == "*" else [rid]:
                     self.blocks[target].add(key)
+
+    def links(self, key):
+        """Return each relation separately. An empty one never means that nothing is affected."""
+        seeds = items(self.gaps[key][0]) if key in self.gaps else {key}
+        if "*" in seeds:
+            seeds = set(self.defs)
+        affected = closure(seeds, self.reverse) & self.defs.keys()
+        rules = seeds & self.defs.keys()
+        needed = closure(rules, self.dependencies) - rules
+        known = affected | needed
+        siblings = {r for r in self.defs if self.defs[r] in {self.defs[s] for s in rules}}
+        cased = set().union(*(self.shared[r] for r in rules))
+        named = set(self.mentions[key])
+        gaps = {b for r in rules | needed for b in self.blocks[r]} & self.gaps.keys()
+        if key in self.sources:
+            named |= self.urls[URL.search(self.sources[key][0])[1].split("#")[0]]
+            gaps |= self.decisions.by_source.get(key, set())
+            supported = self.reverse[key] & self.defs.keys()
+            gaps |= {b for r in supported for b in self.blocks[r]} & self.gaps.keys()
+        return {"impact": sorted(affected),
+                "notes": sorted({self.defs[r] for r in affected}),
+                "direct_flags": {r: sorted(self.blocks[r]) for r in sorted(seeds) if self.blocks[r]},
+                "prerequisites": sorted(needed),
+                "unlinked_same_case": sorted(cased - known),
+                "unlinked_same_note": sorted(siblings - cased - known),
+                "examples": sorted({self.matrix[r][-1][2:-2] for r in rules if self.matrix[r][-1] != "-"}),
+                "named_or_cited_in": sorted(named),
+                "governance_notes": sorted(self.governance[key]),
+                "open_gaps": sorted(gaps)}
 
     def revision(self, rid):
         parts = []
@@ -444,22 +494,30 @@ def main(argv=None):
             audit.blockers.report("work", gap)
             print(f"{gap} research: {route}, {len(flags)} blockers. Inspect --decision {gap}")
         blocked = audit.review(scope)
+        if args.review != "*":
+            links = audit.links(args.review)
+            for name in ("unlinked_same_case", "unlinked_same_note"):
+                print(f"Outside this scope, {name}:", ", ".join(links[name]) or "none found")
         print("Draft review blocked" if blocked else "No automated draft blockers. Inspect prose and evidence manually.")
         return 2 if blocked else 0
     if args.impact:
         key = args.impact
         if key not in audit.sources and key not in audit.defs:
             parser.error(f"unknown rule or source {key}")
-        affected = closure([key], audit.reverse) & audit.defs.keys()
-        if key in audit.sources:
-            url = URL.search(audit.sources[key][0])[1].split("#")[0]
-            if verification:
-                verification.impact(key)
-            print("Decision research:", ", ".join(sorted(audit.decisions.by_source[key])) or "no gap links")
-            print("Citing notes:", ", ".join(sorted(audit.urls[url])))
-        print("Declared impact:", ", ".join(sorted(affected)) or "no rule links")
-        for name in sorted({audit.defs[r] for r in affected}):
+        links = audit.links(key)
+        if verification and key in audit.sources:
+            verification.impact(key)
+        print("Open gaps linked by research, supported rules or prerequisites:", ", ".join(links["open_gaps"]) or "none found")
+        for rid, flags in links["direct_flags"].items():
+            print(f"Direct flags {rid}:", ", ".join(flags))
+        print("Named or cited in domain notes:", ", ".join(links["named_or_cited_in"]) or "none found")
+        print("Named in governance or decision notes:", ", ".join(links["governance_notes"]) or "none found")
+        print("Declared impact:", ", ".join(links["impact"]) or "no rule links")
+        for name in links["notes"]:
             print(name)
+        for name in ("prerequisites", "examples", "unlinked_same_case", "unlinked_same_note"):
+            print(f"{name}:", ", ".join(links[name]) or "none found")
+        print("Unlinked rules are leads, not dependencies. " + UNSEARCHED)
         return 0
     if args.ready:
         if args.ready not in audit.defs:

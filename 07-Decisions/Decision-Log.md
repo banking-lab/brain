@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-29 — Public repositories under the MIT License
+
+The owner confirmed that both Banking Lab repositories, this vault and the separate evaluation repository, are intentionally public and MIT-licensed. This lets anyone inspect and reuse the research, specifications and public checks. See the [license](../LICENSE).
+
+This supersedes only the word private in the first decision below, on research and independent verification. That entry keeps its original wording as history. Its separation requirement still applies: private test cases, answer keys and other private evaluation material must stay out of public repositories and away from builders. Publication approves no banking requirement, experiment or builder handoff. The owner handles GitHub permissions and branch protection.
+
 ## 2026-12-29 — Compare unresolved usage in fictional bank profiles
 
 The owner approved specifying the unresolved daily amount as an experimental setting for isolated simulations. This allows the lab to compare access after restoration with the risk of two successes exceeding the daily maximum. Keep both outcomes observable and require an explicit selection. See [[Bank-Configuration]], [[Payment-Rules]] and [[Simulation-Review]].
