@@ -54,16 +54,22 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E220 | G002 | BE | reproduction | unconfirmed | Updated to 3 December 2026 | S328 private Dutch consolidation | S329 French VII.49 agrees. Official Justel page requires a human visitor |
 | E221 | G014 | BE | index | unconfirmed | Issues through 29 December 2026 | S327 private daily index | S328 consolidation agrees through 3 December. Official issue pages refused |
 | E222 | G002 | BE | reproduction | unconfirmed | Published 24 December 2026 | S330 private copy | Official issue PDF refused. S327 index lists the same number and date |
-| E223 | G015 | EU | official | historical | 2014 edition as adopted | S332 through the EU Publications Office | EUR-Lex page returned a browser challenge |
+| E223 | G015 | EU | official | unconfirmed | Consolidated 16 November 2026, later amendments not checked | S332 through the EU Publications Office | EUR-Lex page returned a browser challenge |
 | E224 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access |
 | E225 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S335 | Légifrance refused automated access |
 | E226 | G015 | MA | official | unconfirmed | 2021 consolidation | S253 | Guidance S252 covers screening only |
 | E227 | G015 | MA | official | unconfirmed | 2019 consolidation | S250 | No later consolidation found |
-| E229 | G015 | EU | official | applicable | 2026-12-29 | S051 Article 5d and recital 26 | - |
+| E229 | G015 | EU | official | applicable | 2026-12-29 | S356 through the EU Publications Office | S051 as adopted gives the same Article 5d and recital 26 |
 | E230 | G015 | BE | official | unconfirmed | 2006 ruling, cited in a 2024 opinion, later rulings not searched fully | S336 on the official case law portal | S337 lists it under Article 1455 |
 | E231 | G015 | BE | reproduction | unconfirmed | Updated to 22 December 2026 | S337 | Official Justel page refused automated access |
 | E232 | G015 | FR | official | unconfirmed | 2022 ruling, later rulings not searched fully | S338 on the court's site | S334 gives the code text it applies |
 | E233 | G015 | FR | official | unconfirmed | 2003 ruling under the 1991 law, later rulings not searched fully | S339 on the court's site | S334 gives the current code text |
+| E241 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access. The text as adopted reads the same in Article 24 |
+| E242 | G015 | EU | official | unconfirmed | Consolidated 16 November 2026, later amendments not checked | S332 through the EU Publications Office | The 2014 text as adopted reads the same in Articles 6 and 7 |
+| E243 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access. S355 applies L523-1 in 2026 |
+| E247 | G015 | MA | official | unconfirmed | Ministry of Justice text of March 2026 | S350 | The official bulletin file 7485 opened but its text could not be extracted. S357 quotes the same articles |
+| E249 | G015 | BE | reproduction | unconfirmed | 2009 ruling, later rulings not searched fully | S352 in a law review | S336 on the official portal gives the later cited principle |
+| E252 | G015 | FR | reproduction | unconfirmed | 2026 ruling | S355 on a public case law site | The court site was not tried for this ruling |
 | E280 | G016 | FR | reproduction | unconfirmed | 2021 ruling, later rulings not read | S370 through a hosted reader | Court site refused access to later decisions |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |

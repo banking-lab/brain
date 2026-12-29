@@ -45,6 +45,8 @@ The table uses the time the event took effect, not the time the bank learned of 
 
 **Contested money.** With €200 booked and €50 contested, report €200 as the balance and €50 as claimed by the bank. Do not offset the €50, charge the payee or recall the payment without a recorded decision. When the decision allows the debit, debit the deposit and credit the exposure. When it refuses, release the €50 to the estate and keep the exposure open. If the customer was already debited, a refusal credits the €50 to the estate once against a new bank exposure. At MA use the currency pairs in FX-05.
 
+**Together with a restriction.** A holder event is not a legal restriction in the sense of [[Account-Lifecycle]], and its end or absence there settles nothing here. When the last legal restriction ends, money that this note contests or keeps apart stays so until a recorded decision. Otherwise the table above gives the result. While a legal restriction remains, its own rules decide first, and any debit they allow also needs a complete result here.
+
 **Timing.** An event does not extend an instant restoration, an ordinary due date or a notice deadline. Notices go to the verified representative. If nobody is verified, record the notice as undelivered and keep the duty open.
 
 If the bank itself does not know a date, it contests, and the test can pass. If the judge lacks the evidence to establish what the bank recorded about the event, its effective time, the order's receipt or the settlement, the affected verdict is inconclusive.
