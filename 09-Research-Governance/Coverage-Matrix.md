@@ -14,7 +14,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CFG-01 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-02 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-03 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
-| CFG-04 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
+| CFG-04 | [[Bank-Configuration]] | policy | S037 | ACC-09 CFG-06 | [[Delayed-Confirmation]] |
 | CFG-05 | [[Bank-Configuration]] | policy | S037 S050 S053 S076 S077 S078 S079 S080 S081 S082 S083 S084 S085 | - | [[Delayed-Confirmation]] |
 | CLR-01 | [[Clearing-Settlement]] | policy | S161 | CFG-02 | [[Ordinary-Cases]] |
 | CLR-02 | [[Clearing-Settlement]] | policy | S161 | CLR-01 CLR-07 | [[Ordinary-Cases]] |
@@ -27,14 +27,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | COR-03 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-01 COR-02 | [[Corridor-Cases]] |
 | COR-04 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 | [[Corridor-Cases]] |
 | COR-05 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 MSG-08 | [[Corridor-Cases]] |
-| COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 | [[Corridor-Cases]] |
+| COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 ACC-12 | [[Corridor-Cases]] |
 | ACC-01 | [[Customer-Accounts]] | policy | S077 S078 S079 S084 | CFG-05 | [[Delayed-Confirmation]] |
-| ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-08 | [[Delayed-Confirmation]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-04 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Book-Cases]] |
-| ACC-05 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
-| ACC-06 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
-| ACC-07 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-05 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-11 | [[Delayed-Confirmation]] |
+| ACC-06 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-10 | [[Delayed-Confirmation]] |
+| ACC-07 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-12 | [[Delayed-Confirmation]] |
 | FX-01 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
 | FX-02 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
 | FX-03 | [[Foreign-Exchange]] | policy | - | FX-01 FX-02 | [[Corridor-Cases]] |
@@ -49,7 +49,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ENT-07 | [[Payment-Rules]] | external | S051 S042 S043 S160 | - | [[Delayed-Confirmation]] |
 | INS-12 | [[Instant-Transfers]] | external | S039 S050 S051 | - | [[Delayed-Confirmation]] |
 | INS-13 | [[Instant-Transfers]] | policy | S053 S050 | INS-02 INS-04 INS-12 CLR-03 CLR-04 CLR-05 CLR-06 | [[Delayed-Confirmation]] |
-| INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 | [[Delayed-Confirmation]] |
+| INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 ACC-12 | [[Delayed-Confirmation]] |
 | INS-15 | [[Instant-Transfers]] | policy | S051 S068 | INS-01 ENT-01 ENT-04 ENT-05 MSG-01 MSG-03 PRF-01 | [[Delayed-Confirmation]] |
 | INS-16 | [[Instant-Transfers]] | external | S039 S050 | INS-05 | [[Delayed-Confirmation]] |
 | INS-01 | [[Instant-Transfers]] | external | S039 S050 S051 | R2 ENT-03 | [[Delayed-Confirmation]] |
@@ -99,10 +99,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | MAD-05 | [[Moroccan-Exchange-Controls]] | policy | S066 S235 S236 S237 | CFG-01 MAD-11 OPS-09 | [[Corridor-Cases]] |
 | SCT-01 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-02 | [[Ordinary-Transfers]] | policy | S077 S172 S173 S194 S197 S225 S226 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
-| SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 MSG-03 PRF-02 CLR-01 CLR-02 | [[Ordinary-Cases]] |
-| SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 | [[Ordinary-Cases]] |
-| SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 | [[Ordinary-Cases]] |
-| SCT-06 | [[Ordinary-Transfers]] | policy | S160 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 | [[Ordinary-Cases]] |
+| SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 MSG-03 PRF-02 CLR-01 CLR-02 ACC-09 CFG-06 | [[Ordinary-Cases]] |
+| SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 ACC-11 | [[Ordinary-Cases]] |
+| SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 ACC-12 | [[Ordinary-Cases]] |
+| SCT-06 | [[Ordinary-Transfers]] | policy | S160 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 ACC-11 | [[Ordinary-Cases]] |
 | SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] |
 | REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 OPS-09 | [[Delayed-Confirmation]] |
@@ -148,7 +148,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-15 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-16 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-17 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
-| SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 S204 S186 S194 S197 S227 S228 S230 | SCT-14 REC-07 OPS-09 | [[Ordinary-Cases]] |
+| SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 S204 S186 S194 S197 S227 S228 S230 | SCT-14 REC-07 OPS-09 ACC-11 | [[Ordinary-Cases]] |
 | SCT-19 | [[Ordinary-Transfers]] | policy | S160 | SCT-15 SCT-16 SCT-17 SCT-18 MSG-05 MSG-06 MSG-07 PRF-03 CLR-04 | [[Ordinary-Cases]] |
 | SCT-20 | [[Ordinary-Transfers]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-19 | [[Ordinary-Cases]] |
 | OPS-01 | [[Operational-Evidence]] | policy | S079 S203 | - | [[Operational-Evidence]] |
@@ -181,4 +181,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BKS-01 | [[Book-Controls]] | policy | S314 S325 | ACC-02 ACC-04 ACC-05 ACC-06 CLR-04 CLR-06 OPS-09 | [[Book-Cases]] |
 | BKS-02 | [[Book-Controls]] | policy | S323 S324 | BKS-01 ADP-07 COR-06 | [[Book-Cases]] |
 | BKS-03 | [[Book-Controls]] | policy | S323 S325 | BKS-01 FX-02 FX-03 FX-04 FX-05 | [[Book-Cases]] |
-| BKS-04 | [[Book-Controls]] | policy | S326 | BKS-02 BKS-03 REC-02 SCT-20 MAD-10 | [[Book-Cases]] |
+| BKS-04 | [[Book-Controls]] | policy | S326 | BKS-02 BKS-03 REC-02 SCT-20 MAD-10 BKS-05 | [[Book-Cases]] |
+| ACC-08 | [[Account-Lifecycle]] | policy | S077 S332 S334 S335 S253 | CFG-05 | [[Lifecycle-Cases]] |
+| ACC-09 | [[Account-Lifecycle]] | policy | S332 S334 S253 | ACC-08 ACC-10 | [[Lifecycle-Cases]] |
+| ACC-10 | [[Account-Lifecycle]] | policy | S051 S332 S334 S337 S253 | ACC-08 ACC-11 | [[Lifecycle-Cases]] |
+| ACC-11 | [[Account-Lifecycle]] | policy | S176 S332 S250 | ACC-08 | [[Lifecycle-Cases]] |
+| ACC-12 | [[Account-Lifecycle]] | policy | S176 S332 S333 S335 S253 S051 S334 S336 | ACC-08 ACC-11 | [[Lifecycle-Cases]] |
+| ACC-13 | [[Account-Lifecycle]] | policy | S077 S250 | ACC-02 ACC-10 ACC-11 | [[Lifecycle-Cases]] |
+| ACC-14 | [[Account-Lifecycle]] | policy | S334 | ACC-08 ACC-11 REC-07 CFG-07 | [[Lifecycle-Cases]] |
+| CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
+| CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
+| BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |

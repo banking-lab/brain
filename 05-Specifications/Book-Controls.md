@@ -8,6 +8,7 @@ Proposed public controls, 29 December 2026. Apply to the existing fictional paym
 | BKS-02 | Each owner, account, currency and statement cut | Match both books independently by leg. Reconcile the prior close, complete statement, signed entries and new close. Require item allocation before confirming a match. |
 | BKS-03 | Local exchange and subsequent recovery | Recompute the agreed ticket exactly. Require both local currency pairs or neither. Keep a reverse ticket, differences and claims distinct. |
 | BKS-04 | Close, restart, reassignment and correction | Preserve each outstanding item until independently resolved. Require an independent reviewer and an immutable reconciliation revision. A zero net balance cannot close a case. |
+| BKS-05 | Restricted, contested, closing and closed accounts | At each cut derive spendable money from booked balance, holds, contested and restricted amounts by identity. List every named obligation to a former holder and every contested outflow with its age. Closing the account cannot remove an item from the roster. Compare the restriction history with an independent source. |
 
 ## From order to posting
 

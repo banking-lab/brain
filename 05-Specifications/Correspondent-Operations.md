@@ -20,7 +20,7 @@ After authenticating the sender and its right to view the item, look up the orig
 | BE → MA | BE deposit | MA deposit |
 | MA → BE | MA deposit | BE deposit |
 | FR → MA | FR payer deposit | MA deposit |
-| MA → FR | MA deposit | FR recipient deposit if eligible, otherwise suspense after booking |
+| MA → FR | MA deposit | FR recipient deposit if eligible or if ACC-12 allows a restricted credit, otherwise suspense after booking |
 
 On a direct FR customer leg, use FR's own journal as account evidence. BE as sender debits the customer liability and credits its FR nostro asset on confirmation. BE as recipient debits its FR nostro and credits the customer. For MA use the paired currency journals in [[Foreign-Exchange]]. If funds are proven received but cannot be applied, debit the incoming asset and credit EUR suspense once. On resolution debit suspense instead of recognizing the asset again. No unilateral reversal of FR's entry.
 

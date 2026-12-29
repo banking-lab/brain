@@ -54,3 +54,11 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E220 | G002 | BE | reproduction | unconfirmed | Updated to 3 December 2026 | S328 private Dutch consolidation | S329 French VII.49 agrees. Official Justel page requires a human visitor |
 | E221 | G014 | BE | index | unconfirmed | Issues through 29 December 2026 | S327 private daily index | S328 consolidation agrees through 3 December. Official issue pages refused |
 | E222 | G002 | BE | reproduction | unconfirmed | Published 24 December 2026 | S330 private copy | Official issue PDF refused. S327 index lists the same number and date |
+| E223 | G015 | EU | official | historical | 2014 edition as adopted | S332 through the EU Publications Office | EUR-Lex page returned a browser challenge |
+| E224 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access |
+| E225 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S335 | Légifrance refused automated access |
+| E226 | G015 | MA | official | unconfirmed | 2021 consolidation | S253 | Guidance S252 covers screening only |
+| E227 | G015 | MA | official | unconfirmed | 2019 consolidation | S250 | No later consolidation found |
+| E229 | G015 | EU | official | applicable | 2026-12-29 | S051 Article 5d and recital 26 | - |
+| E230 | G015 | BE | official | unconfirmed | 2006 ruling, cited in a 2024 opinion, later rulings not searched fully | S336 on the official case law portal | S337 lists it under Article 1455 |
+| E231 | G015 | BE | reproduction | unconfirmed | Updated to 22 December 2026 | S337 | Official Justel page refused automated access |

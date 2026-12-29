@@ -6,13 +6,15 @@ Local ledger proposal for each bank. Only an authorized account holder can initi
 
 | Rule | Condition | Result |
 |---|---|---|
-| ACC-01 | Source closed, frozen for debit, wrong currency or unauthorized | Refuse before a hold. Hide account details from unauthorized users. |
-| ACC-02 | Active source and full debit ≤ booked balance less active holds | Reserve once. Available falls, booked stays unchanged. No overdraft. |
+| ACC-01 | Source closed, frozen for debit, wrong currency or unauthorized | Refuse a new order before a hold. Hide account details from unauthorized users. |
+| ACC-02 | Active source and full debit ≤ booked balance less active holds and any contested or restricted amount under ACC-08 | Reserve once. Available falls, booked stays unchanged. No overdraft. |
 | ACC-03 | Insufficient available amount | INSUFFICIENT_FUNDS. Never partially reserve. |
 | ACC-04 | Local accounts active, distinct and eligible | In one balanced entry debit payer deposit liability and credit recipient deposit liability. Reject identical accounts. No external message. |
-| ACC-05 | Definitive failure before booking | Release the matching hold once. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
-| ACC-06 | Authoritative success with outstanding hold | Replace the hold with the final debit in one local transaction. After timeout restoration follow [[Instant-Transfers]] instead. |
-| ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
+| ACC-05 | Definitive failure before booking | Release the matching hold once. A restricted or closed account follows ACC-11. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
+| ACC-06 | Authoritative success with outstanding hold | Replace the hold with the final debit in one local transaction. If the account was restricted after sending follow ACC-10. After timeout restoration follow [[Instant-Transfers]] instead. |
+| ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. A freeze that still permits crediting follows ACC-12. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
+
+If an account is restricted or closed, or a person loses authority, while an order is outstanding, use [[Account-Lifecycle]].
 
 For ordinary transfers see [[Ordinary-Transfers]] for consumption at pre-send debit. No hold remains to convert on settlement.
 
