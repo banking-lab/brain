@@ -106,6 +106,14 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E405 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 490, 490/2 and 499/4. The official Justel page was not used |
 | E406 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
 | E407 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
+| E408 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 71, 72 and 74. National law applies them |
+| E409 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Articles VII.41, VII.42 and VII.44. The official Justel page was not used |
+| E410 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 | Articles L133-19, L133-23 and L133-24. Légifrance refused access on earlier attempts |
+| E411 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 2005, 2008 and 2009. The official Justel page was not used |
+| E412 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 2005, 2008 and 2009. Légifrance refused access on earlier attempts |
+| E414 | G016 | MA | official | unconfirmed | 2019 consolidation | S250 | Articles 519, 560 to 574, 584, 690 and 691. Complete list of later changes not confirmed |
+| E415 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Articles 794, 795, 798 and 806. No newer consolidation found |
+| E416 | G016 | MA | reproduction | unconfirmed | 2012 rulings, further appeal not checked | S440 | Nos. 768 and 420 of 2012. Read on a private site |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
 | E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |

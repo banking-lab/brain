@@ -106,11 +106,40 @@ The three objections to G016 share one cause with those to G015. A rule named an
 
 **Not found.** No Belgian or Moroccan limit for small balances like the French one was found. Belgium has only the advance for a surviving partner. The text of the French order of 7 May 2015 could not be opened. S438 summarises it.
 
+## An order given after the holder's death
+
+Research of 29 December 2026. The rules in [[Account-Holder-Events]] are unchanged until the next independent challenge of G016 is answered.
+
+The date of the order is not enough. Who gave it matters too. Four cases differ.
+
+| Who ordered | What the texts say | What stays open |
+|---|---|---|
+| The holder, before the death | The holder consented. This is the older question of the pending order, see Q030 | Whether a pending order survives the death |
+| Somebody with the holder's login or card, after the death | The payer did not consent, and a recorded use of the login does not by itself prove consent (S077, Article 72, S371, VII.42, and S335, L133-23). A payment without consent is refunded (VII.43 and L133-18). No text read makes an exception for a bank that did not know of the death | S439 reports that heirs received nothing where the bank was not shown to know. The bank may also say that the credentials were kept with gross negligence, which puts the loss on the payer (VII.44 and L133-19). It must prove that |
+| Somebody with a mandate, after the death, who did not know | What an agent does in ignorance is valid (S372 and S378, Article 2008). At MA the third party must also be unaware (S380, Article 939) | Whether the bank counts as the third party |
+| Somebody with a mandate, after the death, who knew | The agent's acts still bind toward third parties in good faith (S372 and S378, Article 2009) | Whether an unaware bank is such a third party, or itself the holder's agent. At MA Article 939 protects only an unaware agent |
+
+| Source | Finding | Limit |
+|---|---|---|
+| S077 PSD2, Articles 71, 72 and 74 | The user must report an unauthorised payment without undue delay and within 13 months. The bank must prove authentication, and a recorded use of the instrument is not necessarily enough. Gross negligence with the credentials puts all losses on the payer | Death is not mentioned |
+| S371 Belgian Economic Law Code, VII.41, VII.42 and VII.44 | The same three rules | Unofficial. Death is not mentioned |
+| S335 French monetary code, L133-19, L133-23 and L133-24 | The same three rules. The payer is not liable if the credentials were misused without the payer's knowledge | Unofficial. Death is not mentioned |
+| S372 and S378, Articles 2005 and 2009 of each civil code | A withdrawn mandate cannot be held against third parties who did not know. After the end of a mandate the agent's commitments are carried out toward third parties in good faith | Unofficial. Neither article names a bank or a login |
+| S439 [Kohen Avocats](https://kohenavocats.com/compte-parent-decede-vide-arnaque-banque-refuse-rembourser-heritier-recuperer-argent/) | Bordeaux, 11 December 2023, 21/02381, is said to refuse heirs a refund for card payments in the first days after a death, because nothing showed that the bank already knew, and yet not to apply the 13 months to them. Montpellier, 15 January 2025, 24/00851, and Bastia, 19 November 2025, 24/00412, are said not to apply the 13 months either. Grenoble, 6 February 2024, 22/02503, and Paris, 22 January 2026, 25/06273, are said to apply them to heirs. It finds no Court of Cassation ruling on the point | A law firm's account that names no reasoning in full. The court sites refused access to the rulings |
+| S250 Moroccan commercial code, Article 519 | A transfer is a debit “sur l'ordre écrit” of the depositor | The form of an electronic order is not addressed |
+| S380 Moroccan code of obligations, Articles 794, 795, 798 and 806 | The keeper returns the deposit as soon as the depositor claims it, or to the person named to receive it, and answers for loss through its own act or negligence | General deposit rules. No deadline in days, and no rule on payments without consent |
+| S440 [Fès commercial appeal court](https://elmouhami.com/%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A6%D9%86%D8%A7%D9%81-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A8%D9%81%D8%A7%D8%B3/) | No. 768 made a bank repay 84,000 dirhams for a cheque paid to an impostor, because it must return the deposit to its owner under Article 798. No. 420 held a bank liable for the value of two cheques whose signature it had not checked | Two rulings on cheques, read in a private copy. The holder was alive |
+| S441 [Madar21](https://madar21.com/340992.html) | The Marrakech commercial appeal court is said to order repayment of about 102,895 dirhams of card operations. The bank's own computer records were not enough proof against the client. The court treated the account as a commercial contract outside consumer law | Press report. The holder was alive and had to go to court |
+
+**What this suggests.** At BE and FR a payment made with a dead holder's login fits the text on payments without consent better than the rule on a pending order. The reported Bordeaux ruling points the other way for a bank that did not know. A mandate holder is a separate case with its own articles. At MA no text gives a refund deadline. The bank's duty to return a deposit leads to repayment, after a claim and with proof disputed. These are readings, not legal advice.
+
+**Moroccan safeguard.** The manager keeps running the business, and disposals stand under the control of the court officer, who reports to the judge (S250, Article 566). The judgment takes effect on its date (Articles 563 and 584). Debts from before it may not be paid (Article 690, in the rules common to all three procedures), and such a payment can be annulled within three years (Article 691). Article 503 does not name safeguard among the events that close an account. The code does not say whether a transfer is an act of management or of disposal, or whether the officer must approve it first.
+
 ## Not established
 
-- French and Moroccan consumer debt settlement, the Moroccan safeguard and other procedures. The French safeguard was read only for who controls the assets.
-- Whether a payment is authorised if it was ordered with a dead holder's login before the bank knew of the death. No Moroccan rule on refunding an unauthorised payment was researched.
-- Moroccan case law. A search listed a 2026 Casablanca commercial appeal ruling whose title says a bank was not liable for operations after a death the heirs had not reported. The site refused access, so nothing here relies on it.
+- French and Moroccan consumer debt settlement and other procedures. The French and Moroccan safeguards were read only for who controls the assets.
+- A ruling read in full on a payment ordered with a dead holder's login. Searches in French, Dutch and Arabic found only reports and titles. No Belgian ruling was found.
+- Moroccan case law. A search listed a 2026 Casablanca commercial appeal ruling whose title says a bank was not liable for operations after a death the heirs had not reported. The site refused access, so nothing here relies on it. It points the same way as the reported Bordeaux ruling.
 - The French appeal ruling after S397 on the incoming credits. It was not found.
 - A French higher court ruling on a transfer ordered before a death and pending when the bank learns of it. S386 and S387 concern other facts.
 - A Belgian ruling under XX.110 on a transfer by a payer who then went bankrupt. Four more searches found none. One archive refused the connection and one database refused access to a 2007 Ghent ruling whose subject could not be confirmed.
