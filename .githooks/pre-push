@@ -12,7 +12,7 @@ do
                 echo "The push must match the validated index." >&2
                 exit 1
             fi
-            python3 -B scripts/validate.py
+            python3 -B scripts/validate.py "$local_oid"
             ;;
     esac
 done

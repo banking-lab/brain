@@ -55,5 +55,16 @@ class DeliveryTests(unittest.TestCase):
         self.deliver(self.head)
         self.assertIn("sha=" + self.head, self.api.call_args.args)
 
+    def test_missing_hook(self):
+        with patch.object(finish.os, "access", return_value=False), self.assertRaises(SystemExit):
+            self.deliver()
+        self.run_command.assert_not_called()
+
+    def test_secret_in_earlier_blob(self):
+        blob = b"ghp_" + b"x" * 32
+        batch = b"abc blob 36\n" + blob + b"\ndef blob 2\nok\n"
+        with patch.object(subprocess, "check_output", side_effect=[b"abc\ndef\n", batch]), self.assertRaises(SystemExit):
+            validate.scan_history(self.head)
+
     def test_credential_pattern(self):
         self.assertTrue(validate.SECRET.search(b"ghp_" + b"x" * 32))

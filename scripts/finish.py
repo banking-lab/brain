@@ -1,6 +1,7 @@
 """Finish a scoped task from the repository root. Never select files for the agent."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -25,7 +26,14 @@ def require(condition, message):
         sys.exit(message)
 
 
+def check_hooks():
+    for name in ("pre-commit", "pre-push"):
+        path = Path(".githooks") / name
+        require(path.is_file() and os.access(path, os.X_OK), f"Missing executable hook: {path}")
+
+
 def install():
+    check_hooks()
     current = subprocess.run(["git", "config", "--get", "core.hooksPath"],
                              stdout=subprocess.PIPE, text=True)
     require(current.returncode in (0, 1), "Cannot read Git configuration.")
@@ -46,6 +54,7 @@ def finish(args):
         url = git("remote", "get-url", "--all", *flags, "origin")
         require(url.removesuffix(".git") in urls, "Check origin before sending work.")
     require(git("config", "--get", "core.hooksPath") == ".githooks", "Run --install first.")
+    check_hooks()
     if args.message:
         require(git("diff", "--cached", "--name-only"), "Stage only reviewed task changes first.")
         subprocess.run(["git", "commit", "-m", args.message], check=True)
@@ -55,6 +64,7 @@ def finish(args):
     base = git("rev-parse", "FETCH_HEAD")
     require(head != base and git("merge-base", head, base) == base, "Update from main and review the task again.")
     git("diff", "--check", base, head)
+    subprocess.run([sys.executable, "-B", "scripts/validate.py", head], check=True)
     if not args.merge_reviewed:
         subprocess.run(["git", "push", "-u", "origin", f"HEAD:refs/heads/{branch}"], check=True)
     require(git("ls-remote", "origin", f"refs/heads/{branch}").split()[:1] == [head],
@@ -75,7 +85,6 @@ def finish(args):
         require(args.merge_reviewed == head and not pr["draft"], "Review the current non-draft revision.")
         require(git("diff", "--name-only", base, head) == "README.md" and
                 git("diff", "--summary", base, head) == "", "Owner review required.")
-        subprocess.run([sys.executable, "-B", "scripts/validate.py"], check=True)
         result = api(f"pulls/{pr['number']}/merge", "-X", "PUT", "-f", f"sha={head}",
                      "-f", "merge_method=squash")
         require(result["merged"], "Merge failed.")

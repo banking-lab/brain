@@ -13,6 +13,20 @@ SECRET = re.compile(
 )
 
 
+def scan_history(head):
+    """Include removed credentials in intermediate commits and commit messages."""
+    objects = subprocess.check_output(["git", "rev-list", "--objects", "--no-object-names",
+                                       head, "^refs/remotes/origin/main"])
+    batch = subprocess.check_output(["git", "cat-file", "--batch"], input=objects)
+    offset = 0
+    while offset < len(batch):
+        end = batch.index(b"\n", offset)
+        oid, kind, size = batch[offset:end].split()
+        offset = end + 2 + int(size)
+        if kind != b"tree" and SECRET.search(batch, end + 1, offset):
+            sys.exit(f"Possible credential in outgoing Git object {oid.decode()}")
+
+
 def validate():
     with tempfile.TemporaryDirectory() as directory:
         subprocess.run(["git", "checkout-index", "--all", "--prefix", directory + "/"], check=True)
@@ -33,4 +47,6 @@ def validate():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        scan_history(sys.argv[1])
     validate()
