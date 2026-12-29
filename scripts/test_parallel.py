@@ -226,8 +226,12 @@ class ChangeTests(Repository):
         self.assertEqual(audit.errors, [])
         attempts = self.root / parallel.ATTEMPTS
         text = attempts.read_text(encoding="utf-8")
+        # Recorded dates would age, and these tests would start to fail 90 days after the last renewal.
         for row in audit.blockers.attempts[self.gap].values():
-            text = text.replace(row[-1], audit.blockers.work_revision(self.gap))
+            old = next(line for line in text.splitlines() if line.startswith("| A") and row[0] in line
+                       and row[2] in line and row[-1] in line)
+            text = text.replace(old, old.replace(f"| {row[0]} |", f"| {date.today()} |", 1).replace(
+                row[-1], audit.blockers.work_revision(self.gap)))
         attempts.write_text(text, encoding="utf-8")
         # Any passed challenge of this gap by someone else will do, whatever the vault records today.
         lead = next(k for k, d in audit.blockers.discovery.entries[self.gap].items()
