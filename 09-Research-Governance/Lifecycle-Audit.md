@@ -143,6 +143,20 @@ The stage table from the third round asked one question at a time and always wit
 
 Before review a throwaway model followed one €50 payment and one €80 credit through every allowed order of two French-style attachments, settlement, return, payment to the first creditor, release and a decision for or against the debit, up to six events long. The text then had no single answer for a contested credit after a payment or release. With the corrected wording the spendable amount depended only on which events had happened, never on their order. The model covers capped attachments only and leaves out protected income, asset freezes, European orders and insolvency.
 
+## Fifth independent challenge of G015
+
+A fifth agent, new to the notes, objected to one defect in the rules. It held. The interpretations stood.
+
+| Objection | Source | Change |
+|---|---|---|
+| Two attachments could restrict the same reachable euros twice when part of the balance is protected | S334 L162-2 and R. 162‑3 | The total stops at the money they can reach together. **Shared money** says how a payment, a release, spending and a later credit change it |
+| A European order that leaves a payment uncovered was not named | S346 Article 24(5) | Treated like an attachment that leaves it uncovered |
+| It was unclear whether a later Belgian computation reopens the test of a sent payment | S337 Article 1411quater | It does if it covers the time of the attachment, a local choice |
+| The report on an instant credit covered only asset freezes | None found | The same treatment applies when any part is contested, a cautious local choice |
+| It was unclear whether a mistaken credit counts toward the missing part | None found | It does not, a local choice |
+
+The amounts are in three new cases in [[Lifecycle-Cases]]. The fourth-round model left out protected income, and that is where this defect was. A second throwaway model added a protected sum, spending by the holder and a protected share of the balance. It ran two capped attachments, one credit, spending, a payment to the first creditor and a release in every order, up to six events. A payment or release gave the same spendable amount at any point, except where the release let the holder spend more freely before the second attachment arrived. That exception is expected, because an attachment reaches only what is there. Asset freezes, European orders, insolvency and different protected amounts for each creditor were not modelled.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
