@@ -13,7 +13,7 @@ import research
 GOV = "09-Research-Governance"
 CHALLENGES = GOV + "/Independent-Challenges.md"
 FINDINGS = GOV + "/Harness-Findings.md"
-ROW = re.compile(r"^\| ([A-Z]{1,8}-?\d{2,}) \|.*$", re.M)
+ROW = re.compile(r"^\| ([A-Z]{1,8}-?\d+) \|.*$", re.M)
 
 
 def git(root, *args, text=True):
@@ -25,7 +25,7 @@ def git(root, *args, text=True):
 
 def tables(root, revision):
     """Return every row that starts with an ID, by table and ID."""
-    run = subprocess.run(["git", "-C", str(root), "grep", "-zE", r"^\| [A-Z]{1,8}-?[0-9]{2,} \|", revision,
+    run = subprocess.run(["git", "-C", str(root), "grep", "-zE", r"^\| [A-Z]{1,8}-?[0-9]+ \|", revision,
                           "--", GOV + "/*.md"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if run.returncode > 1:
         raise ValueError(run.stderr.decode("utf-8", "replace").strip())
@@ -53,7 +53,7 @@ def documents(root):
 
 def next_ids(root, prefixes):
     """Count every number named anywhere, so a closed or archived ID is not offered again."""
-    pattern = re.compile(r"\b(" + "|".join(map(re.escape, prefixes)) + r")(-?)([0-9]{2,})\b")
+    pattern = re.compile(r"\b(" + "|".join(map(re.escape, prefixes)) + r")(-?)([0-9]+)\b")
     blobs = {line.split()[2] for commit in {"HEAD", *branches(root)}
              for line in git(root, "ls-tree", "-r", "-z", commit).split("\0") if line.endswith((".md", ".json"))}
     texts = [p.read_text(encoding="utf-8") for p in documents(root)]
@@ -169,7 +169,7 @@ def report_changes(root, gap):
     if not review:
         raise ValueError(f"{gap} has no recorded challenge")
     if review[3] == now.blockers.revision(gap):
-        print(f"{gap} challenge is current. Nothing it depends on has changed.")
+        print(f"{gap} challenge is current and its result is {review[2]}. Nothing it depends on has changed.")
         return True
     if git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
         raise ValueError("This clone lacks the full history. Run git fetch --unshallow. Inconclusive.")

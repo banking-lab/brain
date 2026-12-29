@@ -47,7 +47,7 @@ class Repository(TestCase):
 
 
 class IdTests(Repository):
-    base = "| S001 | one |\n| ACC-02 | rule |\n"
+    base = "| S001 | one |\n| ACC-02 | rule |\n| R1 | short |\n"
 
     def setUp(self):
         super().setUp()
@@ -60,7 +60,13 @@ class IdTests(Repository):
         self.git("update-ref", "refs/remotes/origin/main", "main")
 
     def test_next_id_counts_other_branches_and_archives(self):
-        self.assertEqual(parallel.next_ids(self.root, ["S", "ACC"]), {"S": "S009", "ACC": "ACC-03"})
+        self.assertEqual(parallel.next_ids(self.root, ["S", "ACC", "R"]), {"S": "S009", "ACC": "ACC-03", "R": "R2"})
+        # Work committed on a detached HEAD belongs to no branch.
+        self.git("checkout", "-q", "--detach")
+        self.commit((TABLE, self.base + "| S030 | detached |\n"))
+        (self.root / TABLE).write_text(self.base, encoding="utf-8")
+        self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S031"})
+        self.git("checkout", "-qf", "main")
         self.git("update-ref", "-d", "refs/remotes/origin/other")
         self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S005"})
         (self.root / "Draft.md").write_text("S011 is planned", encoding="utf-8")
@@ -121,6 +127,11 @@ class FindingsTests(Repository):
                 with self.assertRaisesRegex(ValueError, "repeats an entry.*" + name):
                     parallel.check_findings(self.root)
 
+    def test_a_repeated_heading_is_refused(self):
+        self.commit((parallel.FINDINGS, self.start + "\n## Records\n"))
+        with self.assertRaisesRegex(ValueError, "repeats an entry.*## Records"):
+            parallel.check_findings(self.root)
+
     def test_this_vault(self):
         parallel.check_findings(ROOT)
 
@@ -148,6 +159,7 @@ class ChangeTests(Repository):
     def test_each_kind_of_change_is_named(self):
         current, text = self.output(parallel.report_changes, self.gap)
         self.assertTrue(current, text)
+        self.assertIn("its result is passed", text)
         audit = research.Audit(self.root, date.today())
         source = sorted(audit.evidence["SCT-18"])[0]
         cell = audit.sources[source][-1]
@@ -184,6 +196,9 @@ class ChangeTests(Repository):
                               "note citing the same source", "question", "assessment", "classification",
                               "legal review", "configuration", "survey", "simulation", "discovery leads",
                               "text around tables", "whole note", "passage sharing its words"}, kinds)
+        for gap, listed in named.items():
+            for key, lead in b.discovery.entries[gap].items():
+                self.assertIn(lead.anchor, "\n".join(listed["passage cited by a lead", key]))
         gap = next(gap for gap in named if b.plans[gap])
         plan = sorted(b.plans[gap])[0]
         b.plans[gap][plan] = b.plans[gap][plan]._replace(record="[[Dispatch-Evidence]]")
