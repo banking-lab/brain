@@ -75,6 +75,8 @@ Question: how much of a joint balance does an attachment for one holder's debt r
 - Whether a Moroccan agreement that was not adapted to the official model by September 2021 closes a collective account at one holder's event, and whether incapacity or insolvency of one holder closes it. The model names only a death.
 - What a co-holder may do in Belgium or Morocco after the other loses capacity.
 
+- Whether the bank may keep money that is proved to be a solvent holder's own, above all wages, while the other holder is insolvent.
+- Whether an order by an agent whom both holders appointed survives the death of one of them.
 - How much of a Moroccan joint account an attachment for one holder reaches, and which court decides the other holder's claim.
 - When a Belgian bank "knows" the parts, and whether it may then free the rest without a release.
 - Whether a French bank may refuse to pay on an attachment of an account that needs every signature.

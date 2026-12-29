@@ -143,6 +143,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E512 | G017 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
 | E513 | G017 | BE | reproduction | unconfirmed | Unofficial text updated to 22 December 2026 | S337 | Articles 1452 and 1514. The official Justel page was not used |
 | E514 | G017 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 January 2020 | S400 | Article 10. The official Justel page was not used |
+| E515 | G016 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 | Unofficial copy of Article 815-17 |
 | E484 | G016 | FR | reproduction | unconfirmed | Text as amended in 2019 | S457 from the guarantee fund | Article 6, IV. Légifrance refused access |
 | E487 | G016 | MA | reproduction | unconfirmed | Text published on 6 October 2005 | S460 | Named articles only. The ministry's site could not be reached. Amendments were not checked |
 | E488 | G016 | MA | reproduction | unconfirmed | Text of 22 November 2011 | S461 from the land registry agency | Articles 79 to 104. Later changes were not checked |
