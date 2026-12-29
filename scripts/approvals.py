@@ -1,4 +1,4 @@
-"""Warn when a change moves the revision that an owner approved. Never blocks and changes no file."""
+"""Warn when a change moves the revision that an owner approved or a reviewer passed. Never blocks and changes no file."""
 from collections import defaultdict
 from datetime import date
 import io
@@ -12,9 +12,10 @@ from parallel import git
 import research
 
 LOG = "07-Decisions/Decision-Log.md"
-APPROVED = re.compile(r"^- Owner approved (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
+KINDS = {"Owner approved": "owner approval", "Independent review passed": "independent review"}
+RECORDED = re.compile(r"^- (" + "|".join(KINDS) + ") (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
 # Prose such as "Owner approved the plan" is no attestation, but one with a rule ID may be a typing error.
-UNCLEAR = re.compile(r"^- Owner approved " + research.RULE + r"\b.*$", re.M)
+UNCLEAR = re.compile(r"^- (" + "|".join(KINDS) + ") " + research.RULE + r"\b.*$", re.M)
 
 
 def load(root, tree):
@@ -28,10 +29,11 @@ def load(root, tree):
     return audit
 
 
-def approved(log):
-    result = defaultdict(set)
-    for rule, revision in APPROVED.findall(log):
-        result[rule].add(revision)
+def recorded(log):
+    """Return the recorded revisions by rule, then by kind."""
+    result = defaultdict(lambda: defaultdict(set))
+    for kind, rule, revision in RECORDED.findall(log):
+        result[rule][kind].add(revision)
     return result
 
 
@@ -56,42 +58,49 @@ def read_log(root, tree):
 
 
 def log_warnings(before, after):
-    """Notice approval lines that this change damages or drops."""
-    for line in sorted(set(UNCLEAR.findall(after)) - set(UNCLEAR.findall(before))):
-        if not APPROVED.fullmatch(line):
-            yield f"'{line}' does not count as an approval. Write '- Owner approved RULE REVISION' and nothing else."
+    """Notice approval and review lines that this change damages or drops."""
+    known = {m[0] for m in UNCLEAR.finditer(before)}
+    for line, kind in sorted({m[0]: m[1] for m in UNCLEAR.finditer(after)}.items()):
+        if line not in known and not RECORDED.fullmatch(line):
+            yield f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else."
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
-    for rule, revision in sorted(set(APPROVED.findall(before)) - set(APPROVED.findall(after))):
-        if f"Owner approved {rule} {revision}" not in withdrawn:
-            yield (f"This change drops the owner approval of {rule} at {revision}. Restore the line, or start it with "
+    for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
+        if f"{kind} {rule} {revision}" not in withdrawn:
+            yield (f"This change drops the {KINDS[kind]} of {rule} at {revision}. Restore the line, or start it with "
                    "'- Withdrawn' and give the reason.")
 
 
 def warnings(root, base, tree):
-    """Describe every approval that this change makes stale, drops or records for other content."""
+    """Describe every approval or review that this change makes stale, drops or records for other content."""
     logs = {t: read_log(root, t) for t in (base, tree)}
     result = list(log_warnings(logs[base], logs[tree]))
-    recorded = approved(logs[tree])
-    if not recorded:
+    earlier, records = recorded(logs[base]), recorded(logs[tree])
+    if not records:
         return result
     now, old = load(root, tree), None
-    for rule, revisions in sorted(recorded.items()):
+    for rule, kinds in sorted(records.items()):
+        # An approval needs the review of the same text, so one warning about the approval covers both.
+        kind = next(k for k in KINDS if k in kinds)
+        name, revisions = KINDS[kind], kinds[kind]
+        waiting = kind != "Owner approved"
         if rule not in now.matrix or rule not in now.defs:
-            result.append(f"The owner approved {rule}, which is now removed or undefined.")
+            result.append(f"The {name} covers {rule}, which is now removed or undefined.")
             continue
         current = now.attested(rule)
         if current in revisions:
             continue
-        text = f"The owner approval of {rule} does not cover the current text. Its revision is now {current}."
-        advice = " Undo the change, or plan a new review and ask the owner again."
+        again = ("repeat the review and replace any question that the owner has not answered yet" if waiting
+                 else "plan a new review and ask the owner again")
+        text = f"The {name} of {rule} does not cover the current text. Its revision is now {current}."
+        advice = f" Undo the change, or {again}."
         try:
             old = old or load(root, base)
             was = old.attested(rule) if rule in old.matrix and rule in old.defs else None
-            if revisions - approved(logs[base]).get(rule, set()):
-                text += " This change records the approval, so check the revision it names."
+            if revisions - earlier[rule][kind]:
+                text += f" This change records the {name}, so check the revision it names."
             elif was not in revisions:
                 text += " It was already stale before this change."
-                advice = " Plan a new review and ask the owner again, or mark the approval withdrawn."
+                advice = f" {again[0].upper()}{again[1:]}, or mark the line withdrawn."
             if was and was != current:
                 text += " Changed here: " + "; ".join(causes(old, now, rule)) + "."
         except (ValueError, KeyError, OSError) as error:
@@ -105,10 +114,10 @@ def warn(root, base, staged):
     try:
         found = warnings(root, base, git(root, "write-tree").strip() if staged else "HEAD")
     except Exception as error:
-        found = [f"Approvals were not checked: {error}"]
+        found = [f"Approvals and reviews were not checked: {error}"]
     for text in found:
         # One plain line each. File names and rule text could otherwise start a workflow command.
         text = " ".join(text.split()).encode("ascii", "backslashreplace").decode()
         print("WARNING:", text)
         if os.environ.get("GITHUB_ACTIONS") == "true":
-            print("::warning title=Owner approval::" + text.replace("%", "%25"))
+            print("::warning title=Approval or review::" + text.replace("%", "%25"))

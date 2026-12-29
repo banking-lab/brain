@@ -90,7 +90,7 @@ class ApprovalTests(TestCase):
             self.approve(self.old, f"- Owner approved ZZ-02 {revision}\n- Withdrawn 2026-01-01. ")
             found = self.found()
             self.assertEqual(not found, renewed)
-        self.assertIn("records the approval, so check the revision", found[0])
+        self.assertIn("records the owner approval, so check the revision", found[0])
 
     def test_earlier_change_is_not_blamed_on_this_one(self):
         self.edit(NOTE, "Other", "Changed")
@@ -112,18 +112,18 @@ class ApprovalTests(TestCase):
         self.git("commit", "-qm", "broken")
         with redirect_stdout(StringIO()) as out:
             approvals.warn(self.root, "main", False)
-        self.assertIn("WARNING: Approvals were not checked", out.getvalue())
+        self.assertIn("WARNING: Approvals and reviews were not checked", out.getvalue())
         for error in (RuntimeError("odd"), AttributeError("odd")):
             with patch.object(approvals, "warnings", side_effect=error), redirect_stdout(StringIO()) as out:
                 approvals.warn(self.root, "main", False)
-            self.assertEqual(out.getvalue(), "WARNING: Approvals were not checked: odd\n")
+            self.assertEqual(out.getvalue(), "WARNING: Approvals and reviews were not checked: odd\n")
 
     def test_output_cannot_start_a_command(self):
         with patch.object(approvals, "warnings", return_value=["Caf\u00e9\r\n::error::50% off"]), \
                 patch.dict(os.environ, GITHUB_ACTIONS="true"), redirect_stdout(StringIO()) as out:
             approvals.warn(self.root, "main", False)
         self.assertEqual(out.getvalue(), "WARNING: Caf\\xe9 ::error::50% off\n"
-                         "::warning title=Owner approval::Caf\\xe9 ::error::50%25 off\n")
+                         "::warning title=Approval or review::Caf\\xe9 ::error::50%25 off\n")
 
     def test_delivery_prints_it_and_goes_on(self):
         path = self.root / NOTE
@@ -159,7 +159,7 @@ class ApprovalTests(TestCase):
         for text, warning in (
                 (log + "- Owner approved the use of a second simulator.\n", None),
                 (log.replace("\n", "\r\n"), None),
-                (log.replace(self.old, self.old + " (withdrawn)"), "does not count as an approval"),
+                (log.replace(self.old, self.old + " (withdrawn)"), "does not count as an owner approval"),
                 (log.replace("- Owner", "- Withdrawn 2026-01-01. Owner"), None),
                 (log.replace("- Owner approved", "- Withdrawn 2026-01-01. Independent review passed"), "drops the owner"),
                 ("# Decisions\n", f"drops the owner approval of ZZ-02 at {self.old}")):
@@ -175,6 +175,28 @@ class ApprovalTests(TestCase):
         self.edit(approvals.LOG, "\n", "\r\n")
         self.edit(NOTE, "Other", "Changed")
         self.assertIn("Example.md", self.found()[0])
+
+    def test_review_that_waits_for_an_answer(self):
+        self.git("checkout", "-q", "main")
+        line = f"- Independent review passed ZZ-02 {self.old}\n"
+        self.commit((approvals.LOG, "# Decisions\n\n" + line))
+        self.git("checkout", "-qB", "task")
+        self.edit(NOTE, "Other", "Changed")
+        (text,) = self.found()
+        self.assertIn("The independent review of ZZ-02 does not cover", text)
+        self.assertIn("Changed here: Example.md", text)
+        self.assertIn("replace any question that the owner has not answered", text)
+        self.commit((approvals.LOG, "# Decisions\n\n- Withdrawn 2026-01-01. " + line[2:]))
+        self.assertEqual(self.found(), [])
+        self.commit((approvals.LOG, "# Decisions\n"))
+        self.assertIn("drops the independent review of ZZ-02", self.found()[0])
+        # With an approval of the same text, one warning is enough.
+        self.commit((approvals.LOG, "# Decisions\n\n" + line + line.replace("Independent review passed", "Owner approved")))
+        (text,) = self.found()
+        self.assertIn("The owner approval of ZZ-02", text)
+        self.git("reset", "-q", "--hard", "main")
+        self.commit((approvals.LOG, "# Decisions\n\n" + line.replace("\n", " by a peer\n")))
+        self.assertIn("does not count as an independent review", self.found()[0])
 
     def test_recorded_revisions_keep_their_meaning(self):
         """A change to how revisions are computed would undo every approval at once."""
