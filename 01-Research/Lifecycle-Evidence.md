@@ -78,7 +78,7 @@ The same €80 credit has different outcomes. A sanctions freeze can accept the 
 - Whether S338 governs a French protective attachment, and whether a Moroccan bank may complete an ordinary transfer order as S351 accepts for a cheque and a standing order to pay a creditor. Whether a Moroccan attachment leaves money above its amount free.
 - Whether a freeze or attachment that takes effect after dispatch stops the bank from completing the customer debit, reaches a later credit or prevents reversal of a mistaken credit. The same question covers an ordinary payment already debited but not settled, and whether a frozen instant credit confirms availability. Registered as G015 in [[Knowledge-Gaps]].
 - Whether Article 24(2) of S346 counts an incoming transfer as pending, and what a Moroccan tax notice keeps after an insolvency judgment.
-- What a national measure that replaces a European order under S346 Article 20(c) reaches at BE and FR, including later credits, a new French 15-day block and the subsistence sum. Whether the order goes on for money that measure cannot reach.
+- What a national enforcement measure that replaces a European order under S346 Article 20(c) reaches at BE and FR, including later credits, a new French 15-day block and the subsistence sum. Whether the order goes on for money that measure cannot reach.
 - Whether a payment to a creditor that comes back restores the attachment.
 - Whether a bank must pay the creditor from money that an earlier, already settled payment has used.
 - Death, incapacity, insolvency and closure by the bank. See [[Holder-Event-Evidence]].

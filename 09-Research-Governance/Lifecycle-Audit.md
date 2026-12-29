@@ -167,14 +167,18 @@ A sixth agent, new to the notes, found the fifth answers sound and objected to t
 
 | Objection | Source | Change |
 |---|---|---|
-| A replaced, converted or widened restriction had no stated time, amount or reach | S346 Article 20, S334 L523-2, S337 Articles 1491 and 1497 | A conversion stays the same restriction. A replacing measure and an added amount are new ones. The earlier draft had called a replacement a conversion, which Article 20(c) does not support |
+| A replaced, converted or widened restriction had no stated time, amount or reach | S346 Article 20, S334 L523-2, S337 Articles 1491 and 1497 | A conversion stays the same restriction. A replacing measure and an added amount are new ones. The order stays recorded beside its measure until a decision ends it, a cautious local choice. The rules had called a replacement a conversion, which Article 20(c) does not support |
 | A returned payment to the creditor left the amount lowered | S334 R. 211‑7 and R. 211‑8 | The payment counts only as far as it has not come back, a cautious local choice |
 | A freed benefit beside a European order could be contested in part or in full | None found | Each euro counts toward one restriction, first where the fewest others reach |
 | A freed credit that is spent and returned had two results | None found | It stays free, a local choice |
 
 The amounts are in five new cases in [[Lifecycle-Cases]].
 
-A fourth throwaway model ran an attachment, a European order, its replacement, a widening, a conversion, an asset freeze, an instant payment under a hold, a credit, a payment to the creditor, its return and the releases. It covered every order up to seven events on four starting balances. The spendable amount depended only on the events and on what stood on the account when each restriction arrived. A conversion never changed it, and a returned creditor payment always restored it. The remaining differences all come from a contested payment that is completed before or after a new restriction arrives. The model left out insolvency, returned customer payments, the early debit under a European order and a restriction ended by full payment. Those were checked by hand in the cases or in the earlier rounds.
+The first draft of these answers made the replaced order end in part. A reader new to the notes found that it still gave two amounts when the measure was smaller than the order or was released first. The rule now keeps the order until a decision ends it and counts both for one claim.
+
+A fourth throwaway model then ran an attachment, a European order, its replacement, an added amount, an asset freeze, an instant payment under a hold, a credit, a payment to the creditor, its return and the releases. It covered every order up to six events on seven sets of amounts, some with protected money, one with a block of the whole balance and three with a measure smaller than the order. A replacement never lowered the restricted and contested money. A creditor payment that came back in full always led to the same spendable amount as no payment. The spendable amount otherwise differed only where money left the account before or after a restriction ended and another arrived.
+
+The model left out the French 15-day block, conversion, insolvency, returned customer payments, partial returns, the early debit under a European order, and a creditor payment while a customer payment is still on hold or while a freeze is in place. The cases show the first two and partial returns by hand.
 
 ## Limits
 
