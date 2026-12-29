@@ -328,7 +328,7 @@ class Audit:
         if key in self.sources:
             named |= self.urls[URL.search(self.sources[key][0])[1].split("#")[0]]
             gaps |= self.decisions.by_source.get(key, set())
-            supported = self.reverse[key] & self.defs.keys()
+            supported = closure(self.reverse[key] & self.defs.keys(), self.dependencies)
             gaps |= {b for r in supported for b in self.blocks[r]} & self.gaps.keys()
         return {"impact": sorted(affected),
                 "notes": sorted({self.defs[r] for r in affected}),
@@ -507,7 +507,7 @@ def main(argv=None):
         links = audit.links(key)
         if verification and key in audit.sources:
             verification.impact(key)
-        print("Open gaps linked by research, supported rules or prerequisites:", ", ".join(links["open_gaps"]) or "none found")
+        print("Open gaps in linked research, its rules and their prerequisites:", ", ".join(links["open_gaps"]) or "none found")
         for rid, flags in links["direct_flags"].items():
             print(f"Direct flags {rid}:", ", ".join(flags))
         print("Named or cited in domain notes:", ", ".join(links["named_or_cited_in"]) or "none found")

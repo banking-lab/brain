@@ -37,6 +37,23 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(self.api.call_count, 1)
         self.assertEqual(self.run_command.call_args.args[0][1], "push")
 
+    def test_waits_for_the_pushed_revision(self):
+        stale = {**self.pr, "head": {**self.pr["head"], "sha": "old"}}
+        for replies, passes in (([[stale], [stale], [self.pr]], True), ([[stale]] * 20, False)):
+            with self.subTest(passes=passes), patch.object(finish, "git", self.git), \
+                    patch.object(subprocess, "run"), patch("builtins.print"), \
+                    patch.object(finish.time, "sleep") as sleep, \
+                    patch.object(finish, "api", side_effect=replies) as api:
+                options = Namespace(message=None, merge_reviewed=None)
+                if passes:
+                    finish.finish(options)
+                    self.assertEqual((api.call_count, sleep.call_count), (3, 2))
+                else:
+                    with self.assertRaises(SystemExit):
+                        finish.finish(options)
+                    self.assertLess(api.call_count, 10)
+                    self.assertEqual(sleep.call_count, api.call_count - 1)
+
     def test_wrong_destination_or_dirty_tree(self):
         for key, value in (("branch", "main"), ("remote", "https://example.org"), ("status", " M file")):
             with patch.dict(self.values, {key: value}), self.assertRaises(SystemExit):
