@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+if [ "$(git symbolic-ref --short -q HEAD)" = main ]; then
+    echo "Create a task branch before committing." >&2
+    exit 1
+fi
+git diff --cached --check
+exec python3 -B scripts/validate.py

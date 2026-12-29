@@ -1,0 +1,804 @@
+"""Public infrastructure tests using only temporary synthetic notes."""
+from contextlib import redirect_stdout
+from datetime import date
+from io import StringIO
+from unittest.mock import patch
+import research
+from pathlib import Path
+import tempfile
+import unittest
+
+from research import Audit, SKILLS, closure
+
+
+class HarnessTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for name in SKILLS:
+            self.write(f".agents/skills/{name}/SKILL.md", "Sample")
+        self.write("07-Decisions/Decision-Log.md", "# Decisions")
+        self.write("01-Research/Study.md", "[Sample](https://example.org/document#page=1)")
+        self.write("05-Specifications/Example.md",
+                   "| ZZ-01 | Input | Outcome |\n| ZZ-02 | Other | Effect |")
+        self.cases = (
+            "| Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |\n"
+            "|---|---|---|---|---|---|\n"
+            "| outcome authority | ZZ-01 | Authorized input | S001 §1 requires receipt | Resend | Log lost |\n"
+            "| outcome | ZZ-02 | Other input | Log refusal | Dispatch | No log |")
+        self.write("05-Specifications/Cases.md", self.cases)
+        self.source = "| S001 | [Sample](https://example.org/document) | 2026-01-01 | 30 | verified | Section 1 |"
+        self.matrix = ("| ZZ-01 | [[Example]] | external | S001 | - | [[Cases]] |\n"
+                       "| ZZ-02 | [[Example]] | policy | - | ZZ-01 | [[Cases]] |")
+        self.gov("Source-Registry", self.source)
+        self.gov("Coverage-Matrix", self.matrix)
+        for name in ("Blocker-Register", "Competing-Hypotheses", "Implementation-Evidence",
+                     "Experiment-Plans", "Independent-Challenges", "Resolution-Attempts",
+                     "Resolution-Questions", "Counterexample-Checks", "Discovery-Review",
+                     "Configuration-Review", "Market-Comparison", "Research-Expansion", "Simulation-Review"):
+            self.gov(name, "# Empty")
+        self.gov("Evidence-Search", "# Empty")
+        self.gov("Decision-Research", "# Empty")
+        self.gov("Knowledge-Gaps", "# Empty")
+
+    def write(self, name, text):
+        p = self.root / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+
+    def gov(self, name, text):
+        self.write(f"09-Research-Governance/{name}.md", text)
+
+    def audit(self, day=1):
+        return Audit(self.root, date(2026, 1, day))
+
+    def decision_fixture(self):
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
+        self.register()
+        self.leads = (
+            "| D001 | G001 | internal | local | Example | Input | E001 | Rule? | Found | assessed |\n"
+            "| D002 | G001 | mechanism | authority | Cases | Authorized input | E001 | Consent? | Checked | assessed |\n"
+            "| D003 | G001 | reframe | time | Example | Outcome | E001 | Before? | Earlier | assessed |\n"
+            "| D004 | G001 | reframe | actor | Example | Other | E002 | Who? | Actor | assessed |")
+        self.gov("Discovery-Review", self.leads)
+        self.study = "| I001 | G001 | E006 | simulation | Test v1 | Counter | Local only |"
+        self.plan = "| X001 | G001 | H001 H002 | I001 | reset | send | journal | forbidden | log loss | planned | - | - |"
+        self.gov("Implementation-Evidence", self.study)
+        self.gov("Experiment-Plans", self.plan)
+        self.gov("Competing-Hypotheses", "\n".join(
+            f"| H00{i} | G001 | E001 | Option {i} | Case | Risk | Scope | Cost | Failure | Limits |"
+            for i in (1, 2)))
+        layers = ["law", "guidance", "scheme", "operator", "standard", "bank", "bank"]
+        self.search = "\n".join(
+            f"| E{i:03} | G001 | {layer} | context | S{i:03} | 2026-01-01 | Issuer {i} | §1 | Local EUR | Leaves timing open |"
+            for i, layer in enumerate(layers, 1)).replace("scheme | context", "scheme | discretion")
+        self.gov("Evidence-Search", self.search)
+        self.gov("Source-Registry", "\n".join([self.source] + [
+            self.source.replace("S001", f"S{i:03}").replace("/document", f"/doc{i}")
+            for i in range(2, 8)]))
+
+    def assess(self, route="choice"):
+        row = f"| G001 | {route} | - | Existing constraints | Scopes compared | No further conflict found | Timer choice |"
+        self.gov("Decision-Research", row)
+        revision = self.audit().decisions.revision("G001")
+        self.gov("Decision-Research", row.replace("| - |", f"| {revision} |"))
+        self.challenge()
+        audit = self.audit()
+        self.assertFalse(audit.errors)
+        return audit.decisions.check("G001")[1]
+
+    def decision_status(self):
+        with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
+            return research.main(["--as-of", "2026-01-01", "--decision", "G001"])
+
+    def test_new_gap_defaults_to_research(self):
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
+        route, flags = self.audit().decisions.check("G001")
+        self.assertEqual(route, "research")
+        self.assertIn("missing guidance investigation", flags)
+        self.assertEqual(self.decision_status(), 2)
+        self.assertTrue(any("--decision G001" in s for s in self.audit().readiness("ZZ-02")[1]))
+
+    def test_choice_does_not_close_gap_or_approve_release(self):
+        self.decision_fixture()
+        self.assertFalse(self.assess())
+        self.assertEqual(self.decision_status(), 0)
+        self.assertIn("ZZ-01 G001", self.audit().readiness("ZZ-02")[1])
+        self.assertIn("G001", self.audit().decisions.by_source["S007"])
+
+    def test_distinct_bank_records_and_primary_layers(self):
+        self.decision_fixture()
+        for old, new in [("Issuer 7", "issuer 6"), ("S007", "S006"),
+                         ("operator | context", "operator | pending"),
+                         ("law | context", "law | searched"),
+                         ("standard | context", "standard | unavailable"),
+                         ("§1", "TBD")]:
+            with self.subTest(old=old):
+                self.gov("Evidence-Search", self.search.replace(old, new))
+                self.assertTrue(self.assess())
+                self.assertEqual(self.decision_status(), 2)
+
+    def test_binding_and_conflicting_answers_cannot_be_escalated(self):
+        self.decision_fixture()
+        self.assertTrue(self.assess("conflict"))
+        self.assertEqual(self.decision_status(), 2)
+        self.gov("Evidence-Search", self.search.replace("law | context", "law | binding"))
+        self.assertTrue(self.assess())
+        self.gov("Evidence-Search", self.search.replace("law | context", "law | binding")
+                 .replace("discretion", "context"))
+        self.assertFalse(self.assess("requirement"))
+        self.assertEqual(self.decision_status(), 2)
+        self.gov("Evidence-Search", self.search.replace("bank | context", "bank | binding"))
+        self.assertTrue(self.audit().errors)
+
+    def test_decision_refresh_and_expiry(self):
+        self.decision_fixture()
+        self.assertFalse(self.assess())
+        self.assertTrue(self.audit(31).decisions.check("G001")[1])
+        self.gov("Evidence-Search", self.search.replace("§1", "§2"))
+        self.assertEqual(self.decision_status(), 2)
+        self.assertFalse(self.assess())
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Changed scope | Verify scope |")
+        self.assertEqual(self.decision_status(), 2)
+        self.assertFalse(self.assess())
+        self.write("05-Specifications/Example.md",
+                   "| ZZ-01 | Changed | Outcome |\n| ZZ-02 | Other | Effect |")
+        self.assertEqual(self.decision_status(), 2)
+
+    def test_invalid_or_unverified_searches(self):
+        self.decision_fixture()
+        for old, new in [("S003", "S999"), ("S003", "-"), ("G001", "G009"),
+                         ("law", "other"), ("2026-01-01", "2026-01-02")]:
+            with self.subTest(old=old):
+                self.gov("Evidence-Search", self.search.replace(old, new))
+                self.assertTrue(self.audit().errors)
+        self.gov("Evidence-Search", self.search)
+        p = self.root / "09-Research-Governance/Source-Registry.md"
+        p.write_text(p.read_text().replace("verified", "imported"))
+        self.assertTrue(self.assess())
+
+    def register(self, kind="policy", state="explicit"):
+        category = {"explicit": "bank", "binding": "regulation"}.get(state, "unresolved")
+        ref = "E003" if state == "explicit" else "E001"
+        self.setting = f"| K001 | G001 | primary | {category} | Local | {ref} | Early / Late | Time | No replay | No clock |"
+        self.market = ("| M001 | G001 | K001 | E006 | Local | same | same | documented | Early |\n"
+                       "| M002 | G001 | K001 | E007 | Local | same | unclear | silent | No timing |")
+        self.gov("Configuration-Review", self.setting)
+        self.gov("Market-Comparison", self.market)
+        if state == "silent":
+            self.gov("Simulation-Review", "| G001 | K001 | DEFER | - | - | - | - | No isolation | No live use | No history |")
+        self.gov("Blocker-Register",
+                 f"| G001 | {kind} | specification validation | Single order | {state} | "
+                 "After comparison | New evidence | Unrelated work | Author |")
+
+    def challenge(self, name="Reviewer", result="passed"):
+        revision = self.audit().blockers.revision("G001")
+        self.gov("Independent-Challenges",
+                 f"| G001 | {name} | 2026-01-01 | {result} | {revision} | Replay risk in D003 | Compared both paths |")
+
+    def questions_fixture(self, plans=1):
+        self.questions = (
+            "| Q001 | G001 | legal | qualified | E001 | Is delay allowed? | Opinion | No default | No law | Counsel |\n"
+            "| Q002 | G001 | financial | conditional | E002 E003 E004 E005 E006 E007 | Which balance? | Trace | No debit | No log | Inspect |")
+        self.checks = "\n".join(
+            f"| C{2*j+i:03} | G001 | Q002 | X{j+1:03} | H00{i} | Late result | Cap | Effect {i} | Risk {i} |"
+            for j in range(plans) for i in (1, 2))
+        self.gov("Resolution-Questions", self.questions)
+        self.gov("Counterexample-Checks", self.checks)
+        self.setting = self.setting.replace("| Local |", "| Q001 Local |")
+        self.gov("Configuration-Review", self.setting)
+
+    def work_fixture(self):
+        self.decision_fixture()
+        self.register("legal", "silent")
+        self.gov("Evidence-Search", self.search.replace("discretion", "context"))
+        self.studies = "\n".join([self.study] + [
+            self.study.replace("I001", f"I00{i}").replace("simulation", method)
+            for i, method in enumerate(("sandbox", "open-source", "integration-test"), 2)])
+        self.gov("Implementation-Evidence", self.studies)
+        self.questions_fixture()
+        revision = self.audit().blockers.work_revision("G001")
+        self.attempts = "\n".join(
+            f"| A00{i} | G001 | {target} | 2026-01-01 | {status} | No control | Checked API | E006 | New build | {revision} |"
+            for i, (target, status) in enumerate([("X001", "authorization"), ("I002", "limited"),
+                                                  ("I003", "limited"), ("I004", "limited")], 1))
+        self.gov("Resolution-Attempts", self.attempts)
+
+    def simulation_fixture(self):
+        self.work_fixture()
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 ZZ-02 | Which policy? | Verify scope |")
+        self.gov("Configuration-Review", self.setting +
+                 "\n| K002 | G001 | related | regulation | Fixed | E001 | Constraint | Time | No replay | No clock |")
+        self.assessment = ("| G001 | K001 | EXPERIMENTAL_CONFIGURABLE | ZZ-02 | X001 | "
+                           "EARLY=H001 LATE=H002 | K002 | Local isolated | No live use | Lost trace |")
+        self.gov("Simulation-Review", self.assessment)
+        self.profiles = ("| ZZ-01 | Input | Outcome |\n| ZZ-02 | Other | EARLY or LATE |\n\n"
+                         "| Setting | Run | Bank | Profile version | Scope | Variant |\n"
+                         "| K001 | First | A | A1 | Shared | EARLY |\n"
+                         "| K001 | Second | A | A2 | Shared | LATE |")
+        self.write("05-Specifications/Example.md", self.profiles)
+        self.write("05-Specifications/Cases.md", self.cases.replace("Other input | Log refusal", "A1 | EARLY refusal") +
+                   "\n| outcome | ZZ-02 | A2 | LATE pass | Dispatch | No log |")
+
+    def test_silent_question_needs_isolation_decision_or_deferral(self):
+        self.work_fixture()
+        self.assertFalse(self.audit().blockers.simulation.tasks("G001"))
+        self.gov("Simulation-Review", "")
+        b = self.audit().blockers
+        self.assertIn("assess isolation", " ".join(b.work("G001")[0]))
+        self.assertIn("assess isolation", " ".join(b.resolution("G001")[1]))
+
+    def test_isolation_never_grants_production_or_legal_authority(self):
+        self.simulation_fixture()
+        a = self.audit()
+        self.assertFalse(a.errors)
+        with redirect_stdout(StringIO()):
+            self.assertTrue(a.blockers.report("simulation", "G001"))
+        self.assertEqual(a.blockers.configuration.settings["G001"]["K001"].kind, "unresolved")
+        self.assertIn("unresolved legal interpretation", a.blockers.resolution("G001")[1])
+        self.assertIn("ZZ-02 G001", a.readiness("ZZ-02")[1])
+
+    def test_simulation_cannot_replace_controls_or_select_unplanned_variants(self):
+        self.simulation_fixture()
+        for old, new in [("K002", "K001"), ("EARLY=", "DEFAULT="), ("H002", "H003"),
+                         ("H001", "H002"), ("X001", "X002"), ("ZZ-02", "ZZ-01")]:
+            self.gov("Simulation-Review", self.assessment.replace(old, new))
+            self.assertTrue(self.audit().blockers.simulation.tasks("G001"), old)
+        self.gov("Simulation-Review", self.assessment.replace("EXPERIMENTAL_CONFIGURABLE", "BANK_CONFIGURABLE"))
+        self.assertTrue(self.audit().errors)
+
+    def test_simulation_requires_paired_profiles_and_versioned_cases(self):
+        self.simulation_fixture()
+        rev = self.audit().blockers.work_revision("G001")
+        for old, new in [("Second", "First"), ("A2", "A1"), ("A2", "B2"), ("A2 | Shared", "A2 | Other"),
+                         ("Shared | EARLY", "Shared | AUTO")]:
+            self.write("05-Specifications/Example.md", self.profiles.replace(old, new))
+            b = self.audit().blockers
+            self.assertTrue(b.simulation.tasks("G001"), old)
+            self.assertNotEqual(rev, b.work_revision("G001"))
+        self.write("05-Specifications/Example.md", self.profiles)
+        self.write("05-Specifications/Cases.md", self.cases)
+        self.assertTrue(self.audit().blockers.simulation.tasks("G001"))
+
+    def expansion_fixture(self):
+        self.work_fixture()
+        self.gov("Market-Comparison", self.market.replace("same | same", "same | different"))
+        entries = [
+            ("domestic", "Home", "E006"), ("peers", "Peer", "E007"),
+            ("footprint", "Areas/1/0", "E003"), ("language", "fr", "E006"),
+            ("mechanism", "D002", "E001"), ("history", "Edition comparison", "E006"),
+            ("authority", "Ombudsman", "E002"), ("stop", "Issue", "E001")]
+        self.steps = "\n".join(
+            f"| P{i:03} | G001 | {stage} | {target} | {ref} | 2026-01-01 | produit / limite | No match | checked |"
+            for i, (stage, target, ref) in enumerate(entries, 1))
+        self.areas = ("| Area | Rows | Lead | Limits | Search | Kind | Language | Depth |\n"
+                      "| Home | 1 | [Source](https://example.org/doc6) S006 | Timing | limite | country | fr | terms |")
+        self.write("01-Research/Areas.md", self.areas)
+        self.gov("Research-Expansion", self.steps)
+
+    def test_two_silent_banks_cannot_stop_or_escalate(self):
+        self.expansion_fixture()
+        self.gov("Research-Expansion", "# Missing")
+        b = self.audit().blockers
+        for flags in (b.documentary("G001"), b.work("G001")[0], b.resolution("G001")[1]):
+            self.assertIn("expand footprint", " ".join(flags))
+        for cmd in ("expand", "sufficiency"):
+            out = StringIO()
+            with redirect_stdout(out):
+                self.assertFalse(b.report(cmd, "G001"))
+            self.assertNotIn("Pause repeated searches", out.getvalue())
+
+    def test_expansion_coverage_cannot_settle_legal_question(self):
+        self.expansion_fixture()
+        a = self.audit()
+        self.assertFalse(a.errors)
+        self.assertFalse(a.blockers.documentary("G001"))
+        self.assertIn("unresolved legal interpretation", a.blockers.resolution("G001")[1])
+        out = StringIO()
+        with redirect_stdout(out):
+            self.assertTrue(a.blockers.report("expand", "G001"))
+        self.assertIn('"produit" "limite"', out.getvalue())
+        self.assertIn("'terms': 1", out.getvalue())
+
+    def test_expansion_area_identity_freshness_and_revision(self):
+        self.expansion_fixture()
+        rev = self.audit().blockers.work_revision("G001")
+        for areas in ("", self.areas + "\n" + self.areas, self.areas.replace("S006", "S005"),
+                      self.areas.replace("fr", "-"), self.areas.replace("terms", "bank")):
+            self.write("01-Research/Areas.md", areas)
+            b = self.audit().blockers
+            self.assertTrue(b.expansion.tasks("G001"))
+            self.assertNotEqual(rev, b.work_revision("G001"))
+        self.write("01-Research/Areas.md", self.areas)
+        self.assertTrue(self.audit(31).blockers.expansion.tasks("G001"))
+
+    def test_expansion_reopens_for_new_leads_editions_and_weak_comparisons(self):
+        self.expansion_fixture()
+        for old, new in [("Peer | E007", "Peer | E006"), ("D002", "D003"),
+                         ("produit / limite", "produit"), ("checked", "open"),
+                         ("Areas/1/0", "Areas/1/1"), ("Ombudsman | E002", "Ombudsman | E006")]:
+            self.gov("Research-Expansion", self.steps.replace(old, new))
+            self.assertTrue(self.audit().blockers.expansion.tasks("G001"), old)
+        self.gov("Research-Expansion", self.steps)
+        self.gov("Evidence-Search", self.search.replace("discretion", "context").replace("Issuer 7", "Issuer 6"))
+        self.assertIn("compare editions", " ".join(self.audit().blockers.documentary("G001")))
+        self.gov("Discovery-Review", self.leads + "\n" + self.leads.splitlines()[1].replace("D002", "D005"))
+        self.assertIn("expand mechanism D005", " ".join(self.audit().blockers.documentary("G001")))
+
+    def test_expansion_respects_scope_and_reopens_on_later_search(self):
+        self.expansion_fixture()
+        narrow = self.steps.replace("Areas/1/0", "Scope restricted to domestic law").splitlines()
+        narrow[2] = narrow[2].replace("checked", "bounded")
+        self.gov("Research-Expansion", "\n".join(narrow))
+        self.assertFalse(self.audit().blockers.expansion.tasks("G001"))
+        narrow[3] = narrow[3].replace("2026-01-01", "2026-01-02")
+        self.gov("Research-Expansion", "\n".join(narrow))
+        self.assertIn("reassess stop", " ".join(self.audit(2).blockers.documentary("G001")))
+
+    def test_expansion_rejects_unlinked_and_future_entries(self):
+        self.expansion_fixture()
+        for old, new in [("E006", "E999"), ("2026-01-01", "2026-01-02"),
+                         ("checked", "bounded"), ("stop", "unknown")]:
+            self.gov("Research-Expansion", self.steps.replace(old, new))
+            self.assertTrue(self.audit().errors)
+
+    def test_configuration_distinguishes_market_coverage_from_matching_answers(self):
+        self.decision_fixture()
+        config = self.audit().blockers.configuration
+        self.assertEqual(config.banks("G001", "K001"), 2)
+        self.assertEqual(config.banks("G001", "K001", True), 1)
+        self.gov("Market-Comparison", self.market.replace("same | same", "same | different"))
+        self.assertEqual(self.audit().blockers.configuration.banks("G001", "K001", True), 0)
+        self.gov("Evidence-Search", self.search.replace("Issuer 7", "ISSUER  6"))
+        self.assertEqual(self.audit().blockers.configuration.banks("G001", "K001"), 1)
+
+    def test_missing_market_work_blocks_choice_even_with_independent_challenge(self):
+        self.decision_fixture()
+        self.gov("Market-Comparison", self.market.splitlines()[0])
+        self.assertTrue(self.assess())
+        self.assertEqual(self.decision_status(), 2)
+        self.gov("Market-Comparison", self.market.replace("silent", "investigate"))
+        self.assertIn("M002 investigate", " ".join(self.assess()))
+
+    def test_classified_questions_cannot_disappear_or_imply_permission(self):
+        self.work_fixture()
+        self.gov("Configuration-Review", self.setting.replace("Q001 ", ""))
+        self.assertIn("Q001 classify", " ".join(self.audit().blockers.work("G001")[0]))
+        self.gov("Configuration-Review", self.setting.replace("unresolved", "bank"))
+        flags = self.audit().blockers.configuration.tasks("G001")
+        self.assertIn("qualified legal question", " ".join(flags))
+        self.assertIn("lacks bank discretion", " ".join(flags))
+
+    def test_scoped_option_does_not_authorize_primary_or_sibling_setting(self):
+        self.decision_fixture()
+        self.gov("Evidence-Search", self.search.replace("discretion", "option:K002"))
+        related = self.setting.replace("K001", "K002").replace("primary", "related")
+        self.gov("Configuration-Review", self.setting + "\n" + related)
+        extra = self.market.replace("K001", "K002").replace("M00", "M01")
+        self.gov("Market-Comparison", self.market + "\n" + extra)
+        flags = self.assess()
+        self.assertIn("K001 lacks bank discretion", " ".join(flags))
+        self.assertNotIn("K002 lacks", " ".join(flags))
+        self.assertEqual(self.decision_status(), 2)
+        self.gov("Configuration-Review", self.setting + "\n" + related.replace("K002", "K003"))
+        self.gov("Market-Comparison", self.market + "\n" + extra.replace("K002", "K003"))
+        self.assertIn("K003 lacks bank discretion", " ".join(self.audit().blockers.work("G001")[0]))
+
+    def test_configuration_rejects_bad_evidence_and_links(self):
+        self.decision_fixture()
+        for old, new in [("E006", "E001"), ("E006", "E999"), ("K001", "K999"),
+                         ("G001", "G002"), ("silent", "TBD")]:
+            self.gov("Market-Comparison", self.market.replace(old, new, 1))
+            self.assertTrue(self.audit().errors, new)
+        self.gov("Market-Comparison", self.market)
+        self.gov("Evidence-Search", self.search.replace("bank | context", "bank | option:K001"))
+        self.assertTrue(self.audit().errors)
+
+    def test_market_change_invalidates_review_and_attempts(self):
+        self.work_fixture()
+        self.challenge()
+        self.gov("Market-Comparison", self.market.replace("No timing", "Checked again"))
+        b = self.audit().blockers
+        self.assertIn("stale independent challenge", b.review_flags("G001"))
+        self.assertIn("X001 reassess stale attempt", b.work("G001")[0])
+
+    def test_discovery_finds_undeclared_mechanism_without_seed_word(self):
+        self.work_fixture()
+        self.challenge()
+        self.write("04-Architecture/Design.md", "Single policy uses earmarking before execution.")
+        b = self.audit().blockers
+        self.assertIn("Design", [entry[1] for entry in b.discovery.scan("G001")["reservation"]])
+        self.assertIn("assess reservation", " ".join(b.work("G001")[0]))
+        self.assertIn("stale independent challenge", b.review_flags("G001"))
+
+    def test_discovery_follows_dependencies_and_decisions(self):
+        self.work_fixture()
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-02 | Which policy? | Verify scope |")
+        self.write("07-Decisions/Decision-Log.md", "ZZ-01 uses a suspense account.")
+        scan = self.audit().blockers.discovery.scan("G001")
+        self.assertEqual(scan["reconciliation"][0][1], "Decision-Log")
+
+    def test_discovery_requires_both_frames_and_grounded_mechanisms(self):
+        self.work_fixture()
+        for old, new, expected in [
+                ("Who?", "Before?", "two distinct assumptions"),
+                ("Authorized input", "No such passage", "relocate missing"),
+                ("Cases | Authorized input", "Example | Outcome", "cite a passage"),
+                ("Actor | assessed", "Actor | investigate", "D004 pursue")]:
+            self.gov("Discovery-Review", self.leads.replace(old, new))
+            self.assertIn(expected, " ".join(self.audit().blockers.work("G001")[0]))
+
+    def test_discovery_rejects_dangling_note_and_foreign_evidence(self):
+        self.work_fixture()
+        for old, new in [("Example", "Missing"), ("E001", "E999"), ("G001", "G999"),
+                         ("assessed", "done"), ("Actor", "TBD")]:
+            self.gov("Discovery-Review", self.leads.replace(old, new, 1))
+            self.assertTrue(self.audit().errors, new)
+
+    def test_discovery_requires_current_independent_reframe_review(self):
+        self.work_fixture()
+        def status():
+            with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
+                return research.main(["--as-of", "2026-01-01", "--work", "G001"])
+        self.assertEqual(status(), 2)
+        self.challenge("Author")
+        self.assertEqual(status(), 2)
+        self.challenge()
+        self.assertEqual(status(), 0)
+        path = self.root / "09-Research-Governance/Independent-Challenges.md"
+        path.write_text(path.read_text().replace("D003", "D001"))
+        self.assertEqual(status(), 2)
+        self.challenge()
+        self.gov("Discovery-Review", self.leads.replace("Earlier", "New lead"))
+        self.assertEqual(status(), 2)
+
+    def test_objection_is_work_even_with_all_attempts_current(self):
+        self.work_fixture()
+        self.challenge(result="objected")
+        tasks, _ = self.audit().blockers.work("G001")
+        self.assertIn("Replay risk", " ".join(tasks))
+        self.challenge()
+        self.assertFalse(self.audit().blockers.work("G001")[0])
+
+    def test_unassigned_evidence_survives_attempt_refresh(self):
+        self.work_fixture()
+        before = self.audit().blockers.work_revision("G001")
+        self.gov("Evidence-Search", self.search.replace("discretion", "context") +
+                 "\n| E008 | G001 | implementation | context | S006 | 2026-01-01 | Target | Test | EUR | Fault |")
+        after = self.audit().blockers.work_revision("G001")
+        self.gov("Resolution-Attempts", self.attempts.replace(before, after))
+        audit = self.audit()
+        self.assertFalse(audit.errors)
+        self.assertIn("E008 inspect", " ".join(audit.blockers.work("G001")[0]))
+
+    def test_new_guidance_needs_disposition_and_scenario_changes_reopen(self):
+        self.work_fixture()
+        self.gov("Resolution-Questions", self.questions.replace("E002 ", ""))
+        self.assertIn("E002 assess relevance", " ".join(self.audit().blockers.work("G001")[0]))
+        self.gov("Resolution-Questions", self.questions)
+        self.gov("Counterexample-Checks", self.checks + "\nDifferent timing")
+        self.assertIn("X001 reassess stale attempt", self.audit().blockers.work("G001")[0])
+
+    def test_new_case_cannot_borrow_other_case_coverage(self):
+        self.work_fixture()
+        self.gov("Counterexample-Checks", self.checks + "\n" + self.checks.splitlines()[0]
+                 .replace("C001", "C003").replace("Late result", "Restart"))
+        audit = self.audit()
+        self.assertFalse(audit.errors)
+        self.assertIn("X001 Restart missing comparisons for H002", audit.blockers.work("G001")[0])
+
+    def test_checks_require_same_question_and_plan_scope(self):
+        self.work_fixture()
+        for old, new in [("H001", "H999"), ("X001", "X999"), ("Q002", "Q999"),
+                         ("G001", "G999"), ("Effect 1", "TBD")]:
+            self.gov("Counterexample-Checks", self.checks.replace(old, new, 1))
+            self.assertTrue(self.audit().errors, new)
+
+    def test_qualified_review_cannot_hide_independent_question(self):
+        self.work_fixture()
+        self.gov("Resolution-Questions", self.questions.replace("conditional", "investigate"))
+        tasks = self.audit().blockers.work("G001")[0]
+        self.assertIn("Q002 Inspect", tasks)
+        self.gov("Resolution-Questions", self.questions.replace("E001", "E006"))
+        self.assertIn("qualified review question", " ".join(self.audit().blockers.work("G001")[0]))
+
+    def test_silence_cannot_support_a_legal_conclusion(self):
+        self.work_fixture()
+        self.gov("Resolution-Questions", self.questions.replace("qualified", "supported"))
+        self.assertIn("Q001 provide applicable support", " ".join(self.audit().blockers.work("G001")[0]))
+
+    def test_work_stops_only_for_documented_limits_and_never_closes_gap(self):
+        self.work_fixture()
+        audit = self.audit()
+        self.assertFalse(audit.errors)
+        tasks, waits = audit.blockers.work("G001")
+        self.assertFalse(tasks)
+        self.assertEqual(len(waits), 4)
+        with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
+            for command, expected in [("work", 2), ("discover", 2), ("resolve", 2), ("decision", 2)]:
+                self.assertEqual(research.main(["--as-of", "2026-01-01", "--" + command, "G001"]), expected)
+
+    def test_one_dependency_cannot_hide_other_candidates(self):
+        self.work_fixture()
+        for status in ("failed", "available"):
+            self.gov("Resolution-Attempts", self.attempts.replace("limited", status, 1))
+            tasks, waits = self.audit().blockers.work("G001")
+            self.assertIn("I002 " + status, tasks[0])
+            self.assertEqual(len(waits), 3)
+        self.gov("Resolution-Attempts", self.attempts.splitlines()[0])
+        self.assertEqual(len(self.audit().blockers.work("G001")[0]), 3)
+
+    def test_missing_methods_are_independent_of_legal_review(self):
+        self.work_fixture()
+        self.gov("Resolution-Attempts", "")
+        self.gov("Implementation-Evidence", self.study)
+        tasks, _ = self.audit().blockers.work("G001")
+        for path in ("sandbox", "open-source", "integration-test", "X001"):
+            self.assertIn(path, " ".join(tasks))
+
+    def test_work_reopens_on_changes_and_expiry(self):
+        self.work_fixture()
+        later = Audit(self.root, date(2026, 4, 1))
+        self.assertIn("X001 reassess stale attempt", later.blockers.work("G001")[0])
+        self.write("07-Decisions/Decision-Log.md", "New experimental scope")
+        self.assertTrue(self.audit().blockers.work("G001")[0])
+        self.gov("Implementation-Evidence", self.studies + "\n" + self.study.replace(
+            "I001", "I005").replace("simulation", "sandbox"))
+        self.assertIn("I005 check capability and alternatives", self.audit().blockers.work("G001")[0])
+
+    def test_attempt_must_be_specific_and_grounded(self):
+        self.work_fixture()
+        for old, new in [("E006", "E007"), ("X001", "X999"), ("G001", "G999"),
+                         ("authorization", "limited"), ("limited", "done"),
+                         ("Checked API", "TBD"), ("2026-01-01", "2027-01-01")]:
+            self.gov("Resolution-Attempts", self.attempts.replace(old, new, 1))
+            self.assertTrue(self.audit().errors, new)
+
+    def test_changed_fallback_invalidates_challenge(self):
+        self.work_fixture()
+        self.challenge()
+        self.gov("Resolution-Attempts", self.attempts.replace("Checked API", "Checked test suite"))
+        self.assertIn("stale independent challenge", self.audit().blockers.resolution("G001")[1])
+
+    def test_implementation_cannot_substitute_for_authority(self):
+        self.decision_fixture()
+        self.gov("Evidence-Search", self.search.replace("scheme | discretion", "implementation | binding"))
+        self.assertTrue(self.audit().errors)
+        self.gov("Evidence-Search", self.search.replace("scheme | discretion", "implementation | context"))
+        self.assertIn("missing scheme investigation", self.audit().blockers.documentary("G001"))
+
+    def test_silent_evidence_stops_search_but_never_grants_policy_choice(self):
+        self.decision_fixture()
+        self.register("legal", "silent")
+        self.gov("Evidence-Search", self.search.replace("discretion", "context"))
+        a = self.audit()
+        self.assertFalse(a.blockers.documentary("G001"))
+        self.assertIn("unresolved legal interpretation", a.blockers.resolution("G001")[1])
+        self.assertTrue(self.assess())
+        self.assertEqual(self.decision_status(), 2)
+
+    def test_missing_stale_inaccessible_and_conflicting_evidence(self):
+        self.decision_fixture()
+        self.register("behavior", "silent")
+        self.gov("Evidence-Search", self.search.replace("discretion", "context"))
+        self.assertTrue(self.audit(31).blockers.documentary("G001"))
+        for state in ["unsearched", "conflict", "incomplete", "inaccessible"]:
+            self.register("legal", state)
+            self.assertTrue(self.audit().blockers.documentary("G001"))
+        self.register()
+        self.assertTrue(self.assess())  # context alone cannot establish discretion
+
+    def run_record(self, state="observed", reproduced="yes"):
+        return ("| Run | Study | Date | State | Reproduced | Build and scope | Control trace | Actual result | Limits |\n"
+                "|---|---|---|---|---|---|---|---|---|\n"
+                f"| X001 | I001 | 2026-01-01 | {state} | {reproduced} | v1 local | baseline OK | at boundary | single run |")
+
+    def test_run_must_match_and_reproduce(self):
+        self.decision_fixture()
+        self.gov("Experiment-Plans", self.plan.replace("planned | - | -", "observed | 2026-01-01 | [[Trace]]"))
+        for body in ["A citation", self.run_record(reproduced="no"), self.run_record().replace("X001", "X003"),
+                     self.run_record().replace("I001", "I002"), self.run_record() + "\n" + self.run_record()]:
+            self.write("01-Research/Trace.md", body)
+            self.assertTrue(self.audit().errors)
+
+    def test_convention_needs_independent_replication(self):
+        self.decision_fixture()
+        self.register("convention", "silent")
+        self.gov("Evidence-Search", self.search.replace("discretion", "context"))
+        study = self.study.replace("simulation", "sandbox")
+        plan = self.plan.replace("planned | - | -", "observed | 2026-01-01 | [[Trace]]")
+        self.gov("Experiment-Plans", plan + "\n" + plan.replace("X001", "X002").replace("I001", "I002"))
+        trace = self.run_record()
+        self.write("01-Research/Trace.md", trace + "\n" + trace.replace("X001", "X002").replace("I001", "I002"))
+        self.questions_fixture(2)
+        for refs, allowed in [("E006", False), ("E006 E007", False), ("E007", True)]:
+            self.gov("Implementation-Evidence", study + "\n" + study.replace("I001", "I002").replace("E006", refs))
+            self.challenge()
+            a = self.audit()
+            self.assertFalse(a.errors)
+            self.assertEqual(not a.blockers.resolution("G001")[1], allowed)
+
+    def test_inconclusive_and_self_modeled_results_do_not_settle_behavior(self):
+        self.decision_fixture()
+        self.gov("Evidence-Search", self.search.replace("discretion", "context"))
+        self.register("behavior", "silent")
+        self.questions_fixture()
+        for method, state, allowed in [("simulation", "observed", False),
+                                       ("controlled", "inconclusive", False),
+                                       ("controlled", "observed", True)]:
+            with self.subTest(method=method, state=state):
+                self.write("01-Research/Trace.md", self.run_record(state))
+                self.gov("Implementation-Evidence", self.study.replace("simulation", method))
+                self.gov("Experiment-Plans", self.plan.replace("planned | - | -",
+                                                              state + " | 2026-01-01 | [[Trace]]"))
+                self.challenge()
+                a = self.audit()
+                self.assertFalse(a.errors)
+                self.assertEqual(not a.blockers.resolution("G001")[1], allowed)
+                self.assertEqual(self.decision_status(), 2)
+        self.write("01-Research/Trace.md", self.run_record() + "\nChanged observation")
+        self.assertIn("stale independent challenge", self.audit().blockers.resolution("G001")[1])
+
+    def test_incomplete_and_cross_gap_experiments(self):
+        self.decision_fixture()
+        for old, new in [("H001 H002", "H009"), ("I001", "I999"), ("forbidden", "-"),
+                         ("planned", "observed"), ("planned | -", "planned | 2026-01-01")]:
+            self.gov("Experiment-Plans", self.plan.replace(old, new))
+            self.assertTrue(self.audit().errors)
+        self.gov("Experiment-Plans", self.plan.replace("H001 H002", "H001"))
+        self.assertTrue(self.audit().blockers.comparison("G001"))
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Test | Trace |\n| G002 | ZZ-02 | Other | Trace |")
+        self.gov("Experiment-Plans", self.plan.replace("G001", "G002"))
+        self.assertTrue(self.audit().errors)
+
+    def test_review_is_separate_and_revision_bound(self):
+        self.decision_fixture()
+        self.assertFalse(self.assess())
+        for name, result in [("author", "passed"), ("Reviewer", "objected")]:
+            self.challenge(name, result)
+            self.assertEqual(self.decision_status(), 2)
+        self.challenge()
+        self.assertEqual(self.decision_status(), 0)
+        self.gov("Experiment-Plans", self.plan + "\nChanged protocol")
+        self.assertEqual(self.decision_status(), 2)
+        self.assertIn("stale independent challenge", self.audit().blockers.resolution("G001")[1])
+
+    def test_binding_route_does_not_require_experimental_alternatives(self):
+        self.decision_fixture()
+        self.gov("Evidence-Search", self.search.replace("law | context", "law | binding")
+                 .replace("discretion", "context"))
+        self.register("regulation", "binding")
+        for name in ("Experiment-Plans", "Implementation-Evidence", "Competing-Hypotheses"):
+            self.gov(name, "")
+        self.assertFalse(self.assess("requirement"))
+        self.challenge()
+        self.assertFalse(self.audit().blockers.resolution("G001")[1])
+        self.assertEqual(self.decision_status(), 2)
+
+    def test_impact_and_cycles(self):
+        a = self.audit()
+        self.assertFalse(a.errors)
+        self.assertEqual(closure(["S001"], a.reverse), {"S001", "ZZ-01", "ZZ-02"})
+        self.assertEqual(closure(["a"], {"a": ["b"], "b": ["a"]}), {"a", "b"})
+
+    def test_duplicate_and_dangling_rule(self):
+        self.write("05-Specifications/Other.md", "| ZZ-01 | Duplicate | See ZZ-09 |")
+        errors = " ".join(self.audit().errors)
+        self.assertIn("duplicate ZZ-01", errors)
+        self.assertIn("undefined ZZ-09", errors)
+
+    def test_index_consistency(self):
+        for bad in (self.matrix.replace("S001", "S999"),
+                    self.matrix.replace(" ZZ-01 | [[Cases]]", " ZZ-09 | [[Cases]]"),
+                    self.matrix.replace("[[Cases]]", "[[Example]]"),
+                    self.matrix.splitlines()[0], self.matrix + "\n" + self.matrix):
+            with self.subTest(bad=bad):
+                self.gov("Coverage-Matrix", bad)
+                self.assertTrue(self.audit().errors)
+
+    def test_citation_and_dates(self):
+        self.assertFalse(self.audit(30).source_issues)
+        self.assertIn("S001", self.audit(31).source_issues)
+        self.gov("Source-Registry", self.source.replace("2026-01-01", "2026-01-02"))
+        self.assertTrue(self.audit().errors)
+        self.gov("Source-Registry", self.source.replace("verified", "imported"))
+        self.assertIn("S001", self.audit().source_issues)
+        self.write("01-Research/Study.md", "[Other](https://example.org/other)")
+        self.assertIn("unregistered citation", " ".join(self.audit().errors))
+
+    def test_review_and_approval_are_separate_and_revision_bound(self):
+        rev, reasons = self.audit().readiness("ZZ-02")
+        self.assertEqual(len(reasons), 2)
+        log = f"- Independent review passed ZZ-02 {rev}"
+        self.write("07-Decisions/Decision-Log.md", log)
+        self.assertEqual(len(self.audit().readiness("ZZ-02")[1]), 1)
+        self.write("07-Decisions/Decision-Log.md", log + f"\n- Owner approved ZZ-02 {rev}")
+        self.assertFalse(self.audit().readiness("ZZ-02")[1])
+        self.assertTrue(self.audit(31).readiness("ZZ-02")[1])
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Conflict | Check |")
+        self.assertIn("ZZ-01 G001", self.audit().readiness("ZZ-02")[1])
+        self.gov("Knowledge-Gaps", "")
+        self.write("01-Research/Study.md", "[Revised](https://example.org/document)")
+        self.assertNotEqual(rev, self.audit().revision("ZZ-02"))
+        self.assertTrue(self.audit().readiness("ZZ-02")[1])
+
+    def test_mixed_and_missing_examples(self):
+        self.write("05-Specifications/Cases.md", "")
+        self.gov("Coverage-Matrix", self.matrix.replace("external", "mixed").replace("[[Cases]]", "-"))
+        self.assertIn("no indexed public example", self.audit().blocks["ZZ-01"])
+        self.assertIn("separate external and local obligations", self.audit().blocks["ZZ-01"])
+
+    def test_mentions_and_even_attestations_cannot_replace_cases(self):
+        self.write("05-Specifications/Cases.md", "Exercise ZZ-01 and ZZ-02.")
+        rev = self.audit().revision("ZZ-02")
+        self.write("07-Decisions/Decision-Log.md",
+                   f"- Independent review passed ZZ-02 {rev}\n- Owner approved ZZ-02 {rev}")
+        self.assertIn("ZZ-01 missing review case [authority]", self.audit().readiness("ZZ-02")[1])
+
+    def test_unindexed_prose_before_inventory(self):
+        path = self.root / "New.md"
+        path.write_text("Restore after 10 seconds. Send an inquiry. Count unresolved daily usage.")
+        output = StringIO()
+        with patch.object(research, "ROOT", self.root / "absent"), redirect_stdout(output):
+            self.assertEqual(research.main(["--draft", str(path)]), 0)
+        for tag in ("capacity", "authority", "deadline", "inquiry", "recovery"):
+            self.assertIn(f"[{tag}]", output.getvalue())
+
+    def test_prior_failure_patterns_without_registered_gaps(self):
+        drafts = [
+            ("No confirmation by T + 10,000 ms", "Restore the account and send pacs.028",
+             {"deadline", "capacity", "proof", "inquiry", "recovery"}),
+            ("Beneficiary acceptance", "Commit settlement and credit", {"proof"}),
+            ("Late success", "Record exposure", {"recovery"}),
+            ("Daily limit", "Count reservations", {"capacity"}),
+            ("At authorization", "Check route and send", {"consent"}),
+        ]
+        for trigger, effect, expected in drafts:
+            with self.subTest(trigger=trigger):
+                self.write("05-Specifications/Example.md",
+                           f"| ZZ-01 | {trigger} | {effect} |\n| ZZ-02 | Other | Effect |")
+                a = self.audit()
+                self.assertFalse(a.errors)
+                self.assertFalse(a.gaps)
+                self.assertTrue(expected <= a.missing["ZZ-01"])
+                self.assertTrue(any("ZZ-01 missing review case" in s for s in a.readiness("ZZ-02")[1]))
+
+    def test_case_evidence_validation(self):
+        for old, new in [("S001", "S999"), ("Log lost", "-"), ("Resend", "TBD"),
+                         ("outcome authority", "made-up"), ("ZZ-01", "ZZ-99")]:
+            with self.subTest(new=new):
+                self.write("05-Specifications/Cases.md", self.cases.replace(old, new))
+                self.assertTrue(self.audit().errors)
+
+    def test_review_scope_prose_and_missing_edge(self):
+        self.write("05-Specifications/Example.md",
+                   "| ZZ-01 | Trigger | See ZZ-02 |\n| ZZ-02 | Other | Effect |\n"
+                   "Keep daily capacity until resolution.")
+        output = StringIO()
+        with patch.object(research, "ROOT", self.root), redirect_stdout(output):
+            status = research.main(["--as-of", "2026-01-01", "--review", "ZZ-01"])
+        self.assertEqual(status, 2)
+        self.assertIn("undeclared rule reference ZZ-02", output.getvalue())
+        self.assertIn("Example:3 inspect prose [capacity]", output.getvalue())
+
+    def test_complete_draft_needs_no_approval_for_early_check(self):
+        with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
+            self.assertEqual(research.main(["--as-of", "2026-01-01", "--review"]), 0)
+            self.assertEqual(research.main(["--as-of", "2026-01-01", "--ready", "ZZ-02"]), 2)
+
+    def test_new_risk_needs_its_own_evidence_and_changes_revision(self):
+        self.write("05-Specifications/Example.md",
+                   "| ZZ-01 | Input | Outcome |\n| ZZ-02 | Late success | Record exposure |")
+        before = self.audit()
+        self.assertEqual(before.missing["ZZ-02"], {"recovery"})
+        self.write("05-Specifications/Cases.md", self.cases +
+                   "\n| recovery | ZZ-02 | Replay success | One entry | Second debit | Missing journal |")
+        after = self.audit()
+        self.assertFalse(after.errors)
+        self.assertFalse(after.missing["ZZ-02"])
+        self.assertNotEqual(before.revision("ZZ-02"), after.revision("ZZ-02"))
+
+
+if __name__ == "__main__":
+    unittest.main()

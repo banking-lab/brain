@@ -1,0 +1,35 @@
+# Knowledge gaps
+
+Initial desk audit · 2026-12-28 · No payment tests or independent review took place. Each row blocks the named rules and their declared dependents. Resolve in the owning notes, record the dated finding and evidence below the table, then retire the row. Never reuse a gap ID. Use * for a vault-wide blocker.
+
+| Gap | Affected rules | Open issue and consequence | Evidence needed to close |
+|---|---|---|---|
+| G001 | SCT-03 SCT-07 CLR-02 | What happens when a rejection at the final clearing window arrives after the overdue timer? An operator could both release and escalate. | Order evidence and public traces for rejection, missing status and delayed response at the deadline. |
+| G002 | INS-07 INS-08 LIM-01 REC-02 | May pending usage constrain a second order after restoration? RETAIN can restrict reuse. RELEASE can allow excess on late success. See [[Simulation-Review]]. | Review any new applicable authority or qualified interpretation. Use [[Experiment-Plans]] for the separate behavior comparison. Keep compliance unresolved until supported. |
+| G003 | R3 R4 MAD-02 MAD-04 | Outbound document flags and inbound test permission cover narrow fictional purposes. | Record explicit permitted and excluded cases and direction-specific examples. Bound any regulatory claims. |
+| G004 | COR-05 COR-06 FX-05 | Recovery after booked FX has no agreed reverse rate or loss owner. | Define the manual stopping point or approve a policy and journal example. |
+| G007 | DLT-08 DLT-10 | No candidate core has demonstrated atomic dispatch and cancellation exclusion. | Reproduce the crash and expiry cases with a candidate or explicitly exclude coordination. |
+| G008 | R1 | Amount checks and refusal priority live in unnumbered prose. Changing a source may leave them out of a narrow rule review. | Index the affected thresholds and show equality and one-unit failures as explicit cases. |
+
+## Review notes
+
+See [[Blocker-Register]] for affected work and stopping criteria. Use [[Decision-Research]] and [[Evidence-Search]] before recommending a policy or escalating a gap. An existing draft proposal does not establish that research is complete.
+
+A missing indexed case is a traceability gap. It does not prove a missing example. Review existing examples before writing more. Review scope also includes unnumbered rules, unresolved contradictions, omissions and exclusions across [[Business-Specifications]]. The current baseline excludes scheduling, bulk orders and fees. Keep future product requests separate from current release blockers.
+2026-12-28 · [[Instant-Audit]] split the G002 questions and added counterexamples. No gap was closed by drafting examples.
+
+### 2026-12-28 · Instant draft resolutions
+
+The following omissions were addressed in the specification and public traces, without execution, independent review or policy approval. See [[Instant-Audit]] for the remaining scope. Preserve the original issues in its first review.
+
+- G009 (INS-04, INS-06, INS-07, MSG-04, CLR-04, REC-05 and REC-06). INS-12 through INS-14 in [[Instant-Transfers]] distinguish delivery, settlement and authoritative availability. [[Delayed-Confirmation]] covers lost acknowledgement, absent credit, simultaneous conflicts and midnight value date.
+- G010 (INS-02, INS-04, CLR-05 and ACC-07). The refusal sequence in [[Instant-Transfers]] assigns each decision and release. See the early impossibility, first delivery and closure traces in [[Delayed-Confirmation]].
+- G011 (INS-10, MSG-05, REC-02 and REC-08). INS-16 and [[Message-Contracts]] separate non-delivery from missing history. The inquiry traces cover cached evidence, forwarding, crash, duplicate answer and continued silence.
+- G012 (INS-08 and REC-05 through REC-07). [[Instant-Transfers]] specifies both settlement orders, posting reuse and the manual stop. [[Delayed-Confirmation]] includes pre-existing entries. Any collection or write-off remains outside scope.
+- G013 (R2, INS-01, CFG-04 and MSG-02). [[Payment-Rules]] and INS-15 distinguish consent from receipt, limit ordering, channel parity and rechecks. See the entry cases in [[Delayed-Confirmation]].
+- G008 remains open for R1 only. ENT-01 through ENT-05 and [[Delayed-Confirmation]] now index R2 thresholds and precedence. G002 remains with research under [[Decision-Research]]. Establish whether any discretion exists before proposing a policy.
+### 2026-12-28 · Shared control draft closures
+
+- G005, MSG-01 and MSG-02. [[Message-Contracts]] separates customer keys, transport attempts and posting roles across channels, restart and run boundaries. [[Delayed-Confirmation]] includes queue, quote and conflict cases.
+- G006, CFG-05 and ACC-01. [[Bank-Configuration]] defines permission by bank, actor and action. The shared probes exercise refusal, revocation, changed authorization and the intermediary boundary. [[Payment-Rules]] distinguishes customer withdrawal at receipt from bank refusal.
+- See [[Shared-Control-Review]] for both assessments and [[Payment-Control-Evidence]] for limits. G002 remains open because the expanded [[Sepa-Instant-Country-Review]] found no direct decision on a second order during uncertainty. No policy approval follows from a draft closure.

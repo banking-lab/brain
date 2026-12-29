@@ -1,0 +1,131 @@
+# Coverage matrix
+
+One row per rule definition. Read [[Specification-Standard]] before editing. These are initial impact links, subject to review. Sources for policy rows give background only. Mixed rows need separation before handoff. A dash in the last column means there is no explicitly indexed public case, even if the owning note has prose examples. A link records a mention in a public scenario, without implying execution or sufficient coverage.
+
+| Rule | Owner | Kind | Sources | Depends on | Public example |
+|---|---|---|---|---|---|
+| ADP-01 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | [[Ledger-Trials]] |
+| ADP-02 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | - |
+| ADP-03 | [[Bank-Adapter-Contract]] | policy | S018 | - | [[Ledger-Trials]] |
+| ADP-04 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | - |
+| ADP-05 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | [[Ledger-Trials]] |
+| ADP-06 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | - |
+| CFG-01 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
+| CFG-02 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
+| CFG-03 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
+| CFG-04 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
+| CFG-05 | [[Bank-Configuration]] | policy | S037 S050 S053 S076 S077 S078 S079 S080 S081 S082 S083 S084 S085 | - | [[Delayed-Confirmation]] |
+| CLR-01 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | - |
+| CLR-02 | [[Clearing-Settlement]] | policy | - | CFG-02 | - |
+| CLR-03 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
+| CLR-04 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
+| CLR-05 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
+| CLR-06 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
+| COR-01 | [[Correspondent-Operations]] | policy | S026 S027 S030 | CFG-03 | - |
+| COR-02 | [[Correspondent-Operations]] | policy | S026 S027 S030 | CFG-03 | [[Business-Specifications]] |
+| COR-03 | [[Correspondent-Operations]] | policy | S026 S027 S030 | COR-01 COR-02 | [[Business-Specifications]] |
+| COR-04 | [[Correspondent-Operations]] | policy | S026 S027 S030 | CFG-03 | - |
+| COR-05 | [[Correspondent-Operations]] | policy | S026 S027 S030 | COR-03 | [[Business-Specifications]] |
+| COR-06 | [[Correspondent-Operations]] | policy | S026 S027 S030 | COR-05 FX-05 | - |
+| ACC-01 | [[Customer-Accounts]] | policy | S077 S078 S079 S084 | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-04 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Business-Specifications]] |
+| ACC-05 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-06 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-07 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
+| FX-01 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
+| FX-02 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
+| FX-03 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
+| FX-04 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
+| FX-05 | [[Foreign-Exchange]] | policy | - | FX-03 | [[Business-Specifications]] |
+| ENT-01 | [[Payment-Rules]] | policy | S068 | R2 ENT-02 ENT-06 | [[Delayed-Confirmation]] |
+| ENT-02 | [[Payment-Rules]] | external | S068 | - | [[Delayed-Confirmation]] |
+| ENT-03 | [[Payment-Rules]] | external | S051 S069 | - | [[Delayed-Confirmation]] |
+| ENT-04 | [[Payment-Rules]] | policy | S051 S042 S077 S082 S083 | CFG-04 ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 | [[Delayed-Confirmation]] |
+| ENT-05 | [[Payment-Rules]] | policy | S051 S069 | ENT-03 ACC-02 ACC-03 | [[Delayed-Confirmation]] |
+| ENT-06 | [[Payment-Rules]] | policy | - | CFG-05 ACC-01 MSG-02 | [[Delayed-Confirmation]] |
+| ENT-07 | [[Payment-Rules]] | external | S051 S042 S043 | - | [[Delayed-Confirmation]] |
+| INS-12 | [[Instant-Transfers]] | external | S039 S050 S051 | - | [[Delayed-Confirmation]] |
+| INS-13 | [[Instant-Transfers]] | policy | S053 S050 | INS-02 INS-04 INS-12 CLR-03 CLR-04 CLR-05 CLR-06 | [[Delayed-Confirmation]] |
+| INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 | [[Delayed-Confirmation]] |
+| INS-15 | [[Instant-Transfers]] | policy | S051 S068 | INS-01 ENT-01 ENT-04 ENT-05 MSG-01 MSG-03 PRF-01 | [[Delayed-Confirmation]] |
+| INS-16 | [[Instant-Transfers]] | external | S039 S050 | INS-05 | [[Delayed-Confirmation]] |
+| INS-01 | [[Instant-Transfers]] | external | S039 S050 S051 | R2 ENT-03 | [[Delayed-Confirmation]] |
+| INS-02 | [[Instant-Transfers]] | policy | S050 S053 | INS-15 CLR-03 ACC-07 | [[Delayed-Confirmation]] |
+| INS-03 | [[Instant-Transfers]] | external | S039 S050 | INS-15 | [[Delayed-Confirmation]] |
+| INS-04 | [[Instant-Transfers]] | external | S039 S050 | INS-02 | [[Delayed-Confirmation]] |
+| INS-05 | [[Instant-Transfers]] | external | S039 S050 | INS-15 | [[Delayed-Confirmation]] |
+| INS-06 | [[Instant-Transfers]] | external | S039 S050 S051 | INS-04 INS-14 MSG-04 ACC-05 ACC-06 | [[Delayed-Confirmation]] |
+| INS-07 | [[Instant-Transfers]] | external | S039 S050 S051 S069 | INS-06 INS-14 | [[Delayed-Confirmation]] |
+| INS-08 | [[Instant-Transfers]] | policy | S039 S050 | INS-11 INS-09 CLR-04 CLR-06 REC-07 | [[Delayed-Confirmation]] |
+| INS-09 | [[Instant-Transfers]] | policy | S050 S051 | INS-07 ACC-02 | [[Delayed-Confirmation]] |
+| INS-10 | [[Instant-Transfers]] | policy | S039 S050 S068 | INS-09 INS-16 MSG-05 PRF-01 | [[Delayed-Confirmation]] |
+| INS-11 | [[Instant-Transfers]] | external | S039 S050 | INS-07 MSG-04 | [[Delayed-Confirmation]] |
+| LIM-01 | [[Payment-Rules]] | policy | S051 S069 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
+| DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | - |
+| DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-04 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-03 R4 | - |
+| DLT-05 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-06 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-07 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-08 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-06 DLT-07 R4 | [[Ledger-Trials]] |
+| DLT-09 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-10 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-11 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-08 COR-03 | - |
+| DLT-12 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 COR-05 | - |
+| DLT-13 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-12 COR-06 | - |
+| DLT-14 | [[Ledger-Coordination]] | policy | S003 S007 | REC-03 REC-08 | - |
+| DLT-15 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-16 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-17 | [[Ledger-Coordination]] | mixed | S016 S017 | ADP-02 | - |
+| DLT-18 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 | - |
+| PRF-01 | [[Message-Contracts]] | external | S061 S063 S068 | - | [[Delayed-Confirmation]] |
+| MSG-01 | [[Message-Contracts]] | policy | S053 S062 S063 S078 | - | [[Delayed-Confirmation]] |
+| MSG-02 | [[Message-Contracts]] | policy | S060 S061 S069 S074 S075 S076 S077 S078 S082 S083 S084 | MSG-01 CFG-05 | [[Delayed-Confirmation]] |
+| MSG-03 | [[Message-Contracts]] | policy | S030 S062 S063 S065 S068 | - | [[Delayed-Confirmation]] |
+| MSG-04 | [[Message-Contracts]] | policy | S062 S063 S068 | - | [[Delayed-Confirmation]] |
+| MSG-05 | [[Message-Contracts]] | policy | S062 S063 S068 | - | [[Delayed-Confirmation]] |
+| MSG-06 | [[Message-Contracts]] | mixed | S062 S063 | - | - |
+| MSG-07 | [[Message-Contracts]] | mixed | S062 S063 | - | - |
+| MSG-08 | [[Message-Contracts]] | mixed | S064 | - | - |
+| MAD-01 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
+| MAD-02 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | [[Business-Specifications]] |
+| MAD-03 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
+| MAD-04 | [[Moroccan-Exchange-Controls]] | policy | - | CFG-01 | [[Business-Specifications]] |
+| MAD-05 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
+| SCT-01 | [[Ordinary-Transfers]] | mixed | S038 S044 | R1 | [[Business-Specifications]] |
+| SCT-02 | [[Ordinary-Transfers]] | mixed | S038 S044 | R1 ACC-02 | - |
+| SCT-03 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-01 SCT-02 MSG-03 | - |
+| SCT-04 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-03 MSG-04 ACC-05 | - |
+| SCT-05 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-03 CLR-01 CLR-02 CLR-04 | [[Business-Specifications]] |
+| SCT-06 | [[Ordinary-Transfers]] | mixed | S038 S046 S047 S048 | SCT-05 MSG-07 | - |
+| SCT-07 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-03 | - |
+| REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
+| REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 | [[Delayed-Confirmation]] |
+| REC-03 | [[Payment-Recovery]] | policy | - | SCT-07 COR-05 | - |
+| REC-04 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
+| REC-05 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
+| REC-06 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
+| REC-07 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
+| REC-08 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
+| R1 | [[Payment-Rules]] | mixed | S037 S038 S067 | CFG-02 | [[Business-Specifications]] |
+| R2 | [[Payment-Rules]] | policy | S037 S039 S041 | CFG-02 CFG-03 | [[Delayed-Confirmation]] |
+| R3 | [[Payment-Rules]] | mixed | S027 | CFG-02 CFG-03 | [[Business-Specifications]] |
+| R4 | [[Payment-Rules]] | mixed | S027 | CFG-02 CFG-03 | [[Ledger-Trials]] |
+| R5 | [[Payment-Rules]] | policy | - | CFG-02 | [[Business-Specifications]] |
+| R6 | [[Payment-Rules]] | policy | - | CFG-02 | [[Business-Specifications]] |
+| VOP-01 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
+| VOP-02 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
+| VOP-03 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
+| VOP-04 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
+| DEP-01 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-02 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-03 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-04 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-05 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-06 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-07 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-08 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | DEP-03 DEP-05 | [[Ledger-Trials]] |
+| DEP-09 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |

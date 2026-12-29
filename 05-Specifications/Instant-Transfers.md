@@ -1,0 +1,50 @@
+# Instant euro transfers
+
+Draft for owner review · 2026-12-28 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+Use R2, the amount and payer limit tests in [[Payment-Rules]], and the regulatory sources in [[European-Credit-Transfers]]. Immediate orders operate every day. No ordinary clearing cut-off applies. This clock model and accounting treatment are proposals.
+
+| Rule | Time or condition | Actor and effect |
+|---|---|---|
+| INS-01 | Immediate authorized order received by payer bank at T | Immediately check conditions, limits and funds, reserve or debit if eligible and send immediately. Preserve the receipt timestamp. |
+| INS-02 | Eligible instruction at the service | Reserve bank liquidity once and ask the payee bank to validate. Reject insufficient liquidity without queueing. Follow the refusal sequence below. |
+| INS-03 | T + 5,000 ms | The payer bank should have a positive or negative confirmation by the normal target. A miss alone does not establish rejection. |
+| INS-04 | Default hard deadline T + 7,000 ms | Beneficiary service must receive the beneficiary bank response by the deadline. Reject immediately for late delivery, known inability to meet the next hop or missing response at expiry. No usable credit without certainty of positive delivery. |
+| INS-05 | T + 9,000 ms | Payer bank must have the confirmation even on the exceptional path. Missing it does not establish failure. |
+| INS-06 | Payer bank receives valid positive or definitive negative by T + 9,000 ms | Immediately notify the payer free of charge. For success finalize the reserved debit. For rejection cancel the reservation immediately and supply reason details. |
+| INS-07 | Payer bank lacks confirmation of availability by T + 10,000 ms | Immediately restore the account to its state absent this payment. With no result, immediately tell the payer free of charge that availability is unconfirmed. Maintain settlement certainty and leave execution unresolved. A definitive rejection already handled under INS-06 or INS-14 needs no second release. |
+| INS-08 | Late confirmation after restoration, following INS-11 | Definitive negative closes without further release. Positive opens exposure review. Apply the journal sequence below. No automatic customer debit. |
+| INS-09 | INS-07 with a live hold in the lab | Lift only this hold once, preserve unrelated activity and record before and after availability. No refund posting, resubmission or cancellation of interbank cover. |
+| INS-10 | Still unresolved when restoration occurs | To investigate promptly, durably queue one original-path pacs.028 with the case. Never wait for dispatch or reply to restore or notify. No new payment. |
+| INS-11 | First valid late confirmation after the no-result notice | Payer bank immediately tells the payer of success or rejection and makes rejection details available. This notice establishes no collection authority. |
+| INS-12 | Payee bank has certainty of delivery of its positive confirmation | Immediately make funds usable. Availability and confirmation are due within 10,000 ms of T. Give the credit the value date of actual account credit. |
+| INS-13 | Service accepts a timely positive response | Atomically commit the paired settlement and durable acknowledgement. Payee bank requires receipt of that acknowledgement or authenticated replay before credit. Record usable funds separately. |
+| INS-14 | Result evidence at the payer bank | Require the authenticated stage and correlation below. Process valid arrivals at equality before timers. Record target misses separately. After 9,000 through 10,000 ms inclusive convert the hold on verified success or lift it on definitive rejection and notify immediately for free despite the missed target. No timer restart, resubmission or inference of failure. |
+| INS-15 | Direct order reaches the payer bank | Capture consent and receipt separately. Use receipt as T, a single customer hold and one pacs.008. Persist original T and decision across retries. |
+| INS-16 | After nine seconds without confirmation, if status investigation is used | Use the original path. Each hop immediately checks delivery and returns proven non-delivery or cached confirmation, otherwise forwards. The beneficiary bank immediately returns its confirmation. Silence is never a final result. |
+
+### Clock and refusal order
+
+For both R2 directions apply [[Payment-Rules]] and [[Customer-Accounts]]. Normal direct authorization and receipt coincide. If a client signs at 11:59:59.900 and the bank receives at 12:00:00.000, retain both and measure from noon. Internal queues never shift T. Use the shared durable order in [[Business-Specifications]]. Evaluate time on receipt at each named actor. For customer entry, serialize same-time changes and orders by durable bank sequence. For interbank events apply the conflict check below before normal arrival ordering. After a crash replay arrivals and due timers in original order, record actual delays and never backdate a notice. Flag each missed target even if payment ultimately succeeds.
+
+A known closed recipient before dispatch stops the order without a new hold. Release any existing unsent reservation and capacity once. After dispatch, the first hop unable to deliver in time immediately rejects for timeout. A first delivery after seven seconds cannot reserve. A payee bank learning of closure before positive response rejects for account closure. At exactly seven seconds process eligible responses before expiry. On rejection the service records the terminal state, releases only uncommitted liquidity once and reports the reason to both banks. The payer never rejects unilaterally after the service deadline. It acts on receipt, or restores at ten seconds if still uninformed. Serialize closure with beneficiary acceptance. After positive commitment preserve credit eligibility for that instruction and defer closure until credit or manual resolution. Never expire a committed leg.
+
+### Evidence at each bank
+
+Apply [[Message-Contracts]] validation before any transition. For this single-service lab match authenticated issuer, original bank pair, service, message and transaction references, amount, currency and original T against the stored order. Compare fields unavailable in the message through linked records. Keep lab stages and receipt times outside the wire payload.
+
+- Payee bank to service, ACCP means acceptance. The service acknowledgement with settlement ID proves delivery to the service. Neither alone proves customer availability. If the acknowledgement is lost, replay it against the same settlement. Until delivery is certain, withhold credit and investigate. A late credit keeps its actual date and fails the ten-second check.
+- For the payer decision require a payee-bank positive relayed by the service with authenticated lab evidence of usable credit, including account reference, availability time and credit reference. The service forwards this evidence immediately. A cache containing only the acceptance cannot answer a final-status query as successful. Forward the inquiry to the payee bank for missing availability evidence. No delegation to infer availability from settlement. A delayed independent journal extract affects reconciliation only. A client disconnect changes no bank decision.
+- Accept RJCT with original references and reason from the responsible bank or rejecting service before commitment. A bare transport acknowledgement, malformed rejection, wrong issuer or missing linkage cannot terminate an order. Quarantine and keep timers running.
+- For incompatible evidence known together, quarantine before posting. For opposing results at one millisecond inspect the complete arrival group before the timer. Do not choose by arrival order. Without reliable completion restore at ten seconds and flag the conflict. Later contradictions preserve earlier posted entries and go to REC-07 in [[Payment-Recovery]]. Never manufacture a second customer outcome. A missing observer history makes the affected check inconclusive. Apply the same conflict check at the service before commitment. Incompatible responses cannot authorize settlement. Without a valid decision by expiry reject the uncommitted item once.
+
+### Investigation and accounting
+
+INS-10 selects the optional path in INS-16. [[Message-Contracts]] defines replay. Track the case independently of notices and daily usage. A verified negative after restoration ends uncertainty only when consistent with funding. A positive requires immediate notice even if the local settlement report is delayed. Mark reconciliation pending until funding matches.
+
+For a €50 transfer the following local journal policy prevents a second settlement asset credit. Use immutable payment, leg and posting-role references.
+
+- Normal timely success converts the hold to one €50 debit to deposit liabilities and a €50 credit to the settlement asset. If funding evidence arrives first, retain it pending the payer decision. Do not charge the customer on funding evidence alone.
+- Once restored, when final outgoing settlement is evidenced, debit the bank discrepancy account and credit the settlement asset €50 once, even if the result is still missing. With success first, record pending exposure without posting until funding arrives. A matching existing discrepancy entry is reused. Any other prior asset credit, mismatched evidence or prior customer debit goes to manual reconciliation without another posting.
+- The receiving bank debits its settlement asset and credits the customer deposit €50 once on available credit. If it already booked the incoming asset against suspense, debit suspense instead of the asset at credit. Reconcile both service positions, journals and actual availability separately.
+- Operations may inspect, request evidence and escalate. No operator in this slice may collect, write off, reverse or initiate a replacement. Keep the exposure open pending a separate authorized decision. See [[Delayed-Confirmation]] for traces and [[European-Credit-Transfers]] for authority and limits.

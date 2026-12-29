@@ -1,0 +1,60 @@
+# Business specifications
+
+Draft baseline · 2026-12-28 · The owner initiated the business specification phase. [[Decision-Log]] records the approved topology. All new operating choices below remain proposals. These notes are for review before builder access. No application, judge or live financial service was exercised.
+
+## Review the rules in order
+
+| Domain | Rule group | What the owner needs to review |
+|---|---|---|
+| [[Bank-Configuration]] | CFG | Membership, account currencies, service permissions and configuration changes |
+| [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
+| [[Payment-Rules]] | R, ENT, LIM, VOP | Eligibility, verification, refusal priority and limit consumption |
+| [[Ordinary-Transfers]] | SCT | Business calendar, cut-off, windows and returns |
+| [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
+| [[Correspondent-Operations]] | COR | Funding, direct and serial messages and missing advice |
+| [[Foreign-Exchange]] | FX | Rate source, duration, rounding and two-currency journals |
+| [[Moroccan-Exchange-Controls]] | MAD | Fictional permissions, documents and purpose exclusions |
+| [[Clearing-Settlement]] | CLR | Prefunding, queue order, finality and failed returns |
+| [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
+| [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
+
+[[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.
+
+## Blockchain research extension
+
+Use [[Bank-Infrastructure-Reuse]] to distinguish operator evidence from lab proposals. The following groups supplement the eleven conventional domains. They do not replace the routing table or add an approved product.
+
+| Domain | Rule group | Review focus |
+|---|---|---|
+| [[Bank-Adapter-Contract]] | ADP | Existing core capabilities, event delivery, inquiry and restart |
+| [[Ledger-Coordination]] | DLT | Optional R4 coordination, authority, expiry and finality |
+| [[Tokenised-Deposits]] | DEP | Issuer claims, locks, conversion, redemption and conservation |
+
+Use [[Ledger-Trials]] for the comparison scenarios. These are separate from the worked baseline below.
+
+## Common behavior for every rule
+
+1. Record the run, scenario version, acting institution, authenticated role, order, rule ID, applicable policy version, decision inputs, result and time. Record any message, journal, hold, recovery case and notice references. Use fictional identities only.
+2. Use one controllable UTC clock. At the same millisecond process eligible recorded arrivals before deadlines and scheduled windows. Within a class use the receiving actor's durable sequence. Replaying events preserves that sequence.
+3. A passed condition permits the next check. Only a named financial transition may change balances. Pre-dispatch refusal or review creates no outgoing payment, new hold, FX trade or journal. Cancel existing unsent reservations once on definitive refusal. A verification inquiry may already have occurred.
+4. After dispatch, uncertainty never authorizes re-execution. Keep last proven state and outstanding question visible. Apply explicit restoration deadlines even if an investigation is open. Never deduce failure solely from elapsed time.
+5. For every example, verify the expected event and absence of unauthorized messages, duplicate entries, cross-bank access and unrelated balance changes. A proven violation fails. Missing evidence needed to decide a check makes that check inconclusive. A verified business rejection can be a passing trial. Use [[Independent-Judge]] for evaluation boundaries.
+
+## Public review scenarios
+
+Each row starts from a clean snapshot. Unless varied, accounts are active, permissions explicit, verification matches, required evidence is present, funds are sufficient and channels operational. Use [[Payment-Mesh]] starting balances for the named examples. For MA as payer start with MAD 2,000 and a documented unpaid €100 service invoice. MA as recipient has an explicit inward permission for €100. A row specifying different funding overrides the starting balance.
+
+| Scenario | Rules to follow | Expected outcome |
+|---|---|---|
+| BE → FR €50 ordinary | R1, SCT-01, CLR-04, SCT-05 | €200 and €20 become €150 and €70. One settlement. |
+| FR → BE €50 instant with payer result at 10,001 ms | R2, INS-07, INS-08 | Payer restored to €200, recipient €70, bank exposure €50 and case open. |
+| FR → MA €100 at 10.80 | R3, MAD-04, COR-03, FX-05 | FR payer down €100, MA deposit at FR up €100, MA customer up MAD 1,080. BE untouched. |
+| MA → FR €100 at 10.80 | R3, MAD-02, FX-05 | MA customer down MAD 1,080, MA deposit at FR down €100, FR recipient up €100. BE untouched. |
+| BE → MA €100 with advice lost after booking | R4, COR-05, REC-05 | FR deposits €400 each. Matching advice permits one credit on recovery. |
+| MA → BE €100 with €99.99 at FR | R4, COR-02, ACC-05 | Confirmed rejection releases MAD 1,080. No BE credit or FR movement. |
+| Local €50 between distinct BE accounts | R5, ACC-04 | Debit and credit together. No external instruction. |
+| MA → FR instant | R6 | Refuse before dispatch. No correspondent fallback. |
+
+## Readiness for implementation
+
+Review the ordinary BE → FR slice first. Agree on the calendar, queue expiry, evidence and message scope before giving builders an approved subset. Next exercise the same accounts with instant deadlines, then add both correspondent directions. The simulation can use semantic messages once approved. Production XML, real regulatory eligibility, post-settlement FX reversals and collection of late-success exposure require further decisions or evidence. Record approvals once in [[Decision-Log]].

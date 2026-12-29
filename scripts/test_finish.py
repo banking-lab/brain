@@ -1,0 +1,70 @@
+"""Exercise delivery gates without accessing a repository or network."""
+from argparse import Namespace
+import subprocess
+import unittest
+from unittest.mock import patch
+import finish
+import validate
+
+
+class DeliveryTests(unittest.TestCase):
+    def setUp(self):
+        self.head = "a" * 40
+        self.base = "b" * 40
+        self.values = {"branch": "task/example", "remote": "https://github.com/banking-lab/brain.git",
+                       "config": ".githooks", "status": "", "merge-base": self.base,
+                       "ls-remote": self.head, "fetch": ""}
+        self.pr = {"head": {"sha": self.head}, "base": {"sha": self.base},
+                   "draft": False, "number": 1, "html_url": "example"}
+        self.files = "README.md"
+
+    def git(self, command, *args):
+        if command == "rev-parse":
+            return self.head if args[0] == "HEAD" else self.base
+        if command == "diff":
+            return self.files if args[0] == "--name-only" else ""
+        return self.values[command]
+
+    def deliver(self, revision=None):
+        with patch.object(finish, "git", self.git), patch.object(subprocess, "run") as run, \
+                patch.object(finish, "api", side_effect=[[self.pr], {"merged": True, "sha": "c"}]) as api, \
+                patch("builtins.print"):
+            self.run_command = run
+            self.api = api
+            finish.finish(Namespace(message=None, merge_reviewed=revision))
+
+    def test_reuse_pr(self):
+        self.deliver()
+        self.assertEqual(self.api.call_count, 1)
+        self.assertEqual(self.run_command.call_args.args[0][1], "push")
+
+    def test_wrong_destination_or_dirty_tree(self):
+        for key, value in (("branch", "main"), ("remote", "https://example.org"), ("status", " M file")):
+            with patch.dict(self.values, {key: value}), self.assertRaises(SystemExit):
+                self.deliver()
+            self.run_command.assert_not_called()
+
+    def test_merge_guard(self):
+        for files, sha in (("README.md", "old"), ("README.md\nAGENTS.md", self.head)):
+            self.files = files
+            with self.assertRaises(SystemExit):
+                self.deliver(sha)
+            self.assertEqual(self.api.call_count, 1)
+
+    def test_reviewed_merge_pins_revision(self):
+        self.deliver(self.head)
+        self.assertIn("sha=" + self.head, self.api.call_args.args)
+
+    def test_missing_hook(self):
+        with patch.object(finish.os, "access", return_value=False), self.assertRaises(SystemExit):
+            self.deliver()
+        self.run_command.assert_not_called()
+
+    def test_secret_in_earlier_blob(self):
+        blob = b"ghp_" + b"x" * 32
+        batch = b"abc blob 36\n" + blob + b"\ndef blob 2\nok\n"
+        with patch.object(subprocess, "check_output", side_effect=[b"abc\ndef\n", batch]), self.assertRaises(SystemExit):
+            validate.scan_history(self.head)
+
+    def test_credential_pattern(self):
+        self.assertTrue(validate.SECRET.search(b"ghp_" + b"x" * 32))

@@ -1,0 +1,21 @@
+# Customer accounts and reservations
+
+Draft for owner review · 2026-12-28 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+Local ledger proposal for each bank. Only an authorized account holder can initiate a customer order in this slice. Only a locally assigned case operator may inquire under [[Bank-Configuration]]. A customer cannot post directly to a settlement, correspondent or FX account.
+
+| Rule | Condition | Result |
+|---|---|---|
+| ACC-01 | Source closed, frozen for debit, wrong currency or unauthorized | Refuse before a hold. Hide account details from unauthorized users. |
+| ACC-02 | Active source and full debit ≤ booked balance less active holds | Reserve once. Available falls, booked stays unchanged. No overdraft. |
+| ACC-03 | Insufficient available amount | INSUFFICIENT_FUNDS. Never partially reserve. |
+| ACC-04 | Local accounts active, distinct and eligible | In one balanced entry debit payer deposit liability and credit recipient deposit liability. Reject identical accounts. No external message. |
+| ACC-05 | Definitive failure before booking | Release the matching hold once. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
+| ACC-06 | Authoritative success | Replace the hold with the final debit in one local transaction. After timeout restoration follow [[Instant-Transfers]] instead. |
+| ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
+
+**Journal convention.** Debit a deposit liability to reduce a customer balance. Credit a bank asset to reduce it. Each bank balances each currency separately. Keep an immutable journal reference linking order, leg and posting role. Each role books once per leg. A hold is separate from the journal. Corrections get linked entries.
+
+**Concurrency.** Process orders sharing a balance or spending limit in durable acceptance sequence. Decide available funds, limit capacity and reservation together. A crash either records all three effects or none. On restart read the recorded result before resuming. Duplicate requests use [[Payment-Messages]].
+
+**Example.** With €200 booked and €40 already held, €160 can be reserved and €160.01 cannot. Two simultaneous €100 requests with different keys leave €60 available after the first. The second fails. If the first settles, €100 is booked and €40 still held. If it fails before settlement, €200 stays booked and €160 becomes available. Capture each balance and hold transition. No unrelated hold may move.

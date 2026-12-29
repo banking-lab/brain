@@ -8,8 +8,21 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 
 | Question | Note |
 |---|---|
+| How do I run the research harness? | [Research methodology](09-Research-Governance/Research-Methodology.md) and [readiness checks](09-Research-Governance/Definition-Of-Ready.md) |
+| What can continue when evidence is inconclusive? | [Blocker resolution](09-Research-Governance/Blocker-Resolution.md) and [current classifications](09-Research-Governance/Blocker-Register.md) |
+| When should a question go to the owner? | [Decision research](09-Research-Governance/Decision-Research.md) and [search records](09-Research-Governance/Evidence-Search.md) |
+| What needs review? | [Source registry](09-Research-Governance/Source-Registry.md), [rule coverage](09-Research-Governance/Coverage-Matrix.md) and [open gaps](09-Research-Governance/Knowledge-Gaps.md) |
 | What are we trying to learn? | [Vision](00-Vision/Vision.md) |
 | What should we investigate before building? | [Research plan](01-Research/Research-Plan.md) |
+| Where are the eleven business specifications? | [Business specifications and review scenarios](05-Specifications/Business-Specifications.md) |
+| How are routes and thresholds evaluated? | [Payment rules and examples](05-Specifications/Payment-Rules.md) |
+| How did banks reuse existing infrastructure? | [Research findings](01-Research/Bank-Infrastructure-Reuse.md) and [adapter contract](04-Architecture/Bank-Adapter-Contract.md) |
+| How would we test blockchain coordination? | [Coordination](05-Specifications/Ledger-Coordination.md), [tokenised deposits](05-Specifications/Tokenised-Deposits.md) and [public trials](05-Specifications/Ledger-Trials.md) |
+| Where do blockchains fit into bank payments? | [Published bank experiments](01-Research/Blockchain-Interoperability.md) and [proposed backend integration](04-Architecture/Ledger-Integration.md) |
+| How can the three banks exchange money? | [Payment mesh](05-Specifications/Payment-Mesh.md) |
+| How do ordinary and instant euro payments differ? | [European credit transfers](01-Research/European-Credit-Transfers.md) |
+| What do ISO 20022 messages prove? | [Payment messages](02-Domain-Knowledge/Payment-Messages.md) |
+| How does France connect Belgium and Morocco? | [Correspondent payments](01-Research/Correspondent-Payments.md) |
 | What do the payment terms mean? | [Payment concepts](02-Domain-Knowledge/Payment-Concepts.md) |
 | What must the product do? | [Product scope](03-Product-Requirements/Product-Scope.md) |
 | What do banks share? | [System boundaries](04-Architecture/System-Boundaries.md) |

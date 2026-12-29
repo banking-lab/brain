@@ -1,0 +1,384 @@
+"""Offline Banking Lab research inventory and scoped readiness checks."""
+import argparse
+from collections import defaultdict
+from datetime import date, timedelta
+from hashlib import sha256
+from pathlib import Path
+import re
+import sys
+
+if __package__:
+    from .blockers import Blockers, COMMANDS
+    from .decision_research import DecisionResearch
+    from .review import QUESTIONS, case_rows, cues, draft_questions, incomplete
+else:
+    from blockers import Blockers, COMMANDS
+    from decision_research import DecisionResearch
+    from review import QUESTIONS, case_rows, cues, draft_questions, incomplete
+
+ROOT = Path(__file__).resolve().parents[1]
+RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
+URL = re.compile(r"\]\((https?://[^)]+)\)")
+AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
+         "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
+SKILLS = "research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+
+
+def items(cell):
+    return set() if cell == "-" else set(cell.split())
+
+
+def closure(seeds, edges):
+    result = set(seeds)
+    pending = list(result)
+    while pending:
+        for target in edges.get(pending.pop(), ()):
+            if target not in result:
+                result.add(target)
+                pending.append(target)
+    return result
+
+
+def rows(text):
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.startswith("|"):
+            yield number, [v.strip() for v in line.strip().strip("|").split("|")]
+
+
+class Audit:
+    def __init__(self, root, today):
+        self.today = today
+        self.errors = []
+        self.blocks = defaultdict(set)
+        self.notes = {p.stem: p.read_text(encoding="utf-8")
+                      for area in AREAS for p in (root / area).rglob("*.md")}
+        self.gov = root / "09-Research-Governance"
+        self.defs = {}
+        self.drafts = {}
+        self.missing = {}
+        self.prose = defaultdict(list)
+        self.urls = defaultdict(set)
+        self.dependencies = {}
+        self.reverse = defaultdict(set)
+        self.evidence = {}
+        self.source_issues = {}
+        self.log = (root / "07-Decisions/Decision-Log.md").read_text(encoding="utf-8")
+        for name in SKILLS:
+            if not (root / ".agents/skills" / name / "SKILL.md").is_file():
+                self.errors.append(f"missing skill {name}")
+        self.inventory()
+        self.sources = self.table("Source-Registry", "Source", 6)
+        self.matrix = self.table("Coverage-Matrix", "Rule", 6)
+        self.gaps = self.table("Knowledge-Gaps", "Gap", 4)
+        self.check_sources()
+        self.check_rules()
+        self.check_gaps()
+        self.check_cases()
+        self.decisions = DecisionResearch(self)
+        self.blockers = Blockers(self)
+
+    def inventory(self):
+        references = defaultdict(set)
+        non_rules = {
+            "European-Credit-Transfers": {"CT-01", "R2026"},
+            "Payment-Messages": {"INV-42"},
+            "Bank-Adapter-Contract": {"BE-42"},
+        }
+        for name, body in sorted(self.notes.items()):
+            for link in URL.findall(body):
+                self.urls[link.split("#")[0]].add(name)
+            for n, cells in rows(body):
+                rid = cells[0]
+                if re.fullmatch(RULE, rid):
+                    if rid in self.defs:
+                        self.errors.append(f"{name}:{n} duplicate {rid} in {self.defs[rid]}")
+                    if len(cells) < 3 or not all(cells):
+                        self.errors.append(f"{name}:{n} incomplete rule {rid}")
+                    self.defs[rid] = name
+                    self.drafts[rid] = (n, " ".join(cells[1:]))
+            for ref in re.findall(r"\b" + RULE + r"\b", body):
+                if ref not in non_rules.get(name, set()):
+                    references[ref].add(name)
+        for ref in sorted(references.keys() - self.defs.keys()):
+            self.errors.append(f"undefined {ref} in {sorted(references[ref])}")
+        if not self.defs:
+            self.errors.append("no rules found")
+
+    def table(self, name, header, width):
+        data = {}
+        body = (self.gov / (name + ".md")).read_text(encoding="utf-8")
+        for n, cells in rows(body):
+            key = cells[0]
+            if key == header or re.fullmatch("-+", key):
+                continue
+            if len(cells) != width or not all(cells) or key in data:
+                self.errors.append(f"{name}:{n} malformed or duplicate row {key}")
+                continue
+            data[key] = cells[1:]
+        return data
+
+    def check_sources(self):
+        registered = set()
+        for key, (label, checked, days, status, scope) in self.sources.items():
+            link = URL.findall(label)
+            if not re.fullmatch(r"S[0-9]{3,}", key) or len(link) != 1:
+                self.errors.append(f"{key} invalid source ID or URL")
+                continue
+            url = link[0].split("#")[0]
+            if url in registered:
+                self.errors.append(f"{key} duplicate URL")
+            registered.add(url)
+            try:
+                if not 1 <= int(days) <= 3650:
+                    raise ValueError
+                if checked == "-" and status in {"imported", "unavailable"}:
+                    self.source_issues[key] = "unknown check date"
+                    continue
+                when = date.fromisoformat(checked)
+                if when > self.today:
+                    raise ValueError
+                due = when + timedelta(days=int(days))
+            except (ValueError, OverflowError):
+                self.errors.append(f"{key} invalid checked date or review interval")
+                continue
+            if status not in {"imported", "verified", "superseded", "unavailable"}:
+                self.errors.append(f"{key} invalid source status")
+            if status != "verified":
+                self.source_issues[key] = status
+            if self.today >= due:
+                self.source_issues[key] = f"review due {due}"
+            if status == "verified" and (scope == "-" or checked == "-"):
+                self.errors.append(f"{key} verified without scope")
+        for url in sorted(self.urls.keys() - registered):
+            self.errors.append(f"unregistered citation {url} in {sorted(self.urls[url])}")
+
+    def check_rules(self):
+        for rid in sorted(self.defs.keys() ^ self.matrix.keys()):
+            self.errors.append(f"{rid} missing definition or coverage row")
+        for rid, (owner, kind, sources, deps, example) in self.matrix.items():
+            if owner != f"[[{self.defs.get(rid)}]]":
+                self.errors.append(f"{rid} incorrect owner {owner}")
+            if kind not in {"policy", "external", "mixed"}:
+                self.errors.append(f"{rid} invalid classification")
+            self.evidence[rid] = items(sources)
+            self.dependencies[rid] = items(deps)
+            if kind != "policy" and not self.evidence[rid]:
+                self.errors.append(f"{rid} missing source")
+            if kind == "mixed":
+                self.blocks[rid].add("separate external and local obligations")
+            for src in self.evidence[rid]:
+                if src not in self.sources:
+                    self.errors.append(f"{rid} unknown source {src}")
+                if src in self.source_issues:
+                    self.blocks[rid].add(f"{src} {self.source_issues[src]}")
+                self.reverse[src].add(rid)
+            for dep in self.dependencies[rid]:
+                if dep not in self.defs or dep == rid:
+                    self.errors.append(f"{rid} bad dependency {dep}")
+                self.reverse[dep].add(rid)
+            if example == "-":
+                self.blocks[rid].add("no indexed public example")
+            elif not (example.startswith("[[") and example.endswith("]]") and
+                      any(re.search(r"\b" + re.escape(rid) + r"\b", line)
+                          for line in self.notes.get(example[2:-2], "").splitlines()
+                          if not re.match(r"^\|\s*" + re.escape(rid) + r"\s*\|", line))):
+                self.errors.append(f"{rid} invalid example reference {example}")
+
+    def check_cases(self):
+        covered = defaultdict(set)
+        for name, body in self.notes.items():
+            for n, cells in case_rows(body):
+                if incomplete(cells):
+                    self.errors.append(f"{name}:{n} incomplete review case")
+                    continue
+                checks, ids = map(items, cells[:2])
+                if not checks <= QUESTIONS.keys() or not ids <= self.matrix.keys():
+                    self.errors.append(f"{name}:{n} unknown review rule or check")
+                    continue
+                for rid in ids:
+                    if self.matrix[rid][-1] != f"[[{name}]]":
+                        self.errors.append(f"{name}:{n} {rid} case outside indexed example")
+                    if "authority" in checks:
+                        cited = set(re.findall(r"\bS[0-9]{3,}\b", " ".join(cells[2:])))
+                        if not cited or not cited <= self.evidence[rid]:
+                            self.errors.append(f"{name}:{n} {rid} authority needs mapped source IDs")
+                    covered[rid].update(checks)
+
+        for rid in sorted(self.drafts.keys() & self.matrix.keys()):
+            _, text = self.drafts[rid]
+            required = cues(text) | {"outcome"}
+            if self.matrix[rid][1] in {"external", "mixed"}:
+                required.add("authority")
+            self.missing[rid] = required - covered[rid]
+            for check in self.missing[rid]:
+                self.blocks[rid].add(f"missing review case [{check}]")
+            refs = set(re.findall(r"\b" + RULE + r"\b", text)) & self.defs.keys()
+            for ref in refs - closure([rid], self.dependencies):
+                self.blocks[rid].add(f"check undeclared rule reference {ref}")
+
+        # Do not attribute a whole note's prose to every rule it contains.
+        for name in set(self.defs.values()):
+            for n, line in enumerate(self.notes[name].splitlines(), 1):
+                if line.startswith(("#", "|", "Draft for owner review")):
+                    continue
+                flags = cues(line)
+                if flags:
+                    self.prose[name].append((n, sorted(flags)))
+
+    def review(self, scope):
+        pending = set()
+        for rid in sorted(scope):
+            if self.blocks[rid]:
+                print(f"{self.defs[rid]}:{self.drafts[rid][0]} {rid}")
+                if self.missing[rid]:
+                    print("  Missing cases:", ", ".join(sorted(self.missing[rid])))
+                for reason in sorted(self.blocks[rid]):
+                    if not reason.startswith("missing review case"):
+                        print(" ", reason)
+            pending.update(self.missing[rid])
+        for check in sorted(pending):
+            print(f"[{check}]", QUESTIONS[check])
+        for name in sorted({self.defs[r] for r in scope}):
+            for n, flags in self.prose[name]:
+                excerpt = self.notes[name].splitlines()[n - 1][:90]
+                print(f"{name}:{n} inspect prose [{', '.join(flags)}] {excerpt}")
+        return any(self.blocks[r] for r in scope)
+
+    def check_gaps(self):
+        for key, (affected, issue, resolution) in self.gaps.items():
+            if not re.fullmatch(r"G[0-9]{3,}", key) or not items(affected):
+                self.errors.append(f"{key} invalid gap or scope")
+            for rid in items(affected):
+                if rid != "*" and rid not in self.defs:
+                    self.errors.append(f"{key} unknown affected rule {rid}")
+                for target in self.defs if rid == "*" else [rid]:
+                    self.blocks[target].add(key)
+
+    def revision(self, rid):
+        parts = []
+        for key in sorted(closure([rid], self.dependencies)):
+            row = self.matrix[key]
+            parts.extend([key, *row, self.notes[self.defs[key]]])
+            if row[-1] != "-":
+                parts.append(self.notes[row[-1][2:-2]])
+            for src in sorted(self.evidence[key]):
+                parts.extend([src, *self.sources[src]])
+                url = URL.search(self.sources[src][0])[1].split("#")[0]
+                for note in sorted(self.urls[url]):
+                    parts.extend([note, self.notes[note]])
+        return sha256("\n".join(parts).encode()).hexdigest()
+
+    def readiness(self, rid):
+        revision = self.revision(rid)
+        reasons = [f"{r} {why}" for r in sorted(closure([rid], self.dependencies))
+                   for why in sorted(self.blocks[r])]
+        for gap in sorted({flag for r in closure([rid], self.dependencies)
+                           for flag in self.blocks[r]} & self.gaps.keys()):
+            route, flags = self.decisions.check(gap)
+            if flags:
+                reasons.append(f"{gap} research incomplete — run --decision {gap}")
+            elif route == "requirement":
+                reasons.append(f"{gap} apply external requirement without escalation")
+        # Attestations refer to the whole dependency set, never to an entire module by name.
+        for label in ("Independent review passed", "Owner approved"):
+            record = f"- {label} {rid} {revision}"
+            if record not in self.log.splitlines():
+                reasons.append(f"missing {label.lower()} for this revision")
+        return revision, reasons
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--as-of", type=date.fromisoformat, default=date.today())
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--draft", type=Path, metavar="NOTE",
+                      help="suggest review questions before indexing a Markdown note")
+    for command, help_text in COMMANDS.items():
+        mode.add_argument("--" + command, metavar="GAP", help=help_text)
+    mode.add_argument("--decision", metavar="GAP",
+                      help="check research before recommending a policy or escalating an open question")
+    mode.add_argument("--impact", metavar="ID")
+    mode.add_argument("--ready", metavar="RULE")
+    mode.add_argument("--review", nargs="?", const="*", metavar="RULE",
+                      help="review all drafts or one rule and its prerequisites before approval")
+    mode.add_argument("--details", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        if args.draft:
+            draft_questions(args.draft)
+            return 0
+        audit = Audit(ROOT, args.as_of)
+    except (OSError, UnicodeError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    if audit.errors:
+        print("\n".join(audit.errors), file=sys.stderr)
+        return 1
+    print(f"{args.as_of} | {len(audit.defs)} rules | {len(audit.sources)} sources | "
+          f"{len(audit.gaps)} open gaps | structural checks passed")
+    for command in COMMANDS:
+        gap = getattr(args, command)
+        if gap is not None:
+            if gap not in audit.gaps:
+                parser.error("unknown open gap")
+            return 0 if audit.blockers.report(command, gap) else 2
+    if args.decision is not None:
+        if args.decision not in audit.gaps:
+            parser.error("unknown open gap")
+        return 0 if audit.decisions.report(args.decision) else 2
+    if args.review is not None:
+        if args.review == "*":
+            scope = set(audit.defs)
+        elif args.review in audit.defs:
+            scope = closure([args.review], audit.dependencies)
+        else:
+            parser.error("unknown rule")
+        for gap in sorted({flag for rid in scope for flag in audit.blocks[rid]} & audit.gaps.keys()):
+            route, flags = audit.decisions.check(gap)
+            audit.blockers.report("work", gap)
+            print(f"{gap} research: {route}, {len(flags)} blockers. Inspect --decision {gap}")
+        blocked = audit.review(scope)
+        print("Draft review blocked" if blocked else "No automated draft blockers. Inspect prose and evidence manually.")
+        return 2 if blocked else 0
+    if args.impact:
+        key = args.impact
+        if key not in audit.sources and key not in audit.defs:
+            parser.error(f"unknown rule or source {key}")
+        affected = closure([key], audit.reverse) & audit.defs.keys()
+        if key in audit.sources:
+            url = URL.search(audit.sources[key][0])[1].split("#")[0]
+            print("Decision research:", ", ".join(sorted(audit.decisions.by_source[key])) or "no gap links")
+            print("Citing notes:", ", ".join(sorted(audit.urls[url])))
+        print("Declared impact:", ", ".join(sorted(affected)) or "no rule links")
+        for name in sorted({audit.defs[r] for r in affected}):
+            print(name)
+        return 0
+    if args.ready:
+        if args.ready not in audit.defs:
+            parser.error("unknown rule")
+        rev, reasons = audit.readiness(args.ready)
+        print(args.ready, rev)
+        print("Included:", ", ".join(sorted(closure([args.ready], audit.dependencies))))
+        print("BLOCKED\n" + "\n".join(reasons) if reasons else "Recorded checks passed. Confirm human authorization before handoff.")
+        return 2 if reasons else 0
+    for gap in sorted(audit.gaps):
+        route, flags = audit.decisions.check(gap)
+        status = audit.blockers.register[gap][3] if gap in audit.blockers.register else "unclassified"
+        tasks, waits = audit.blockers.work(gap)
+        challenge = "pending" if gap not in audit.blockers.register or audit.blockers.review_flags(gap) else "recorded"
+        print(f"{gap} {route} / {status} | challenge: {challenge} | research blockers: {len(flags)} | work: {len(tasks)} | dependencies: {len(waits)} | --work {gap} | --resolve {gap}")
+    if args.details:
+        for key, problem in sorted(audit.source_issues.items()):
+            print(key, problem)
+        for key in sorted(audit.defs):
+            print(key, ", ".join(sorted(audit.blocks[key])) or "no direct evidence flags")
+    print(f"{sum(bool(v) for v in audit.missing.values())} rules lack structured review evidence. "
+          "Run --review for draft questions and prose locations.")
+    print(f"{len(audit.source_issues)} sources need review, "
+          f"{sum(row[-1] == '-' for row in audit.matrix.values())} rules lack indexed examples, "
+          f"{sum(not audit.readiness(r)[1] for r in audit.defs)} rule scopes pass recorded readiness checks.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
