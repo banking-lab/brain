@@ -180,13 +180,23 @@ class ApprovalTests(TestCase):
         log = (self.root / approvals.LOG).read_text(encoding="utf-8")
         full = "Independent review passed ZZ-02 " + self.old
         for line in ("* " + full, " - " + full, "-  " + full, full, "- " + full.lower(), "- **Independent review passed** ZZ-02 " + self.old,
-                     "- Independent review passed: ZZ-02 " + self.old, "- Independent review of ZZ-02 passed " + self.old,
+                     "- Independent review passed: ZZ-02 " + self.old, "- " + full + ", not yet approved", "- " + full + " Owner approval pending.",
+                     "- Independent review passed ZZ-2 " + self.old, "- Independent review passed ZZ02 " + self.old,
+                     "- Independent review passed " + self.old, "- Independent review passed the set ZZ-02 " + self.old[:12],
                      "- Independent review passed ZZ-02 " + self.old[:20], "- Independent review passed ZZ-02 " + self.old.upper()):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + "\n"))
                 (text,) = self.found()
                 self.assertIn("does not count as an independent review", text)
-        for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan."):
+        # A line that claims neither must not be turned into an approval.
+        for line in ("- Independent review of ZZ-02 passed ", "- Owner aproved ZZ-02 ", "- The owner has not approved ZZ-02 "):
+            with self.subTest(line):
+                self.commit((approvals.LOG, log + line + self.old + "\n"))
+                (text,) = self.found()
+                self.assertIn("does not count as a review or an approval", text)
+                self.assertNotIn("Write", text)
+        for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan.",
+                     "- Owner approved the added facade at 12345678 euros."):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + "\n"))
                 self.assertEqual(self.found(), [])
@@ -221,6 +231,17 @@ class ApprovalTests(TestCase):
                     self.assertIn("does not undo", text)
                 else:
                     self.assertEqual(self.found(), [])
+        # The examples count as notes too. A note that the revision covers already has its own warning.
+        for link_in, target, expected in (("05-Specifications/Cases.md", plain, "Plain.md, from Cases"), (NOTE, STUDY, None)):
+            with self.subTest(target):
+                self.git("checkout", "-q", "main")
+                self.commit((link_in, (self.root / link_in).read_text() + f"\n\nSee [[{Path(target).stem}]].\n"))
+                self.approve(approvals.load(self.root, "HEAD").attested("ZZ-02"))
+                self.git("checkout", "-qB", "task")
+                self.commit((target, (self.root / target).read_text() + "\nMore.\n"))
+                (text,) = self.found()
+                self.assertIn(expected or "does not cover the current text", text)
+                self.assertEqual("send readers" in text, bool(expected))
 
     def test_review_that_waits_for_an_answer(self):
         self.git("checkout", "-q", "main")

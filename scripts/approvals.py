@@ -14,9 +14,6 @@ import research
 LOG = "07-Decisions/Decision-Log.md"
 KINDS = {"Owner approved": "owner approval", "Independent review passed": "independent review"}
 RECORDED = re.compile(r"^- (" + "|".join(KINDS) + ") (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
-# Prose such as "Owner approved the plan" is no attestation, but one with a rule ID or a full revision may be a typing error.
-UNCLEAR = re.compile(r"^(?:[ \t>]*[-*+][ \t]+|[ \t]+)?(?:[*_]*(?:" + "|".join(KINDS) + r")[*_:]*[ \t]+[*_\[]*" + research.RULE
-                     + r"\b.*|(?=.*\b" + research.RULE + r"\b)(?=.*\b(?:review|approv)).*\b[0-9a-f]{64}\b.*)$", re.M | re.I)
 
 
 def load(root, tree):
@@ -79,13 +76,31 @@ def read_log(root, tree):
     return git(root, "show", f"{tree}:{LOG}").replace("\r\n", "\n")
 
 
+def unclear(log):
+    """Find lines that look like a review or approval but do not count as one, with the kind that their first words name."""
+    result = {}
+    for line in log.splitlines():
+        words = " ".join(re.findall(r"\w+", line)).casefold()
+        if RECORDED.fullmatch(line) or words.startswith("withdrawn"):
+            continue
+        kind = next((k for k in KINDS if words.startswith(k.casefold())), None)
+        # Prose such as "Owner approved the plan" is fine. A rule or a revision after those words is not.
+        rest = re.sub(r"\W+", " ", line).strip()[len(kind or ""):]
+        if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and (
+                re.match(r" [A-Z]{1,8} ?\d", rest) or re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)):
+            result[line] = kind
+    return result
+
+
 def log_warnings(before, after):
     """Notice approval and review lines that this change damages or drops."""
-    known = {m[0] for m in UNCLEAR.finditer(before)}
-    for line in sorted({m[0] for m in UNCLEAR.finditer(after)}):
-        kind = "Owner approved" if re.search("approv", line, re.I) else "Independent review passed"
-        if line not in known and not RECORDED.fullmatch(line) and not line.startswith("- Withdrawn"):
-            yield f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else."
+    known = unclear(before)
+    for line, kind in sorted(unclear(after).items()):
+        if line in known:
+            continue
+        # Never suggest an approval for a line that does not itself claim one.
+        yield (f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else." if kind
+               else f"'{line}' names a revision but does not count as a review or an approval. Check what it should record.")
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
     for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
         if f"{kind} {rule} {revision}" not in withdrawn:

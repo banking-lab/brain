@@ -267,7 +267,7 @@ def report_changes(root, gap):
 
 def named_ids(text):
     """Return every record or rule ID in a text. A range such as MSG-01 to MSG-09 or A424–40 names each one in it."""
-    text = research.URL.sub("]", text)
+    text = re.sub("[*`]", "", research.URL.sub("]", text))
     ids = set(IDS.findall(text))
     for prefix, first, last in SPANS.findall(text):
         end = int(first[:-len(last)] + last) if len(last) < len(first) else int(last)
@@ -301,20 +301,18 @@ def show(root, revision, path):
 
 
 def edited(root, base, tip, path):
-    """Return the changed lines of one file, those lines with their surroundings, and everything else it now says."""
-    diff = git(root, "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0", base, tip, "--", path)
+    """Return the changed lines of one file, those lines with their surroundings, and everything it now says."""
+    diff = git(root, "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0", base, tip, "--", path,
+               text=False).decode("utf-8", "replace")
     exact, near = [], []
     versions = [show(root, r, path).split("\n") for r in (base, tip)]
-    touched = [set(), set()]
     for hunk in re.finditer(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", diff, re.M):
         for which, start, count in ((0, hunk[1], hunk[2]), (1, hunk[3], hunk[4])):
             for number in range(int(start) - 1, int(start) - 1 + int(count or 1)):
                 lines = versions[which]
                 exact.append(lines[number])
-                touched[which].add(number)
                 near.append(around(lines, number) if path.endswith(".md") else lines[number])
-    rest = [x for n, x in enumerate(versions[1]) if n not in touched[1]]
-    return "\n".join(exact), "\n".join(near), "\n".join(rest)
+    return "\n".join(exact), "\n".join(near), "\n".join(versions[1])
 
 
 def side(root, base, tip):
@@ -322,10 +320,10 @@ def side(root, base, tip):
     files = {f for f in git(root, "diff", "--no-renames", "--name-only", "-z", base, tip).split("\0") if f} - {FINDINGS}
     ids, links, rest = set(), set(), defaultdict(set)
     for path in files:
-        exact, near, others = edited(root, base, tip, path)
+        exact, near, whole = edited(root, base, tip, path)
         ids |= named_ids(near)
         links |= linked(exact)
-        for key in named_ids(others):
+        for key in named_ids(whole):
             rest[key].add(Path(path).name)
     return files, ids, links, rest
 

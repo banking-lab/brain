@@ -423,7 +423,8 @@ class UpdateTests(Repository):
         self.assertIn("Same files: " + self.note, self.output(parallel.report_update, "reviewed")[1])
 
     def test_ranges_name_every_rule_in_them(self):
-        for text in ("MSG-01 to MSG-09", "MSG-01 through MSG-09", "MSG-01–09", "MSG-01-MSG-09", "MSG-01 … MSG-09", "MSG-01\nto 09"):
+        for text in ("MSG-01 to MSG-09", "MSG-01 through MSG-09", "MSG-01–09", "MSG-01-MSG-09", "MSG-01 … MSG-09", "MSG-01\nto 09",
+                     "**MSG-01** to `MSG-09`"):
             self.assertIn("MSG-04", parallel.named_ids(text), text)
         self.assertEqual(parallel.named_ids("A424–26"), {"A424", "A425", "A426"})
         self.assertEqual(parallel.named_ids("MSG-01 and MSG-09"), {"MSG-01", "MSG-09"})
@@ -431,6 +432,14 @@ class UpdateTests(Repository):
         self.main((self.other, "b\nMSG-01 to MSG-09 changed.\n"))
         self.commit(("Mine.md", "MSG-04 waits.\n"))
         self.git("tag", "-f", "reviewed")
+        self.update()
+        found = self.output(parallel.report_update, "reviewed")[1]
+        self.assertIn("Same IDs: MSG-04\n", found)
+        self.assertEqual(found.count("MSG-04"), 1)
+        # Bytes that are not text do not stop the check.
+        self.git("checkout", "-q", "main")
+        (self.root / "Odd.md").write_bytes(b"MSG-04 \xff\n")
+        self.main()
         self.update()
         self.assertIn("Same IDs: MSG-04\n", self.output(parallel.report_update, "reviewed")[1])
 
