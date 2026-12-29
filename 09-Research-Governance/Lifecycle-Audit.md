@@ -180,6 +180,27 @@ A fourth throwaway model then ran an attachment, a European order, its replaceme
 
 The model left out a block of the whole balance beside protected money, the French 15-day block, conversion, insolvency, returned customer payments, partial returns, the early debit under a European order, and a creditor payment while a customer payment is still on hold or while a freeze is in place. The cases show the first three and partial returns by hand.
 
+## Seventh independent challenge of G015
+
+A seventh agent, new to the notes, found the sixth answers sound in the cases they cover and objected to two gaps in the rules. Both held. The interpretations stood.
+
+| Objection | Source | Change |
+|---|---|---|
+| A block of the whole balance that resumes after a returned creditor payment had no stated reach | None found | It covers the returned sum and nothing else, a local choice |
+| The limit for one claim named one order and one measure only | S346 Articles 16 and 20 | It now applies to every restriction for the claim, a local choice |
+| The French 15-day block could be added to a claim | S334 L162-1 | It stands outside the limit |
+| A payment debited before a restriction and then returned had two results | None found | The return of an earlier payment is a new credit, tested for protected income like any other, a local choice |
+| Paying in full during the French 15 days | S334 L162-1 | The block runs to its end, a cautious local choice |
+| Paying from frozen money | S332 Article 5 | Only with the authority's authorisation |
+| A creditor payment returned in part | None found | It counts net |
+| An amount added to a European order at a French bank | S346 Article 24 | No 15 days |
+
+Each round had found a combination that the text did not foresee, and each answer had added sentences. The reviewing thread proposed one fallback. **When the rules leave a doubt** in [[Account-Lifecycle]] now gives nobody the difference until a decision names the amount. It says what caution means for the customer, the creditor and the bank, because each bears part of the wait. The customer cannot spend the difference, the creditor is paid later and the bank carries a sent payment. Money already freed as protected stays free, and possible protected income is decided first. The rule also covers [[Account-Holder-Events]] and [[Joint-Account-Events]], so that it is written once. It and its limits are proposals for the project owner to decide. The rule can restrict more than the law requires. It does not hide a conflict between two express rules, which is still a defect to correct.
+
+The first draft of these answers refused protection to the return of a payment made from benefits before the attachment. A reviewer new to the change found that this contradicted **Protected income**, and it was corrected.
+
+The new amounts are in five new cases in [[Lifecycle-Cases]] and were worked out by hand. No new model was run.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
