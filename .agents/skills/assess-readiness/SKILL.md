@@ -16,3 +16,5 @@ Report the evidence checked and any limits. For edits follow the vault checks an
 Run `python3 -B scripts/research.py --controls RULE` for the proposed scope. Follow [draft review](../../../09-Research-Governance/Draft-Review.md) to inspect logging, monitoring, audit, tracing, privacy and independent proof for every participating boundary. Record omissions even when cases exist.
 
 Use [Specification verification](../../../09-Research-Governance/Specification-Verification.md) for modeled scopes. Record denominators, omissions, surviving mutations and boundary failures separately from the three readiness dimensions. Distinguish an unmodeled scope from a passing one.
+
+A technically unresolved capability may require a deferred simulation. Preserve legal UNASSESSED where no separate legal determination exists. Require an independent build-specific observation to promote any technical claim.

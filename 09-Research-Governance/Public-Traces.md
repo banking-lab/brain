@@ -76,3 +76,46 @@ These public counterexamples challenge the draft. For each compare normal execut
 | outcome capacity proof audit | COR-03 | Whole €100 held for the FR payer then restart at zero free | Consume the authorised reservation once. Lookup returns original booking with immutable actor and hold reference | Require fresh capacity or make a second debit | No hold identity or matching order |
 | outcome logging monitoring tracing proof | COR-05 | Drop FR advice and restart relay with no spans | Durable journal and delivery attempts linked to one investigation. Independent overdue alarm and original receipt retained | Claim usable funds or repeat settlement | FR journal or alert history absent |
 | outcome privacy proof audit | FX-05 | Lose MA process between currency postings and deny an agent export | Before recovery neither currency pair commits. Record denied access and verify one complete pair per currency after replay | Commit one side or export raw party data | Either currency journal or authorisation record missing |
+
+## Restart and observer examples
+
+Each cell lists complete public order witnesses with the first branch expected by the reviewer. Attempt fields give physical attempt, operation, frozen terms and new posting or a dash. Retry paths here use the same authorised kind of request. Closed refers to the particular recovery task. A handoff keeps the outstanding duty visible.
+
+| Orders | Histories |
+|---|---|
+| request-first | RAB=A ARB=A ABR=A RBA=B BRA=B BAR=B |
+| first-proof | RAB=A ARB=A ABR=A RBA=B BRA=B BAR=B |
+
+| Witness | Effects | Attempts | Recovery |
+|---|---|---|---|
+| restored-retry | restore inquiry | q1/P/v1/- q2/P/v1/- | start>query query>closed,escalated |
+| withdrawal-review | retain review | - | start>escalated |
+| before-delivery | intent work retain | s1/P/v1/- | start>trace trace>closed,escalated |
+| repair-only | funded advice | a1/P/v1/- a2/P/v1/- | start>reconcile reconcile>closed,escalated |
+| absent-advice | retain inquiry | - | start>escalated |
+
+## Dispatch orders
+
+| Orders | Histories |
+|---|---|
+| exclusive | RABC=A ARBC=A ABRC=A ABCR=A RACB=A ARCB=A ACRB=A ACBR=A RBAC=B BRAC=B BARC=B BACR=B RBCA=B BRCA=B BCRA=B BCAR=B RCAB=C CRAB=C CARB=C CABR=C RCBA=C CRBA=C CBRA=C CBAR=C |
+
+| Witness | Effects | Attempts | Recovery |
+|---|---|---|---|
+| won | intent work retain | a/P/v1/F9 b/P/v1/- | start>lookup lookup>closed,escalated |
+| stopped | tombstone release | - | start>closed,escalated |
+| lost-reply | retain inquiry | a/P/v1/- | start>trace trace>escalated |
+| disputed | retain review | - | start>escalated |
+
+| Probe | Origin | Observation | Basis | Threshold | Before | At | After | Uncertain |
+|---|---|---|---|---|---|---|---|---|
+| preparation | authorization | dispatch-commit | ms | 30000 | in | out | out | U |
+
+## Adjacent restart cuts
+
+For recall-order A is recall intake and B is commitment. For debit-boundary A is effective withdrawal intake and B is payer debit. A later attempt cannot override the first branch. Treat legal effect as a supplied fact.
+
+| Orders | Histories |
+|---|---|
+| recall-order | ABR=A BAR=B RAB=A RBA=B ARB=A BRA=B |
+| debit-boundary | ARB=A BRA=B RAB=A ABR=A RBA=B BAR=B |

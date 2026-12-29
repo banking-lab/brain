@@ -31,6 +31,8 @@ The final release check remains [[Definition-Of-Ready]]. The --status exit code 
 | G004/COR-05 | Q018 | fixed | Friday FR credit | Delay advice | Preserve proven funded item | Trade on silence | No statement |
 | G004/COR-06 | Q018 | fixed | MA pays BE | Vary return after application | Keep original and separate recovery | Repeat recipient credit | No application proof |
 | G004/FX-05 | Q018 | input | Applied inbound | Supply recovered amount and ticket | Record unallocated difference | Choose price or loss owner | No actual price |
+| G007/DLT-08 | Q020 | fixed | Race dispatch | Vary durable order, expiry and crash cut | One technical winner with proof | Emit stale work | No serial record |
+| G007/DLT-10 | Q020 Q021 | input | Commit at 29,999 | Supply lookup and authority evidence separately | Maintain cover and reconcile only the original | Infer suppression or debit authority | No independent result |
 
 ## Isolation limits
 

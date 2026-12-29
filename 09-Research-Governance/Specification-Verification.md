@@ -2,6 +2,8 @@
 
 Local research method and public regression record, 29 December 2026. The review unit is a named business outcome. Tags identify topics. They cannot show whether an exact-balance replay, a lost advice or a retry after compensation still has an example.
 
+The sample below records the original review. See [[History-Review]] for the extended model, interaction leads, current counts and limitations.
+
 ## Before drafting
 
 Give an independent reader the primary material and scope without the proposed rules, draft examples or code. Record the actor, duty, trigger, exceptions, contrary example and limits before comparison. If unavailable mark the comparison pending. Repeat on material changes and obtain separate full-diff review at the final commit. Neither step grants qualified legal advice.

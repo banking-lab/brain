@@ -30,3 +30,8 @@ Only the documented behavior below was inspected. No institution was contacted a
 | I024 | G003 | E152 | reference | DDB January 2020 | Individual records, corrections and linked retries | No current bank acknowledgment or tested channel |
 | I025 | G003 | E153 | support | SMART launch notice | Electronic submission path | No proof of payment execution or accepted declaration |
 | I026 | G004 | E182 | reference | PMPG May 2025 scenario 2 | Two return messages after intermediary settlement | No tested FX allocation |
+| I027 | G007 | E214 E217 | open-source | Fineract 1.16.1 and outbox comparator | Schedule deletion and local durability comparison | No integrated R4 exit proof |
+| I028 | G007 | E212 E218 | open-source | TigerBeetle 0.18.2 | Post and void tests | No recipient gate |
+| I029 | G007 | E213 | integration-test | Mojaloop v21.0.8 | Payee abort notification test source | No origin pause in cited case |
+| I030 | G007 | E215 | reference | Oracle ACH G53888-02 | Cancellation preference | Different rail and unknown worker cut |
+| I031 | G007 | E216 | sandbox | Mambu Payments API rolling capability search | Scheduled gateway execution | No inspected public crash injection and independent egress control |

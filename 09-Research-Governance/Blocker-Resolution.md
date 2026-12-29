@@ -40,6 +40,8 @@ For a resolution task, run --work after classification and after each round of e
 3. Use the printed work revision after reviewing the evidence. The last chronological entry per target controls. Preserve prior rows. Reassess after 90 days, earlier source expiry, new evidence or changed scope. Plans also depend on the full protocol and decision log. Changes there conservatively reopen checks across affected plans. Verify the content before recording a new revision. Never refresh a digest alone. The independent challenge also covers the latest attempts.
 4. Exit 2 from --work means continue the listed work or obtain the outstanding independent review. Exit 0 requires both an empty indexed investigation queue and a current challenge. Inspect --resolve, verify recorded limits manually and check for new leads, review objections or permissions before stopping. State the precise remaining question, who can answer it, the evidence needed and what may proceed. Never ask for a policy choice to fill an evidence gap. Without Python walk each branch and record the same checks manually.
 
+A current limited attempt for a behavior question can move that search to the dependency list. A missing, expired or mismatched revision reopens work. The empirical evidence requirement still applies. A primary implementation capability may use DEFER with no variants. Never offer it as a selectable setting.
+
 ## 1. Classify before searching
 
 Use [classify uncertainty](../.agents/skills/classify-uncertainty/SKILL.md). Add a row in [[Blocker-Register]] for each new gap. Record one class and separate questions when the proof would differ.

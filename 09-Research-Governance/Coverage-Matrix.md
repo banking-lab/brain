@@ -5,11 +5,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | Rule | Owner | Kind | Sources | Depends on | Public example |
 |---|---|---|---|---|---|
 | ADP-01 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | [[Ledger-Trials]] |
-| ADP-02 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | - |
+| ADP-02 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S309 S313 | - | [[Ledger-Trials]] |
 | ADP-03 | [[Bank-Adapter-Contract]] | policy | S018 | - | [[Ledger-Trials]] |
-| ADP-04 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | - |
-| ADP-05 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | [[Ledger-Trials]] |
-| ADP-06 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 | - | - |
+| ADP-04 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S308 S311 | ADP-02 | [[Ledger-Trials]] |
+| ADP-05 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S310 S308 | ADP-02 | [[Ledger-Trials]] |
+| ADP-06 | [[Bank-Adapter-Contract]] | policy | S001 S005 S020 S307 | - | [[Ledger-Trials]] |
 | CFG-01 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-02 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-03 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
@@ -68,15 +68,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
 | DLT-04 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-03 R4 | - |
 | DLT-05 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-06 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-07 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-08 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-06 DLT-07 R4 | [[Ledger-Trials]] |
-| DLT-09 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-10 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-11 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-08 COR-03 | - |
-| DLT-12 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 COR-05 | - |
-| DLT-13 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-12 COR-06 | - |
-| DLT-14 | [[Ledger-Coordination]] | policy | S003 S007 | REC-03 REC-08 | - |
+| DLT-06 | [[Ledger-Coordination]] | policy | S003 S007 S314 | ADP-02 ACC-02 FX-03 | [[Ledger-Trials]] |
+| DLT-07 | [[Ledger-Coordination]] | policy | S003 S007 S179 | ADP-06 DLT-06 MAD-07 | [[Ledger-Trials]] |
+| DLT-08 | [[Ledger-Coordination]] | policy | S003 S007 S308 S309 S311 | DLT-06 DLT-07 DLT-09 DLT-10 ADP-04 ADP-05 R4 | [[Ledger-Trials]] |
+| DLT-09 | [[Ledger-Coordination]] | policy | S003 S007 S312 S308 | ADP-04 DLT-06 MAD-07 | [[Ledger-Trials]] |
+| DLT-10 | [[Ledger-Coordination]] | policy | S003 S007 S180 S179 S314 | ADP-02 ADP-04 ADP-05 DLT-14 MAD-07 COR-05 | [[Ledger-Trials]] |
+| DLT-11 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-08 COR-03 | [[Ledger-Trials]] |
+| DLT-12 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 COR-05 | [[Ledger-Trials]] |
+| DLT-13 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-12 COR-06 | [[Ledger-Trials]] |
+| DLT-14 | [[Ledger-Coordination]] | policy | S003 S007 S202 | REC-03 REC-08 | [[Ledger-Trials]] |
 | DLT-15 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
 | DLT-16 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
 | DLT-17 | [[Ledger-Coordination]] | mixed | S016 S017 | ADP-02 | - |

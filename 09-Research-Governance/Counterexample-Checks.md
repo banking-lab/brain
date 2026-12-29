@@ -12,5 +12,7 @@ Analytical predictions only. X001 in [[Experiment-Plans]] is unexecuted. Start e
 | C006 | G002 | Q004 | X001 | H002 | Late rejection at 61 s | Replacement available at 60 s if original fails | Second succeeds, final €1,000 | Meets this objective but fails C002 |
 | C007 | G002 | Q004 | X001 | H003 | Late rejection at 61 s | Replacement available at 60 s if original fails | At expiry second succeeds, final €1,000 | One millisecond earlier the same order would be refused |
 | C008 | G002 | Q004 | X001 | H004 | Late rejection at 61 s | Replacement available at 60 s if original fails | Second referred, €950 before review | Referral delays use even though the first fails |
+| C009 | G007 | Q020 | X002 | H015 | Copied work before stop | Zero sends after confirmed suppression | Old worker rejected at exit | No FR movement |
+| C010 | G007 | Q020 | X002 | H016 | Copied work before stop | Zero sends after confirmed suppression | Local deletion permits stale first submission in counterexample | Possible funded exposure fails the guard |
 
 At the probe the bank has identical information in both branches. Under these assumptions a decision based only on that history cannot guarantee both immediate replacement on later rejection and no excess on later success. A new source of finality or a change to the assumptions would require fresh analysis. This does not select a policy.

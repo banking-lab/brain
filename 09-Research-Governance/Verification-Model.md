@@ -209,3 +209,108 @@ These rows use the same path columns as above. The control examples are in [[Pub
 | own-hold | C | COR-03 | Public-Traces | Whole €100 held | original booking |
 | lost-advice | C | COR-05 | Public-Traces | Drop FR advice | one investigation |
 | incomplete-fx | C | FX-05 | Public-Traces | Lose MA process | neither currency |
+
+## Competing observations
+
+The letters in each Race follow the order of the outcome columns. The result is the first authoritative branch, even if later evidence changes the final position. R marks restart after a crash at that cut. See [[History-Review]]. No inference about legal order from worker clocks.
+
+| Path | Set | Rule | Note | Trigger | Observation |
+|---|---|---|---|---|---|
+| competing | O | SCT-03 | Ordinary-Cases | swap durable order | Preserve actual request arrival |
+| statement | X | COR-05 | Corridor-Cases | Friday FR credit | Confirmed incoming €100 held in suspense |
+| repair-advice | X | COR-04 | Corridor-Cases | Request missing journal | Restore advice only |
+
+| Race | Path | Events | A | B |
+|---|---|---|---|---|
+| request-first | competing | AB | Withdrawal first blocks dispatch | Dispatch first preserves one original |
+| first-proof | late | AB | First order books discrepancy | Reverse order shows pending exposure |
+
+| Boundary | Path | Outcome | Offered | Required | Attempts/postings | Posting reference |
+|---|---|---|---|---|---|---|
+| restored-retry | query | restore | durable dedup query | durable dedup query | 2/0 | - |
+| withdrawal-review | competing | review | durable intake | intake durable | 0/0 | - |
+| before-delivery | unsent | commit | durable dedup query | durable query | 1/0 | - |
+| repair-only | repair-advice | repair | statement dedup | statement dedup | 2/0 | - |
+| absent-advice | lost-advice | unknown | query durable | query | 0/0 | - |
+
+D is the dispatch decision, W the withdrawal gate. F is FR credit, A INGA dispatch. S is settlement evidence and P late positive evidence. The validity sets describe the specific proposition under test, such as whether dispatch preceded withdrawal. They do not exclude the other order from the product.
+
+| Causal | Path | Events | Known edges | Orders supporting proposition | Finding |
+|---|---|---|---|---|---|
+| unordered | competing | DW | - | DW | inconclusive |
+| intake-first | competing | DW | W<D | DW | violation |
+| cycle | competing | DW | W<D D<W | DW | conflict |
+| direct-order | direct-in | FA | F<A | FA | supported |
+| both-safe | late | SP | - | SP PS | supported |
+
+## Exclusive dispatch
+
+A is a valid committed dispatch, B an effective pre-commit stop and C the expiry boundary. Each symbol is an attempt against the same version. If C comes before A the latter attempt is too late. At equality C precedes A. R denotes loss of the worker after the preceding durable prefix. The projection assumes the next worker restarts before the next listed event. The uncertain cut is separate.
+
+| Path | Set | Rule | Note | Trigger | Observation |
+|---|---|---|---|---|---|
+| guard | D | DLT-07 | Ledger-Trials | Bind one version | invalidate stale approval |
+| election | D | DLT-08 | Ledger-Trials | Race dispatch | one terminal decision |
+| strict | D | DLT-09 | Ledger-Trials | Final approval at | Equality and later block dispatch |
+| copy | D | ADP-04 | Ledger-Trials | Pause worker | Zero egress |
+| blind | D | DLT-10 | Ledger-Trials | Commit at 29,999 | query original by stable ID |
+| funded-stop | D | DLT-10 | Ledger-Trials | Withdrawal between | Late advice preserves exposure |
+| late-authority | D | DLT-13 | Ledger-Trials | Vary FR liquidity | Verify recipient access separately |
+| alarm-owner | D | DLT-14 | Ledger-Trials | Lose advice and alarm | Escalate once |
+| handoff | D | DLT-08 | Ledger-Trials | Lose every span during failover | one decision |
+| repeat | D | ADP-05 | Ledger-Trials | Same opaque identity | Quarantine changed terms |
+| version | D | ADP-06 | Ledger-Trials | Revoke participant version | Pause new coordination |
+
+| Race | Path | Events | A | B | C |
+|---|---|---|---|---|---|
+| exclusive | election | ABC | Dispatch first preserves intent and work | Stop first seals every exit | Expiry first seals every exit |
+
+| Boundary | Path | Outcome | Offered | Required | Attempts/postings | Posting reference |
+|---|---|---|---|---|---|---|
+| won | election | commit | atomic fence dedup lookup | atomic fence lookup dedup | 2/1 | F9 |
+| stopped | copy | suppress | fence seal | fence seal | 0/0 | - |
+| lost-reply | blind | unknown | durable lookup | durable lookup | 1/0 | - |
+| disputed | funded-stop | review | intake control | intake control | 0/0 | - |
+
+| Causal | Path | Events | Known edges | Orders supporting proposition | Finding |
+|---|---|---|---|---|---|
+| expiry-equal | strict | AC | C<A | AC | violation |
+| lost-decision | blind | AB | - | AB | inconclusive |
+| stale-send | copy | AB | B<A | AB | violation |
+
+| Clock | Set | Rule | Start | Stop | Unit | Limit | Test | Rule text |
+|---|---|---|---|---|---|---|---|---|
+| preparation | D | DLT-06 | authorization | dispatch-commit | ms | 30000 | exclusive | T + 30,000 |
+
+| Link | Set | First | Required phrase | Second | Required phrase |
+|---|---|---|---|---|---|
+| worker | D | DLT-08 | exact outgoing work | ADP-04 | current generation |
+| authority-stop | D | DLT-10 | missing receipt cannot authorise | MAD-07 | actual debit |
+| advice-proof | D | DLT-13 | without customer debit or customer FX | MAD-07 | actual debit |
+| recovery-clock | D | DLT-14 | 60 seconds | REC-03 | Query FR |
+
+| Fault | Set | Boundary | Path | Required checks | Expected signal | Forbidden fragment | Missing fragment |
+|---|---|---|---|---|---|---|---|
+| stale | D | gateway | copy | proof recovery | record denial | copied payload | egress roster |
+| ambiguous | D | receiver | blind | proof inquiry | Stop automatic retry | release by timeout | dedup horizon |
+| denied | D | agent | handoff | logging monitoring tracing audit privacy proof | monitor-loss alert | agent override | Observer heartbeat |
+| recovery-owner | D | operator | alarm-owner | monitoring deadline | original due time | silently close | case owner |
+
+## Adjacent recovery obligations
+
+| Path | Set | Rule | Note | Trigger | Observation |
+|---|---|---|---|---|---|
+| service-replay | I | CLR-06 | Delayed-Confirmation | Service commits, acknowledgement lost | original settlement ID |
+| notice-replay | I | INS-11 | Delayed-Confirmation | at 10,001 then replay | Duplicate adds none |
+| original-reference | D | MSG-02 | Delayed-Confirmation | Two channels submit the same key | No time-based reset |
+| expired-quote | D | MSG-02 | Delayed-Confirmation | Replay a BE to MA order | Both mutations conflict |
+| opposed | O | SCT-04 | Ordinary-Cases | Receive settlement and matched rejection | Quarantine contradiction immediately |
+| recall-race | O | SCT-19 | Ordinary-Cases | Race Recall with commit | Positive requires reverse settlement |
+| sealed-payable | O | SCT-03 | Ordinary-Cases | proves no instruction can leave | Reverse payable to deposit once |
+| debit-order | X | MAD-07 | Corridor-Cases | Effective MA withdrawal before debit | post EUR unresolved outflow |
+| later-price | X | MAD-09 | Corridor-Cases | Applied inbound €100 duplicate | pending allocation under G004 |
+
+| Race | Path | Events | A | B |
+|---|---|---|---|---|
+| recall-order | recall-race | AB | Before commit require proven cancellation | After commit match case and reason |
+| debit-boundary | debit-order | AB | Release unrestricted hold | After debit open recovery instead |

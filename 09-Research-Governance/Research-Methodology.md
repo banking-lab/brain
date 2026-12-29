@@ -10,6 +10,8 @@ Use this harness to take a banking question from evidence to a reviewable specif
 
 For technical questions use [research technology](../.agents/skills/research-technology/SKILL.md) and [[Observability-Research]]. Validate the mechanism, version, workload and trust boundary separately from banking authority. Use --controls and [[Draft-Review]] alongside the normal scope checks.
 
+Before selecting public histories run `python3 -B scripts/research.py --interactions RULE` for the proposed scope. Follow [[History-Review]] to compare causal order, crash cuts, knowledge, identity and recovery.
+
 ## Start here
 
 Start unresolved questions in [[Blocker-Register]]. Run the stages in [[Blocker-Resolution]] to decide whether to continue searching, compare implementations, design an experiment or seek qualified review. Classify before researching. Never assume missing evidence gives discretion.

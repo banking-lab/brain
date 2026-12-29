@@ -62,7 +62,12 @@ class Investigations:
         questions = self.questions[gap]
         for key, q in questions.items():
             if q.state == "investigate":
-                tasks.append(f"{key} {q.next_step}")
+                # Both --questions and --work must reopen stale access limits.
+                waits = []
+                if q.kind == "behavior":
+                    b.check_attempts(gap, {key}, [], waits)
+                if not waits:
+                    tasks.append(f"{key} {q.next_step}")
             if q.state == "supported" and not any(
                     records[ref][2] in {"binding", "context", "discretion"}
                     and (q.kind not in {"legal", "regulation", "scheme"}

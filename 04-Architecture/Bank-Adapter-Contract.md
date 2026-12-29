@@ -15,14 +15,16 @@ The user still authorizes one customer order. Only the payment service may issue
 | FR correspondent service | Existing mandates, liquidity, single journal and statements | Expose read-only status by original identity, returning each participant's authorized view. |
 | Reconciliation | Existing journal and statement comparison | Add mirror differences, missing versions, stale approvals, orphan events and unresolved funding. |
 
+For active coordination require a tested exclusive dispatch gate across every channel, durable reference lookup, replay coverage through the recovery window and independent egress and receiver records. A cache miss, expired key, unsupported query, lost quorum or unfenced alternate exit blocks new active coordination. Preserve in-flight inquiry. Never silently downgrade an active order. See [[Dispatch-Evidence]] and [[Ledger-Trials]].
+
 ## Connect progressively
 
 | Rule | Capability | Contract and failure behavior |
 |---|---|---|
 | ADP-01 | Statement or batch import only | Use account, statement ID, period, opening, booked movements and closing. Replay an identical file safely. Conflicting contents or a missing period stop comparison. No live coordination or inferred available balance. |
-| ADP-02 | Application API | Submit a unique operation once and persist its reference. Poll by that reference after a missing reply. A transport timeout or unknown record yields UNKNOWN. Retransmit only the same operation to an idempotent receiver. |
+| ADP-02 | Application API | Persist the stable operation reference and frozen terms before first submission. Bind distinct physical attempts and channel identifiers to that same operation. Poll by that reference after a missing reply. A transport timeout or unknown record yields UNKNOWN. For uncertain delivery first reconcile. Retry only when authorised for this stage with durable deduplication for the full replay horizon and unchanged economics. |
 | ADP-03 | Node connection | Subscribe for low latency. Persist network, block number and hash, transaction and log index. After reconnect read historical logs from the last saved block inclusive and discard duplicates. A different finalized hash at the same height requires investigation. |
-| ADP-04 | Outbound crash | If the bank committed the hold but the worker stopped, relay its original event on restart. If the bank rolled back, no event may leave. The worker never repeats the hold. |
+| ADP-04 | Outbound crash | After restart relay the original committed hold notification only. This cannot authorise payment. A payment worker needs the committed dispatch record and current generation at the sole authorised exit. Reject a stale copy even on its first use. If the bank rolled back, no event may leave. The worker never repeats the hold. |
 | ADP-05 | Inbound crash | Save the received ID, local effect or durable work request and next read position together. Where the core is remote, query its posting reference before retry. If the core cannot deduplicate or report an outcome, stop automatic retries and investigate. |
 | ADP-06 | Administration | Version participant directory, approved network IDs, contract identities, roles and activation intervals. Separate the proposer and approver. Reject unauthorized changes. Pause new coordination on revocation while retaining inquiry and recovery access. |
 

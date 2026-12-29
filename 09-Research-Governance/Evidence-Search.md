@@ -143,3 +143,19 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E165 | G003 | law | context | S277 | 2026-12-29 | EU | GDPR arts 44–49 | EU personal data exports | Separate safeguards for onward transfers |
 | E166 | G003 | law | context | S278 | 2026-12-29 | Belgium and Morocco | Art 12(3) | Belgian service provider | Check place of service and establishment, no inferred exemption |
 | E167 | G003 | guidance | context | S279 | 2026-12-29 | OECD | rows 12 and 71 | Treaty status | Signature alone insufficient |
+| E203 | G007 | law | context | S250 | 2026-12-29 | Justice | 519–523 | MA debtor | Separate payer debit and discharge from dispatch |
+| E204 | G007 | law | context | S276 | 2026-12-29 | Justice | p144 | MA debtor | Current Arabic compilation compared with French debit boundary |
+| E205 | G007 | law | context | S077 | 2026-12-29 | EU | 2, 78, 80 | Adjacent European receipt | Check territorial scope and agreed date before any analogy |
+| E206 | G007 | guidance | context | S179 | 2026-12-29 | PMPG | Serial scenarios 1–2 | R4 | Settlement changes recovery mechanism |
+| E207 | G007 | scheme | excluded | S160 | 2026-12-29 | EPC | 4.3 | Ordinary SCT | Reject and Return illustrate distinct stages outside this corridor |
+| E208 | G007 | operator | context | S180 | 2026-12-29 | Swift | Case Management | Stop and recall | A request cannot prove suppression |
+| E209 | G007 | standard | context | S202 | 2026-12-29 | W3C | traceparent | Correlation | A trace identifier proves no effect |
+| E210 | G007 | bank | context | S194 | 2026-12-29 | Crelan | 26–27, 68–69 | BE retail | Agreed date and foreign channel distinctions without crash evidence |
+| E211 | G007 | bank | context | S197 | 2026-12-29 | SG | 25 | FR retail | Channel timing leaves worker exclusion unproved |
+| E212 | G007 | implementation | context | S309 | 2026-12-29 | TigerBeetle | 1819–22 | Pending transfer tests | Post and void states without external sender |
+| E213 | G007 | implementation | context | S310 | 2026-12-29 | Mojaloop | 437 onward | Integration tests | Recipient abort notification at switch |
+| E214 | G007 | implementation | context | S311 | 2026-12-29 | Apache | 140–147 | Core schedule | Deletion status cannot prove no send |
+| E215 | G007 | implementation | context | S312 | 2026-12-29 | Oracle | PDF p108 | ACH | Post-dispatch request depends on preferences |
+| E216 | G007 | implementation | context | S313 | 2026-12-29 | Mambu | Payments API overview | Sandbox screen | Configured API does not document the crash control here |
+| E217 | G007 | implementation | context | S308 | 2026-12-29 | AWS | Outbox issues | Local transaction | Relay may duplicate delivery |
+| E218 | G007 | implementation | context | S314 | 2026-12-29 | TigerBeetle | Two-phase transfers | Local reserve | Timeout is not egress proof |

@@ -24,3 +24,5 @@ For legal questions follow [legal scope](../../../09-Research-Governance/Legal-S
 Run `python3 -B scripts/research.py --controls RULE` for the proposed scope. Follow [draft review](../../../09-Research-Governance/Draft-Review.md) to inspect logging, monitoring, audit, tracing, privacy and independent proof for every participating boundary. Record omissions even when cases exist.
 
 Before seeing the draft, ask an independent reviewer to derive obligations, counterexamples and uncertainty from primary evidence alone. Preserve the result before comparison. Map critical paths to separate expectations and observations. Run both checks in [Specification verification](../../../09-Research-Governance/Specification-Verification.md). Remove a high-value example while preserving aggregate coverage and check the named failure.
+
+Run `python3 -B scripts/research.py --interactions RULE` with the actual rule. Inspect missed interactions before selecting cases. Use [history review](../../../09-Research-Governance/History-Review.md) to enumerate competing writers, independent evidence and crash cuts. Keep authoritative order, eligibility and legal effect separate.
