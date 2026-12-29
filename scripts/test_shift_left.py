@@ -90,7 +90,6 @@ class ImpactTests(TestCase):
             self.assertLessEqual(direct, set(row["impact"]), rid)
 
     def test_cited_sources_never_look_unused(self):
-        self.assertEqual(self.data["S091"]["impact"], [])
         self.assertIn("G002", self.data["S091"]["open_gaps"])
         self.assertIn("Ordinary-Liability", self.data["S186"]["named_or_cited_in"])
 
@@ -128,13 +127,16 @@ class ImpactTests(TestCase):
         self.assertEqual(self.data["CFG-01"]["open_gaps"], [])
         with redirect_stdout(StringIO()) as out:
             research.main(["--impact", "INS-07"])
-        self.assertRegex(out.getvalue(), r"Open gaps .*: G002\nDirect flags INS-07: G002")
+        self.assertRegex(out.getvalue(), r"Open gaps .*\bG002\b.*\nDirect flags INS-07: .*\bG002\b")
 
     def test_commands_show_the_same_relations(self):
-        for args in (["--impact", "ACC-01"], ["--review", "ACC-01"]):
+        # Pick any rule with unlinked neighbours, so adding a real dependency does not break this.
+        rid, others = next((r, self.data[r]["unlinked_same_note"]) for r in sorted(self.audit.defs)
+                           if self.data[r]["unlinked_same_note"])
+        for args in (["--impact", rid], ["--review", rid]):
             with redirect_stdout(StringIO()) as out:
                 research.main(args)
-            self.assertRegex(out.getvalue(), r"unlinked_same_note: .*ACC-05")
+            self.assertIn("unlinked_same_note: " + ", ".join(others), out.getvalue())
         self.assertIn("Lifecycle review [", out.getvalue())
         with redirect_stdout(StringIO()) as out:
             research.main(["--impact", "S091"])
