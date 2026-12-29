@@ -60,5 +60,5 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E226 | G015 | MA | official | unconfirmed | 2021 consolidation | S253 | Guidance S252 covers screening only |
 | E227 | G015 | MA | official | unconfirmed | 2019 consolidation | S250 | No later consolidation found |
 | E229 | G015 | EU | official | applicable | 2026-12-29 | S051 Article 5d and recital 26 | - |
-| E230 | G015 | BE | official | unconfirmed | 2006 ruling, later rulings not checked | S336 on the official case law portal | S337 lists it under Article 1455 |
+| E230 | G015 | BE | official | unconfirmed | 2006 ruling, cited in a 2024 opinion, later rulings not searched fully | S336 on the official case law portal | S337 lists it under Article 1455 |
 | E231 | G015 | BE | reproduction | unconfirmed | Updated to 22 December 2026 | S337 | Official Justel page refused automated access |

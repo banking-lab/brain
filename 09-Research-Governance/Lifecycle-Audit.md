@@ -29,13 +29,15 @@ An independent reader derived counterexamples from primary texts before opening 
 
 A second reader, who had not written the draft, reported four blocking and eight further defects against the first version, then two blocking and four further defects against the correction. The first version missed the ordinary debit already booked, the frozen instant payee, combined freeze and closure, and refused valid orders during a notice period. The second round added the gap between a known result and the final posting, and a paused sender that could still deliver. The same reader confirmed the corrected text before the fingerprints in [Reviewed scope](Reviewed-Scope.json) changed.
 
-The Belgian ruling and code text were found after that review. They added two sources and one case and made ACC-12 record the settlement time. The pull request review covers them.
+The Belgian ruling and code text were found after that review. They added two sources and one case and made ACC-12 record the settlement time. A separate review of the pull request then found that a new order could still spend attached money, that the balance formula caught later credits and that two correspondent rules disagreed with ACC-12. These were corrected.
 
 ## Limits
 
-- G015 is open. A Belgian ruling answers when an incoming transfer is owed to an attached payee. The payer's own transfer in progress is unanswered everywhere. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
+- G015 is open. A Belgian ruling answers when an incoming transfer is owed to an attached payee. No answer for the payer's own transfer in progress was found in the sources read. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
 - ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
 - Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
+- G015 has two recorded attempts. Its bank comparison, configuration review, discovery review, legal interpretations and independent challenge have not been done. `--work G015` lists them.
+- Structured review of BKS-05 stays blocked by open gaps in its dependencies.
 - Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
 - Death, incapacity, insolvency and closure by the bank stop at REVIEW.
 - The existing payment examples were not executed. Tags and structure checks do not show that a case is legally correct.

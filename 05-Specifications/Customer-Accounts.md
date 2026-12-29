@@ -7,7 +7,7 @@ Local ledger proposal for each bank. Only an authorized account holder can initi
 | Rule | Condition | Result |
 |---|---|---|
 | ACC-01 | Source closed, frozen for debit, wrong currency or unauthorized | Refuse a new order before a hold. Hide account details from unauthorized users. |
-| ACC-02 | Active source and full debit ≤ booked balance less active holds | Reserve once. Available falls, booked stays unchanged. No overdraft. |
+| ACC-02 | Active source and full debit ≤ booked balance less active holds and any contested or restricted amount under ACC-08 | Reserve once. Available falls, booked stays unchanged. No overdraft. |
 | ACC-03 | Insufficient available amount | INSUFFICIENT_FUNDS. Never partially reserve. |
 | ACC-04 | Local accounts active, distinct and eligible | In one balanced entry debit payer deposit liability and credit recipient deposit liability. Reject identical accounts. No external message. |
 | ACC-05 | Definitive failure before booking | Release the matching hold once. A restricted or closed account follows ACC-11. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
