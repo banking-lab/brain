@@ -8,14 +8,12 @@ import re
 import tarfile
 from tempfile import TemporaryDirectory
 
-from parallel import git
+from parallel import edited, git, linked, named_ids
 import research
 
 LOG = "07-Decisions/Decision-Log.md"
 KINDS = {"Owner approved": "owner approval", "Independent review passed": "independent review"}
 RECORDED = re.compile(r"^- (" + "|".join(KINDS) + ") (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
-# Prose such as "Owner approved the plan" is no attestation, but one with a rule ID may be a typing error.
-UNCLEAR = re.compile(r"^- (" + "|".join(KINDS) + ") " + research.RULE + r"\b.*$", re.M)
 
 
 def load(root, tree):
@@ -78,17 +76,59 @@ def read_log(root, tree):
     return git(root, "show", f"{tree}:{LOG}").replace("\r\n", "\n")
 
 
+def unclear(log):
+    """Find lines that look like a review or approval but do not count as one, with the kind that their first words name."""
+    result = {}
+    for line in log.splitlines():
+        words = " ".join(re.findall(r"\w+", line)).casefold()
+        if RECORDED.fullmatch(line) or words.startswith("withdrawn"):
+            continue
+        kind = next((k for k in KINDS if words.startswith(k.casefold())), None)
+        # Prose such as "Owner approved the plan" is fine. A rule or a revision after those words is not.
+        rest = re.sub(r"\W+", " ", line).strip()[len(kind or ""):]
+        if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and (
+                re.match(r" [A-Z]{1,8} ?\d", rest) or re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)):
+            result[line] = kind
+    return result
+
+
 def log_warnings(before, after):
     """Notice approval and review lines that this change damages or drops."""
-    known = {m[0] for m in UNCLEAR.finditer(before)}
-    for line, kind in sorted({m[0]: m[1] for m in UNCLEAR.finditer(after)}.items()):
-        if line not in known and not RECORDED.fullmatch(line):
-            yield f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else."
+    known = unclear(before)
+    for line, kind in sorted(unclear(after).items()):
+        if line in known:
+            continue
+        # Never suggest an approval for a line that does not itself claim one.
+        yield (f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else." if kind
+               else f"'{line}' names a revision but does not count as a review or an approval. Check what it should record.")
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
     for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
         if f"{kind} {rule} {revision}" not in withdrawn:
             yield (f"This change drops the {KINDS[kind]} of {rule} at {revision}. Restore the line, or start it with "
                    "'- Withdrawn' and give the reason.")
+
+
+def outside(root, base, tree, now, rules):
+    """Name changed notes that a recorded rule set sends its readers to but that its revision does not cover."""
+    changed = git(root, "diff", "--no-renames", "--name-only", "-z", base, tree).split("\0")
+    for rule in rules:
+        scope = research.closure([rule], now.dependencies)
+        own = {now.defs[r] for r in scope} | {now.matrix[r][-1][2:-2] for r in scope if now.matrix[r][-1] != "-"}
+        covered = {name for name, *_ in now.inputs(rule) + now.verified_inputs(rule)} | {Path(LOG).name}
+        named = {note: named_ids(now.notes[note]) - scope for note in own}
+        links = {note: linked(now.notes[note]) | {now.defs[i] for i in named[note] if i in now.defs} for note in own}
+        found = []
+        for path in sorted(p for p in changed if p.endswith(".md") and Path(p).name not in covered):
+            readers = sorted(note for note in own if Path(path).stem in links[note])
+            if readers:
+                # Rules that the approved notes name come first, because their meaning is the likeliest to matter.
+                ids = named_ids(edited(root, base, tree, path)[1])
+                used = sorted(ids & set().union(*(named[n] for n in readers)))
+                found.append(f"{Path(path).name}" + (f" ({', '.join(used)})" if used else "") + f", from {', '.join(readers)}")
+        if found:
+            yield (f"The notes of {rule} send readers to text that its review or approval does not cover, and this change "
+                   f"edits it: {'; '.join(found)}. This alone does not undo the recorded lines. Check that the rules of {rule} still "
+                   "hold with the new text, and tell the owner if they do not.")
 
 
 def warnings(root, base, tree):
@@ -126,13 +166,15 @@ def warnings(root, base, tree):
             if was and was != current:
                 text += " Changed here: " + "; ".join(causes(old, now, rule)) + "."
                 # Measured from the text that the line covers, never from one that was already stale.
-                if was in revisions and (others := unrelated(old, now, rule)):
+                # A change to the checks themselves may alter what the same recorded state means.
+                if was in revisions and not git(root, "diff", "--name-only", base, tree, "--", "scripts").strip() and (
+                        others := unrelated(old, now, rule)):
                     text += (f" Only the recorded state of other checks moved it ({', '.join(others)}). The rules and "
                              f"checks of {rule} are unchanged, but the {name} no longer counts.")
         except (ValueError, KeyError, OSError) as error:
             text += f" The cause is unknown because the earlier files cannot be read ({error})."
         result.append(text + advice)
-    return result
+    return result + list(outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs)))
 
 
 def warn(root, base, staged):

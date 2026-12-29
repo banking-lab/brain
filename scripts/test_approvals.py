@@ -176,6 +176,73 @@ class ApprovalTests(TestCase):
         self.edit(NOTE, "Other", "Changed")
         self.assertIn("Example.md", self.found()[0])
 
+    def test_line_in_a_slightly_wrong_form_is_reported(self):
+        log = (self.root / approvals.LOG).read_text(encoding="utf-8")
+        full = "Independent review passed ZZ-02 " + self.old
+        for line in ("* " + full, " - " + full, "-  " + full, full, "- " + full.lower(), "- **Independent review passed** ZZ-02 " + self.old,
+                     "- Independent review passed: ZZ-02 " + self.old, "- " + full + ", not yet approved", "- " + full + " Owner approval pending.",
+                     "- Independent review passed ZZ-2 " + self.old, "- Independent review passed ZZ02 " + self.old,
+                     "- Independent review passed " + self.old, "- Independent review passed the set ZZ-02 " + self.old[:12],
+                     "- Independent review passed ZZ-02 " + self.old[:20], "- Independent review passed ZZ-02 " + self.old.upper()):
+            with self.subTest(line):
+                self.commit((approvals.LOG, log + line + "\n"))
+                (text,) = self.found()
+                self.assertIn("does not count as an independent review", text)
+        # A line that claims neither must not be turned into an approval.
+        for line in ("- Independent review of ZZ-02 passed ", "- Owner aproved ZZ-02 ", "- The owner has not approved ZZ-02 "):
+            with self.subTest(line):
+                self.commit((approvals.LOG, log + line + self.old + "\n"))
+                (text,) = self.found()
+                self.assertIn("does not count as a review or an approval", text)
+                self.assertNotIn("Write", text)
+        for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan.",
+                     "- Owner approved the added facade at 12345678 euros."):
+            with self.subTest(line):
+                self.commit((approvals.LOG, log + line + "\n"))
+                self.assertEqual(self.found(), [])
+
+    def test_text_outside_the_revision_that_readers_are_sent_to(self):
+        """The approved notes may rely on a rule elsewhere. Its change leaves the revision alone, so it needs its own notice."""
+        other, plain, apart = (f"05-Specifications/{n}.md" for n in ("Other", "Plain", "Apart"))
+        rows = "| ZZ-03 | One | Two |\n\n| ZZ-04 | Three | Four |\n\n| ZZ-05 | Five | Six |\n"
+        for note, change, expected in (
+                ("See ZZ-03.", (other, "Two", "2"), "Other.md (ZZ-03), from Example"),
+                ("See ZZ-03 to ZZ-05.", (other, "Four", "4"), "Other.md (ZZ-04), from Example"),
+                ("See [[Plain|the note]].", (plain, "text", "words"), "Plain.md, from Example"),
+                ("See [the note](Plain.md#part).", (plain, "text", "words"), "Plain.md, from Example"),
+                ("See [[Plain]] and ZZ-03.", (apart, "text", "words"), None)):
+            with self.subTest(note):
+                self.git("checkout", "-q", "main")
+                matrix = "\n".join(f"| ZZ-0{n} | [[Other]] | policy | - | - | [[Other-Cases]] |" for n in (3, 4, 5))
+                example = "| ZZ-01 | Input | Outcome |\n| ZZ-02 | Other | Effect |\n\n" + note + "\n"
+                self.commit((NOTE, example), (other, rows), (plain, "Some text.\n"), (apart, "Some text.\n"),
+                            (MATRIX, self.matrix + "\n" + matrix), ("05-Specifications/Other-Cases.md", self.cases.replace(
+                                "| outcome authority | ZZ-01 | Authorized input | S001 §1 requires receipt | Resend | Log lost |\n", "")
+                             .replace("ZZ-02", "ZZ-03 ZZ-04 ZZ-05")))
+                revision = approvals.load(self.root, "HEAD").attested("ZZ-02")
+                self.approve(revision)
+                self.git("checkout", "-qB", "task")
+                self.edit(*change)
+                self.assertEqual(approvals.load(self.root, "HEAD").attested("ZZ-02"), revision)
+                if expected:
+                    (text,) = self.found()
+                    self.assertIn("The notes of ZZ-02 send readers to text", text)
+                    self.assertIn(expected + ".", text)
+                    self.assertIn("does not undo", text)
+                else:
+                    self.assertEqual(self.found(), [])
+        # The examples count as notes too. A note that the revision covers already has its own warning.
+        for link_in, target, expected in (("05-Specifications/Cases.md", plain, "Plain.md, from Cases"), (NOTE, STUDY, None)):
+            with self.subTest(target):
+                self.git("checkout", "-q", "main")
+                self.commit((link_in, (self.root / link_in).read_text() + f"\n\nSee [[{Path(target).stem}]].\n"))
+                self.approve(approvals.load(self.root, "HEAD").attested("ZZ-02"))
+                self.git("checkout", "-qB", "task")
+                self.commit((target, (self.root / target).read_text() + "\nMore.\n"))
+                (text,) = self.found()
+                self.assertIn(expected or "does not cover the current text", text)
+                self.assertEqual("send readers" in text, bool(expected))
+
     def test_review_that_waits_for_an_answer(self):
         self.git("checkout", "-q", "main")
         line = f"- Independent review passed ZZ-02 {self.old}\n"
@@ -255,8 +322,11 @@ class VerifiedRuleTests(TestCase):
         approved = f"- Owner approved MSG-09 {old.attested('MSG-09')}\n"
         bindings = dict(old.verification.baseline["bindings"], B="changed")
         # A line that was stale before, or names a wrong revision, covers another text.
-        for line, covered in ((approved, True), ("- Owner approved MSG-09 " + "a" * 64 + "\n", False)):
-            with self.subTest(covered=covered), patch.object(approvals, "load", side_effect=[new, old]), \
+        # Nor may the checks themselves have changed, because both versions run the ones in this clone.
+        for line, code, covered in ((approved, "", True), (approved, "scripts/spec_checks.py", False),
+                                    ("- Owner approved MSG-09 " + "a" * 64 + "\n", "", False)):
+            with self.subTest(covered=covered, code=code), patch.object(approvals, "load", side_effect=[new, old]), \
+                    patch.object(approvals, "git", side_effect=lambda *a: code if a[-1] == "scripts" else ""), \
                     patch.object(approvals, "read_log", return_value=line), \
                     patch.dict(new.verification.baseline, bindings=bindings):
                 (text,) = approvals.warnings(root, "base", "tree")
