@@ -7,7 +7,7 @@ description: Check a banking claim against its exact source edition and scope.
 
 Read the [shared instructions](../../../AGENTS.md) and [Source registry](../../../09-Research-Governance/Source-Registry.md). Work within the requested scope.
 
-Follow the original link to the issuer. Check the clause, effective period, amendments, jurisdiction and exclusions. Compare overlapping editions. Update the checked date only after inspection. Preserve superseded citations and trace affected rules. Flag inaccessible sources and unsupported inferences.
+Follow the original link to the issuer. Check the clause, effective period, amendments, jurisdiction and exclusions. Compare overlapping editions. Update the checked date only after inspection. Preserve superseded citations and trace affected rules. Flag inaccessible sources and unsupported inferences. For a scan or an amending text, view an enlarged page image before recording wording. Extracted text and quick viewing can present struck-through words as current law. If the image is unavailable, keep the wording unconfirmed.
 
 Before recommending policy or escalating an open question follow [decision research](../../../09-Research-Governance/Decision-Research.md). Compare the evidence layers and bank examples, check conflicts and run the decision check. Keep incomplete research with the researcher.
 
