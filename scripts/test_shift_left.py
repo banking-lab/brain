@@ -504,7 +504,8 @@ class CommandTests(TestCase):
 
     def test_parallel_commands_refuse_and_signal(self):
         import parallel
-        for argv, name in ((["ids", "S"], "report_ids"), (["changes", "G014"], "report_changes")):
+        for argv, name in ((["ids", "S"], "report_ids"), (["changes", "G014"], "report_changes"),
+                           (["update", "HEAD"], "report_update")):
             for clear in (True, False):
                 with patch.object(parallel, name, return_value=clear), patch.object(sys, "argv", ["x", *argv]):
                     if clear:

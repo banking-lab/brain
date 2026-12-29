@@ -382,3 +382,74 @@ class ChangeTests(Repository):
         self.git("clone", "-q", "--depth", "1", f"file://{self.root}", str(shallow))
         with self.assertRaisesRegex(ValueError, "lacks the full history.*Inconclusive"):
             parallel.report_changes(shallow, self.gap)
+
+
+class UpdateTests(Repository):
+    note, other = "05-Specifications/One.md", "05-Specifications/Two.md"
+
+    def setUp(self):
+        super().setUp()
+        self.commit((self.note, "a\n"), (self.other, "b\n"), (parallel.FINDINGS, "# Log\n"),
+                    (".gitattributes", parallel.FINDINGS + " merge=union\n"))
+        self.git("checkout", "-qb", "task")
+        self.commit((self.note, "a\nACC-01 uses S001 and [[Two]].\n"), (parallel.FINDINGS, "# Log\nmine\n"))
+        self.git("tag", "reviewed")
+
+    def main(self, *changes):
+        self.git("checkout", "-q", "main")
+        self.commit(*changes)
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        self.git("checkout", "-q", "task")
+
+    def update(self, *args):
+        self.git("merge", "-q", "--no-edit", *args, "main")
+
+    def test_automatic_update_names_where_the_sides_meet(self):
+        self.main(("Else.md", "S999"), (parallel.FINDINGS, "# Log\ntheirs ACC-01\n"))
+        self.update()
+        clear, text = self.output(parallel.report_update, "reviewed")
+        self.assertTrue(clear)
+        for label in ("Same files", "Same IDs", "Linked notes"):
+            self.assertIn(label + ": none", text)
+        # A second update still counts everything since the review.
+        self.main((self.other, "b\nS001 changed. See [x](https://x.org/ACC-01).\n"))
+        self.update()
+        clear, text = self.output(parallel.report_update, "reviewed")
+        self.assertTrue(clear)
+        self.assertIn("Same IDs: S001\n", text)
+        self.assertIn("Linked notes: Two\n", text)
+        self.main((self.note, "first\na\n"))
+        self.update()
+        self.assertIn("Same files: " + self.note, self.output(parallel.report_update, "reviewed")[1])
+
+    def test_manual_content_needs_a_review(self):
+        self.main(("Else.md", "x"))
+        self.git("merge", "-q", "--no-commit", "main")
+        self.commit((self.other, "slipped in\n"))
+        clear, text = self.output(parallel.report_update, "reviewed")
+        self.assertFalse(clear)
+        self.assertIn("resolved by hand", text)
+        self.git("reset", "-q", "--hard", "reviewed")
+        self.update()
+        self.commit((self.other, "later edit\n"))
+        self.main(("More.md", "x"))
+        self.update()
+        self.assertFalse(self.output(parallel.report_update, "reviewed")[0])
+
+    def test_another_branch_is_not_main(self):
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("checkout", "-qb", "side", "main")
+        self.commit(("Else.md", "x"))
+        self.git("checkout", "-q", "task")
+        self.git("merge", "-q", "--no-edit", "side")
+        self.assertIn("not a merge of main", self.output(parallel.report_update, "reviewed")[1])
+
+    def test_wrong_starting_point(self):
+        self.main(("Else.md", "x"))
+        self.assertTrue(self.output(parallel.report_update, "reviewed")[0])
+        for start, message in (("main", "does not build on"), ("missing", "")):
+            with self.assertRaisesRegex(ValueError, message):
+                parallel.report_update(self.root, start)
+        (self.root / self.note).write_text("edited")
+        with self.assertRaisesRegex(ValueError, "Uncommitted"):
+            parallel.report_update(self.root, "reviewed")

@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from datetime import date
 
 SECRET = re.compile(
     rb"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|(?:AKIA|ASIA)[A-Z0-9]{16}|"
@@ -27,7 +28,24 @@ def scan_history(head):
             sys.exit(f"Possible credential in outgoing Git object {oid.decode()}")
 
 
+def passed(record=False):
+    """Remember a snapshot that passed today, so a commit, push and merge do not repeat the same run.
+
+    The hosted check never reads this file. Dates matter because sources expire."""
+    path = Path(subprocess.check_output(["git", "rev-parse", "--git-path", "validated"], text=True).strip())
+    tree = subprocess.check_output(["git", "write-tree"], text=True).strip()
+    key = f"{tree} {date.today()} {sys.version.split()[0]}\n"
+    if record:
+        path.write_text(key)
+        return True
+    return path.is_file() and path.read_text() == key and "CI" not in os.environ
+
+
 def validate():
+    if passed():
+        print("The same snapshot passed these checks earlier today. Nothing was run again.")
+        return
+    before = subprocess.check_output(["git", "write-tree"])
     with tempfile.TemporaryDirectory() as directory:
         subprocess.run(["git", "checkout-index", "--all", "--prefix", directory + "/"], check=True)
         for path in Path(directory).rglob("*"):
@@ -44,6 +62,9 @@ def validate():
             if result.returncode:
                 sys.stderr.buffer.write(result.stdout)
                 sys.exit(result.returncode)
+        # The index can change during a long run, and then this result belongs to other files.
+        if subprocess.check_output(["git", "write-tree"]) == before:
+            passed(record=True)
         print("Snapshot passed credential patterns, vault, research, handoff and unit checks.")
 
 
