@@ -2,7 +2,7 @@
 
 ## 2026-12-29 — Independent review of the message rules
 
-This entry records a review, not an owner decision. Four agent reviewers who proposed no wording examined MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]]. Three followed each order, message, request and sum of money from start to finish. One compared the external claims with the scheme documents. The last readings found nothing that must be fixed first. [[Message-Rules-Review]] owns the findings, the readings behind the final text and the known limits. Nothing was executed.
+This entry records a review, not an owner decision. Five agent reviewers who proposed no wording examined MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]]. Four followed each order, message, request and sum of money from start to finish, the last without having seen an earlier version. One compared the external claims with the scheme documents. The last readings found nothing that must be fixed first. [[Message-Rules-Review]] owns the findings, the readings behind the final text and the known limits. Nothing was executed.
 
 - Independent review passed MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 

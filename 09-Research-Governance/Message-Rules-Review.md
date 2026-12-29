@@ -29,7 +29,7 @@ Several of these came from earlier corrections in this review. A new reader foun
 
 ## Result
 
-The three life cycle reviewers each passed the whole set. Later points were then corrected. Two of the three passed all but the last addition, one paragraph on repeated instructions. One of them and the source reviewer passed that paragraph. The source reviewer then confirmed one last citation change. The binding fingerprints of the affected checks were updated afterwards. The result applies to MSG-09 and its prerequisites at this readiness revision.
+The three life cycle reviewers each passed the whole set. Later points were then corrected. Two of the three passed all but the last addition, one paragraph on repeated instructions. One of them and the source reviewer passed that paragraph. The source reviewer then confirmed one last citation change. The binding fingerprints of the affected checks were updated afterwards. A fifth reviewer, who had seen no earlier version, then read the final text in full with the same method and passed it with six minor points, which are listed below or settled by other rules. The result applies to MSG-09 and its prerequisites at this readiness revision.
 
 ```text
 MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
@@ -45,6 +45,8 @@ MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 - A payer authorization has no age limit.
 - A bank with only one qualified operator cannot close an isolated message by judgement. The case stays open and escalates.
 - A recall whose delivery is never settled stays open, and so does an invalid instruction that was already sent on.
+- A recall that was closed as unusable cannot be corrected, because its ID is used and a new one is not allowed. If a crash delays a recall past its period, the text favors sending it but could say so more plainly.
+- The text does not say outright whether an instruction found valid after run close is still processed, or whether a Return also bars a later replacement. Both stay visible.
 - A message isolated by the fictional clearing or instant service has no stated end there. The banks follow their own clocks.
 - CFG-05 relies on the alert course in OPS-03, but its row in [[Coverage-Matrix]] does not list that dependency. MSG-09 includes both.
 - Some branches have text but no public case. Examples are an outage in which it is unproven whether an order was recorded, extra money with a repeated instruction and a repeated instant instruction.

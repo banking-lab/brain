@@ -135,6 +135,10 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E427 | G017 | MA | official | unconfirmed | Collection updated to the end of 2023. Circular in force since 19 September 2019 | S442 | Articles 15 to 20 and 24 of the model. The scanned Official Bulletin no. 6814 on the central bank's site agrees on Article 24. Articles 15 to 19 were not compared. Later changes not confirmed |
 | E470 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 587, 600, 757 and 758-3. Légifrance refused access on earlier attempts |
 | E472 | G016 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 September 2021 and 1 July 2022 | S406 | Articles 3.148, 3.150, 3.159 and 4.17. The official Justel page was not used |
+| E476 | G016 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 July 2022 | S406 | Article 4.65 §§2 and 3. The official Justel page was not used |
+| E484 | G016 | FR | reproduction | unconfirmed | Text as amended in 2019 | S457 from the guarantee fund | Article 6, IV. Légifrance refused access |
+| E487 | G016 | MA | reproduction | unconfirmed | Text published on 6 October 2005 | S460 | Named articles only. The ministry's site could not be reached. Amendments were not checked |
+| E488 | G016 | MA | reproduction | unconfirmed | Text of 22 November 2011 | S461 from the land registry agency | Articles 79 to 104. Later changes were not checked |
 | E416 | G016 | MA | reproduction | unconfirmed | 2012 rulings, further appeal not checked | S440 | Nos. 768 and 420 of 2012. Read on a private site |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date. An independent reviewer found the same text in the articles used |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
