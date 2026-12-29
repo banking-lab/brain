@@ -69,6 +69,10 @@ def draft_questions(path):
         if line.startswith(("#", "Draft for owner review")):
             continue
         flags = cues(line)
+        if re.search(r"balance|journal|nostro|suspense|statement|posting|quote|rounding", line, re.I):
+            print("Compare independent openings, movements and closes. Keep totals fixed "
+                  "while swapping references or adding offsetting items. Check the rate, "
+                  "cut, outstanding obligations and recovery authority separately.")
         if re.search(r"issuer|profile|message|status|acknowledg|receipt|notification|statement", line, re.I):
             print("Evidence review: keep the payload fixed and change the issuer, role, "
                   "direction, release, original, purpose, stage or authority. Which precise "

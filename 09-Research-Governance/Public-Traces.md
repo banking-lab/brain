@@ -148,3 +148,31 @@ Dates use the fixture's governing business date. Each observed value represents 
 | offset-only | cursor-proof | 2026-12-29 | partition=P2 position=41 prefix=complete operation=O42 evidence=broker | incompatible |
 | confirmed-date | confirmed-change | 2026-12-29 | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-V purpose=valueDate result=MODI | supports |
 | awaiting-fee | confirmed-change | 2026-12-29 | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-V purpose=valueDate result=ACVA | incompatible |
+
+## Correspondent statements and unresolved items
+
+Separate synthetic statements after all shown movements. Signed entries from the account holder's perspective. Each reference identifies a single leg in [[Verification-Model]]. Omit no pages. No other movement or overdraft. Cuts are independent.
+
+| Close | Scope | Opening | Entries | Closing |
+|---|---|---|---|---|
+| in-ma | MA-FR-EUR-D1-v2 | 500 | I1:10000 | 10500 |
+| in-be | BE-FR-EUR-D1-v1 | 10000 | I2:-10000 | 0 |
+| out-ma | MA-FR-EUR-D2-v1 | 10100 | O1:-10000 | 100 |
+| out-be | BE-FR-EUR-D2-v1 | 0 | O2:10000 | 10000 |
+| local-fr | MA-FR-EUR-D3-v1 | 200 | F1:10000 | 10200 |
+| local-ma | MA-FR-EUR-D4-v1 | 10000 | F2:-10000 | 0 |
+
+| Amount | MAD centimes |
+|---|---|
+| below-half | 1080 |
+| exact-half | 1081 |
+| above-half | 1081 |
+| dust-zero | blocked |
+| dust-one | 1 |
+| return-ticket | 107000 |
+
+| Roster | Outstanding EUR cents |
+|---|---|
+| net-zero | K1:10000 K2:-10000 |
+| partial-clear | K2:-10000 |
+| fully-clear | - |

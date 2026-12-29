@@ -20,3 +20,5 @@ Before indexing, draw the posting sequence from the governing procedure. At each
 Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.
 
 Use [history review](../../../09-Research-Governance/History-Review.md) to pair each protected effect with competing decisions and find an omitted scenario even when tags pass. Treat unselected interaction matches as leads and document the boundary.
+
+At a financial boundary identify the independent populations on each side. Hold closing totals fixed and exchange identities, duplicate a movement with an offset, omit an account or shift the cut. Test pricing separately from local balance and reconcile open exceptions by identity. See [Book review](../../../09-Research-Governance/Book-Review.md).

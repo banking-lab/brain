@@ -394,3 +394,76 @@ M concerns message authority. A extends the message scope across interfaces. Kee
 | final-event | backfill | 2026-12-01 | 2027-01-01 | Eligible participant event only | chain=N1 genesis=G1 participant=FR service=coordination role=signer contract=C1 event=H7 receipt=success history=complete finality=confirmed |
 | cursor-proof | external-output | 2026-12-01 | 2027-01-01 | Completed external effect | partition=P2 position=41 prefix=complete operation=O42 evidence=bank-journal |
 | confirmed-change | resolution | 2026-09-30 | 2027-01-01 | Confirmed value-date response | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-V purpose=valueDate result=MODI |
+
+## Required counterexamples
+
+Hold every other dimension fixed. A dash means none. The date column is independent of observed facts.
+
+| Contrast | Proposition | Conflicting | Unknown | Date |
+|---|---|---|---|---|
+| inst-impostor | acceptance | sender | - | in |
+| inst-lost | acceptance | - | sender | in |
+| timeout-up | stop-reason | direction | - | in |
+| batch-only | rejected-item | level status | item reason | in |
+| other-case | nonreceipt | case | - | in |
+| premature | compatible | - | - | before |
+| missing-map | compatible | - | crosswalk | in |
+| same-tracker | first-leg | leg | - | in |
+| lost-page | file-proof | pages | - | in |
+| tentative | final-event | finality | - | in |
+| offset-only | cursor-proof | evidence | - | in |
+| awaiting-fee | confirmed-change | result | - | in |
+
+## Independent book controls
+
+Use [[Book-Review]]. Scope fixes owner, servicer, currency, cut and revision. Use a separate fixture per trace.
+
+| Pair | Trace | Asset | Liability | Prior close | Scope | Item |
+|---|---|---|---|---|---|---|
+| in-ma | serial-in | MA.EUR.nostro | FR.EUR.ma | 500 | MA-FR-EUR-D1-v2 | I1 |
+| in-be | serial-in | BE.EUR.nostro | FR.EUR.be | 10000 | BE-FR-EUR-D1-v1 | I2 |
+| out-ma | serial-out | MA.EUR.nostro | FR.EUR.ma | 10100 | MA-FR-EUR-D2-v1 | O1 |
+| out-be | serial-out | BE.EUR.nostro | FR.EUR.be | 0 | BE-FR-EUR-D2-v1 | O2 |
+| local-fr | direct | MA.EUR.nostro | FR.EUR.ma | 200 | MA-FR-EUR-D3-v1 | F1 |
+| local-ma | reverse | MA.EUR.nostro | FR.EUR.ma | 10000 | MA-FR-EUR-D4-v1 | F2 |
+
+| Ticket | EUR cents | MAD per EUR |
+|---|---|---|
+| below-half | 100 | 10.8049 |
+| exact-half | 100 | 10.8050 |
+| above-half | 100 | 10.8051 |
+| dust-zero | 1 | 0.49 |
+| dust-one | 1 | 0.50 |
+| return-ticket | 10000 | 10.70 |
+
+| Outstanding | Unresolved references and signed minor units |
+|---|---|
+| net-zero | K1:10000 K2:-10000 |
+| partial-clear | K2:-10000 |
+| fully-clear | - |
+
+| Path | Group | Rule | Note | Trigger | Expected |
+|---|---|---|---|---|---|
+| local-post | B | BKS-01 | Book-Cases | Eligible local payer | Recipient booked €60 |
+| clearing-post | B | BKS-01 | Book-Cases | Service positions | Recover advice only |
+| remedy-post | B | BKS-01 | Book-Cases | Ordinary debit €50 | One customer remedy |
+| scope-cut | B | BKS-02 | Book-Cases | One statement file | Preserve the gap |
+| mirrors | B | BKS-02 | Book-Cases | Repeat €100 | Release EUR suspense once |
+| paired-fx | B | BKS-03 | Book-Cases | crash between local pairs | Both local pairs or neither |
+| price-diff | B | BKS-03 | Book-Cases | separately evidenced return | Keep differences open |
+| net-zero-open | B | BKS-04 | Book-Cases | Opposite €100 | only K2 with unchanged age |
+| roll-close | B | BKS-04 | Book-Cases | Correction arrives | Preserve earlier revision |
+| book-access | B | BKS-04 | Book-Cases | Revoke agent | Independent roster detects loss |
+
+| Claim | Path | Source | Locator | Assertion |
+|---|---|---|---|---|
+| cash-cut | scope-cut | S324 | A.2 | account, currency and statement cut |
+| fx-final | scope-cut | S323 | §20.30 | Require item allocation |
+| atomic-leg | paired-fx | S325 | Currency Exchange | both local currency pairs |
+| aging | net-zero-open | S326 | pp55–57 | Preserve each outstanding item |
+
+| Fault | Group | Boundary | Path | Checks | Signal | Forbidden | Missing |
+|---|---|---|---|---|---|---|---|
+| late-close | B | cut | roll-close | proof deadline | recompute affected openings | Rewrite original | Cut uncertainty |
+| book-owner | B | access | book-access | logging monitoring tracing audit privacy proof | Deny stale task | self-approve | Independent access |
+| parked | B | recovery | mirrors | sequence recovery | Quarantine wrong reference | Credit again | Missing FR journal |

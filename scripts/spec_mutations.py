@@ -1,8 +1,8 @@
 """One deliberate defect per copy. Only the intended diagnostic counts."""
 if __package__:
-    from .spec_checks import MODEL, TRACES, Verification, evidence_checks
+    from .spec_checks import MODEL, TRACES, Verification, book_checks, evidence_checks
 else:
-    from spec_checks import MODEL, TRACES, Verification, evidence_checks
+    from spec_checks import MODEL, TRACES, Verification, book_checks, evidence_checks
 
 
 def edits(v, groups):
@@ -18,6 +18,15 @@ def edits(v, groups):
                  and trigger in line and rid in line]
         return note, line
 
+    if "B" in groups:
+        for metric, name, reason, before, after in book_checks.edits(d, lambda key: row(TRACES, key)):
+            yield "B", metric, name, reason, TRACES, before, after
+    for key, (prop, *_) in d["Contrast"].items():
+        group = d["Path"][d["Proposition"][prop][0]][0]
+        if group in groups:
+            positive = next(k for k, r in d["Record"].items() if r[0] == prop and r[-1] == "supports")
+            copy = row(TRACES, positive).replace("| " + positive + " |", "| " + key + " |", 1)
+            yield group, "contrasts", key, "lost-counterexample", TRACES, row(TRACES, key), copy
     for g, key, before, after in evidence_checks.variants(d, groups, v.notes[TRACES]):
         yield g, "evidence", key, "authority", TRACES, before, after
     for path, (g, *_) in d["Path"].items():

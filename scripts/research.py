@@ -427,6 +427,8 @@ def main(argv=None):
             any(verification.results[g]["faults"].values())
             or any(verification.results[g]["contracts"].values())
             or any(verification.results[g]["evidence"].values())
+            or any(verification.results[g]["contrasts"].values())
+            or any(any(verification.results[g][k].values()) for k in ("statements", "pricing", "exceptions"))
             or verification.results[g].get("inventory")
             for g in groups)
         return 0 if all(cases.values()) and not missing else 2

@@ -1,6 +1,7 @@
 {
   "bindings": {
     "A": "fefc6a2b6bfa328d2b71ac46729361e53c762dcbbda294e4ea8ab20ed0c60367",
+    "B": "6192be0d3557df76d01506b3ab105959a2364d78f7f579891ae1c03bff6b91c7",
     "C": "db7b81c95b77fe96d122dffa991976e4f0215b38b6c515f8ee2d3f8f55bf153e",
     "D": "bd22848647edcadb52d0dde618139472cdc84ad1e174ff8bc2a7904a9655afc5",
     "I": "b7c8258c79633e99d1b02aedf0f63684cd86322ce0748da91df706724896c81a",
@@ -17,6 +18,11 @@
       "consistency": [
         "durable-output",
         "event-proof"
+      ],
+      "contrasts": [
+        "lost-page",
+        "offset-only",
+        "tentative"
       ],
       "evidence": [
         "all-pages",
@@ -40,6 +46,52 @@
         "hidden-debit",
         "lost-offset",
         "pages"
+      ]
+    },
+    "B": {
+      "claims": [
+        "aging",
+        "atomic-leg",
+        "cash-cut",
+        "fx-final"
+      ],
+      "exceptions": [
+        "fully-clear",
+        "net-zero",
+        "partial-clear"
+      ],
+      "faults": [
+        "access/book-owner",
+        "cut/late-close",
+        "recovery/parked"
+      ],
+      "paths": [
+        "book-access",
+        "clearing-post",
+        "local-post",
+        "mirrors",
+        "net-zero-open",
+        "paired-fx",
+        "price-diff",
+        "remedy-post",
+        "roll-close",
+        "scope-cut"
+      ],
+      "pricing": [
+        "above-half",
+        "below-half",
+        "dust-one",
+        "dust-zero",
+        "exact-half",
+        "return-ticket"
+      ],
+      "statements": [
+        "in-be",
+        "in-ma",
+        "local-fr",
+        "local-ma",
+        "out-be",
+        "out-ma"
       ]
     },
     "C": {
@@ -251,6 +303,15 @@
         "item-binding",
         "reverse-leg"
       ],
+      "contrasts": [
+        "awaiting-fee",
+        "batch-only",
+        "missing-map",
+        "other-case",
+        "premature",
+        "same-tracker",
+        "timeout-up"
+      ],
       "evidence": [
         "awaiting-fee",
         "batch-only",
@@ -375,6 +436,10 @@
       ]
     },
     "P": {
+      "contrasts": [
+        "inst-impostor",
+        "inst-lost"
+      ],
       "evidence": [
         "inst-confirm",
         "inst-impostor",
@@ -454,7 +519,7 @@
       ]
     }
   },
-  "model": "e696c9a9b8656eec76cc44456aa4622eaa9938e5d2f8979bbd3c071a6894cf26",
+  "model": "4671313f3cf70bf6f6850f602126758c711f1d392f505017f472d9db29ec5371",
   "sources": {
     "S051": "7fdb994f77dd2f5e0dccacd4d5830b9cc9a4319a0c7b53b0613b8ce817bd821a",
     "S066": "a2e1c1b6d859ad55c9d959d00baee156f0597057db9a11da24d6f9ba64a8f8c8",
@@ -465,6 +530,10 @@
     "S270": "b9478e11c0072f1028cd3b66f22778373b4139f53ad579e310586d5d7f82653d",
     "S315": "96eb8936bfe0bee81a815670363756bd09d8ab5960512b60dedcbdb4c86a8338",
     "S316": "867df9eb2d8db96a764ca892608372453bb601a9b7902e0d23b0c367d33259cc",
-    "S321": "a1a17b2b2df23d540b6d6a68d21573ada94f3cd69d6edab3fa16958c4aaf4f3f"
+    "S321": "a1a17b2b2df23d540b6d6a68d21573ada94f3cd69d6edab3fa16958c4aaf4f3f",
+    "S323": "4b3697060c12ad748ea607f4ac1e3696d2d319bd45fac5c9dd1bc5487f421137",
+    "S324": "459608c793c0a7e7243aac715aeba0a2bfc082dcde7efdeeac79106c87345c33",
+    "S325": "01534781680b5daf434464bbff4f6943609f8d5c1dc9f54f3b0398acf73b722f",
+    "S326": "41a04910da1db15bf0307bec7dbe5c8481ed3fece33ac58b54f53bb57743019a"
   }
 }
