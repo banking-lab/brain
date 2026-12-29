@@ -98,6 +98,13 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E393 | G016 | FR | reproduction | unconfirmed | 2024 ruling on the old articles | S433 in full in the Juricaf copy | Légifrance refused access on earlier attempts |
 | E397 | G016 | MA | reproduction | unconfirmed | 2019 judgment, appeal not checked | S437 on a private site | First instance only |
 | E399 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S373 | Articles 94 and 95. Flanders has its own code, which was not read |
+| E400 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Article XX.32. The official Justel page was not used |
+| E401 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Articles VII.32 and VII.43. The official Justel page was not used |
+| E402 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 | Légifrance refused access on earlier attempts |
+| E403 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 73 and 79. National law applies them |
+| E404 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Article 477. Légifrance refused access on earlier attempts |
+| E405 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 490, 490/2 and 499/4. The official Justel page was not used |
+| E406 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
 | E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
