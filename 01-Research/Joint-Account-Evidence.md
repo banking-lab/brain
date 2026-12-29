@@ -80,7 +80,7 @@ Question: how much of a joint balance does an attachment for one holder's debt r
 - Whether an order by an agent whom both holders appointed survives the death of one of them.
 - How much of a Moroccan joint account an attachment for one holder reaches, and which court decides the other holder's claim.
 - When a Belgian bank "knows" the parts, and whether it may then free the rest without a release.
-- Whether the bank or a court applies the French rule on a spouse's wages under a European order.
+- Whether the bank or a court applies the French rule on a spouse's wages under a European order, and whether the spouse may use the debtor's route (S346, Articles 31 and 34) or the one for third parties (Article 39).
 - Whether a French bank may refuse to pay on an attachment of an account that needs every signature.
 
 ## Search limits

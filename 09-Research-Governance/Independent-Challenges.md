@@ -72,7 +72,7 @@ Two more readers new to the notes challenged the same gaps at commit `c2080e2`. 
 
 G015 has one blocking conflict between express rules, about an attached account that closes. New money is returned under the Closed row, whose only exception is a freeze, and under SCT-06, which names none. ACC-12 keeps it contested. A payment sent before the closing settles against its open item under ACC-13, but ACC-10 keeps that money contested and books bank exposure. No public case joins a closing with an attachment, and the one that joins it with a freeze stops before the settlement.
 
-G016 has one blocking defect. Step 1 of **One heir's share** leaves out restricted or claimed money without asking whose debt it is, and the public case with a €30 debt of one heir does the opposite.
+G016 had one blocking defect. Step 1 of **One heir's share** left out restricted or claimed money without asking whose debt it is, and the public case with a €30 debt of one heir did the opposite.
 
 The fallback gave one safe amount for each person and for the bank wherever a reader saw the doubt. It has limits that the project owner should weigh before deciding on it. It starts only if somebody notices that two results are possible. It has no final end, because a missed time limit only moves the case to the next level. A refund deadline can therefore pass, and possible protected income can stay withheld until someone decides.
 

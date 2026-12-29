@@ -193,3 +193,4 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E367 | G017 | EU | official | applicable | 2026-12-29 | S077 Article 80 | - |
 | E368 | G017 | MA | reproduction | unconfirmed | Consolidated 4 February 2016 | S417 from the ministry site | Article 275. Amendments after 2016 were not checked |
 | E369 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Article 499/7. The official Justel page was not used |
+| E535 | G017 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
