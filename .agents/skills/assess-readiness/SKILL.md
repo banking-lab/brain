@@ -18,3 +18,5 @@ Run `python3 -B scripts/research.py --controls RULE` for the proposed scope. Fol
 Use [Specification verification](../../../09-Research-Governance/Specification-Verification.md) for modeled scopes. Record denominators, omissions, surviving mutations and boundary failures separately from the three readiness dimensions. Distinguish an unmodeled scope from a passing one.
 
 A technically unresolved capability may require a deferred simulation. Preserve legal UNASSESSED where no separate legal determination exists. Require an independent build-specific observation to promote any technical claim.
+
+Use [shift-left](../shift-left/SKILL.md) at entry and on a missed finding. Resume the original task after checking the method.

@@ -1,0 +1,5 @@
+[
+  {"id":"account-lifecycle","rule":"ACC-01","state":"queued","after":[],"task":"Audit account lifecycle changes during outstanding holds, returns and corrections."},
+  {"id":"entitlement-changes","rule":"CFG-05","state":"queued","after":[],"task":"Challenge changes to customer and operator authority while an order is outstanding."},
+  {"id":"lifecycle-reconciliation","rule":"BKS-04","state":"queued","after":["account-lifecycle","entitlement-changes"],"task":"Recheck account histories against closing records and unresolved items."}
+]

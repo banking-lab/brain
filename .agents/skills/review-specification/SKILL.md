@@ -30,3 +30,5 @@ Run `python3 -B scripts/research.py --interactions RULE` with the actual rule. I
 For each consequential observation name the precise fact it supports. Hold the type fixed and swap issuer, authority, purpose, original reference, stage or leg one at a time. Require an affirmative witness, a misleading near match and an unknown. Verify that controls and readiness detect a promoted counterexample. See [Message audit](../../../09-Research-Governance/Message-Audit.md).
 
 For each critical counterexample record the dimensions that must conflict and those that must be missing. Replace the entire example with an internally consistent success. Require a named diagnostic even before comparing review fingerprints. Check whether a failed reconciliation remains visible through controls and readiness. See [Book review](../../../09-Research-Governance/Book-Review.md).
+
+Use [shift-left](../shift-left/SKILL.md) at entry and on a missed finding. Resume the original task after checking the method.

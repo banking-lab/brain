@@ -48,7 +48,7 @@ def install():
 
 def finish(args):
     branch = git("branch", "--show-current")
-    require(branch.startswith("task/"), "Switch to a task/<name> branch first.")
+    require(branch.startswith(("task/", "claude/")), "Use task/<name> or claude/<name>.")
     urls = {f"https://github.com/{REPO}", f"git@github.com:{REPO}"}
     for flags in ([], ["--push"]):
         url = git("remote", "get-url", "--all", *flags, "origin")
@@ -64,6 +64,7 @@ def finish(args):
     base = git("rev-parse", "FETCH_HEAD")
     require(head != base and git("merge-base", head, base) == base, "Update from main and review the task again.")
     git("diff", "--check", base, head)
+    subprocess.run([sys.executable, "-B", "scripts/shift_left.py", "delivery", base], check=True)
     subprocess.run([sys.executable, "-B", "scripts/validate.py", head], check=True)
     if not args.merge_reviewed:
         subprocess.run(["git", "push", "-u", "origin", f"HEAD:refs/heads/{branch}"], check=True)

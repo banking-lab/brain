@@ -69,6 +69,10 @@ def draft_questions(path):
         if line.startswith(("#", "Draft for owner review")):
             continue
         flags = cues(line)
+        if (re.search(r"\b(account|mandate|access|entitlement)s?\b", line, re.I)
+                and re.search(r"\b(freez\w*|froz\w*|close[ds]?|closing|closure|revok\w*|suspend\w*|block\w*)\b", line, re.I)):
+            print("Lifecycle review: move the state change across a hold, return or correction. "
+                  "Who may act before and after it? Test replay, revoked access and missing history.")
         if re.search(r"balance|journal|nostro|suspense|statement|posting|quote|rounding", line, re.I):
             print("Compare independent openings, movements and closes. Keep totals fixed "
                   "while swapping references or adding offsetting items. Check the rate, "

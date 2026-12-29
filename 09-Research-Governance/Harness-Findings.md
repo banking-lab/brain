@@ -1,0 +1,18 @@
+# Harness findings
+
+Sanitized retrospective, 2026-12-29. These are failure classes from prior work. No private conversations or hidden fixtures are required to reproduce the public checks.
+
+| ID | Earlier miss | Earliest intervention | Transfer probe | Evidence |
+|---|---|---|---|---|
+| HF01 | An indexed example hid incomplete evidence | Demand an outcome with a forbidden effect and uncertainty | Replace the negative example with another success | [[Draft-Review]], [[Book-Review]] |
+| HF02 | Daily usage analysis overlooked an existing reservation | Distinguish consumption of a hold from a fresh debit | Book at zero available after a hold | [[Payment-Control-Evidence]], G002 |
+| HF03 | A shared default was assumed too early | Separate external rules from bank configuration | Compare two settings with all other facts fixed | [[Configuration-Review]], [[Simulation-Review]] |
+| HF04 | Equivalent remedies had different names | Search by business effect and challenge the analogy | Refund before settlement versus return after settlement | [[Exception-Comparison]] |
+| HF05 | A process review ended before all accessible work was done | Keep the original question active through a harness change | A second unresolved jurisdiction after a source is found | [[Resolution-Attempts]], G014 |
+| HF06 | Message presence was mistaken for authority | Vary issuer, stage or original reference independently | Keep a receipt while changing its issuer | [[Message-Audit]] |
+| HF07 | Matching totals hid a wrong posting | Reconcile independent populations by identity | Swap references while keeping the net fixed | [[Book-Review]] |
+
+## Shift-left records
+
+- Task: Account lifecycle preflight. Counterexample: Freeze an account with a pending reservation, then reverse the order of the events. Disposition: Reusable method weakness. Evidence: Earlier draft prompts lacked a specific lifecycle question. The focused controls exercise freeze, closure and an unrelated draft. Resume: Audit actual account rules and the authority to act on outstanding obligations. No new bank policy.
+- Task: Verify impact scope. Counterexample: One wildcard gap covers two independent rules. Disposition: Indexing defect. Evidence: Independent review found empty scope. The regression checks both rules and flags. Resume: Recheck indexed and fresh output.
