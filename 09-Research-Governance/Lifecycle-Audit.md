@@ -46,12 +46,34 @@ Belgian commentary is divided on an outgoing order and no ruling on that case wa
 
 An independent agent then read the sources and reviewed this follow-up. It found that the French limit to the debt had been dropped after the first 15 working days, that unavailable money was treated as attached money, and that the ruling was stretched to instant payments. It also found overstated or undated source descriptions. These were corrected, and the pull request records the review of the corrected version.
 
+## Independent challenge of G015
+
+An independent agent challenged G015 at 8bd49b1 and objected. Each point was checked in the source before a rule changed. All six held.
+
+| Objection | Source | Change |
+|---|---|---|
+| The European Account Preservation Order was missing | S346 Articles 24 and 25 | Separate kind in ACC-08, ACC-10 and ACC-12. Specified amount only, with its own rule for pending payments |
+| Any recorded decision could allow a frozen debit | S332 Article 6, S349 | ACC-10 needs the competent authority or a recorded finding that none is required |
+| Protective and enforcement attachments were merged in France | S334 L523-1, S348 | Form recorded. The same 15-day treatment rests on administrative guidance |
+| French tax guidance on incoming transfers was not used | S347 | ACC-12 records when the order reached the payee's bank |
+| The rule on listed operations was not cited | S334 L162-1 | Added to the €120 case |
+| A view on the bank's claim in the distribution was omitted | S343 note 1543 | Recorded with its limits |
+
+Filling the missing records found three more points. Council guidance lets a bank correct its own accidental transfer to a frozen account, so ACC-14 now separates that from other mistakes. Morocco replaced its code of civil procedure in 2026. Law 58.25 voids payments to the debtor and limits only the bank's declaration to the attached amount, so the draft now blocks the whole balance until a recorded limit. A Moroccan author, writing under the old code, treats an earlier order to transfer money to a creditor as still payable, unlike the French ruling. That is one academic view, so the outflow stays contested.
+
+A second agent then reviewed these corrections. It found that the Moroccan author's passage on transfer orders had been missed and the Moroccan limit overstated, that the European case left the declared amount unstated and that a newer text of Regulation 269/2014 was available. These were corrected.
+
+A third agent, new to the text, found that a refused debit could restrict more than the order covers and that the time limit for the declaration was missing. Both were corrected, with cases for a late declaration, a credit under a European order and a Moroccan attachment after sending. A fourth reader found no rule for a restriction that narrows or ends while an outflow is contested. An automatic retest still allowed two readings, so the rule is now simpler. Only the end of every restriction settles a contested amount. Anything less needs a decision.
+
+The European order was missed because the first search went country by country. The discovery review that asks for the kind of instrument had not been done, and `--work G015` had listed it as missing.
+
 ## Limits
 
-- G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
+- G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
 - ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
 - Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
-- G015 has four recorded attempts and a comparison of two banks, both silent. Its discovery review, legal interpretations, operator and scheme search and independent challenge have not been done. `--work G015` lists them.
+- G015 now has its discovery review, interpretations and wider search. No position is direct authority. The objection above is answered but the corrected version needs a new independent challenge before reliance.
+- Tax attachments, criminal seizures and pledges can also restrict an account. They were not searched. ACC-08 sends an unknown kind to REVIEW.
 - Structured review of BKS-05 stays blocked by open gaps in its dependencies.
 - Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
 - Death, incapacity, insolvency and closure by the bank stop at REVIEW.

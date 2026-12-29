@@ -57,3 +57,5 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M053 | G007 | K019 | E211 | FR SG retail | different | unclear | silent | Channel timing cannot prove atomic cancellation |
 | M054 | G015 | K021 | E236 | Belgian accounts, Belfius | different | unclear | silent | Same-day block of all assets. Pending outgoing transfers are not mentioned |
 | M055 | G015 | K021 | E240 | French joint accounts, Crédit Mutuel | different | unclear | silent | Whole joint balance will be blocked. Pending transfers are not mentioned |
+| M056 | G015 | K021 | E250 | Dutch business accounts, Rabobank | different | unclear | silent | No disposal of the attached balance. Orders already sent are not mentioned |
+| M057 | G015 | K021 | E251 | Luxembourg accounts, Rothschild & Co | different | unclear | silent | All sums or the claimed amount are blocked depending on the measure. Pending transfers are not mentioned |
