@@ -78,7 +78,9 @@ def next_ids(root, prefixes):
     for text in texts:
         for prefix, dash, digits, last in pattern.findall(research.URL.sub("]", text)):
             if (dash, len(digits)) in forms[prefix]:
-                number = max(int(digits), int(digits[:-len(last)] + last) if 0 < len(last) <= len(digits) else 0)
+                # A998–1002 gains a digit. A100–2026 is an ID beside a year.
+                end = int(digits[:-len(last)] + last) if last else 0
+                number = max(int(digits), end if len(last) <= len(digits) or end - int(digits) < 100 else 0)
                 top[prefix] = max(top.get(prefix, (0, "", 0)), (number, dash, len(digits)))
     missing = set(prefixes) - top.keys()
     if missing:

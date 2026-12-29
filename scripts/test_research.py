@@ -321,6 +321,15 @@ class HarnessTests(unittest.TestCase):
                                        ("Peer", "revise", "independent objection remains open")]:
             self.opinion_fixture(reviewer=reviewer, result=result)
             self.assertIn(flag, self.audit().decisions.check("G001")[1])
+        # Writing one of several opinions is enough.
+        self.opinion_fixture(reviewer="Analyst")
+        self.gov("Legal-Scope", "| G001 | XX YY | - | Q001/timing | 2026-01-01 |")
+        self.gov("Legal-Opinions", self.opinion + "\n"
+                 + self.opinion.replace("Q001/XX", "Q001/YY").replace("Analyst", "Other"))
+        digest = self.audit().blockers.interpretation.revision("G001")
+        self.gov("Opinion-Challenges",
+                 f"| V001 | G001 | Analyst | 2026-01-01 | challenged | {digest} | Later proof | Check times |")
+        self.assertIn(own, self.audit().blockers.interpretation.tasks("G001"))
 
     def test_opinion_cannot_turn_context_or_obligation_into_permission(self):
         self.opinion_fixture("permitted-discretion")
