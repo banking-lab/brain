@@ -6,6 +6,7 @@ For tools that do not discover repository instructions, paste this prompt with y
 
 ## Current handoff · 2026-12-29
 
+- **Verification · 2026-12-29** — PR #7 merged at `6de23cd`. Run `python3 -B scripts/research.py --mutations` and inspect [[Specification-Verification]] before the next specification change. Extend the finite model for newly exposed boundaries and recheck impacted evidence. Keep G002, G014, G003 and G004 open on their existing terms. No experiment or builder handoff approved.
 - **Delivery** — Follow [Finish every editing task](AGENTS.md#finish-every-editing-task). Local checks run on commit and push. Revisit hosted checks and main protection when public.
 - **Legal interpretation · 2026-12-29** — Run `python3 -B scripts/research.py --interpret G002` and repeat for G014. [[Legal-Interpretation]] links six country analyses to 22 issue findings. Both gaps remain open. Check the Belgian publication interval and qualified questions in [[Legal-Opinions]]. Recheck challenges after evidence changes. See the corridor audit below for separate G003 work. No selection, execution or release authorised.
 - **Stage** — research and specification. The owner approved an independent banking core with optional blockchain integration designed in from the start. France remains the EUR correspondent. No application or judge has been built.

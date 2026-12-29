@@ -6,6 +6,9 @@ The review interval is a local reminder, independent of legal effective dates. T
 
 | Source | Document and edition where recorded | Checked | Days | State | Scope or first citing note |
 |---|---|---|---|---|---|
+| S300 | [W3C SCXML Recommendation, 1 September 2015, §3](https://www.w3.org/TR/scxml/) | 2026-12-29 | 90 | verified | [[Specification-Verification]] transition vocabulary only |
+| S301 | [Hypothesis documentation, State machine testing, living edition](https://hypothesis.readthedocs.io/en/latest/stateful.html) | 2026-12-29 | 90 | verified | [[Specification-Verification]] preconditions and state invariants |
+| S302 | [PIT basic concepts, living edition](https://pitest.org/quickstart/basic_concepts/) | 2026-12-29 | 90 | verified | [[Specification-Verification]] mutation outcomes only |
 | S001 | [BIS Helvetia Phase II, January 2022, pp. 20, 24–26](https://www.bis.org/publications/project-helvetia-phase-ii-settling-tokenised-assets-wholesale-cbdc.pdf) | 2026-12-28 | 90 | imported | [[Bank-Infrastructure-Reuse]] |
 | S002 | [Swift and Chainlink results, August 2023, pp. 12–13, 20](https://www.swift.com/sites/default/files/files/results_report_swift_interoperability_experiments_final_310823.pdf) | 2026-12-28 | 90 | imported | [[Bank-Infrastructure-Reuse]] |
 | S003 | [ECB Annex II, June 2025, §3.22, pp. 70–71](https://www.ecb.europa.eu/pub/pdf/other/ecb.exploratoryworknewtechnologies202506_annex02.en.pdf) | 2026-12-28 | 90 | imported | [[Bank-Infrastructure-Reuse]] |

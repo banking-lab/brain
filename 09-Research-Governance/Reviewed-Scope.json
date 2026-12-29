@@ -1,0 +1,222 @@
+{
+  "bindings": {
+    "C": "db7b81c95b77fe96d122dffa991976e4f0215b38b6c515f8ee2d3f8f55bf153e",
+    "I": "29f646a9e10af3cfef79bea47a065c88cc0d03e8c3268b9de6f81823c7c36625",
+    "O": "1bb2238c5f565ede3d7aaca6f7d05e6a55a02bcc635eeb0a1e48eca4f493de94",
+    "X": "2f2cabb469c4541c5b07b4d44fab494038ce724ed5313a6f27d28306d9592e51"
+  },
+  "coverage": {
+    "C": {
+      "accounting": [
+        "direct",
+        "reverse",
+        "serial-in",
+        "serial-reject"
+      ],
+      "clocks": [
+        "quote"
+      ],
+      "consistency": [
+        "idempotence",
+        "valuation"
+      ],
+      "decisions": [
+        "eligibility/no,no,complete",
+        "eligibility/no,no,missing",
+        "eligibility/no,unknown,complete",
+        "eligibility/no,unknown,missing",
+        "eligibility/no,yes,complete",
+        "eligibility/no,yes,missing",
+        "eligibility/yes,no,complete",
+        "eligibility/yes,no,missing",
+        "eligibility/yes,unknown,complete",
+        "eligibility/yes,unknown,missing",
+        "eligibility/yes,yes,complete",
+        "eligibility/yes,yes,missing"
+      ],
+      "faults": [
+        "beneficiary/fx",
+        "correspondent/relay",
+        "origin/balance"
+      ],
+      "paths": [
+        "advice",
+        "direct-in",
+        "direct-out",
+        "funding",
+        "incomplete-fx",
+        "lost-advice",
+        "own-hold"
+      ],
+      "transitions": [
+        "direct",
+        "reverse",
+        "serial-in",
+        "serial-reject"
+      ]
+    },
+    "I": {
+      "accounting": [
+        "instant-late",
+        "instant-release",
+        "instant-success"
+      ],
+      "claims": [
+        "restore",
+        "usable"
+      ],
+      "clocks": [
+        "access",
+        "result"
+      ],
+      "consistency": [
+        "late-success",
+        "restoration"
+      ],
+      "decisions": [
+        "expiry/conflict,live",
+        "expiry/conflict,restored",
+        "expiry/negative,live",
+        "expiry/negative,restored",
+        "expiry/none,live",
+        "expiry/none,restored",
+        "expiry/positive,live",
+        "expiry/positive,restored"
+      ],
+      "faults": [
+        "inquiry/restart",
+        "payee/absent-credit",
+        "payer/timer"
+      ],
+      "paths": [
+        "confirm",
+        "credit",
+        "equality",
+        "instant-loss",
+        "late",
+        "query",
+        "timeout",
+        "unapplied",
+        "unrelated"
+      ],
+      "transitions": [
+        "instant-late",
+        "instant-release",
+        "instant-success"
+      ]
+    },
+    "O": {
+      "accounting": [
+        "ordinary-credit",
+        "ordinary-reject",
+        "ordinary-return"
+      ],
+      "claims": [
+        "bank-credit",
+        "original",
+        "refusal",
+        "reversal"
+      ],
+      "clocks": [
+        "clearing",
+        "credit",
+        "return"
+      ],
+      "consistency": [
+        "compensation",
+        "execution",
+        "rejection"
+      ],
+      "decisions": [
+        "recovery/credited,no",
+        "recovery/credited,yes",
+        "recovery/settled,no",
+        "recovery/settled,yes",
+        "recovery/unsettled,no",
+        "recovery/unsettled,yes"
+      ],
+      "faults": [
+        "clearing/cut",
+        "inquiry/alarm",
+        "origin/intake",
+        "payee/no-availability"
+      ],
+      "paths": [
+        "dispatch",
+        "double",
+        "ordinary-loss",
+        "reject",
+        "reject-send",
+        "remedy",
+        "return",
+        "timely",
+        "unsent",
+        "withdrawal"
+      ],
+      "transitions": [
+        "ordinary-credit",
+        "ordinary-reject",
+        "ordinary-return"
+      ]
+    },
+    "X": {
+      "accounting": [
+        "serial-out"
+      ],
+      "claims": [
+        "authority",
+        "repatriation",
+        "wire"
+      ],
+      "clocks": [
+        "cancellation",
+        "export",
+        "sale"
+      ],
+      "consistency": [
+        "access",
+        "hold"
+      ],
+      "decisions": [
+        "access/no,matched,no",
+        "access/no,matched,yes",
+        "access/no,missing,no",
+        "access/no,missing,yes",
+        "access/yes,matched,no",
+        "access/yes,matched,yes",
+        "access/yes,missing,no",
+        "access/yes,missing,yes"
+      ],
+      "faults": [
+        "agent/report",
+        "compliance/restriction",
+        "correspondent/retry",
+        "intermediary/forwarding"
+      ],
+      "paths": [
+        "corridor-loss",
+        "exact",
+        "export",
+        "freeze",
+        "import",
+        "missing-data",
+        "partial",
+        "replay",
+        "reversal",
+        "serial",
+        "service-clock"
+      ],
+      "transitions": [
+        "serial-out"
+      ]
+    }
+  },
+  "model": "fa4eb945a9e1ecedeb235a3b169c2f5b958a9c55dbeb190ef3dd0618ba2f1fe5",
+  "sources": {
+    "S051": "7fdb994f77dd2f5e0dccacd4d5830b9cc9a4319a0c7b53b0613b8ce817bd821a",
+    "S066": "a2e1c1b6d859ad55c9d959d00baee156f0597057db9a11da24d6f9ba64a8f8c8",
+    "S077": "d2f4940c364dbd535b58a90aae74a34ccb885a67510a7d8426834429446d3fe1",
+    "S160": "44d34e7b460fd7f766b5ed0a08553bca0cce2acb5e2562b09548915a983f76e0",
+    "S270": "b9478e11c0072f1028cd3b66f22778373b4139f53ad579e310586d5d7f82653d"
+  }
+}

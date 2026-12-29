@@ -4,6 +4,8 @@ Assess a named rule with its full declared dependency set. A module needs every 
 
 For scoped legal questions compare [[Legal-Opinions]] and [[Opinion-Challenges]] using [[Legal-Interpretation]]. Check the contract, alternative reading and qualified referral before relying on a research position. Required public case tags do not measure legal sufficiency or execution.
 
+For modeled scopes check [[Specification-Verification]]. The release revision also covers the shared expectations, traces, review inventory and selected bindings. A missing path can block release despite complete aggregate tags.
+
 ## Before approval
 
 An experimental comparison in [[Simulation-Review]] permits specification work within its recorded scope. It never satisfies an open gap, independent review, execution authorization or release approval.
