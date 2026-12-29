@@ -4,11 +4,21 @@ from datetime import date
 from io import StringIO
 from unittest.mock import patch
 import research
+from review import cues
 from pathlib import Path
 import tempfile
 import unittest
 
 from research import Audit, SKILLS, closure
+
+
+class DraftCueTests(unittest.TestCase):
+    def test_authority_changes_and_collection(self):
+        for word in ("revocation", "revoked", "irrevocability", "revoking"):
+            self.assertIn("consent", cues(word))
+        for word in ("set-off", "set off", "re-debit", "redebiting", "restitution"):
+            self.assertIn("recovery", cues(word))
+        self.assertNotIn("recovery", cues("debit or offset timestamp"))
 
 
 class HarnessTests(unittest.TestCase):

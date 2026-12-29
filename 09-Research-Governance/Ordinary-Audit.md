@@ -29,6 +29,8 @@ The old lexical screen missed numeric clocks, priority and several recovery term
 
 ## Validation on 29 December 2026
 
-The scoped SCT-20 check includes 69 rules. The 47 public rows in [[Ordinary-Cases]] supplement shared evidence in [[Delayed-Confirmation]]. R1 and ENT-10 passed indexed draft review. SCT-20 remains blocked by G014 and REC-02 by G002. Readiness also lacks independent specification review and owner approval. [[Independent-Challenges]] covers framing only. No simulation profile is selected for this legal access gap.
+The G014 follow-up adds channel-specific withdrawal and collection counterexamples in [[Ordinary-Cases]]. [[Ordinary-Liability]] records why the same proof of receipt cannot settle both the original duty and a collection claim.
+
+The scoped SCT-20 check includes 69 rules. The 54 public rows in [[Ordinary-Cases]] supplement shared evidence in [[Delayed-Confirmation]]. R1 and ENT-10 passed indexed draft review. SCT-20 remains blocked by G014 and REC-02 by G002. Readiness also lacks independent specification review and owner approval. [[Independent-Challenges]] covers framing only. No simulation profile is selected for this legal access gap.
 
 Checked reverse impact for S067, S077, S160, S176, SCT-03, PRF-02 and REC-03. The international advice timer stays with REC-03 and DLT-14. Ordinary overdue handling is now in SCT-07. Reassessed G002 evidence after changes to shared notes. No new paired observation. Vault links, structural checks, whitespace and 72 synthetic regression tests passed. This verifies documentation and harness behavior only.

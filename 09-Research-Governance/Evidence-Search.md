@@ -81,3 +81,14 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E120 | G014 | law | excluded | S200 | 2026-12-29 | EU | Art 48 | Future directive | Repeal of PSD2 delayed 21 months from entry into force |
 | E121 | G014 | law | context | S204 | 2026-12-29 | France | Monetary Code L133-1–2, 5, 8–10, 13–14, 21–24 and D133-2 | Consumer EUR direct | Receipt boundary, notice, proof, trace and remedy. L133-22 I has no explicit status-message timer |
 | E122 | G002 | law | context | S204 | 2026-12-29 | France | L133-10 I, L133-13 | Authorised order | Notice and deemed non-receipt on refusal. No affirmative pending usage or hold authority |
+| E123 | G014 | bank | context | S194 | 2026-12-29 | Crelan | pp. 26–27, 37–38 | BE consumer | Conditional cutoff, future withdrawal and correction of bank error |
+| E124 | G014 | bank | context | S197 | 2026-12-29 | Société Générale | pp. 21, 24–25 | FR consumer | Separate branch instructions, undue credit and unauthorised payment paths |
+| E125 | G014 | bank | context | S225 | 2026-12-29 | Société Générale | p. 5 | FR web and app | Revocation depends on communicated window in these terms |
+| E126 | G014 | bank | context | S226 | 2026-12-29 | Société Générale | Annulation | Web help | Order deadline displayed. No evidence of actual delivery or acceptance |
+| E127 | G014 | law | context | S227 | 2026-12-29 | Belgium | Arts 5.133–134, 5.254–256, 5.261, 5.263–264 | Restitution and set-off | Distinct conditions and exclusions. Check current law and account classification |
+| E128 | G014 | law | context | S228 | 2026-12-29 | France | Arts 1302-1 and 1347–1347-2 | Restitution and set-off | Translation distinguishes invocation from existence of debt. No finding on this credit |
+| E129 | G014 | bank | context | S224 | 2026-12-29 | Crelan | General rules listing | BE edition check | Lists October terms separately from previous edition. No individual acceptance evidence |
+| E130 | G014 | guidance | searched | - | 2026-12-29 | Cour de cassation | S229 indexed holding and disposition, JURITEXT000044384611 and Lyon remand search | FR beneficiary credit after unauthorised payment | Full export unavailable. Different side and remedy |
+| E131 | G014 | bank | context | S230 | 2026-12-29 | CCF | pp. 16–18 | FR retail transfer | Correct execution established later may support recovery of an undue refund. No specific B trigger or mandatory debit method |
+| E132 | G014 | bank | excluded | S231 | 2026-12-29 | ICBC Paris | VI.2.4.3 p. 35 and client definition pp. 5–6 | Professional account | Explicit reversal clause outside consumer scope |
+| E133 | G014 | law | context | S204 | 2026-12-29 | France | Civil Code 1302–1302-3 and 1347–1348-2 | Restitution and set-off | Check amount due, invocation, protections, agreement or judicial route independently of transfer proof |
