@@ -70,14 +70,17 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E247 | G015 | MA | official | unconfirmed | Ministry of Justice text of March 2026 | S350 | The official bulletin file 7485 opened but its text could not be extracted. S357 quotes the same articles |
 | E249 | G015 | BE | reproduction | unconfirmed | 2009 ruling, later rulings not searched fully | S352 in a law review | S336 on the official portal gives the later cited principle |
 | E252 | G015 | FR | reproduction | unconfirmed | 2026 ruling | S355 on a public case law site | The court site was not tried for this ruling |
-| E280 | G016 | FR | reproduction | unconfirmed | 2021 ruling, later rulings not read | S370 through a hosted reader | Court site refused access to later decisions |
+| E280 | G016 | FR | reproduction | unconfirmed | 2021 ruling, later rulings not found | S370 in full in the Juricaf copy | Court and Légifrance sites refused access |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
 | E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
 | E285 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Légifrance refused access on the pages tried |
 | E286 | G016 | BE | reproduction | unconfirmed | Updated to 2 April 2026, unofficial | S372 | Official portal not retried. It refused access for G015 |
 | E287 | G016 | BE | reproduction | unconfirmed | Updated to 2 April 2026, unofficial. Regional rules not reviewed | S373 | S376 describes the same duty in practice |
-| E288 | G016 | MA | official | unconfirmed | 2019 consolidation | S250 | S381 agrees on 60 days for closure by the bank |
-| E289 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | No later consolidation searched |
+| E288 | G016 | MA | official | unconfirmed | 2019 consolidation. A 2026 law on cheques found, complete list of later changes not confirmed | S250 | S392 and S393 checked for later changes |
+| E289 | G016 | MA | official | unconfirmed | 2021 consolidation. One search found no later change to the cited articles | S380 | No newer consolidation found |
 | E293 | G016 | EU | official | applicable | 2026-12-29 | S077 Articles 55 and 80 | - |
 | E299 | G016 | BE | reproduction | unconfirmed | Same unofficial text as S337 | S337 | Official portal not retried |
+| E300 | G016 | FR | reproduction | unconfirmed | 1978 ruling before the payment services rules | S386 in the Juricaf copy | No later confirmation searched |
+| E301 | G016 | FR | reproduction | unconfirmed | 1988 ruling | S387 in the Juricaf copy | No later confirmation searched |
+| E302 | G016 | FR | reproduction | unconfirmed | 2010 ruling | S388 in the Juricaf copy | No later confirmation found |
