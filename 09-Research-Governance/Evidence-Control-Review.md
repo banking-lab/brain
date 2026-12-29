@@ -51,15 +51,33 @@ None of the three sentences was in the original draft. Earlier corrections had a
 
 The third reviewer passed the fourth version. A fourth reviewer, new to the rules, still found that a hold placed late could erase a missed disposal deadline. Later versions fixed this and the material points, partly by removing detail. OPS-01 now leaves client answers to the rules that own them, including the shared identity sequence in [[Message-Contracts]]. Approving these rules approves none of those answers.
 
+## Life cycle reviews
+
+The fourth reviewer passed the sixth version at revision `36df8077…`. Two readers in a separate blind test then pointed to two gaps, and both were real. An alert that was delivered but never acknowledged went no further. Evidence could expire and be deleted while its case was still open.
+
+All four reviews had asked whether the sentences agree. None had asked what happens next to each object. Three new reviewers therefore first wrote down the full life of every alert, fault, attempt, record, hold, case and run, including what happens when nobody responds or a period expires. They then walked each life through the rules. They proposed no wording.
+
+| Rules | Blocking gap | Correction |
+|---|---|---|
+| OPS-03 | An unreachable first recipient stopped all escalation | The limit runs from the first attempt to send |
+| OPS-05 | An alert about late disposal was itself a hold that prevented the disposal | Work that only waits for disposal holds no evidence |
+| OPS-05 | That exemption then released the evidence needed to investigate a wrongful disposal | Such an investigation is a hold and covers the access and hold history |
+| OPS-08 | Orders stuck before a decision raised no alert until the window closed | A declared decision limit starts a fault |
+| OPS-08 | One lost attempt could close or keep open the alert for all others | A proven loss leaves the list and stays reported |
+
+Only the fourth gap was in the text that had passed. The others came from corrections made after the blind test. Patching sentences kept producing new ones, so the life of an alert became one short section with two kinds of fault. The remaining points then closed.
+
 ## Result
 
-The fourth reviewer passed the sixth version on 29 December 2026 for OPS-09 and its eight prerequisites at this readiness revision.
+Two of the three passed the corrected set. Four smaller points were then corrected, and one of the two passed that exact version on 29 December 2026 for OPS-09 and its eight prerequisites at this readiness revision. That last check read every change and relied on the same reviewer's full reading of the unchanged text.
 
 ```text
-OPS-09 36df8077dad090de8a08b1b034e3c234cd9af6b0e0c61d227dfc8f4332a397bd
+OPS-09 cb51dc360f8b968603458e8744dd1b1591916f30cb8c67b5a4b8ca8fe3fa3a88
 ```
 
-The pass covers the consistency of the rules, settings and public cases, agreement with SCT-07, SCT-18, REC-01, REC-02 and REC-08, and the regulation text. The second reviewer checked the technical sources, whose cited claims have not changed since. All reviewers were agents. The owner has not approved the set. `python3 -B scripts/research.py --ready OPS-09` prints the current revision. If it differs, this result no longer applies.
+One limit is accepted and stated. Attempts or overdue items that join an alert already acknowledged can wait up to one resolution limit before anyone is alerted again.
+
+The pass covers the consistency of the rules, settings and public cases, and agreement with SCT-07, SCT-18, REC-01, REC-02, REC-07, REC-08 and CFG-07. Earlier reviewers checked the regulation text and the technical sources. The life cycle reviewers did not, and the cited claims have not changed since. All reviewers were agents. The owner has not approved the set. `python3 -B scripts/research.py --ready OPS-09` prints the current revision. If it differs, this result no longer applies.
 
 ## Choices for the owner
 
@@ -71,7 +89,9 @@ The rules require these values to be declared and make a dependent verdict incon
 | Meeting an objective or overhead ceiling exactly | Pass | Failing is stricter but surprises readers of a stated target |
 | Alert when only unknown items reach the threshold | Lower-priority alert with prompt investigation | Paging catches more but adds noise |
 | Retention, disposal and catch-up periods, and copies | Set with the run plan after checking applicable law | GDPR, payment, accounting and national retention law were not reviewed |
-| Observation interval, heartbeat limit, independent count lag, objective and overhead values | Set per workload before the run | No examined source fixes a value for this lab |
+| Alert recipients and the limits for acknowledgement and resolution | Set before the run, with at least two recipients | Short limits add noise. Long ones delay a large fault that joins an open alert |
+| Follow-up after run close and the role that then takes over | Continue until the last disposal is due where practical | A shorter follow-up leaves later disposal to the named role |
+| Observation interval, decision limit, heartbeat limit, independent count lag, objective and overhead values | Set per workload before the run | No examined source fixes a value for this lab |
 
 ## Limits
 
