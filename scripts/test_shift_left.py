@@ -64,3 +64,13 @@ class ShiftLeftTests(TestCase):
                 path.unlink()
                 self.assertEqual(sl.lookup(root, ["R1"]), {"R1": "gone"})
                 self.assertEqual(sl.lookup(root, ["R1"], True), sl.lookup(root, ["R1"]))
+
+    def test_vault_wide_gap(self):
+        with patch("research.Audit") as audit:
+            audit.return_value.configure_mock(
+                errors=[], defs={"A": "One", "B": "Two"}, sources={}, reverse={},
+                gaps={"G999": ("*", "issue", "resolution")},
+                blocks={"A": {"G999"}, "B": {"G999"}})
+            row = sl.build(Path("."))["G999"]
+            self.assertEqual(row["impact"], ["A", "B"])
+            self.assertEqual(row["direct_flags"], {"A": ["G999"], "B": ["G999"]})

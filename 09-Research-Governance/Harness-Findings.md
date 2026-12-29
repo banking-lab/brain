@@ -15,3 +15,4 @@ Sanitized retrospective, 2026-12-29. These are failure classes from prior work. 
 ## Shift-left records
 
 - Task: Account lifecycle preflight. Counterexample: Freeze an account with a pending reservation, then reverse the order of the events. Disposition: Reusable method weakness. Evidence: Earlier draft prompts lacked a specific lifecycle question. The focused controls exercise freeze, closure and an unrelated draft. Resume: Audit actual account rules and the authority to act on outstanding obligations. No new bank policy.
+- Task: Verify impact scope. Counterexample: One wildcard gap covers two independent rules. Disposition: Indexing defect. Evidence: Independent review found empty scope. The regression checks both rules and flags. Resume: Recheck indexed and fresh output.

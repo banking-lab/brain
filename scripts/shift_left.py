@@ -64,6 +64,8 @@ def build(root):
     result = {}
     for key in audit.defs.keys() | audit.sources.keys() | audit.gaps.keys():
         seeds = research.items(audit.gaps[key][0]) if key in audit.gaps else {key}
+        if "*" in seeds:
+            seeds = set(audit.defs)
         affected = research.closure(seeds, audit.reverse) & audit.defs.keys()
         result[key] = {"impact": sorted(affected),
                        "notes": sorted({audit.defs[r] for r in affected}),
