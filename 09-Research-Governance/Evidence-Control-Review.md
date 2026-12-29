@@ -65,14 +65,14 @@ All four reviews had asked whether the sentences agree. None had asked what happ
 | OPS-08 | Orders stuck before a decision raised no alert until the window closed | A declared decision limit starts a fault |
 | OPS-08 | One lost attempt could close or keep open the alert for all others | A proven loss leaves the list and stays reported |
 
-The third and fifth gaps came from corrections in the same round. Patching sentences kept producing new ones, so the life of an alert became one short section with two kinds of fault. The remaining points then closed.
+Only the fourth gap was in the text that had passed. The others came from corrections made after the blind test. Patching sentences kept producing new ones, so the life of an alert became one short section with two kinds of fault. The remaining points then closed.
 
 ## Result
 
-Two of the three passed the corrected set. Three smaller points were then corrected, and one of the two passed that exact version on 29 December 2026 for OPS-09 and its eight prerequisites at this readiness revision. That last check read every change and relied on the same reviewer's full reading of the unchanged text.
+Two of the three passed the corrected set. Four smaller points were then corrected, and one of the two passed that exact version on 29 December 2026 for OPS-09 and its eight prerequisites at this readiness revision. That last check read every change and relied on the same reviewer's full reading of the unchanged text.
 
 ```text
-OPS-09 512a87e48d719eb71e025e6a85debcce6a30b16fcfc8b6ad4a553b0aa7d642f9
+OPS-09 cb51dc360f8b968603458e8744dd1b1591916f30cb8c67b5a4b8ca8fe3fa3a88
 ```
 
 One limit is accepted and stated. Attempts or overdue items that join an alert already acknowledged can wait up to one resolution limit before anyone is alerted again.

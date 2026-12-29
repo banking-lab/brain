@@ -2,9 +2,9 @@
 
 ## 2026-12-29 — Life cycle review of the operational evidence rules
 
-This entry records a review, not an owner decision. The attestation below is withdrawn. Two readers in a separate test pointed to an alert that nobody acknowledges and to evidence that expires while its case is open. Both gaps were real. Three new agent reviewers then followed every alert, record and case from start to finish. Two passed the corrected set. After three last points were corrected, one of those two passed the exact revision below. None proposed wording. See [[Evidence-Control-Review]].
+This entry records a review, not an owner decision. The attestation below is withdrawn. Two readers in a separate test pointed to an alert that nobody acknowledges and to evidence that expires while its case is open. Both gaps were real. Three new agent reviewers then followed every alert, record and case from start to finish. Two passed the corrected set. After four last points were corrected, one of those two passed the exact revision below. None proposed wording. See [[Evidence-Control-Review]].
 
-- Independent review passed OPS-09 512a87e48d719eb71e025e6a85debcce6a30b16fcfc8b6ad4a553b0aa7d642f9
+- Independent review passed OPS-09 cb51dc360f8b968603458e8744dd1b1591916f30cb8c67b5a4b8ca8fe3fa3a88
 
 The line covers OPS-09 and its eight prerequisites at that revision only. The owner has not approved these rules. No builder release follows.
 
