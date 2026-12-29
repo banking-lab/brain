@@ -2,6 +2,8 @@
 
 Assess a named rule with its full declared dependency set. A module needs every in-scope rule checked, plus a review of its boundaries and omitted use cases. No module automatically qualifies through an individual rule.
 
+For scoped legal questions compare [[Legal-Opinions]] and [[Opinion-Challenges]] using [[Legal-Interpretation]]. Check the contract, alternative reading and qualified referral before relying on a research position. Required public case tags do not measure legal sufficiency or execution.
+
 ## Before approval
 
 An experimental comparison in [[Simulation-Review]] permits specification work within its recorded scope. It never satisfies an open gap, independent review, execution authorization or release approval.

@@ -13,6 +13,7 @@ if __package__:
     from .discovery import Discovery
     from .investigations import Investigations
     from .legal import LegalReview
+    from .interpretation import Interpretation
 else:
     from decision_research import blank
     from expansion import Expansion
@@ -21,8 +22,10 @@ else:
     from discovery import Discovery
     from investigations import Investigations
     from legal import LegalReview
+    from interpretation import Interpretation
 
 COMMANDS = {
+    "interpret": "compare legal readings, challenge and remaining risks",
     "legal": "review national and shared authority by legal issue",
     "simulation": "assess isolation of unanswered questions for fictional comparisons",
     "expand": "check geographic coverage, new mechanisms and stopping evidence",
@@ -108,6 +111,7 @@ class Blockers:
         self.configuration = Configuration(audit)
         self.expansion = Expansion(self)
         self.simulation = Simulation(self)
+        self.interpretation = Interpretation(self)
         self.attempts = defaultdict(dict)
         for key, row in audit.table("Resolution-Attempts", "Attempt", 10).items():
             gap, target, when, status, result, fallback, refs, reopen, revision = row
@@ -335,6 +339,11 @@ class Blockers:
                 flags.append("silence cannot authorize a policy or a live experiment")
             elif kind != "policy" or route != "choice":
                 flags.append("no documented discretionary policy choice")
+        # Observed behavior can be established while legal application is reserved.
+        if kind not in {"behavior", "convention"}:
+            flags.extend(self.interpretation.tasks(gap))
+            if state == "binding":
+                flags.extend(self.legal.tasks(gap, deciding=True))
         flags.extend(self.review_flags(gap))
         return action, flags
 
@@ -382,6 +391,8 @@ class Blockers:
             for flag in flags:
                 print(" -", flag)
             return not flags
+        if command == "interpret":
+            return self.interpretation.report(gap)
         if command == "legal":
             self.legal.report(gap)
             flags = self.legal.tasks(gap, deciding=True)

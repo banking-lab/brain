@@ -222,6 +222,9 @@ The review interval is a local reminder, independent of legal effective dates. T
 | S214 | [OpenAI Agents SDK tracing, rolling](https://openai.github.io/openai-agents-python/tracing/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
 | S215 | [OpenAI Agents SDK human approval, rolling](https://openai.github.io/openai-agents-python/human_in_the_loop/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
 | S216 | [MCP tools, 25 November 2025](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S232 | [CJEU C-561/19, 6 October 2021, paras 40–49](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A62019CJ0561) | 2026-12-29 | 180 | verified | [[Legal-Interpretation]] |
+| S233 | [Basel Committee IAC20, compliance functions, rolling §§20.27–36](https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/iac/20) | 2026-12-29 | 90 | verified | [[Legal-Interpretation]] |
+| S234 | [Directive 93/13/EEC, 28 May 2022 consolidation, Arts 1, 3–6](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A01993L0013-20220528) | 2026-12-29 | 90 | verified | [[Legal-Interpretation]] |
 | S217 | [Anthropic agent evaluations, January 2026](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
 | S218 | [τ-bench v1, 17 June 2024](https://arxiv.org/abs/2406.12045) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
 | S219 | [OpenAI agent evaluation guide, rolling](https://developers.openai.com/api/docs/guides/agent-evals) | 2026-12-29 | 60 | verified | [[Observability-Research]] |

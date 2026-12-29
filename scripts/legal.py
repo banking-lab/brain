@@ -76,9 +76,9 @@ class LegalReview:
     def tasks(self, gap, *, deciding=False):
         plan = self.b.register.get(gap)
         questions = self.b.investigations.questions[gap]
-        legal = {k for k, q in questions.items() if q.kind == "legal"}
+        legal = {k for k, q in questions.items() if q.kind in {"legal", "regulation"}}
         if gap not in self.scope:
-            return ["declare legal jurisdictions and issues"] if legal or (plan and plan[0] == "legal") else []
+            return ["declare legal jurisdictions and issues"] if legal or (plan and plan[0] in {"legal", "regulation"}) else []
         audit = self.b.audit
         records = audit.decisions.records[gap]
         _, common, issues, _ = self.scope[gap]

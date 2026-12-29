@@ -33,7 +33,7 @@ class HarnessTests(unittest.TestCase):
                        "| ZZ-02 | [[Example]] | policy | - | ZZ-01 | [[Cases]] |")
         self.gov("Source-Registry", self.source)
         self.gov("Coverage-Matrix", self.matrix)
-        for name in ("Legal-Scope", "Legal-Authorities", "Legal-Findings", "Blocker-Register", "Competing-Hypotheses", "Implementation-Evidence",
+        for name in ("Legal-Opinions", "Opinion-Challenges", "Legal-Scope", "Legal-Authorities", "Legal-Findings", "Blocker-Register", "Competing-Hypotheses", "Implementation-Evidence",
                      "Experiment-Plans", "Independent-Challenges", "Resolution-Attempts",
                      "Resolution-Questions", "Counterexample-Checks", "Discovery-Review",
                      "Configuration-Review", "Market-Comparison", "Research-Expansion", "Simulation-Review"):
@@ -211,6 +211,76 @@ class HarnessTests(unittest.TestCase):
         self.attempts += (f"\n| A005 | G001 | Q001 | 2026-01-01 | limited | Checked law | "
                           f"Checked court index | E001 | New judgment | {revision} |")
         self.gov("Resolution-Attempts", self.attempts)
+
+    def opinion_fixture(self, state="reasoned", reviewer="Peer", result="challenged"):
+        self.work_fixture()
+        self.opinion = (f"| Q001/XX | G001 | timing | {state} | Analyst | Debit | Duty applies | "
+                        "Notice required | Move notice | Terms missing | Delay | Review clock |")
+        self.gov("Legal-Opinions", self.opinion)
+        digest = self.audit().blockers.interpretation.revision("G001")
+        self.gov("Opinion-Challenges",
+                 f"| V001 | G001 | {reviewer} | 2026-01-01 | {result} | {digest} | Later proof | Check times |")
+
+    def test_opinion_never_substitutes_for_legal_support(self):
+        self.opinion_fixture()
+        audit = self.audit()
+        self.assertFalse(audit.errors)
+        self.assertIn("Q001/XX reasoned — Review clock", audit.decisions.check("G001")[1])
+        with redirect_stdout(StringIO()) as output:
+            self.assertFalse(audit.blockers.report("interpret", "G001"))
+        self.assertIn("Independent research challenge: challenged", output.getvalue())
+        self.assertIn("No qualified sign-off", output.getvalue())
+        self.assertTrue(audit.readiness("ZZ-02")[1])
+
+    def test_opinion_needs_every_issue_and_a_distinct_alternative(self):
+        self.opinion_fixture()
+        for old, new in [("timing", "wrong"), ("timing", "timing timing"), ("XX", "YY"),
+                         ("Notice required", "Duty applies"), ("reasoned", "approved"),
+                         ("Terms missing", "-"), ("Duty applies", "E006 supports duty")]:
+            self.gov("Legal-Opinions", self.opinion.replace(old, new))
+            self.assertTrue(self.audit().errors, old)
+        self.gov("Legal-Opinions", "# Empty")
+        self.assertIn("Q001/XX missing interpretation", self.audit().decisions.check("G001")[1])
+
+    def test_opinion_challenge_tracks_evidence_and_opposing_reasoning(self):
+        self.opinion_fixture()
+        for note, edited, original in [
+                ("Legal-Opinions", self.opinion.replace("Notice required", "New objection"), self.opinion),
+                ("Legal-Findings", self.finding.replace("Timing open", "Disputed"), self.finding),
+                ("Resolution-Questions", self.questions.replace("delay", "delay ever"), self.questions)]:
+            self.gov(note, edited)
+            self.assertIn("missing or stale independent legal challenge",
+                          self.audit().decisions.check("G001")[1])
+            self.gov(note, original)
+
+    def test_opinion_rejects_self_review_and_open_objections(self):
+        for reviewer, result, flag in [("analyst", "challenged", "author cannot challenge own interpretation"),
+                                       ("Peer", "revise", "independent objection remains open")]:
+            self.opinion_fixture(reviewer=reviewer, result=result)
+            self.assertIn(flag, self.audit().decisions.check("G001")[1])
+
+    def test_opinion_cannot_turn_context_or_obligation_into_permission(self):
+        self.opinion_fixture("permitted-discretion")
+        self.gov("Legal-Findings", self.finding.replace("qualified", "supported"))
+        self.gov("Resolution-Questions", self.questions.replace("qualified", "supported"))
+        for layer in ("context", "binding", "discretion"):
+            self.gov("Evidence-Search", self.search.replace("scheme | discretion", "scheme | context")
+                     .replace("law | context", "law | " + layer))
+            flags = self.audit().blockers.interpretation.tasks("G001")
+            self.assertEqual(any("matching direct support" in flag for flag in flags), layer != "discretion")
+
+    def test_direct_opinion_requires_current_authority_and_review(self):
+        self.opinion_fixture("mandatory")
+        self.gov("Legal-Findings", self.finding.replace("qualified", "supported"))
+        self.gov("Resolution-Questions", self.questions.replace("qualified", "supported"))
+        self.gov("Evidence-Search", self.search.replace("scheme | discretion", "scheme | context")
+                 .replace("law | context", "law | binding"))
+        digest = self.audit().blockers.interpretation.revision("G001")
+        self.gov("Opinion-Challenges",
+                 f"| V002 | G001 | Peer | 2026-01-01 | challenged | {digest} | Delay | Check proof |")
+        with redirect_stdout(StringIO()):
+            self.assertTrue(self.audit().blockers.report("interpret", "G001"))
+            self.assertFalse(self.audit(31).blockers.report("interpret", "G001"))
 
     def test_legal_scope_requires_each_question_issue_and_jurisdiction(self):
         self.work_fixture()
@@ -816,8 +886,20 @@ class HarnessTests(unittest.TestCase):
         self.gov("Evidence-Search", self.search.replace("law | context", "law | binding")
                  .replace("discretion", "context"))
         self.register("regulation", "binding")
+        self.assertIn("declare legal jurisdictions and issues", self.audit().blockers.work("G001")[0])
+        self.questions_fixture()
+        self.gov("Resolution-Questions", self.questions.splitlines()[0].replace(
+            "legal | qualified", "regulation | supported"))
+        self.gov("Counterexample-Checks", "")
+        self.gov("Legal-Findings", self.finding.replace("qualified", "supported"))
+        self.gov("Legal-Opinions", "| Q001/XX | G001 | timing | mandatory | Analyst | Debit | "
+                 "E001 requires correction | Wait for notice | Delay | Terms | Delay risk | New law |")
         for name in ("Experiment-Plans", "Implementation-Evidence", "Competing-Hypotheses"):
             self.gov(name, "")
+        self.assertIn("missing or stale independent legal challenge", self.assess("requirement"))
+        digest = self.audit().blockers.interpretation.revision("G001")
+        self.gov("Opinion-Challenges",
+                 f"| V001 | G001 | Peer | 2026-01-01 | challenged | {digest} | Delay | Check proof |")
         self.assertFalse(self.assess("requirement"))
         self.challenge()
         self.assertFalse(self.audit().blockers.resolution("G001")[1])
