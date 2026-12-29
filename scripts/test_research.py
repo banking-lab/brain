@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from decision_research import same_name
 from research import Audit, SKILLS, closure
 
 
@@ -314,10 +315,21 @@ class HarnessTests(unittest.TestCase):
             self.gov(note, original)
 
     def test_opinion_rejects_self_review_and_open_objections(self):
-        for reviewer, result, flag in [("analyst", "challenged", "author cannot challenge own interpretation"),
+        own = "author cannot challenge own interpretation"
+        for reviewer, result, flag in [("analyst", "challenged", own), ("Analyst.", "challenged", own),
+                                       ("Independent analyst (agent)", "challenged", own),
                                        ("Peer", "revise", "independent objection remains open")]:
             self.opinion_fixture(reviewer=reviewer, result=result)
             self.assertIn(flag, self.audit().decisions.check("G001")[1])
+        # Writing one of several opinions is enough.
+        self.opinion_fixture(reviewer="Analyst")
+        self.gov("Legal-Scope", "| G001 | XX YY | - | Q001/timing | 2026-01-01 |")
+        self.gov("Legal-Opinions", self.opinion + "\n"
+                 + self.opinion.replace("Q001/XX", "Q001/YY").replace("Analyst", "Other"))
+        digest = self.audit().blockers.interpretation.revision("G001")
+        self.gov("Opinion-Challenges",
+                 f"| V001 | G001 | Analyst | 2026-01-01 | challenged | {digest} | Later proof | Check times |")
+        self.assertIn(own, self.audit().blockers.interpretation.tasks("G001"))
 
     def test_opinion_cannot_turn_context_or_obligation_into_permission(self):
         self.opinion_fixture("permitted-discretion")
@@ -716,6 +728,15 @@ class HarnessTests(unittest.TestCase):
         self.gov("Market-Comparison", self.market)
         self.gov("Evidence-Search", self.search.replace("bank | context", "bank | option:K001"))
         self.assertTrue(self.audit().errors)
+
+    def test_names_are_compared_by_words(self):
+        for author, reviewer in (("Codex", "codex."), ("Codex", "Codex (agent)"), ("Jane Smith", "Smith, Jane"),
+                                 ("Claude research agent", "Claude"), ("Codex", "Ｃodex"), ("Codex", "_Codex_"),
+                                 ("Codex", "..."), ("José", "Jose\u0301")):
+            self.assertTrue(same_name(author, reviewer), (author, reviewer))
+        for author, reviewer in (("Codex", "Independent refresh reviewer"), ("Claude", "Second attachment reviewer"),
+                                 ("Ann", "Joanna"), ("Jane Smith", "Jane Doe")):
+            self.assertFalse(same_name(author, reviewer), (author, reviewer))
 
     def test_market_change_invalidates_review_and_attempts(self):
         self.work_fixture()

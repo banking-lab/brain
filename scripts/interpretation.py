@@ -6,9 +6,9 @@ import json
 import re
 
 if __package__:
-    from .decision_research import blank
+    from .decision_research import blank, same_name
 else:
-    from decision_research import blank
+    from decision_research import blank, same_name
 
 Opinion = namedtuple("Opinion", "issues state author facts reasoning rival test contract risk referral")
 Challenge = namedtuple("Challenge", "reviewer checked result revision objection response")
@@ -91,7 +91,7 @@ class Interpretation:
         review = self.challenges[gap].get(self.revision(gap))
         if not review:
             tasks.append("missing or stale independent legal challenge")
-        elif review.reviewer.casefold() in {o.author.casefold() for o in self.rows[gap].values()}:
+        elif any(same_name(o.author, review.reviewer) for o in self.rows[gap].values()):
             tasks.append("author cannot challenge own interpretation")
         elif review.result == "revise":
             tasks.append("independent objection remains open")

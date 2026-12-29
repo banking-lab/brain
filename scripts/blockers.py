@@ -6,7 +6,7 @@ import json
 import re
 
 if __package__:
-    from .decision_research import blank
+    from .decision_research import blank, same_name
     from .expansion import Expansion
     from .simulation import Simulation
     from .configuration import Configuration
@@ -15,7 +15,7 @@ if __package__:
     from .legal import LegalReview
     from .interpretation import Interpretation
 else:
-    from decision_research import blank
+    from decision_research import blank, same_name
     from expansion import Expansion
     from simulation import Simulation
     from configuration import Configuration
@@ -352,7 +352,7 @@ class Blockers:
         review = self.reviews.get(gap)
         if not review or review[2] != "passed":
             flags.append("independent challenge outstanding")
-        elif review[0].strip().casefold() == self.register[gap][-1].strip().casefold():
+        elif same_name(self.register[gap][-1], review[0]):
             flags.append("author cannot independently challenge their own work")
         elif any(row[0] > review[1] for row in self.attempts[gap].values()):
             flags.append("challenge predates resolution attempt")

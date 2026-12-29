@@ -56,8 +56,9 @@ def documents(root):
 
 def next_ids(root, prefixes):
     """Count every number named anywhere, so a closed or archived ID is not offered again."""
-    # A range such as A424–40 also uses its last number.
-    pattern = re.compile(r"\b(" + "|".join(map(re.escape, prefixes)) + r")(-?)([0-9]+)(?:–([0-9]+))?\b")
+    # A range such as A424–40 or A424 to 40 also uses its last number.
+    pattern = re.compile(r"\b(" + "|".join(map(re.escape, prefixes)) + r")(-?)([0-9]+)"
+                         r"(?:(?:[ \t]?[-–—][ \t]?|[ \t]to[ \t])([0-9]+))?\b")
     blobs = {line.split()[2] for commit in {"HEAD", *branches(root)}
              for line in git(root, "ls-tree", "-r", "-z", commit).split("\0") if line.endswith((".md", ".json"))}
     texts = [p.read_text(encoding="utf-8") for p in documents(root)]
@@ -77,7 +78,9 @@ def next_ids(root, prefixes):
     for text in texts:
         for prefix, dash, digits, last in pattern.findall(research.URL.sub("]", text)):
             if (dash, len(digits)) in forms[prefix]:
-                number = max(int(digits), int(digits[:-len(last)] + last) if last else 0)
+                # A998–1002 gains a digit. A100–2026 is an ID beside a year.
+                end = int(digits[:-len(last)] + last) if last else 0
+                number = max(int(digits), end if len(last) <= len(digits) or end - int(digits) < 100 else 0)
                 top[prefix] = max(top.get(prefix, (0, "", 0)), (number, dash, len(digits)))
     missing = set(prefixes) - top.keys()
     if missing:
