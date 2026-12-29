@@ -202,6 +202,8 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E539 | G017 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 unofficial reproduction | S204 official archive holds the same articles, checked under E133 |
 | E555 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 unofficial reproduction | Légifrance refused automated access |
 | E556 | G017 | MA | official | unconfirmed | Consolidated 18 March 2021, later amendments not reviewed | Copy saved earlier on this date from the ministry's portal, which refused a later connection | WIPO Lex link returned a web page and not the text |
+| E557 | G016 | FR | reproduction | historical | Ruling of 2011 on its own facts | S480 Juricaf copy | Official site not opened. S347 cites the same article for bank accounts |
+| E559 | G016 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 | Unofficial copy of Article 882 |
 | E542 | G017 | FR | reproduction | historical | Ruling on its own facts | S476 Juricaf copy | Official site not opened |
 | E543 | G017 | FR | reproduction | historical | Ruling on its own facts | S477 Juricaf copy | Official site not opened |
 | E544 | G017 | FR | reproduction | historical | Ruling on its own facts | S478 Juricaf copy | Official site not opened |
