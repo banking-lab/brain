@@ -5,6 +5,7 @@ After documentary convergence, run `python3 -B scripts/research.py --simulation 
 | Gap | Setting | Disposition | Rule | Plan | Variants | Protected settings | Boundary or reason to defer | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|---|---|---|---|
 | G002 | K001 | EXPERIMENTAL_CONFIGURABLE | LIM-01 | X001 | RETAIN=H001 RELEASE=H002 | K004 K005 K006 | Isolate the pending daily amount in fictional payer profiles. Compare both variants within each scope. | Live use, fallback selection, re-reserving cash, automatic collection or a compliance verdict | Missing payer version, identity, bucket, bank result timing or journal history |
+| G007 | K019 | DEFER | - | - | - | - | A fictional winner cannot establish a deployed capability. Compare immutable witnesses only | No unsafe mode or operational fallback | No versioned independent observation |
 
 ## Decision rights and simulation
 

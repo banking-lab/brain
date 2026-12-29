@@ -6,14 +6,17 @@ import json
 import re
 
 if __package__:
+    from . import history_checks
     from .review import case_rows
 else:
+    import history_checks
     from review import case_rows
 
 
-ROOTS = {"REC-02": "I", "SCT-20": "O", "COR-06": "C", "MAD-10": "X"}
-LABEL = {"I": "Instant", "O": "Ordinary", "C": "Correspondent", "X": "Expanded corridor"}
-WIDTH = {"Path": 6, "Sequence": 4, "Role": 3, "Gate": 4, "Branch": 4, "Oracle": 2,
+ROOTS = {"DLT-13": "D", "DLT-08": "D", "DLT-10": "D", "REC-02": "I", "SCT-20": "O", "COR-06": "C", "MAD-10": "X"}
+LABEL = {"D": "Dispatch", "I": "Instant", "O": "Ordinary", "C": "Correspondent", "X": "Expanded corridor"}
+WIDTH = {"Race": 5, "Orders": 2, "Boundary": 7, "Witness": 4, "Causal": 6,
+         "Path": 6, "Sequence": 4, "Role": 3, "Gate": 4, "Branch": 4, "Oracle": 2,
          "Clock": 9, "Claim": 5, "Link": 6, "Fault": 8, "Trace": 6, "Entry": 8, "Probe": 9}
 MODEL = "Verification-Model"
 TRACES = "Public-Traces"
@@ -36,13 +39,15 @@ def tables(notes):
             key = cells[0]
             if kind is None:
                 kind = key
-                public = {"Checks", "Probe", "Entry", "Trace"}
+                public = {"Checks", "Probe", "Entry", "Trace", "Orders", "Witness"}
                 if kind not in WIDTH.keys() | {"Checks"} or (kind in public) != (note == TRACES):
                     raise ValueError(f"{note}:{n} unexpected table {kind}")
                 continue
             if kind == "Checks" or re.fullmatch("-+", key):
                 continue
-            if len(cells) != WIDTH[kind] or not all(cells) or key in result[kind]:
+            width = len(cells)
+            valid = width == WIDTH[kind] or (kind == "Race" and width == 6)
+            if not valid or not all(cells) or key in result[kind]:
                 raise ValueError(f"{note}:{n} malformed or duplicate {kind} {key}")
             result[kind][key] = cells[1:]
     return result
@@ -265,6 +270,7 @@ class Verification:
                   and all(fragment in field for fragment, field in
                           zip((signal, forbidden, missing), row[3:])))
             self.record(group, "faults", boundary + "/" + key, [] if ok else ["boundary"])
+        history_checks.assess(self)
         for group in sorted(self.active):
             ids = {r for g, r, *_ in d["Path"].values() if g == group}
             ids.update(r for g, r, *_ in d["Clock"].values() if g == group)

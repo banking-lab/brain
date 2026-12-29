@@ -69,6 +69,10 @@ def draft_questions(path):
         if line.startswith(("#", "Draft for owner review")):
             continue
         flags = cues(line)
+        if re.search(r"dispatch|withdraw|cancel|revok|expir|outbox|replay|retry", line, re.I):
+            print("Race review: swap durable decisions and insert a crash at every cut. "
+                  "Test stale workers, lost replies, changed identity, missing capabilities "
+                  "and repeated recovery. Which proof excludes a competing effect?")
         # Capacity at reservation and at booking can refer to the same funds.
         if re.search(r"\b(?:available (?:[A-Z]{3} |customer )?(?:below|balance|funds|amount)|"
                      r"(?:existing|outstanding|matching|intact) hold)\b", line, re.I):

@@ -53,3 +53,5 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M049 | G004 | K016 | E187 | SG retail | different | unclear | silent | Branch receipt without a decision on MA loss allocation |
 | M050 | G004 | K016 | E200 | HSBC UK online | different | unclear | silent | Then-current rate without a decision on MA loss allocation |
 | M051 | G004 | K016 | E201 | Lloyds UK Mayfair | different | unclear | silent | Standard rate without a decision on MA loss allocation |
+| M052 | G007 | K019 | E210 | BE Crelan retail | different | unclear | silent | Deferred execution and receipt terms omit a paused sender |
+| M053 | G007 | K019 | E211 | FR SG retail | different | unclear | silent | Channel timing cannot prove atomic cancellation |

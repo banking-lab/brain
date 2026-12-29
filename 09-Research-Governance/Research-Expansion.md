@@ -54,3 +54,13 @@ Use [[Blocker-Resolution]] for the procedure. This is a dated search record, sep
 | P049 | G004 | history | Edition check | E170 E186 E187 | 2026-12-29 | Check earlier IGOC, Crelan and SG in corridor notes | Transition rights and customer class matter | checked |
 | P050 | G004 | authority | Issuer search | E170 E171 E173 E174 E175 E178 | 2026-12-29 | Office and Adala transfer cancellation, receipt and sanctions, European one-leg scope | No matched adjudication identified in these searches | checked |
 | P051 | G004 | stop | Current boundary | E170 E171 E182 | 2026-12-29 | Reconcile actual receipt, restrictions and reversal authority | Reopen on applicable corporate terms, confirmed amendments, regulator treatment or linked execution proof | checked |
+| P052 | G007 | domestic | BE origin | E210 | 2026-12-29 | Crelan execution and receipt conditions | No physical worker evidence | checked |
+| P053 | G007 | peers | FR intermediary | E211 | 2026-12-29 | Compare SG channel conditions | No equivalent origin crash scope | checked |
+| P054 | G007 | language | fr | E203 E210 | 2026-12-29 | virement / révocation / débit | Actual customer account event matters | checked |
+| P055 | G007 | language | ar | E204 | 2026-12-29 | التحويل / الرجوع / المادة 521 | Distinguish debit from a hold | checked |
+| P056 | G007 | language | en | E215 E217 | 2026-12-29 | dispatch / cancellation / transactional outbox | Two local writes and a later sender | checked |
+| P057 | G007 | footprint | Scope BE MA via FR | E206 E207 | 2026-12-29 | Check both serial directions | No single SEPA scheme perimeter | bounded |
+| P058 | G007 | mechanism | D052 D053 D054 D055 D056 D057 D058 D059 K019 | E212 E213 E214 E217 E218 | 2026-12-29 | Compare schedule, reservation, relay and switch | No single candidate proof | checked |
+| P059 | G007 | history | 2019 and 2026 | E203 E204 | 2026-12-29 | Compare Commerce Code texts | Preserve exact debit order | checked |
+| P060 | G007 | authority | MA and EU | E203 E204 E205 E206 | 2026-12-29 | Check receipt scope and recovery analogies | No technical proof from legal rights | checked |
+| P061 | G007 | stop | Candidate boundary | E214 E215 E216 E217 | 2026-12-29 | Check versioned tests and gateway access | Reopen on candidate build, eligible fault control or reproduced violation | checked |

@@ -77,7 +77,9 @@ class Simulation:
             return ["assess isolation in Simulation-Review or document why to defer"]
         settings = self.b.configuration.settings[gap]
         setting = settings[row.setting]
-        if setting.role != "primary" or setting.kind != "unresolved":
+        # A technical capability can remain unproved. Never make it selectable.
+        deferred_capability = row.disposition == "DEFER" and setting.kind == "implementation"
+        if setting.role != "primary" or (setting.kind != "unresolved" and not deferred_capability):
             return ["only the unresolved primary setting can be isolated"]
         if row.disposition == "DEFER":
             return [] if all(x == "-" for x in row[2:6]) else ["remove variants from deferred assessment"]

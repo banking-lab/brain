@@ -77,6 +77,39 @@ def edits(v, groups):
                line + "\n" + line.replace("| " + key + " |", "| duplicate |", 1))
         yield (g, "decisions", target, "outcome", MODEL, line,
                line.removesuffix(result + " |") + other + " |")
+    for kind, target, reason in (("Race", "histories", "omission"),
+                                  ("Boundary", "contracts", "recovery"),
+                                  ("Causal", "causality", "knowledge")):
+        for key, (path, *fields) in d[kind].items():
+            g = d["Path"][path][0]
+            if g not in groups:
+                continue
+            note = MODEL if kind == "Causal" else TRACES
+            line = row(note, key)
+            if kind == "Race":
+                for token in d["Orders"][key][0].split():
+                    name = key + "/" + token.split("=")[0]
+                    yield g, target, name, reason, note, line, line.replace(token, "")
+                    wrong = token[:-1] + ("B" if token[-1] == "A" else "A")
+                    yield g, target, name, "race", note, line, line.replace(token, wrong)
+            elif kind == "Causal":
+                yield g, target, key, reason, note, line, line.replace(fields[-1], "unsupported")
+            else:
+                effects, attempts, graph = d["Witness"][key]
+                yield g, target, key, reason, note, line, line.replace(graph, "start>start")
+                yield g, target, key, "effects", note, line, line.replace(effects, effects + " release")
+                contract = row(MODEL, key)
+                yield (g, target, key, "contract", MODEL, contract,
+                       contract.replace("| " + fields[1] + " |", "| absent |", 1))
+                if attempts != "-":
+                    yield (g, target, key, "attempt-count", note, line,
+                           line.replace("| " + attempts + " |", "| - |"))
+                    yield g, target, key, "identity", note, line, line.replace("/v1/", "/v2/", 1)
+                if fields[-1] != "-":
+                    yield (g, target, key, "posting-reference", note, line,
+                           line.replace("/" + fields[-1], "/unrelated"))
+                if fields[0] == "suppress":
+                    yield g, target, key, "exclusion", note, line, line.replace("| - |", "| stale/P/v1/- |")
 
 
 def run(v, groups):

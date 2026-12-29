@@ -1,9 +1,10 @@
 {
   "bindings": {
     "C": "db7b81c95b77fe96d122dffa991976e4f0215b38b6c515f8ee2d3f8f55bf153e",
-    "I": "29f646a9e10af3cfef79bea47a065c88cc0d03e8c3268b9de6f81823c7c36625",
-    "O": "1bb2238c5f565ede3d7aaca6f7d05e6a55a02bcc635eeb0a1e48eca4f493de94",
-    "X": "2f2cabb469c4541c5b07b4d44fab494038ce724ed5313a6f27d28306d9592e51"
+    "D": "bd22848647edcadb52d0dde618139472cdc84ad1e174ff8bc2a7904a9655afc5",
+    "I": "b7c8258c79633e99d1b02aedf0f63684cd86322ce0748da91df706724896c81a",
+    "O": "5f3a78afc123651faadbb5f05997072322c603a442b794ee50336e04a1af1088",
+    "X": "84a2e4ae9ca30b93351df7b5e4456458bc4a7a3605c6b0d79f90faa25b7475a0"
   },
   "coverage": {
     "C": {
@@ -13,12 +14,18 @@
         "serial-in",
         "serial-reject"
       ],
+      "causality": [
+        "direct-order"
+      ],
       "clocks": [
         "quote"
       ],
       "consistency": [
         "idempotence",
         "valuation"
+      ],
+      "contracts": [
+        "absent-advice"
       ],
       "decisions": [
         "eligibility/no,no,complete",
@@ -55,11 +62,86 @@
         "serial-reject"
       ]
     },
+    "D": {
+      "causality": [
+        "expiry-equal",
+        "lost-decision",
+        "stale-send"
+      ],
+      "clocks": [
+        "preparation"
+      ],
+      "consistency": [
+        "advice-proof",
+        "authority-stop",
+        "recovery-clock",
+        "worker"
+      ],
+      "contracts": [
+        "disputed",
+        "lost-reply",
+        "stopped",
+        "won"
+      ],
+      "faults": [
+        "agent/denied",
+        "gateway/stale",
+        "operator/recovery-owner",
+        "receiver/ambiguous"
+      ],
+      "histories": [
+        "exclusive/ABCR",
+        "exclusive/ABRC",
+        "exclusive/ACBR",
+        "exclusive/ACRB",
+        "exclusive/ARBC",
+        "exclusive/ARCB",
+        "exclusive/BACR",
+        "exclusive/BARC",
+        "exclusive/BCAR",
+        "exclusive/BCRA",
+        "exclusive/BRAC",
+        "exclusive/BRCA",
+        "exclusive/CABR",
+        "exclusive/CARB",
+        "exclusive/CBAR",
+        "exclusive/CBRA",
+        "exclusive/CRAB",
+        "exclusive/CRBA",
+        "exclusive/RABC",
+        "exclusive/RACB",
+        "exclusive/RBAC",
+        "exclusive/RBCA",
+        "exclusive/RCAB",
+        "exclusive/RCBA"
+      ],
+      "paths": [
+        "alarm-owner",
+        "blind",
+        "copy",
+        "election",
+        "expired-quote",
+        "funded-stop",
+        "guard",
+        "handoff",
+        "late-authority",
+        "original-reference",
+        "repeat",
+        "strict",
+        "version"
+      ],
+      "races": [
+        "exclusive"
+      ]
+    },
     "I": {
       "accounting": [
         "instant-late",
         "instant-release",
         "instant-success"
+      ],
+      "causality": [
+        "both-safe"
       ],
       "claims": [
         "restore",
@@ -72,6 +154,9 @@
       "consistency": [
         "late-success",
         "restoration"
+      ],
+      "contracts": [
+        "restored-retry"
       ],
       "decisions": [
         "expiry/conflict,live",
@@ -88,16 +173,29 @@
         "payee/absent-credit",
         "payer/timer"
       ],
+      "histories": [
+        "first-proof/ABR",
+        "first-proof/ARB",
+        "first-proof/BAR",
+        "first-proof/BRA",
+        "first-proof/RAB",
+        "first-proof/RBA"
+      ],
       "paths": [
         "confirm",
         "credit",
         "equality",
         "instant-loss",
         "late",
+        "notice-replay",
         "query",
+        "service-replay",
         "timeout",
         "unapplied",
         "unrelated"
+      ],
+      "races": [
+        "first-proof"
       ],
       "transitions": [
         "instant-late",
@@ -110,6 +208,11 @@
         "ordinary-credit",
         "ordinary-reject",
         "ordinary-return"
+      ],
+      "causality": [
+        "cycle",
+        "intake-first",
+        "unordered"
       ],
       "claims": [
         "bank-credit",
@@ -127,6 +230,10 @@
         "execution",
         "rejection"
       ],
+      "contracts": [
+        "before-delivery",
+        "withdrawal-review"
+      ],
       "decisions": [
         "recovery/credited,no",
         "recovery/credited,yes",
@@ -141,17 +248,39 @@
         "origin/intake",
         "payee/no-availability"
       ],
+      "histories": [
+        "recall-order/ABR",
+        "recall-order/ARB",
+        "recall-order/BAR",
+        "recall-order/BRA",
+        "recall-order/RAB",
+        "recall-order/RBA",
+        "request-first/ABR",
+        "request-first/ARB",
+        "request-first/BAR",
+        "request-first/BRA",
+        "request-first/RAB",
+        "request-first/RBA"
+      ],
       "paths": [
+        "competing",
         "dispatch",
         "double",
+        "opposed",
         "ordinary-loss",
+        "recall-race",
         "reject",
         "reject-send",
         "remedy",
         "return",
+        "sealed-payable",
         "timely",
         "unsent",
         "withdrawal"
+      ],
+      "races": [
+        "recall-order",
+        "request-first"
       ],
       "transitions": [
         "ordinary-credit",
@@ -177,6 +306,9 @@
         "access",
         "hold"
       ],
+      "contracts": [
+        "repair-only"
+      ],
       "decisions": [
         "access/no,matched,no",
         "access/no,matched,yes",
@@ -193,25 +325,40 @@
         "correspondent/retry",
         "intermediary/forwarding"
       ],
+      "histories": [
+        "debit-boundary/ABR",
+        "debit-boundary/ARB",
+        "debit-boundary/BAR",
+        "debit-boundary/BRA",
+        "debit-boundary/RAB",
+        "debit-boundary/RBA"
+      ],
       "paths": [
         "corridor-loss",
+        "debit-order",
         "exact",
         "export",
         "freeze",
         "import",
+        "later-price",
         "missing-data",
         "partial",
+        "repair-advice",
         "replay",
         "reversal",
         "serial",
-        "service-clock"
+        "service-clock",
+        "statement"
+      ],
+      "races": [
+        "debit-boundary"
       ],
       "transitions": [
         "serial-out"
       ]
     }
   },
-  "model": "fa4eb945a9e1ecedeb235a3b169c2f5b958a9c55dbeb190ef3dd0618ba2f1fe5",
+  "model": "aa80d6d76a0e3ded61f2660749b8c655ae49229f7e0e80e456c1fd2a0e62575d",
   "sources": {
     "S051": "7fdb994f77dd2f5e0dccacd4d5830b9cc9a4319a0c7b53b0613b8ce817bd821a",
     "S066": "a2e1c1b6d859ad55c9d959d00baee156f0597057db9a11da24d6f9ba64a8f8c8",

@@ -52,3 +52,14 @@ The internal passage is a search anchor. E IDs identify external constraints or 
 | D048 | G004 | mechanism | authority | Moroccan-Exchange-Controls | independent authority | E171 | Does cancellation permit collection? | Preserve separate decision | assessed |
 | D049 | G004 | reframe | timing | Corridor-Cases | Friday FR credit | E170 | Shift advice without changing Friday receipt | Access and investigation clocks can diverge | assessed |
 | D050 | G004 | reframe | pricing | Corridor-Cases | MAD 10 difference | E194 | Change only the FX price on return | Matched principal still leaves a difference | assessed |
+| D051 | G007 | internal | control | Ledger-Coordination | durable order sequence | E217 | Can a queue decide? | Require the protected origin record | assessed |
+| D052 | G007 | mechanism | reservation | Ledger-Coordination | Hold the full customer debit | E218 | Is release local proof of suppression? | Exclude every egress first | assessed |
+| D053 | G007 | mechanism | identity | Bank-Adapter-Contract | durable deduplication | E217 | Is each delivery new? | Freeze operation and terms | assessed |
+| D054 | G007 | mechanism | sequencing | Ledger-Coordination | Origin serializes | E214 | Can deletion win against an old worker? | Fence copied work | assessed |
+| D055 | G007 | mechanism | limits | Ledger-Coordination | funding limits | E206 | Approval reserves FR funds? | Recheck liquidity on actual booking | assessed |
+| D056 | G007 | mechanism | investigation | Ledger-Coordination | immediate inquiry | E208 | Does silence permit resend? | Trace original | assessed |
+| D057 | G007 | mechanism | settlement | Ledger-Coordination | actual liquidity | E206 | Does readiness fund payment? | Require FR booking | assessed |
+| D058 | G007 | mechanism | reconciliation | Ledger-Coordination | FR journal | E206 | Can local recovery erase funding? | Reconcile bank books separately | assessed |
+| D059 | G007 | mechanism | authority | Ledger-Coordination | fresh authorization | E203 E204 | Does a changed order reuse authority? | Obtain new authority | assessed |
+| D060 | G007 | reframe | worker | Ledger-Trials | copied payload | E217 | What if a lease ends while the worker sleeps? | Reject stale generation even for first delivery | assessed |
+| D061 | G007 | reframe | withdrawal | Ledger-Trials | payer debit | E203 E204 | Can a later withdrawal matter after technical dispatch? | Preserve timely intake and independent exposure | assessed |

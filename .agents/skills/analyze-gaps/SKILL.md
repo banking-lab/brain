@@ -18,3 +18,5 @@ Report the evidence checked and any limits. For edits follow the vault checks an
 Before indexing, draw the posting sequence from the governing procedure. At each boundary record the deciding actor, send time, receipt time, booked balance, availability and outstanding duty. Move one event across the clock, replay after a compensating entry and test two failures together. Trace operative prose to a numbered rule and its public evidence even where no cue fires. See [[Draft-Review]].
 
 Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.
+
+Use [history review](../../../09-Research-Governance/History-Review.md) to pair each protected effect with competing decisions and find an omitted scenario even when tags pass. Treat unselected interaction matches as leads and document the boundary.

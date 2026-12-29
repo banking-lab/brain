@@ -355,6 +355,8 @@ def main(argv=None):
     for flag in ("invariants", "mutations"):
         mode.add_argument("--" + flag, nargs="?", const="*", metavar="RULE",
                           help="check public " + flag + " globally or at a modeled end-to-end rule")
+    mode.add_argument("--interactions", metavar="RULE",
+                      help="find public triggers with interacting events outside the named sample")
     mode.add_argument("--details", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -371,6 +373,17 @@ def main(argv=None):
     print(f"{args.as_of} | {len(audit.defs)} rules | {len(audit.sources)} sources | "
           f"{len(audit.gaps)} open gaps | structural checks passed")
     verification = audit.verification
+    if args.interactions:
+        if args.interactions not in audit.defs:
+            parser.error("unknown rule")
+        if not verification:
+            return 2
+        scope = closure([args.interactions], audit.dependencies)
+        leads = list(spec_checks.history_checks.unmodeled(verification, scope))
+        print(f"{len(leads)} possible interactions outside the selected paths. Inspect manually.")
+        for lead in leads:
+            print(lead)
+        return 0
     selected = args.invariants or args.mutations
     if selected is not None:
         if selected != "*" and selected not in audit.defs:
@@ -411,7 +424,9 @@ def main(argv=None):
             print(check, ", ".join(locations) if locations else "MISSING — " + CONTROLS[check])
         print("Scoped examples only. Inspect coverage and evidence independently.")
         missing = verification and any(
-            any(verification.results[g]["faults"].values()) or verification.results[g].get("inventory")
+            any(verification.results[g]["faults"].values())
+            or any(verification.results[g]["contracts"].values())
+            or verification.results[g].get("inventory")
             for g in groups)
         return 0 if all(cases.values()) and not missing else 2
     if args.review is not None:

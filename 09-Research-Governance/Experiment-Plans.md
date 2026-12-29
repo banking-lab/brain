@@ -3,6 +3,7 @@
 | Experiment | Gap | Hypotheses | Study | Setup | Steps | Observe | Forbidden | Inconclusive if | State | Run date | Evidence note |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | X001 | G002 | H001 H002 H003 H004 | I003 | Reset the fictional snapshot below per branch. Use the independent cash and limit controls in [[Sepa-Instant-Country-Review]] for attribution | Delay the original outcome and probe each time boundary below | Capture separate balance, consumed usage, exposure, admission reason and journals | No duplicate, new debit on late success, implicit authorization or contact with live banks | Cannot reproduce timeout, isolate the reason or inspect every relevant history | planned | - | - |
+| X002 | G007 | H015 H016 | I027 | Reset both €100 directions and fix build and adapter per [[Ledger-Trials]] | Pause sender, commit stop, restart stale worker, lose reply. Repeat inverse and equality cuts | Join origin and FR histories, egress attempts and release counts | Stale send or new order on timeout | No independent receiver or fault proof | planned | - | - |
 
 ## Shared protocol for X001
 
