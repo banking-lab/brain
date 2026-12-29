@@ -10,10 +10,12 @@ import sys
 if __package__:
     from .blockers import Blockers, COMMANDS
     from .decision_research import DecisionResearch
+    from .dimensions import Dimensions
     from .review import CONTROLS, QUESTIONS, case_rows, cues, draft_questions, incomplete
 else:
     from blockers import Blockers, COMMANDS
     from decision_research import DecisionResearch
+    from dimensions import Dimensions
     from review import CONTROLS, QUESTIONS, case_rows, cues, draft_questions, incomplete
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +79,7 @@ class Audit:
         self.check_cases()
         self.decisions = DecisionResearch(self)
         self.blockers = Blockers(self)
+        self.dimensions = Dimensions(self)
 
     def inventory(self):
         references = defaultdict(set)
@@ -325,6 +328,7 @@ def main(argv=None):
         mode.add_argument("--" + command, metavar="GAP", help=help_text)
     mode.add_argument("--decision", metavar="GAP",
                       help="check research before recommending a policy or escalating an open question")
+    mode.add_argument("--status", metavar="RULE", help="separate specification, simulation and legal status")
     mode.add_argument("--impact", metavar="ID")
     mode.add_argument("--controls", metavar="RULE",
                       help="locate operational cases within one rule and its prerequisites")
@@ -356,6 +360,10 @@ def main(argv=None):
         if args.decision not in audit.gaps:
             parser.error("unknown open gap")
         return 0 if audit.decisions.report(args.decision) else 2
+    if args.status is not None:
+        if args.status not in audit.defs:
+            parser.error("unknown rule")
+        return 0 if audit.dimensions.report(args.status, closure([args.status], audit.dependencies)) else 2
     if args.controls is not None:
         if args.controls not in audit.defs:
             parser.error("unknown rule")
