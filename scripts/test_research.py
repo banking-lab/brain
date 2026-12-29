@@ -794,6 +794,16 @@ class HarnessTests(unittest.TestCase):
             self.write("05-Specifications/Cases.md", self.cases + invalid)
             self.assertTrue(self.audit().errors)
 
+    def test_review_surfaces_unnumbered_operator_table_outside_owners(self):
+        self.write("05-Specifications/Example.md",
+                   "| ZZ-01 | Overdue | Check result |\n| ZZ-02 | Other | Effect |")
+        self.write("05-Specifications/Checklist.md",
+                   "| Rejection before settlement | Release a hold | No movement |")
+        output = StringIO()
+        with redirect_stdout(output):
+            self.audit().review({"ZZ-01"})
+        self.assertIn("Checklist:1 inspect related table [sequence]", output.getvalue())
+
     def test_case_evidence_validation(self):
         for old, new in [("S001", "S999"), ("Log lost", "-"), ("Resend", "TBD"),
                          ("outcome authority", "made-up"), ("ZZ-01", "ZZ-99")]:

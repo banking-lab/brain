@@ -98,7 +98,7 @@ Track customer order, bank processing, message delivery, settlement, recipient a
 |---|---|---|
 | Missing mandate, expired quote, required document absent or insufficient customer funds | Explain refusal, review or requote before dispatch | No money movement or silent change of terms |
 | Customer retries or network redelivers | Same order or message result, separate attempt record | No second reservation, debit, FX trade or credit |
-| Rejection before settlement | Reason recorded and holds released | No booked interbank movement |
+| Rejection before settlement | Verify reason and posting state. Release only intact holds. For an ordinary booked debit verify one linked recredit or reuse a prior remedy under SCT-04 and SCT-18 in [[Ordinary-Transfers]] | No interbank settlement, second credit or release of a consumed hold |
 | FR has booked but MA has no matched advice | Show funds in transit and open an investigation | No second FR movement, speculative credit or claim of failure |
 | Recall denied or return pending | Show original result and separate recovery status | No promise of refund or deletion of history |
 | Apparent success | One authorized set of balanced entries, required notices and recipient availability | No unrelated account changes, hidden duplicate or compensating refund masking a duplicate |
