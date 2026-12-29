@@ -55,3 +55,5 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M051 | G004 | K016 | E201 | Lloyds UK Mayfair | different | unclear | silent | Standard rate without a decision on MA loss allocation |
 | M052 | G007 | K019 | E210 | BE Crelan retail | different | unclear | silent | Deferred execution and receipt terms omit a paused sender |
 | M053 | G007 | K019 | E211 | FR SG retail | different | unclear | silent | Channel timing cannot prove atomic cancellation |
+| M054 | G015 | K021 | E236 | Belgian accounts, Belfius | different | unclear | silent | Same-day block of all assets. Pending outgoing transfers are not mentioned |
+| M055 | G015 | K021 | E240 | French joint accounts, Crédit Mutuel | different | unclear | silent | Whole joint balance may be blocked. Pending transfers are not mentioned |
