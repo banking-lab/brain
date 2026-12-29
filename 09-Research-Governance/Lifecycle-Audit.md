@@ -237,6 +237,19 @@ A ninth agent, new to the notes, confirmed the closing rules in all three countr
 
 No waiting period was found in the Moroccan text read, and time alone releases nothing there. The amounts in the new cases were worked out by hand. The other combinations that the challenge listed fall to the fallback. Its legal questions are recorded as open in [[Lifecycle-Evidence]]. The first draft of the steps looked at one attachment at a time and would have paid €50 of protected money to two creditors. It also held a later one-off sum longer than unprotected money. It gave no day to escalate a step that never comes, and two results for Belgian income without a code. An independent reviewer found these four points and seven smaller ones. The corrections then freed too much of a later one-off sum and released income claimed too late, which the same reviewer found in a second round. All were corrected.
 
+## Tenth independent challenge of G015
+
+A tenth agent, new to the notes, confirmed the steps for a one-off sum, the Belgian computation and the end of the fallback. It objected to one conflict that is older than them. The objection held.
+
+| Objection | Source | Change |
+|---|---|---|
+| ACC-10 completed a sent payment as soon as the origin of money was shown, while other rules still held that money | S334 R. 162‑5 and R. 162‑6, S346 Article 31(3) | **Proof of protection** in [[Account-Lifecycle]] says which proof counts and when. It stands below the table, because the ACC-10 row belongs to an approved review |
+| A contested payment had no place in the steps for a one-off sum | None found | The kept part is counted once inside the contested money |
+| Four statements in the note for the owner were incomplete or wrong | S334, S337, S350 | [[Held-Money-Options]] separates legal periods from proposed ones, lists all income that waits and says why the countries differ |
+| A decision asked for at once, and heirs with no court behind the restriction, had no clear limit or addressee | None found | Both are stated |
+
+Before this correction every older rule and public case on attached accounts was compared with the new steps. ACC-09 had the same gap for an unsent order, and **Paying the creditor** did not name the kept part. Both now follow the steps. The other rules and cases did not conflict. The amounts in the two new cases were worked out by hand.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.

@@ -87,6 +87,9 @@ The same €80 credit has different outcomes. A sanctions freeze can accept the 
 - Whether Article 24(2) of S346 counts an incoming transfer as pending, and what a Moroccan tax notice keeps after an insolvency judgment.
 - What a national enforcement measure that replaces a European order under S346 Article 20(c) reaches at BE and FR, including later credits and a new French 15-day block. Whether the order goes on for money that measure cannot reach.
 - Whether a European order and a later national attachment for one claim restrict it once or twice. S346 Article 27(1)(b) covers only an order that came second. Also whether converting the attachment meets Article 20(c).
+- Whether a French bank may complete a payment sent before the attachment from a one-off protected sum before the wait of S334 R. 162‑5 ends.
+- Whether one creditor's request for payment makes the holder's request late toward other creditors who attached the same account (S334 R. 162‑6), and whether the subsistence sum left to the debtor lowers a one-off sum of the other joint holder (R. 162‑7).
+- Who computes Belgian coded income for several months that was credited more than 30 days before the attachment (S337 Articles 1411ter and 1411quater), and whether a Belgian bank may itself free proved income without a code.
 - When a one-off protected sum credited after a French attachment becomes available, and what ends the wait if the creditor never asks for payment (S334 R. 162‑5).
 - Whether Article 24(7) of S346 counts money that another attachment already holds, and on which account the French subsistence sum sits when an order names only one.
 - Whether S346 Article 27(1)(b) covers an earlier enforcement attachment, and whether the release of an excess also narrows a Belgian block of the whole balance.
