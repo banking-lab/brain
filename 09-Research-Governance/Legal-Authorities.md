@@ -62,3 +62,5 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E229 | G015 | EU | official | applicable | 2026-12-29 | S051 Article 5d and recital 26 | - |
 | E230 | G015 | BE | official | unconfirmed | 2006 ruling, cited in a 2024 opinion, later rulings not searched fully | S336 on the official case law portal | S337 lists it under Article 1455 |
 | E231 | G015 | BE | reproduction | unconfirmed | Updated to 22 December 2026 | S337 | Official Justel page refused automated access |
+| E232 | G015 | FR | official | unconfirmed | 2022 ruling, later rulings not searched fully | S338 on the court's site | S334 gives the code text it applies |
+| E233 | G015 | FR | official | unconfirmed | 2003 ruling under the 1991 law, later rulings not searched fully | S339 on the court's site | S334 gives the current code text |
