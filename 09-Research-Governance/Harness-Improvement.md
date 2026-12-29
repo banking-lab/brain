@@ -47,7 +47,7 @@ The optional SQLite index speeds up repeated impact lookups. It is rebuilt local
 
 ## Parallel branches
 
-Run `git fetch origin`, then `python3 -B scripts/shift_left.py ids S E A` with the needed prefixes before adding records. It prints the next number unused on any fetched branch or in the archives, and lists new rows here whose ID another branch uses for other text. Push early so others can see your numbers. Run it again before delivery. After renumbering, recheck every mention against its row, because a wrong ID that exists passes validation. Without Python search every fetched branch for the highest number.
+Run `git fetch origin`, then `python3 -B scripts/shift_left.py ids S E A` with the needed prefixes before adding records. It prints the next number after every one used on a fetched branch, in the archives or in deleted rows of the governance tables, and lists new rows here whose ID another branch uses for other text. A deleted rule row in another note is not searched. Push early so others can see your numbers. Run it again before delivery. After renumbering, recheck every mention against its row, because a wrong ID that exists passes validation. Without Python search every fetched branch for the highest number.
 
 Git joins both sides of [[Harness-Findings]] in a local merge. Only append entries there. The handoff check refuses an entry, table ID or heading kept twice. It cannot see a removed entry that a merge brought back, two versions of one record with different Tasks or two versions of a changed prose line. Resolve every other table by hand.
 
