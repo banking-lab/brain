@@ -6,6 +6,8 @@ For tools that do not discover repository instructions, paste this prompt with y
 
 ## Current handoff · 2026-12-29
 
+- **Shift-left preflight** — Follow [[Harness-Improvement]] and [[Harness-Findings]]. Run `python3 -B scripts/shift_left.py next`. The account lifecycle draft check now prompts for different event orderings. ACC-01 describes refusal before a hold. ACC-05 addresses release before booking. Determine the intervening authority when an account freezes after reservation. This is a review question, not an approved rule. The scheduled job only selects work.
+
 - **Accounting and reconciliation · 2026-12-29** — Builds on PR #10. See [[Book-Review]], [[Reconciliation-Evidence]], [[Book-Controls]] and [[Book-Cases]]. Run --status and --ready for BKS-04. Public controls only. Next proposed audit covers account lifecycle and entitlement changes during outstanding holds, returns and corrections. Reuse the closing evidence. Keep existing legal and implementation questions separate.
 - **Messages and adapters · 2026-12-29** — After merged #9, see [[Message-Audit]], [[Message-Evidence]] and [[Message-Trials]]. Run --invariants, --mutations, --status and --ready for MSG-09 and ADP-07. Check independent service dates at the next publication. No execution or release. Preserve all five open gaps.
 - **Dispatch · 2026-12-29** — [[History-Review]] extends the merged #8 harness. See [[Dispatch-Evidence]] and [[Ledger-Trials]]. Run `python3 -B scripts/research.py --work G007`, then --status and --ready for DLT-08, DLT-10 and DLT-13. Documentary review complete. Independent build evidence still absent. No active mode, execution or handoff authorised.

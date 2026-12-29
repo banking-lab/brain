@@ -22,3 +22,5 @@ Before narrowing scope, search by business effect across products, rails and led
 Use [history review](../../../09-Research-Governance/History-Review.md) to pair each protected effect with competing decisions and find an omitted scenario even when tags pass. Treat unselected interaction matches as leads and document the boundary.
 
 At a financial boundary identify the independent populations on each side. Hold closing totals fixed and exchange identities, duplicate a movement with an offset, omit an account or shift the cut. Test pricing separately from local balance and reconcile open exceptions by identity. See [Book review](../../../09-Research-Governance/Book-Review.md).
+
+Use [shift-left](../shift-left/SKILL.md) at entry and on a missed finding. Resume the original task after checking the method.

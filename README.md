@@ -31,3 +31,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | How can we verify a result? | [Independent judge](06-Evaluation-Strategy/Independent-Judge.md) |
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |
 | What comes next? | [Roadmap](08-Roadmap/Roadmap.md) |
+
+## Research workflow
+
+Use [harness improvement](09-Research-Governance/Harness-Improvement.md) to challenge the method before a new audit. Run `python3 -B scripts/shift_left.py next` for the next eligible task. For repeated rule lookups use `python3 -B scripts/shift_left.py assess ACC-01`. The release checks always use the underlying notes.
