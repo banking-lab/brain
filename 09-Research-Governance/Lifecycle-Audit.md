@@ -248,7 +248,7 @@ A tenth agent, new to the notes, confirmed the steps for a one-off sum, the Belg
 | Four statements in the note for the owner were incomplete or wrong | S334, S337, S350 | [[Held-Money-Options]] separates legal periods from proposed ones, lists all income that waits and says why the countries differ |
 | A decision asked for at once, and heirs with no court behind the restriction, had no clear limit or addressee | None found | Both are stated |
 
-Before this correction every older rule and public case on attached accounts was compared with the new steps. ACC-09 had the same gap for an unsent order, and **Paying the creditor** did not name the kept part. Both now follow the steps. The other rules and cases did not conflict. The amounts in the two new cases were worked out by hand.
+Before this correction every older rule and public case on attached accounts was compared with the new steps. ACC-09 had the same gap for an unsent order, and **Paying the creditor** did not name the kept part. Both now follow the steps. An independent reviewer then found that the first draft let proof free Belgian income under a European order, let a later credit change the test and kept too much after a payment came back. All were corrected. The amounts in the two new cases were worked out by hand.
 
 ## Limits
 
