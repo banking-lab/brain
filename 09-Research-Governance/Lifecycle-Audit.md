@@ -219,6 +219,10 @@ The other four combinations fall to the fallback, and the four legal questions a
 
 A throwaway model then ran two restrictions for separate claims, a release, the closing, the settlement of a sent payment, a new credit and the end of the time for a return. It covered 18,900 orders on 15 sets of amounts. The money added up after every step. Where the new credit was not sent back, the restricted and contested money and the bank's exposure were the same with and without the closing. The model left out protected income, one claim with several measures, freezes, currency, payments to a creditor and decisions. The new amounts in the cases were worked out by hand.
 
+## Subsistence sum under a European order
+
+The joint account research found France's official notice for S346 (S466). Point h says that the subsistence sum escapes attachment by law and that the bank leaves it without a request. That it does so under a European order is an inference from the purpose of the notice. The draft had let a European order reach the sum until a decision. [[Account-Lifecycle]] now leaves it free, and two cases in [[Lifecycle-Cases]] and one in [[Joint-Account-Cases]] have new amounts, worked out by hand. An independent reviewer found the third. The person with €700 now has €650 spendable instead of €550 or €600. Other protected income still waits under a European order, although the notice describes an immediate payment by the bank. The Belgian notice (S465) lists the protected income but does not say who frees it. Both notices also describe the rank of a protective attachment, which a European order shares. That is recorded as evidence and changes no amount.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
