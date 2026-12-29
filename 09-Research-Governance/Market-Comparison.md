@@ -6,7 +6,7 @@ Each row compares one first-party publication to the named decision in [[Configu
 |---|---|---|---|---|---|---|---|---|
 | M001 | G002 | K001 | E010 | BE retail FAQ | same | unclear | silent | BNP gives a daily amount without pending treatment |
 | M002 | G002 | K001 | E011 | Solaris account API | same | unclear | silent | Successful usage does not establish a second admission reason |
-| M003 | G002 | K001 | E035 | Solaris sandbox | same | different | silent | Success and rejection examples lack the unresolved interval |
+| M003 | G002 | K001 | E035 | Solaris sandbox | same | different | silent | An unlisted IBAN leaves the first transfer unresolved with its reservation held. No restoration or second admission result is documented |
 | M004 | G002 | K001 | E047 | BE KBC Mobile and Touch | same | different | silent | Unknown status notice concerns the first order |
 | M005 | G002 | K001 | E048 | FR deposit account amendment effective October 2025 | same | different | silent | Reserved funds released without specifying the second daily decision |
 | M006 | G002 | K001 | E049 | BE retail remote banking | same | unclear | silent | Global ceiling and user limit are separate controls |

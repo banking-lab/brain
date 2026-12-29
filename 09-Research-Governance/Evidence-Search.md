@@ -15,7 +15,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E032 | G002 | standard | context | S068 | 2026-12-29 | EPC | ISO 20022 pacs.008 usage p. 18 | SCT Inst interbank field | One amount range does not prescribe daily aggregation. |
 | E033 | G002 | guidance | context | S069 | 2026-12-28 | European Commission | Question 70 | PSP spending limits | Do not infer a user counter transition from channel controls. |
 | E034 | G002 | operator | context | S086 | 2026-12-28 | ClearBank | Introduction and delayed outbound simulation | Client-managed limits | Delay available without retail counter control. |
-| E035 | G002 | bank | context | S087 | 2026-12-28 | Solaris | Sandbox testing | Outgoing transfers | Success and rejection examples do not isolate missing confirmation. |
+| E035 | G002 | bank | context | S087 | 2026-12-29 | Solaris | Sandbox testing | Outgoing transfers | An unlisted IBAN leaves a transfer in READY_FOR_CLEARING pending scheme confirmation. No restoration or second-order outcome documented |
 | E036 | G002 | implementation | excluded | S088 | 2026-12-28 | Mambu | Timeout in seconds | Incoming payments | Wrong direction for payer admission. |
 | E037 | G002 | implementation | context | S089 | 2026-12-28 | Mandas | Recursive tree edfac6a | SEPA simulator | No inspectable implementation in this tree. |
 | E038 | G002 | implementation | context | S090 | 2026-12-28 | ScalaScript | Section v1.55.2 and recursive tree fb05dec | SCT Inst integration test search | Test proposals without a matching observed trace. |
@@ -56,7 +56,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E073 | G014 | bank | context | S169 | 2026-12-29 | Crédit Agricole | §3-2-1-3 | FR retail historical | Prompt restoration after bad execution |
 | E074 | G014 | bank | context | S167 | 2026-12-29 | ING | Transfer FAQ | DE retail | Closed account return is different |
 | E075 | G014 | bank | context | S166 | 2026-12-29 | BoursoBank | Friday scenario | FR retail | Visibility and proof requests only |
-| E076 | G014 | implementation | context | S163 | 2026-12-29 | Oracle | Accounting Queue | 14.7.5 | Posting separately observable in documentation |
+| E076 | G014 | implementation | context | S163 | 2026-12-29 | Oracle | Accounting Queue, §2.6.12.2 | 14.7.5 | Posting separately observable. A network reject reverses entries automatically. Nothing on missing proof |
 | E077 | G014 | implementation | searched | - | 2026-12-29 | GitHub | SEPA pacs.002 SCT rejection test reversal pacs.008 refund delayed sandbox | Public source and integration tests | Results included Pix and instant examples. No combined ordinary liability trace in results inspected |
 | E078 | G014 | implementation | context | S075 | 2026-12-28 | Solaris | Transfer reference | SCT | Identity only. Rechecked public guide for sandbox and reject controls on 29 December |
 | E079 | G014 | operator | context | S162 | 2026-12-29 | Bundesbank | p. 21 | German service | Different settlement stage |
@@ -88,7 +88,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E127 | G014 | law | context | S227 | 2026-12-29 | Belgium | Arts 5.133–134, 5.254–256, 5.261, 5.263–264 | Restitution and set-off | Distinct conditions and exclusions. Check current law and account classification |
 | E128 | G014 | law | context | S228 | 2026-12-29 | France | Arts 1302-1 and 1347–1347-2 | Restitution and set-off | Translation distinguishes invocation from existence of debt. No finding on this credit |
 | E129 | G014 | bank | context | S224 | 2026-12-29 | Crelan | General rules listing | BE edition check | Lists October terms separately from previous edition. No individual acceptance evidence |
-| E130 | G014 | guidance | searched | - | 2026-12-29 | Cour de cassation | S229 indexed holding and disposition, JURITEXT000044384611 and Lyon remand search | FR beneficiary credit after unauthorised payment | Full export unavailable. Different side and remedy |
+| E130 | G014 | guidance | context | S229 | 2026-12-29 | Cour de cassation | Holding, visa and disposition. Lyon remand not found | FR beneficiary credit after unauthorised payment | Holding and partial cassation with remand to Lyon read through a hosted reader. Different side and remedy |
 | E131 | G014 | bank | context | S230 | 2026-12-29 | CCF | pp. 16–18 | FR retail transfer | Correct execution established later may support recovery of an undue refund. No specific B trigger or mandatory debit method |
 | E132 | G014 | bank | excluded | S231 | 2026-12-29 | ICBC Paris | VI.2.4.3 p. 35 and client definition pp. 5–6 | Professional account | Explicit reversal clause outside consumer scope |
 | E133 | G014 | law | context | S204 | 2026-12-29 | France | Civil Code 1302–1302-3 and 1347–1348-2 | Restitution and set-off | Check amount due, invocation, protections, agreement or judicial route independently of transfer proof |
@@ -117,7 +117,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E156 | G003 | guidance | context | S274 | 2026-12-29 | ACPR | paras156–158 | MA business wire via FR | French reporting process |
 | E157 | G003 | law | context | S254 | 2026-12-29 | CNDP | 23,43–44 | MA business wire via FR | Data security and transfer conditions |
 | E158 | G003 | law | context | S241 | 2026-12-29 | BAM | LC2018/2-arts2–7 | MA business wire via FR | Market pricing and commission separate from customer loss |
-| E159 | G003 | law | context | S251 | 2026-12-29 | BAM | 16/W/2026-arts1–3 | MA business wire via FR | Reproduced wire amendment, authenticate |
+| E159 | G003 | law | context | S251 | 2026-12-29 | BAM | 16/W/2026-arts1–3 | MA business wire via FR | Reproduced wire amendment. Article 27 shows *effectif* struck out beside the payee, but the base wording differs from E160. Article 46 bis adds timed information to authorities. Authenticate. See [[Moroccan-Vigilance]] |
 | E160 | G003 | law | context | S258 | 2026-12-29 | BAM | 5/W/2017-arts27–29,43,45–47 | MA business wire via FR | Missing fields and correspondent controls, reconstructed |
 | E161 | G003 | law | context | S245 | 2026-12-29 | DGI | CGI-art15 | MA business wire via FR | Nonresident gross income classification |
 | E162 | G003 | law | context | S246 | 2026-12-29 | France | treaty-art16 | MA business wire via FR | Technical studies require separate classification |
@@ -159,3 +159,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E216 | G007 | implementation | context | S313 | 2026-12-29 | Mambu | Payments API overview | Sandbox screen | Configured API does not document the crash control here |
 | E217 | G007 | implementation | context | S308 | 2026-12-29 | AWS | Outbox issues | Local transaction | Relay may duplicate delivery |
 | E218 | G007 | implementation | context | S314 | 2026-12-29 | TigerBeetle | Two-phase transfers | Local reserve | Timeout is not egress proof |
+| E219 | G014 | law | context | S328 | 2026-12-29 | Belgium | VII.41–42, 48–50, 53, 55/2–3, 55/5, 55/7, 55/9 | Retail payer | Unofficial Dutch text updated to 3 December agrees with E105 except the notice start and information exception in VII.41 §1. See [[Belgian-Update-Check]] |
+| E220 | G002 | law | context | S328 | 2026-12-29 | Belgium | VII.49 | Authorised second order | Unofficial text updated to 3 December agrees with E117, including the exception for payments another law prohibits. Silent on pending usage |
+| E221 | G014 | law | context | S327 | 2026-12-29 | Belgium | Daily issues 4 August–29 December, 94 entries opened | Retail payer | No amendment to VII.41–55/9 found. 27 opened entries had no text and nine of those follow the S328 cutoff |
+| E222 | G002 | law | context | S330 | 2026-12-29 | Belgium | Law of 17 December 2026 Articles 8–15 and 42 | Authorised second order | Amends Book VII on basic banking and credit only. VII.49 untouched |
