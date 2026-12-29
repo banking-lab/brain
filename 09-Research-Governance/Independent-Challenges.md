@@ -90,7 +90,4 @@ G017 passed at `0f3e155`, at revision `60b9a9556adabd69e9ca08209ee4418976fa7e17a
 
 The proposed end of the fallback binds nobody without power to decide and frees nothing under a freeze. It does not end every case, because a court or adviser may not answer. It also does not reach a wait that an express rule sets, such as an unproved agreement or a proved Belgian part of a joint account.
 
-The legal questions of G015 are now open in [[Lifecycle-Evidence]]. These are not yet listed as open questions:
-
-- **G016** — Does a payment to the heirs together, or of the small balance, bind an heir's creditor who served a measure before? Can that creditor oppose or join the division at the bank (S378, Articles 815-17 and 882)? Does the French automatic sum exist on a dead holder's account? [[Account-Holder-Events]] settles this only as a local choice for an heir's debt. Is one heir's report of an unordered payment enough? Who may agree to a return for a dead payee?
-- **G017** — Can an heir's creditor attach a joint account, and beyond that heir's part? How many automatic sums are due for a sole and a joint account, or for a debt of both holders? [[Joint-Account-Events]] states a contrary reading for two creditors only. Does one holder's report count for an order given with the other's login? Can one holder's gross negligence put the loss on the joint account? Can one holder agree to a return?
+The challenge also named legal questions that were not listed as open. They are now open in [[Lifecycle-Evidence]], [[Holder-Event-Evidence]] and [[Joint-Account-Evidence]]. [[Payment-Exceptions]] answers one of them, whose report counts, as a proposal.
