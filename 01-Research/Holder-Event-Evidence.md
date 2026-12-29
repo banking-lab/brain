@@ -205,6 +205,8 @@ A seventh challenge then found that a payment to all heirs together was missing 
 
 ## Not established
 
+- Whether a personal creditor of one heir can attach that heir's part of a bank balance. In France Article 815-17 bars it for undivided property and lets the creditor ask for a division (S378). Nothing was found for Belgium or Morocco. The same article may speak against paying one heir a share at all.
+- Whether the French limit for small balances counts contested money and joint accounts.
 - Whether a Belgian or French bank may pay the surviving spouse with a usufruct alone, and whether a Belgian bank is safe if it pays a share without counting the advance. No ruling was found. Légifrance and the French court's own site refused access to two rulings that searches listed.
 - French and Moroccan consumer debt settlement and other procedures. The French and Moroccan safeguards were read only for who controls the assets.
 - A ruling read in full on a payment ordered with a dead holder's login. Searches in French, Dutch and Arabic found only reports and titles. No Belgian ruling was found.
