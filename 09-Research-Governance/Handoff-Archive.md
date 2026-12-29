@@ -1,6 +1,6 @@
 # Handoff archive
 
-Entries moved from [the handoff](../START.md) on 29 December 2026, in their original order and wording. Only relative links were adjusted. These are history. They may describe finished work as next or mention superseded conditions. The [work queue](Work-Queue.json) owns task order and [[Decision-Log]] owns decisions.
+Entries moved from [the handoff](../START.md) on 29 December 2026, in their original order and wording. Only relative links were adjusted. The account lifecycle entry at the end was written here directly. These are history. They may describe finished work as next or mention superseded conditions. The [work queue](Work-Queue.json) owns task order and [[Decision-Log]] owns decisions.
 
 - **Shift-left preflight** — Follow [[Harness-Improvement]] and [[Harness-Findings]]. Run `python3 -B scripts/shift_left.py next`. The account lifecycle draft check now prompts for different event orderings. ACC-01 describes refusal before a hold. ACC-05 addresses release before booking. Determine the intervening authority when an account freezes after reservation. This is a review question, not an approved rule. The scheduled job only selects work.
 
