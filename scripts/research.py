@@ -161,9 +161,12 @@ class Audit:
                 continue
             form = re.search(r"(?:^|[ .])Form: (scan|amending|scan amending|text)$", scope)
             rest = scope[:form.start()] if form else scope
-            # One exact mark at the end. A second mark or a near miss would silently drop the reminder.
-            if re.search(r"\bforms?\s*[:;]|\b(?:forms?|from)\W*(?:scan|amending|text)", rest, re.I):
-                self.errors.append(f"{key} source form must end the scope once as Form: scan, amending, scan amending or text")
+            # One exact mark at the end. Refuse a label that opens a sentence or precedes a mark word,
+            # so ordinary wording such as a claim form stays valid.
+            stray = re.search(r"(?:^|[.(\]]\s*)forms?\s*[:;=].{0,20}|\bforms?\s*[:;=]\s*(?:scan|amending|text)", rest, re.I)
+            if stray:
+                self.errors.append(f"{key} source form must end the scope once as Form: scan, amending, "
+                                   f"scan amending or text. Found: {stray[0].strip()}")
             elif form:
                 self.forms[key] = set(form[1].split())
             url = link[0].split("#")[0]
@@ -363,7 +366,7 @@ class Audit:
         """Ask by source form. The rule's wording cannot show that its source is a scan."""
         marked = sorted(s for s in sources if self.forms.get(s, set()) & {"scan", "amending"})
         unknown = sorted(s for s in sources if s not in self.forms
-                         and ".pdf" in URL.search(self.sources[s][0])[1].lower())
+                         and "pdf" in URL.search(self.sources[s][0])[1].lower())
         if marked:
             print("Page image check:", ", ".join(f"{s} ({' '.join(sorted(self.forms[s]))})" for s in marked) +
                   ". View enlarged pages for struck-through words before relying on the wording.")
@@ -537,7 +540,7 @@ def main(argv=None):
         if verification and key in audit.sources:
             verification.impact(key)
         gaps = links["open_gaps"]
-        print("Open gaps, direct:", ", ".join(gaps["direct"]) or "none found")
+        print("Open gaps on rules this source supports:" if key in audit.sources else "Open gaps on this rule:", ", ".join(gaps["direct"]) or "none found")
         print("Further open gaps, only through prerequisites:", ", ".join(
             f"{gap} via {' '.join(rules)}" for gap, rules in gaps["only_via_prerequisites"].items()) or "none found")
         if key in audit.sources:
