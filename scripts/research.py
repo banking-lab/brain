@@ -374,19 +374,37 @@ class Audit:
         if unknown:
             print("PDF links with no recorded form:", ", ".join(unknown) + ". Check whether each is a scan or amending text.")
 
-    def revision(self, rid):
+    def inputs(self, rid):
+        """List what a review or approval of this rule set rests on, as file, reason and text."""
         parts = []
         for key in sorted(closure([rid], self.dependencies)):
             row = self.matrix[key]
-            parts.extend([key, *row, self.notes[self.defs[key]]])
+            parts.append(("Coverage-Matrix.md", "row " + key, [key, *row]))
+            parts.append((self.defs[key] + ".md", "defines " + key, [self.notes[self.defs[key]]]))
             if row[-1] != "-":
-                parts.append(self.notes[row[-1][2:-2]])
+                parts.append((row[-1][2:-2] + ".md", "examples for " + key, [self.notes[row[-1][2:-2]]]))
             for src in sorted(self.evidence[key]):
-                parts.extend([src, *self.sources[src]])
+                parts.append(("Source-Registry.md", "row " + src, [src, *self.sources[src]]))
                 url = URL.search(self.sources[src][0])[1].split("#")[0]
                 for note in sorted(self.urls[url]):
-                    parts.extend([note, self.notes[note]])
-        return sha256("\n".join(parts).encode()).hexdigest()
+                    parts.append((note + ".md", "cites " + src, [note, self.notes[note]]))
+        return parts
+
+    def verified_inputs(self, rid):
+        """List what the verification part of an attested revision rests on."""
+        return [part for groups in [self.verified_groups(rid)] if groups for part in self.verification.parts(groups)]
+
+    def revision(self, rid):
+        return sha256("\n".join(text for *_, texts in self.inputs(rid) for text in texts).encode()).hexdigest()
+
+    def verified_groups(self, rid):
+        groups = set().union(*(spec_checks.scope_for(r) for r in closure([rid], self.dependencies)))
+        return groups if self.verification else set()
+
+    def attested(self, rid):
+        """Return the revision that a review or approval names."""
+        revision, groups = self.revision(rid), self.verified_groups(rid)
+        return spec_checks.digest(revision + self.verification.fingerprint(groups)) if groups else revision
 
     def control_cases(self, rid):
         scope = sorted(closure([rid], self.dependencies))
@@ -394,10 +412,7 @@ class Audit:
                 for check in CONTROLS}
 
     def readiness(self, rid):
-        revision = self.revision(rid)
-        groups = set().union(*(spec_checks.scope_for(r) for r in closure([rid], self.dependencies)))
-        if groups and self.verification:
-            revision = spec_checks.digest(revision + self.verification.fingerprint(groups))
+        revision = self.attested(rid)
         reasons = [f"{r} {why}" for r in sorted(closure([rid], self.dependencies))
                    for why in sorted(self.blocks[r])]
         for gap in sorted({flag for r in closure([rid], self.dependencies)
