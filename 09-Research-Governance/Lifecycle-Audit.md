@@ -201,6 +201,22 @@ The first draft of these answers refused protection to the return of a payment m
 
 The new amounts are in five new cases in [[Lifecycle-Cases]] and were worked out by hand. No new model was run.
 
+## Eighth independent challenge of G015
+
+An eighth agent, new to the notes, found every answer to the seventh sound and passed the opinions. It objected to one conflict between express rules, so the fallback did not reach it. The objection held.
+
+| Objection | Source | Change |
+|---|---|---|
+| New money for an attached account that has closed was returned by one rule and kept by another | None found | It is tested as if the account were open. If the restriction could take any part, nothing goes back before a decision, a cautious local choice |
+| A payment sent before an attached account closed was completed by one rule and contested by another | None found | ACC-10 applies as if the account were open, a cautious local choice |
+| Two notices, or a freeze beside an attachment, had no express answer | None found | A verified kind repeats the test. An authorisation answers only the restriction it names |
+| The rules let the bank free the excess of a European order that follows a national attachment for one claim | S346 Article 27(1)(b) | Both count separately until the authority instructs a release. This changes an answer to the seventh challenge |
+| Several accounts under one European order | S346 Article 24(7) | The legal sequence is stated |
+| What to declare to a French creditor | S334 L211-3, R. 211‑4 and R. 211‑5 | Stated, with the contested payment included |
+| The fallback case named two results and no facts | None found | It now gives facts from which a reader must see the doubt |
+
+The other four combinations fall to the fallback, and the four legal questions are recorded as open in [[Lifecycle-Evidence]]. The fallback names no last decision maker, and a refund deadline can pass while it runs. Both points are for the project owner to weigh. The new amounts were worked out by hand.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
