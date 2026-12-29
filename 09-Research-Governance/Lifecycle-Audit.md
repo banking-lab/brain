@@ -231,7 +231,7 @@ A ninth agent, new to the notes, confirmed the closing rules in all three countr
 |---|---|---|
 | A protected one-off sum at FR was held without an end or released after three working days | S334 R. 162‑5 and R. 162‑6 | **One-off sum** in [[Account-Lifecycle]] gives the legal steps. Time alone never shortens them. The day to escalate a step that never comes is a proposed value |
 | The same defect at BE, found when the other countries were checked | S337 Article 1411quater | Coded money credited in the 30 days before an attachment waits for the copy of the computation |
-| It was unclear whether a rule that asks for a decision without a time starts the limits | None found | It does. Waiting for an event that a rule or the law names is not a late decision |
+| It was unclear whether a rule that asks for a decision without a time starts the limits | None found | It does for held or contested money, unless the rule says what applies without a decision. Waiting for an event that a rule or the law names is not a late decision |
 | A payment sent before closing stayed contested although a European order allowed its debit | S346 Article 24(2) | ACC-10 decides, as if the account were open |
 | The fallback did not end every case | None found | A review every ten working days is proposed. [[Held-Money-Options]] now says that money can stay held |
 
