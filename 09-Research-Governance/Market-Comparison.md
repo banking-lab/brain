@@ -103,3 +103,8 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M111 | G016 | K032 | E492 | Belgian estates, Beobank | different | unclear | documented | Release needs the written agreement of those entitled. A credit after a death is not named |
 | M112 | G016 | K032 | E493 | Belgian estates, Argenta | different | unclear | documented | The bank may require everyone to agree, and accounts can pass to the surviving spouse. A credit after a death is not named |
 | M113 | G016 | K032 | E494 | Belgian estates, ING | different | unclear | documented | The bank may require the written consent of all heirs. A credit after a death is not named |
+| M114 | G017 | K038 | E506 | Belgian joint accounts, Keytrade | different | same | documented | Assumes equal parts toward an attaching creditor. Whether it blocks only that part is not stated |
+| M115 | G017 | K038 | E507 | Belgian accounts, Belfius | different | same | documented | Blocks all money on accounts of a co-holder |
+| M116 | G017 | K038 | E508 | Belgian undivided accounts, Argenta | different | same | silent | May block and declare shared assets. The amount is not stated |
+| M117 | G017 | K038 | E509 | Belgian undivided accounts, Crelan | different | same | silent | May meet its legal duties on shared assets. The amount is not stated |
+| M118 | G017 | K038 | E346 | French business joint accounts, Crédit Mutuel | different | same | documented | Will block the whole balance |

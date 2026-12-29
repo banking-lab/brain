@@ -44,6 +44,21 @@ No ruling read here decides a transfer that was sent from a joint account but no
 
 **The Moroccan model changed the draft.** [[Joint-Account-Events]] first kept a Moroccan joint account open after one holder's death as a provisional choice. The model closes it, so the draft now does too. The model also needs every signature unless a mandate exists, which matters when no agreement can be found.
 
+## Attachment for one holder's debt
+
+Question: how much of a joint balance does an attachment for one holder's debt reach, and what must the bank do for the other holder? The answer differs by country, and [[Joint-Account-Events]] turns it into ACC-23.
+
+| Country | Finding | Limit |
+|---|---|---|
+| FR | The bank owes each holder the whole balance, so the attachment reaches all of it, unless the debtor or the other holder proves that the money came from the other (S463). Every holder must be served (S334 R. 211‑22), but a missing service does not end the attachment (S464). The other holder's month to object then does not run (S347, paragraph 65). A spouse with shared property may take out own wages at once (S334 R. 162‑9) | S463 concerned partners who were not married and leaves room for the rules between spouses |
+| FR, spouses | With separate property the creditor must identify the debtor's own money (S468). With shared property and a guarantee that the other spouse did not expressly accept, on an account fed by the income of both, a creditor who could not identify the debtor's income lost the attachment (S469 and S378, Article 1415). France's notice asks the creditor to identify the debtor's income in general terms (S466) | Unproved ownership means halves (S378, Article 1538), and S343 reports an earlier ruling of 1996 that limited the creditor to half. How that fits with S468 is open. No ruling says what the bank does until a court decides |
+| FR, every signature needed | A personal creditor of one common owner cannot attach that owner's part (S378, Article 815-17). Tax guidance applies this to undivided accounts, such as that of an estate, with exceptions if the holders are solidary (S347, paragraph 60). Treating every account that needs all signatures as undivided is our reading | S345 still announces a block of the whole balance on such an account. No ruling on it was read |
+| BE | The finance minister said that the attachment covers the whole balance, that the bank blocks all of it, reports the kind of account and tells the other holders (S467). A Brussels ruling of 3 April 1996 says the same for a bank that does not know the parts (S343, p. 517). Another holder may claim a part before the judge (S465, S467 and S337 Article 1514) | S465 limits the attachment to the debtor's part if the bank knows the parts. A Brussels ruling of 5 March 1999 held a creditor at fault for keeping the whole account attached after a wife with separate property claimed half (S343, p. 521). The minister named no article for joint accounts, and S343 (p. 522) missed a duty to serve every holder. The two rulings were not read. Income tax of one spouse or legal cohabitant can often be recovered from both, with exceptions (S400, Article 10) |
+| MA | A commentary finds no rule on joint accounts in Law 58.25 and reasons that only the debtor's part is caught (S357). An older author agrees and lets the bank freeze the account until that part is known, after every holder is notified (S351) | Two private authors. The model agreement freezes a client's balance up to the attached amount and names no collective account (S442, model Article 9). It divides equally only when the account closes (S442, model Article 19). No ruling found |
+| European order | It reaches a joint account as far as national law allows (S346, Article 30). France repeats its rules on service and on wages (S466) | BE and FR only |
+
+**What banks say.** Belfius blocks everything on accounts of which the debtor is a co-holder (S342, Article 5.14.1), and Crédit Mutuel announces the same for both kinds of shared account (S345). Keytrade assumes equal parts toward an attaching creditor, without prejudice to what the holders agreed, but does not say that it blocks only that part (S448, Article 30.6). Argenta (S447, Article I.7) and Crelan (S194, section 1.2.4) only reserve the right to meet their legal duties. No bank's terms describe how the other holder gets money back.
+
 ## What this supports
 
 - Record who gave the order and which signatures the account needs. Titles do not show it.
@@ -60,6 +75,14 @@ No ruling read here decides a transfer that was sent from a joint account but no
 - Whether a French objection reaches an order already received. S407 made a bank answer for later cheques, which supports the contrary reading.
 - Whether a Moroccan agreement that was not adapted to the official model by September 2021 closes a collective account at one holder's event, and whether incapacity or insolvency of one holder closes it. The model names only a death.
 - What a co-holder may do in Belgium or Morocco after the other loses capacity.
+
+- Whether the bank may keep money that is proved to be a solvent holder's own, above all wages, while the other holder is insolvent.
+- Whether an order by an agent whom both holders appointed survives the death of one of them.
+- How much of a Moroccan joint account an attachment for one holder reaches, and which court decides the other holder's claim.
+- When a Belgian bank "knows" the parts, and whether it may then free the rest without a release.
+- Whether the bank or a court applies the French rule on a spouse's wages under a European order, and whether the spouse may use the debtor's route (S346, Articles 31 and 34) or the one for third parties (Article 39).
+- Whether a French bank leaves the automatic sum under a European order without a decision. The French notice says that it does (S466, point h), which speaks against the more cautious draft in [[Account-Lifecycle]].
+- Whether a French bank may refuse to pay on an attachment of an account that needs every signature.
 
 ## Search limits
 
