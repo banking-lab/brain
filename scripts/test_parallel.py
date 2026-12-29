@@ -80,14 +80,14 @@ class IdTests(Repository):
     def test_same_id_with_other_text_is_reported(self):
         clear, text = self.output(parallel.report_ids, ["S"])
         self.assertTrue(clear)
-        self.assertIn("Checked 0 new rows", text)
+        self.assertIn("Checked 0 new rows in", text)
         # An edited row that main already has is not a new ID. The same row on both branches is no clash.
         path = self.root / TABLE
         path.write_text(self.base.replace("one", "edited") + "| S007 | mine |\n| S008 | same |\n", encoding="utf-8")
         clear, text = self.output(parallel.report_ids, ["S"])
         self.assertFalse(clear)
         self.assertIn("S007 in Source-Registry has other text in: remotes/origin/other", text)
-        self.assertIn("Checked 2 new rows here against other branches. 1 differ.", text)
+        self.assertIn("Checked 2 new rows in governance tables here against other branches. 1 differ.", text)
 
     def test_an_earlier_push_of_this_branch_is_no_clash(self):
         self.commit((TABLE, self.base + "| S020 | first wording |\n"))
@@ -146,6 +146,12 @@ class ChangeTests(Repository):
         path = self.root / parallel.CHALLENGES
         audit = research.Audit(self.root, date.today())
         self.assertEqual(audit.errors, [])
+        attempts = self.root / parallel.GOV / "Resolution-Attempts.md"
+        text = attempts.read_text(encoding="utf-8")
+        for row in audit.blockers.attempts[self.gap].values():
+            text = text.replace(row[-1], audit.blockers.work_revision(self.gap))
+        attempts.write_text(text, encoding="utf-8")
+        audit = research.Audit(self.root, date.today())
         old = audit.blockers.reviews[self.gap][3]
         self.commit((parallel.CHALLENGES, path.read_text(encoding="utf-8").replace(
             old, audit.blockers.revision(self.gap))))
@@ -155,6 +161,17 @@ class ChangeTests(Repository):
         text = path.read_text(encoding="utf-8")
         self.assertIn(old, text)
         path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+    def test_stale_attempts_are_not_cleared_by_a_current_challenge(self):
+        blockers = research.Audit(self.root, date.today()).blockers
+        digest = next(iter(blockers.attempts[self.gap].values()))[-1]
+        path = self.root / parallel.GOV / "Resolution-Attempts.md"
+        path.write_text(path.read_text(encoding="utf-8").replace(digest, "0" * 64), encoding="utf-8")
+        current = research.Audit(self.root, date.today()).blockers.revision(self.gap)
+        self.edit("Independent-Challenges", blockers.revision(self.gap), current)
+        clear, text = self.output(parallel.report_changes, self.gap)
+        self.assertFalse(clear)
+        self.assertIn("reassess stale attempt", text)
 
     def test_each_kind_of_change_is_named(self):
         current, text = self.output(parallel.report_changes, self.gap)

@@ -103,7 +103,7 @@ def report_ids(root, prefixes):
     new, found = clashes(root)
     for (table, key), names in sorted(found.items()):
         print(f"{key} in {table} has other text in:", ", ".join(sorted(names)))
-    print(f"Checked {len(new)} new rows here against other branches. {len(found)} differ.")
+    print(f"Checked {len(new)} new rows in governance tables here against other branches. {len(found)} differ.")
     print("Only pushed branches from the last git fetch are visible. After renumbering, recheck every "
           "mention, because a wrong ID that exists passes validation.")
     return not found
@@ -170,7 +170,12 @@ def report_changes(root, gap):
         raise ValueError(f"{gap} has no recorded challenge")
     if review[3] == now.blockers.revision(gap):
         print(f"{gap} challenge is current and its result is {review[2]}. Nothing it depends on has changed.")
-        return True
+        # Attempts carry their own revision and age, so a current challenge does not cover them.
+        stale = [task for task in now.blockers.work(gap)[0] if "stale" in task]
+        if stale:
+            print("Attempts are stale:", "; ".join(stale) + ". This command does not explain them. "
+                  f"Run research.py --work {gap}")
+        return not stale
     if git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
         raise ValueError("This clone lacks the full history. Run git fetch --unshallow. Inconclusive.")
     added = git(root, "log", "--reverse", "--format=%H", "-S" + review[3], "--", CHALLENGES).split()
