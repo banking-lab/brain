@@ -155,7 +155,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OPS-02 | [[Operational-Evidence]] | policy | S202 S203 | - | [[Operational-Evidence]] |
 | OPS-03 | [[Operational-Evidence]] | policy | S079 S201 | OPS-01 | [[Operational-Evidence]] |
 | OPS-04 | [[Operational-Evidence]] | policy | S079 | OPS-01 OPS-05 | [[Operational-Evidence]] |
-| OPS-05 | [[Operational-Evidence]] | policy | S079 S202 | - | [[Operational-Evidence]] |
+| OPS-05 | [[Operational-Evidence]] | policy | S079 S202 | OPS-03 | [[Operational-Evidence]] |
 | OPS-06 | [[Operational-Evidence]] | policy | S205 S203 | - | [[Operational-Evidence]] |
 | OPS-07 | [[Operational-Evidence]] | policy | S206 S207 S208 | OPS-01 | [[Operational-Evidence]] |
 | OPS-08 | [[Operational-Evidence]] | policy | S208 S209 | OPS-03 OPS-06 | [[Operational-Evidence]] |
