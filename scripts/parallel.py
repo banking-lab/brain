@@ -263,6 +263,52 @@ def report_changes(root, gap):
     return True
 
 
+def side(root, base, tip):
+    """Collect what one side changed. The findings log is appended by everyone, so it says nothing here."""
+    files = {f for f in git(root, "diff", "--no-renames", "--name-only", "-z", base, tip).split("\0") if f} - {FINDINGS}
+    diff = git(root, "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0", base, tip, "--", ".", ":(exclude)" + FINDINGS)
+    lines = "\n".join(x for x in diff.splitlines() if re.match(r"[+-](?!\+\+ |-- )", x))
+    ids = set(re.findall(r"\b(?:" + research.RULE + r"|[A-Z]{1,2}\d{3,})\b", research.URL.sub("]", lines)))
+    links = re.findall(r"\[\[([^\]|#]+)", lines) + [Path(x).stem for x in re.findall(r"\]\(([^):#]+)[)#]", lines)]
+    return files, ids, set(links)
+
+
+def report_update(root, reviewed):
+    """Show whether a reviewed head only took in main since, and where the two sides meet."""
+    reviewed = git(root, "rev-parse", "--verify", reviewed + "^{commit}").strip()
+    path = git(root, "rev-list", "--first-parent", f"{reviewed}..HEAD").split()
+    start = git(root, "rev-parse", path[-1] + "^1").strip() if path else git(root, "rev-parse", "HEAD").strip()
+    if start != reviewed:
+        raise ValueError("HEAD does not build on the reviewed commit. Review it in full.")
+    if git(root, "status", "--porcelain").strip():
+        raise ValueError("Uncommitted changes are not covered. Commit or remove them first.")
+    if not path:
+        print("HEAD is the reviewed commit.")
+        return True
+    for commit in path:
+        first, *others = git(root, "rev-list", "--parents", "-n", "1", commit).split()[1:]
+        name = commit[:9]
+        if len(others) != 1 or git(root, "rev-list", "-n", "1", others[0], "^refs/remotes/origin/main").strip():
+            print(f"{name} is not a merge of main. Review its content.")
+            return False
+        merged = subprocess.run(["git", "-C", str(root), "merge-tree", "--write-tree", first, others[0]],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        if merged.returncode or merged.stdout.split()[0] != git(root, "rev-parse", commit + "^{tree}").strip():
+            print(f"{name} was resolved by hand or needs a newer Git to check. Review its content.")
+            return False
+    main = git(root, "merge-base", "HEAD", "refs/remotes/origin/main").strip()
+    base = git(root, "merge-base", reviewed, main).strip()
+    (files, ids, links), (theirs, their_ids, their_links) = side(root, base, reviewed), side(root, base, main)
+    print(f"Only automatic merges of main since {reviewed[:9]}. Main changed {len(theirs)} files, this branch {len(files)}.")
+    meet = {"Same files": files & theirs, "Same IDs": ids & their_ids,
+            "Linked notes": links & {Path(f).stem for f in theirs} | their_links & {Path(f).stem for f in files}}
+    for label, names in meet.items():
+        print(f"{label}:", ", ".join(sorted(names)) or "none")
+    print("The reviewer of that commit confirms this update by reading where the sides meet. The list covers changed lines only "
+          "and can miss a conflict in meaning. The hosted check still runs on the new head.")
+    return True
+
+
 def check_renewals(before, after):
     """Refuse a new revision on a recorded row whose reasoning did not change. A reader judges the rest."""
     copied = []

@@ -1,6 +1,12 @@
 """Exercise delivery gates without accessing a repository or network."""
 from argparse import Namespace
+from contextlib import redirect_stdout
+from datetime import date, timedelta
+from io import StringIO
+import os
+from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import finish
@@ -104,3 +110,111 @@ class DeliveryTests(unittest.TestCase):
 
     def test_credential_pattern(self):
         self.assertTrue(validate.SECRET.search(b"ghp_" + b"x" * 32))
+
+
+class RepeatTests(unittest.TestCase):
+    """A result may be reused only for the same files on the same day, and never on the hosted run."""
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        self.runs = Path(folder.name) / "runs"
+        root = Path(folder.name) / "vault"
+        (root / "scripts").mkdir(parents=True)
+        os.chdir(root)
+        clean = patch.dict(os.environ)
+        clean.start()
+        self.addCleanup(clean.stop)
+        for name in [k for k in os.environ if k == "CI" or k.startswith("GIT_")]:
+            del os.environ[name]
+        self.git("init", "-q")
+        for name in ("check_vault", "research", "shift_left"):
+            Path(f"scripts/{name}.py").write_text("")
+        self.checks("")
+        self.git("add", "-A")
+
+    def git(self, *args):
+        subprocess.run(["git", *args], check=True)
+
+    def checks(self, extra):
+        Path("scripts/test_sample.py").write_text(
+            f"import unittest\nfrom pathlib import Path\nclass T(unittest.TestCase):\n    def test(self):\n"
+            f"        with open({str(self.runs)!r}, 'a') as f: f.write('x')\n        {extra or 'pass'}\n")
+
+    def ran(self):
+        before = len(self.runs.read_text()) if self.runs.exists() else 0
+        with redirect_stdout(StringIO()) as out:
+            validate.validate()
+        again = len(self.runs.read_text()) > before
+        self.assertEqual("Nothing was run again" in out.getvalue(), not again)
+        return again
+
+    def test_only_the_same_snapshot_is_reused(self):
+        self.assertTrue(self.ran())
+        self.assertFalse(self.ran())
+        Path("note.md").write_text("unstaged")
+        self.assertFalse(self.ran())
+        self.git("add", "-A")
+        self.assertTrue(self.ran())
+        self.git("rm", "-qf", "note.md")
+        self.assertTrue(self.ran())
+
+    def test_day_and_hosted_run_start_again(self):
+        self.assertTrue(self.ran())
+        with patch.dict(os.environ, CI="true"):
+            self.assertTrue(self.ran())
+        self.assertFalse(self.ran())
+        with patch.object(validate, "date") as day:
+            day.today.return_value = date.today() + timedelta(days=1)
+            self.assertTrue(self.ran())
+
+    def test_failures_and_a_moving_index_are_not_remembered(self):
+        self.checks("self.fail()")
+        self.git("add", "-A")
+        for _ in range(2):
+            size = len(self.runs.read_text()) if self.runs.exists() else 0
+            with patch.object(validate.sys, "stderr"), self.assertRaises(SystemExit):
+                validate.validate()
+            self.assertEqual(len(self.runs.read_text()), size + 1)
+        Path("late.md").write_text("x")
+        self.checks(f"import subprocess; subprocess.run(['git', '-C', {os.getcwd()!r}, 'add', 'late.md'], check=True)")
+        self.git("add", "scripts")
+        self.assertTrue(self.ran())
+        self.assertFalse(Path(".git/validated").exists())
+
+    def test_planned_files_midnight_and_an_edited_checker(self):
+        Path("planned.md").write_text("x")
+        self.git("add", "-N", "planned.md")
+        self.assertTrue(self.ran())
+        self.git("rm", "-q", "--cached", "planned.md")
+        self.assertTrue(self.ran())
+        self.assertFalse(self.ran())
+        with patch.object(validate, "date") as day:
+            tomorrow = date.today() + timedelta(days=1)
+            day.today.side_effect = [date.today() + timedelta(days=2), tomorrow, tomorrow, tomorrow]
+            self.assertTrue(self.ran())
+            self.assertTrue(self.ran())
+        self.assertTrue(self.ran())
+        edited = Path(self.runs.parent / "validate.py")
+        edited.write_text("# weaker")
+        with patch.object(validate, "__file__", str(edited)):
+            self.assertTrue(self.ran())
+        self.assertTrue(self.ran())
+        Path(".git/validated").write_bytes(b"\xff\x00")
+        self.assertTrue(self.ran())
+
+    def test_history_is_scanned_even_for_a_remembered_snapshot(self):
+        """The snapshot cannot show a credential that an earlier commit added and a later one removed."""
+        self.assertTrue(self.ran())
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "clean")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        for text in ("ghp_" + "x" * 32, "clean"):
+            Path("note.md").write_text(text)
+            self.git("add", "-A")
+            self.git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "note")
+        self.assertTrue(self.ran())
+        self.assertFalse(self.ran())
+        run = subprocess.run([validate.sys.executable, "-B", validate.__file__, "HEAD"], stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("Possible credential in outgoing Git object", run.stderr)
