@@ -59,13 +59,15 @@ An independent agent challenged G015 at 8bd49b1 and objected. Each point was che
 | The rule on listed operations was not cited | S334 L162-1 | Added to the €120 case |
 | A view on the bank's claim in the distribution was omitted | S343 note 1543 | Recorded with its limits |
 
-Filling the missing records found three more points. Council guidance lets a bank correct its own accidental transfer to a frozen account, so ACC-14 now separates that from other mistakes. Morocco replaced its code of civil procedure in 2026, so the amount limit rests on Law 58.25 and no longer on commentary alone. A Moroccan author accepts a debit with an earlier origin, unlike the French ruling, but uses a cheque as the example.
+Filling the missing records found three more points. Council guidance lets a bank correct its own accidental transfer to a frozen account, so ACC-14 now separates that from other mistakes. Morocco replaced its code of civil procedure in 2026. Law 58.25 voids payments to the debtor and limits only the bank's declaration to the attached amount, so the draft now blocks the whole balance until a recorded limit. A Moroccan author, writing under the old code, treats an earlier order to transfer money to a creditor as still payable, unlike the French ruling. That is one academic view, so the outflow stays contested.
+
+A second agent then reviewed these corrections. It found that the Moroccan author's passage on transfer orders had been missed and the Moroccan limit overstated, that the European case left the declared amount unstated and that a current text of Regulation 269/2014 was available. These were corrected.
 
 The European order was missed because the first search went country by country. The discovery review that asks for the kind of instrument had not been done, and `--work G015` had listed it as missing.
 
 ## Limits
 
-- G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
+- G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after October 2025 were not reviewed.
 - ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
 - Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
 - G015 now has its discovery review, interpretations and wider search. No position is direct authority. The objection above is answered but the corrected version needs a new independent challenge before reliance.
