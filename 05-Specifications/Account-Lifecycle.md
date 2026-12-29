@@ -25,7 +25,7 @@ Record the kind. Never store a bare “frozen” flag.
 
 **Sending.** An order counts as sent at the durable release in SCT-03, the instant or MA dispatch, and the FR booking when an FR customer pays MA directly. Before that point ACC-09 applies.
 
-Death, incapacity, insolvency and closure by the bank are outside this slice. Record the event, stop new orders and unsent work, and send the case to REVIEW.
+Death, incapacity, insolvency and closure by the bank follow [[Account-Holder-Events]]. They are not restriction kinds.
 
 ## Accounts
 

@@ -63,7 +63,7 @@ Filling the missing records found three more points. Council guidance lets a ban
 
 A second agent then reviewed these corrections. It found that the Moroccan author's passage on transfer orders had been missed and the Moroccan limit overstated, that the European case left the declared amount unstated and that a newer text of Regulation 269/2014 was available. These were corrected.
 
-A third agent, new to the text, found that a refused debit could restrict more than the order covers and that the time limit for the declaration was missing. Both were corrected, with cases for a late declaration, a credit under a European order and a Moroccan attachment after sending. A fourth reader found no rule for a restriction that narrows or ends while an outflow is contested. An automatic retest still allowed two readings, so the rule is now simpler. Only the end of every restriction settles a contested amount. Anything less needs a decision.
+A third agent, new to the text, found that a refused debit could restrict more than the order covers and that the time limit for the declaration was missing. Both were corrected, with cases for a late declaration, a credit under a European order and a Moroccan attachment after sending. A fourth reader found no rule for a restriction that narrows or ends while an outflow is contested. An automatic retest still allowed two readings, so the rule is now simpler. Only the end of every legal restriction settles a contested amount. Anything less needs a decision.
 
 The European order was missed because the first search went country by country. The discovery review that asks for the kind of instrument had not been done, and `--work G015` had listed it as missing.
 
@@ -76,7 +76,7 @@ The European order was missed because the first search went country by country. 
 - Tax attachments, criminal seizures and pledges can also restrict an account. They were not searched. ACC-08 sends an unknown kind to REVIEW.
 - Structured review of BKS-05 stays blocked by open gaps in its dependencies.
 - Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
-- Death, incapacity, insolvency and closure by the bank stop at REVIEW.
+- Death, incapacity, insolvency and closure by the bank were outside this audit. They now follow [[Account-Holder-Events]] under G016.
 - The existing payment examples were not executed. Tags and structure checks do not show that a case is legally correct.
 
 Reopen on a ruling on transfers in progress, a new restriction kind or a change to the closing model.

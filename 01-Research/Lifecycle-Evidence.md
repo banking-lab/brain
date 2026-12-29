@@ -50,4 +50,4 @@ The same €80 credit has different outcomes. A sanctions freeze can accept the 
 - Whether a debit from the preserved amount under S346 needs the customer posting, as well as the settlement between banks, before the declaration. The draft uses settlement and records both.
 - Whether S338 governs a French protective attachment, and whether a Moroccan bank may complete an ordinary transfer order as S351 accepts for a cheque and a standing order to pay a creditor. Whether a Moroccan attachment leaves money above its amount free.
 - Whether a freeze or attachment that takes effect after dispatch stops the bank from completing the customer debit, reaches a later credit or prevents reversal of a mistaken credit. The same question covers an ordinary payment already debited but not settled, and whether a frozen instant credit confirms availability. Registered as G015 in [[Knowledge-Gaps]].
-- Whether an order given shortly before death survives it. French and Belgian insolvency and succession law were not searched.
+- Death, incapacity, insolvency and closure by the bank. See [[Holder-Event-Evidence]].

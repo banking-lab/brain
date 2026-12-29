@@ -59,3 +59,7 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M055 | G015 | K021 | E240 | French joint accounts, Crédit Mutuel | different | unclear | silent | Whole joint balance will be blocked. Pending transfers are not mentioned |
 | M056 | G015 | K021 | E250 | Dutch business accounts, Rabobank | different | unclear | silent | No disposal of the attached balance. Orders already sent are not mentioned |
 | M057 | G015 | K021 | E251 | Luxembourg accounts, Rothschild & Co | different | unclear | silent | All sums or the claimed amount are blocked depending on the measure. Pending transfers are not mentioned |
+| M070 | G016 | K030 | E290 | Belgian accounts, KBC | different | unclear | silent | Carries out payments entered earlier with a later date. An order already sent is not described |
+| M071 | G016 | K030 | E295 | Belgian accounts, ING | different | unclear | silent | Disclaims liability before notice. Pending orders are not described |
+| M072 | G016 | K030 | E296 | Belgian accounts, Beobank | different | unclear | silent | Deletes standing orders on notice. A sent transfer is not described |
+| M073 | G016 | K030 | E297 | French business accounts, Crédit Mutuel | different | unclear | silent | Blocks what is initiated after death. Earlier orders are not described |
