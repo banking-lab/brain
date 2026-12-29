@@ -31,3 +31,8 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M025 | G014 | K012 | E073 | FR historical retail | unclear | different | silent | Defective execution established |
 | M026 | G014 | K012 | E074 | DE retail | same | different | silent | Closed recipient |
 | M027 | G014 | K012 | E075 | FR retail | same | different | silent | Customer visibility only |
+| M028 | G014 | K012 | E112 | BE May 2025 | same | different | silent | Trace on request. No determination from silence |
+| M029 | G014 | K012 | E113 | BE October 2025 | same | different | silent | Same bank, proof of timely receipt distinguished from non-execution |
+| M030 | G014 | K012 | E114 | FR 2026 | same | different | silent | Complaint and liable defect stated. Missing proof at B unresolved |
+| M031 | G014 | K012 | E115 | FR August 2018 | same | different | silent | Defective payment versus unauthorised clock |
+| M032 | G014 | K012 | E116 | FR June 2026 | same | different | silent | Same institution, revised notice terms leave disputed state open |

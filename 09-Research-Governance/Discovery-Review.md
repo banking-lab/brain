@@ -28,4 +28,5 @@ The internal passage is a search anchor. E IDs identify external constraints or 
 | D022 | G014 | mechanism | reconciliation | Ordinary-Transfers | bank exposure | E076 | Does refund prove reversal? | Keep payable until final evidence | assessed |
 | D023 | G014 | mechanism | authority | Ordinary-Transfers | verified authority | E065 | Can subsequent proof authorize collection? | No such authority established here | assessed |
 | D024 | G014 | reframe | time | Ordinary-Transfers | A late report | E069 | Report delayed but credit timely? | Test actual bank credit independently of receipt | assessed |
+| D026 | G014 | reframe | notice | Ordinary-Transfers | earliest known customer awareness | E065 E105 E107 E114 | Does the bank’s own alarm prove a claim or allow it to wait for one? | Vary notification and trace request separately at identical execution facts | assessed |
 | D025 | G014 | reframe | prior credit | Ordinary-Transfers | Reuse any existing credit | E065 | What if restored before rejection? | Reconcile exposure without duplicate value | assessed |

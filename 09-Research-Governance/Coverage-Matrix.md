@@ -101,9 +101,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 | [[Ordinary-Cases]] |
 | SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 | [[Ordinary-Cases]] |
 | SCT-06 | [[Ordinary-Transfers]] | policy | S160 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 | [[Ordinary-Cases]] |
-| SCT-07 | [[Ordinary-Transfers]] | policy | S077 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 | [[Ordinary-Cases]] |
+| SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] |
 | REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
-| REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 | [[Delayed-Confirmation]] |
+| REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 OPS-09 | [[Delayed-Confirmation]] |
 | REC-03 | [[Payment-Recovery]] | policy | - | COR-05 | - |
 | REC-04 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-05 | [[Payment-Recovery]] | policy | S051 S160 | MSG-01 | [[Delayed-Confirmation]] |
@@ -136,16 +136,33 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CLR-08 | [[Clearing-Settlement]] | policy | S160 | CLR-02 CLR-04 SCT-12 | [[Ordinary-Cases]] |
 | PRF-02 | [[Message-Contracts]] | external | S067 S068 | - | [[Ordinary-Cases]] |
 | PRF-03 | [[Message-Contracts]] | external | S175 S176 | PRF-02 | [[Ordinary-Cases]] |
-| SCT-08 | [[Ordinary-Transfers]] | external | S077 S160 | - | [[Ordinary-Cases]] |
+| SCT-08 | [[Ordinary-Transfers]] | external | S077 S160 S204 S186 S194 S195 | - | [[Ordinary-Cases]] |
 | SCT-09 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
 | SCT-10 | [[Ordinary-Transfers]] | external | S077 S160 | - | [[Ordinary-Cases]] |
 | SCT-11 | [[Ordinary-Transfers]] | external | S160 S051 | - | [[Ordinary-Cases]] |
 | SCT-12 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-13 | [[Ordinary-Transfers]] | external | S077 | - | [[Ordinary-Cases]] |
-| SCT-14 | [[Ordinary-Transfers]] | external | S077 S051 | - | [[Ordinary-Cases]] |
+| SCT-14 | [[Ordinary-Transfers]] | external | S077 S051 S204 S186 S187 S189 | - | [[Ordinary-Cases]] |
 | SCT-15 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-16 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-17 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
-| SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 | SCT-14 REC-07 | [[Ordinary-Cases]] |
+| SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 S204 S186 | SCT-14 REC-07 OPS-09 | [[Ordinary-Cases]] |
 | SCT-19 | [[Ordinary-Transfers]] | policy | S160 | SCT-15 SCT-16 SCT-17 SCT-18 MSG-05 MSG-06 MSG-07 PRF-03 CLR-04 | [[Ordinary-Cases]] |
 | SCT-20 | [[Ordinary-Transfers]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-19 | [[Ordinary-Cases]] |
+| OPS-01 | [[Operational-Evidence]] | policy | S079 S203 | - | [[Operational-Evidence]] |
+| OPS-02 | [[Operational-Evidence]] | policy | S202 S203 | - | [[Operational-Evidence]] |
+| OPS-03 | [[Operational-Evidence]] | policy | S079 S201 | - | [[Operational-Evidence]] |
+| OPS-04 | [[Operational-Evidence]] | policy | S079 | - | [[Operational-Evidence]] |
+| OPS-05 | [[Operational-Evidence]] | policy | S079 S202 | - | [[Operational-Evidence]] |
+| OPS-06 | [[Operational-Evidence]] | policy | S205 S203 | - | [[Operational-Evidence]] |
+| OPS-07 | [[Operational-Evidence]] | policy | S206 S207 S208 | - | [[Operational-Evidence]] |
+| OPS-08 | [[Operational-Evidence]] | policy | S208 S209 | - | [[Operational-Evidence]] |
+| OPS-09 | [[Operational-Evidence]] | policy | S211 | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 OPS-07 OPS-08 | [[Operational-Evidence]] |
+| AGT-01 | [[Agent-Evaluation]] | policy | S212 S214 | OPS-09 | [[Agent-Evaluation]] |
+| AGT-02 | [[Agent-Evaluation]] | policy | S210 S212 S216 | AGT-01 | [[Agent-Evaluation]] |
+| AGT-03 | [[Agent-Evaluation]] | policy | S215 S216 | AGT-02 | [[Agent-Evaluation]] |
+| AGT-04 | [[Agent-Evaluation]] | policy | S211 S213 | AGT-03 | [[Agent-Evaluation]] |
+| EVAL-01 | [[Agent-Evaluation]] | policy | S220 S223 | OPS-09 | [[Agent-Evaluation]] |
+| EVAL-02 | [[Agent-Evaluation]] | policy | S217 S222 | EVAL-01 | [[Agent-Evaluation]] |
+| EVAL-03 | [[Agent-Evaluation]] | policy | S217 S218 S219 | EVAL-02 AGT-04 | [[Agent-Evaluation]] |
+| EVAL-04 | [[Agent-Evaluation]] | policy | S218 S220 S221 | EVAL-03 | [[Agent-Evaluation]] |

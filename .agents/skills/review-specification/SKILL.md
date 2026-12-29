@@ -20,3 +20,5 @@ Before indexing, draw the posting sequence from the governing procedure. At each
 Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.
 
 For legal questions follow [legal scope](../../../09-Research-Governance/Legal-Scope.md). Run `python3 -B scripts/research.py --legal GAP` with the actual ID. Check shared and local primary texts per issue, effective dates, conflicting readings, access alternatives and contractual fit. Challenge omissions independently. Keep qualified interpretation open.
+
+Run `python3 -B scripts/research.py --controls RULE` for the proposed scope. Follow [draft review](../../../09-Research-Governance/Draft-Review.md) to inspect logging, monitoring, audit, tracing, privacy and independent proof for every participating boundary. Record omissions even when cases exist.

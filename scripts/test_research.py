@@ -208,6 +208,8 @@ class HarnessTests(unittest.TestCase):
             f"| A00{i} | G001 | {target} | 2026-01-01 | {status} | No control | Checked API | E006 | New build | {revision} |"
             for i, (target, status) in enumerate([("X001", "authorization"), ("I002", "limited"),
                                                   ("I003", "limited"), ("I004", "limited")], 1))
+        self.attempts += (f"\n| A005 | G001 | Q001 | 2026-01-01 | limited | Checked law | "
+                          f"Checked court index | E001 | New judgment | {revision} |")
         self.gov("Resolution-Attempts", self.attempts)
 
     def test_legal_scope_requires_each_question_issue_and_jurisdiction(self):
@@ -232,6 +234,17 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("Q001/timing/XX link finding evidence in Q001", flags)
         self.gov("Legal-Authorities", self.authority.replace("E001", "E006"))
         self.assertTrue(self.audit().errors)
+
+    def test_foreign_comparator_can_only_be_excluded(self):
+        self.work_fixture()
+        other = self.authority.replace("XX", "DE").replace(" - ", " Comparator only ")
+        self.gov("Legal-Authorities", other)
+        self.assertTrue(self.audit().errors)
+        self.gov("Evidence-Search", self.search.replace("law | context", "law | excluded"))
+        audit = self.audit()
+        self.assertFalse(audit.errors)
+        self.assertIn("Q001/timing/XX verify applicable official authority for XX",
+                      audit.blockers.legal.tasks("G001"))
 
     def test_legal_currency_access_and_fallback(self):
         self.work_fixture()
@@ -622,10 +635,27 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse(audit.errors)
         tasks, waits = audit.blockers.work("G001")
         self.assertFalse(tasks)
-        self.assertEqual(len(waits), 4)
+        self.assertEqual(len(waits), 5)
         with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
             for command, expected in [("work", 2), ("discover", 2), ("resolve", 2), ("decision", 2)]:
                 self.assertEqual(research.main(["--as-of", "2026-01-01", "--" + command, "G001"]), expected)
+
+    def test_qualified_question_requires_follow_through_even_without_studies(self):
+        self.work_fixture()
+        self.register("legal", "inaccessible")
+        for name in ("Resolution-Attempts", "Implementation-Evidence", "Experiment-Plans",
+                     "Counterexample-Checks"):
+            self.gov(name, "# Empty")
+        b = self.audit().blockers
+        self.assertIn("Q001 pursue and record", " ".join(b.work("G001")[0]))
+
+    def test_review_cannot_hide_available_or_unrelated_question_evidence(self):
+        self.work_fixture()
+        row = self.attempts.splitlines()[-1]
+        self.gov("Resolution-Attempts", row.replace("limited", "available"))
+        self.assertIn("Q001 available — pursue Checked court index", self.audit().blockers.work("G001")[0])
+        self.gov("Resolution-Attempts", row.replace("E001", "E002"))
+        self.assertTrue(self.audit().errors)
 
     def test_one_dependency_cannot_hide_other_candidates(self):
         self.work_fixture()
@@ -633,9 +663,9 @@ class HarnessTests(unittest.TestCase):
             self.gov("Resolution-Attempts", self.attempts.replace("limited", status, 1))
             tasks, waits = self.audit().blockers.work("G001")
             self.assertIn("I002 " + status, tasks[0])
-            self.assertEqual(len(waits), 3)
+            self.assertEqual(len(waits), 4)
         self.gov("Resolution-Attempts", self.attempts.splitlines()[0])
-        self.assertEqual(len(self.audit().blockers.work("G001")[0]), 3)
+        self.assertEqual(len(self.audit().blockers.work("G001")[0]), 4)
 
     def test_missing_methods_are_independent_of_legal_review(self):
         self.work_fixture()
@@ -711,6 +741,12 @@ class HarnessTests(unittest.TestCase):
             self.write("01-Research/Trace.md", body)
             self.assertTrue(self.audit().errors)
 
+    def record_question_limit(self):
+        revision = self.audit().blockers.work_revision("G001")
+        self.gov("Resolution-Attempts",
+                 f"| A005 | G001 | Q001 | 2026-01-01 | limited | Checked law | "
+                 f"Checked court index | E001 | New judgment | {revision} |")
+
     def test_convention_needs_independent_replication(self):
         self.decision_fixture()
         self.register("convention", "silent")
@@ -723,6 +759,7 @@ class HarnessTests(unittest.TestCase):
         self.questions_fixture(2)
         for refs, allowed in [("E006", False), ("E006 E007", False), ("E007", True)]:
             self.gov("Implementation-Evidence", study + "\n" + study.replace("I001", "I002").replace("E006", refs))
+            self.record_question_limit()
             self.challenge()
             a = self.audit()
             self.assertFalse(a.errors)
@@ -741,6 +778,7 @@ class HarnessTests(unittest.TestCase):
                 self.gov("Implementation-Evidence", self.study.replace("simulation", method))
                 self.gov("Experiment-Plans", self.plan.replace("planned | - | -",
                                                               state + " | 2026-01-01 | [[Trace]]"))
+                self.record_question_limit()
                 self.challenge()
                 a = self.audit()
                 self.assertFalse(a.errors)
@@ -816,7 +854,24 @@ class HarnessTests(unittest.TestCase):
         self.write("01-Research/Study.md", "[Other](https://example.org/other)")
         self.assertIn("unregistered citation", " ".join(self.audit().errors))
 
+    def test_operational_review_is_scoped_to_dependencies_and_structured_cases(self):
+        with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
+            def check(rule):
+                return research.main(["--as-of", "2026-01-01", "--controls", rule])
+            self.write("05-Specifications/Cases.md", self.cases + "\nlogging monitoring audit tracing privacy proof")
+            self.assertEqual(check("ZZ-02"), 2)
+            self.assertIn("missing operational case [monitoring] in scope", self.audit().readiness("ZZ-02")[1])
+            self.write("05-Specifications/Cases.md",
+                       self.cases.replace("outcome | ZZ-02", "outcome logging monitoring audit tracing privacy proof | ZZ-02"))
+            self.assertEqual(check("ZZ-01"), 2)
+            self.assertEqual(check("ZZ-02"), 0)
+            self.write("05-Specifications/Cases.md", self.cases.replace(
+                "outcome authority", "outcome authority logging monitoring audit tracing privacy proof"))
+            self.assertEqual(check("ZZ-02"), 0)
+
     def test_review_and_approval_are_separate_and_revision_bound(self):
+        self.write("05-Specifications/Cases.md", self.cases.replace(
+            "outcome authority", "outcome authority logging monitoring audit tracing privacy proof"))
         rev, reasons = self.audit().readiness("ZZ-02")
         self.assertEqual(len(reasons), 2)
         log = f"- Independent review passed ZZ-02 {rev}"

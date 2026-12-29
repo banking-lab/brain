@@ -12,3 +12,5 @@ Run python3 scripts/research.py --ready ID from the root or inspect the full dep
 Before recommending policy or escalating an open question follow [decision research](../../../09-Research-Governance/Decision-Research.md). Compare the evidence layers and bank examples, check conflicts and run the decision check. Keep incomplete research with the researcher.
 
 Report the evidence checked and any limits. For edits follow the vault checks and handoff rules.
+
+Run `python3 -B scripts/research.py --controls RULE` for the proposed scope. Follow [draft review](../../../09-Research-Governance/Draft-Review.md) to inspect logging, monitoring, audit, tracing, privacy and independent proof for every participating boundary. Record omissions even when cases exist.

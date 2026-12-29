@@ -4,6 +4,8 @@ For legal questions, declare [[Legal-Scope]] before synthesis. Match each jurisd
 
 Use this harness to take a banking question from evidence to a reviewable specification. These procedures implement the workflow in [AGENTS.md](../AGENTS.md). The acceptance criteria below are working conventions, not banking regulations. Research and review do not grant access or publication rights.
 
+For technical questions use [research technology](../.agents/skills/research-technology/SKILL.md) and [[Observability-Research]]. Validate the mechanism, version, workload and trust boundary separately from banking authority. Use --controls and [[Draft-Review]] alongside the normal scope checks.
+
 ## Start here
 
 Start unresolved questions in [[Blocker-Register]]. Run the stages in [[Blocker-Resolution]] to decide whether to continue searching, compare implementations, design an experiment or seek qualified review. Classify before researching. Never assume missing evidence gives discretion.

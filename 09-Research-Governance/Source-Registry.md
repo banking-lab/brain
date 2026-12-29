@@ -191,3 +191,41 @@ The review interval is a local reminder, independent of legal effective dates. T
 | S183 | [OpenZeppelin Community Contracts token API, rolling](https://docs.openzeppelin.com/community-contracts/api/token) | 2026-12-29 | 90 | verified | [[Exception-Comparison]] |
 | S184 | [Bank of Ireland 365 terms effective 8 February 2024](https://personalbanking.bankofireland.com/app/uploads/B365-Terms-and-Conditions-effective-8-February-2024.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Evidence]] |
 | S185 | [Belgian Chamber, DOC 54 3131/005, 28 June 2018](https://www.lachambre.be/FLWB/pdf/54/3131/54K3131005.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S186 | [Belgian Economic Law Code, Justel 2013-02-28/19, consolidation through 4 August 2026, generated 20 November](https://www.ejustice.just.fgov.be/img_l/pdf/2013/02/28/2013A11134_F.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S187 | [Chamber, DOC 54 3131/001, 4 June 2018](https://www.lachambre.be/FLWB/pdf/54/3131/54K3131001.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S188 | [Chamber, DOC 52 2179/001, 30 September 2009](https://www.lachambre.be/FLWB/pdf/52/2179/52K2179001.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S189 | [Directive 2015/2366 as adopted, recitals 85–86](https://eur-lex.europa.eu/legal-content/EN-BG/TXT/?uri=CELEX%3A32015L2366) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S190 | [CJEU Tukowiecka, 15 October 2026, ECLI EU C 2026 852](https://juris.curia.europa.eu/juris/document/document.jsf?docid=316350&doclang=EN) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S191 | [CJEU Veracash, 1 August 2025, operative part](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A62023CA0665) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S192 | [German Civil Code §675y, rolling edition](https://www.gesetze-im-internet.de/bgb/__675y.html) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S193 | [Crelan general rules, 5 May 2025](https://www.crelan.be/sites/default/files/documents/reglement-general-operations-bancaires_20250505.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S194 | [Crelan general rules, 6 October 2025](https://www.crelan.be/sites/default/files/documents/reglement-general-operations-bancaires_apd.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S195 | [Crédit Mutuel consumer terms, 2026 edition](https://www.creditmutuel.fr/telechargements/tarifs/conditions-generales/CM_Conditions_Generales_Particuliers-2026.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S196 | [Société Générale consumer terms, 1 August 2018](https://particuliers.sg.fr/staticfiles/Particuliers/Medias/Nos-engagements/Information-reglementaire/cg_convention_compte.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S197 | [Société Générale consumer terms, 21 June 2026](https://static.sg.fr/bigfiles/pri/CG-CAV-PRI-062026.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S198 | [European Parliament PSR procedure 2023/0210, 16 December signature](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023%2F0210%28COD%29) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S199 | [PE-CONS 73/26 of 16 December 2026, Articles 79 and 124](https://data.consilium.europa.eu/doc/document/PE-73-2026-INIT/en/pdf) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S200 | [PE-CONS 72/26, Article 48, December 2026](https://data.consilium.europa.eu/doc/document/PE-72-2026-INIT/en/pdf) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S201 | [DORA 2022/2554 Article 10](https://eur-lex.europa.eu/legal-content/EN/TXT/?qid=1750859231239&uri=CELEX%3A32022R2554) | 2026-12-29 | 90 | verified | [[Operational-Evidence]] |
+| S202 | [W3C Trace Context Recommendation 23 November 2021](https://www.w3.org/TR/trace-context/) | 2026-12-29 | 180 | verified | [[Operational-Evidence]] |
+| S203 | [OpenTelemetry log data model, rolling](https://opentelemetry.io/docs/specs/otel/logs/data-model/) | 2026-12-29 | 90 | verified | [[Operational-Evidence]] |
+| S204 | [DILA LEGI official bulk editions, 8 November baseline and updates to 28 December 2026](https://echanges.dila.gouv.fr/OPENDATA/LEGI/) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S205 | [OTel messaging spans v1.46.0, development](https://opentelemetry.io/docs/specs/semconv/messaging/messaging-spans/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S206 | [OTel collector resiliency, January 2026](https://opentelemetry.io/docs/collector/resiliency/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S207 | [OTel sampling, October 2025](https://opentelemetry.io/docs/concepts/sampling/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S208 | [Prometheus instrumentation, rolling](https://prometheus.io/docs/practices/instrumentation/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S209 | [Google SRE Workbook ch. 5 §6](https://sre.google/workbook/alerting-on-slos/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S210 | [OTel sensitive data, December 2026](https://opentelemetry.io/docs/security/handling-sensitive-data/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S211 | [OTel performance benchmark guidance, rolling](https://opentelemetry.io/docs/specs/otel/performance-benchmark/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S212 | [OTel GenAI agent spans v0.1.0, development](https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/v0.1.0/docs/gen-ai/gen-ai-agent-spans.md) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S213 | [OTel GenAI metrics v0.1.0, development](https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/v0.1.0/docs/gen-ai/gen-ai-metrics.md) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S214 | [OpenAI Agents SDK tracing, rolling](https://openai.github.io/openai-agents-python/tracing/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S215 | [OpenAI Agents SDK human approval, rolling](https://openai.github.io/openai-agents-python/human_in_the_loop/) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S216 | [MCP tools, 25 November 2025](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S217 | [Anthropic agent evaluations, January 2026](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S218 | [τ-bench v1, 17 June 2024](https://arxiv.org/abs/2406.12045) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S219 | [OpenAI agent evaluation guide, rolling](https://developers.openai.com/api/docs/guides/agent-evals) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S220 | [Inspect evaluation logs, rolling](https://inspect.aisi.org.uk/eval-logs.html) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S221 | [Inspect tamper-evident logs, experimental](https://inspect.aisi.org.uk/tamper-evident-logs.html) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S222 | [Inspect sandboxing, rolling](https://inspect.aisi.org.uk/sandboxing.html) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S223 | [SLSA build provenance v1.2](https://slsa.dev/spec/v1.2/build-provenance) | 2026-12-29 | 60 | verified | [[Observability-Research]] |

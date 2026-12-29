@@ -47,7 +47,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E064 | G002 | scheme | excluded | S037 | 2026-12-28 | EPC | Geographic list v8.0 | Search perimeter | Lists countries and territories. Does not establish applicable conduct rules. |
 | E065 | G014 | law | context | S077 | 2026-12-29 | EU | Arts 78–89 | Direct consumer EUR | Burden and remedy distinguish failure and lateness. No specific message timer. |
 | E066 | G014 | law | context | S083 | 2026-12-29 | Belgium | VII.55/3 | Direct order | Prompt restoration where liable. Historical reproduction. |
-| E067 | G014 | law | unavailable | S171 | 2026-12-29 | France | L133-22 I | Direct order | Indexed passages only. Need current consolidated text and treatment of absent proof. |
+| E067 | G014 | law | searched | - | 2026-12-29 | France | S171 L133-22 I online access | Direct order | Article and code PDF blocked. E121 recovers the same article ID independently via DILA. |
 | E068 | G014 | guidance | context | S164 | 2026-12-29 | Banque de France | Délai | Electronic classic | D+1 without automatic proof rule |
 | E069 | G014 | scheme | context | S160 | 2026-12-29 | EPC | CT‑01.03R | Reject | CSM send can follow D+1 |
 | E070 | G014 | operator | context | S161 | 2026-12-29 | EBA CLEARING | CGS features | STEP2 | Funding queue, no retail liability decision |
@@ -63,3 +63,21 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E102 | G014 | law | context | S185 | 2026-12-29 | Belgian Chamber | pp. 39–44, VII.55/3 §1–2 | Direct payer | Parliamentary adoption. Explicit demonstration of compliant receipt and prompt remedy if liable. Current effect unverified |
 | E103 | G002 | law | context | S185 | 2026-12-29 | Belgian Chamber | p. 39 VII.49 | Refusal | Historical authorised order protection subject to conditions and law. Predates instant amendment |
 | E104 | G002 | law | searched | - | 2026-12-29 | France | Légifrance LEGISCTA000035430490 L133-10 refus ordre de paiement | Refusal and notice | Indexed notice language only. Full chapter and compilation unavailable. No authority for pending usage or fresh hold established |
+| E105 | G014 | law | context | S186 | 2026-12-29 | Belgium | VII.41–42, 48–50, 53, 55/2–3, 55/5, 55/7, 55/9 pp. 229–236 | Retail payer | Timely receipt defence, conditional correction, value and trace verified in supplied consolidation through 4 August |
+| E106 | G014 | guidance | context | S187 | 2026-12-29 | Belgian Chamber | pp. 42, 57–59 | Direct payment | Legislative explanation explicitly places risk of uncertain receipt evidence on payer bank. No interim timer |
+| E107 | G014 | guidance | context | S188 | 2026-12-29 | Belgian Chamber | pp. 64–66 | Predecessor notice rule | Awareness and outer limit matter. Distinct from correction upon established failure |
+| E108 | G014 | guidance | context | S189 | 2026-12-29 | EU | Recitals 85–86 | Unclear receipt | Burden, correction and refund rationale. Read with operative Article 89 |
+| E109 | G014 | guidance | excluded | S190 | 2026-12-29 | CJEU | paras 28, 52 | Unauthorised payment | Gross negligence ruling under Articles 73–74 cannot decide authorised execution |
+| E110 | G014 | guidance | excluded | S191 | 2026-12-29 | CJEU | Operative part | PSD1 unauthorised transaction | No transposition of late notification holding to this authorised order |
+| E111 | G014 | law | excluded | S192 | 2026-12-29 | German Ministry of Justice | §675y(1) | German comparator only | Demand and proof wording shows why trigger distinctions matter. No BE or FR authority |
+| E112 | G014 | bank | context | S193 | 2026-12-29 | Crelan | pp. 28–29 | BE payer | May edition separates request for trace from restoration |
+| E113 | G014 | bank | context | S194 | 2026-12-29 | Crelan | pp. 27, 31–32 | BE payer | October terms distinguish timely receipt proof, future date withdrawal and trace |
+| E114 | G014 | bank | context | S195 | 2026-12-29 | Crédit Mutuel | §§3.4.2.3 and 5.2 pp. 13, 16 | FR retail | Agreed deferred transfer and written dispute described. Remedy tied to liability |
+| E115 | G014 | bank | context | S196 | 2026-12-29 | Société Générale | c.1.4.2 p. 9 | FR retail | August 2018 separates unauthorised clock and defective execution |
+| E116 | G014 | bank | context | S197 | 2026-12-29 | Société Générale | C.1.4.2 p. 24 | FR retail | June 2026 adds delay language and keeps separate remedy paths |
+| E117 | G002 | law | context | S186 | 2026-12-29 | Belgium | VII.49 p. 232 | Authorised second order | Conditional non-refusal rule. No pending usage or fresh hold entitlement established |
+| E118 | G014 | guidance | context | S198 | 2026-12-29 | European Parliament | Procedure 2023/0210 | Transition | Signed, file showed publication pending |
+| E119 | G014 | law | excluded | S199 | 2026-12-29 | EU | Recitals 131–132 and Arts 79, 124 | Future PSR | Immediate refund once liable for failure or defect. Article 79 subject to delayed application |
+| E120 | G014 | law | excluded | S200 | 2026-12-29 | EU | Art 48 | Future directive | Repeal of PSD2 delayed 21 months from entry into force |
+| E121 | G014 | law | context | S204 | 2026-12-29 | France | Monetary Code L133-1–2, 5, 8–10, 13–14, 21–24 and D133-2 | Consumer EUR direct | Receipt boundary, notice, proof, trace and remedy. L133-22 I has no explicit status-message timer |
+| E122 | G002 | law | context | S204 | 2026-12-29 | France | L133-10 I, L133-13 | Authorised order | Notice and deemed non-receipt on refusal. No affirmative pending usage or hold authority |

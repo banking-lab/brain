@@ -38,7 +38,8 @@ class LegalReview:
             row = Authority(*values)
             e = audit.decisions.records[gap].get(ref)
             if (gap not in self.scope or not e or e[1] != "law"
-                    or row.area not in self.areas(gap)
+                    or not re.fullmatch("[A-Z][A-Z0-9-]+", row.area)
+                    or (row.area not in self.areas(gap) and e[2] != "excluded")
                     or row.provenance not in {"official", "reproduction", "index", "unavailable"}
                     or row.currency not in {"applicable", "historical", "unconfirmed"}
                     or blank(row.period) or blank(row.primary)):
