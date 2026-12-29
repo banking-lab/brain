@@ -314,3 +314,83 @@ A is a valid committed dispatch, B an effective pre-commit stop and C the expiry
 |---|---|---|---|---|
 | recall-order | recall-race | AB | Before commit require proven cancellation | After commit match case and reason |
 | debit-boundary | debit-order | AB | Release unrestricted hold | After debit open recovery instead |
+
+## Scope of proof
+
+For each proposition compare the recorded observations in [[Public-Traces]]. These local review intervals limit a fixture, never the validity of law or the lifetime of a claim. Start is inclusive and stop exclusive. A match supports only the named proposition. Incompatibility rejects its use for that proposition. Missing evidence is inconclusive. Neither outcome determines the fate of funds. See [[Message-Audit]].
+
+| Path | Set | Rule | Note | Trigger | Observation |
+|---|---|---|---|---|---|
+| issuer-control | P | MSG-04 | Delayed-Confirmation | wrong-issuer positive | Malformed evidence quarantined |
+
+| Proposition | Path | Start | Stop | Only supported fact | Required dimensions |
+|---|---|---|---|---|---|
+| acceptance | issuer-control | 2026-09-30 | 2027-01-01 | Payee bank acceptance reported to its service | profile=Inst25 instrument=INST sender=payeePSP receiver=payeeCSM purpose=original status=group-ACCP original=O42 leg=L1 |
+
+## Message and adapter evidence
+
+M concerns message authority. A extends the message scope across interfaces. Keep mandatory evidence in protected records even when diagnostic sampling is disabled.
+
+| Path | Set | Rule | Note | Trigger | Observation |
+|---|---|---|---|---|---|
+| route-check | M | MSG-09 | Message-Trials | Same pacs.008.001.08 | One authorised route or quarantine |
+| relay-check | M | MSG-09 | Message-Trials | Authorized relay | ACK records transport only |
+| version-check | M | MSG-09 | Message-Trials | Delayed reply after | No crosswalk means review |
+| timeline | M | MSG-09 | Message-Trials | Compare EPC and Swift | November 2029 Tracker cancellation |
+| retired-date | M | MSG-09 | Message-Trials | Replay the withdrawn | Enforce current information duties |
+| service-leg | M | MSG-09 | Message-Trials | Keep UETR across FR | One FR journal |
+| no-cover | M | MSG-09 | Message-Trials | Offer separate CORE | Neither is a supported serial continuation |
+| restricted | M | MSG-09 | Message-Trials | Lose spans and duplicate | denied disclosure |
+| original-name | M | PRF-01 | Delayed-Confirmation | Group ACCP with INST | Quarantine the latter two |
+| reason-route | M | PRF-01 | Delayed-Confirmation | Same TM01 | only toward beneficiary |
+| reminder | M | MSG-05 | Delayed-Confirmation | Replay a pacs.028 | Investigate the wrong reference |
+| revoked-role | M | MSG-04 | Delayed-Confirmation | Replay an unchanged message | Deny disclosure |
+| item-identity | M | PRF-02 | Ordinary-Cases | External batch has PART | Isolate the unsupported batch |
+| resolution | M | MSG-06 | Ordinary-Cases | Same camt.029 family | Match case and resolution separately |
+| report-owner | M | MSG-08 | Corridor-Cases | Pending then booked | Keep beneficiary access separate |
+| lost-offset | A | ADP-07 | Message-Trials | Store broker offset | One role despite two sources |
+| external-output | A | ADP-07 | Message-Trials | Crash between financial effect | independently recorded effect |
+| hidden-debit | A | ADP-07 | Message-Trials | Import balanced statement | role count fails |
+| pages | A | ADP-01 | Ledger-Trials | Opening €500 | Halt at the missing page |
+| backfill | A | ADP-03 | Ledger-Trials | Lost subscription | open inquiry on finality conflict |
+| disconnected | A | ADP-07 | Message-Trials | Disconnect after tentative | Stop on a different finalized hash |
+| agent-repair | A | ADP-07 | Message-Trials | Operator and agent resume | one recovery owner |
+
+| Link | Set | First | Required phrase | Second | Required phrase |
+|---|---|---|---|---|---|
+| distinct-roles | M | MSG-01 | authenticated sender and receiver | MSG-04 | authorised result issuer |
+| case-binding | M | MSG-05 | cancellation reference | MSG-06 | Match the resolution |
+| item-binding | M | PRF-02 | group PART | MSG-04 | status level |
+| reverse-leg | M | MSG-07 | separate reverse funding | MSG-08 | usable funds |
+| durable-output | A | ADP-05 | durable work request | ADP-07 | independent checkpoint |
+| event-proof | A | ADP-03 | approved finality | ADP-07 | complete source range |
+
+| Claim | Path | Source | Locator in observation | Required wording in rule |
+|---|---|---|---|---|
+| instant-direction | reason-route | S068 | §2.2 | Only TM01 toward |
+| ordinary-part | item-identity | S067 | §2.3 | group PART |
+| epc-timing | timeline | S315 | 29 October | Cross-profile receipt |
+| swift-timing | timeline | S316 | pp6–7 | Cross-profile receipt |
+| external-position | external-output | S321 | delivery semantics | complete source range |
+
+| Fault | Set | Boundary | Path | Required checks | Expected signal | Forbidden fragment | Missing fragment |
+|---|---|---|---|---|---|---|---|
+| relay-wrong | M | issuer | relay-check | proof deadline inquiry | Quarantine forgery | debit again | Issuer chain |
+| denied-query | M | agent | restricted | logging monitoring tracing audit privacy proof | Independent monitor | raw parties | heartbeat |
+| unlisted | M | file | item-identity | proof recovery | correct reason and phase | accept the unlisted | File manifest |
+| missing-page | A | importer | pages | proof recovery | Pending stays separate | fill a gap | complete page roster |
+| removed-log | A | ledger | disconnected | proof recovery | No final effect | Reverse bank funds | Trusted checkpoint |
+| lost-reply-bank | A | remote | lost-offset | sequence proof inquiry | Query primary | debit twice | Source range |
+| revoked-agent | A | agent | agent-repair | logging monitoring tracing audit privacy proof | Deny stale permission | leak payload | frozen roster |
+
+| Proposition | Path | Start | Stop | Only supported fact | Required dimensions |
+|---|---|---|---|---|---|
+| stop-reason | reason-route | 2026-09-30 | 2027-01-01 | Beneficiary-facing timeout message | profile=Inst25 direction=toPayee status=RJCT reason=TM01 original=O42 |
+| rejected-item | item-identity | 2026-09-30 | 2027-01-01 | Rejection for the comparison item | profile=SCT25 issuer=service level=item item=P4 status=RJCT phase=before reason=valid |
+| nonreceipt | resolution | 2026-09-30 | 2027-01-01 | Accepted non-receipt claim | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-N purpose=nonreceipt result=ACNR |
+| compatible | version-check | 2027-01-01 | 2027-02-01 | Fictional cross-version reply | service=demo original=v1 reply=v2 crosswalk=approved |
+| first-leg | service-leg | 2026-12-01 | 2027-01-01 | FR correspondent booking | issuer=FR leg=BE-FR uetr=U42 role=account journal=F9 state=booked |
+| file-proof | pages | 2026-12-01 | 2027-01-01 | One complete statement | account=FR-MA currency=EUR period=Dec revision=2 pages=complete opening=prior-close totals=matched |
+| final-event | backfill | 2026-12-01 | 2027-01-01 | Eligible participant event only | chain=N1 genesis=G1 participant=FR service=coordination role=signer contract=C1 event=H7 receipt=success history=complete finality=confirmed |
+| cursor-proof | external-output | 2026-12-01 | 2027-01-01 | Completed external effect | partition=P2 position=41 prefix=complete operation=O42 evidence=bank-journal |
+| confirmed-change | resolution | 2026-09-30 | 2027-01-01 | Confirmed value-date response | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-V purpose=valueDate result=MODI |

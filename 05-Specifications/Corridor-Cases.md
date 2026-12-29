@@ -41,3 +41,9 @@ Use opaque references, separated permissions and tamper detection. Correlate con
 | outcome recovery proof | FX-05 COR-06 MAD-09 | Applied inbound €100 duplicate still unspent after MAD 1,080 credit. Assess authorised return after a rate move | A new purchase at 10.70 costs MAD 1,070, at 10.90 it costs 1,090. Record surplus or shortfall against original proceeds, pending allocation under G004. Check documentary authority, effective cancellation, available funds and separate collection permission | Assume either party owns MAD 10, sweep the customer or spend frozen funds | No authorised price, original application or cumulative return history |
 | outcome proof inquiry | MSG-08 COR-04 FX-05 | Request missing journal after lost response | Match original booking, value date and currency. Restore advice only. Statement family S064 cannot prove customer access | Repeat trade or treat statement delivery as posted credit | No independent bank statement |
 | deadline proof | FX-01 FX-02 FX-03 FX-04 | Clock reads issue plus 60,000 ms, prior quote replayed | Reconstruct both amounts and expiry. Reuse prior accepted order only, fresh intent needs new quote | Round time or lose the locked price | Quote or clock unavailable |
+
+## Account report evidence
+
+| Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
+|---|---|---|---|---|---|
+| outcome proof sequence inquiry | MSG-08 | Pending then booked camt.054 for the same FR account leg followed by statement replay | Match one booked correspondent role. Reconcile independent account history. Keep beneficiary access separate | Credit again on statement or expose another bank account | Balance type, source account or journal provenance missing |

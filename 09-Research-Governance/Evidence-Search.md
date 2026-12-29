@@ -12,7 +12,7 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E009 | G002 | standard | excluded | S073 | 2026-12-28 | Open Banking UK | PeriodicLimits | UK domestic VRP | Calendar and consent periods are VRP-specific. |
 | E010 | G002 | bank | context | S070 | 2026-12-28 | BNP Paribas Fortis | Instant limit FAQ | Belgian accounts | Per-account daily figure, no disclosed timeout transition. |
 | E011 | G002 | bank | context | S071 | 2026-12-28 | Solaris | Daily Limit and daily_used | SEPA instant API | Successful executions on UTC day, same-day returns excluded. No disclosure of unresolved holds. |
-| E032 | G002 | standard | context | S068 | 2026-12-28 | EPC | ISO 20022 pacs.008 usage p. 18 | SCT Inst interbank field | One amount range does not prescribe daily aggregation. |
+| E032 | G002 | standard | context | S068 | 2026-12-29 | EPC | ISO 20022 pacs.008 usage p. 18 | SCT Inst interbank field | One amount range does not prescribe daily aggregation. |
 | E033 | G002 | guidance | context | S069 | 2026-12-28 | European Commission | Question 70 | PSP spending limits | Do not infer a user counter transition from channel controls. |
 | E034 | G002 | operator | context | S086 | 2026-12-28 | ClearBank | Introduction and delayed outbound simulation | Client-managed limits | Delay available without retail counter control. |
 | E035 | G002 | bank | context | S087 | 2026-12-28 | Solaris | Sandbox testing | Outgoing transfers | Success and rejection examples do not isolate missing confirmation. |

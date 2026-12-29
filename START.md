@@ -6,6 +6,7 @@ For tools that do not discover repository instructions, paste this prompt with y
 
 ## Current handoff · 2026-12-29
 
+- **Messages and adapters · 2026-12-29** — After merged #9, see [[Message-Audit]], [[Message-Evidence]] and [[Message-Trials]]. Run --invariants, --mutations, --status and --ready for MSG-09 and ADP-07. Check independent service dates at the next publication. No execution or release. Next proposed audit covers accounting and reconciliation from holds through clearing, FX, reverse value, corrections and closing balances. Trace each economic role to independent journals in both directions. Preserve all five open gaps.
 - **Dispatch · 2026-12-29** — [[History-Review]] extends the merged #8 harness. See [[Dispatch-Evidence]] and [[Ledger-Trials]]. Run `python3 -B scripts/research.py --work G007`, then --status and --ready for DLT-08, DLT-10 and DLT-13. Documentary review complete. Independent build evidence still absent. No active mode, execution or handoff authorised.
 - **Verification · 2026-12-29** — PR #7 merged at `6de23cd`. Run `python3 -B scripts/research.py --mutations` and inspect [[Specification-Verification]] before the next specification change. Extend the finite model for newly exposed boundaries and recheck impacted evidence. Keep G002, G014, G003 and G004 open on their existing terms. No experiment or builder handoff approved.
 - **Delivery** — Follow [Finish every editing task](AGENTS.md#finish-every-editing-task). Local checks run on commit and push. Revisit hosted checks and main protection when public.

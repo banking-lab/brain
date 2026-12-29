@@ -119,3 +119,32 @@ For recall-order A is recall intake and B is commitment. For debit-boundary A is
 |---|---|
 | recall-order | ABR=A BAR=B RAB=A RBA=B ARB=A BRA=B |
 | debit-boundary | ARB=A BRA=B RAB=A ABR=A RBA=B BAR=B |
+
+## Scope witnesses
+
+Dates use the fixture's governing business date. Each observed value represents an independently checked binding for one proposition. The question mark means no reliable observation. Deliberate negatives keep the payload type constant.
+
+| Record | Proposition | Date | Facts | Finding |
+|---|---|---|---|---|
+| inst-confirm | acceptance | 2026-12-29 | profile=Inst25 instrument=INST sender=payeePSP receiver=payeeCSM purpose=original status=group-ACCP original=O42 leg=L1 | supports |
+| inst-impostor | acceptance | 2026-12-29 | profile=Inst25 instrument=INST sender=otherPSP receiver=payeeCSM purpose=original status=group-ACCP original=O42 leg=L1 | incompatible |
+| inst-lost | acceptance | 2026-12-29 | profile=Inst25 instrument=INST sender=? receiver=payeeCSM purpose=original status=group-ACCP original=O42 leg=L1 | inconclusive |
+| timeout-down | stop-reason | 2026-12-29 | profile=Inst25 direction=toPayee status=RJCT reason=TM01 original=O42 | supports |
+| timeout-up | stop-reason | 2026-12-29 | profile=Inst25 direction=toPayer status=RJCT reason=TM01 original=O42 | incompatible |
+| item-four | rejected-item | 2026-12-29 | profile=SCT25 issuer=service level=item item=P4 status=RJCT phase=before reason=valid | supports |
+| batch-only | rejected-item | 2026-12-29 | profile=SCT25 issuer=service level=group item=? status=PART phase=before reason=? | incompatible |
+| claim-answer | nonreceipt | 2026-12-29 | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-N purpose=nonreceipt result=ACNR | supports |
+| other-case | nonreceipt | 2026-12-29 | profile=SCT25 issuer=payeePSP type=camt.029 case=recall-R purpose=nonreceipt result=ACNR | incompatible |
+| new-window | compatible | 2027-01-01 | service=demo original=v1 reply=v2 crosswalk=approved | supports |
+| premature | compatible | 2026-12-31 | service=demo original=v1 reply=v2 crosswalk=approved | incompatible |
+| missing-map | compatible | 2027-01-01 | service=demo original=v1 reply=v2 crosswalk=? | inconclusive |
+| journal-fr | first-leg | 2026-12-29 | issuer=FR leg=BE-FR uetr=U42 role=account journal=F9 state=booked | supports |
+| same-tracker | first-leg | 2026-12-29 | issuer=FR leg=FR-MA uetr=U42 role=account journal=F9 state=booked | incompatible |
+| all-pages | file-proof | 2026-12-29 | account=FR-MA currency=EUR period=Dec revision=2 pages=complete opening=prior-close totals=matched | supports |
+| lost-page | file-proof | 2026-12-29 | account=FR-MA currency=EUR period=Dec revision=2 pages=gap opening=prior-close totals=matched | incompatible |
+| chain-proof | final-event | 2026-12-29 | chain=N1 genesis=G1 participant=FR service=coordination role=signer contract=C1 event=H7 receipt=success history=complete finality=confirmed | supports |
+| tentative | final-event | 2026-12-29 | chain=N1 genesis=G1 participant=FR service=coordination role=signer contract=C1 event=H7 receipt=success history=complete finality=pending | incompatible |
+| output-proved | cursor-proof | 2026-12-29 | partition=P2 position=41 prefix=complete operation=O42 evidence=bank-journal | supports |
+| offset-only | cursor-proof | 2026-12-29 | partition=P2 position=41 prefix=complete operation=O42 evidence=broker | incompatible |
+| confirmed-date | confirmed-change | 2026-12-29 | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-V purpose=valueDate result=MODI | supports |
+| awaiting-fee | confirmed-change | 2026-12-29 | profile=SCT25 issuer=payeePSP type=camt.029 case=claim-V purpose=valueDate result=ACVA | incompatible |
