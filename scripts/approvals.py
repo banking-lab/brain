@@ -62,7 +62,7 @@ def log_warnings(before, after):
             yield f"'{line}' does not count as an approval. Write '- Owner approved RULE REVISION' and nothing else."
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
     for rule, revision in sorted(set(APPROVED.findall(before)) - set(APPROVED.findall(after))):
-        if f"{rule} {revision}" not in withdrawn:
+        if f"Owner approved {rule} {revision}" not in withdrawn:
             yield (f"This change drops the owner approval of {rule} at {revision}. Restore the line, or start it with "
                    "'- Withdrawn' and give the reason.")
 

@@ -23,6 +23,10 @@ class ApprovalTests(TestCase):
 
     def setUp(self):
         test_research.HarnessTests.setUp(self)
+        # The hosted run prints one more line for each warning.
+        hosted = patch.dict(os.environ, GITHUB_ACTIONS="")
+        hosted.start()
+        self.addCleanup(hosted.stop)
         self.git("init", "-q", "-b", "main")
         self.commit()
         self.old = approvals.load(self.root, "HEAD").attested("ZZ-02")
@@ -141,6 +145,15 @@ class ApprovalTests(TestCase):
             shift_left.check_diff("main", True, self.root)
         self.assertIn("WARNING", out.getvalue())
 
+    def test_committed_content_ignores_the_index(self):
+        path = self.root / NOTE
+        path.write_text(path.read_text().replace("Other", "Changed"), encoding="utf-8")
+        self.git("add", "-A")
+        for staged in (False, True):
+            with redirect_stdout(StringIO()) as out:
+                approvals.warn(self.root, "main", staged)
+            self.assertEqual("WARNING" in out.getvalue(), staged)
+
     def test_log_lines(self):
         log = (self.root / approvals.LOG).read_text(encoding="utf-8")
         for text, warning in (
@@ -148,6 +161,7 @@ class ApprovalTests(TestCase):
                 (log.replace("\n", "\r\n"), None),
                 (log.replace(self.old, self.old + " (withdrawn)"), "does not count as an approval"),
                 (log.replace("- Owner", "- Withdrawn 2026-01-01. Owner"), None),
+                (log.replace("- Owner approved", "- Withdrawn 2026-01-01. Independent review passed"), "drops the owner"),
                 ("# Decisions\n", f"drops the owner approval of ZZ-02 at {self.old}")):
             with self.subTest(text):
                 (self.root / approvals.LOG).write_bytes(text.encode())
