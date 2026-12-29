@@ -26,6 +26,8 @@ This table applies to an order that B gave alone on an account recorded as “ea
 | Moroccan safeguard | Stop and ask the court officer | Not applicable | Not applicable | Complete if the court officer confirmed the order, otherwise contest |
 | Any other insolvency or debt settlement procedure, including an unknown one | Stop and go to REVIEW | Contest | Contest | Contest |
 
+**Order by an agent of both.** An agent whom A and B both appointed gives one order for two principals. Work out the result for a sole holder in [[Account-Holder-Events]] and the result in the table above. If they differ, stop an unsent order, contest a sent one and ask for a decision. This is a local choice. No ruling was found on whether such an order survives an event of one principal. An agent of B alone counts as B.
+
 ## Who may give new orders
 
 | A's event | BE | FR | MA |
