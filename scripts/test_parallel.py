@@ -65,6 +65,9 @@ class IdTests(Repository):
         self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S005"})
         (self.root / "Draft.md").write_text("S011 is planned", encoding="utf-8")
         self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S012"})
+        # Other notations with the same letters and width are not IDs.
+        (self.root / "Draft.md").write_text("S-561 ACC44 S99 ACC-444", encoding="utf-8")
+        self.assertEqual(parallel.next_ids(self.root, ["S", "ACC"]), {"S": "S005", "ACC": "ACC-03"})
         with self.assertRaisesRegex(ValueError, "No ID starts with ZZ"):
             parallel.next_ids(self.root, ["S", "ZZ"])
 
@@ -79,6 +82,15 @@ class IdTests(Repository):
         self.assertFalse(clear)
         self.assertIn("S007 in Source-Registry has other text in: remotes/origin/other", text)
         self.assertIn("Checked 2 new rows here against other branches. 1 differ.", text)
+
+    def test_an_earlier_push_of_this_branch_is_no_clash(self):
+        self.commit((TABLE, self.base + "| S020 | first wording |\n"))
+        self.git("update-ref", "refs/remotes/origin/mine", "HEAD")
+        self.commit((TABLE, self.base + "| S020 | second wording |\n"))
+        self.assertTrue(self.output(parallel.report_ids, ["S"])[0])
+        self.git("update-ref", "-d", "refs/remotes/origin/main")
+        with self.assertRaisesRegex(ValueError, "Clashes not checked. Run git fetch"):
+            self.output(parallel.report_ids, ["S"])
 
 
 class FindingsTests(Repository):
@@ -155,13 +167,39 @@ class ChangeTests(Repository):
                     self.assertIn("Still stale", text)
                 self.git("checkout", "-q", ".")
 
+    def test_every_group_of_inputs_is_listed(self):
+        """Compare with the audit's own tables, so a dropped group cannot pass unnoticed."""
+        audit = research.Audit(self.root, date.today())
+        b = audit.blockers
+        named = {gap: parallel.inputs(audit, gap) for gap in b.reviews}
+        for kind, rows in (("evidence record", audit.decisions.records), ("alternative", b.options),
+                           ("study", b.implementations), ("experiment", b.plans), ("attempt", b.attempts),
+                           ("question", b.investigations.questions), ("counterexample", b.investigations.checks),
+                           ("passage cited by a lead", b.discovery.entries)):
+            self.assertTrue(any(rows[gap] for gap in named), kind)
+            for gap in named:
+                self.assertLessEqual({(kind, key) for key in rows[gap]}, named[gap].keys())
+        kinds = {kind for listed in named.values() for kind, _ in listed}
+        self.assertLessEqual({"own rule", "prerequisite rule", "defining note", "example note", "source",
+                              "note citing the same source", "question", "assessment", "classification",
+                              "legal review", "configuration", "survey", "simulation", "discovery leads",
+                              "text around tables", "whole note", "passage sharing its words"}, kinds)
+        gap = next(gap for gap in named if b.plans[gap])
+        plan = sorted(b.plans[gap])[0]
+        b.plans[gap][plan] = b.plans[gap][plan]._replace(record="[[Dispatch-Evidence]]")
+        self.assertIn(("run record", plan), parallel.inputs(audit, gap))
+
     def test_a_recorded_revision_that_cannot_be_rebuilt_is_inconclusive(self):
         digest = research.Audit(self.root, date.today()).blockers.reviews[self.gap][3]
         self.edit("Independent-Challenges", digest, "0" * 64)
         with self.assertRaisesRegex(ValueError, "No commit here records.*Inconclusive"):
             parallel.report_changes(self.root, self.gap)
         self.commit()
-        with self.assertRaisesRegex(ValueError, "no longer give the recorded revision.*\n?.*Inconclusive"):
+        with self.assertRaisesRegex(ValueError, "do not give the recorded revision.*\n?.*Inconclusive"):
             parallel.report_changes(self.root, self.gap)
         with self.assertRaisesRegex(ValueError, "no recorded challenge"):
             parallel.report_changes(self.root, "G999")
+        shallow = self.root / "shallow"
+        self.git("clone", "-q", "--depth", "1", f"file://{self.root}", str(shallow))
+        with self.assertRaisesRegex(ValueError, "lacks the full history.*Inconclusive"):
+            parallel.report_changes(shallow, self.gap)

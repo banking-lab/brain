@@ -36,11 +36,10 @@ def tables(root, revision):
     return data
 
 
-def branches(root):
+def branches(root, *only):
     """List local and fetched branches. One commit can carry several names."""
     result = defaultdict(list)
-    result[git(root, "rev-parse", "HEAD").strip()].append("HEAD")
-    for line in git(root, "for-each-ref", "--format=%(objectname) %(refname:lstrip=1)", "refs/heads",
+    for line in git(root, "for-each-ref", *only, "--format=%(objectname) %(refname:lstrip=1)", "refs/heads",
                     "refs/remotes/origin").splitlines():
         commit, name = line.split()
         result[commit].append(name)
@@ -55,23 +54,22 @@ def documents(root):
 def next_ids(root, prefixes):
     """Count every number named anywhere, so a closed or archived ID is not offered again."""
     pattern = re.compile(r"\b(" + "|".join(map(re.escape, prefixes)) + r")(-?)([0-9]{2,})\b")
-    blobs = {line.split()[2] for commit in branches(root)
+    blobs = {line.split()[2] for commit in {"HEAD", *branches(root)}
              for line in git(root, "ls-tree", "-r", "-z", commit).split("\0") if line.endswith((".md", ".json"))}
     texts = [p.read_text(encoding="utf-8") for p in documents(root)]
     texts.append(subprocess.run(["git", "-C", str(root), "cat-file", "--batch"], input="\n".join(sorted(blobs)).encode(),
                                 stdout=subprocess.PIPE, check=True).stdout.decode("utf-8", "replace"))
-    # Rows set the width, so a case number such as G54728 in a citation is not taken for a gap.
-    width = {}
+    # Rows set the form. Case C-561/19, profile SCT25 and case number G54728 are not IDs.
+    forms = defaultdict(set)
     for text in texts:
         for key in ROW.findall(text):
-            prefix, digits = re.fullmatch(r"([A-Z]+)-?(\d+)", key).groups()
-            width[prefix] = max(width.get(prefix, 0), len(digits))
+            prefix, dash, digits = re.fullmatch(r"([A-Z]+)(-?)(\d+)", key).groups()
+            forms[prefix].add((dash, len(digits)))
     top = {}
     for text in texts:
         for prefix, dash, digits in pattern.findall(research.URL.sub("]", text)):
-            if len(digits) > width.get(prefix, 0):
-                continue
-            top[prefix] = max(top.get(prefix, (0, "", 0)), (int(digits), dash, len(digits)))
+            if (dash, len(digits)) in forms[prefix]:
+                top[prefix] = max(top.get(prefix, (0, "", 0)), (int(digits), dash, len(digits)))
     missing = set(prefixes) - top.keys()
     if missing:
         raise ValueError(f"No ID starts with {', '.join(sorted(missing))}. Use a prefix such as S, E or ACC.")
@@ -80,16 +78,18 @@ def next_ids(root, prefixes):
 
 def clashes(root):
     """Find new rows here whose ID another branch uses in the same table for different text."""
-    base = tables(root, git(root, "merge-base", "HEAD", "origin/main").strip())
+    try:
+        base = tables(root, git(root, "merge-base", "HEAD", "origin/main").strip())
+    except ValueError as error:
+        raise ValueError(f"Clashes not checked. Run git fetch origin with full history first. {error}") from error
     mine = {}
     for path in (root / GOV).glob("*.md"):
         for match in ROW.finditer(path.read_text(encoding="utf-8")):
             mine[path.stem, match[1]] = match[0]
     new = {k: v for k, v in mine.items() if k not in base}
     found = defaultdict(list)
-    for commit, names in branches(root).items() if new else ():
-        if "HEAD" in names:
-            continue
+    # Anything already merged here, including an earlier push of this branch, is not another branch's work.
+    for commit, names in branches(root, "--no-merged=HEAD").items() if new else ():
         other = tables(root, commit)
         for key in new.keys() & other.keys():
             if new[key] != other[key]:
@@ -148,6 +148,12 @@ def inputs(audit, gap):
     if b.plans[gap]:
         named["whole note", "Experiment-Plans"] = b.protocols
         named["whole note", "Decision-Log"] = audit.log
+    for key, plan in b.plans[gap].items():
+        if plan.record != "-":
+            named["run record", key] = audit.notes[plan.record[2:-2]]
+    for key, lead in b.discovery.entries[gap].items():
+        named["passage cited by a lead", key] = [line for line in b.discovery.notes[lead.note].splitlines()
+                                                 if lead.anchor in line]
     for hits in b.discovery.scan(gap).values():
         for _, note, _, line in hits:
             named["passage sharing its words", f"{note}: {line}"] = True
@@ -165,15 +171,17 @@ def report_changes(root, gap):
     if review[3] == now.blockers.revision(gap):
         print(f"{gap} challenge is current. Nothing it depends on has changed.")
         return True
+    if git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
+        raise ValueError("This clone lacks the full history. Run git fetch --unshallow. Inconclusive.")
     added = git(root, "log", "--reverse", "--format=%H", "-S" + review[3], "--", CHALLENGES).split()
     if not added:
-        raise ValueError(f"No commit here records the challenge of {gap}. Fetch the full history. Inconclusive.")
+        raise ValueError(f"No commit here records the challenge of {gap}. Inconclusive.")
     with TemporaryDirectory() as folder:
         with tarfile.open(fileobj=io.BytesIO(git(root, "archive", added[0], text=False))) as archive:
             archive.extractall(folder)
         then = research.Audit(Path(folder), date.today())
         if gap not in then.gaps or then.blockers.revision(gap) != review[3]:
-            raise ValueError(f"The files or checks of {added[0][:9]} no longer give the recorded revision of {gap}. "
+            raise ValueError(f"The files or checks of {added[0][:9]} do not give the recorded revision of {gap}. "
                              "Inconclusive. Review it in full.")
         old, new = inputs(then, gap), inputs(now, gap)
     changed = sorted(k for k in old.keys() | new.keys() if old.get(k) != new.get(k))
@@ -191,7 +199,8 @@ def report_changes(root, gap):
             notes[passage.split(" ", 1)[1].split(": ", 1)[0]] += 1
         print("passage sharing its words:", ", ".join(f"{n} ({c})" for n, c in sorted(notes.items())))
     if not changed:
-        print("No listed input differs. The order, position or an unlisted input changed. Review it in full.")
+        print("No listed input differs. The order or an unlisted input changed. Review it in full.")
+    print("The list explains the revision. It may omit an input, so read the whole difference.")
     print(f"Read the changes with: git diff {added[0][:9]}")
     print("Still stale. Decide whether each change alters the answer, then record a new challenge. "
           "Never copy the new revision alone.")
