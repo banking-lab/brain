@@ -201,3 +201,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
 | BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |
+| EXC-01 | [[Payment-Exceptions]] | policy | S470 S179 S326 | MSG-07 MSG-09 | [[Exception-Cases]] |
+| EXC-02 | [[Payment-Exceptions]] | policy | S160 S179 S378 S471 S472 S470 | EXC-01 MAD-06 MAD-09 MAD-15 SCT-12 | [[Exception-Cases]] |
+| EXC-03 | [[Payment-Exceptions]] | policy | S160 S179 S378 | EXC-02 MSG-07 MAD-09 | [[Exception-Cases]] |
+| EXC-04 | [[Payment-Exceptions]] | external | S092 S160 | - | [[Exception-Cases]] |
+| EXC-05 | [[Payment-Exceptions]] | external | S092 S160 | EXC-04 | [[Exception-Cases]] |
+| EXC-06 | [[Payment-Exceptions]] | policy | S092 S160 | EXC-04 EXC-05 INS-08 INS-10 MSG-06 MSG-07 PRF-01 SCT-19 ACC-11 | [[Exception-Cases]] |
+| EXC-07 | [[Payment-Exceptions]] | external | S077 S190 S191 S335 S371 | - | [[Exception-Cases]] |
+| EXC-08 | [[Payment-Exceptions]] | external | S077 S191 S335 S371 | - | [[Exception-Cases]] |
+| EXC-09 | [[Payment-Exceptions]] | policy | S077 S190 S335 S371 | EXC-07 ACC-17 ACC-11 CFG-06 | [[Exception-Cases]] |
+| EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 | [[Exception-Cases]] |
+| EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S472 S473 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
