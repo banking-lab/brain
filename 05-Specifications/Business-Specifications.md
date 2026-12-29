@@ -11,6 +11,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |
+| [[Joint-Account-Claims]] | ACC | The bank's own claims against a joint account or one of its holders |
 | [[Payment-Rules]] | R, ENT, LIM, VOP | Eligibility, verification, refusal priority and limit consumption |
 | [[Operational-Evidence]] | OPS | Logging, monitoring, tracing, audit, privacy and independent proof |
 | [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]] |
