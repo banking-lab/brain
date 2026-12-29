@@ -81,7 +81,6 @@ Question: how much of a joint balance does an attachment for one holder's debt r
 - How much of a Moroccan joint account an attachment for one holder reaches, and which court decides the other holder's claim.
 - When a Belgian bank "knows" the parts, and whether it may then free the rest without a release.
 - Whether the bank or a court applies the French rule on a spouse's wages under a European order, and whether the spouse may use the debtor's route (S346, Articles 31 and 34) or the one for third parties (Article 39).
-- Whether a French bank leaves the automatic sum under a European order without a decision. The French notice says that it does (S466, point h), which speaks against the more cautious draft in [[Account-Lifecycle]].
 - Whether a French bank may refuse to pay on an attachment of an account that needs every signature.
 
 ## Search limits
