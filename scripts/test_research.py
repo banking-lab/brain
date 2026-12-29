@@ -4,7 +4,7 @@ from datetime import date
 from io import StringIO
 from unittest.mock import patch
 import research
-from review import cues
+from review import cues, draft_questions
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,6 +13,17 @@ from research import Audit, SKILLS, closure
 
 
 class DraftCueTests(unittest.TestCase):
+    def test_booking_capacity_prompt_without_a_named_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "Example.md"
+            for line in ("Available EUR below principal", "Check available funds", "Consume matching hold"):
+                path.write_text(line, encoding="utf-8")
+                output = StringIO()
+                with redirect_stdout(output):
+                    draft_questions(path)
+                self.assertIn("[capacity]", output.getvalue())
+                self.assertIn("Replay at zero available", output.getvalue())
+
     def test_authority_changes_and_collection(self):
         for word in ("revocation", "revoked", "irrevocability", "revoking"):
             self.assertIn("consent", cues(word))

@@ -37,7 +37,7 @@ Use [[Blocker-Resolution]] for the procedure. This is a dated search record, sep
 | P031 | G003 | domestic | MA | E147 E149 E148 | 2026-12-29 | SWIFT entreprise and tarification virements reçus | Different charges and services, no matched blocked return | checked |
 | P032 | G003 | peers | BE FR and comparators | E150 E151 | 2026-12-29 | Compare possession, branch channel and reconversion terms | Different products and jurisdictions | checked |
 | P033 | G003 | language | fr | E134 E149 | 2026-12-29 | virement international / annulation / cours de change | Followed article-specific vocabulary | checked |
-| P034 | G003 | language | ar | E135 E142 | 2026-12-29 | التحويل / الصرف / المادة 521 | Compare Arabic transfer text with French compilation | checked |
+| P034 | G003 | language | ar | E135 E164 | 2026-12-29 | التحويل / الصرف / المادة 521 | Compare Arabic transfer text with French compilation | checked |
 | P035 | G003 | language | en | E146 | 2026-12-29 | international payment / returned / exchange rate | Different currency and loss allocation | checked |
 | P036 | G003 | footprint | Scope MA FR BE | E144 E146 | 2026-12-29 | Check geography and serial route | No single SEPA footprint for this correspondent order | bounded |
 | P037 | G003 | mechanism | D028 D029 D030 D031 D032 D033 D034 D035 K018 | E134 E135 E145 E146 | 2026-12-29 | Compare reservation, duplicate, settlement, inquiry and release across payment models | UETR and return chains cannot prove domestic access or FX entitlement | checked |
@@ -47,7 +47,7 @@ Use [[Blocker-Resolution]] for the procedure. This is a dated search record, sep
 | P042 | G004 | domestic | MA | E183 E185 | 2026-12-29 | SWIFT entreprise and tarification virements reçus | Different charges and services, no matched blocked return | checked |
 | P043 | G004 | peers | BE FR and comparators | E186 E187 E200 E201 | 2026-12-29 | Compare possession, branch channel and reconversion terms | Different products and jurisdictions | checked |
 | P044 | G004 | language | fr | E170 E185 | 2026-12-29 | virement international / annulation / cours de change | Followed article-specific vocabulary | checked |
-| P045 | G004 | language | ar | E171 E178 | 2026-12-29 | التحويل / الصرف / المادة 521 | Compare Arabic transfer text with French compilation | checked |
+| P045 | G004 | language | ar | E171 E202 | 2026-12-29 | التحويل / الصرف / المادة 521 | Compare Arabic transfer text with French compilation | checked |
 | P046 | G004 | language | en | E182 | 2026-12-29 | international payment / returned / exchange rate | Different currency and loss allocation | checked |
 | P047 | G004 | footprint | Scope MA FR BE | E180 E182 | 2026-12-29 | Check geography and serial route | No single SEPA footprint for this correspondent order | bounded |
 | P048 | G004 | mechanism | D041 D042 D043 D044 D045 D046 D047 D048 | E170 E171 E181 E182 | 2026-12-29 | Compare reservation, duplicate, settlement, inquiry and release across payment models | UETR and return chains cannot prove domestic access or FX entitlement | checked |
