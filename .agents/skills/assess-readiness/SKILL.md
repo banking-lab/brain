@@ -14,3 +14,5 @@ Before recommending policy or escalating an open question follow [decision resea
 Report the evidence checked and any limits. For edits follow the vault checks and handoff rules.
 
 Run `python3 -B scripts/research.py --controls RULE` for the proposed scope. Follow [draft review](../../../09-Research-Governance/Draft-Review.md) to inspect logging, monitoring, audit, tracing, privacy and independent proof for every participating boundary. Record omissions even when cases exist.
+
+Use [Specification verification](../../../09-Research-Governance/Specification-Verification.md) for modeled scopes. Record denominators, omissions, surviving mutations and boundary failures separately from the three readiness dimensions. Distinguish an unmodeled scope from a passing one.

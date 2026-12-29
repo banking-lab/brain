@@ -1,0 +1,78 @@
+# Public traces for specification checks
+
+Hand-authored examples, not execution logs. Compare to [[Verification-Model]] and [[Specification-Verification]]. Amounts in minor units. Opening values are booked amounts. Other holds stay intact. EUR principal is independent of the payer currency. Each event gives the payer's booked balance, own hold and available funds after that event. These observations assume intact authority and evidenced timing unless specifically varied.
+
+| Trace | Payer | Opening | Other | EUR | History |
+|---|---|---|---|---|---|
+| instant-success | BE.EUR.customer | 20000 | 0 | 5000 | consent=20000,0,20000 reserve=20000,5000,15000 send=20000,5000,15000 settle=20000,5000,15000 debit=15000,0,15000 replay=15000,0,15000 |
+| instant-release | BE.EUR.customer | 20000 | 3000 | 5000 | consent=20000,0,17000 reserve=20000,5000,12000 send=20000,5000,12000 release=20000,0,17000 replay=20000,0,17000 |
+| instant-late | BE.EUR.customer | 20000 | 0 | 5000 | consent=20000,0,20000 reserve=20000,5000,15000 send=20000,5000,15000 settle=20000,5000,15000 release=20000,0,20000 late=20000,0,20000 replay=20000,0,20000 |
+| ordinary-reject | BE.EUR.customer | 20000 | 0 | 5000 | consent=20000,0,20000 reserve=20000,5000,15000 debit=15000,0,15000 send=15000,0,15000 reject=20000,0,20000 replay=20000,0,20000 |
+| ordinary-return | BE.EUR.customer | 20000 | 0 | 5000 | consent=20000,0,20000 reserve=20000,5000,15000 debit=15000,0,15000 send=15000,0,15000 remedy=20000,0,20000 settle=20000,0,20000 return=20000,0,20000 replay=20000,0,20000 |
+| ordinary-credit | BE.EUR.customer | 20000 | 0 | 5000 | consent=20000,0,20000 reserve=20000,5000,15000 debit=15000,0,15000 send=15000,0,15000 settle=15000,0,15000 replay=15000,0,15000 |
+| direct | FR.EUR.customer | 10000 | 0 | 10000 | consent=10000,0,10000 reserve=10000,10000,0 debit=0,0,0 send=0,0,0 apply=0,0,0 replay=0,0,0 |
+| reverse | MA.MAD.customer | 200000 | 0 | 10000 | consent=200000,0,200000 reserve=200000,108000,92000 send=200000,108000,92000 settle=200000,108000,92000 debit=92000,0,92000 replay=92000,0,92000 |
+| serial-in | BE.EUR.customer | 20000 | 0 | 10000 | consent=20000,0,20000 reserve=20000,10000,10000 send=20000,10000,10000 settle=20000,10000,10000 debit=10000,0,10000 park=10000,0,10000 resume=10000,0,10000 replay=10000,0,10000 |
+| serial-reject | MA.MAD.customer | 200000 | 0 | 10000 | consent=200000,0,200000 reserve=200000,108000,92000 send=200000,108000,92000 reject=200000,108000,92000 release=200000,0,200000 replay=200000,0,200000 |
+| serial-out | MA.MAD.customer | 200000 | 0 | 10000 | consent=200000,0,200000 reserve=200000,108000,92000 send=200000,108000,92000 settle=200000,108000,92000 debit=92000,0,92000 apply=92000,0,92000 replay=92000,0,92000 |
+
+## Journal excerpts
+
+Each line is one pair, with both amounts independently supplied. The ordinary-return example covers the payer bank only. The serial-in example assumes proof of funds sufficient for suspense before the separate application decision. Zero journal rows are expected on rejection before booking and on simple release.
+
+| Entry | Trace | Event | Role | Debit | Amount | Credit | Amount |
+|---|---|---|---|---|---|---|---|
+| a | instant-success | settle | benefit | FR.EUR.asset | 5000 | FR.EUR.customer | 5000 |
+| b | instant-success | debit | spend | BE.EUR.customer | 5000 | BE.EUR.asset | 5000 |
+| c | instant-late | settle | benefit | FR.EUR.asset | 5000 | FR.EUR.customer | 5000 |
+| d | instant-late | late | loss | BE.EUR.exposure | 5000 | BE.EUR.asset | 5000 |
+| e | ordinary-reject | debit | charge | BE.EUR.customer | 5000 | BE.EUR.payable | 5000 |
+| f | ordinary-reject | reject | correct | BE.EUR.payable | 5000 | BE.EUR.customer | 5000 |
+| g | ordinary-return | debit | charge | BE.EUR.customer | 5000 | BE.EUR.payable | 5000 |
+| h | ordinary-return | remedy | advance | BE.EUR.exposure | 5000 | BE.EUR.customer | 5000 |
+| i | ordinary-return | settle | clear | BE.EUR.payable | 5000 | BE.EUR.asset | 5000 |
+| j | ordinary-return | return | recover | BE.EUR.asset | 5000 | BE.EUR.exposure | 5000 |
+| k | ordinary-credit | debit | charge | BE.EUR.customer | 5000 | BE.EUR.payable | 5000 |
+| l | ordinary-credit | settle | clear | BE.EUR.payable | 5000 | BE.EUR.asset | 5000 |
+| m | ordinary-credit | settle | benefit | FR.EUR.asset | 5000 | FR.EUR.customer | 5000 |
+| n | direct | debit | fr-send | FR.EUR.customer | 10000 | FR.EUR.ma | 10000 |
+| o | direct | apply | buy | MA.EUR.nostro | 10000 | MA.EUR.fx | 10000 |
+| p | direct | apply | deliver | MA.MAD.fx | 108000 | MA.MAD.customer | 108000 |
+| q | reverse | settle | fr-receive | FR.EUR.ma | 10000 | FR.EUR.customer | 10000 |
+| r | reverse | debit | sell | MA.EUR.fx | 10000 | MA.EUR.nostro | 10000 |
+| s | reverse | debit | collect | MA.MAD.customer | 108000 | MA.MAD.fx | 108000 |
+| t | serial-in | settle | through | FR.EUR.be | 10000 | FR.EUR.ma | 10000 |
+| u | serial-in | debit | origin | BE.EUR.customer | 10000 | BE.EUR.nostro | 10000 |
+| v | serial-in | park | suspend | MA.EUR.nostro | 10000 | MA.EUR.suspense | 10000 |
+| w | serial-in | resume | release-fx | MA.EUR.suspense | 10000 | MA.EUR.fx | 10000 |
+| x | serial-in | resume | deliver | MA.MAD.fx | 108000 | MA.MAD.customer | 108000 |
+| y | serial-out | settle | reverse-through | FR.EUR.ma | 10000 | FR.EUR.be | 10000 |
+| z | serial-out | debit | sell | MA.EUR.fx | 10000 | MA.EUR.nostro | 10000 |
+| aa | serial-out | debit | collect | MA.MAD.customer | 108000 | MA.MAD.fx | 108000 |
+| ab | serial-out | apply | destination | BE.EUR.nostro | 10000 | BE.EUR.customer | 10000 |
+
+## Time probes
+
+Each row supplies an independent origin, event, unit, cutoff ordinal and results one tick before, exactly at and one tick after. For the ordinal anniversary compare the adjacent instants around the supplied anniversary. U means the observation interval straddles the cutoff or its bounds are absent. For credit the reference is the first instant outside D+1. A missed target never supplies a legal remedy by itself.
+
+| Probe | Origin | Observation | Basis | Threshold | Before | At | After | Uncertain |
+|---|---|---|---|---|---|---|---|---|
+| result | payer-receipt | confirmation | ms | 10000 | in | in | out | U |
+| access | payer-receipt | availability | ms | 10000 | in | in | out | U |
+| clearing | rejection | reject-sent | banking-day | 1 | in | in | out | U |
+| return | settlement | funds-sent | banking-day | 3 | in | in | out | U |
+| credit | first-instant-after-D+1 | bank-credit | ms | 0 | in | out | out | U |
+| quote | quote-issue | consent | ms | 60000 | in | out | out | U |
+| export | performance | full-repatriation | day | 90 | in | in | out | U |
+| sale | bank-receipt | sale | working-day | 3 | in | in | out | U |
+| cancellation | funds-receipt | retransfer | anniversary | 1 | in | in | out | U |
+
+## Operational controls for the original four walkthroughs
+
+These public counterexamples challenge the draft. For each compare normal execution to the stated fault, then suppress the named evidence and require an inconclusive result. A proven duplicate always fails.
+
+| Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
+|---|---|---|---|---|---|
+| outcome capacity proof audit | COR-03 | Whole €100 held for the FR payer then restart at zero free | Consume the authorised reservation once. Lookup returns original booking with immutable actor and hold reference | Require fresh capacity or make a second debit | No hold identity or matching order |
+| outcome logging monitoring tracing proof | COR-05 | Drop FR advice and restart relay with no spans | Durable journal and delivery attempts linked to one investigation. Independent overdue alarm and original receipt retained | Claim usable funds or repeat settlement | FR journal or alert history absent |
+| outcome privacy proof audit | FX-05 | Lose MA process between currency postings and deny an agent export | Before recovery neither currency pair commits. Record denied access and verify one complete pair per currency after replay | Commit one side or export raw party data | Either currency journal or authorisation record missing |

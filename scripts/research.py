@@ -8,11 +8,13 @@ import re
 import sys
 
 if __package__:
+    from . import spec_checks, spec_mutations
     from .blockers import Blockers, COMMANDS
     from .decision_research import DecisionResearch
     from .dimensions import Dimensions
     from .review import CONTROLS, QUESTIONS, case_rows, cues, draft_questions, incomplete
 else:
+    import spec_checks, spec_mutations
     from blockers import Blockers, COMMANDS
     from decision_research import DecisionResearch
     from dimensions import Dimensions
@@ -80,6 +82,18 @@ class Audit:
         self.decisions = DecisionResearch(self)
         self.blockers = Blockers(self)
         self.dimensions = Dimensions(self)
+        self.verification = None
+        if not self.errors and (self.defs.keys() & spec_checks.ROOTS.keys()
+                                or (self.gov / "Verification-Model.md").exists()):
+            try:
+                self.verification = spec_checks.load(self)
+                for rid in spec_checks.ROOTS:
+                    if rid not in self.defs:
+                        self.errors.append(f"missing verification root {rid}")
+                    for failure in self.verification.failures(spec_checks.scope_for(rid)):
+                        self.blocks[rid].add("verification " + failure)
+            except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+                self.errors.append(f"Invalid public verification inputs: {exc}")
 
     def inventory(self):
         references = defaultdict(set)
@@ -298,6 +312,9 @@ class Audit:
 
     def readiness(self, rid):
         revision = self.revision(rid)
+        groups = set().union(*(spec_checks.scope_for(r) for r in closure([rid], self.dependencies)))
+        if groups and self.verification:
+            revision = spec_checks.digest(revision + self.verification.fingerprint(groups))
         reasons = [f"{r} {why}" for r in sorted(closure([rid], self.dependencies))
                    for why in sorted(self.blocks[r])]
         for gap in sorted({flag for r in closure([rid], self.dependencies)
@@ -335,6 +352,9 @@ def main(argv=None):
     mode.add_argument("--ready", metavar="RULE")
     mode.add_argument("--review", nargs="?", const="*", metavar="RULE",
                       help="review all drafts or one rule and its prerequisites before approval")
+    for flag in ("invariants", "mutations"):
+        mode.add_argument("--" + flag, nargs="?", const="*", metavar="RULE",
+                          help="check public " + flag + " globally or at a modeled end-to-end rule")
     mode.add_argument("--details", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -350,6 +370,25 @@ def main(argv=None):
         return 1
     print(f"{args.as_of} | {len(audit.defs)} rules | {len(audit.sources)} sources | "
           f"{len(audit.gaps)} open gaps | structural checks passed")
+    verification = audit.verification
+    selected = args.invariants or args.mutations
+    if selected is not None:
+        if selected != "*" and selected not in audit.defs:
+            parser.error("unknown rule")
+        groups = spec_checks.scope_for(selected)
+        if not verification or not verification.report(groups):
+            return 2
+        if args.mutations:
+            try:
+                return 0 if spec_mutations.run(verification, groups) else 2
+            except (ValueError, KeyError, IndexError, TypeError, RuntimeError) as exc:
+                print("Inconclusive mutation suite", exc)
+                return 2
+        return 0
+    rule = args.review or args.status or args.controls or args.ready
+    groups = spec_checks.scope_for(rule)
+    if verification and groups:
+        verification.report(groups)
     for command in COMMANDS:
         gap = getattr(args, command)
         if gap is not None:
@@ -371,7 +410,10 @@ def main(argv=None):
         for check, locations in cases.items():
             print(check, ", ".join(locations) if locations else "MISSING — " + CONTROLS[check])
         print("Scoped examples only. Inspect coverage and evidence independently.")
-        return 0 if all(cases.values()) else 2
+        missing = verification and any(
+            any(verification.results[g]["faults"].values()) or verification.results[g].get("inventory")
+            for g in groups)
+        return 0 if all(cases.values()) and not missing else 2
     if args.review is not None:
         if args.review == "*":
             scope = set(audit.defs)
@@ -393,6 +435,8 @@ def main(argv=None):
         affected = closure([key], audit.reverse) & audit.defs.keys()
         if key in audit.sources:
             url = URL.search(audit.sources[key][0])[1].split("#")[0]
+            if verification:
+                verification.impact(key)
             print("Decision research:", ", ".join(sorted(audit.decisions.by_source[key])) or "no gap links")
             print("Citing notes:", ", ".join(sorted(audit.urls[url])))
         print("Declared impact:", ", ".join(sorted(affected)) or "no rule links")

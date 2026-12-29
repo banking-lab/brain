@@ -1,5 +1,7 @@
 # Research methodology
 
+Before drafting, obtain an independent reading of primary evidence without showing the proposed model. Preserve the counterexamples and compare them against the draft using [[Specification-Verification]]. Test changes against prior cases before updating any review fingerprint.
+
 For legal questions, declare [[Legal-Scope]] before synthesis. Match each jurisdiction and shared layer in [[Legal-Authorities]] and record separate conclusions, contrary readings and reopening evidence in [[Legal-Findings]]. Run `python3 -B scripts/research.py --legal G014` with the actual gap. Check the full applicable text, conflicts and contractual fit manually. The questions, sufficiency and work checks surface missing coverage. The legal and decision checks also block qualified conclusions. Independently challenge territory selection and issue completeness. With no Python, cross-check each issue against each jurisdiction and the shared law by hand.
 
 After checking each legal issue apply [[Legal-Interpretation]]. Run `python3 -B scripts/research.py --interpret G014` with the actual gap. Challenge the combined application independently. Separate documentary gaps, legal risk and simulation design from release readiness.
