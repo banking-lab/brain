@@ -76,16 +76,19 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M084 | G016 | K033 | E361 | Belgian accounts, Attijariwafa bank Europe | different | unclear | documented | Operations in progress are settled after the relationship ends. A sent transfer is not singled out |
 | M085 | G016 | K030 | E361 | Belgian accounts, Attijariwafa bank Europe | different | unclear | silent | Accepts no blame for carrying out orders the holder gave before death. An order pending at notice is not described |
 | M086 | G016 | K033 | E428 | French consumer accounts, Crédit Agricole | different | unclear | documented | The client keeps money until operations in progress are completed. A sent transfer is not singled out |
-| M087 | G016 | K033 | E429 | French consumer accounts, Société Générale | different | unclear | documented | A period to settle operations in progress, then refusal. A sent transfer is not singled out |
+| M087 | G016 | K033 | E429 | French consumer accounts, Société Générale | different | unclear | documented | A period to settle operations in progress, and refusal of what is presented after closure. Which covers a sent transfer is not said |
 | M088 | G016 | K033 | E430 | French consumer accounts, Banque Populaire | different | unclear | documented | The balance is paid less operations in progress. A sent transfer is not singled out |
 | M089 | G016 | K033 | E431 | French professional accounts, LCL | different | unclear | documented | The balance is paid after operations in progress are settled. A sent transfer is not singled out |
 | M090 | G016 | K033 | E432 | French consumer accounts, Crédit Mutuel | different | unclear | documented | The client keeps enough money until operations in progress are settled. A sent transfer is not singled out |
 | M091 | G016 | K033 | E433 | Belgian accounts, ING | different | unclear | documented | Operations in progress are settled together under the old terms. A sent transfer is not singled out |
-| M092 | G016 | K033 | E434 | Belgian accounts, Argenta | different | unclear | documented | The terms apply until all operations are settled. A sent transfer is not singled out |
+| M092 | G016 | K033 | E434 | Belgian accounts, Argenta | different | unclear | documented | The terms apply until all operations are settled. When the client asks for closure, the account closes only after all orders are carried out. Closure by the bank has no such sentence |
 | M093 | G016 | K033 | E435 | Belgian accounts, Keytrade Bank | different | unclear | documented | Operations in progress are settled. A sent transfer is not singled out |
 | M094 | G016 | K033 | E436 | Belgian accounts, Belfius | different | unclear | silent | Operations in progress are not mentioned |
 | M095 | G016 | K033 | E437 | Belgian accounts, ABN AMRO | different | unclear | silent | Only forward transactions and obligations are mentioned |
 | M096 | G016 | K030 | E428 | French consumer accounts, Crédit Agricole | different | unclear | documented | After a death the balance is paid once operations in progress are completed. Whether an order pending at notice is one is not said |
-| M097 | G017 | K036 | E438 | French consumer joint accounts, Banque Populaire | different | unclear | documented | A holder's notice does not reach operations being completed that day |
+| M097 | G017 | K036 | E438 | French consumer joint accounts, Banque Populaire | different | unclear | documented | A holder's notice does not reach operations still being settled on that day |
 | M098 | G017 | K034 | E438 | French consumer joint accounts, Banque Populaire | different | unclear | silent | The other holder continues. An order pending at notice of death is not described |
 | M099 | G017 | K034 | E439 | French consumer joint accounts, Crédit Agricole | different | unclear | silent | The other holders continue unless the heirs object. An order pending at notice of death is not described |
+| M100 | G016 | K030 | E440 | Belgian accounts, Argenta | different | unclear | documented | Transfers are not carried out while the accounts are blocked after notice of death. A transfer already sent is not singled out |
+| M101 | G017 | K034 | E441 | Belgian accounts of spouses, Argenta | different | unclear | documented | The block covers the spouse's accounts too. A co-holder's transfer already sent is not singled out |
+| M102 | G016 | K030 | E442 | French consumer accounts, Crédit Mutuel | different | unclear | silent | Nothing initiated after the death is posted. An earlier order is not addressed |
