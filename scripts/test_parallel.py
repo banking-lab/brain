@@ -422,6 +422,47 @@ class UpdateTests(Repository):
         self.update()
         self.assertIn("Same files: " + self.note, self.output(parallel.report_update, "reviewed")[1])
 
+    def test_ranges_name_every_rule_in_them(self):
+        for text in ("MSG-01 to MSG-09", "MSG-01 through MSG-09", "MSG-01–09", "MSG-01-MSG-09", "MSG-01 … MSG-09", "MSG-01\nto 09"):
+            self.assertIn("MSG-04", parallel.named_ids(text), text)
+        self.assertEqual(parallel.named_ids("A424–26"), {"A424", "A425", "A426"})
+        self.assertEqual(parallel.named_ids("MSG-01 and MSG-09"), {"MSG-01", "MSG-09"})
+        self.assertEqual(parallel.named_ids("A100–2026 and MSG-09 to MSG-01"), {"A100", "MSG-09", "MSG-01"})
+        self.main((self.other, "b\nMSG-01 to MSG-09 changed.\n"))
+        self.commit(("Mine.md", "MSG-04 waits.\n"))
+        self.git("tag", "-f", "reviewed")
+        self.update()
+        self.assertIn("Same IDs: MSG-04\n", self.output(parallel.report_update, "reviewed")[1])
+
+    def test_rules_on_unchanged_lines_are_named(self):
+        """Either side may name the rule only on a line that it did not touch."""
+        self.git("checkout", "-q", "main")
+        self.commit((self.note, "Uses MSG-04.\n\nOld end.\n"),
+                    (self.other, "# Rule MSG-04\n\nThe bank waits\nfive days.\n\n| SCT-01 | x |\n| SCT-02 | y |\n"))
+        self.git("checkout", "-q", "-B", "task")
+        self.commit((self.note, "Uses MSG-04.\n\nNew end.\n"))
+        self.git("tag", "-f", "reviewed")
+        text = (self.root / self.other).read_text()
+        self.main((self.other, text.replace("five", "six")))
+        self.update()
+        label = "Changed by main and named in a file changed here: One.md: MSG-04\n"
+        self.assertIn(label, self.output(parallel.report_update, "reviewed")[1])
+        # The same meeting with the two sides exchanged.
+        self.git("checkout", "-q", "-B", "task", "main")
+        self.commit((self.other, text.replace("five", "seven")))
+        self.git("tag", "-f", "reviewed")
+        self.main((self.note, "Uses MSG-04.\n\nOther end.\n"))
+        self.update()
+        found = self.output(parallel.report_update, "reviewed")[1]
+        self.assertIn("Changed here and named in a file changed by main: One.md: MSG-04\n", found)
+        # A changed table row is about its own rule, not its neighbours.
+        self.git("checkout", "-q", "-B", "task", "main")
+        self.commit((self.other, (self.root / self.other).read_text().replace("| y |", "| z |")))
+        self.git("tag", "-f", "reviewed")
+        self.main((self.note, "Uses MSG-04 and SCT-01 and SCT-02.\n"))
+        self.update()
+        self.assertIn("Same IDs: SCT-02\n", self.output(parallel.report_update, "reviewed")[1])
+
     def test_manual_content_needs_a_review(self):
         self.main(("Else.md", "x"))
         self.git("merge", "-q", "--no-commit", "main")
