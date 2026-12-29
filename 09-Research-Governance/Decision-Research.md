@@ -1,5 +1,7 @@
 # Research before a policy decision
 
+For legal questions, declare [[Legal-Scope]] before synthesis. Match each jurisdiction and shared layer in [[Legal-Authorities]] and record separate conclusions, contrary readings and reopening evidence in [[Legal-Findings]]. Run `python3 -B scripts/research.py --legal G014` with the actual gap. Check the full applicable text, conflicts and contractual fit manually. The questions, sufficiency and work checks surface missing coverage. The legal and decision checks also block qualified conclusions. Independently challenge territory selection and issue completeness. With no Python, cross-check each issue against each jurisdiction and the shared law by hand.
+
 | Gap | Route | Evidence revision | Binding constraints | Conflict analysis | Remaining uncertainty | Disposition or residual choice |
 |---|---|---|---|---|---|---|
 | G002 | research | - | Restore funds and respect user limits. | Successful usage and interbank reservation are different. | None of the nine banks compared in [[Market-Comparison]] documents the K001 second-order decision. K002 and K003 permissions do not answer it. | Compare the two fictional variants under [[Simulation-Review]]. Seek applicable authority before any live policy choice. |

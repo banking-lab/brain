@@ -12,6 +12,7 @@ if __package__:
     from .configuration import Configuration
     from .discovery import Discovery
     from .investigations import Investigations
+    from .legal import LegalReview
 else:
     from decision_research import blank
     from expansion import Expansion
@@ -19,8 +20,10 @@ else:
     from configuration import Configuration
     from discovery import Discovery
     from investigations import Investigations
+    from legal import LegalReview
 
 COMMANDS = {
+    "legal": "review national and shared authority by legal issue",
     "simulation": "assess isolation of unanswered questions for fictional comparisons",
     "expand": "check geographic coverage, new mechanisms and stopping evidence",
     "configuration": "check decision rights and bank comparisons by setting",
@@ -100,6 +103,7 @@ class Blockers:
                         audit.errors.append(f"{key} unknown implementation method")
 
         self.investigations = Investigations(self)
+        self.legal = LegalReview(self)
         self.discovery = Discovery(self)
         self.configuration = Configuration(audit)
         self.expansion = Expansion(self)
@@ -196,7 +200,8 @@ class Blockers:
         return sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
     def work(self, gap):
-        tasks = self.documentary(gap) + self.investigations.tasks(gap) + self.configuration.tasks(gap)
+        tasks = list(dict.fromkeys(self.documentary(gap) + self.investigations.tasks(gap)))
+        tasks.extend(self.configuration.tasks(gap))
         tasks.extend(self.simulation.tasks(gap))
         waits = []
         if gap not in self.register:
@@ -258,6 +263,7 @@ class Blockers:
             flags.append("split binding and discretionary questions")
         if state == "silent" and any(r[2] == "discretion" for r in records):
             flags.append("reconcile decisive evidence with the silence classification")
+        flags.extend(self.legal.tasks(gap))
         flags.extend(self.expansion.tasks(gap))
         return flags
 
@@ -364,6 +370,12 @@ class Blockers:
             for flag in flags:
                 print(" -", flag)
             return not flags
+        if command == "legal":
+            self.legal.report(gap)
+            flags = self.legal.tasks(gap, deciding=True)
+            for flag in flags:
+                print(" -", flag)
+            return gap in self.legal.scope and not flags
         if command == "questions":
             self.investigations.report(gap)
             flags = self.investigations.tasks(gap)

@@ -1,5 +1,7 @@
 # Blocker resolution
 
+For legal questions, declare [[Legal-Scope]] before synthesis. Match each jurisdiction and shared layer in [[Legal-Authorities]] and record separate conclusions, contrary readings and reopening evidence in [[Legal-Findings]]. Run `python3 -B scripts/research.py --legal G014` with the actual gap. Check the full applicable text, conflicts and contractual fit manually. The questions, sufficiency and work checks surface missing coverage. The legal and decision checks also block qualified conclusions. Independently challenge territory selection and issue completeness. With no Python, cross-check each issue against each jurisdiction and the shared law by hand.
+
 Use this workflow when a specification depends on an unanswered question. A report identifies the next step and records what may continue. It cannot close a gap, declare compliance, authorize an experiment, approve a policy or release builder material.
 
 ## Run the checks
@@ -144,7 +146,7 @@ Archive active rows, challenges and evidence together on closure following [[Dec
 
 ## Worked example on 2026-12-28
 
-G002 has documentary coverage and no decisive answer in the inspected sources. The counter treatment remains legally unresolved. The four hypotheses in [[Competing-Hypotheses]] share one planned, unexecuted comparison in [[Experiment-Plans]]. [[Resolution-Attempts]] records the candidates from [[Implementation-Evidence]]. ClearBank documents delay and leaves underlying customer limits to clients. Solaris describes usage and test outcomes. The checks found no combined trace of missing bank confirmation and admission after restoration. A qualified interpretation could change the legal conclusion. A comparable observed trace could clarify practice only. No preferred policy, independent challenge or experimental approval is recorded.
+G002 has market comparison coverage and no decisive answer in the inspected sources. The counter treatment remains legally unresolved. The four hypotheses in [[Competing-Hypotheses]] share one planned, unexecuted comparison in [[Experiment-Plans]]. [[Resolution-Attempts]] records the candidates from [[Implementation-Evidence]]. ClearBank documents delay and leaves underlying customer limits to clients. Solaris describes usage and test outcomes. The checks found no combined trace of missing bank confirmation and admission after restoration. A qualified interpretation could change the legal conclusion. A comparable observed trace could clarify practice only. [[Independent-Challenges]] tests the framing. National legal coverage remains incomplete. No preferred policy or experimental approval is recorded.
 
 ## Expand a search before stopping
 

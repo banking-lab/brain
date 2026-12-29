@@ -8,7 +8,7 @@ Initial desk audit · 2026-12-28 · No payment tests or independent review took 
 | G003 | R3 R4 MAD-02 MAD-04 | Outbound document flags and inbound test permission cover narrow fictional purposes. | Record explicit permitted and excluded cases and direction-specific examples. Bound any regulatory claims. |
 | G004 | COR-05 COR-06 FX-05 | Recovery after booked FX has no agreed reverse rate or loss owner. | Define the manual stopping point or approve a policy and journal example. |
 | G007 | DLT-08 DLT-10 | No candidate core has demonstrated atomic dispatch and cancellation exclusion. | Reproduce the crash and expiry cases with a candidate or explicitly exclude coordination. |
-| G014 | SCT-07 SCT-18 | For BE and FR direct consumer orders with a booked debit, timely receipt unproved at D+1 and no confirmed failure, when must restoration occur? | Establish applicable national liability trigger, exceptions, value dating and treatment of later proof. Keep immediate trace and confirmed remedies independent. |
+| G014 | SCT-07 SCT-18 | For BE and FR direct consumer orders with a booked debit, timely receipt unproved at D+1 and no confirmed failure, when must restoration occur? | Use [[Legal-Findings]] to establish applicable national liability trigger, exceptions, value dating and treatment of later proof. Keep immediate trace and confirmed remedies independent. |
 
 ## Review notes
 

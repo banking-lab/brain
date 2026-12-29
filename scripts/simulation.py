@@ -129,7 +129,7 @@ class Simulation:
             tasks.extend(self.b.comparison(gap))
             tasks.extend(self.b.investigations.tasks(gap))
             tasks.extend(self.b.discovery.tasks(gap))
-        for issue in tasks:
+        for issue in dict.fromkeys(tasks):
             print(" -", issue)
         print("Assessment only. No execution, production permission, compliance decision or builder approval.")
         return gap in self.rows and not tasks

@@ -1,5 +1,7 @@
 # Research methodology
 
+For legal questions, declare [[Legal-Scope]] before synthesis. Match each jurisdiction and shared layer in [[Legal-Authorities]] and record separate conclusions, contrary readings and reopening evidence in [[Legal-Findings]]. Run `python3 -B scripts/research.py --legal G014` with the actual gap. Check the full applicable text, conflicts and contractual fit manually. The questions, sufficiency and work checks surface missing coverage. The legal and decision checks also block qualified conclusions. Independently challenge territory selection and issue completeness. With no Python, cross-check each issue against each jurisdiction and the shared law by hand.
+
 Use this harness to take a banking question from evidence to a reviewable specification. These procedures implement the workflow in [AGENTS.md](../AGENTS.md). The acceptance criteria below are working conventions, not banking regulations. Research and review do not grant access or publication rights.
 
 ## Start here

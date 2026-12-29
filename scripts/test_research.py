@@ -33,7 +33,7 @@ class HarnessTests(unittest.TestCase):
                        "| ZZ-02 | [[Example]] | policy | - | ZZ-01 | [[Cases]] |")
         self.gov("Source-Registry", self.source)
         self.gov("Coverage-Matrix", self.matrix)
-        for name in ("Blocker-Register", "Competing-Hypotheses", "Implementation-Evidence",
+        for name in ("Legal-Scope", "Legal-Authorities", "Legal-Findings", "Blocker-Register", "Competing-Hypotheses", "Implementation-Evidence",
                      "Experiment-Plans", "Independent-Challenges", "Resolution-Attempts",
                      "Resolution-Questions", "Counterexample-Checks", "Discovery-Review",
                      "Configuration-Review", "Market-Comparison", "Research-Expansion", "Simulation-Review"):
@@ -178,6 +178,11 @@ class HarnessTests(unittest.TestCase):
                  f"| G001 | {name} | 2026-01-01 | {result} | {revision} | Replay risk in D003 | Compared both paths |")
 
     def questions_fixture(self, plans=1):
+        self.gov("Legal-Scope", "| G001 | XX | - | Q001/timing | 2026-01-01 |")
+        self.authority = "| E001 | G001 | XX | official | applicable | 2026-01-01 | Original law | - |"
+        self.finding = "| Q001/timing/XX | G001 | qualified | E001 | Timing open | No rule for delay | Ruling |"
+        self.gov("Legal-Authorities", self.authority)
+        self.gov("Legal-Findings", self.finding)
         self.questions = (
             "| Q001 | G001 | legal | qualified | E001 | Is delay allowed? | Opinion | No default | No law | Counsel |\n"
             "| Q002 | G001 | financial | conditional | E002 E003 E004 E005 E006 E007 | Which balance? | Trace | No debit | No log | Inspect |")
@@ -204,6 +209,73 @@ class HarnessTests(unittest.TestCase):
             for i, (target, status) in enumerate([("X001", "authorization"), ("I002", "limited"),
                                                   ("I003", "limited"), ("I004", "limited")], 1))
         self.gov("Resolution-Attempts", self.attempts)
+
+    def test_legal_scope_requires_each_question_issue_and_jurisdiction(self):
+        self.work_fixture()
+        self.gov("Legal-Scope", "| G001 | XX YY | EU | Q001/timing Q001/proof | 2026-01-01 |")
+        audit = self.audit()
+        for flags in (audit.blockers.investigations.tasks("G001"), audit.blockers.work("G001")[0],
+                      audit.blockers.documentary("G001"), audit.decisions.check("G001")[1]):
+            self.assertIn("Q001/timing/YY assess separately", flags)
+            self.assertIn("Q001/proof/XX assess separately", flags)
+            self.assertIn("Q001/timing/XX verify applicable official authority for EU", flags)
+        self.gov("Legal-Scope", "# Empty")
+        self.assertIn("declare legal jurisdictions and issues", self.audit().blockers.legal.tasks("G001"))
+
+    def test_shared_law_and_bank_terms_cannot_replace_local_law(self):
+        self.work_fixture()
+        self.gov("Legal-Scope", "| G001 | XX | EU | Q001/timing | 2026-01-01 |")
+        self.gov("Legal-Authorities", self.authority.replace("XX", "EU"))
+        self.gov("Legal-Findings", self.finding.replace("E001", "E001 E006"))
+        flags = self.audit().blockers.legal.tasks("G001")
+        self.assertIn("Q001/timing/XX verify applicable official authority for XX", flags)
+        self.assertIn("Q001/timing/XX link finding evidence in Q001", flags)
+        self.gov("Legal-Authorities", self.authority.replace("E001", "E006"))
+        self.assertTrue(self.audit().errors)
+
+    def test_legal_currency_access_and_fallback(self):
+        self.work_fixture()
+        for old, new in [("official", "reproduction"), ("official", "index"),
+                         ("official", "unavailable"), ("applicable", "historical")]:
+            with self.subTest(new=new):
+                row = self.authority.replace(old, new)
+                self.gov("Legal-Authorities", row)
+                flags = self.audit().blockers.legal.tasks("G001")
+                self.assertIn("E001 document distinct alternative access and outcome", flags)
+                self.gov("Legal-Authorities", row.replace(" - ", " Archive failed "))
+                self.assertEqual(self.audit().blockers.legal.tasks("G001"),
+                                 ["Q001/timing/XX verify applicable official authority for XX"])
+        self.gov("Legal-Authorities", self.authority.replace("2026-01-01", "2025-12-31"))
+        self.assertTrue(self.audit().errors)
+        self.gov("Legal-Authorities", self.authority)
+        self.assertTrue(self.audit(31).blockers.legal.tasks("G001"))
+
+    def test_legal_limits_invalidate_reviews_and_block_promotion(self):
+        self.work_fixture()
+        b = self.audit().blockers
+        self.assertFalse(b.legal.tasks("G001"))
+        self.assertTrue(b.legal.tasks("G001", deciding=True))
+        self.gov("Legal-Findings", self.finding.replace("qualified", "supported"))
+        self.assertIn("Q001/timing/XX needs direct authority beyond context",
+                      self.audit().blockers.legal.tasks("G001"))
+        for state in ("conflict", "open"):
+            self.gov("Legal-Findings", self.finding.replace("qualified", state))
+            changed = self.audit().blockers
+            self.assertTrue(changed.legal.tasks("G001"))
+            self.assertNotEqual(changed.work_revision("G001"), b.work_revision("G001"))
+
+    def test_legal_report_requires_supported_parent_and_current_direct_law(self):
+        self.work_fixture()
+        self.gov("Legal-Findings", self.finding.replace("qualified", "supported"))
+        self.gov("Evidence-Search", self.search.replace("law | context", "law | binding")
+                 .replace("discretion", "context"))
+        self.assertIn("Q001 parent legal question remains unresolved",
+                      self.audit().blockers.legal.tasks("G001", deciding=True))
+        self.gov("Resolution-Questions", self.questions.replace("qualified", "supported"))
+        with redirect_stdout(StringIO()):
+            self.assertTrue(self.audit().blockers.report("legal", "G001"))
+            self.gov("Legal-Authorities", self.authority.replace("official", "index"))
+            self.assertFalse(self.audit().blockers.report("legal", "G001"))
 
     def simulation_fixture(self):
         self.work_fixture()
@@ -581,6 +653,7 @@ class HarnessTests(unittest.TestCase):
         self.decision_fixture()
         self.register("legal", "silent")
         self.gov("Evidence-Search", self.search.replace("discretion", "context"))
+        self.questions_fixture()
         a = self.audit()
         self.assertFalse(a.blockers.documentary("G001"))
         self.assertIn("unresolved legal interpretation", a.blockers.resolution("G001")[1])

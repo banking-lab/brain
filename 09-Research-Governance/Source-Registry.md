@@ -190,3 +190,4 @@ The review interval is a local reminder, independent of legal effective dates. T
 | S182 | [Circle post-mint actions, rolling](https://developers.circle.com/crosschain-transfers/post-mint-actions) | 2026-12-29 | 90 | verified | [[Exception-Comparison]] |
 | S183 | [OpenZeppelin Community Contracts token API, rolling](https://docs.openzeppelin.com/community-contracts/api/token) | 2026-12-29 | 90 | verified | [[Exception-Comparison]] |
 | S184 | [Bank of Ireland 365 terms effective 8 February 2024](https://personalbanking.bankofireland.com/app/uploads/B365-Terms-and-Conditions-effective-8-February-2024.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Evidence]] |
+| S185 | [Belgian Chamber, DOC 54 3131/005, 28 June 2018](https://www.lachambre.be/FLWB/pdf/54/3131/54K3131005.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
