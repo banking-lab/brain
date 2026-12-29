@@ -41,13 +41,13 @@ Use [[Harness-Findings]] for reusable lessons. For any change covered by the del
 
 [Work queue](Work-Queue.json) holds durable tasks in priority order. Run `python3 -B scripts/shift_left.py next`. An explicit user task takes precedence. Claim work by changing its state to active in a reviewed branch and checking for competing open PRs. A blocked task needs a reopening condition. Record evidence for done tasks. Select only queued work whose prerequisites are done. When none qualifies, report why. The daily GitHub workflow only recommends work. It does not launch a model, assign an issue or authorize a change.
 
-The queue owns task order. The Next task line in START.md must start with an active or the next eligible queue ID, and local and hosted validation compare them.
+The queue owns task order. The Next task line in START.md must start with an active or the next eligible queue ID and name no other, and local and hosted validation compare them.
 
 The optional SQLite index speeds up repeated impact lookups. It is rebuilt locally from Markdown when inputs, checker code or the day change. A damaged, incomplete, outdated or unwritable index prints a notice and the command computes a fresh result. The checksum catches accidental damage, not a deliberate local edit. Use `python3 -B scripts/shift_left.py assess ACC-01` for a focused review or add `--fresh` to bypass the index. Always use [[Definition-Of-Ready]] directly for release. A cache is never approval evidence.
 
 ## Delivery check
 
-Every change needs one new record in START.md or [[Harness-Findings]], except changes limited to README.md, LICENSE, START.md or [[Harness-Findings]]. Give it a Task not used before. Start the Disposition with a finding from the table above. Fill every field with specific words. Resume may be None when nothing remains. In Evidence name an existing file, note, indexed ID, test or commit, or a pull request. Relative links and wikilinks count. The four files above do not. Pull request numbers are not checked offline. Replace each placeholder in this template and check the staged change with `python3 -B scripts/shift_left.py delivery origin/main --staged`.
+Every change needs one new record in START.md or [[Harness-Findings]], except changes limited to README.md, LICENSE, START.md or [[Harness-Findings]]. Give it a Task not used before. Start the Disposition with a finding from the table above. Fill every field with specific words. Resume may be None when nothing remains. In Evidence name an existing file, note, indexed ID, test or commit, or a pull request. Relative links and wikilinks count. The four files above do not. Pull requests need PR or a Banking Lab link. Their numbers are not checked offline. Replace each placeholder in this template and check the staged change with `python3 -B scripts/shift_left.py delivery origin/main --staged`.
 
 ```
 - Task: question Counterexample: attempted case Disposition: classification Evidence: result Resume: next action

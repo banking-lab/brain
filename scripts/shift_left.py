@@ -163,9 +163,10 @@ def record_problems(fields, files, ids, exists=lambda name: False):
     named = re.findall(r"\b(?:[A-Z]{2,8}-\d{2,}|R\d+|[SG]\d{3,}|HF\d{2,})\b", fields[3])
     # The record's own files and the front page are not evidence for it.
     usable = files - EXEMPT
-    checkable = re.findall(r"\b(?:[0-9a-f]{7,40}|test_\w+)\b", fields[3])
-    pull = re.search(r"(?:/pull/|\bPR #?|#)\d+\b", fields[3])
-    if not (any(("/" + f).endswith("/" + c) for c in cited for f in usable)
+    checkable = re.findall(r"\b(?:[0-9a-fA-F]{7,40}|test_\w+)\b", fields[3])
+    pull = re.search(r"\b(?:PR|pull request)[ -]?#?\d+\b|github\.com/banking-lab/[\w-]+/pull/\d+\b", fields[3], re.I)
+    quoted = set(re.findall(r"`([^`]+)`", fields[3]))
+    if not (quoted & usable or any(("/" + f).endswith("/" + c) for c in cited for f in usable)
             or set(named) & ids or any(map(exists, checkable)) or pull):
         problems.append("Evidence must name an existing file, note, indexed ID, test or commit, or a pull request")
     return problems
@@ -242,6 +243,9 @@ def check_handoff(root):
     if not lead or (lead[1] not in allowed if allowed else lead[1]):
         raise ValueError("START.md Next task must start with an active or the next eligible queue ID: "
                          + (", ".join(sorted(allowed)) or "none eligible"))
+    others = {t["id"] for t in tasks} - {lead[1]}
+    if any(re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", lines[0]) for i in others):
+        raise ValueError("START.md Next task must name one queue ID. Leave the order to the queue.")
     # Only prefixes in use, so standards such as SHA-256 are not mistaken for rules.
     prefixes = {re.match("[A-Z]+", r)[0] for r in rules}
     unknown = {r for r in re.findall(r"\b" + research.RULE + r"\b", text)

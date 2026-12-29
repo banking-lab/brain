@@ -123,7 +123,18 @@ class ImpactTests(TestCase):
             for rid in rules.split():
                 self.assertIn(gap, self.data[rid]["open_gaps"])
                 self.assertIn(gap, self.data[rid]["direct_flags"][rid])
-        self.assertIn("G002", self.data["REC-02"]["open_gaps"])
+        # Independent of the audit's maps: a source shows every gap on a rule it directly supports.
+        gaps = {rid: {g for g, rules in re.findall(r"^\| (G\d+) \| ([^|]+) \|", table, re.M) if rid in rules.split()}
+                for rid in self.audit.defs}
+        matrix = (sl.ROOT / sl.GOV / "Coverage-Matrix.md").read_text(encoding="utf-8")
+        for line in matrix.splitlines():
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if cells[0] in gaps:
+                for sid in re.findall(r"S\d+", cells[3]):
+                    self.assertLessEqual(gaps[cells[0]], set(self.data[sid]["open_gaps"]), (sid, cells[0]))
+        # A gap reached only through prerequisites also counts.
+        self.assertEqual(gaps["BKS-04"], set())
+        self.assertIn("G002", self.data["BKS-04"]["open_gaps"])
         self.assertEqual(self.data["CFG-01"]["open_gaps"], [])
         with redirect_stdout(StringIO()) as out:
             research.main(["--impact", "INS-07"])
@@ -279,13 +290,14 @@ class DeliveryTests(TemporaryCase):
             for where in ("START.md", sl.FINDINGS):
                 self.check(record=good, where=where, staged=staged)
         for evidence in ("[a](a.py)", "../scripts/a.py", "./scripts/a.py", "a.py", "[[Note#Part]]", "commit 0123abc",
-                         "test_real passes", "https://github.com/banking-lab/brain/pull/15", "PR #15",
+                         "test_real passes", "https://github.com/banking-lab/brain/pull/15", "PR #15", "Pull request 13",
+                         "`.githooks/pre-commit`", "commit 0123ABC",
                          "[[05-Specifications/Note|the note]]", "R1 changed"):
             with self.subTest(evidence):
-                files = {"scripts/a.py", "START.md", "05-Specifications/Note.md"}
+                files = {"scripts/a.py", "START.md", "05-Specifications/Note.md", ".githooks/pre-commit"}
                 fields = sl.RECORD.findall(good.replace("See `scripts/a.py`", evidence))[0]
                 self.assertEqual(sl.record_problems(
-                    fields, files, {"R1"}, {"0123abc", "test_real"}.__contains__), [])
+                    fields, files, {"R1"}, {"0123abc", "0123ABC", "test_real"}.__contains__), [])
         self.check(record=good.replace("Return to audit", "None."))
         self.git("reset", "-q", "--hard", "main")
         self.write("scripts/test_a.py", "def test_real(self):")
@@ -310,7 +322,8 @@ class DeliveryTests(TemporaryCase):
                 "Evidence: result Resume: next action",
                 "- Task: x Counterexample: y Disposition: z Evidence: a Resume: b",
                 "- Task: tbd tbd Counterexample: tbd tbd Disposition: Isolated draft error Evidence: `scripts/a.py` Resume: tbd",
-                good.replace("scripts/a.py", "README.md"),
+                good.replace("scripts/a.py", "README.md"), good.replace("See `scripts/a.py`", "Step #1 was done"),
+                good.replace("See `scripts/a.py`", "https://github.com/other/repo/pull/3"),
                 "- Task: my question Counterexample: an attempted case Disposition: existing checks suffice classification "
                 "Evidence: `scripts/a.py` Resume: the next action",
                 good.replace("scripts/a.py", "START.md"), good.replace("Three orders swapped", "None"),
@@ -396,17 +409,19 @@ class QueueTests(TemporaryCase):
         self.handoff("- **Next task** — none eligible", self.first)
         self.handoff("- **Next task** — `first`, starting from `main`. Uses SHA-256, ISO-20022, PR-15, "
                      "R2026 and CT-01. Run `python3 -B scripts/shift_left.py next`", queued)
-        for line, task in [("- **Next task** — repeat the finished audit", queued),
+        for line, *listed in [("- **Next task** — repeat the finished audit", queued),
                            ("- **Next task** — `other`", queued), ("no task", queued),
                            ("- **Next task** — `first`", self.first),
                            ("- **Next task** — `first`\n- **Next task** — `first`", queued),
                            ("- **Next task** — `first` for R99", queued),
                            ("- **Next task** — the finished audit, not `first`", queued),
+                           ("- **Next task** — `first`. Finished. Do `second` instead", queued,
+                            dict(queued, id="second", after=["first"])),
                            ("- **Next task** — none eligible", queued),
                            ("- **Next task** — `first`", dict(queued, rule="ZZ-99")),
                            ("- **Next task** — `first`", dict(queued, state="odd"))]:
             with self.subTest(line), self.assertRaises(ValueError):
-                self.handoff(line, task)
+                self.handoff(line, *listed)
 
     def test_repository_handoff(self):
         sl.check_handoff(sl.ROOT)
