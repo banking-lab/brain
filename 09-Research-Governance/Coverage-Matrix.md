@@ -192,7 +192,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-15 | [[Account-Holder-Events]] | policy | S077 S250 S335 S337 S371 S372 S377 S378 S386 S417 | ACC-08 | [[Holder-Event-Cases]] |
 | ACC-16 | [[Account-Holder-Events]] | policy | S370 S371 S372 S374 S376 S377 S378 S380 S384 S385 S390 S396 | ACC-15 ACC-09 | [[Holder-Event-Cases]] |
 | ACC-17 | [[Account-Holder-Events]] | policy | S077 S250 S335 S337 S370 S371 S372 S374 S375 S377 S378 S379 S380 S382 S383 S386 S387 S388 S389 S390 S391 S396 S397 S417 S439 S442 | ACC-15 ACC-10 ACC-18 INS-08 SCT-18 | [[Holder-Event-Cases]] |
-| ACC-18 | [[Account-Holder-Events]] | policy | S176 S250 S333 S335 S345 S371 S372 S373 S376 S377 S378 S379 S380 S381 S386 S387 S397 S406 S418 S430 S432 S433 S434 S435 S442 S451 | ACC-15 ACC-07 ACC-11 INS-07 INS-12 SCT-06 | [[Holder-Event-Cases]] |
+| ACC-18 | [[Account-Holder-Events]] | policy | S176 S250 S333 S335 S345 S371 S372 S373 S376 S377 S378 S379 S380 S381 S386 S387 S397 S406 S418 S430 S432 S433 S434 S435 S442 S453 | ACC-15 ACC-07 ACC-11 INS-07 INS-12 SCT-06 | [[Holder-Event-Cases]] |
 | ACC-19 | [[Account-Holder-Events]] | policy | S250 S335 S345 S371 S381 S390 S411 S442 S444 | ACC-15 ACC-13 | [[Holder-Event-Cases]] |
 | ACC-20 | [[Joint-Account-Events]] | policy | S250 S345 S371 S372 S377 S378 S379 S380 S390 S391 S405 S407 S408 S409 S415 S442 | ACC-15 ACC-19 | [[Joint-Account-Cases]] |
 | ACC-21 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S390 S391 S405 S407 S408 S410 S415 S442 | ACC-16 ACC-17 ACC-20 | [[Joint-Account-Cases]] |
