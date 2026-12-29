@@ -6,7 +6,7 @@ The owner accepted the five suggestions for [[Payment-Exceptions]] by choosing â
 
 - Unmatched money is held for ten business days before a return is considered.
 - The payee is always asked before an instant transfer is returned.
-- At BE and FR a refund is made at the legal deadline, even if the bank has evidence that the customer agreed. The law allows only suspected fraud as a reason to wait.
+- At BE and FR a refund is made at the legal deadline, even if the bank has evidence that the customer agreed. The owner was told that the law allows only suspected fraud as a reason to wait. The rule also records that the law does not settle a dispute about consent itself.
 - A bank in MA has ten business days to decide on a refund. The owner was told that circular 10/W/16 gives 40 working days to answer a complaint and sets no deadline for the refund.
 - A later voluntary repayment by the payee is not deducted from the refund.
 
