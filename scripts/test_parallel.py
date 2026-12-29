@@ -436,6 +436,22 @@ class UpdateTests(Repository):
         self.update()
         self.assertFalse(self.output(parallel.report_update, "reviewed")[0])
 
+    def test_committed_conflict_and_links_in_both_directions(self):
+        self.main((self.note, "other\n"))
+        self.git("merge", "-q", "--no-edit", "main", fails=True)
+        self.git("add", "-A")
+        self.git("commit", "-qm", "conflict markers")
+        self.assertIn("resolved by hand", self.output(parallel.report_update, "reviewed")[1])
+        self.git("reset", "-q", "--hard", "reviewed")
+        self.git("config", "color.ui", "always")
+        self.git("checkout", "-q", "main")
+        self.git("reset", "-q", "--hard", "HEAD^")
+        self.main(("README.md", "Read [the note](05-Specifications/One.md#part) and ACC-01.\n"))
+        self.update()
+        text = self.output(parallel.report_update, "reviewed")[1]
+        self.assertIn("Linked notes: One\n", text)
+        self.assertIn("Same IDs: ACC-01\n", text)
+
     def test_another_branch_is_not_main(self):
         self.git("update-ref", "refs/remotes/origin/main", "main")
         self.git("checkout", "-qb", "side", "main")

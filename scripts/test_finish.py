@@ -176,14 +176,45 @@ class RepeatTests(unittest.TestCase):
             with patch.object(validate.sys, "stderr"), self.assertRaises(SystemExit):
                 validate.validate()
             self.assertEqual(len(self.runs.read_text()), size + 1)
-        self.checks(f"import subprocess; subprocess.run(['git', '-C', {os.getcwd()!r}, 'rm', '-q', '--cached', "
-                    "'scripts/research.py'], check=True)")
-        self.git("add", "-A")
-        with redirect_stdout(StringIO()):
-            validate.validate()
-        self.assertFalse(validate.passed())
+        Path("late.md").write_text("x")
+        self.checks(f"import subprocess; subprocess.run(['git', '-C', {os.getcwd()!r}, 'add', 'late.md'], check=True)")
+        self.git("add", "scripts")
+        self.assertTrue(self.ran())
+        self.assertFalse(Path(".git/validated").exists())
 
-    def test_history_is_always_scanned(self):
+    def test_planned_files_midnight_and_an_edited_checker(self):
+        Path("planned.md").write_text("x")
+        self.git("add", "-N", "planned.md")
+        self.assertTrue(self.ran())
+        self.git("rm", "-q", "--cached", "planned.md")
+        self.assertTrue(self.ran())
+        self.assertFalse(self.ran())
+        with patch.object(validate, "date") as day:
+            tomorrow = date.today() + timedelta(days=1)
+            day.today.side_effect = [date.today() + timedelta(days=2), tomorrow, tomorrow, tomorrow]
+            self.assertTrue(self.ran())
+            self.assertTrue(self.ran())
+        self.assertTrue(self.ran())
+        edited = Path(self.runs.parent / "validate.py")
+        edited.write_text("# weaker")
+        with patch.object(validate, "__file__", str(edited)):
+            self.assertTrue(self.ran())
+        self.assertTrue(self.ran())
+        Path(".git/validated").write_bytes(b"\xff\x00")
+        self.assertTrue(self.ran())
+
+    def test_history_is_scanned_even_for_a_remembered_snapshot(self):
         """The snapshot cannot show a credential that an earlier commit added and a later one removed."""
-        source = (Path(validate.__file__)).read_text(encoding="utf-8")
-        self.assertRegex(source.split("__main__")[1], r"scan_history\(sys\.argv\[1\]\)\s+validate\(\)")
+        self.assertTrue(self.ran())
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "clean")
+        self.git("update-ref", "refs/remotes/origin/main", "HEAD")
+        for text in ("ghp_" + "x" * 32, "clean"):
+            Path("note.md").write_text(text)
+            self.git("add", "-A")
+            self.git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-qm", "note")
+        self.assertTrue(self.ran())
+        self.assertFalse(self.ran())
+        run = subprocess.run([validate.sys.executable, "-B", validate.__file__, "HEAD"], stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertIn("Possible credential in outgoing Git object", run.stderr)

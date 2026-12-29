@@ -266,10 +266,11 @@ def report_changes(root, gap):
 def side(root, base, tip):
     """Collect what one side changed. The findings log is appended by everyone, so it says nothing here."""
     files = {f for f in git(root, "diff", "--no-renames", "--name-only", "-z", base, tip).split("\0") if f} - {FINDINGS}
-    diff = git(root, "diff", "--no-renames", "--no-ext-diff", "-U0", base, tip, "--", ".", ":(exclude)" + FINDINGS)
+    diff = git(root, "diff", "--no-renames", "--no-ext-diff", "--no-color", "-U0", base, tip, "--", ".", ":(exclude)" + FINDINGS)
     lines = "\n".join(x for x in diff.splitlines() if re.match(r"[+-](?!\+\+ |-- )", x))
     ids = set(re.findall(r"\b(?:" + research.RULE + r"|[A-Z]{1,2}\d{3,})\b", research.URL.sub("]", lines)))
-    return files, ids, set(re.findall(r"\[\[([^\]|#]+)", lines))
+    links = re.findall(r"\[\[([^\]|#]+)", lines) + [Path(x).stem for x in re.findall(r"\]\(([^):#]+)[)#]", lines)]
+    return files, ids, set(links)
 
 
 def report_update(root, reviewed):
@@ -303,8 +304,8 @@ def report_update(root, reviewed):
             "Linked notes": links & {Path(f).stem for f in theirs} | their_links & {Path(f).stem for f in files}}
     for label, names in meet.items():
         print(f"{label}:", ", ".join(sorted(names)) or "none")
-    print("The reviewer of that commit confirms this update by reading where the sides meet. The list can miss a conflict "
-          "in meaning. The hosted check still runs on the new head.")
+    print("The reviewer of that commit confirms this update by reading where the sides meet. The list covers changed lines only "
+          "and can miss a conflict in meaning. The hosted check still runs on the new head.")
     return True
 
 

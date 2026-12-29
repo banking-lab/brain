@@ -1,4 +1,5 @@
 """Run vault checks on the staged snapshot, including partially staged changes."""
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -28,24 +29,22 @@ def scan_history(head):
             sys.exit(f"Possible credential in outgoing Git object {oid.decode()}")
 
 
-def passed(record=False):
-    """Remember a snapshot that passed today, so a commit, push and merge do not repeat the same run.
+def memory():
+    """Name this snapshot, day and checker. The hosted run never reads the remembered name.
 
-    The hosted check never reads this file. Dates matter because sources expire."""
+    A pass is reused by the commit, push and merge of the same files. The day matters because sources expire.
+    This file runs from the working tree, so an unstaged edit to it is part of the name."""
     path = Path(subprocess.check_output(["git", "rev-parse", "--git-path", "validated"], text=True).strip())
     tree = subprocess.check_output(["git", "write-tree"], text=True).strip()
-    key = f"{tree} {date.today()} {sys.version.split()[0]}\n"
-    if record:
-        path.write_text(key)
-        return True
-    return path.is_file() and path.read_text() == key and "CI" not in os.environ
+    checker = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    return path, f"{tree} {date.today()} {sys.version.split()[0]} {checker}\n".encode()
 
 
 def validate():
-    if passed():
+    remembered, name = memory()
+    if "CI" not in os.environ and remembered.is_file() and remembered.read_bytes() == name:
         print("The same snapshot passed these checks earlier today. Nothing was run again.")
         return
-    before = subprocess.check_output(["git", "write-tree"])
     with tempfile.TemporaryDirectory() as directory:
         subprocess.run(["git", "checkout-index", "--all", "--prefix", directory + "/"], check=True)
         for path in Path(directory).rglob("*"):
@@ -62,9 +61,10 @@ def validate():
             if result.returncode:
                 sys.stderr.buffer.write(result.stdout)
                 sys.exit(result.returncode)
-        # The index can change during a long run, and then this result belongs to other files.
-        if subprocess.check_output(["git", "write-tree"]) == before:
-            passed(record=True)
+        # Files marked with git add -N were checked but are in no tree. Neither the index nor the day may move meanwhile.
+        planned = subprocess.check_output(["git", "diff", "--name-only", "--diff-filter=A"])
+        if not planned and memory()[1] == name:
+            remembered.write_bytes(name)
         print("Snapshot passed credential patterns, vault, research, handoff and unit checks.")
 
 

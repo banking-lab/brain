@@ -51,7 +51,7 @@ Run `git fetch origin`, then `python3 -B scripts/shift_left.py ids S E A` with t
 
 Git joins both sides of [[Harness-Findings]] in a local merge. Only append entries there. The handoff check refuses an entry, table ID or heading kept twice. It cannot see a removed entry that a merge brought back, two versions of one record with different Tasks or two versions of a changed prose line. Resolve every other table by hand.
 
-When main moves after a review, merge it and run `python3 -B scripts/shift_left.py update REVIEWED_SHA`. It proves that nothing was resolved by hand and lists the files, IDs and linked notes that both sides touched. The reviewer of that commit reads those places and confirms the new head by its full SHA. An empty list still needs that confirmation, because two notes can contradict each other without sharing an ID. A merge resolved by hand or any other commit needs a full review.
+When main moves after a review, merge it and run `python3 -B scripts/shift_left.py update REVIEWED_SHA`. It checks that Git made each merge without a manual change and lists the files, IDs and linked notes that the changed lines of both sides share. The reviewer of that commit reads those places and confirms the new head by its full SHA. An empty list still needs that confirmation, because two notes can contradict each other without sharing an ID. A merge resolved by hand or any other commit needs a full review.
 
 Local validation remembers the last snapshot that passed and skips an identical one on the same day. The commit, push and merge steps then share one run. The scan of earlier commits for credentials always runs, and the hosted check never uses this memory.
 
