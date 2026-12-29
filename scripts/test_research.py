@@ -122,9 +122,29 @@ class HarnessTests(unittest.TestCase):
             self.assertFalse(audit.errors, mark)
             self.assertEqual(audit.forms.get("S001"), form)
         for mark in ("Form: Amending", "Form: amending, scan", "form: scan", "Form: scanned", "Form: scan. Later note", "Form:",
-                     "Form: scan amending. Form: text", "Forms: amending", "Form scan", "From: scan", "Form; scan"):
+                     "Form: scan amending. Form: text", "Forms: amending", "Form; scan", "Form = scan", "(Form: scan)",
+                     "Form: ammending", "Copy read, form: scan", "[note] Form: ammending", "Copy read; Form: ammending",
+                     "- Form: ammending", "**Form:** scan", "Form, scan", "From: scan", "From: scan. Form: text",
+                     "Form – amending. Form: text", "Form = ammending"):
             self.gov("Source-Registry", self.source.replace("Section 1", "Section 1. " + mark))
-            self.assertTrue(any("source form" in e for e in self.audit().errors), mark)
+            found = [e.split("Found: ")[1] for e in self.audit().errors if "source form" in e]
+            self.assertTrue(found and found[0] in "Section 1. " + mark, mark)
+            self.assertTrue(mark == "Form:" or len(found[0]) > 7, mark)
+        for phrase in ("Read from text layer", "Claim form: Annex II", "Applies from amending act 2026/1", "Form 12 only",
+                       "Order form; see Annex", "Copy from scan service", "Unofficial form of the text"):
+            self.gov("Source-Registry", self.source.replace("Section 1", phrase + ". Form: scan"))
+            audit = self.audit()
+            self.assertFalse(audit.errors, phrase)
+            self.assertEqual(audit.forms["S001"], {"scan"})
+
+    def test_pdf_links_without_an_extension(self):
+        for url, listed in (("https://example.org/a.pdf", True), ("https://example.org/TXT/PDF/?uri=1", True),
+                            ("https://example.org/document", False)):
+            self.write("01-Research/Study.md", f"[Sample]({url})")
+            self.gov("Source-Registry", self.source.replace("https://example.org/document", url))
+            with redirect_stdout(StringIO()) as out:
+                self.audit().print_forms({"S001"})
+            self.assertEqual("no recorded form: S001" in out.getvalue(), listed, url)
 
     def test_new_gap_defaults_to_research(self):
         self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
