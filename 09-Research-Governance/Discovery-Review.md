@@ -18,3 +18,14 @@ The internal passage is a search anchor. E IDs identify external constraints or 
 | D012 | G002 | reframe | independence | Message-Contracts | Concurrent identical submissions | E045 E039 | Assume every repeat uses fresh daily capacity | Only a separately identified intent reaches a new cap comparison. If identity evidence is unavailable the lab cannot classify the repeat. | assessed |
 | D013 | G002 | reframe | scope | Payment-Rules | CUSTOMER pools | E046 E049 | Do two orders by one customer necessarily compete for the same limit? | Separate accounts can have independent capacity. A global instrument ceiling may apply separately. See Q011. | assessed |
 | D014 | G002 | reframe | independence | Sepa-Instant-Country-Review | Both controls could bind | E055 E057 E058 E059 | Does a refused second order identify daily usage? | Vary cash and limit independently. Check any new reservation and the reason sequence before attributing refusal. | assessed |
+| D015 | G014 | internal | liability | Ordinary-Transfers | Start liability assessment | E065 | Must trace await clearing? | Separate legal and operational cases | assessed |
+| D016 | G014 | mechanism | reservation | Ordinary-Transfers | hold once | E069 | Is a hold still live? | Already consumed before dispatch | assessed |
+| D017 | G014 | mechanism | identity | Message-Contracts | a retry | E078 | Can a retry be new? | Preserve original remedy identity | assessed |
+| D018 | G014 | mechanism | sequencing | Customer-Accounts | Concurrency | E076 | Can booking lag? | Inspect separate posting status | assessed |
+| D019 | G014 | mechanism | limits | Payment-Rules | bank ceiling | E068 | Can channel limits decide restoration? | Only an entry gate | assessed |
+| D020 | G014 | mechanism | investigation | Payment-Recovery | one investigation | E065 | Must status precede trace? | Request trace independent of liability | assessed |
+| D021 | G014 | mechanism | settlement | Ordinary-Transfers | Service settles | E070 E079 | Are all failures precommit? | Check actual service leg | assessed |
+| D022 | G014 | mechanism | reconciliation | Ordinary-Transfers | bank exposure | E076 | Does refund prove reversal? | Keep payable until final evidence | assessed |
+| D023 | G014 | mechanism | authority | Ordinary-Transfers | verified authority | E065 | Can subsequent proof authorize collection? | No such authority established here | assessed |
+| D024 | G014 | reframe | time | Ordinary-Transfers | A late report | E069 | Report delayed but credit timely? | Test actual bank credit independently of receipt | assessed |
+| D025 | G014 | reframe | prior credit | Ordinary-Transfers | Reuse any existing credit | E065 | What if restored before rejection? | Reconcile exposure without duplicate value | assessed |

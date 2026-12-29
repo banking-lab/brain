@@ -18,3 +18,5 @@ Find the owning research note and define the institution, direction, product, da
 Before recommending policy or escalating an open question follow [decision research](../../../09-Research-Governance/Decision-Research.md). Compare the evidence layers and bank examples, check conflicts and run the decision check. Keep incomplete research with the researcher.
 
 Report the evidence checked and any limits. For edits follow the vault checks and handoff rules.
+
+Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.

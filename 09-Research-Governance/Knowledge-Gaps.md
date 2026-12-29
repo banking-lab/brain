@@ -4,12 +4,11 @@ Initial desk audit · 2026-12-28 · No payment tests or independent review took 
 
 | Gap | Affected rules | Open issue and consequence | Evidence needed to close |
 |---|---|---|---|
-| G001 | SCT-03 SCT-07 CLR-02 | What happens when a rejection at the final clearing window arrives after the overdue timer? An operator could both release and escalate. | Order evidence and public traces for rejection, missing status and delayed response at the deadline. |
 | G002 | INS-07 INS-08 LIM-01 REC-02 | May pending usage constrain a second order after restoration? RETAIN can restrict reuse. RELEASE can allow excess on late success. See [[Simulation-Review]]. | Review any new applicable authority or qualified interpretation. Use [[Experiment-Plans]] for the separate behavior comparison. Keep compliance unresolved until supported. |
 | G003 | R3 R4 MAD-02 MAD-04 | Outbound document flags and inbound test permission cover narrow fictional purposes. | Record explicit permitted and excluded cases and direction-specific examples. Bound any regulatory claims. |
 | G004 | COR-05 COR-06 FX-05 | Recovery after booked FX has no agreed reverse rate or loss owner. | Define the manual stopping point or approve a policy and journal example. |
 | G007 | DLT-08 DLT-10 | No candidate core has demonstrated atomic dispatch and cancellation exclusion. | Reproduce the crash and expiry cases with a candidate or explicitly exclude coordination. |
-| G008 | R1 | Amount checks and refusal priority live in unnumbered prose. Changing a source may leave them out of a narrow rule review. | Index the affected thresholds and show equality and one-unit failures as explicit cases. |
+| G014 | SCT-07 SCT-18 | For BE and FR direct consumer orders with a booked debit, timely receipt unproved at D+1 and no confirmed failure, when must restoration occur? | Establish applicable national liability trigger, exceptions, value dating and treatment of later proof. Keep immediate trace and confirmed remedies independent. |
 
 ## Review notes
 
@@ -33,3 +32,6 @@ The following omissions were addressed in the specification and public traces, w
 - G005, MSG-01 and MSG-02. [[Message-Contracts]] separates customer keys, transport attempts and posting roles across channels, restart and run boundaries. [[Delayed-Confirmation]] includes queue, quote and conflict cases.
 - G006, CFG-05 and ACC-01. [[Bank-Configuration]] defines permission by bank, actor and action. The shared probes exercise refusal, revocation, changed authorization and the intermediary boundary. [[Payment-Rules]] distinguishes customer withdrawal at receipt from bank refusal.
 - See [[Shared-Control-Review]] for both assessments and [[Payment-Control-Evidence]] for limits. G002 remains open because the expanded [[Sepa-Instant-Country-Review]] found no direct decision on a second order during uncertainty. No policy approval follows from a draft closure.
+### 2026-12-29 · Ordinary draft traceability
+
+G001 and the R1 remainder of G008 are addressed in [[Ordinary-Transfers]], [[Payment-Rules]] and [[Ordinary-Cases]]. See [[Ordinary-Audit]] for the independent framing challenge and [[Ordinary-Archive]] for the bounded research, unsuccessful attempts and limits. No market convention, policy approval or payment result established. G014 supersedes the separate question of what absence of proof means for liability. Keep statutory duties and calendar choices separate.

@@ -33,7 +33,7 @@ Proposed checks use exact minor units. Never round excess input precision or spl
 4. For R1 and R2 and local EUR orders complete the payee check in [[European-Credit-Transfers]] before authorization. Show warnings and record the decision. If the payer stops, cancel before reservation. For R3 and R4 show the quote and require authorization strictly before expiry. At expiry return REQUOTE. Lock an accepted quote. Changed terms require new authorization.
 5. At authorization check the current policy version. For R2 bind the final version at bank receipt under ENT-05. For R2 with a transaction limit, allow amount ≤ limit. With a daily limit, allow counted usage + requested ≤ limit under the selected profile. If exceeded, decline with LIMIT_EXCEEDED and explain how to change the limit. An explicitly unset user limit skips this check. Missing policy data blocks dispatch. Any separate bank ceiling must have its own value, scope, effective date and refusal reason.
 6. Check available customer funds after existing holds against the full debit in the source currency. Equality passes. Otherwise return INSUFFICIENT_FUNDS. Reserve funds and daily capacity together, once, before sending. Serialize competing reservations sharing an account or daily bucket, including orders on separate accounts of the same customer when pooled. A refusal consumes neither.
-7. The settlement service or FR checks funding independently at booking. For R4 debit the sending bank's deposit at FR. For MA → FR debit MA's deposit. For FR → MA credit MA's deposit against the French customer's debit. Never test the recipient's deposit as a funding source. With no overdraft, insufficient EUR funding at FR produces a definitive rejection before booking. Release the sender's hold on confirmed rejection. For SCT use the proposed queue and for instant reject immediately on insufficient settlement liquidity.
+7. The settlement service or FR checks funding independently at booking. For R4 debit the sending bank's deposit at FR. For MA → FR debit MA's deposit. For FR → MA credit MA's deposit against the French customer's debit. Never test the recipient's deposit as a funding source. With no overdraft, insufficient EUR funding at FR produces a definitive rejection before booking. Release an outstanding hold on confirmed rejection. For an ordinary booked debit use [[Ordinary-Transfers]]. For SCT use the proposed queue and for instant reject immediately on insufficient settlement liquidity.
 
 | Rule | Condition | Proposed counter effect |
 |---|---|---|
@@ -42,6 +42,18 @@ Proposed checks use exact minor units. Never round excess input precision or spl
 The comparison in [[Bank-Configuration]] is experimental. G002 remains open. For either variant use exact cents and one bucket per run, payer bank, scope owner and original local receipt date. ACCOUNT uses the payer account. CUSTOMER pools the same verified customer's eligible accounts at that bank. Channels share capacity. Never pool across banks. Freeze the bank zone and use local midnight inclusive to next midnight exclusive, even on clock-change days. Changing the user maximum does not create a new bucket.
 
 Count successful amounts, active reservations and any retained unresolved amounts once each. At restoration end the active reservation atomically with recording the pending disposition and the case. Preserve unresolved exposure in the case under both variants. On definitive rejection remove only the original pending contribution if counted. On late success replace it with a successful amount or add the released amount once to the original day. Replay has no further effect. Record any excess and flag it for review without undoing another payment, collecting from the restored account or charging a later day. Continued silence keeps the case open under [[Payment-Recovery]]. A user transaction limit or explicitly unset limit bypasses the daily comparison.
+
+## Ordinary entry in both directions
+
+Use [[Ordinary-Evidence]] and [[Ordinary-Cases]]. These proposed gates specialize the common sequence. The channel collects the amount first, then name and account together. Verification immediately follows that entry. An inquiry cannot authorize payment.
+
+| Rule | Condition | Decision |
+|---|---|---|
+| ENT-08 | Original ordinary pacs.008 interbank amount | EUR only, €0.01 through €999,999,999.99 inclusive with at most two fractional digits. |
+| ENT-09 | Direct ordinary entry, first blocking reason | Check local authority and retry identity before route and currency. Apply ENT-08. Missing or malformed amount, nonpositive or excess scale yields INVALID_AMOUNT before FIELD_RANGE for excess. Never round or split. Preserve invalid input scale for retry comparison. |
+| ENT-10 | Valid amount and route | Reject implausible IBAN as INVALID_ACCOUNT before authorization. Apply ENT-07 and the four display outcomes. Record stop or explicit consent, reverify corrected details. Check current source and policy, then any agreed bank ceiling, then available funds. Reserve once. Recheck at dispatch. Definitive loss cancels unsent hold, changed terms need a separate new consent. |
+
+For R1 the product ceiling is explicitly absent or a positive EUR per-order value with a bank, version and effective interval. Equality passes. Above it use BANK_LIMIT before INSUFFICIENT_FUNDS. Missing or ambiguous setting yields REVIEW. No instant daily counter. Use the policy at placement and verify continuing eligibility before send. A change cannot silently rewrite an accepted instruction. Route unresolved contractual effects to immediate review while retaining the deadline. For ordinary submissions equivalent valid cent values compare equal. A different invalid scale conflicts with a valid original. Apply the refusal notice duty in [[Ordinary-Transfers]] to actual PSP refusals, respecting confidentiality and agreed conditions.
 
 ## Direct instant entry
 
@@ -57,13 +69,13 @@ These rules apply to R2 in both directions. The sequence below specializes the c
 | ENT-06 | Direct customer retries in this simulation | Apply MSG-02 before rechecking limit usage. A retry never consumes new capacity or resets the original receipt clock. |
 | ENT-07 | Individual electronic EUR order with name and account | Offer instant on ordinary euro initiation channels. Verify payee free of charge before authorization. For discrepancies warn of misdirection and explain liability and refund implications. Show the returned name on close match. Leave authorization to the payer. |
 
-Apply the shared [[Bank-Configuration]] authority matrix and [[Message-Contracts]] identity checks. For direct immediate euro orders the payer can stop before bank receipt. At or after receipt, refuse unilateral withdrawal even if the instruction has not left the bank. No agreed revocation exception is simulated. A failed final route check can still cause a bank refusal. A change after receipt cannot amend the order. A separate instruction needs fresh consent and a new identity without automatically cancelling the original.
+Apply the shared [[Bank-Configuration]] authority matrix and [[Message-Contracts]] identity checks. For direct instant orders the payer can stop before bank receipt. At or after receipt, refuse unilateral withdrawal even if the instruction has not left the bank. No agreed revocation exception is simulated. A failed final route check can still cause a bank refusal. A change after receipt cannot amend the order. A separate instruction needs fresh consent and a new identity without automatically cancelling the original.
 
 Evaluate entitlement and retry first, then route and field, payee verification, explicit consent, current policy, funds and final route recheck. In this direct model placement is bank receipt. Apply a limit edit ordered before placement even at the same millisecond. Later edits affect future orders only. A new lower limit leaves existing usage intact. Missing limit configuration yields REVIEW. A user explicitly opting out of a limit bypasses only that test. Changed terms invalidate earlier consent even if the amount decreases.
 
 ## Payee verification decisions
 
-The simulated responding bank supplies a test result for the entered name and account. The four rows below describe the local display and decision record. The external instant obligations are in ENT-07 and the applicable message evidence is in [[European-Credit-Transfers]]. No production name-matching algorithm is assumed. Local EUR checks use the same outcomes without a network call.
+The simulated responding bank supplies a test result for the entered name and account. The four rows below describe the local display and decision record. The shared external obligations are in ENT-07 and the applicable message evidence is in [[European-Credit-Transfers]]. No production name-matching algorithm is assumed. Local EUR checks use the same outcomes without a network call.
 
 | Rule | Response | Before authorization |
 |---|---|---|
@@ -72,7 +84,7 @@ The simulated responding bank supplies a test result for the entered name and ac
 | VOP-03 | No match | Show a misdirection warning without an unrelated name. Record stop or continue. |
 | VOP-04 | Check unavailable | Show an unverified state distinct from mismatch. Record stop or continue. Never display a match. |
 
-Apply ENT-07 to direct instant orders. Trigger verification immediately after entering the name and account. Never promise a refund. For a warning, record whether the payer continues or stops. A changed beneficiary requires a new check. For example, correcting a name after a close match invalidates the earlier response. No result alone authorizes or books a payment.
+Apply ENT-07 to both ordinary and instant direct orders. Trigger verification immediately after entering the name and account. Never promise a refund. For a warning, record whether the payer continues or stops. A changed beneficiary requires a new check. For example, correcting a name after a close match invalidates the earlier response. No result alone authorizes or books a payment.
 
 ## Public boundary examples
 

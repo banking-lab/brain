@@ -15,8 +15,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CFG-03 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-04 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-05 | [[Bank-Configuration]] | policy | S037 S050 S053 S076 S077 S078 S079 S080 S081 S082 S083 S084 S085 | - | [[Delayed-Confirmation]] |
-| CLR-01 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | - |
-| CLR-02 | [[Clearing-Settlement]] | policy | - | CFG-02 | - |
+| CLR-01 | [[Clearing-Settlement]] | policy | S161 | CFG-02 | [[Ordinary-Cases]] |
+| CLR-02 | [[Clearing-Settlement]] | policy | S161 | CLR-01 CLR-07 | [[Ordinary-Cases]] |
 | CLR-03 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
 | CLR-04 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
 | CLR-05 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
@@ -45,7 +45,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ENT-04 | [[Payment-Rules]] | policy | S051 S042 S077 S082 S083 | CFG-04 ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 | [[Delayed-Confirmation]] |
 | ENT-05 | [[Payment-Rules]] | policy | S051 S069 | ENT-03 ACC-02 ACC-03 | [[Delayed-Confirmation]] |
 | ENT-06 | [[Payment-Rules]] | policy | - | CFG-05 ACC-01 MSG-02 | [[Delayed-Confirmation]] |
-| ENT-07 | [[Payment-Rules]] | external | S051 S042 S043 | - | [[Delayed-Confirmation]] |
+| ENT-07 | [[Payment-Rules]] | external | S051 S042 S043 S160 | - | [[Delayed-Confirmation]] |
 | INS-12 | [[Instant-Transfers]] | external | S039 S050 S051 | - | [[Delayed-Confirmation]] |
 | INS-13 | [[Instant-Transfers]] | policy | S053 S050 | INS-02 INS-04 INS-12 CLR-03 CLR-04 CLR-05 CLR-06 | [[Delayed-Confirmation]] |
 | INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 | [[Delayed-Confirmation]] |
@@ -57,12 +57,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INS-04 | [[Instant-Transfers]] | external | S039 S050 | INS-02 | [[Delayed-Confirmation]] |
 | INS-05 | [[Instant-Transfers]] | external | S039 S050 | INS-15 | [[Delayed-Confirmation]] |
 | INS-06 | [[Instant-Transfers]] | external | S039 S050 S051 | INS-04 INS-14 MSG-04 ACC-05 ACC-06 | [[Delayed-Confirmation]] |
-| INS-07 | [[Instant-Transfers]] | external | S039 S050 S051 S069 | INS-06 INS-14 | [[Delayed-Confirmation]] |
+| INS-07 | [[Instant-Transfers]] | external | S039 S050 S051 S069 S160 | INS-06 INS-14 | [[Delayed-Confirmation]] |
 | INS-08 | [[Instant-Transfers]] | policy | S039 S050 | INS-11 INS-09 CLR-04 CLR-06 REC-07 | [[Delayed-Confirmation]] |
-| INS-09 | [[Instant-Transfers]] | policy | S050 S051 | INS-07 ACC-02 | [[Delayed-Confirmation]] |
-| INS-10 | [[Instant-Transfers]] | policy | S039 S050 S068 | INS-09 INS-16 MSG-05 PRF-01 | [[Delayed-Confirmation]] |
+| INS-09 | [[Instant-Transfers]] | policy | S050 S051 S160 | INS-07 ACC-02 | [[Delayed-Confirmation]] |
+| INS-10 | [[Instant-Transfers]] | policy | S039 S050 S068 S051 S160 | INS-09 INS-16 MSG-05 PRF-01 | [[Delayed-Confirmation]] |
 | INS-11 | [[Instant-Transfers]] | external | S039 S050 | INS-07 MSG-04 | [[Delayed-Confirmation]] |
-| LIM-01 | [[Payment-Rules]] | policy | S051 S069 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
+| LIM-01 | [[Payment-Rules]] | policy | S051 S069 S160 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
 | DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | - |
 | DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
 | DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
@@ -81,36 +81,36 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DLT-16 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
 | DLT-17 | [[Ledger-Coordination]] | mixed | S016 S017 | ADP-02 | - |
 | DLT-18 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 | - |
-| PRF-01 | [[Message-Contracts]] | external | S061 S063 S068 | - | [[Delayed-Confirmation]] |
+| PRF-01 | [[Message-Contracts]] | external | S061 S063 S068 S067 | - | [[Delayed-Confirmation]] |
 | MSG-01 | [[Message-Contracts]] | policy | S053 S062 S063 S078 | - | [[Delayed-Confirmation]] |
 | MSG-02 | [[Message-Contracts]] | policy | S060 S061 S069 S074 S075 S076 S077 S078 S082 S083 S084 | MSG-01 CFG-05 | [[Delayed-Confirmation]] |
 | MSG-03 | [[Message-Contracts]] | policy | S030 S062 S063 S065 S068 | - | [[Delayed-Confirmation]] |
 | MSG-04 | [[Message-Contracts]] | policy | S062 S063 S068 | - | [[Delayed-Confirmation]] |
 | MSG-05 | [[Message-Contracts]] | policy | S062 S063 S068 | - | [[Delayed-Confirmation]] |
-| MSG-06 | [[Message-Contracts]] | mixed | S062 S063 | - | - |
-| MSG-07 | [[Message-Contracts]] | mixed | S062 S063 | - | - |
+| MSG-06 | [[Message-Contracts]] | policy | S067 | MSG-01 PRF-02 | [[Ordinary-Cases]] |
+| MSG-07 | [[Message-Contracts]] | policy | S067 S068 | MSG-01 PRF-02 | [[Ordinary-Cases]] |
 | MSG-08 | [[Message-Contracts]] | mixed | S064 | - | - |
 | MAD-01 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
 | MAD-02 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | [[Business-Specifications]] |
 | MAD-03 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
 | MAD-04 | [[Moroccan-Exchange-Controls]] | policy | - | CFG-01 | [[Business-Specifications]] |
 | MAD-05 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
-| SCT-01 | [[Ordinary-Transfers]] | mixed | S038 S044 | R1 | [[Business-Specifications]] |
-| SCT-02 | [[Ordinary-Transfers]] | mixed | S038 S044 | R1 ACC-02 | - |
-| SCT-03 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-01 SCT-02 MSG-03 | - |
-| SCT-04 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-03 MSG-04 ACC-05 | - |
-| SCT-05 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-03 CLR-01 CLR-02 CLR-04 | [[Business-Specifications]] |
-| SCT-06 | [[Ordinary-Transfers]] | mixed | S038 S046 S047 S048 | SCT-05 MSG-07 | - |
-| SCT-07 | [[Ordinary-Transfers]] | mixed | S038 S044 | SCT-03 | - |
+| SCT-01 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
+| SCT-02 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
+| SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 MSG-03 PRF-02 CLR-01 CLR-02 | [[Ordinary-Cases]] |
+| SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 | [[Ordinary-Cases]] |
+| SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 | [[Ordinary-Cases]] |
+| SCT-06 | [[Ordinary-Transfers]] | policy | S160 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 | [[Ordinary-Cases]] |
+| SCT-07 | [[Ordinary-Transfers]] | policy | S077 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 | [[Ordinary-Cases]] |
 | REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 | [[Delayed-Confirmation]] |
-| REC-03 | [[Payment-Recovery]] | policy | - | SCT-07 COR-05 | - |
+| REC-03 | [[Payment-Recovery]] | policy | - | COR-05 | - |
 | REC-04 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
-| REC-05 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
+| REC-05 | [[Payment-Recovery]] | policy | S051 S160 | MSG-01 | [[Delayed-Confirmation]] |
 | REC-06 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-07 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-08 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
-| R1 | [[Payment-Rules]] | mixed | S037 S038 S067 | CFG-02 | [[Business-Specifications]] |
+| R1 | [[Payment-Rules]] | policy | S037 S038 | CFG-02 CFG-03 ENT-09 | [[Ordinary-Cases]] |
 | R2 | [[Payment-Rules]] | policy | S037 S039 S041 | CFG-02 CFG-03 | [[Delayed-Confirmation]] |
 | R3 | [[Payment-Rules]] | mixed | S027 | CFG-02 CFG-03 | [[Business-Specifications]] |
 | R4 | [[Payment-Rules]] | mixed | S027 | CFG-02 CFG-03 | [[Ledger-Trials]] |
@@ -129,3 +129,23 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DEP-07 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
 | DEP-08 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | DEP-03 DEP-05 | [[Ledger-Trials]] |
 | DEP-09 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| ENT-08 | [[Payment-Rules]] | external | S067 | - | [[Ordinary-Cases]] |
+| ENT-09 | [[Payment-Rules]] | policy | S067 | MSG-02 ACC-01 ENT-08 | [[Ordinary-Cases]] |
+| ENT-10 | [[Payment-Rules]] | policy | S160 S097 S174 | R1 ENT-07 CFG-01 CFG-04 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 SCT-09 SCT-13 | [[Ordinary-Cases]] |
+| CLR-07 | [[Clearing-Settlement]] | policy | S161 | CLR-01 | [[Ordinary-Cases]] |
+| CLR-08 | [[Clearing-Settlement]] | policy | S160 | CLR-02 CLR-04 SCT-12 | [[Ordinary-Cases]] |
+| PRF-02 | [[Message-Contracts]] | external | S067 S068 | - | [[Ordinary-Cases]] |
+| PRF-03 | [[Message-Contracts]] | external | S175 S176 | PRF-02 | [[Ordinary-Cases]] |
+| SCT-08 | [[Ordinary-Transfers]] | external | S077 S160 | - | [[Ordinary-Cases]] |
+| SCT-09 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
+| SCT-10 | [[Ordinary-Transfers]] | external | S077 S160 | - | [[Ordinary-Cases]] |
+| SCT-11 | [[Ordinary-Transfers]] | external | S160 S051 | - | [[Ordinary-Cases]] |
+| SCT-12 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
+| SCT-13 | [[Ordinary-Transfers]] | external | S077 | - | [[Ordinary-Cases]] |
+| SCT-14 | [[Ordinary-Transfers]] | external | S077 S051 | - | [[Ordinary-Cases]] |
+| SCT-15 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
+| SCT-16 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
+| SCT-17 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
+| SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 | SCT-14 REC-07 | [[Ordinary-Cases]] |
+| SCT-19 | [[Ordinary-Transfers]] | policy | S160 | SCT-15 SCT-16 SCT-17 SCT-18 MSG-05 MSG-06 MSG-07 PRF-03 CLR-04 | [[Ordinary-Cases]] |
+| SCT-20 | [[Ordinary-Transfers]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-19 | [[Ordinary-Cases]] |

@@ -27,3 +27,7 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M021 | G002 | K011 | E056 | SI October 2025 consumer terms pp. 25–26 | same | same | documented | New reservation for up to 24 hours |
 | M022 | G002 | K011 | E058 | SI October 2025 consumer terms before §9.3 | same | same | documented | Conditional return language and authorization to reserve again pending result |
 | M023 | G002 | K002 | E059 | DE business account FAQ on instant limits | same | same | documented | General transfer or file limit first and additional account limit across channels |
+| M024 | G014 | K012 | E072 | BE retail | unclear | different | silent | Liability clause leaves exact unresolved trigger open |
+| M025 | G014 | K012 | E073 | FR historical retail | unclear | different | silent | Defective execution established |
+| M026 | G014 | K012 | E074 | DE retail | same | different | silent | Closed recipient |
+| M027 | G014 | K012 | E075 | FR retail | same | different | silent | Customer visibility only |

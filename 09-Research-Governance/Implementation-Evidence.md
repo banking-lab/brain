@@ -24,3 +24,6 @@ Only the documented behavior below was inspected. No institution was contacted a
 | I018 | G002 | E058 | reference | Primorska hranilnica Vipava SI October 2025 consumer terms before §9.3 checked 2026-12-28 | Conditional return language and authorization to reserve again pending result | No comparable duration or daily admission outcome established |
 | I019 | G002 | E059 | reference | DKB DE business account FAQ on instant limits checked 2026-12-28 | General transfer or file limit first and additional account limit across channels | Business setting only. No pending daily comparison |
 | I020 | G002 | E063 | reference | Oracle Banking Digital Experience 25.1.2 table 5-3 checked 2026-12-28 | Available and used amounts and counts for transactions and groups | Display only. No attribution of pending daily usage or linkage to the deposit hold. |
+| I021 | G014 | E076 | reference | Oracle SCT 14.7.5 | Accounting queue | No national liability trigger from status |
+| I022 | G014 | E077 | integration-test | Public GitHub search 29 December 2026 | Candidate screening for delayed reject and reimbursement | No matching test in screened results |
+| I023 | G014 | E078 | sandbox | Solaris public SCT guide 29 December 2026 | Reference for retries | Public guide lacks paired fault and remedy control |

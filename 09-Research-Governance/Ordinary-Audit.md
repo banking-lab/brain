@@ -1,0 +1,34 @@
+# Ordinary SCT audit
+
+2026-12-29 · Research and unapproved specifications. No live operations, compliance finding, experiment, owner choice or handoff. Read [[Ordinary-Evidence]], [[Exception-Comparison]], [[Ordinary-Transfers]] and [[Ordinary-Cases]]. Use SCT-20 for the complete indexed lifecycle. R1 checks route and field prerequisites. ENT-10 adds the remaining entry decisions.
+
+## Findings and disposition
+
+| Question | Earlier failure and distinguishing case | Draft treatment and limits |
+|---|---|---|
+| G008, amount and priority | The range appeared in prose. A normalized €1.000 retry could be treated as a valid €1.00. Field and funds failures could trade places. | ENT-08 through ENT-10 preserve scale, distinguish channel policy and make authorization, route, field, verification, consent and funds priority reviewable. These are internal labels. No industry precedence claim. |
+| Receipt and consent | Friday exactly at cut-off is different from one millisecond before. An immediate deferred order could be mistaken for agreed future scheduling. | SCT-01–03 and SCT-08–10 separate clocks, checks and original debit. Intervening withdrawal requires applicable terms review. No legal inference from synthetic hours. |
+| Posting order | A final balance concealed whether the bank had debited before sending. Independent framing review identified the conflict with CT‑01.03. | Consume hold into payable before release to clearing. Only the earlier intact hold can be released. A posted debit requires recredit. Preserve journals and all unrelated holds. |
+| Queue | A small item behind an unfunded head can succeed after expiry or fail in a batch. Liquidity can flow back in the same tick. | CLR-01–02 and CLR-07–08 set deterministic queue passes, tie breaks and funded returns. STEP2 optimises queues. This is a fictional alternative. |
+| G001, report order | A D+1 decision may be transmitted D+2. Reject and alarm are not mutually exclusive over the life of the order. | SCT-04 and SCT-07 use evidence received by B. A later answer resolves one case without deleting its history. SCT-11 and PRF-03 govern transmission and ED05. No second principal or automatic repair. |
+| G014, liability | Known non-execution, actual late execution and a missing report demand different proof. Waiting for definitive rejection could delay a required remedy. | SCT-14 and SCT-18 separate immediate trace, applicable credit and later exposure. Q013 remains open. The visible cases test both outcomes after a remedy without deciding when liability attaches. |
+| Return, recovery and inquiries | Earlier prose shared a 15-day alarm and lacked the ten-day inquiry response, beneficiary silence, precommit race and simultaneous funding checks. | SCT-06, SCT-12 and SCT-15–19 distinguish Return, Recall, RFRO and claims. MSG-06–07 describe local fields and PRF-02–03 own profile constraints. Production code lists and permissions still need review. |
+| Reconciliation | A net-zero error, missing recipient credit or a second recovery can evade end-balance checks. | SCT-20 compares per-leg evidence and role counts. [[Ledger-Trials]] cases 05, 09 and 17 also distinguish uncertain dispatch, lost advice and duplicate correction. Preserve G004 and G007. |
+
+## Decision rights and stopping rationale
+
+The applicable obligations are indexed separately from simulation choices. Existing direct-entry precedence is a hypothesis. Scope covers ordinary credit transfers between the two fictional euro banks. For K015, zero of three bank publications documented the fictional alarm sequence. Two describe the related cut-off decision K016. For K017 zero of four documented dual failure precedence. One of four directly documented a bank transaction maximum K018. Customer adjustments K020 depend on agreement. Changing a limit cannot relax the ISO profile. For K012 zero of four directly answered the missing-proof trigger. See [[Market-Comparison]] and [[Ordinary-Archive]].
+
+Searching the entire scheme for the exact local alarm or internal error names cannot establish what our draft says. German operator rules, Irish limits, Belgian and French contracts and Dutch, German and French searches challenge portability. No market-wide convention is asserted. Dated historic terms cannot establish current authority. The public examples resolve the two original traceability requests only. The decision checks did not authorize a policy. Further comparative implementation evidence would be needed to claim a convention. Reopen on a different agreement, operating timetable, new primary evidence, profile update, authorized implementation or review date.
+
+For G014 defer profile selection. Vary delivery order, prior lawful compensation and actual outcome as independent evidence inputs. Selecting a fictional legal duty would confound the question the comparison must test. Late credit exposure does not confer collection rights. S171 could not be opened directly even through the consolidated download. Indexed Légifrance extracts, Belgian reproduction, issuer terms and the EU consolidation support bounded analysis only. Check the current BE and FR law, scope exceptions and contract, including revocation during deferral, before implementation. No third party was contacted.
+
+## Why the harness missed these issues
+
+The old lexical screen missed numeric clocks, priority and several recovery terms. It accepted final balances without a posting sequence. Discovery required shared words or rule references. This missed equivalent effects such as a deposit correction, a token clawback and a return of correspondent funds. The independent challenge also changed the queue and retry cases. [[Draft-Review]] now requires review by economic effect. Discovery surfaces candidate notes outside direct owners even when no words overlap. Human review still has to check false matches, absent terms, scope and meaning. A comparison case cannot double as authority. Stop here until a new failure demonstrates a need for further automation.
+
+## Validation on 29 December 2026
+
+The scoped SCT-20 check includes 60 rules. The 42 public rows in [[Ordinary-Cases]] supplement shared evidence in [[Delayed-Confirmation]]. R1 and ENT-10 passed indexed draft review. SCT-20 remains blocked by G014 and REC-02 by G002. Readiness also lacks independent specification review and owner approval. [[Independent-Challenges]] covers G014 framing alone. No simulation profile is selected for this legal access gap.
+
+Checked reverse impact for S067, S077, S160, S176, SCT-03, PRF-02 and REC-03. The international advice timer stays with REC-03 and DLT-14. Ordinary overdue handling is now in SCT-07. Reassessed G002 evidence after changes to shared notes. No new paired observation. Vault links, structural checks, whitespace and 71 synthetic regression tests passed. This verifies documentation and harness behavior only.

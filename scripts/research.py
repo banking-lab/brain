@@ -198,6 +198,12 @@ class Audit:
                 for rid in ids:
                     if self.matrix[rid][-1] != f"[[{name}]]":
                         self.errors.append(f"{name}:{n} {rid} case outside indexed example")
+                    if "comparison" in checks:
+                        refs = set(re.findall(r"\bS[0-9]{3,}\b", cells[3]))
+                        if len(refs) < 2 or not refs <= self.evidence[rid]:
+                            self.errors.append(f"{name}:{n} {rid} comparison needs two distinct mapped sources")
+                        if "authority" in checks:
+                            self.errors.append(f"{name}:{n} separate comparison from authority")
                     if "authority" in checks:
                         cited = set(re.findall(r"\bS[0-9]{3,}\b", " ".join(cells[2:])))
                         if not cited or not cited <= self.evidence[rid]:
