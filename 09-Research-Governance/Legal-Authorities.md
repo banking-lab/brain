@@ -196,12 +196,12 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E368 | G017 | MA | reproduction | unconfirmed | Consolidated 4 February 2016 | S417 from the ministry site | Article 275. Amendments after 2016 were not checked |
 | E369 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Article 499/7. The official Justel page was not used |
 | E535 | G017 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
-| E536 | G017 | BE | reproduction | unconfirmed | Text shown as in force since 1 January 2023, later changes not searched | S470 unofficial consolidation | S227 is the official enacted text of the same book |
-| E537 | G017 | BE | reproduction | unconfirmed | Text shown as in force since 1 January 2023, later changes not searched | S470 unofficial consolidation | S227 is the official enacted text of the same book |
-| E538 | G017 | BE | reproduction | unconfirmed | Articles 14 and 15 as changed in 2011, later changes not searched | S471 unofficial consolidation | Official text not opened |
+| E536 | G017 | BE | reproduction | unconfirmed | Text shown as in force since 1 January 2023, later changes not searched | S474 unofficial consolidation | S227 is the official enacted text of the same book |
+| E537 | G017 | BE | reproduction | unconfirmed | Text shown as in force since 1 January 2023, later changes not searched | S474 unofficial consolidation | S227 is the official enacted text of the same book |
+| E538 | G017 | BE | reproduction | unconfirmed | Articles 14 and 15 as changed in 2011, later changes not searched | S475 unofficial consolidation | Official text not opened |
 | E539 | G017 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 unofficial reproduction | S204 official archive holds the same articles, checked under E133 |
-| E540 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 unofficial reproduction | Légifrance refused automated access |
-| E541 | G017 | MA | official | unconfirmed | Consolidated 18 March 2021, later amendments not reviewed | Copy saved earlier on this date from the ministry's portal, which refused a later connection | WIPO Lex link returned a web page and not the text |
-| E542 | G017 | FR | reproduction | historical | Ruling on its own facts | S472 Juricaf copy | Official site not opened |
-| E543 | G017 | FR | reproduction | historical | Ruling on its own facts | S473 Juricaf copy | Official site not opened |
-| E544 | G017 | FR | reproduction | historical | Ruling on its own facts | S474 Juricaf copy | Official site not opened |
+| E555 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 unofficial reproduction | Légifrance refused automated access |
+| E556 | G017 | MA | official | unconfirmed | Consolidated 18 March 2021, later amendments not reviewed | Copy saved earlier on this date from the ministry's portal, which refused a later connection | WIPO Lex link returned a web page and not the text |
+| E542 | G017 | FR | reproduction | historical | Ruling on its own facts | S476 Juricaf copy | Official site not opened |
+| E543 | G017 | FR | reproduction | historical | Ruling on its own facts | S477 Juricaf copy | Official site not opened |
+| E544 | G017 | FR | reproduction | historical | Ruling on its own facts | S478 Juricaf copy | Official site not opened |

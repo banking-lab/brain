@@ -182,7 +182,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BKS-02 | [[Book-Controls]] | policy | S323 S324 | BKS-01 ADP-07 COR-06 | [[Book-Cases]] |
 | BKS-03 | [[Book-Controls]] | policy | S323 S325 | BKS-01 FX-02 FX-03 FX-04 FX-05 | [[Book-Cases]] |
 | BKS-04 | [[Book-Controls]] | policy | S326 | BKS-02 BKS-03 REC-02 SCT-20 MAD-10 BKS-05 | [[Book-Cases]] |
-| ACC-08 | [[Account-Lifecycle]] | policy | S077 S332 S334 S335 S253 S341 S342 S336 S344 S346 S348 S355 S350 S250 S337 S377 S400 S401 S402 S403 S404 S420 S421 S425 | CFG-05 | [[Lifecycle-Cases]] |
+| ACC-08 | [[Account-Lifecycle]] | policy | S465 S466 S077 S332 S334 S335 S253 S341 S342 S336 S344 S346 S348 S355 S350 S250 S337 S377 S400 S401 S402 S403 S404 S420 S421 S425 | CFG-05 | [[Lifecycle-Cases]] |
 | ACC-09 | [[Account-Lifecycle]] | policy | S332 S334 S253 S338 S340 S341 S346 S350 | ACC-08 ACC-10 | [[Lifecycle-Cases]] |
 | ACC-10 | [[Account-Lifecycle]] | policy | S051 S332 S334 S337 S253 S338 S340 S341 S343 S346 S348 S349 S350 S351 S377 S400 S401 S403 S404 S250 S402 S420 S421 S423 S425 | ACC-08 ACC-11 | [[Lifecycle-Cases]] |
 | ACC-11 | [[Account-Lifecycle]] | policy | S176 S332 S250 S334 S337 S350 S424 | ACC-08 | [[Lifecycle-Cases]] |
@@ -198,7 +198,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-21 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S390 S391 S405 S407 S408 S410 S415 S442 | ACC-16 ACC-17 ACC-20 | [[Joint-Account-Cases]] |
 | ACC-22 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S385 S390 S405 S406 S407 S409 S410 S411 S412 S413 S414 S415 S416 S417 S442 | ACC-07 ACC-18 ACC-20 | [[Joint-Account-Cases]] |
 | ACC-23 | [[Joint-Account-Events]] | policy | S334 S337 S343 S346 S347 S351 S357 S378 S379 S442 S448 S463 S464 S465 S466 S467 S468 S469 | ACC-08 ACC-09 ACC-10 ACC-11 ACC-12 ACC-20 | [[Joint-Account-Cases]] |
-| ACC-24 | [[Joint-Account-Claims]] | policy | S194 S334 S342 S343 S349 S378 S380 S385 S442 S445 S447 S470 S471 S472 S473 S474 S475 | ACC-02 ACC-08 ACC-09 ACC-11 ACC-15 ACC-18 ACC-20 ACC-22 ACC-23 | [[Joint-Account-Cases]] |
+| ACC-24 | [[Joint-Account-Claims]] | policy | S194 S334 S342 S343 S349 S378 S380 S385 S442 S445 S447 S474 S475 S476 S477 S478 S479 | ACC-02 ACC-08 ACC-09 ACC-11 ACC-15 ACC-18 ACC-20 ACC-22 ACC-23 | [[Joint-Account-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
 | BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |
