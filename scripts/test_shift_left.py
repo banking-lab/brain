@@ -137,18 +137,22 @@ class ImpactTests(TestCase):
                     self.assertLessEqual(gaps[cells[0]], set(self.data[sid]["open_gaps"]["direct"]), (sid, cells[0]))
                     near = self.data[cells[0]]["open_gaps"]
                     far = self.data[sid]["open_gaps"]
-                    self.assertLessEqual({*near["direct"], *near["via_prerequisites"]},
-                                         {*far["direct"], *far["via_prerequisites"]}, (sid, cells[0]))
+                    self.assertLessEqual({*near["direct"], *near["only_via_prerequisites"]},
+                                         {*far["direct"], *far["only_via_prerequisites"]}, (sid, cells[0]))
         # Gaps reached only through prerequisites stay separate and name the rule that carries them.
         self.assertNotIn("G002", gaps["BKS-04"])
         for key in ("BKS-04", "S326"):
             self.assertNotIn("G002", self.data[key]["open_gaps"]["direct"])
-            self.assertIn("INS-07", self.data[key]["open_gaps"]["via_prerequisites"]["G002"])
+            self.assertIn("INS-07", self.data[key]["open_gaps"]["only_via_prerequisites"]["G002"])
         self.assertFalse(any(self.data["CFG-01"]["open_gaps"].values()))
         for row in self.data.values():
-            for gap, rules in row["open_gaps"]["via_prerequisites"].items():
+            for gap, rules in row["open_gaps"]["only_via_prerequisites"].items():
                 self.assertTrue(rules and all(gap in gaps[r] for r in rules))
                 self.assertNotIn(gap, row["open_gaps"]["direct"])
+        # A gap that is both direct and reached through a prerequisite is listed once, so the label must say so.
+        with redirect_stdout(StringIO()) as out:
+            research.main(["--impact", "BKS-04"])
+        self.assertIn("Further open gaps, only through prerequisites:", out.getvalue())
 
     def test_survey_background_is_not_evidence(self):
         table = (sl.ROOT / sl.GOV / "Evidence-Search.md").read_text(encoding="utf-8")
@@ -170,7 +174,7 @@ class ImpactTests(TestCase):
         self.assertRegex(out.getvalue(), "struck-through")
         with redirect_stdout(StringIO()) as out:
             research.main(["--impact", "S326"])
-        self.assertIn("PDF form not recorded: S326", out.getvalue())
+        self.assertIn("PDF links with no recorded form: S326", out.getvalue())
 
     def test_direct_flags_are_printed(self):
         with redirect_stdout(StringIO()) as out:
@@ -444,6 +448,8 @@ class QueueTests(TemporaryCase):
         self.handoff("- **Next task** — `first` for R1", queued)
         self.handoff("- **Next task** — `other`, already started", active, queued)
         self.handoff("- **Next task** — none eligible", self.first)
+        self.write(".agents/skills/shift-left/SKILL.md", "x")
+        self.handoff("- **Next task** — `first`, using `shift-left`", queued)
         self.handoff("- **Next task** — `first`, starting from `main`. Uses SHA-256, ISO-20022, PR-15, "
                      "R2026 and CT-01. Run `python3 -B scripts/shift_left.py next`", queued)
         for line, *listed in [("- **Next task** — repeat the finished audit", queued),

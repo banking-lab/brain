@@ -159,11 +159,12 @@ class Audit:
             if not re.fullmatch(r"S[0-9]{3,}", key) or len(link) != 1:
                 self.errors.append(f"{key} invalid source ID or URL")
                 continue
-            form = re.search(r"\bForm: ([a-z ]+)", scope)
-            if form:
-                self.forms[key] = set(form[1].split())
-                if not self.forms[key] <= {"scan", "amending", "text"}:
-                    self.errors.append(f"{key} unknown source form")
+            if re.search(r"\bform\s*:", scope, re.I):
+                form = re.search(r"(?:^|[ .])Form: (scan|amending|scan amending|text)$", scope)
+                if form:
+                    self.forms[key] = set(form[1].split())
+                else:
+                    self.errors.append(f"{key} source form must end the scope as Form: scan, amending, scan amending or text")
             url = link[0].split("#")[0]
             if url in registered:
                 self.errors.append(f"{key} duplicate URL")
@@ -354,7 +355,7 @@ class Audit:
                 "examples": sorted({self.matrix[r][-1][2:-2] for r in rules if self.matrix[r][-1] != "-"}),
                 "named_or_cited_in": sorted(named),
                 "governance_notes": sorted(self.governance[key]),
-                "open_gaps": {"direct": sorted(near), "via_prerequisites": dict(sorted(via.items())),
+                "open_gaps": {"direct": sorted(near), "only_via_prerequisites": dict(sorted(via.items())),
                               "evidence_records": sorted(recorded), "survey_background": sorted(sources - recorded)}}
 
     def print_forms(self, sources):
@@ -366,7 +367,7 @@ class Audit:
             print("Page image check:", ", ".join(f"{s} ({' '.join(sorted(self.forms[s]))})" for s in marked) +
                   ". View enlarged pages for struck-through words before relying on the wording.")
         if unknown:
-            print("PDF form not recorded:", ", ".join(unknown) + ". Check whether each is a scan or amending text.")
+            print("PDF links with no recorded form:", ", ".join(unknown) + ". Check whether each is a scan or amending text.")
 
     def revision(self, rid):
         parts = []
@@ -536,10 +537,10 @@ def main(argv=None):
             verification.impact(key)
         gaps = links["open_gaps"]
         print("Open gaps, direct:", ", ".join(gaps["direct"]) or "none found")
-        print("Open gaps through prerequisites:", ", ".join(
-            f"{gap} via {' '.join(rules)}" for gap, rules in gaps["via_prerequisites"].items()) or "none found")
+        print("Further open gaps, only through prerequisites:", ", ".join(
+            f"{gap} via {' '.join(rules)}" for gap, rules in gaps["only_via_prerequisites"].items()) or "none found")
         if key in audit.sources:
-            print("Evidence recorded on open gaps:", ", ".join(gaps["evidence_records"]) or "none found")
+            print("Open gaps with an Evidence-Search record of it:", ", ".join(gaps["evidence_records"]) or "none found")
             print("Background in a survey for open gaps:", ", ".join(gaps["survey_background"]) or "none found")
             audit.print_forms({key})
         for rid, flags in links["direct_flags"].items():
