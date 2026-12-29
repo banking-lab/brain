@@ -45,6 +45,12 @@ The queue owns task order. The Next task line in START.md must start with an act
 
 The optional SQLite index speeds up repeated impact lookups. It is rebuilt locally from Markdown when inputs, checker code or the day change. A damaged, incomplete, outdated or unwritable index prints a notice and the command computes a fresh result. The checksum catches accidental damage, not a deliberate local edit. Use `python3 -B scripts/shift_left.py assess ACC-01` for a focused review or add `--fresh` to bypass the index. Always use [[Definition-Of-Ready]] directly for release. A cache is never approval evidence.
 
+## Parallel branches
+
+Run `git fetch origin`, then `python3 -B scripts/shift_left.py ids S E A` with the needed prefixes before adding records. It prints the next number unused on any fetched branch or in the archives, and lists new rows here whose ID another branch uses for other text. Push early so others can see your numbers. Run it again before delivery. After renumbering, recheck every mention against its row, because a wrong ID that exists passes validation. Without Python search every fetched branch for the highest number.
+
+Git joins both sides of [[Harness-Findings]] in a local merge. Only append entries there. The handoff check refuses an entry, table ID or heading kept twice. It cannot see a removed entry that a merge brought back. Resolve every other table by hand.
+
 ## Delivery check
 
 Every change needs one new record in START.md or [[Harness-Findings]], except changes limited to README.md, LICENSE, START.md or [[Harness-Findings]]. Give it a Task not used before. Start the Disposition with a finding from the table above. Fill every field with specific words. Resume may be None when nothing remains. In Evidence name an existing file, note, indexed ID, test or commit, or a pull request. Relative links and wikilinks count. The four files above do not. Pull requests need PR or a Banking Lab link. Their numbers are not checked offline. Replace each placeholder in this template and check the staged change with `python3 -B scripts/shift_left.py delivery origin/main --staged`.

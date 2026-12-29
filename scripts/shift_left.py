@@ -270,12 +270,25 @@ def main():
     sub = cmd.add_parser("delivery")
     sub.add_argument("base")
     sub.add_argument("--staged", action="store_true")
+    sub = cmd.add_parser("ids", help="next unused IDs and clashes with other branches")
+    sub.add_argument("prefixes", nargs="+")
+    sub = cmd.add_parser("changes", help="what changed since the recorded challenge of a gap")
+    sub.add_argument("gap")
     args = parser.parse_args()
+    if args.command in ("ids", "changes"):
+        import parallel
+        current = (parallel.report_ids(ROOT, args.prefixes) if args.command == "ids"
+                   else parallel.report_changes(ROOT, args.gap))
+        if not current:
+            raise SystemExit(2)
+        return
     if args.command == "delivery":
         check_diff(args.base, args.staged)
         return
     if args.command == "handoff":
         check_handoff(ROOT)
+        from parallel import check_findings
+        check_findings(ROOT)
         print("Queue is valid and START.md agrees with it.")
         return
     if args.command == "next":
