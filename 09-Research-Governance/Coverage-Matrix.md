@@ -198,7 +198,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-21 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S390 S391 S405 S407 S408 S410 S415 S442 | ACC-16 ACC-17 ACC-20 | [[Joint-Account-Cases]] |
 | ACC-22 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S385 S390 S405 S406 S407 S409 S410 S411 S412 S413 S414 S415 S416 S417 S442 | ACC-07 ACC-18 ACC-20 | [[Joint-Account-Cases]] |
 | ACC-23 | [[Joint-Account-Events]] | policy | S334 S337 S343 S346 S347 S351 S357 S378 S379 S442 S448 S463 S464 S465 S466 S467 S468 S469 | ACC-08 ACC-09 ACC-10 ACC-11 ACC-12 ACC-20 | [[Joint-Account-Cases]] |
-| ACC-24 | [[Joint-Account-Claims]] | policy | S194 S334 S342 S349 S378 S380 S385 S442 S445 S447 S470 S471 S472 S473 S474 S475 | ACC-02 ACC-08 ACC-09 ACC-11 ACC-15 ACC-20 ACC-23 | [[Joint-Account-Cases]] |
+| ACC-24 | [[Joint-Account-Claims]] | policy | S194 S334 S342 S343 S349 S378 S380 S385 S442 S445 S447 S470 S471 S472 S473 S474 S475 | ACC-02 ACC-08 ACC-09 ACC-11 ACC-15 ACC-18 ACC-20 ACC-22 ACC-23 | [[Joint-Account-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
 | BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |
