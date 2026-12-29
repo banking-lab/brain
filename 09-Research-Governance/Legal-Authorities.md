@@ -110,3 +110,28 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E314 | G016 | EU | official | unconfirmed | 2015 text as adopted, later amendments not checked | S398 through the EU Publications Office | Applies to cross-border cases |
 | E315 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 in an unofficial edition | Légifrance refused access |
 | E316 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026 | S371 in an unofficial edition | The official Justel page was not used |
+| E330 | G017 | BE | reproduction | unconfirmed | Unofficial, in force since 2023 | S405 | The official Justel page was not used |
+| E331 | G017 | BE | reproduction | unconfirmed | Unofficial, in force since 1 July 2022 | S406 | The official page was not used. Compared with the repealed Article 1240ter |
+| E332 | G017 | FR | reproduction | historical | 1990 ruling under the old code | S407 in full in the Juricaf copy | S409 follows it. Légifrance refused access on earlier attempts |
+| E333 | G017 | FR | reproduction | historical | 1992 ruling under the old code | S408 in full in the Juricaf copy | Article 1310 of S378 keeps the rule. Légifrance refused access on earlier attempts |
+| E334 | G017 | FR | reproduction | historical | 1999 ruling under the old code | S409 in full in the Juricaf copy | It cites the 1990 ruling. Légifrance refused access on earlier attempts |
+| E335 | G017 | FR | reproduction | unconfirmed | 2009 ruling | S410 in full in the Juricaf copy | No later contrary ruling found in one search. Légifrance refused access on earlier attempts |
+| E342 | G017 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 427 and 1309 to 1311. Légifrance refused access on earlier attempts |
+| E343 | G017 | MA | reproduction | unconfirmed | Consolidated 18 March 2021 | S380 from the ministry site | Articles 153 and 801 conflict. No later version compared |
+| E344 | G017 | MA | reproduction | unconfirmed | Consolidated 19 December 2019 | S250 from the ministry site | Articles 490, 503 and 521. Changes of 2026 not compared in full |
+| E345 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S373 | Federal text. Regional versions were not compared |
+| E351 | G017 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Article XX.110 for a co-holder. The official page was not used |
+| E352 | G017 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Article L641-9 for a co-holder. Légifrance refused access on earlier attempts |
+| E353 | G017 | FR | reproduction | unconfirmed | Unofficial edition | S335 | Article L133-8 for a co-holder. Légifrance refused access on earlier attempts |
+| E356 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 444, 730-4 and 1939. Légifrance refused access on earlier attempts |
+| E357 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 492/3, 493 and 1939. The official Justel page was not used |
+| E358 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Article L641-9 as changed in 2022. Légifrance refused access on earlier attempts |
+| E359 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Article XX.110, paragraph 3. The official page was not used |
+| E362 | G016 | MA | reproduction | unconfirmed | Consolidated 4 February 2016 | S417 from the ministry site | Articles 212 to 228. Amendments after 2016 were not checked |
+| E363 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Article 1940. The official Justel page was not used |
+| E364 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Articles XX.111 and XX.112. The official page was not used |
+| E365 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Articles L622-13, L632-1 and L632-2. Légifrance refused access on earlier attempts |
+| E366 | G016 | MA | reproduction | unconfirmed | Consolidated 19 December 2019 | S250 from the ministry site | Articles 712 to 715. Later changes not compared in full |
+| E367 | G017 | EU | official | applicable | 2026-12-29 | S077 Article 80 | - |
+| E368 | G017 | MA | reproduction | unconfirmed | Consolidated 4 February 2016 | S417 from the ministry site | Article 275. Amendments after 2016 were not checked |
+| E369 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Article 499/7. The official Justel page was not used |
