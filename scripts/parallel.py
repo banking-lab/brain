@@ -181,9 +181,6 @@ def explain(root, now, gap, digest, path, revise, label, seen):
     added = git(root, "log", "--reverse", "--format=%H", "-S" + digest, "--", path).split()
     if not added:
         raise ValueError(f"No commit here records {label}. Inconclusive.")
-    if added[0] in seen:
-        print(f"The list since {added[0][:9]} also covers {label}.")
-        return
     with TemporaryDirectory() as folder:
         with tarfile.open(fileobj=io.BytesIO(git(root, "archive", added[0], text=False))) as archive:
             archive.extractall(folder)
@@ -191,6 +188,10 @@ def explain(root, now, gap, digest, path, revise, label, seen):
         if gap not in then.gaps or revise(then.blockers)(gap) != digest:
             raise ValueError(f"The files or checks of {added[0][:9]} do not give the revision recorded for {label}. "
                              "Inconclusive. Review it in full.")
+        # One commit can record a revision and then change what it rested on, so this comes after the check above.
+        if added[0] in seen:
+            print(f"The list since {added[0][:9]} also covers {label}.")
+            return
         old, new = inputs(then, gap), inputs(now, gap)
     seen.add(added[0])
     changed = sorted(k for k in old.keys() | new.keys() if old.get(k) != new.get(k))
@@ -253,6 +254,9 @@ def report_changes(root, gap):
             raise ValueError("\n".join(unknown))
         return False
     print("Nothing the challenge depends on has changed.")
+    others = len(b.work(gap)[0])
+    if others:
+        print(f"Other work remains, such as sources due for review. Run research.py --work {gap} ({others} tasks).")
     return True
 
 
@@ -264,7 +268,8 @@ def check_renewals(before, after):
                     for text in (before, after))
         for key, row in new.items():
             def same(other):
-                return other[revision] != row[revision] and [other[i] for i in reasons] == [row[i] for i in reasons]
+                return other[revision] != row[revision] and all(
+                    re.findall(r"\w+", other[i].casefold()) == re.findall(r"\w+", row[i].casefold()) for i in reasons)
             if key in old and same(old[key]):
                 raise ValueError(f"{Path(path).stem} {key} has a new revision and the same reasoning. Review what "
                                  "changed and record it. Append attempts instead of editing them.")

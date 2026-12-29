@@ -1,6 +1,6 @@
 """Public probes for work on parallel branches. Every case uses a real temporary repository."""
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, timedelta
 from io import StringIO
 import os
 from pathlib import Path
@@ -9,6 +9,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 import parallel
 import research
@@ -96,6 +97,11 @@ class IdTests(Repository):
         clear, text = self.output(parallel.report_ids, ["S"])
         self.assertFalse(clear)
         self.assertIn("S007 in Knowledge-Gaps is used for other text in: remotes/origin/other", text)
+        # An ID main already has may gain a row in another table on both branches.
+        self.assertNotIn("S001", text)
+        self.commit((other, "| S001 | mine |\n"))
+        self.assertTrue(self.output(parallel.report_ids, ["S"])[0])
+        self.commit((other, "| S007 | mine, in another table |\n"))
         # One record may have rows in two tables. Seeing one of them elsewhere is the same record.
         self.commit((TABLE, self.base + "| S007 | theirs |\n"))
         self.assertTrue(self.output(parallel.report_ids, ["S"])[0])
@@ -146,6 +152,7 @@ class RenewalTests(TestCase):
         for path, before, after in (
                 (parallel.CHALLENGES, old, self.challenge.format("b", "objection", "response")),
                 (parallel.CHALLENGES, old, self.challenge.format("b", "objection", "response").replace("-01 |", "-02 |")),
+                (parallel.CHALLENGES, old, self.challenge.format("b", "Objection.", "response ")),
                 (parallel.ATTEMPTS, self.attempt.format("A001", "a", "a"), self.attempt.format("A001", "a", "b")),
                 (parallel.GOV + "/Opinion-Challenges.md", opinion.format("a"), opinion.format("b"))):
             with self.subTest(after), self.assertRaisesRegex(ValueError, "same reasoning"):
@@ -161,6 +168,8 @@ class RenewalTests(TestCase):
         old = self.attempt.format("A001", "same", "a")
         self.assertIn("A002", self.check(parallel.ATTEMPTS, old, old + "\n" + self.attempt.format("A002", "same", "b")))
         self.assertEqual(self.check(parallel.ATTEMPTS, old, old + "\n" + self.attempt.format("A002", "new", "b")), "")
+        elsewhere = self.attempt.format("A002", "same", "b").replace("G001", "G002")
+        self.assertEqual(self.check(parallel.ATTEMPTS, old, old + "\n" + elsewhere), "")
 
 
 class FindingsTests(Repository):
@@ -268,6 +277,38 @@ class ChangeTests(Repository):
         self.assertFalse(clear)
         self.assertIn("result passed: current\nStale attempts: " + first, text)
         self.assertRegex(text, r"changed since attempts .*\ndefining note: Customer-Accounts")
+        # Once the challenge is stale too, each has its own list.
+        self.commit()
+        self.edit("Dispatch-Evidence", "\n\n", "\n\nSCT-18 may restore a hold.\n\n")
+        text = self.output(parallel.report_changes, self.gap)[1]
+        self.assertRegex(text, r"changed since its challenge .*\npassage sharing its words: Dispatch-Evidence")
+        self.assertRegex(text, r"changed since attempts .*\ndefining note: Customer-Accounts")
+
+    def test_one_commit_with_two_states_is_not_merged_into_one_list(self):
+        """Attempts and a challenge recorded in one commit, with an edit between them."""
+        digest = research.Audit(self.root, date.today()).blockers.work_revision(self.gap)
+        self.edit("Customer-Accounts", "\n\n", "\n\nA new sentence.\n\n")
+        path = self.root / parallel.ATTEMPTS
+        middle = research.Audit(self.root, date.today()).blockers.work_revision(self.gap)
+        path.write_text(path.read_text(encoding="utf-8").replace(digest, middle), encoding="utf-8")
+        self.edit("Dispatch-Evidence", "\n\n", "\n\nSCT-18 may restore a hold.\n\n")
+        self.renew()
+        self.commit()
+        self.edit("Customer-Accounts", "\n\n", "\n\nAnother sentence.\n\n")
+        with self.assertRaisesRegex(ValueError, "do not give the revision recorded for attempts"):
+            self.output(parallel.report_changes, self.gap)
+
+    def test_age_and_other_work_are_visible(self):
+        later = date.today() + timedelta(days=95)
+        with patch.object(parallel, "date") as day:
+            day.today.return_value = later
+            text = self.output(parallel.report_changes, self.gap)[1]
+        self.assertIn("At least 90 days old: ", text)
+        with patch.object(parallel, "date") as day:
+            day.today.return_value = date.today() + timedelta(days=80)
+            clear, text = self.output(parallel.report_changes, self.gap)
+        self.assertTrue(clear)
+        self.assertIn("Other work remains", text)
 
     def test_each_kind_of_change_is_named(self):
         current, text = self.output(parallel.report_changes, self.gap)
