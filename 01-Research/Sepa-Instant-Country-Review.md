@@ -16,7 +16,7 @@ Checked 28 December 2026 for G002. Research only. No bank account was tested. No
 
 ## How to distinguish causes
 
-Proposed diagnostic for [[Experiment-Plans]], with no new hold introduced by the lab. Use independent runs, the same account and day, €950 already used, a €50 first order still unknown after restoration and a distinct €50 second order. Keep other ceilings nonbinding. Record any separate risk gate.
+Proposed diagnostic for [[Experiment-Plans]], with no new hold introduced by the lab. Use independent runs, the same account and day, €950 already used, a €50 first order still unknown after restoration and a distinct €50 second order. Keep other ceilings nonbinding. Record any separate risk gate. Starting cash means money available under ACC-02 in [[Customer-Accounts]]. Start with a sole account, nothing held, contested, restricted or kept apart, no bank debit block, blocked session or instrument, closing request or objection, and no open or unverified holder event.
 
 | Starting cash | User daily maximum | What the second order tests |
 |---|---|---|
@@ -24,6 +24,8 @@ Proposed diagnostic for [[Experiment-Plans]], with no new hold introduced by the
 | €200 | €1,000 | Cash suffices either way. With the first counted the comparison is €1,050. Otherwise €1,000 fits. Require the actual daily decision. |
 | €50 | €1,100 | Daily capacity suffices either way. Check whether the restored €50 is spendable and identify any new reservation. |
 | €50 | €1,000 | Both controls could bind. A refusal alone cannot identify which one did. |
+
+**A third cause.** A restriction can end and still leave money contested, for example when a creditor was paid. If the ending is unknown, the restricted amount stays restricted as well. ACC-02 in the local draft subtracts both. The change must come after the first order was accepted, because money already unavailable then would have affected both €50 orders alike. Take €200 booked and a €1,100 daily maximum. The first €50 is accepted and restored. Another payment outside the instant limit then holds €160, and that money becomes contested and stays so after the restriction ends. If €200 is still booked, only €40 is available. The second €50 is refused for lack of available money, and the first payment's daily usage plays no part. A check for current restrictions alone would miss this. Article 5a(6) of [S051](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32024R0886) concerns the maximum the user set for sending. It says nothing about money the payer cannot use. So record every hold, contested or restricted amount, block and holder event, with its cause, immediately before each order. If one is unknown, or changed after the first order was accepted, do not attribute a refusal to daily usage. The first order's own hold and its release at restoration are expected and do not count as a change. A new or renewed hold for that order does.
 
 Capture receipt and bank-result timestamps, return and available balance, original release and any distinct reservation ID, authority and expiry, executed and pending usage, remaining capacity, effective limits and ordered decision reasons. Follow late success, rejection and silence through expiry. Never infer a second reservation from a continuous hold, apply two debits, silently carry usage into another day or treat a customer notification as a bank result. Missing histories or competing controls make attribution inconclusive. A trace could settle behavior for one profile. Q006 and Q012 still require applicable authority.
 
