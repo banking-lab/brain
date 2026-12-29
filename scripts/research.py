@@ -159,12 +159,13 @@ class Audit:
             if not re.fullmatch(r"S[0-9]{3,}", key) or len(link) != 1:
                 self.errors.append(f"{key} invalid source ID or URL")
                 continue
-            if re.search(r"\bform\s*:", scope, re.I):
-                form = re.search(r"(?:^|[ .])Form: (scan|amending|scan amending|text)$", scope)
-                if form:
-                    self.forms[key] = set(form[1].split())
-                else:
-                    self.errors.append(f"{key} source form must end the scope as Form: scan, amending, scan amending or text")
+            form = re.search(r"(?:^|[ .])Form: (scan|amending|scan amending|text)$", scope)
+            rest = scope[:form.start()] if form else scope
+            # One exact mark at the end. A second mark or a near miss would silently drop the reminder.
+            if re.search(r"\bforms?\s*[:;]|\b(?:forms?|from)\W*(?:scan|amending|text)", rest, re.I):
+                self.errors.append(f"{key} source form must end the scope once as Form: scan, amending, scan amending or text")
+            elif form:
+                self.forms[key] = set(form[1].split())
             url = link[0].split("#")[0]
             if url in registered:
                 self.errors.append(f"{key} duplicate URL")

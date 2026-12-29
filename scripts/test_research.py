@@ -121,7 +121,8 @@ class HarnessTests(unittest.TestCase):
             audit = self.audit()
             self.assertFalse(audit.errors, mark)
             self.assertEqual(audit.forms.get("S001"), form)
-        for mark in ("Form: Amending", "Form: amending, scan", "form: scan", "Form: scanned", "Form: scan. Later note", "Form:"):
+        for mark in ("Form: Amending", "Form: amending, scan", "form: scan", "Form: scanned", "Form: scan. Later note", "Form:",
+                     "Form: scan amending. Form: text", "Forms: amending", "Form scan", "From: scan", "Form; scan"):
             self.gov("Source-Registry", self.source.replace("Section 1", "Section 1. " + mark))
             self.assertTrue(any("source form" in e for e in self.audit().errors), mark)
 
