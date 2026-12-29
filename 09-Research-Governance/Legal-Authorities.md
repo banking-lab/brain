@@ -111,7 +111,18 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E422 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
 | E384 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused automated access |
 | E385 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
-| E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
+| E408 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 64, 71, 72 and 74. National law applies them |
+| E409 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Articles VII.41, VII.42 and VII.44. The official Justel page was not used |
+| E410 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 | Articles L133-19, L133-23 and L133-24. Légifrance refused access on earlier attempts |
+| E411 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 2005, 2008 and 2009. The official Justel page was not used |
+| E412 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 1156, 2005, 2008 and 2009. Légifrance refused access on earlier attempts |
+| E414 | G016 | MA | official | unconfirmed | 2019 consolidation | S250 | Articles 509, 510, 519, 560 to 574, 584, 690 and 691. Complete list of later changes not confirmed |
+| E415 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Articles 417-1, 417-2, 794, 795, 798, 800 and 806 to 808. No newer consolidation found |
+| E418 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 730-3 and 1342-3. Légifrance refused access on earlier attempts |
+| E419 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Article 240. No newer consolidation found |
+| E421 | G016 | EU | official | applicable | 2026-12-29 | S051 euro area credit institution after October 2025 | S069, question 60, is the Commission's own reading of the same article |
+| E416 | G016 | MA | reproduction | unconfirmed | 2012 rulings, further appeal not checked | S440 | Nos. 768 and 420 of 2012. Read on a private site |
+| E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date. An independent reviewer found the same text in the articles used |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
 | E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
 | E285 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Légifrance refused access on the pages tried |
