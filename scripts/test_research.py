@@ -232,6 +232,12 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("No qualified sign-off", output.getvalue())
         self.assertTrue(audit.readiness("ZZ-02")[1])
 
+    def test_malformed_scope_with_existing_opinion_reports_error(self):
+        self.opinion_fixture()
+        for issue in ("Q001", "Q001/timing/extra"):
+            self.gov("Legal-Scope", f"| G001 | XX | - | {issue} | 2026-01-01 |")
+            self.assertIn("G001 invalid legal coverage scope", self.audit().errors)
+
     def test_opinion_needs_every_issue_and_a_distinct_alternative(self):
         self.opinion_fixture()
         for old, new in [("timing", "wrong"), ("timing", "timing timing"), ("XX", "YY"),

@@ -20,7 +20,7 @@ class LegalReview:
         self.scope = audit.table("Legal-Scope", "Gap", 5)
         self.authorities = defaultdict(dict)
         self.findings = defaultdict(dict)
-        for gap, (areas, common, issues, when) in self.scope.items():
+        for gap, (areas, common, issues, when) in list(self.scope.items()):
             names = areas.split() + ([] if common == "-" else common.split())
             if (gap not in audit.gaps or blank(areas) or blank(issues)
                     or len(set(names)) != len(names)
@@ -28,6 +28,8 @@ class LegalReview:
                     or not all(re.fullmatch("Q[0-9]{3,}/[a-z][a-z-]*", i) for i in issues.split())
                     or len(set(issues.split())) != len(issues.split())):
                 audit.errors.append(f"{gap} invalid legal coverage scope")
+                del self.scope[gap]
+                continue
             try:
                 date.fromisoformat(when)
             except ValueError:
