@@ -229,3 +229,11 @@ The review interval is a local reminder, independent of legal effective dates. T
 | S221 | [Inspect tamper-evident logs, experimental](https://inspect.aisi.org.uk/tamper-evident-logs.html) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
 | S222 | [Inspect sandboxing, rolling](https://inspect.aisi.org.uk/sandboxing.html) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
 | S223 | [SLSA build provenance v1.2](https://slsa.dev/spec/v1.2/build-provenance) | 2026-12-29 | 60 | verified | [[Observability-Research]] |
+| S224 | [Crelan terms index, rolling](https://www.crelan.be/fr/reglements) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S225 | [SG Banque à Distance, 718229 08/2026 p. 5](https://static.sg.fr/bigfiles/pri/SG_BanqueADistance_ConditionsGeneralesBaD.pdf) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S226 | [SG online transfer help, undated](https://particuliers.sg.fr/pri/static/sbm/aide/sbm-virements-liste-page-aide.htm) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S227 | [Moniteur belge, Book 5 as enacted 28 April 2022, published 1 July](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=22-07-01&numac=2022032058) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S228 | [French Justice Ministry, revised 2018 English translation of obligations law, pp. 30, 43–44](https://www.justice.gouv.fr/sites/default/files/migrations/textes/art_pix/Translationrevised2018final.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |
+| S229 | [Cour de cassation, 20-10.044, 24 November 2021](https://www.courdecassation.fr/decision/619de43fb458df69d4022a3d) | 2026-12-29 | 90 | unavailable | [[Ordinary-Liability]] |
+| S230 | [CCF consumer banking conditions, 1 December 2026, pp. 16–18](https://ccf.fr/content/dam/assets-elabores/documentation-commerciale/brochures/cgb-particuliers-01-12-2026.pdf) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
+| S231 | [ICBC Paris professional accounts, 8 January 2026, pp. 5–6, 35](https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/paris/download/2025/applicableapartirdu8anvier2026.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]] |

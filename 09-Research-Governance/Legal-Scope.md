@@ -7,4 +7,4 @@ Declare the territories whose law applies to the facts, the shared layers needed
 | G014 | BE FR | EU | Q013/notice Q013/proof Q013/liability Q013/trigger Q013/timing Q013/value Q013/recovery Q013/withdrawal | 2026-12-29 |
 | G002 | BE FR | EU | Q006/usage Q006/refusal Q012/access | 2026-12-29 |
 
-See [[Legal-Authorities]], [[Legal-Findings]] and [[Ordinary-Liability]]. Both scenarios assume a local consumer and local payer bank in each country, euro area bank counterparties and a direct electronic order. No particular customer agreement established. G002 concerns the instant product only.
+See [[Legal-Authorities]], [[Legal-Findings]] and [[Ordinary-Liability]]. Both scenarios assume a local consumer and local payer bank in each country, euro area bank counterparties and a direct electronic order. No particular customer agreement established. For Q013 test withdrawal before dispatch separately from the booked debit. Test collection only after restoration. G002 concerns the instant product only.

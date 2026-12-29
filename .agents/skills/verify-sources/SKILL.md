@@ -14,3 +14,5 @@ Before recommending policy or escalating an open question follow [decision resea
 Report the evidence checked and any limits. For edits follow the vault checks and handoff rules.
 
 For legal questions follow [legal scope](../../../09-Research-Governance/Legal-Scope.md). Run `python3 -B scripts/research.py --legal GAP` with the actual ID. Check shared and local primary texts per issue, effective dates, conflicting readings, access alternatives and contractual fit. Challenge omissions independently. Keep qualified interpretation open.
+
+When terms refer to another service, follow the reference to the channel terms and compare them with the public instructions. Record the accepted edition, actual communication and event time separately. Test a missing record against an explicit absence of permission. For recovery, distinguish a mistaken entry, a debt and the right to use a particular collection method. See [[Draft-Review]].

@@ -1,6 +1,6 @@
 # Market comparison
 
-Each row compares one first-party publication to the named decision in [[Configuration-Review]]. Same product means an outbound SCT Inst control comparable to that setting. Same trigger for K001 requires a fresh order against a shared daily limit while the first result remains unknown after restoration. A description of initial restoration alone is partial. Dates, issuers and source editions are in [[Evidence-Search]]. No observations of customer accounts.
+Each row compares one first-party publication to the named decision in [[Configuration-Review]]. Compare the product to the setting. For K012 the product is an ordinary direct SCT and the trigger is missing timely receipt proof at B after a booked debit with no confirmed failure. Compare both notice paths. For K001 the product is outbound SCT Inst. Same trigger for K001 requires a fresh order against a shared daily limit while the first result remains unknown after restoration. A description of initial restoration alone is partial. Dates, issuers and source editions are in [[Evidence-Search]]. No observations of customer accounts.
 
 | Comparison | Gap | Setting | Evidence | Jurisdiction and channel | Product | Trigger | Outcome | What the document establishes or leaves open |
 |---|---|---|---|---|---|---|---|---|
@@ -36,3 +36,9 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M030 | G014 | K012 | E114 | FR 2026 | same | different | silent | Complaint and liable defect stated. Missing proof at B unresolved |
 | M031 | G014 | K012 | E115 | FR August 2018 | same | different | silent | Defective payment versus unauthorised clock |
 | M032 | G014 | K012 | E116 | FR June 2026 | same | different | silent | Same institution, revised notice terms leave disputed state open |
+| M033 | G014 | K012 | E123 | BE retail terms | same | different | silent | Bank error is a separate predicate |
+| M034 | G014 | K012 | E124 | FR branch and retail terms | same | different | silent | Erroneous credit not established |
+| M035 | G014 | K012 | E125 | FR web and app | same | different | silent | Online withdrawal window only |
+| M036 | G014 | K012 | E126 | FR web help | same | different | silent | Display alone cannot prove acceptance |
+| M037 | G014 | K012 | E129 | BE edition index | unclear | different | silent | Edition index only |
+| M038 | G014 | K012 | E131 | FR consumer terms | same | different | silent | Express later recovery wording. No instruction on missing proof at B |

@@ -22,3 +22,6 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E120 | G014 | EU | official | unconfirmed | Future repeal | Article 48 in Council text | Compared successor application in Article 124. Recheck OJ dates |
 | E121 | G014 | FR | official | applicable | 2026-12-29 | DILA LEGI monetary code article histories and updates | - |
 | E122 | G002 | FR | official | applicable | 2026-12-29 | DILA LEGI L133-10 I, article 000037294412 | - |
+| E127 | G014 | BE | official | historical | 2022 enactment | Moniteur 2022032058 | OpenJustice reproduction agrees. Check amendments and specific account treatment |
+| E128 | G014 | FR | reproduction | historical | 2018 translation | Ministry PDF | JORFTEXT000032004939 and article pages blocked. Translation cannot confirm December law |
+| E133 | G014 | FR | official | applicable | 2026-12-29 | DILA LEGI Civil Code article histories, updates and deletion lists | - |

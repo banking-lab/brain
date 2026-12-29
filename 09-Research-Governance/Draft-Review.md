@@ -4,6 +4,8 @@
 
 The original inventory could flag a mixed rule, missing link or recorded gap. The first audit already flagged mixed obligations and the daily counter in G002. The checker accepted a rule ID anywhere in the example note, followed only declared dependencies and had no way to ask what the draft left out. The review instructions asked people to challenge boundaries but the checker accepted no evidence of that work beyond a link and later attestations. This explains how the inventory could pass while the first SCT Inst review still found G009–G013. Handoff was already blocked.
 
+The word “route” triggered consent review in a deferral rule. Revocation alone was missed. A linked case could mention withdrawal without testing the contract. Hold the facts constant and vary channel, accepted edition and evidence of the communicated window. Compare an absent window with a lost record. For a later collection, remove the error or the collection authority independently. The consent and recovery cues prompt this review. They cannot determine contractual fit.
+
 ## Before numbering rules
 
 Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.md` with the path of the note being written. This reads the draft alone, including prose and tables. It prints questions even before a matrix or gap register exists. Exit zero means the prompts were generated. Work through the following questions against the primary sources before drafting answers. Use this list manually without Python.
@@ -19,7 +21,7 @@ Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.
 | proof | Separate acceptance, settlement and actual availability. Identify which actor can attest to each. Try contradictory results in both orders. |
 | capacity | Trace another order during uncertainty, after each result and over rollover. Include concurrency and unrelated holds. |
 | inquiry | Trace the original path, non-delivery, cached response, forwarding, silence and retries. Check which actions cannot wait. |
-| recovery | Reverse the order of result and posting. Replay after restart. Identify authority to collect and check journals for duplicate effects. |
+| recovery | Reverse the order of result and posting. Replay after restart. Distinguish correction of error, existence of a claim and authority for the collection method. Replay after spending and check for duplicate effects. |
 | consent | Change terms, payee, limits and route between verification, authorization, receipt and dispatch. Identify when consent must be renewed. |
 
 ## After indexing

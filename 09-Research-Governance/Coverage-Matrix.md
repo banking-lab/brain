@@ -96,7 +96,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | MAD-04 | [[Moroccan-Exchange-Controls]] | policy | - | CFG-01 | [[Business-Specifications]] |
 | MAD-05 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
 | SCT-01 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
-| SCT-02 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
+| SCT-02 | [[Ordinary-Transfers]] | policy | S077 S172 S173 S194 S197 S225 S226 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 MSG-03 PRF-02 CLR-01 CLR-02 | [[Ordinary-Cases]] |
 | SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 | [[Ordinary-Cases]] |
 | SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 | [[Ordinary-Cases]] |
@@ -136,7 +136,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CLR-08 | [[Clearing-Settlement]] | policy | S160 | CLR-02 CLR-04 SCT-12 | [[Ordinary-Cases]] |
 | PRF-02 | [[Message-Contracts]] | external | S067 S068 | - | [[Ordinary-Cases]] |
 | PRF-03 | [[Message-Contracts]] | external | S175 S176 | PRF-02 | [[Ordinary-Cases]] |
-| SCT-08 | [[Ordinary-Transfers]] | external | S077 S160 S204 S186 S194 S195 | - | [[Ordinary-Cases]] |
+| SCT-08 | [[Ordinary-Transfers]] | external | S077 S160 S204 S186 S194 S195 S197 S225 | OPS-09 | [[Ordinary-Cases]] |
 | SCT-09 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
 | SCT-10 | [[Ordinary-Transfers]] | external | S077 S160 | - | [[Ordinary-Cases]] |
 | SCT-11 | [[Ordinary-Transfers]] | external | S160 S051 | - | [[Ordinary-Cases]] |
@@ -146,7 +146,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-15 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-16 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-17 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
-| SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 S204 S186 | SCT-14 REC-07 OPS-09 | [[Ordinary-Cases]] |
+| SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 S204 S186 S194 S197 S227 S228 S230 | SCT-14 REC-07 OPS-09 | [[Ordinary-Cases]] |
 | SCT-19 | [[Ordinary-Transfers]] | policy | S160 | SCT-15 SCT-16 SCT-17 SCT-18 MSG-05 MSG-06 MSG-07 PRF-03 CLR-04 | [[Ordinary-Cases]] |
 | SCT-20 | [[Ordinary-Transfers]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-19 | [[Ordinary-Cases]] |
 | OPS-01 | [[Operational-Evidence]] | policy | S079 S203 | - | [[Operational-Evidence]] |
