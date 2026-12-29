@@ -14,15 +14,14 @@ class DeliveryTests(unittest.TestCase):
         self.values = {"branch": "task/example", "remote": "https://github.com/banking-lab/brain.git",
                        "config": ".githooks", "status": "", "merge-base": self.base,
                        "ls-remote": self.head, "fetch": ""}
-        self.pr = {"head": {"sha": self.head}, "base": {"sha": self.base},
+        self.pr = {"head": {"sha": self.head, "repo": {"full_name": finish.REPO}}, "base": {"sha": self.base},
                    "draft": False, "number": 1, "html_url": "example"}
-        self.files = "README.md"
 
     def git(self, command, *args):
         if command == "rev-parse":
             return self.head if args[0] == "HEAD" else self.base
         if command == "diff":
-            return self.files if args[0] == "--name-only" else ""
+            return ""
         return self.values[command]
 
     def deliver(self, revision=None):
@@ -45,8 +44,10 @@ class DeliveryTests(unittest.TestCase):
             self.run_command.assert_not_called()
 
     def test_merge_guard(self):
-        for files, sha in (("README.md", "old"), ("README.md\nAGENTS.md", self.head)):
-            self.files = files
+        for sha, draft, repo in (("old", False, finish.REPO), (self.head, True, finish.REPO),
+                                 (self.head, False, "other/brain")):
+            self.pr["draft"] = draft
+            self.pr["head"]["repo"]["full_name"] = repo
             with self.assertRaises(SystemExit):
                 self.deliver(sha)
             self.assertEqual(self.api.call_count, 1)
