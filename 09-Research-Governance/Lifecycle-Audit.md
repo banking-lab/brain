@@ -113,6 +113,8 @@ Each round found a rule that treated one event as settling a legal fact. A payme
 
 The two missing proofs were added to ACC-08 and to the paragraph on proof. Both are local proposals. This check used the existing notes only and does not replace a new challenge.
 
+Two blind readers in a later harness test found a case the check had missed. A returned payment was credited in full although the customer had never been debited, so €200 became €250. ACC-18 already prevented this after a holder event. ACC-11 now does the same through the paragraph on returned payments in [[Account-Lifecycle]].
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
