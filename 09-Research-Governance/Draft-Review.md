@@ -16,7 +16,7 @@ Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.
 | sequence | Vary decision, send, receipt and posting independently. Reconcile before and after compensation. Does resolving an alert erase a missed duty? |
 | priority | Fail two gates simultaneously, vary precision and replay the original identity. Identify the first visible refusal and effects already allowed. |
 | outcome | Identify the actor and authority, initial state, refusal, success and evidence unavailable to the observer. |
-| authority | For each action find the applicable clause, exceptions and effective dates. Remove an optional step and check whether the duty still holds. Split local policy from the external duty. |
+| authority | For each action find the applicable clause, exceptions and effective dates. Remove an optional step and check whether the duty still holds. Split local policy from the external duty. For a scan or amending text, was an enlarged page image checked for struck-through words? |
 | deadline | Name the receiving actor and clock. Try one unit before, at and after the boundary, known impossibility before expiry and restart. |
 | proof | Separate acceptance, settlement and actual availability. Identify which actor can attest to each. Try contradictory results in both orders. |
 | capacity | Trace another order during uncertainty, after each result and over rollover. Include concurrency and unrelated holds. At booking distinguish fresh capacity from this order’s own reservation. With exactly the principal available before reservation, book once and replay after available funds reach zero. Lookup must precede any new funding test. |
