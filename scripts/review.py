@@ -62,29 +62,52 @@ def incomplete(cells):
         cell.lower() in {"", "-", "?", "tbd", "todo", "n/a", "unknown"} for cell in cells)
 
 
+# Shared by drafts and indexed review. Matches locate leads. They never settle relevance.
+PROMPTS = {
+    "Lifecycle review": (
+        (r"\b(account|mandate|access|entitlement)s?\b",
+         r"\b(freez\w*|froz\w*|close[ds]?|closing|closure|revok\w*|suspend\w*|block\w*)\b"),
+        "Move any change to a party, account, permission or mandate across a hold, return or "
+        "correction. Who may act before and after it? Test replay, revoked access and missing history."),
+    "Reconciliation review": (
+        (r"balance|journal|nostro|suspense|statement|posting|quote|rounding",),
+        "Compare independent openings, movements and closes. Keep totals fixed "
+        "while swapping references or adding offsetting items. Check the rate, "
+        "cut, outstanding obligations and recovery authority separately."),
+    "Evidence review": (
+        (r"issuer|profile|message|status|acknowledg|receipt|notification|statement",),
+        "Keep the payload fixed and change the issuer, role, "
+        "direction, release, original, purpose, stage or authority. Which precise "
+        "claim survives? Remove one binding and repeat with a proven conflict."),
+    "Race review": (
+        (r"dispatch|withdraw|cancel|revok|expir|outbox|replay|retry",),
+        "Swap durable decisions and insert a crash at every cut. "
+        "Test stale workers, lost replies, changed identity, missing capabilities "
+        "and repeated recovery. Which proof excludes a competing effect?"),
+}
+PROMPT_PATTERNS = {name: [re.compile(p, re.I) for p in patterns]
+                   for name, (patterns, _) in PROMPTS.items()}
+
+
+def print_prompts(lines):
+    """Ask every shared question once. Wording only decides which lines to list."""
+    lines = list(lines)
+    for name, (_, question) in PROMPTS.items():
+        found = list(dict.fromkeys(place for place, text in lines
+                                   if all(p.search(text) for p in PROMPT_PATTERNS[name])))
+        leads = ", ".join(found[:5]) + (f" and {len(found) - 5} more" if len(found) > 5 else "")
+        print(f"{name} [{'possible lines ' + leads if leads else 'no wording match, still ask'}] {question}")
+
+
 def draft_questions(path):
     """Read one note before IDs, sources or even the vault indexes exist."""
     pending = {"outcome", "authority", "comparison", *CONTROLS}
+    lines = []
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.startswith(("#", "Draft for owner review")):
             continue
+        lines.append((f"{path.name}:{n}", line))
         flags = cues(line)
-        if (re.search(r"\b(account|mandate|access|entitlement)s?\b", line, re.I)
-                and re.search(r"\b(freez\w*|froz\w*|close[ds]?|closing|closure|revok\w*|suspend\w*|block\w*)\b", line, re.I)):
-            print("Lifecycle review: move the state change across a hold, return or correction. "
-                  "Who may act before and after it? Test replay, revoked access and missing history.")
-        if re.search(r"balance|journal|nostro|suspense|statement|posting|quote|rounding", line, re.I):
-            print("Compare independent openings, movements and closes. Keep totals fixed "
-                  "while swapping references or adding offsetting items. Check the rate, "
-                  "cut, outstanding obligations and recovery authority separately.")
-        if re.search(r"issuer|profile|message|status|acknowledg|receipt|notification|statement", line, re.I):
-            print("Evidence review: keep the payload fixed and change the issuer, role, "
-                  "direction, release, original, purpose, stage or authority. Which precise "
-                  "claim survives? Remove one binding and repeat with a proven conflict.")
-        if re.search(r"dispatch|withdraw|cancel|revok|expir|outbox|replay|retry", line, re.I):
-            print("Race review: swap durable decisions and insert a crash at every cut. "
-                  "Test stale workers, lost replies, changed identity, missing capabilities "
-                  "and repeated recovery. Which proof excludes a competing effect?")
         # Capacity at reservation and at booking can refer to the same funds.
         if re.search(r"\b(?:available (?:[A-Z]{3} |customer )?(?:below|balance|funds|amount)|"
                      r"(?:existing|outstanding|matching|intact) hold)\b", line, re.I):
@@ -92,6 +115,10 @@ def draft_questions(path):
         if flags:
             print(f"{path.name}:{n} [{', '.join(sorted(flags))}] {line[:90]}")
             pending.update(flags)
+    print_prompts(lines)
     for check in sorted(pending):
         print(f"[{check}]", QUESTIONS[check])
+    if QUESTIONS.keys() - pending:
+        print("No wording matched for:", ", ".join(sorted(QUESTIONS.keys() - pending)) +
+              ". Absence of a match is not clearance. Decide whether each applies.")
     print("Draft prompts only. Recheck against the primary evidence and run --review after indexing.")

@@ -1,76 +1,346 @@
-"""Synthetic probes for draft review, delivery, impact and selection."""
-from contextlib import redirect_stdout
+"""Public probes for draft prompts, impact, the index, delivery records and the handoff."""
+from contextlib import closing, redirect_stderr, redirect_stdout
+from datetime import date
 from io import StringIO
+import json
+import os
 from pathlib import Path
+import sqlite3
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from review import draft_questions
+import research
+from review import PROMPTS, draft_questions
 import shift_left as sl
 
+RECORD = ("- Task: Probe one thing Counterexample: Two orders swapped "
+          "Disposition: Isolated draft error Evidence: See `scripts/a.py` Resume: Return to audit")
 
-class ShiftLeftTests(TestCase):
-    def test_lifecycle_transfer_and_unrelated_text(self):
-        with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "Draft.md"
-            for line, expected in [
-                    ("Freeze the account during a reservation", True),
-                    ("Mandate revoked before a correction", True),
-                    ("Account closure during an incoming return", True),
-                    ("The closest account has a hold", False),
-                    ("The window closes during delivery", False)]:
-                path.write_text(line)
-                with redirect_stdout(StringIO()) as out:
-                    draft_questions(path)
-                self.assertEqual("Lifecycle review:" in out.getvalue(), expected, line)
+
+class TemporaryCase(TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+
+    def write(self, name, text):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+
+class DraftTests(TemporaryCase):
+    def prompts(self, text):
+        with redirect_stdout(StringIO()) as out:
+            draft_questions(self.write("Draft.md", text))
+        return out.getvalue()
+
+    def test_lifecycle_leads_and_unrelated_text(self):
+        for line, expected in [
+                ("Freeze the account during a reservation", True),
+                ("Mandate revoked before a correction", True),
+                ("Account closure during an incoming return", True),
+                ("The closest account has a hold", False),
+                ("The window closes during delivery", False)]:
+            self.assertEqual("Lifecycle review [possible lines Draft.md:1]" in self.prompts(line), expected, line)
+
+    def test_questions_do_not_depend_on_wording(self):
+        # None of these contains a lifecycle trigger. The question must still be asked once.
+        for line in ("The customer dies while a transfer is pending", "Garnishment follows reservation",
+                     "A joint holder is removed before the correction",
+                     "A signatory is removed between approval and dispatch", "The account becomes dormant", "Hello"):
+            text = self.prompts(line)
+            for name in PROMPTS:
+                self.assertEqual(text.count(name + " ["), 1, (line, name))
+            self.assertIn("Lifecycle review [no wording match, still ask]", text)
+        self.assertRegex(text, r"No wording matched for: .*\bdeadline\b.*not clearance")
+
+    def test_locations_are_grouped(self):
+        self.assertIn("Race review [possible lines Draft.md:1, Draft.md:3]", self.prompts("Retry\nplain\nCancel"))
+
+
+class ImpactTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.audit = research.Audit(sl.ROOT, date.today())
+        cls.data = sl.build(sl.ROOT)
+
+    def test_related_rules_without_a_declared_link_are_visible(self):
+        row = self.data["ACC-01"]
+        seen = {r for name in ("impact", "prerequisites", "unlinked_same_case", "unlinked_same_note")
+                for r in row[name]}
+        self.assertLessEqual({"ACC-05", "ACC-06", "CFG-05"}, seen)
+        self.assertIn("Delayed-Confirmation", row["examples"])
+
+    def test_every_relation_of_every_rule_is_reported_once(self):
+        for rid, owner in self.audit.defs.items():
+            row = self.data[rid]
+            lists = [row[n] for n in ("impact", "prerequisites", "unlinked_same_case", "unlinked_same_note")]
+            seen = [r for values in lists for r in values]
+            self.assertEqual(len(seen), len(set(seen)), rid)
+            self.assertLessEqual({r for r, o in self.audit.defs.items() if o == owner}, set(seen), rid)
+            self.assertIn(owner, row["notes"])
+            direct = {r for r, cells in self.audit.matrix.items() if rid in cells[3].split()}
+            self.assertLessEqual(direct, set(row["impact"]), rid)
+
+    def test_cited_sources_never_look_unused(self):
+        self.assertEqual(self.data["S091"]["impact"], [])
+        self.assertIn("G002", self.data["S091"]["decision_research"])
+        for sid, cells in self.audit.sources.items():
+            url = research.URL.search(cells[0])[1].split("#")[0]
+            self.assertEqual(self.data[sid]["named_or_cited_in"], sorted(self.audit.urls[url]), sid)
+
+    def test_commands_show_the_same_relations(self):
+        for args in (["--impact", "ACC-01"], ["--review", "ACC-01"]):
+            with redirect_stdout(StringIO()) as out:
+                research.main(args)
+            self.assertRegex(out.getvalue(), r"unlinked_same_note: .*ACC-05")
+        self.assertIn("Lifecycle review [", out.getvalue())
+        with redirect_stdout(StringIO()) as out:
+            research.main(["--impact", "S091"])
+        self.assertIn("Payment-Control-Evidence", out.getvalue())
+
+    def test_vault_wide_gap(self):
+        self.audit.gaps["G999"] = ("*", "issue", "resolution")
+        self.addCleanup(self.audit.gaps.pop, "G999")
+        self.assertEqual(self.audit.links("G999")["impact"], sorted(self.audit.defs))
+
+
+class IndexTests(TemporaryCase):
+    def setUp(self):
+        super().setUp()
+        self.note = self.write("05-Specifications/A.md", "a")
+        self.file = self.root / ".harness-cache/impact.sqlite"
+        patcher = patch.object(sl, "build", side_effect=lambda _: {"R1": [self.note.read_text()], "R2": ["b"]})
+        self.build = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def get(self, keys=("R1",), **options):
+        with redirect_stderr(StringIO()) as err:
+            result = sl.lookup(self.root, list(keys), **options)
+        self.notice = err.getvalue()
+        return result
+
+    def sql(self, *commands):
+        with closing(sqlite3.connect(self.file)) as db, db:
+            for command in commands:
+                db.execute(command)
+
+    def test_reuse_and_change(self):
+        for _ in range(2):
+            self.assertEqual(self.get(), {"R1": ["a"]})
+        self.assertEqual((self.build.call_count, self.notice), (1, ""))
+        self.note.write_text("c")
+        self.assertEqual(self.get(), {"R1": ["c"]})
+        self.assertEqual(self.build.call_count, 2)
+
+    def test_fresh_bypasses_the_index(self):
+        self.get()
+        self.get(fresh=True)
+        self.assertEqual(self.build.call_count, 2)
+
+    def test_damage_is_rebuilt(self):
+        damage = {
+            "garbage": lambda: self.file.write_bytes(b"not a database"),
+            "truncated": lambda: self.file.write_bytes(self.file.read_bytes()[:5000]),
+            "empty": lambda: self.file.write_bytes(b""),
+            "old schema": lambda: self.sql("DROP TABLE impact", "CREATE TABLE impact(id TEXT, data TEXT)"),
+            "bad json": lambda: self.sql("UPDATE impact SET data='{'"),
+            "plausible edit": lambda: self.sql("UPDATE impact SET data='[]'"),
+            "lost row": lambda: self.sql("DELETE FROM impact WHERE id='R1'"),
+        }
+        for name, break_it in damage.items():
+            with self.subTest(name):
+                self.get()
+                break_it()
+                before = self.build.call_count
+                self.assertEqual(self.get(), {"R1": ["a"]})
+                self.assertEqual(self.build.call_count, before + 1)
+                if name != "lost row":
+                    self.assertIn("Using a fresh result", self.notice)
+                self.assertEqual(self.get(), {"R1": ["a"]})
+                self.assertEqual((self.build.call_count, self.notice), (before + 1, ""))
+
+    def test_unusable_location_still_answers(self):
+        self.write(".harness-cache", "a file where the folder belongs")
+        self.assertEqual(self.get(), {"R1": ["a"]})
+        self.assertIn("Using a fresh result", self.notice)
+        with patch.object(sl.os, "replace", side_effect=PermissionError("read-only")):
+            (self.root / ".harness-cache").unlink()
+            self.assertEqual(self.get(), {"R1": ["a"]})
+        self.assertEqual(list((self.root / ".harness-cache").iterdir()), [])
+
+    def test_locked_index_still_answers(self):
+        self.get()
+        with closing(sqlite3.connect(self.file, isolation_level=None)) as db:
+            db.execute("BEGIN EXCLUSIVE")
+            self.assertEqual(self.get(), {"R1": ["a"]})
+
+    def test_real_errors_still_fail(self):
+        for fresh in (True, False):
+            with self.assertRaisesRegex(ValueError, "Unknown .* NOPE-1"):
+                self.get(["NOPE-1"], fresh=fresh)
+        self.note.write_text("changed")
+        self.build.side_effect = ValueError("broken vault")
+        with self.assertRaisesRegex(ValueError, "broken vault"):
+            self.get()
+
+    def test_fingerprint_covers_every_input(self):
+        seen = {sl.fingerprint(self.root)}
+        for name in ("scripts/x.py", ".agents/skills/x/SKILL.md", "09-Research-Governance/X.md", "42-New/X.md"):
+            self.write(name, "x")
+            seen.add(sl.fingerprint(self.root))
+        with patch.object(sl, "date") as today:
+            today.today.return_value = date(2000, 1, 1)
+            seen.add(sl.fingerprint(self.root))
+        self.assertEqual(len(seen), 6)
+
+
+class DeliveryTests(TemporaryCase):
+    """Use a real repository. Mocked Git output previously hid unfilled and copied records."""
+
+    def git(self, *args):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        subprocess.run(["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.org",
+                        "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", *args],
+                       check=True, env=env, stdout=subprocess.DEVNULL)
+
+    def setUp(self):
+        super().setUp()
+        self.git("init", "-q", "-b", "main")
+        self.write("scripts/a.py", "1")
+        self.write("START.md", "start\n")
+        self.write(sl.FINDINGS, RECORD + "\n")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "base")
+        self.git("checkout", "-qb", "work")
+
+    def check(self, path="scripts/a.py", record=None, where="START.md", staged=True):
+        self.git("reset", "-q", "--hard", "main")
+        self.write(path, "changed")
+        if record:
+            self.write(where, (self.root / where).read_text() + record + "\n")
+        self.git("add", "-A")
+        if not staged:
+            self.git("commit", "-qm", "work")
+        sl.check_diff("main", staged, self.root)
+
+    def test_valid_record(self):
+        good = RECORD.replace("one thing", "another thing")
+        for staged in (True, False):
+            for where in ("START.md", sl.FINDINGS):
+                self.check(record=good, where=where, staged=staged)
+        self.git("config", "color.diff", "always")
+        self.check(record=good)
+
+    def test_worthless_records(self):
+        good = RECORD.replace("one thing", "another thing")
+        for record in (
+                None, RECORD, RECORD.replace("Probe one thing", "probe, one thing!"),
+                RECORD.replace("swapped", "swapped again"),
+                "- Task: question Counterexample: attempted case Disposition: classification "
+                "Evidence: result Resume: next action",
+                "- Task: x Counterexample: y Disposition: z Evidence: a Resume: b",
+                good.replace("Isolated draft error", "All is fine"),
+                good.replace("scripts/a.py", "scripts/missing.py"),
+                good.replace("See `scripts/a.py`", "It works now"),
+                good.split(" Resume")[0]):
+            with self.subTest(record), self.assertRaises(ValueError):
+                self.check(record=record)
+
+    def test_scope_covers_new_places(self):
+        for path in ("AGENTS.md", ".github/workflows/x.yml", ".githooks/pre-commit", sl.QUEUE, "01-Research/X.md",
+                     "02-Domain-Knowledge/X.md", "06-Evaluation-Strategy/X.md", "05-Specifications/Évil.md",
+                     "09-Research-Governance/Coverage-Matrix.md", "42-Unheard-Of/X.md"):
+            with self.subTest(path), self.assertRaisesRegex(ValueError, "Add a shift-left record"):
+                self.check(path)
+        for path in sl.EXEMPT:
+            self.check(path)
+
+    def test_staged_and_committed_are_distinct(self):
+        self.check("README.md")
+        self.write("scripts/a.py", "staged only")
+        self.git("add", "-A")
+        with self.assertRaises(ValueError):
+            sl.check_diff("main", True, self.root)
+        self.git("reset", "-q", "--hard")
+        self.write("scripts/a.py", "committed")
+        self.git("commit", "-qam", "work")
+        with self.assertRaises(ValueError):
+            sl.check_diff("main", False, self.root)
+
+    def test_bad_base_is_reported(self):
+        with self.assertRaises(ValueError):
+            sl.check_diff("no-such-revision", True, self.root)
+
+    def test_base_ahead_does_not_blame_the_branch(self):
+        self.write("README.md", "x")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "readme")
+        self.git("checkout", "-q", "main")
+        self.write("scripts/a.py", "2")
+        self.git("commit", "-qam", "ahead")
+        self.git("checkout", "-q", "work")
+        sl.check_diff("main", False, self.root)
+
+
+class QueueTests(TemporaryCase):
+    first = dict(id="first", task="audit", rule="R1", state="blocked", after=[], reopen="new source")
 
     def test_selection(self):
-        first = dict(id="first", task="audit", rule="R1", state="blocked", after=[], reopen="new source")
+        first = self.first
         second = dict(first, id="second", state="queued", after=["first"])
         third = dict(second, id="third", after=[])
+        done = dict(first, state="done", evidence="review")
         self.assertEqual(sl.select([first, second, third], {"R1"}), third)
         self.assertIsNone(sl.select([first, second], {"R1"}))
-        self.assertEqual(sl.select([dict(first, state="done", evidence="review"), second], {"R1"}), second)
+        self.assertEqual(sl.select([done, second], {"R1"}), second)
         for bad in [dict(first, reopen=""), dict(first, state="done"), dict(first, state="active"),
                     dict(first, after=["second"]), dict(first, after=["unknown"]), second]:
             with self.assertRaises(ValueError):
                 sl.select([bad, second], {"R1"})
+        with self.assertRaisesRegex(ValueError, "before its prerequisites"):
+            sl.select([first, dict(done, id="second", after=["first"])], {"R1"})
 
-    def test_new_record_required(self):
-        record = "+- Task: x Counterexample: y Disposition: z Evidence: a Resume: b"
-        for line in ("", record[1:], record.split(" Resume")[0]):
-            with patch.object(sl.subprocess, "check_output", side_effect=["scripts/a.py", line]):
-                with self.assertRaises(ValueError):
-                    sl.check_diff("main")
-        with patch.object(sl.subprocess, "check_output", side_effect=["05-Specifications/x.md", record]):
-            sl.check_diff("main")
+    def handoff(self, line, *tasks):
+        self.write(sl.QUEUE, json.dumps(tasks))
+        self.write(sl.GOV + "/Coverage-Matrix.md", "| R1 | x |\n")
+        self.write("START.md", line)
+        sl.check_handoff(self.root)
 
-    def test_cache_matches_fresh_after_change_and_removal(self):
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            folder = root / "05-Specifications"
-            folder.mkdir()
-            path = folder / "A.md"
-            path.write_text("a")
-            def build(_):
-                return {"R1": path.read_text() if path.exists() else "gone"}
-            with patch.object(sl, "build", side_effect=build) as mock:
-                for _ in range(2):
-                    self.assertEqual(sl.lookup(root, ["R1"]), {"R1": "a"})
-                self.assertEqual(mock.call_count, 1)
-                path.write_text("b")
-                self.assertEqual(sl.lookup(root, ["R1"]), {"R1": "b"})
-                path.unlink()
-                self.assertEqual(sl.lookup(root, ["R1"]), {"R1": "gone"})
-                self.assertEqual(sl.lookup(root, ["R1"], True), sl.lookup(root, ["R1"]))
+    def test_handoff_follows_the_queue(self):
+        queued = dict(self.first, state="queued")
+        active = dict(self.first, id="other", state="active", owner="someone")
+        self.handoff("- **Next task** — `first` for R1", queued)
+        self.handoff("- **Next task** — continue `other`", active, queued)
+        self.handoff("- **Next task** — none eligible", self.first)
+        for line, task in [("- **Next task** — repeat the finished audit", queued),
+                           ("- **Next task** — `other`", queued), ("no task", queued),
+                           ("- **Next task** — `first`", self.first),
+                           ("- **Next task** — `first`\n- **Next task** — `first`", queued),
+                           ("- **Next task** — `first` for ZZ-99", queued),
+                           ("- **Next task** — `first`", dict(queued, rule="ZZ-99")),
+                           ("- **Next task** — `first`", dict(queued, state="odd"))]:
+            with self.subTest(line), self.assertRaises(ValueError):
+                self.handoff(line, task)
 
-    def test_vault_wide_gap(self):
-        with patch("research.Audit") as audit:
-            audit.return_value.configure_mock(
-                errors=[], defs={"A": "One", "B": "Two"}, sources={}, reverse={},
-                gaps={"G999": ("*", "issue", "resolution")},
-                blocks={"A": {"G999"}, "B": {"G999"}})
-            row = sl.build(Path("."))["G999"]
-            self.assertEqual(row["impact"], ["A", "B"])
-            self.assertEqual(row["direct_flags"], {"A": ["G999"], "B": ["G999"]})
+    def test_repository_handoff(self):
+        sl.check_handoff(sl.ROOT)
+
+
+class CommandTests(TestCase):
+    def test_options_reach_the_checks(self):
+        with patch.object(sl, "lookup", return_value={}) as lookup, patch.object(sl, "check_diff") as check, \
+                redirect_stdout(StringIO()):
+            for extra, fresh in ([], False), (["--fresh"], True):
+                with patch.object(sys, "argv", ["x", "assess", "ACC-01", *extra]):
+                    sl.main()
+                self.assertEqual(lookup.call_args.args, (sl.ROOT, ["ACC-01"], fresh))
+            for extra, staged in ([], False), (["--staged"], True):
+                with patch.object(sys, "argv", ["x", "delivery", "main", *extra]):
+                    sl.main()
+                self.assertEqual(check.call_args.args, ("main", staged))

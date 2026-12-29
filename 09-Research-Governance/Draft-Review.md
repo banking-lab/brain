@@ -8,7 +8,7 @@ The word “route” triggered consent review in a deferral rule. Revocation alo
 
 ## Before numbering rules
 
-Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.md` with the path of the note being written. This reads the draft alone, including prose and tables. It prints questions even before a matrix or gap register exists. Exit zero means the prompts were generated. Work through the following questions against the primary sources before drafting answers. Use this list manually without Python.
+Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.md` with the path of the note being written. This reads the draft alone, including prose and tables. It prints questions even before a matrix or gap register exists. Exit zero means the prompts were generated. Matched wording only locates leads. The shared review questions print every time and the command lists checks with no matching words. Decide whether each applies. Work through the following questions against the primary sources before drafting answers. Use this list manually without Python.
 
 | Check | Challenge |
 |---|---|
