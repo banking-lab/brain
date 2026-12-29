@@ -193,6 +193,10 @@ def check_diff(base, staged=False, root=ROOT):
         return "\n".join(git("show", f"{revision}:{n}") for n in names if n in available)
 
     now = "" if staged else "HEAD"
+    import parallel
+    parallel.check_renewals(*({name: read(revision, [name]) for name in parallel.RENEWED}
+                              for revision in (base, now)))
+
     def key(fields):
         return tuple(tuple(words(f)) for f in fields)
 

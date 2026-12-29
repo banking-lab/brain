@@ -77,6 +77,35 @@ class IdTests(Repository):
         with self.assertRaisesRegex(ValueError, "No ID starts with ZZ"):
             parallel.next_ids(self.root, ["S", "ZZ"])
 
+    def test_deleted_rows_and_ranges_stay_used(self):
+        self.commit((TABLE, self.base + "| S040 | brief |\n"))
+        self.commit((TABLE, self.base))
+        self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S041"})
+        (self.root / "Draft.md").write_text("Planned S048–52. Case S561–2 is above.", encoding="utf-8")
+        self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S563"})
+        (self.root / "Draft.md").write_text("Planned S048–52", encoding="utf-8")
+        self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S053"})
+        # A stash belongs to no branch.
+        (self.root / TABLE).write_text(self.base + "| S070 | stashed |\n", encoding="utf-8")
+        self.git("stash", "-q")
+        self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S071"})
+
+    def test_same_id_in_another_table_or_an_amended_push(self):
+        other = parallel.GOV + "/Knowledge-Gaps.md"
+        self.commit((other, "| S007 | mine, in another table |\n"))
+        clear, text = self.output(parallel.report_ids, ["S"])
+        self.assertFalse(clear)
+        self.assertIn("S007 in Knowledge-Gaps is used for other text in: remotes/origin/other", text)
+        # One record may have rows in two tables. Seeing one of them elsewhere is the same record.
+        self.commit((TABLE, self.base + "| S007 | theirs |\n"))
+        self.assertTrue(self.output(parallel.report_ids, ["S"])[0])
+        self.git("checkout", "-qb", "mine")
+        self.commit((other, "| S060 | first |\n"))
+        self.git("update-ref", "refs/remotes/origin/mine", "HEAD")
+        (self.root / other).write_text("| S060 | amended |\n", encoding="utf-8")
+        self.git("commit", "-qa", "--amend", "-m", "amended")
+        self.assertTrue(self.output(parallel.report_ids, ["S"])[0])
+
     def test_same_id_with_other_text_is_reported(self):
         clear, text = self.output(parallel.report_ids, ["S"])
         self.assertTrue(clear)
@@ -86,7 +115,7 @@ class IdTests(Repository):
         path.write_text(self.base.replace("one", "edited") + "| S007 | mine |\n| S008 | same |\n", encoding="utf-8")
         clear, text = self.output(parallel.report_ids, ["S"])
         self.assertFalse(clear)
-        self.assertIn("S007 in Source-Registry has other text in: remotes/origin/other", text)
+        self.assertIn("S007 in Source-Registry is used for other text in: remotes/origin/other", text)
         self.assertIn("Checked 2 new rows in governance tables here against other branches. 1 differ.", text)
 
     def test_an_earlier_push_of_this_branch_is_no_clash(self):
@@ -97,6 +126,41 @@ class IdTests(Repository):
         self.git("update-ref", "-d", "refs/remotes/origin/main")
         with self.assertRaisesRegex(ValueError, "Clashes not checked. Run git fetch"):
             self.output(parallel.report_ids, ["S"])
+
+
+class RenewalTests(TestCase):
+    """A changed revision needs changed reasoning. The rows stand in for a real table."""
+    challenge = "| G001 | R | 2026-01-01 | passed | {} | {} | {} |"
+    attempt = "| {} | G001 | I001 | 2026-01-01 | limited | {} | b | E001 | later | {} |"
+
+    def check(self, path, before, after):
+        blank = dict.fromkeys(parallel.RENEWED, "")
+        out = StringIO()
+        with redirect_stdout(out):
+            parallel.check_renewals({**blank, path: before}, {**blank, path: after})
+        return out.getvalue()
+
+    def test_a_copied_revision_is_refused(self):
+        old = self.challenge.format("a", "objection", "response")
+        opinion = "| V001 | G001 | R | 2026-01-01 | challenged | {} | x | y |"
+        for path, before, after in (
+                (parallel.CHALLENGES, old, self.challenge.format("b", "objection", "response")),
+                (parallel.CHALLENGES, old, self.challenge.format("b", "objection", "response").replace("-01 |", "-02 |")),
+                (parallel.ATTEMPTS, self.attempt.format("A001", "a", "a"), self.attempt.format("A001", "a", "b")),
+                (parallel.GOV + "/Opinion-Challenges.md", opinion.format("a"), opinion.format("b"))):
+            with self.subTest(after), self.assertRaisesRegex(ValueError, "same reasoning"):
+                self.check(path, before, after)
+
+    def test_a_real_renewal_passes(self):
+        old = self.challenge.format("a", "objection", "response")
+        for after in (old, self.challenge.format("b", "objection", "response to the new rule"),
+                      self.challenge.format("b", "other", "response"), old + "\n" + old.replace("G001", "G002")):
+            self.assertEqual(self.check(parallel.CHALLENGES, old, after), "")
+
+    def test_a_repeated_attempt_is_named(self):
+        old = self.attempt.format("A001", "same", "a")
+        self.assertIn("A002", self.check(parallel.ATTEMPTS, old, old + "\n" + self.attempt.format("A002", "same", "b")))
+        self.assertEqual(self.check(parallel.ATTEMPTS, old, old + "\n" + self.attempt.format("A002", "new", "b")), "")
 
 
 class FindingsTests(Repository):
@@ -119,6 +183,7 @@ class FindingsTests(Repository):
 
     def test_an_entry_kept_twice_is_refused(self):
         for old, ours, theirs, name in (("Evidence: c", "Evidence: x", "Evidence: y", "first"),
+                                        ("- Task: First ", "- Task: First, ", "- Task: First. ", "first"),
                                         ("| HF01 | a |\n", "| HF01 | a |\n| HF02 | x |\n",
                                          "| HF01 | a |\n| HF02 | y |\n", "HF02")):
             with self.subTest(name):
@@ -138,23 +203,31 @@ class FindingsTests(Repository):
 
 class ChangeTests(Repository):
     gap = "G014"
+    ready = None
 
     def setUp(self):
         super().setUp()
+        cls = type(self)
+        if cls.ready:
+            shutil.copytree(cls.ready.name, self.root, dirs_exist_ok=True)
+            return
         for folder in [*research.AREAS, "07-Decisions", "09-Research-Governance", ".agents"]:
             shutil.copytree(ROOT / folder, self.root / folder, dirs_exist_ok=True)
-        path = self.root / parallel.CHALLENGES
         audit = research.Audit(self.root, date.today())
         self.assertEqual(audit.errors, [])
-        attempts = self.root / parallel.GOV / "Resolution-Attempts.md"
+        attempts = self.root / parallel.ATTEMPTS
         text = attempts.read_text(encoding="utf-8")
         for row in audit.blockers.attempts[self.gap].values():
             text = text.replace(row[-1], audit.blockers.work_revision(self.gap))
         attempts.write_text(text, encoding="utf-8")
-        audit = research.Audit(self.root, date.today())
-        old = audit.blockers.reviews[self.gap][3]
-        self.commit((parallel.CHALLENGES, path.read_text(encoding="utf-8").replace(
-            old, audit.blockers.revision(self.gap))))
+        # Any passed challenge of this gap by someone else will do, whatever the vault records today.
+        lead = next(k for k, d in audit.blockers.discovery.entries[self.gap].items()
+                    if d.stage == "reframe" and d.state == "assessed")
+        self.renew(reviewer="Fixture reader", checked=date.today().isoformat(), result="passed", objection=lead)
+        self.commit()
+        cls.ready = TemporaryDirectory()
+        cls.addClassCleanup(cls.ready.cleanup)
+        shutil.copytree(self.root, cls.ready.name, dirs_exist_ok=True)
 
     def edit(self, name, old, new):
         path = next(self.root.rglob(name + ".md"))
@@ -162,21 +235,44 @@ class ChangeTests(Repository):
         self.assertIn(old, text)
         path.write_text(text.replace(old, new, 1), encoding="utf-8")
 
-    def test_stale_attempts_are_not_cleared_by_a_current_challenge(self):
-        blockers = research.Audit(self.root, date.today()).blockers
-        digest = next(iter(blockers.attempts[self.gap].values()))[-1]
-        path = self.root / parallel.GOV / "Resolution-Attempts.md"
-        path.write_text(path.read_text(encoding="utf-8").replace(digest, "0" * 64), encoding="utf-8")
-        current = research.Audit(self.root, date.today()).blockers.revision(self.gap)
-        self.edit("Independent-Challenges", blockers.revision(self.gap), current)
+    def renew(self, **cells):
+        """Write the current revision, and other cells, into the challenge row."""
+        path = self.root / parallel.CHALLENGES
+        text = path.read_text(encoding="utf-8")
+        row = next(line for line in text.splitlines() if line.startswith(f"| {self.gap} "))
+        parts = [c.strip() for c in row.strip("|").split("|")]
+        for name, value in cells.items():
+            parts[("gap", "reviewer", "checked", "result", "revision", "objection").index(name)] = value
+        parts[4] = research.Audit(self.root, date.today()).blockers.revision(self.gap)
+        path.write_text(text.replace(row, "| " + " | ".join(parts) + " |"), encoding="utf-8")
+
+    def test_a_current_revision_does_not_hide_other_objections(self):
+        author = research.Audit(self.root, date.today()).blockers.register[self.gap][-1]
+        for cells, reason in (({"result": "objected"}, "result objected: independent challenge outstanding"),
+                              ({"checked": "2026-01-01"}, "challenge predates resolution attempt"),
+                              ({"objection": "No reframe named"}, "must test a recorded reframe"),
+                              ({"reviewer": author}, "author cannot independently challenge")):
+            with self.subTest(reason):
+                self.renew(**cells)
+                clear, text = self.output(parallel.report_changes, self.gap)
+                self.assertFalse(clear)
+                self.assertIn(reason, text)
+                self.assertNotIn("Nothing the challenge depends on", text)
+                self.git("checkout", "-q", ".")
+
+    def test_attempts_left_behind_by_a_renewed_challenge_are_explained(self):
+        first = next(iter(research.Audit(self.root, date.today()).blockers.attempts[self.gap]))
+        self.edit("Customer-Accounts", "\n\n", "\n\nA new sentence.\n\n")
+        self.renew()
         clear, text = self.output(parallel.report_changes, self.gap)
         self.assertFalse(clear)
-        self.assertIn("reassess stale attempt", text)
+        self.assertIn("result passed: current\nStale attempts: " + first, text)
+        self.assertRegex(text, r"changed since attempts .*\ndefining note: Customer-Accounts")
 
     def test_each_kind_of_change_is_named(self):
         current, text = self.output(parallel.report_changes, self.gap)
         self.assertTrue(current, text)
-        self.assertIn("its result is passed", text)
+        self.assertIn("result passed: current", text)
         audit = research.Audit(self.root, date.today())
         source = sorted(audit.evidence["SCT-18"])[0]
         cell = audit.sources[source][-1]
@@ -193,7 +289,7 @@ class ChangeTests(Repository):
                 self.assertEqual(current, expected is None, text)
                 if expected:
                     self.assertIn(expected, text)
-                    self.assertIn("Still stale", text)
+                    self.assertIn("Not usable for a conclusion", text)
                 self.git("checkout", "-q", ".")
 
     def test_every_group_of_inputs_is_listed(self):
@@ -225,10 +321,10 @@ class ChangeTests(Repository):
         digest = research.Audit(self.root, date.today()).blockers.reviews[self.gap][3]
         self.edit("Independent-Challenges", digest, "0" * 64)
         with self.assertRaisesRegex(ValueError, "No commit here records.*Inconclusive"):
-            parallel.report_changes(self.root, self.gap)
+            self.output(parallel.report_changes, self.gap)
         self.commit()
-        with self.assertRaisesRegex(ValueError, "do not give the recorded revision.*\n?.*Inconclusive"):
-            parallel.report_changes(self.root, self.gap)
+        with self.assertRaisesRegex(ValueError, "do not give the revision recorded for its challenge.*Inconclusive"):
+            self.output(parallel.report_changes, self.gap)
         with self.assertRaisesRegex(ValueError, "no recorded challenge"):
             parallel.report_changes(self.root, "G999")
         shallow = self.root / "shallow"

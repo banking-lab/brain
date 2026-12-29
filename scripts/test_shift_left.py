@@ -319,9 +319,9 @@ class DeliveryTests(TemporaryCase):
         self.git("commit", "-qm", "base")
         self.git("checkout", "-qb", "work")
 
-    def check(self, path="scripts/a.py", record=None, where="START.md", staged=True):
+    def check(self, path="scripts/a.py", record=None, where="START.md", staged=True, text="changed"):
         self.git("reset", "-q", "--hard", "main")
-        self.write(path, "changed")
+        self.write(path, text)
         if record:
             self.write(where, (self.root / where).read_text() + record + "\n")
         self.git("add", "-A")
@@ -406,6 +406,19 @@ class DeliveryTests(TemporaryCase):
         self.git("mv", "-f", "scripts/a.py", "README.md")
         with self.assertRaisesRegex(ValueError, "scripts/a.py"):
             sl.check_diff("main", True, self.root)
+
+    def test_a_copied_challenge_revision_stops_delivery(self):
+        row = "| G001 | R | 2026-01-01 | passed | {} | objection | response |\n"
+        name = sl.GOV + "/Independent-Challenges.md"
+        self.git("checkout", "-q", "main")
+        self.write(name, row.format("a"))
+        self.git("add", "-A")
+        self.git("commit", "-qm", "challenge")
+        self.git("checkout", "-qB", "work")
+        good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
+        for staged in (True, False):
+            with self.subTest(staged), self.assertRaisesRegex(ValueError, "G001 has a new revision and the same reasoning"):
+                self.check(name, good, staged=staged, text=row.format("b"))
 
     def test_bad_base_is_reported(self):
         with self.assertRaises(ValueError):

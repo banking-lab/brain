@@ -12,6 +12,9 @@ import research
 
 GOV = "09-Research-Governance"
 CHALLENGES = GOV + "/Independent-Challenges.md"
+ATTEMPTS = GOV + "/Resolution-Attempts.md"
+# Revision column, then the columns that must say what a renewal looked at.
+RENEWED = {CHALLENGES: (4, (5, 6)), ATTEMPTS: (9, (5, 6)), GOV + "/Opinion-Challenges.md": (5, (6, 7))}
 FINDINGS = GOV + "/Harness-Findings.md"
 ROW = re.compile(r"^\| ([A-Z]{1,8}-?\d+) \|.*$", re.M)
 
@@ -53,7 +56,8 @@ def documents(root):
 
 def next_ids(root, prefixes):
     """Count every number named anywhere, so a closed or archived ID is not offered again."""
-    pattern = re.compile(r"\b(" + "|".join(map(re.escape, prefixes)) + r")(-?)([0-9]+)\b")
+    # A range such as A424–40 also uses its last number.
+    pattern = re.compile(r"\b(" + "|".join(map(re.escape, prefixes)) + r")(-?)([0-9]+)(?:–([0-9]+))?\b")
     blobs = {line.split()[2] for commit in {"HEAD", *branches(root)}
              for line in git(root, "ls-tree", "-r", "-z", commit).split("\0") if line.endswith((".md", ".json"))}
     texts = [p.read_text(encoding="utf-8") for p in documents(root)]
@@ -65,11 +69,16 @@ def next_ids(root, prefixes):
         for key in ROW.findall(text):
             prefix, dash, digits = re.fullmatch(r"([A-Z]+)(-?)(\d+)", key).groups()
             forms[prefix].add((dash, len(digits)))
+    # Rows added and later deleted, on any branch, tag, stash or other remote.
+    history = git(root, "log", "--all", "HEAD", "--diff-merges=first-parent", "-p", "-U0", "--no-renames",
+                  "--no-ext-diff", "--format=", "--", GOV + "/*.md")
+    texts.append("\n".join(m[1] for m in re.finditer(r"^[+-]\| ([A-Z]{1,8}-?\d+) \|", history, re.M)))
     top = {}
     for text in texts:
-        for prefix, dash, digits in pattern.findall(research.URL.sub("]", text)):
+        for prefix, dash, digits, last in pattern.findall(research.URL.sub("]", text)):
             if (dash, len(digits)) in forms[prefix]:
-                top[prefix] = max(top.get(prefix, (0, "", 0)), (int(digits), dash, len(digits)))
+                number = max(int(digits), int(digits[:-len(last)] + last) if last else 0)
+                top[prefix] = max(top.get(prefix, (0, "", 0)), (number, dash, len(digits)))
     missing = set(prefixes) - top.keys()
     if missing:
         raise ValueError(f"No ID starts with {', '.join(sorted(missing))}. Use a prefix such as S, E or ACC.")
@@ -77,7 +86,7 @@ def next_ids(root, prefixes):
 
 
 def clashes(root):
-    """Find new rows here whose ID another branch uses in the same table for different text."""
+    """Find new rows here whose ID another branch uses for different text."""
     try:
         base = tables(root, git(root, "merge-base", "HEAD", "origin/main").strip())
     except ValueError as error:
@@ -88,12 +97,19 @@ def clashes(root):
             mine[path.stem, match[1]] = match[0]
     new = {k: v for k, v in mine.items() if k not in base}
     found = defaultdict(list)
+    known = {key for _, key in base}
+    own = "remotes/origin/" + git(root, "rev-parse", "--abbrev-ref", "HEAD").strip()
     # Anything already merged here, including an earlier push of this branch, is not another branch's work.
     for commit, names in branches(root, "--no-merged=HEAD").items() if new else ():
-        other = tables(root, commit)
-        for key in new.keys() & other.keys():
-            if new[key] != other[key]:
-                found[key].extend(names)
+        names = [n for n in names if n != own]
+        other = tables(root, commit) if names else {}
+        placed = {key for _, key in other}
+        for table, key in new:
+            # One new ID may sit in several tables. Another branch using it elsewhere means another record.
+            elsewhere = key in placed and key not in known and (table, key) not in other and not any(
+                other.get((t, key)) == row for (t, k), row in new.items() if k == key)
+            if elsewhere or other.get((table, key), new[table, key]) != new[table, key]:
+                found[table, key].extend(names)
     return new, found
 
 
@@ -102,9 +118,9 @@ def report_ids(root, prefixes):
         print(prefix, "next unused:", free)
     new, found = clashes(root)
     for (table, key), names in sorted(found.items()):
-        print(f"{key} in {table} has other text in:", ", ".join(sorted(names)))
+        print(f"{key} in {table} is used for other text in:", ", ".join(sorted(names)))
     print(f"Checked {len(new)} new rows in governance tables here against other branches. {len(found)} differ.")
-    print("Only pushed branches from the last git fetch are visible. After renumbering, recheck every "
+    print("Only pushed branches from the last git fetch are visible, and only the history this clone has. After renumbering, recheck every "
           "mention, because a wrong ID that exists passes validation.")
     return not found
 
@@ -160,37 +176,25 @@ def inputs(audit, gap):
     return named
 
 
-def report_changes(root, gap):
-    """Show what moved since the recorded challenge. A reviewer still decides what it means."""
-    now = research.Audit(root, date.today())
-    if now.errors:
-        raise ValueError("\n".join(now.errors))
-    review = now.blockers.reviews.get(gap)
-    if not review:
-        raise ValueError(f"{gap} has no recorded challenge")
-    if review[3] == now.blockers.revision(gap):
-        print(f"{gap} challenge is current and its result is {review[2]}. Nothing it depends on has changed.")
-        # Attempts carry their own revision and age, so a current challenge does not cover them.
-        stale = [task for task in now.blockers.work(gap)[0] if "stale" in task]
-        if stale:
-            print("Attempts are stale:", "; ".join(stale) + ". This command does not explain them. "
-                  f"Run research.py --work {gap}")
-        return not stale
-    if git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
-        raise ValueError("This clone lacks the full history. Run git fetch --unshallow. Inconclusive.")
-    added = git(root, "log", "--reverse", "--format=%H", "-S" + review[3], "--", CHALLENGES).split()
+def explain(root, now, gap, digest, path, revise, label, seen):
+    """List what moved since the commit that recorded this revision."""
+    added = git(root, "log", "--reverse", "--format=%H", "-S" + digest, "--", path).split()
     if not added:
-        raise ValueError(f"No commit here records the challenge of {gap}. Inconclusive.")
+        raise ValueError(f"No commit here records {label}. Inconclusive.")
+    if added[0] in seen:
+        print(f"The list since {added[0][:9]} also covers {label}.")
+        return
     with TemporaryDirectory() as folder:
         with tarfile.open(fileobj=io.BytesIO(git(root, "archive", added[0], text=False))) as archive:
             archive.extractall(folder)
         then = research.Audit(Path(folder), date.today())
-        if gap not in then.gaps or then.blockers.revision(gap) != review[3]:
-            raise ValueError(f"The files or checks of {added[0][:9]} do not give the recorded revision of {gap}. "
+        if gap not in then.gaps or revise(then.blockers)(gap) != digest:
+            raise ValueError(f"The files or checks of {added[0][:9]} do not give the revision recorded for {label}. "
                              "Inconclusive. Review it in full.")
         old, new = inputs(then, gap), inputs(now, gap)
+    seen.add(added[0])
     changed = sorted(k for k in old.keys() | new.keys() if old.get(k) != new.get(k))
-    print(f"{gap} changed since its challenge at {added[0][:9]}:")
+    print(f"{gap} changed since {label} at {added[0][:9]}:")
     groups = defaultdict(list)
     for key in changed:
         mark = "added " if key not in old else "removed " if key not in new else ""
@@ -206,17 +210,76 @@ def report_changes(root, gap):
     if not changed:
         print("No listed input differs. The order or an unlisted input changed. Review it in full.")
     print("The list explains the revision. It may omit an input, so read the whole difference.")
-    print(f"Read the changes with: git diff {added[0][:9]}")
-    print("Still stale. Decide whether each change alters the answer, then record a new challenge. "
-          "Never copy the new revision alone.")
-    return False
+    print(f"Read the changes with: git diff {added[0][:9]}. New files not yet added to Git are missing from it.")
+
+
+def report_changes(root, gap):
+    """Show what moved since the recorded challenge. A reviewer still decides what it means."""
+    now = research.Audit(root, date.today())
+    if now.errors:
+        raise ValueError("\n".join(now.errors))
+    b = now.blockers
+    review = b.reviews.get(gap)
+    if not review:
+        raise ValueError(f"{gap} has no recorded challenge")
+    if git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
+        raise ValueError("This clone lacks the full history. Run git fetch --unshallow. Inconclusive.")
+    work = b.work_revision(gap)
+    stale = [task.split()[0] for task in b.work(gap)[0] if task.endswith(" reassess stale attempt")]
+    objections = b.review_flags(gap)
+    # Print the state first, so it is visible even when an old revision cannot be rebuilt.
+    print(f"{gap} challenge of {review[1]}, result {review[2]}:", "; ".join(objections) or "current")
+    if stale:
+        print("Stale attempts:", ", ".join(stale))
+    causes = [(review[3], CHALLENGES, lambda x: x.revision, "its challenge")] if review[3] != b.revision(gap) else []
+    # Attempts have their own revisions, so a renewed or unreadable challenge does not explain them.
+    lagging = defaultdict(list)
+    for key in stale:
+        lagging[b.attempts[gap][key][-1]].append(key)
+    if work in lagging:
+        print("At least 90 days old:", ", ".join(lagging.pop(work)))
+    causes += [(digest, ATTEMPTS, lambda x: x.work_revision, "attempts " + " ".join(keys))
+               for digest, keys in lagging.items()]
+    seen, unknown = set(), []
+    for cause in causes:
+        try:
+            explain(root, now, gap, *cause, seen)
+        except ValueError as error:
+            unknown.append(str(error))
+    if objections or stale:
+        print("Not usable for a conclusion about this gap. When you work on it, decide whether each change alters "
+              "the answer, then record new entries that say so. Never copy the new revision alone.")
+        if unknown:
+            raise ValueError("\n".join(unknown))
+        return False
+    print("Nothing the challenge depends on has changed.")
+    return True
+
+
+def check_renewals(before, after):
+    """Refuse a new revision on a recorded row whose reasoning did not change. A reader judges the rest."""
+    copied = []
+    for path, (revision, reasons) in RENEWED.items():
+        old, new = ({c[0]: c for _, c in research.rows(text[path]) if len(c) > max(revision, *reasons)}
+                    for text in (before, after))
+        for key, row in new.items():
+            def same(other):
+                return other[revision] != row[revision] and [other[i] for i in reasons] == [row[i] for i in reasons]
+            if key in old and same(old[key]):
+                raise ValueError(f"{Path(path).stem} {key} has a new revision and the same reasoning. Review what "
+                                 "changed and record it. Append attempts instead of editing them.")
+            if key not in old and any(same(other) and other[1] == row[1] for other in old.values()):
+                copied.append(key)
+    if copied:
+        print("New rows repeat the text of an earlier one. Ask the reviewer whether they were rechecked:",
+              ", ".join(copied))
 
 
 def check_findings(root):
     """The findings log joins both sides of a merge, so look for one entry kept twice."""
     text = (root / FINDINGS).read_text(encoding="utf-8")
     keys = re.findall(r"^\| (HF\d+) \|", text, re.M)
-    keys += [" ".join(k.casefold().split()) for k in re.findall(r"^- Task: (.+?) Counterexample:", text, re.M)]
+    keys += [" ".join(re.findall(r"\w+", k.casefold())) for k in re.findall(r"^- Task: (.+?) Counterexample:", text, re.M)]
     keys += re.findall(r"^#+ .+$", text, re.M)
     twice = sorted({k for k in keys if keys.count(k) > 1})
     if twice:
