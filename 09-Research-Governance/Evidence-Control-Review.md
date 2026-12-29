@@ -1,6 +1,6 @@
 # Operational evidence rules review
 
-29 December 2026. Scope is OPS-01 to OPS-09 in [[Operational-Evidence]]. This is a documentary review by agents. Nothing was executed. It gives no owner approval, legal conclusion or builder release.
+29 December 2026. Scope is OPS-01 to OPS-09 in [[Operational-Evidence]]. This is a documentary review by agents. Nothing was executed. The review itself gives no owner approval, legal conclusion or builder release.
 
 ## Why this set
 
@@ -77,7 +77,7 @@ OPS-09 cb51dc360f8b968603458e8744dd1b1591916f30cb8c67b5a4b8ca8fe3fa3a88
 
 One limit is accepted and stated. Attempts or overdue items that join an alert already acknowledged can wait up to one resolution limit before anyone is alerted again.
 
-The pass covers the consistency of the rules, settings and public cases, and agreement with SCT-07, SCT-18, REC-01, REC-02, REC-07, REC-08 and CFG-07. Earlier reviewers checked the regulation text and the technical sources. The life cycle reviewers did not, and the cited claims have not changed since. All reviewers were agents. The owner has not approved the set. `python3 -B scripts/research.py --ready OPS-09` prints the current revision. If it differs, this result no longer applies.
+The pass covers the consistency of the rules, settings and public cases, and agreement with SCT-07, SCT-18, REC-01, REC-02, REC-07, REC-08 and CFG-07. Earlier reviewers checked the regulation text and the technical sources. The life cycle reviewers did not, and the cited claims have not changed since. All reviewers were agents. The owner approved the set at this revision on the same day and left the settings open. [[Decision-Log]] holds that decision. `python3 -B scripts/research.py --ready OPS-09` prints the current revision. If it differs, this result no longer applies.
 
 ## Choices for the owner
 

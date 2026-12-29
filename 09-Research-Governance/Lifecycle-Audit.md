@@ -106,14 +106,42 @@ Each round found a rule that treated one event as settling a legal fact. A payme
 | Notice arrives | Specified amount or whole balance | Was missing. An unverified notice now counts as an unknown kind | Qualified reviewer |
 | Order pending or sent | ACC-09 and ACC-10 | Durable order of the two, settlement times | Recorded legal decision where contested |
 | New credit, return or remedy | Protected part, then the missing part | Code, payer or origin, and times | Recorded decision on reach |
-| Restriction narrows | Recorded limit | Was missing. An official document or the creditor's notice | None for the limit. Contested amounts still need one |
+| Restriction narrows | Recorded limit | Was missing. An official document or the creditor's notice | None for the limit. Contested debits still need one |
 | Creditor is paid | Due amount only | Named document and objections | Recorded decision |
 | Insolvency opens | Unchanged | Judgment, under [[Account-Holder-Events]] | Recorded decision |
-| Restriction ends | Contested amounts, all or none | Served order, notified release, official act or recorded finding on expiry | None if nothing was paid and no other legal restriction remains |
+| Restriction ends | Contested debits all or none, contested credits while money is missing | Served order, notified release, payment with a receipt, official act or recorded finding on expiry | None if nothing was paid and no other legal restriction remains |
 
 The two missing proofs were added to ACC-08 and to the paragraph on proof. Both are local proposals. This check used the existing notes only and does not replace a new challenge.
 
 Two blind readers in a later harness test found a case the check had missed. A returned payment was credited in full although the customer had never been debited, so €200 became €250. ACC-18 already prevented this after a holder event. ACC-11 now does the same through the paragraph on returned payments in [[Account-Lifecycle]].
+
+## Fourth independent challenge of G015
+
+A fourth agent found the earlier points answered and objected to five defects in the rules. All five held.
+
+| Objection | Source | Change |
+|---|---|---|
+| A later credit was contested although a capped attachment was already covered | S334 L211-2 and L523-1 | Every restriction with an amount contests only the missing part |
+| Nothing said how two amounts add up | S334 L211-2, S355, S346 Article 32 | Amounts are added up to the balance until a ranking decision, a local choice |
+| Paying the creditor never lowered the restriction | S334 R. 211‑7 | Each payment lowers it, and full payment with a receipt ends it |
+| Ordinary cases began with a hold after sending, which SCT-03 excludes | SCT-03 | The cases now use instant or international payments, and ordinary runs start already debited |
+| The Belgian computation step was missing | S337 Article 1411quater | Cited. Freeing a later coded credit rests on a reviewer's computation, a local choice |
+
+The challenger's examples now give these amounts.
+
+| Example | Booked | Restricted | Contested | Spendable |
+|---|---|---|---|---|
+| €200 with €120 attached at FR, then €80 arrives | €280 | €120 | €0 | €160 |
+| €200 at FR under attachments of €120, then €100 | €200 | €200 | €0 | €0 |
+| The first of those two is released | €200 | €100 | €0 | €100 |
+| €200 with €120 attached at FR, then €120 is paid with a receipt | €80 | €0 | €0 | €80 |
+| The same payment at BE under a block of the whole balance | €80 | €80 | €0 | €0 |
+| Ordinary €50 already debited, then €200 is attached | €150 | €150 | €0 | €0 |
+| The €50 is then returned | €200 | €150 | €50 | €0 |
+
+The stage table from the third round asked one question at a time and always with one restriction. It missed states that need two rules together, and it did not check that a case can start where it says it starts.
+
+Before review a throwaway model followed one €50 payment and one €80 credit through every allowed order of two French-style attachments, settlement, return, payment to the first creditor, release and a decision for or against the debit, up to six events long. The text then had no single answer for a contested credit after a payment or release. With the corrected wording the spendable amount depended only on which events had happened, never on their order. The model covers capped attachments only and leaves out protected income, asset freezes, European orders and insolvency.
 
 ## Limits
 
