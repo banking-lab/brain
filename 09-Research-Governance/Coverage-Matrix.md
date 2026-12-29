@@ -153,12 +153,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-20 | [[Ordinary-Transfers]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-19 | [[Ordinary-Cases]] |
 | OPS-01 | [[Operational-Evidence]] | policy | S079 S203 | - | [[Operational-Evidence]] |
 | OPS-02 | [[Operational-Evidence]] | policy | S202 S203 | - | [[Operational-Evidence]] |
-| OPS-03 | [[Operational-Evidence]] | policy | S079 S201 | - | [[Operational-Evidence]] |
-| OPS-04 | [[Operational-Evidence]] | policy | S079 | - | [[Operational-Evidence]] |
+| OPS-03 | [[Operational-Evidence]] | policy | S079 S201 | OPS-01 | [[Operational-Evidence]] |
+| OPS-04 | [[Operational-Evidence]] | policy | S079 | OPS-01 OPS-05 | [[Operational-Evidence]] |
 | OPS-05 | [[Operational-Evidence]] | policy | S079 S202 | - | [[Operational-Evidence]] |
 | OPS-06 | [[Operational-Evidence]] | policy | S205 S203 | - | [[Operational-Evidence]] |
-| OPS-07 | [[Operational-Evidence]] | policy | S206 S207 S208 | - | [[Operational-Evidence]] |
-| OPS-08 | [[Operational-Evidence]] | policy | S208 S209 | - | [[Operational-Evidence]] |
+| OPS-07 | [[Operational-Evidence]] | policy | S206 S207 S208 | OPS-01 | [[Operational-Evidence]] |
+| OPS-08 | [[Operational-Evidence]] | policy | S208 S209 | OPS-03 OPS-06 | [[Operational-Evidence]] |
 | OPS-09 | [[Operational-Evidence]] | policy | S211 | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 OPS-07 OPS-08 | [[Operational-Evidence]] |
 | AGT-01 | [[Agent-Evaluation]] | policy | S212 S214 | OPS-09 | [[Agent-Evaluation]] |
 | AGT-02 | [[Agent-Evaluation]] | policy | S210 S212 S216 | AGT-01 | [[Agent-Evaluation]] |
