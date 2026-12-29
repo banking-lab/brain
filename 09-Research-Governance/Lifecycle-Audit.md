@@ -203,7 +203,7 @@ The new amounts are in five new cases in [[Lifecycle-Cases]] and were worked out
 
 ## Eighth independent challenge of G015
 
-An eighth agent, new to the notes, found every answer to the seventh sound and passed the opinions. It objected to one conflict between express rules, so the fallback did not reach it. The objection held.
+An eighth agent, new to the notes, found every answer to the seventh sound. It completed its challenge of the opinions with one objection, on S346 Article 27(1)(b), and none has to be revised. It objected to one conflict between express rules, so the fallback did not reach it. The objection held.
 
 | Objection | Source | Change |
 |---|---|---|
@@ -215,7 +215,9 @@ An eighth agent, new to the notes, found every answer to the seventh sound and p
 | What to declare to a French creditor | S334 L211-3, R. 211‑4 and R. 211‑5 | Stated, with the contested payment included |
 | The fallback case named two results and no facts | None found | It now gives facts from which a reader must see the doubt |
 
-The other four combinations fall to the fallback, and the four legal questions are recorded as open in [[Lifecycle-Evidence]]. The challenge also found that the fallback had no final end, because a missed limit only moved the case up a level. [[Account-Lifecycle]] now proposes one under **How the fallback ends**, and [[Held-Money-Options]] prepares the choice for the project owner. The new amounts were worked out by hand.
+The other four combinations fall to the fallback, and the four legal questions are recorded as open in [[Lifecycle-Evidence]]. The challenge also found that the fallback had no final end, because a missed limit only moved the case up a level. [[Account-Lifecycle]] now proposes one under **How the fallback ends**, and [[Held-Money-Options]] prepares the choice for the project owner. The first draft of these answers let part of a payment be paid out while the whole could still go back, and its rule on released income did not match its own case. An independent reviewer found both, and they were corrected. Working through the orders also showed that a restriction can arrive between the settlement and the return, which the text now covers.
+
+A throwaway model then ran two restrictions for separate claims, a release, the closing, the settlement of a sent payment, a new credit and the end of the time for a return. It covered 18,900 orders on 15 sets of amounts. The money added up after every step. Where the new credit was not sent back, the restricted and contested money and the bank's exposure were the same with and without the closing. The model left out protected income, one claim with several measures, freezes, currency, payments to a creditor and decisions. The new amounts in the cases were worked out by hand.
 
 ## Limits
 
