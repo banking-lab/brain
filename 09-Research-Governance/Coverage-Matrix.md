@@ -191,7 +191,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-14 | [[Account-Lifecycle]] | policy | S334 | ACC-08 ACC-11 REC-07 CFG-07 | [[Lifecycle-Cases]] |
 | ACC-15 | [[Account-Holder-Events]] | policy | S250 S371 S377 | ACC-08 | [[Holder-Event-Cases]] |
 | ACC-16 | [[Account-Holder-Events]] | policy | S370 S371 S374 S376 S378 S380 S384 S385 | ACC-15 ACC-09 | [[Holder-Event-Cases]] |
-| ACC-17 | [[Account-Holder-Events]] | policy | S250 S335 S370 S371 S372 S374 S375 S377 S378 S379 S383 | ACC-15 ACC-10 ACC-18 | [[Holder-Event-Cases]] |
+| ACC-17 | [[Account-Holder-Events]] | policy | S250 S335 S370 S371 S372 S374 S375 S377 S378 S379 S382 S383 | ACC-15 ACC-10 ACC-18 | [[Holder-Event-Cases]] |
 | ACC-18 | [[Account-Holder-Events]] | policy | S176 S250 S345 S371 S373 S376 S378 S379 S380 S381 | ACC-15 ACC-11 | [[Holder-Event-Cases]] |
 | ACC-19 | [[Account-Holder-Events]] | policy | S250 S335 S345 S371 S381 | ACC-15 ACC-13 | [[Holder-Event-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
