@@ -73,7 +73,7 @@ A new agent challenged G015 after those corrections and objected again. Each poi
 
 | Objection | Source | Change |
 |---|---|---|
-| The end of an attachment released the debit even if the creditor had been paid | S334 L211-2, R. 211‑6, S337 Article 1543 | Record how a restriction ended. Only a release or expiry with nothing paid settles contested money. A payment rule was added |
+| The end of an attachment released the debit even if the creditor had been paid | S334 L211-2, R. 211‑6, S337 Article 1543 | Record how a restriction ended. Only a release or expiry with nothing paid settles contested money. A payment rule was added. It asks for a recorded decision, because the documents and the effect of an objection differ by country |
 | The European order does bear on later credits | S346 Articles 24(2) and 24(6) | ACC-12 contests at most the missing part. The draft had wrongly said the text was silent |
 | Insolvency changes the attachment itself | S403, S377 L622-21, S250 Article 686, S346 Article 46 | A “suspended by insolvency” mark and one line per country and form |
 | A restored payer may also be discharged | S333 question 42 | Stated as a risk under G015 |
