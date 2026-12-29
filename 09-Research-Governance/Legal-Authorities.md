@@ -108,6 +108,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E407 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
 | E386 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
 | E383 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S355 quotes L211-2 |
+| E418 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S355 quotes L211-2 |
 | E384 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused automated access |
 | E385 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
