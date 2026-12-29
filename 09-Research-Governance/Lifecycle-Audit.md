@@ -31,12 +31,27 @@ A second reader, who had not written the draft, reported four blocking and eight
 
 The Belgian ruling and code text were found after that review. They added two sources and one case and made ACC-12 record the settlement time. A separate review of the pull request then found that a new order could still spend attached money, that the balance formula caught later credits and that two correspondent rules disagreed with ACC-12. These were corrected.
 
+## Follow-up on restrictions after sending
+
+The same day a search for the payer's own transfer in progress changed four points.
+
+| Finding | Earlier draft | Now |
+|---|---|---|
+| A French ruling bars earlier transfers from reducing an attached balance | Contested until any decision | ACC-10 keeps an ordinary outflow as bank exposure at FR unless a reviewer distinguishes the ruling. Extending this to instant holds is a local proposal |
+| A Belgian attachment blocks the whole claim | Limited to the debt, which left money spendable that should be blocked | Whole balance until a recorded limit |
+| A French ruling covers a transfer made before the attachment | Reach open | ACC-12 records the sending time as well |
+| French guidance asks for authorisation before a frozen account is closed | Closure could end the account | ACC-13 waits for the authority |
+
+Belgian commentary is divided on an outgoing order and no ruling on that case was identified. No Moroccan ruling was found, and the case law site tried refused access. A freeze after sending is not addressed by the guidance found. Those cases stay contested.
+
+An independent agent then read the sources and reviewed this follow-up. It found that the French limit to the debt had been dropped after the first 15 working days, that unavailable money was treated as attached money, and that the ruling was stretched to instant payments. It also found overstated or undated source descriptions. These were corrected, and the pull request records the review of the corrected version.
+
 ## Limits
 
-- G015 is open. A Belgian ruling answers when an incoming transfer is owed to an attached payee. No answer for the payer's own transfer in progress was found in the sources read. Two French rulings were found afterwards and are summarised in [[Lifecycle-Evidence]]. One holds that transfers ordered before an attachment cannot reduce the attached balance to the creditor's detriment, which weighs against completing the debit from attached money. The next queued task applies both and rechecks ACC-10 and ACC-12. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
+- G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and later sanctions amendments were not reviewed.
 - ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
 - Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
-- G015 has two recorded attempts. Its bank comparison, configuration review, discovery review, legal interpretations and independent challenge have not been done. `--work G015` lists them.
+- G015 has four recorded attempts and a comparison of two banks, both silent. Its discovery review, legal interpretations, operator and scheme search and independent challenge have not been done. `--work G015` lists them.
 - Structured review of BKS-05 stays blocked by open gaps in its dependencies.
 - Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
 - Death, incapacity, insolvency and closure by the bank stop at REVIEW.
