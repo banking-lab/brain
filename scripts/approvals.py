@@ -78,11 +78,12 @@ def warnings(root, base, tree):
     if not records:
         return result
     now, old = load(root, tree), None
-    for rule, kinds in sorted(records.items()):
-        # An approval needs the review of the same text, so one warning about the approval covers both.
-        kind = next(k for k in KINDS if k in kinds)
-        name, revisions = KINDS[kind], kinds[kind]
+    for rule, kind, revisions in sorted((r, k, v) for r, kinds in records.items() for k, v in kinds.items()):
+        name = KINDS[kind]
         waiting = kind != "Owner approved"
+        # When both lines name the same text, the warning about the approval covers the review.
+        if waiting and revisions <= records[rule].get("Owner approved", set()):
+            continue
         if rule not in now.matrix or rule not in now.defs:
             result.append(f"The {name} covers {rule}, which is now removed or undefined.")
             continue

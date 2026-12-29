@@ -194,6 +194,17 @@ class ApprovalTests(TestCase):
         self.commit((approvals.LOG, "# Decisions\n\n" + line + line.replace("Independent review passed", "Owner approved")))
         (text,) = self.found()
         self.assertIn("The owner approval of ZZ-02", text)
+        # An approval of other text says nothing about the review.
+        approved = line.replace("Independent review passed", "Owner approved")
+        current = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.commit((approvals.LOG, "# Decisions\n\n" + line + approved.replace(self.old, current)))
+        (text,) = self.found()
+        self.assertIn("The independent review of ZZ-02", text)
+        self.commit((approvals.LOG, "# Decisions\n\n" + line + approved.replace(self.old, "b" * 64)))
+        self.assertEqual([t.split(" of ")[0] for t in self.found()], ["The independent review", "The owner approval"])
+        # A new approval at a revision that only a review had is new.
+        self.commit((approvals.LOG, "# Decisions\n\n" + line + approved))
+        self.assertIn("This change records the owner approval", self.found()[0])
         self.git("reset", "-q", "--hard", "main")
         self.commit((approvals.LOG, "# Decisions\n\n" + line.replace("\n", " by a peer\n")))
         self.assertIn("does not count as an independent review", self.found()[0])
