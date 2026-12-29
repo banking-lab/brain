@@ -136,6 +136,13 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E470 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 587, 600, 757 and 758-3. Légifrance refused access on earlier attempts |
 | E472 | G016 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 September 2021 and 1 July 2022 | S406 | Articles 3.148, 3.150, 3.159 and 4.17. The official Justel page was not used |
 | E476 | G016 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 July 2022 | S406 | Article 4.65 §§2 and 3. The official Justel page was not used |
+| E497 | G017 | FR | reproduction | unconfirmed | 2019 ruling, published in the Bulletin | S463 in full in the Juricaf copy | No later contrary ruling found in two searches. Légifrance refused access on earlier attempts |
+| E498 | G017 | FR | reproduction | unconfirmed | 2011 ruling under the 1992 decree | S464 in full in the Juricaf copy | R. 211‑22 of S334 keeps the rule on service |
+| E499 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 | Unofficial copy of R. 162‑4, R. 162‑9 and R. 211‑22 |
+| E500 | G017 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 | Unofficial copy of Articles 815-17 and 1538 |
+| E512 | G017 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E513 | G017 | BE | reproduction | unconfirmed | Unofficial text updated to 22 December 2026 | S337 | Articles 1452 and 1514. The official Justel page was not used |
+| E514 | G017 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 January 2020 | S400 | Article 10. The official Justel page was not used |
 | E484 | G016 | FR | reproduction | unconfirmed | Text as amended in 2019 | S457 from the guarantee fund | Article 6, IV. Légifrance refused access |
 | E487 | G016 | MA | reproduction | unconfirmed | Text published on 6 October 2005 | S460 | Named articles only. The ministry's site could not be reached. Amendments were not checked |
 | E488 | G016 | MA | reproduction | unconfirmed | Text of 22 November 2011 | S461 from the land registry agency | Articles 79 to 104. Later changes were not checked |

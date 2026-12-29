@@ -197,6 +197,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-20 | [[Joint-Account-Events]] | policy | S250 S345 S371 S372 S377 S378 S379 S380 S390 S391 S405 S407 S408 S409 S415 S442 | ACC-15 ACC-19 | [[Joint-Account-Cases]] |
 | ACC-21 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S390 S391 S405 S407 S408 S410 S415 S442 | ACC-16 ACC-17 ACC-20 | [[Joint-Account-Cases]] |
 | ACC-22 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S385 S390 S405 S406 S407 S409 S410 S411 S412 S413 S414 S415 S416 S417 S442 | ACC-07 ACC-18 ACC-20 | [[Joint-Account-Cases]] |
+| ACC-23 | [[Joint-Account-Events]] | policy | S194 S334 S337 S342 S343 S345 S346 S347 S351 S357 S378 S400 S442 S447 S448 S463 S464 S465 S466 S467 | ACC-08 ACC-09 ACC-10 ACC-11 ACC-12 ACC-20 | [[Joint-Account-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
 | BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |
