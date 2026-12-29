@@ -49,7 +49,7 @@ The pass covers the consistency of the rules, settings and public cases, agreeme
 
 ## Choices for the owner
 
-The rules require these values to be declared and make a dependent verdict inconclusive without them. The suggestions are proposals only.
+The rules require these values to be declared and make a dependent verdict inconclusive without them. The suggestions are proposals only. The settings table in [[Operational-Evidence]] is the complete list. It also covers the window assignment event, spread between runs and separate equality choices.
 
 | Choice | Suggestion | Main trade-off |
 |---|---|---|
@@ -60,5 +60,7 @@ The rules require these values to be declared and make a dependent verdict incon
 | Observation interval, heartbeat limit, independent count lag, objective and overhead values | Set per workload before the run | No examined source fixes a value for this lab |
 
 ## Limits
+
+The second reviewer checked the consumers named above. For the FX, MAD, BKS, ADP and MSG consumers the reviewer read only the matrix rows and [[Message-Trials]]. Several technical sources were compared by passage, not in full.
 
 EUR-Lex returned no text. The acts were read from the EU Publications Office under the same CELEX numbers. Article 12(2)(b) of Delegated Regulation 2024/1774 refers to Article 24 for anomalous activities, although Article 23 covers them. The printed text is unchanged. Recheck the rolling technical pages at their registry dates. A later edit to a rule, case, mapped source row or its citing note needs renewed review under [[Definition-Of-Ready]].
