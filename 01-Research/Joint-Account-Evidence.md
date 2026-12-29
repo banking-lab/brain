@@ -98,6 +98,9 @@ Read on 29 December 2026 for [[Joint-Account-Claims]].
 - Whether the bank or a court applies the French rule on a spouse's wages under a European order, and whether the spouse may use the debtor's route (S346, Articles 31 and 34) or the one for third parties (Article 39).
 - Whether a bank may pay one holder's own debt from a joint balance, and whether a clause that names this use is fair to a consumer. The rulings read concern clauses that left the choice to the bank.
 - Whether a consumer's bank balance is a deposit that the codes exclude from set-off. A Belgian report leans against it for a sight account. The French ruling read did not discuss it, and nothing was found for Morocco.
+- Whether the bank's own taking shortly before an insolvency can be set aside. No text was searched for.
+- Whether Belgian rules on collecting consumer debts apply when a bank pays itself. No text was searched for.
+- From which report the refund deadline runs when one holder reports an order and the other is silent. [[Payment-Exception-Evidence]] discusses it.
 - Whether a French bank may refuse to pay on an attachment of an account that needs every signature.
 - Whether a creditor of an heir can attach a joint account, and more than that heir's part. S347, paragraph 60, speaks against it for an account that became undivided.
 - How many French automatic sums are due if the debtor has a sole and a joint account, or if both holders owe the debt.
