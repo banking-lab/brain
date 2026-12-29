@@ -161,6 +161,21 @@ A third model put two attachments, a European order that also reaches the protec
 
 Insolvency was traced by hand. It stops payments to a creditor whose attachment is suspended and changes no restricted amount, so the results above hold. [[Account-Holder-Events]] then decides who may use the rest. The early debit under a European order, protected income arriving as a credit and returned spending were checked by hand too.
 
+## Sixth independent challenge of G015
+
+A sixth agent, new to the notes, found the fifth answers sound and objected to two gaps in the rules. Both held. The interpretations stood.
+
+| Objection | Source | Change |
+|---|---|---|
+| A replaced, converted or widened restriction had no stated time, amount or reach | S346 Article 20, S334 L523-2, S337 Articles 1491 and 1497 | A conversion stays the same restriction. A replacing measure and an added amount are new ones. The earlier draft had called a replacement a conversion, which Article 20(c) does not support |
+| A returned payment to the creditor left the amount lowered | S334 R. 211‑7 and R. 211‑8 | The payment counts only as far as it has not come back, a cautious local choice |
+| A freed benefit beside a European order could be contested in part or in full | None found | Each euro counts toward one restriction, first where the fewest others reach |
+| A freed credit that is spent and returned had two results | None found | It stays free, a local choice |
+
+The amounts are in five new cases in [[Lifecycle-Cases]].
+
+A fourth throwaway model ran an attachment, a European order, its replacement, a widening, a conversion, an asset freeze, an instant payment under a hold, a credit, a payment to the creditor, its return and the releases. It covered every order up to seven events on four starting balances. The spendable amount depended only on the events and on what stood on the account when each restriction arrived. A conversion never changed it, and a returned creditor payment always restored it. The remaining differences all come from a contested payment that is completed before or after a new restriction arrives. The model left out insolvency, returned customer payments, the early debit under a European order and a restriction ended by full payment. Those were checked by hand in the cases or in the earlier rounds.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.

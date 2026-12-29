@@ -109,6 +109,10 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E386 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
 | E383 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S355 quotes L211-2 |
 | E422 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
+| E443 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E444 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
+| E445 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
+| E446 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
 | E384 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused automated access |
 | E385 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
 | E408 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 64, 71, 72 and 74. National law applies them |
