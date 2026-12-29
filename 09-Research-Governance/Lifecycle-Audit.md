@@ -84,12 +84,41 @@ The tax attachment the reviewer named was then read for all three countries. Fra
 
 The first correction looked at how a restriction starts and narrows and never followed it to payment. A legal question has no simulation that could settle it, so no experiment is recorded for G015.
 
+## Third independent challenge of G015
+
+A third agent found the earlier points answered, except the discharged payer, and objected on four others. Each was checked in the source. All held.
+
+| Objection | Source | Change |
+|---|---|---|
+| A later credit of protected income was contested in full | S337 Articles 1411bis and 1411ter, S334 L112-4, S424 | The protected part is computed and freed first at BE and FR. Morocco and a European order need a decision |
+| Nothing said what proves that a restriction ended | S420, S421, S337 Articles 1458 and 1459, S334 R. 511‑7 and R. 511‑8 | Proof is named. A lapse shown only by the bank's calendar counts as an unknown ending |
+| The opinions left out the discharged payer | S333 question 42 | Weighed in both availability opinions, with its limit |
+| Two French rulings were missing | S422, S423 | Added. A transfer both sent and received later points to staying free |
+
+Smaller points were added too: a notice to the holder, an enforcement measure that replaces a European order, money held for an order that may still be sent, the label on the Moroccan tax notice and S425 on insolvency.
+
+### What the three rounds have in common
+
+Each round found a rule that treated one event as settling a legal fact. A payment, a release, an insolvency or an attachment changed the money, but the rule did not say which part of the money, on what proof or by whose decision. The other rules were checked stage by stage with those three questions.
+
+| Stage of a restriction | Part of the money | Proof | Decision |
+|---|---|---|---|
+| Notice arrives | Specified amount or whole balance | Was missing. An unverified notice now counts as an unknown kind | Qualified reviewer |
+| Order pending or sent | ACC-09 and ACC-10 | Durable order of the two, settlement times | Recorded legal decision where contested |
+| New credit, return or remedy | Protected part, then the missing part | Code, payer or origin, and times | Recorded decision on reach |
+| Restriction narrows | Recorded limit | Was missing. An official document or the creditor's notice | None for the limit. Contested amounts still need one |
+| Creditor is paid | Due amount only | Named document and objections | Recorded decision |
+| Insolvency opens | Unchanged | Judgment, under [[Account-Holder-Events]] | Recorded decision |
+| Restriction ends | Contested amounts, all or none | Served order, notified release, official act or recorded finding on expiry | None if nothing was paid and no other legal restriction remains |
+
+The two missing proofs were added to ACC-08 and to the paragraph on proof. Both are local proposals. This check used the existing notes only and does not replace a new challenge.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
 - ACC-10 and ACC-11 now sit under ACC-05 and ACC-06, so rules that depend on a release or final debit inherit G015. That is intended.
 - Changed inputs make the recorded challenges for G002, G003, G004, G007 and G014 stale. They need a fresh independent challenge before reliance. No fingerprint was copied forward.
-- G015 now has its discovery review, interpretations and wider search. No position is direct authority. Both objections above are answered but the corrected version needs a new independent challenge before reliance.
+- G015 now has its discovery review, interpretations and wider search. No position is direct authority. The objections above are answered in this note but the corrected version needs a new independent challenge before reliance.
 - Criminal seizures, confiscation and pledges can also restrict an account. They were not searched. Tax attachments were read in one text per country. ACC-08 sends an unknown kind to REVIEW.
 - Structured review of BKS-05 stays blocked by open gaps in its dependencies.
 - Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
