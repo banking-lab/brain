@@ -1,10 +1,18 @@
 # Decision log
 
+## 2026-12-29 — Renewed independent review of the operational evidence rules
+
+This entry records a review, not an owner decision. The earlier attestation below is withdrawn. A third reviewer found three blocking gaps in sentences that earlier corrections had added to OPS-05 and OPS-08. The rules were corrected. A fourth reviewer, who had not seen them before and proposed no wording, then read the whole set and passed it at this revision. See [[Evidence-Control-Review]].
+
+- Independent review passed OPS-09 36df8077dad090de8a08b1b034e3c234cd9af6b0e0c61d227dfc8f4332a397bd
+
+The line covers OPS-09 and its eight prerequisites at that revision only. The owner has not approved these rules. No builder release follows.
+
 ## 2026-12-29 — Independent review of the operational evidence rules
 
 This entry records a review, not an owner decision. Two agent reviewers other than the author examined OPS-01 to OPS-09 in [[Operational-Evidence]]. The first derived expectations from the primary sources before seeing the draft. The second reviewed the corrected text and passed it at the revision below. [[Evidence-Control-Review]] owns the findings, the limits and the choices left to the owner. Nothing was executed.
 
-- Independent review passed OPS-09 0d0bbbd97975c3d621dd58e95520cc7000213fd8a410d5c6a1b20634e6447727
+- Withdrawn 2026-12-29, superseded by the renewed review above. Independent review passed OPS-09 0d0bbbd97975c3d621dd58e95520cc7000213fd8a410d5c6a1b20634e6447727
 
 The line covers OPS-09 and its eight prerequisites at that revision only. The owner has not approved these rules. No builder release follows.
 
