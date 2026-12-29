@@ -54,6 +54,9 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E220 | G002 | BE | reproduction | unconfirmed | Updated to 3 December 2026 | S328 private Dutch consolidation | S329 French VII.49 agrees. Official Justel page requires a human visitor |
 | E221 | G014 | BE | index | unconfirmed | Issues through 29 December 2026 | S327 private daily index | S328 consolidation agrees through 3 December. Official issue pages refused |
 | E222 | G002 | BE | reproduction | unconfirmed | Published 24 December 2026 | S330 private copy | Official issue PDF refused. S327 index lists the same number and date |
+| E443 | G002 | BE | official | unconfirmed | Adopted texts of laws published through 29 December 2026 | S451 | The list of laws comes from the private index S327. Official issue pages were not requested |
+| E444 | G014 | BE | official | unconfirmed | Adopted texts of laws published through 29 December 2026 | S451 | The list of laws comes from the private index S327. Official issue pages were not requested |
+| E445 | G014 | BE | official | historical | 28 June 2018 adoption | S452 | S186 has the French wording and the unofficial S328 the Dutch wording. The published Dutch text was not read |
 | E223 | G015 | EU | official | unconfirmed | Consolidated 16 November 2026, later amendments not checked | S332 through the EU Publications Office | EUR-Lex page returned a browser challenge |
 | E224 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access |
 | E225 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S335 | Légifrance refused automated access |
