@@ -63,3 +63,6 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M071 | G016 | K030 | E295 | Belgian accounts, ING | different | unclear | silent | Disclaims liability before notice. Pending orders are not described |
 | M072 | G016 | K030 | E296 | Belgian accounts, Beobank | different | unclear | silent | Deletes standing orders on notice. A sent transfer is not described |
 | M073 | G016 | K030 | E297 | French business accounts, Crédit Mutuel | different | unclear | silent | Blocks what is initiated after death. Earlier orders are not described |
+| M074 | G016 | K030 | E304 | Belgian accounts, Crelan | different | unclear | silent | No blame for orders carried out before notice. Standing orders may continue after a death. A single order pending at notice is not described |
+| M075 | G016 | K030 | E305 | Belgian accounts, bankB | different | unclear | silent | No blame for orders given before death and carried out before notice. An order pending at notice is not described |
+| M076 | G016 | K030 | E309 | Dutch accounts, Rabobank | different | unclear | documented | Orders given before death may be carried out until notice, and for some time after it if they could not reasonably be stopped |
