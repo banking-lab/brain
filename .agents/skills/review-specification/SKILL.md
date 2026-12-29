@@ -31,4 +31,6 @@ For each consequential observation name the precise fact it supports. Hold the t
 
 For each critical counterexample record the dimensions that must conflict and those that must be missing. Replace the entire example with an internally consistent success. Require a named diagnostic even before comparing review fingerprints. Check whether a failed reconciliation remains visible through controls and readiness. See [Book review](../../../09-Research-Governance/Book-Review.md).
 
+After any change to a rule or its operative prose, treat the correction as new and unreviewed text. Rerun the earlier fault traces on it first. Then ask a reader who proposed none of its wording to write the expected behavior for several faults before reading, and to read the whole set, not only the edits. Report a trace on which two implementers would reach different verdicts. Describe the property that is missing and leave the wording to the author. Prefer removing or simplifying text when a correction adds conditions. A clean automated review cannot show that two sentences agree. One clean reading does not prove completeness.
+
 Use [shift-left](../shift-left/SKILL.md) at entry and on a missed finding. Resume the original task after checking the method.

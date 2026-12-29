@@ -69,6 +69,24 @@ class DeliveryTests(unittest.TestCase):
                 self.deliver(sha)
             self.assertEqual(self.api.call_count, 1)
 
+    def test_merge_guard_after_a_stale_reply(self):
+        stale = {**self.pr, "head": {**self.pr["head"], "sha": "old"}}
+        merged = {"merged": True, "sha": "c"}
+        for change, passes in (({}, True), ({"draft": True}, False),
+                               ({"head": {"sha": self.head, "repo": {"full_name": "other/brain"}}}, False),
+                               ({"base": {"sha": "old"}}, False)):
+            with self.subTest(change), patch.object(finish, "git", self.git), patch.object(subprocess, "run"), \
+                    patch("builtins.print"), patch.object(finish.time, "sleep"), \
+                    patch.object(finish, "api", side_effect=[[stale], [{**self.pr, **change}], merged]) as api:
+                options = Namespace(message=None, merge_reviewed=self.head)
+                if passes:
+                    finish.finish(options)
+                    self.assertIn("sha=" + self.head, api.call_args.args)
+                else:
+                    with self.assertRaises(SystemExit):
+                        finish.finish(options)
+                    self.assertEqual(api.call_count, 2)
+
     def test_reviewed_merge_pins_revision(self):
         self.deliver(self.head)
         self.assertIn("sha=" + self.head, self.api.call_args.args)
