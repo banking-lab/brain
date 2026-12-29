@@ -84,6 +84,7 @@ class DecisionResearch:
     def check(self, gap):
         route, flags = self.document_check(gap)
         flags.extend(self.audit.blockers.legal.tasks(gap, deciding=True))
+        flags.extend(self.audit.blockers.interpretation.tasks(gap))
         if route == "choice":
             plan = self.audit.blockers.register.get(gap)
             if not plan or plan[0] != "policy" or plan[3] != "explicit":

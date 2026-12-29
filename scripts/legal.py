@@ -20,7 +20,7 @@ class LegalReview:
         self.scope = audit.table("Legal-Scope", "Gap", 5)
         self.authorities = defaultdict(dict)
         self.findings = defaultdict(dict)
-        for gap, (areas, common, issues, when) in self.scope.items():
+        for gap, (areas, common, issues, when) in list(self.scope.items()):
             names = areas.split() + ([] if common == "-" else common.split())
             if (gap not in audit.gaps or blank(areas) or blank(issues)
                     or len(set(names)) != len(names)
@@ -28,6 +28,8 @@ class LegalReview:
                     or not all(re.fullmatch("Q[0-9]{3,}/[a-z][a-z-]*", i) for i in issues.split())
                     or len(set(issues.split())) != len(issues.split())):
                 audit.errors.append(f"{gap} invalid legal coverage scope")
+                del self.scope[gap]
+                continue
             try:
                 date.fromisoformat(when)
             except ValueError:
@@ -76,9 +78,9 @@ class LegalReview:
     def tasks(self, gap, *, deciding=False):
         plan = self.b.register.get(gap)
         questions = self.b.investigations.questions[gap]
-        legal = {k for k, q in questions.items() if q.kind == "legal"}
+        legal = {k for k, q in questions.items() if q.kind in {"legal", "regulation"}}
         if gap not in self.scope:
-            return ["declare legal jurisdictions and issues"] if legal or (plan and plan[0] == "legal") else []
+            return ["declare legal jurisdictions and issues"] if legal or (plan and plan[0] in {"legal", "regulation"}) else []
         audit = self.b.audit
         records = audit.decisions.records[gap]
         _, common, issues, _ = self.scope[gap]

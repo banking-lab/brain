@@ -21,8 +21,11 @@ python3 -B scripts/research.py --experiments G002
 python3 -B scripts/research.py --questions G002
 python3 -B scripts/research.py --work G002
 python3 -B scripts/research.py --resolve G002
+python3 -B scripts/research.py --interpret G002
 python3 -B scripts/research.py --decision G002
 ```
+
+For legal questions run [[Legal-Interpretation]] before escalation. Distinguish the independent challenge of the problem from the challenge of the resulting opinion. Record both separately.
 
 When the primary question remains silent, complete [[Simulation-Review]] before escalation. The work and resolution checks require an explicit assessment. Preserve unresolved authority even when a fictional comparison is possible.
 

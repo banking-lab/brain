@@ -21,7 +21,7 @@ RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
-SKILLS = "research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+SKILLS = "research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
 
 
 def items(cell):
@@ -396,7 +396,18 @@ def main(argv=None):
             parser.error("unknown rule")
         rev, reasons = audit.readiness(args.ready)
         print(args.ready, rev)
-        print("Included:", ", ".join(sorted(closure([args.ready], audit.dependencies))))
+        scope = closure([args.ready], audit.dependencies)
+        print("Included:", ", ".join(sorted(scope)))
+        covered = sum(r in audit.missing and not audit.missing[r] for r in scope)
+        print(f"Required public case tags covered for {covered}/{len(scope)} rules. Execution unverified.")
+        for gap in sorted({flag for r in scope for flag in audit.blocks[r]} & audit.gaps.keys()):
+            if gap not in audit.blockers.legal.scope:
+                if audit.blockers.legal.tasks(gap):
+                    print(gap, "legal scope missing | --legal", gap)
+                continue
+            audit.blockers.interpretation.summary(gap)
+            print("Legal review:", "open" if audit.blockers.legal.tasks(gap, deciding=True)
+                  or audit.blockers.interpretation.tasks(gap) else "recorded", "| --interpret", gap)
         print("BLOCKED\n" + "\n".join(reasons) if reasons else "Recorded checks passed. Confirm human authorization before handoff.")
         return 2 if reasons else 0
     for gap in sorted(audit.gaps):
