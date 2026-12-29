@@ -17,6 +17,8 @@ Report the evidence checked and any limits. For edits follow the vault checks an
 
 Before indexing, draw the posting sequence from the governing procedure. At each boundary record the deciding actor, send time, receipt time, booked balance, availability and outstanding duty. Move one event across the clock, replay after a compensating entry and test two failures together. Trace operative prose to a numbered rule and its public evidence even where no cue fires. See [[Draft-Review]].
 
+Where amounts depend on the order of events, write a small throwaway program outside the vault that runs every order of up to about six events. Transcribe each step from the rule text and name its rule. Where the text gives no answer or two, report a gap instead of choosing one. After each step check that the money adds up and that every part of it has one status. Add the failing orders to the public cases and delete the program. List what it left out and read those rules by hand.
+
 Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.
 
 For legal questions follow [legal scope](../../../09-Research-Governance/Legal-Scope.md). Run `python3 -B scripts/research.py --legal GAP` with the actual ID. Check shared and local primary texts per issue, effective dates, conflicting readings, access alternatives and contractual fit. Challenge omissions independently. Keep qualified interpretation open.
