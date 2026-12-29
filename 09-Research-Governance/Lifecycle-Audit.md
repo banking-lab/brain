@@ -127,7 +127,19 @@ A fourth agent found the earlier points answered and objected to five defects in
 | Ordinary cases began with a hold after sending, which SCT-03 excludes | SCT-03 | The cases now use instant or international payments, and ordinary runs start already debited |
 | The Belgian computation step was missing | S337 Article 1411quater | Cited. Freeing a later coded credit rests on a reviewer's computation, a local choice |
 
-The table above asked one question at a time and always with one restriction. It missed states that need two rules together, and it did not check that a case can start where it says it starts.
+The challenger's examples now give these amounts.
+
+| Example | Booked | Restricted | Contested | Spendable |
+|---|---|---|---|---|
+| €200 with €120 attached at FR, then €80 arrives | €280 | €120 | €0 | €160 |
+| €200 at FR under attachments of €120, then €100 | €200 | €200 | €0 | €0 |
+| The first of those two is released | €200 | €100 | €0 | €100 |
+| €200 with €120 attached at FR, then €120 is paid with a receipt | €80 | €0 | €0 | €80 |
+| The same payment at BE under a block of the whole balance | €80 | €80 | €0 | €0 |
+| Ordinary €50 already debited, then €200 is attached | €150 | €150 | €0 | €0 |
+| The €50 is then returned | €200 | €150 | €50 | €0 |
+
+The stage table from the third round asked one question at a time and always with one restriction. It missed states that need two rules together, and it did not check that a case can start where it says it starts.
 
 Before review a throwaway model followed one €50 payment and one €80 credit through every allowed order of two French-style attachments, settlement, return, payment to the first creditor, release and a decision for or against the debit, up to six events long. The text then had no single answer for a contested credit after a payment or release. With the corrected wording the spendable amount depended only on which events had happened, never on their order. The model covers capped attachments only and leaves out protected income, asset freezes, European orders and insolvency.
 
