@@ -12,3 +12,5 @@ Follow the original link to the issuer. Check the clause, effective period, amen
 Before recommending policy or escalating an open question follow [decision research](../../../09-Research-Governance/Decision-Research.md). Compare the evidence layers and bank examples, check conflicts and run the decision check. Keep incomplete research with the researcher.
 
 Report the evidence checked and any limits. For edits follow the vault checks and handoff rules.
+
+For legal questions follow [legal scope](../../../09-Research-Governance/Legal-Scope.md). Run `python3 -B scripts/research.py --legal GAP` with the actual ID. Check shared and local primary texts per issue, effective dates, conflicting readings, access alternatives and contractual fit. Challenge omissions independently. Keep qualified interpretation open.

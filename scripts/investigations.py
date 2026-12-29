@@ -49,7 +49,7 @@ class Investigations:
 
     def tasks(self, gap):
         b = self.blockers
-        tasks = []
+        tasks = b.legal.tasks(gap)
         review = b.reviews.get(gap)
         if review and review[2] == "objected":
             tasks.append(f"address independent objection and obtain recheck — {review[4]}")

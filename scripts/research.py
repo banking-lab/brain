@@ -10,18 +10,18 @@ import sys
 if __package__:
     from .blockers import Blockers, COMMANDS
     from .decision_research import DecisionResearch
-    from .review import QUESTIONS, case_rows, cues, draft_questions, incomplete
+    from .review import CONTROLS, QUESTIONS, case_rows, cues, draft_questions, incomplete
 else:
     from blockers import Blockers, COMMANDS
     from decision_research import DecisionResearch
-    from review import QUESTIONS, case_rows, cues, draft_questions, incomplete
+    from review import CONTROLS, QUESTIONS, case_rows, cues, draft_questions, incomplete
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
-SKILLS = "research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+SKILLS = "research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
 
 
 def items(cell):
@@ -56,6 +56,7 @@ class Audit:
         self.defs = {}
         self.drafts = {}
         self.missing = {}
+        self.controls = defaultdict(lambda: defaultdict(list))
         self.prose = defaultdict(list)
         self.urls = defaultdict(set)
         self.dependencies = {}
@@ -209,6 +210,8 @@ class Audit:
                         if not cited or not cited <= self.evidence[rid]:
                             self.errors.append(f"{name}:{n} {rid} authority needs mapped source IDs")
                     covered[rid].update(checks)
+                    for check in checks & CONTROLS.keys():
+                        self.controls[rid][check].append(f"{rid} {name}:{n}")
 
         for rid in sorted(self.drafts.keys() & self.matrix.keys()):
             _, text = self.drafts[rid]
@@ -285,6 +288,11 @@ class Audit:
                     parts.extend([note, self.notes[note]])
         return sha256("\n".join(parts).encode()).hexdigest()
 
+    def control_cases(self, rid):
+        scope = sorted(closure([rid], self.dependencies))
+        return {check: [case for key in scope for case in self.controls[key].get(check, [])]
+                for check in CONTROLS}
+
     def readiness(self, rid):
         revision = self.revision(rid)
         reasons = [f"{r} {why}" for r in sorted(closure([rid], self.dependencies))
@@ -296,6 +304,9 @@ class Audit:
                 reasons.append(f"{gap} research incomplete — run --decision {gap}")
             elif route == "requirement":
                 reasons.append(f"{gap} apply external requirement without escalation")
+        for check, cases in self.control_cases(rid).items():
+            if not cases:
+                reasons.append(f"missing operational case [{check}] in scope")
         # Attestations refer to the whole dependency set, never to an entire module by name.
         for label in ("Independent review passed", "Owner approved"):
             record = f"- {label} {rid} {revision}"
@@ -315,6 +326,8 @@ def main(argv=None):
     mode.add_argument("--decision", metavar="GAP",
                       help="check research before recommending a policy or escalating an open question")
     mode.add_argument("--impact", metavar="ID")
+    mode.add_argument("--controls", metavar="RULE",
+                      help="locate operational cases within one rule and its prerequisites")
     mode.add_argument("--ready", metavar="RULE")
     mode.add_argument("--review", nargs="?", const="*", metavar="RULE",
                       help="review all drafts or one rule and its prerequisites before approval")
@@ -343,6 +356,14 @@ def main(argv=None):
         if args.decision not in audit.gaps:
             parser.error("unknown open gap")
         return 0 if audit.decisions.report(args.decision) else 2
+    if args.controls is not None:
+        if args.controls not in audit.defs:
+            parser.error("unknown rule")
+        cases = audit.control_cases(args.controls)
+        for check, locations in cases.items():
+            print(check, ", ".join(locations) if locations else "MISSING — " + CONTROLS[check])
+        print("Scoped examples only. Inspect coverage and evidence independently.")
+        return 0 if all(cases.values()) else 2
     if args.review is not None:
         if args.review == "*":
             scope = set(audit.defs)

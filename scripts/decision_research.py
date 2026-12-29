@@ -2,6 +2,7 @@
 from collections import defaultdict
 from datetime import date, timedelta
 from hashlib import sha256
+import json
 import re
 
 LAYERS = ("law", "guidance", "scheme", "operator", "standard", "bank")
@@ -65,6 +66,9 @@ class DecisionResearch:
     def revision(self, gap):
         # Include the actual question, affected drafts, citations and dated search results.
         parts = [gap, *self.audit.gaps[gap]]
+        legal = self.audit.blockers.legal.snapshot(gap)
+        if legal:
+            parts.append(json.dumps(legal, sort_keys=True))
         targets = self.audit.gaps[gap][0].split()
         for rid in sorted(self.audit.defs if "*" in targets else targets):
             parts.append(self.audit.revision(rid))
@@ -79,6 +83,7 @@ class DecisionResearch:
 
     def check(self, gap):
         route, flags = self.document_check(gap)
+        flags.extend(self.audit.blockers.legal.tasks(gap, deciding=True))
         if route == "choice":
             plan = self.audit.blockers.register.get(gap)
             if not plan or plan[0] != "policy" or plan[3] != "explicit":

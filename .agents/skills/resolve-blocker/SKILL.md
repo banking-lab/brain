@@ -20,3 +20,7 @@ Inspect the classification, evidence, alternative predictions, study limitations
 Run `python3 -B scripts/research.py --questions GAP`. Separate supported outcomes, conditional predictions, open investigations and precise questions for qualified review. Assign each implementation lead to an external study. For silent questions account for all relevant evidence and compare every hypothesis under each common case. Address objections before reporting that work is exhausted.
 
 Run `python3 -B scripts/research.py --resolve GAP` with the real gap ID or follow the manual checks in the workflow. Report evidence, limits and the next warranted step. For edits update the handoff and run the vault checks.
+
+For legal questions follow [legal scope](../../../09-Research-Governance/Legal-Scope.md). Run `python3 -B scripts/research.py --legal GAP` with the actual ID. Check shared and local primary texts per issue, effective dates, conflicting readings, access alternatives and contractual fit. Challenge omissions independently. Keep qualified interpretation open.
+
+After changing the harness, resume the original question in the same task. Use Q targets in Resolution-Attempts for investigate and qualified questions. Pursue viable alternatives before recording an external dependency, update drafts and cases, then rerun --work. A PR or passing regression alone cannot end the investigation.

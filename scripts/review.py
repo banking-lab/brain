@@ -15,6 +15,15 @@ QUESTIONS = {
     "recovery": "Reverse result and posting order. Replay after restart. Who can collect, and what prevents double booking?",
     "consent": "Change the payee, limit or route between verification, authorization, receipt and dispatch. When must consent be renewed?",
 }
+CONTROLS = {
+    "logging": "Which events and fields must be captured? How are lost events detected?",
+    "monitoring": "Who detects stalled work and failed monitoring? What triggers an alert?",
+    "tracing": "Can one request be followed across retries, queues, banks and restarts?",
+    "audit": "Who decided what and why? Can a reviewer detect alteration and replay the decision?",
+    "privacy": "Which data and readers are allowed? How are access and expiry enforced?",
+    "proof": QUESTIONS["proof"],
+}
+QUESTIONS.update(CONTROLS)
 CUES = {
     "comparison": r"recalls?|recredit\w*|reimburs\w*|refund\w*|reversals?|compensat\w*|chargebacks?|clawbacks?|restore|returns? of funds|pacs\.004",
     "sequence": r"queue[ds]?|overdue|recredit\w*|reject(?:s|ed|ion)? before settlement|before dispatch|after settlement",
@@ -55,7 +64,7 @@ def incomplete(cells):
 
 def draft_questions(path):
     """Read one note before IDs, sources or even the vault indexes exist."""
-    pending = {"outcome", "authority", "comparison"}
+    pending = {"outcome", "authority", "comparison", *CONTROLS}
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.startswith(("#", "Draft for owner review")):
             continue

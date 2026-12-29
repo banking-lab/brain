@@ -12,6 +12,7 @@ if __package__:
     from .configuration import Configuration
     from .discovery import Discovery
     from .investigations import Investigations
+    from .legal import LegalReview
 else:
     from decision_research import blank
     from expansion import Expansion
@@ -19,8 +20,10 @@ else:
     from configuration import Configuration
     from discovery import Discovery
     from investigations import Investigations
+    from legal import LegalReview
 
 COMMANDS = {
+    "legal": "review national and shared authority by legal issue",
     "simulation": "assess isolation of unanswered questions for fictional comparisons",
     "expand": "check geographic coverage, new mechanisms and stopping evidence",
     "configuration": "check decision rights and bank comparisons by setting",
@@ -100,6 +103,7 @@ class Blockers:
                         audit.errors.append(f"{key} unknown implementation method")
 
         self.investigations = Investigations(self)
+        self.legal = LegalReview(self)
         self.discovery = Discovery(self)
         self.configuration = Configuration(audit)
         self.expansion = Expansion(self)
@@ -109,7 +113,10 @@ class Blockers:
             gap, target, when, status, result, fallback, refs, reopen, revision = row
             plan = self.plans[gap].get(target)
             study = self.implementations[gap].get(target)
+            question = self.investigations.questions[gap].get(target)
             valid = {"available", "failed"}
+            if question:
+                valid.add("limited")
             if study and study.method != "simulation":
                 valid.add("limited")
             if plan and plan.state == "planned":
@@ -117,9 +124,9 @@ class Blockers:
             if plan and plan.state == "inconclusive":
                 valid.add("limited")
             evidence = set(refs.split())
-            source = study or (plan and self.implementations[gap].get(plan.study))
+            source = question or study or (plan and self.implementations[gap].get(plan.study))
             if (not re.fullmatch(r"A[0-9]{3,}", key) or any(map(blank, row))
-                    or not (study or plan) or status not in valid or not self.valid_date(when)
+                    or status not in valid or not self.valid_date(when)
                     or not re.fullmatch("[a-f0-9]{64}", revision)
                     or not evidence <= audit.decisions.records[gap].keys()
                     or not source or not evidence.intersection(source.evidence.split())
@@ -196,7 +203,8 @@ class Blockers:
         return sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
     def work(self, gap):
-        tasks = self.documentary(gap) + self.investigations.tasks(gap) + self.configuration.tasks(gap)
+        tasks = list(dict.fromkeys(self.documentary(gap) + self.investigations.tasks(gap)))
+        tasks.extend(self.configuration.tasks(gap))
         tasks.extend(self.simulation.tasks(gap))
         waits = []
         if gap not in self.register:
@@ -209,26 +217,35 @@ class Blockers:
             tasks.extend(self.comparison(gap))
         # A conclusive empirical record needs no speculative search for more targets.
         empirical = kind in {"behavior", "convention"}
+        questions = {key for key, q in self.investigations.questions[gap].items()
+                     if q.state in {"investigate", "qualified"}}
         if empirical and self.options[gap] and not self.empirical_flags(gap, kind):
-            return tasks, waits
+            return self.check_attempts(gap, questions, tasks, waits)
         studies = self.implementations[gap]
         plans = self.plans[gap]
         if state == "silent" or empirical:
             for method in ("sandbox", "open-source", "integration-test"):
                 if not any(s.method == method for s in studies.values()):
                     tasks.append(f"investigate {method} capability or record a bounded negative search")
-        elif not studies and not plans:
-            return tasks, waits
-        revision = self.work_revision(gap)
         targets = {key for key, study in studies.items() if study.method != "simulation"}
         targets -= {p.study for p in plans.values() if p.state == "observed"}
         targets.update(key for key, plan in plans.items()
                        if plan.state == "inconclusive" or
                        (plan.state == "planned" and (state != "explicit" or empirical)))
+        return self.check_attempts(gap, targets | questions, tasks, waits)
+
+    def check_attempts(self, gap, targets, tasks, waits):
+        revision = self.work_revision(gap)
         for key in sorted(targets):
             attempt = self.attempts[gap].get(key)
             if not attempt:
-                action = "check capability and alternatives" if key in studies else "check run prerequisites and alternatives"
+                question = self.investigations.questions[gap].get(key)
+                if question:
+                    action = f"pursue and record primary and alternative routes — {question.next_step}"
+                elif key in self.implementations[gap]:
+                    action = "check capability and alternatives"
+                else:
+                    action = "check run prerequisites and alternatives"
                 tasks.append(f"{key} {action}")
                 continue
             when, status, result, fallback, refs, reopen, digest = attempt
@@ -258,6 +275,7 @@ class Blockers:
             flags.append("split binding and discretionary questions")
         if state == "silent" and any(r[2] == "discretion" for r in records):
             flags.append("reconcile decisive evidence with the silence classification")
+        flags.extend(self.legal.tasks(gap))
         flags.extend(self.expansion.tasks(gap))
         return flags
 
@@ -364,6 +382,12 @@ class Blockers:
             for flag in flags:
                 print(" -", flag)
             return not flags
+        if command == "legal":
+            self.legal.report(gap)
+            flags = self.legal.tasks(gap, deciding=True)
+            for flag in flags:
+                print(" -", flag)
+            return gap in self.legal.scope and not flags
         if command == "questions":
             self.investigations.report(gap)
             flags = self.investigations.tasks(gap)
@@ -375,7 +399,7 @@ class Blockers:
             self.simulation.summary(gap)
             for key, q in self.investigations.questions[gap].items():
                 if q.state == "qualified":
-                    print("Qualified review:", key, q.question, q.next_step)
+                    print("Interpretation reserved:", key, q.question, q.next_step)
             tasks, waits = self.work(gap)
             print("Work revision:", self.work_revision(gap))
             for wait in waits:
