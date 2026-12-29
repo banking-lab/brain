@@ -42,3 +42,14 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M036 | G014 | K012 | E126 | FR web help | same | different | silent | Display alone cannot prove acceptance |
 | M037 | G014 | K012 | E129 | BE edition index | unclear | different | silent | Edition index only |
 | M038 | G014 | K012 | E131 | FR consumer terms | same | different | silent | Express later recovery wording. No instruction on missing proof at B |
+| M039 | G003 | K015 | E147 | BOA enterprise | same | unclear | silent | SWIFT directions without a decision on blocked receipt |
+| M040 | G003 | K015 | E148 | Attijariwafa enterprise | different | unclear | silent | Trade finance without a decision on blocked receipt |
+| M041 | G003 | K015 | E149 | BMCI tariff | same | unclear | silent | Direction pricing without a decision on blocked receipt |
+| M042 | G003 | K015 | E150 | Crelan terms | different | unclear | silent | Correspondent advice without a decision on blocked receipt |
+| M043 | G003 | K015 | E151 | SG retail | different | unclear | silent | Branch receipt without a decision on blocked receipt |
+| M045 | G004 | K016 | E183 | BOA enterprise | same | unclear | silent | SWIFT directions without a decision on MA loss allocation |
+| M047 | G004 | K016 | E185 | BMCI tariff | same | unclear | silent | Direction pricing without a decision on MA loss allocation |
+| M048 | G004 | K016 | E186 | Crelan terms | different | unclear | silent | Correspondent advice without a decision on MA loss allocation |
+| M049 | G004 | K016 | E187 | SG retail | different | unclear | silent | Branch receipt without a decision on MA loss allocation |
+| M050 | G004 | K016 | E200 | HSBC UK online | different | unclear | silent | Then-current rate without a decision on MA loss allocation |
+| M051 | G004 | K016 | E201 | Lloyds UK Mayfair | different | unclear | silent | Standard rate without a decision on MA loss allocation |

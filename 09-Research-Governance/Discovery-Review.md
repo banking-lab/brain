@@ -30,3 +30,25 @@ The internal passage is a search anchor. E IDs identify external constraints or 
 | D024 | G014 | reframe | time | Ordinary-Transfers | A late report | E069 | Report delayed but credit timely? | Test actual bank credit independently of receipt | assessed |
 | D026 | G014 | reframe | notice | Ordinary-Transfers | earliest known customer awareness | E065 E105 E107 E114 | Does the bank’s own alarm prove a claim or allow it to wait for one? | Vary notification and trace request separately at identical execution facts | assessed |
 | D025 | G014 | reframe | prior credit | Ordinary-Transfers | Reuse any existing credit | E065 | What if restored before rejection? | Reconcile exposure without duplicate value | assessed |
+| D027 | G003 | internal | balance | Customer-Accounts | Available falls | E145 | Does a hold transfer value? | No booked change | assessed |
+| D028 | G003 | mechanism | reservation | Moroccan-Exchange-Controls | allocated on reservation | E134 | Does a refund restore capacity? | Preserve claim identity separately | assessed |
+| D029 | G003 | mechanism | identity | Corridor-Cases | replay after credit | E145 | Does repeated advice mean new value? | Compare original journal before acting on duplicate | assessed |
+| D030 | G003 | mechanism | sequencing | Moroccan-Exchange-Controls | serialize by durable | E134 | Concurrent returns or payments? | Allocate against one underlying right | assessed |
+| D031 | G003 | mechanism | limits | Corridor-Cases | General advance ceiling | E134 | Can splitting change entitlement? | Aggregate on underlying import | assessed |
+| D032 | G003 | mechanism | investigation | Payment-Recovery | Query FR | E145 | Is a reply proof of payment? | Require separate account evidence | assessed |
+| D033 | G003 | mechanism | settlement | Corridor-Cases | Direct BE to MA settlement | E146 | Can rejection undo booking? | Require linked movement after settlement | assessed |
+| D034 | G003 | mechanism | reconciliation | Correspondent-Operations | credit EUR suspense | E146 | Does receipt close the case? | Reconcile access and charges separately | assessed |
+| D035 | G003 | mechanism | authority | Moroccan-Exchange-Controls | independent authority | E135 | Does cancellation permit collection? | Preserve separate decision | assessed |
+| D036 | G003 | reframe | timing | Corridor-Cases | Friday FR credit | E134 | Shift advice without changing Friday receipt | Access and investigation clocks can diverge | assessed |
+| D037 | G003 | reframe | pricing | Corridor-Cases | MAD 10 difference | E158 | Change only the FX price on return | Matched principal still leaves a difference | assessed |
+| D040 | G004 | internal | balance | Customer-Accounts | Available falls | E181 | Does a hold transfer value? | No booked change | assessed |
+| D041 | G004 | mechanism | reservation | Moroccan-Exchange-Controls | allocated on reservation | E170 | Does a refund restore capacity? | Preserve claim identity separately | assessed |
+| D042 | G004 | mechanism | identity | Corridor-Cases | replay after credit | E181 | Does repeated advice mean new value? | Compare original journal before acting on duplicate | assessed |
+| D043 | G004 | mechanism | sequencing | Moroccan-Exchange-Controls | serialize by durable | E170 | Concurrent returns or payments? | Allocate against one underlying right | assessed |
+| D044 | G004 | mechanism | limits | Corridor-Cases | General advance ceiling | E170 | Can splitting change entitlement? | Aggregate on underlying import | assessed |
+| D045 | G004 | mechanism | investigation | Payment-Recovery | Query FR | E181 | Is a reply proof of payment? | Require separate account evidence | assessed |
+| D046 | G004 | mechanism | settlement | Corridor-Cases | Direct BE to MA settlement | E182 | Can rejection undo booking? | Require linked movement after settlement | assessed |
+| D047 | G004 | mechanism | reconciliation | Correspondent-Operations | credit EUR suspense | E182 | Does receipt close the case? | Reconcile access and charges separately | assessed |
+| D048 | G004 | mechanism | authority | Moroccan-Exchange-Controls | independent authority | E171 | Does cancellation permit collection? | Preserve separate decision | assessed |
+| D049 | G004 | reframe | timing | Corridor-Cases | Friday FR credit | E170 | Shift advice without changing Friday receipt | Access and investigation clocks can diverge | assessed |
+| D050 | G004 | reframe | pricing | Corridor-Cases | MAD 10 difference | E194 | Change only the FX price on return | Matched principal still leaves a difference | assessed |

@@ -100,7 +100,7 @@ class Audit:
                         self.errors.append(f"{name}:{n} incomplete rule {rid}")
                     self.defs[rid] = name
                     self.drafts[rid] = (n, " ".join(cells[1:]))
-            for ref in re.findall(r"\b" + RULE + r"\b", body):
+            for ref in re.findall(r"\b" + RULE + r"\b", URL.sub("]", body)):
                 if ref not in non_rules.get(name, set()):
                     references[ref].add(name)
         for ref in sorted(references.keys() - self.defs.keys()):
@@ -224,7 +224,7 @@ class Audit:
             self.missing[rid] = required - covered[rid]
             for check in self.missing[rid]:
                 self.blocks[rid].add(f"missing review case [{check}]")
-            refs = set(re.findall(r"\b" + RULE + r"\b", text)) & self.defs.keys()
+            refs = set(re.findall(r"\b" + RULE + r"\b", URL.sub("]", text))) & self.defs.keys()
             for ref in refs - closure([rid], self.dependencies):
                 self.blocks[rid].add(f"check undeclared rule reference {ref}")
 

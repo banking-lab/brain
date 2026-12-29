@@ -19,7 +19,7 @@ Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.
 | authority | For each action find the applicable clause, exceptions and effective dates. Remove an optional step and check whether the duty still holds. Split local policy from the external duty. |
 | deadline | Name the receiving actor and clock. Try one unit before, at and after the boundary, known impossibility before expiry and restart. |
 | proof | Separate acceptance, settlement and actual availability. Identify which actor can attest to each. Try contradictory results in both orders. |
-| capacity | Trace another order during uncertainty, after each result and over rollover. Include concurrency and unrelated holds. |
+| capacity | Trace another order during uncertainty, after each result and over rollover. Include concurrency and unrelated holds. At booking distinguish fresh capacity from this order’s own reservation. With exactly the principal available before reservation, book once and replay after available funds reach zero. Lookup must precede any new funding test. |
 | inquiry | Trace the original path, non-delivery, cached response, forwarding, silence and retries. Check which actions cannot wait. |
 | recovery | Reverse the order of result and posting. Replay after restart. Distinguish correction of error, existence of a claim and authority for the collection method. Replay after spending and check for duplicate effects. |
 | consent | Change terms, payee, limits and route between verification, authorization, receipt and dispatch. Identify when consent must be renewed. |
@@ -50,3 +50,7 @@ For the compensation cues in scripts/review.py use a separate **comparison** pub
 ## Operational evidence
 
 Run `python3 -B scripts/research.py --controls SCT-20` with the actual target. Use [[Operational-Evidence]] as a proposed reusable model. The command locates structured public cases tagged logging, monitoring, tracing, audit, privacy and proof within that target and its prerequisites. The readiness report flags missing categories. Without Python follow each dependency and check the six columns manually. Review individual hops and trust boundaries even if every tag appears. One tagged example cannot demonstrate coverage of the whole flow or actual operation. Check failure detection, access and retention, independent reconstruction, availability and recovery objectives, expected volumes and performance constraints. Keep unestablished service levels open. No operational implementation belongs in this vault.
+
+## Cross-border controls before narrowing the example
+
+For each endpoint and intermediary draw the customer mandate and the accounts that actually move. Test local payment to a foreign-status holder, currency held elsewhere, a documentary exception, changed status between consent and dispatch and earlier rights under an older edition. Separate the amount of the debt, amount permitted, amount sent and amount made available. Repeat with missing data before and after booking. Record what starts each clock, which restrictions override movement and which duties survive. Check both directions independently. In [[Legal-Scope]] apply shared layers only to the actors they govern. Keep citations visible in the inventory even when their URL contains a string shaped like a rule ID.

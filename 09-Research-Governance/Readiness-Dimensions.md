@@ -19,6 +19,18 @@ The final release check remains [[Definition-Of-Ready]]. The --status exit code 
 | G014/SCT-02 | Q013 | input | After cutoff with €50 held | Supply an effective, ineffective or unresolved withdrawal before dispatch | Effective releases once. Ineffective keeps the schedule. Unresolved prevents dispatch and escalates with the original clock | Treat a queue timestamp as legal authority or retain a hold indefinitely by default | Request time, agreement or decision provenance missing |
 | G014/SCT-07 | Q013 | input | At B compare internal alarm | Keep actual credit fixed. Vary evidence arrival, notice and trace request independently. Supply a due assessment or an unresolved assessment | Open one overdue case on missing proof. Act on an established duty immediately. Escalate uncertainty now and trace on request | Invent a grace period, wait for a Reject when liable or infer an entitlement from a timer | Cannot reconstruct information available at expiry |
 | G014/SCT-18 | Q013 Q014 | input | Lawful restoration to €200 | Supply documented prior restoration, then spending, late proof and a linked Return | After €180 spent, €20 remains available. €50 exposure clears once on the Return | Collect automatically or credit a second time | Missing original, assessment or remedy lineage |
+| G003/R3 | Q016 | fixed | MA pays FR | Replace serial order with direct customer leg | FR credits customer once | Touch BE | No mandate |
+| G003/R4 | Q015 | fixed | BE pays MA | Delay second message | Keep FR deposit proof separate | Direct BE to MA settlement | No FR journal |
+| G003/R5 | Q016 | fixed | MA local MAD | Change residence alone | Refer exchange activity | Infer domestic permission | No classification |
+| G003/MAD-02 | Q016 | input | MA pays FR | Vary net authority | Apply exact eligible amount only | Pay gross without basis | No decision record |
+| G003/MAD-04 | Q015 | input | BE pays MA | Supply export evidence | Separate collection and credit | Erase overdue clock | No performance date |
+| G003/MAD-06 | Q015 | input | Unlinked | Supply linked history | Reassess each bank | Use threshold to waive all checks | No group evidence |
+| G003/MAD-07 | Q016 | input | Effective MA withdrawal | Vary timely withdrawal before debit | Single reservation with separate exposure | Repeat hold | No ordered intake |
+| G003/MAD-08 | Q015 | input | Friday FR credit | Supply access decision | Record delay even after cure | Treat inquiry as extension | No reliable receipt |
+| G003/MAD-09 | Q017 | input | Cancel €40 | Supply partial remedy | Recover once and reconcile prior redress | Infer debit right | No cancellation record |
+| G004/COR-05 | Q018 | fixed | Friday FR credit | Delay advice | Preserve proven funded item | Trade on silence | No statement |
+| G004/COR-06 | Q018 | fixed | MA pays BE | Vary return after application | Keep original and separate recovery | Repeat recipient credit | No application proof |
+| G004/FX-05 | Q018 | input | Applied inbound | Supply recovered amount and ticket | Record unallocated difference | Choose price or loss owner | No actual price |
 
 ## Isolation limits
 

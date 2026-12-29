@@ -10,7 +10,7 @@ QUESTIONS = {
     "authority": "Which clause requires each action? Separate optional choices and show what happens without them.",
     "deadline": "Whose clock and receipt govern? Compare one unit before, at and after, early impossibility and restart.",
     "proof": "Which issuer and event prove each state? Separate acceptance, settlement and availability. Try conflicting evidence.",
-    "capacity": "Can a second order proceed while unresolved, after either result and across rollover? Check concurrent reservations.",
+    "capacity": "Is this a fresh debit or consumption of this order’s own hold? Replay at zero available. Can a second order proceed while unresolved, after either result and across rollover? Check concurrent reservations.",
     "inquiry": "Trace non-delivery, a cached answer, forwarding and silence. Can a query delay restoration or duplicate dispatch?",
     "recovery": "Reverse result and posting order. Replay after restart. What proves an error, a debt and the right to collect by this method? What prevents double booking?",
     "consent": "Change the payee, limit or route between verification, authorization, receipt and dispatch. When must consent be renewed? Vary the channel, accepted terms and communicated revocation window.",
@@ -69,6 +69,10 @@ def draft_questions(path):
         if line.startswith(("#", "Draft for owner review")):
             continue
         flags = cues(line)
+        # Capacity at reservation and at booking can refer to the same funds.
+        if re.search(r"\b(?:available (?:[A-Z]{3} |customer )?(?:below|balance|funds|amount)|"
+                     r"(?:existing|outstanding|matching|intact) hold)\b", line, re.I):
+            flags.add("capacity")
         if flags:
             print(f"{path.name}:{n} [{', '.join(sorted(flags))}] {line[:90]}")
             pending.update(flags)

@@ -25,3 +25,28 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E127 | G014 | BE | official | historical | 2022 enactment | Moniteur 2022032058 | OpenJustice reproduction agrees. Check amendments and specific account treatment |
 | E128 | G014 | FR | reproduction | historical | 2018 translation | Ministry PDF | JORFTEXT000032004939 and article pages blocked. Translation cannot confirm December law |
 | E133 | G014 | FR | official | applicable | 2026-12-29 | DILA LEGI Civil Code article histories, updates and deletion lists | - |
+| E134 | G003 | MA | official | applicable | 2026-12-29 | S066 1–14,19–22,69–85,95–99,227–229 | - |
+| E135 | G003 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
+| E136 | G003 | MA | official | unconfirmed | 2021 consolidation | S253 8–10,16–17 | CNASNU guides address freezing only |
+| E137 | G003 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
+| E138 | G003 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked, subsequent chain incomplete |
+| E139 | G003 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
+| E140 | G003 | EU | official | applicable | 2026-12-29 | S270 4–13,23 | - |
+| E141 | G003 | MA | official | applicable | 2026-12-29 | S238 1,2,4,8 | - |
+| E157 | G003 | MA | official | unconfirmed | 2009 law | S254 23,43–44 | CNDP current formalities do not certify amendments |
+| E158 | G003 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
+| E159 | G003 | MA | reproduction | unconfirmed | APSF copy | S251 16/W/2026-arts1–3 | CMMB compilation predates amendment |
+| E160 | G003 | MA | reproduction | unconfirmed | CMMB through 2023 | S258 5/W/2017-arts27–29,43,45–47 | APSF amendment does not consolidate other provisions |
+| E161 | G003 | MA | official | applicable | 2026-12-29 | S245 CGI-art15 | - |
+| E162 | G003 | FR | official | unconfirmed | French treaty publication | S246 treaty-art16 | CGI cannot establish treaty entitlement |
+| E163 | G003 | EU | official | applicable | 2026-12-29 | S272 13,19,24,33,35,39 | - |
+| E170 | G004 | MA | official | applicable | 2026-12-29 | S066 1–14,19–22,69–85,95–99,227–229 | - |
+| E171 | G004 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
+| E173 | G004 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
+| E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked, subsequent chain incomplete |
+| E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
+| E194 | G004 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
+| E164 | G003 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
+| E202 | G004 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
+| E165 | G003 | EU | official | applicable | 2026-12-29 | GDPR Chapter V | - |
+| E166 | G003 | BE | official | unconfirmed | Bilateral BE and MA, entry 30 April 2009 | UNTS 2588 Art 12 | OECD status and national ministry searches do not confirm all later treaty changes |

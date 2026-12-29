@@ -47,3 +47,5 @@ For immediate single euro orders, S061, EPC121-16 2025 v1.0 §2.1.1, identifies 
 
 For shared contract boundaries, checked 2026-12-28, S060 EPC132-08 and S062 EPC115-06, 2025 v1.0 §2.1.1, cover ordinary pain.001 and pacs.008 respectively. S062 §§2.3.1 and 2.7.1 distinguish rejection and recall follow-up. The S065 exception list in “What is required for November 2026?” includes admi.024, camt.025, camt.052, camt.053, camt.054 and camt.060. S030, the Swift UETR explainer’s intermediary instructions, calls for passing on the existing reference. Neither Swift provision governs an R2 order. These are profile boundaries for the shared simulation contract, not a full validation of other products.
 For ordinary SCT see PRF-02 in [[Message-Contracts]] and S067 pp. 6–7 in [[Ordinary-Evidence]]. A local queue lookup is separate from an interbank claim or a reminder.
+
+S064 checked 29 December 2026 lists camt.053.001.14 as BankToCustomerStatementV14. This catalogue entry establishes neither the fields required by MSG-08 nor the agreed wire edition.

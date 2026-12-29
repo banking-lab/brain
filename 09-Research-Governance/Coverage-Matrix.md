@@ -21,12 +21,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CLR-04 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
 | CLR-05 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
 | CLR-06 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
-| COR-01 | [[Correspondent-Operations]] | policy | S026 S027 S030 | CFG-03 | - |
-| COR-02 | [[Correspondent-Operations]] | policy | S026 S027 S030 | CFG-03 | [[Business-Specifications]] |
-| COR-03 | [[Correspondent-Operations]] | policy | S026 S027 S030 | COR-01 COR-02 | [[Business-Specifications]] |
-| COR-04 | [[Correspondent-Operations]] | policy | S026 S027 S030 | CFG-03 | - |
-| COR-05 | [[Correspondent-Operations]] | policy | S026 S027 S030 | COR-03 | [[Business-Specifications]] |
-| COR-06 | [[Correspondent-Operations]] | policy | S026 S027 S030 | COR-05 FX-05 | - |
+| COR-01 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | MAD-07 CFG-03 | [[Corridor-Cases]] |
+| COR-02 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | CFG-03 | [[Corridor-Cases]] |
+| COR-03 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-01 COR-02 | [[Corridor-Cases]] |
+| COR-04 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 | [[Corridor-Cases]] |
+| COR-05 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 MSG-08 | [[Corridor-Cases]] |
+| COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 | [[Corridor-Cases]] |
 | ACC-01 | [[Customer-Accounts]] | policy | S077 S078 S079 S084 | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
@@ -34,11 +34,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-05 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-06 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-07 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
-| FX-01 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
-| FX-02 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
-| FX-03 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
-| FX-04 | [[Foreign-Exchange]] | policy | - | ACC-02 | - |
-| FX-05 | [[Foreign-Exchange]] | policy | - | FX-03 | [[Business-Specifications]] |
+| FX-01 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
+| FX-02 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
+| FX-03 | [[Foreign-Exchange]] | policy | - | FX-01 FX-02 | [[Corridor-Cases]] |
+| FX-04 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
+| FX-05 | [[Foreign-Exchange]] | policy | - | FX-03 COR-03 MSG-08 | [[Corridor-Cases]] |
 | ENT-01 | [[Payment-Rules]] | policy | S068 | R2 ENT-02 ENT-06 | [[Delayed-Confirmation]] |
 | ENT-02 | [[Payment-Rules]] | external | S068 | - | [[Delayed-Confirmation]] |
 | ENT-03 | [[Payment-Rules]] | external | S051 S069 | - | [[Delayed-Confirmation]] |
@@ -89,12 +89,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | MSG-05 | [[Message-Contracts]] | policy | S062 S063 S068 | - | [[Delayed-Confirmation]] |
 | MSG-06 | [[Message-Contracts]] | policy | S067 | MSG-01 PRF-02 | [[Ordinary-Cases]] |
 | MSG-07 | [[Message-Contracts]] | policy | S067 S068 | MSG-01 PRF-02 | [[Ordinary-Cases]] |
-| MSG-08 | [[Message-Contracts]] | mixed | S064 | - | - |
-| MAD-01 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
-| MAD-02 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | [[Business-Specifications]] |
-| MAD-03 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
-| MAD-04 | [[Moroccan-Exchange-Controls]] | policy | - | CFG-01 | [[Business-Specifications]] |
-| MAD-05 | [[Moroccan-Exchange-Controls]] | mixed | S034 S035 S066 | CFG-01 | - |
+| MSG-08 | [[Message-Contracts]] | policy | S064 | OPS-09 | [[Corridor-Cases]] |
+| MAD-01 | [[Moroccan-Exchange-Controls]] | policy | S066 S252 S253 | CFG-01 ACC-01 MAD-11 OPS-09 | [[Corridor-Cases]] |
+| MAD-02 | [[Moroccan-Exchange-Controls]] | policy | S035 S066 S238 S245 S246 S278 S279 | CFG-01 MAD-11 MAD-12 OPS-09 | [[Corridor-Cases]] |
+| MAD-03 | [[Moroccan-Exchange-Controls]] | policy | S066 S035 S238 | CFG-01 MAD-12 OPS-09 | [[Corridor-Cases]] |
+| MAD-04 | [[Moroccan-Exchange-Controls]] | policy | S066 | CFG-01 ACC-07 MAD-11 MAD-13 OPS-09 | [[Corridor-Cases]] |
+| MAD-05 | [[Moroccan-Exchange-Controls]] | policy | S066 S235 S236 S237 | CFG-01 MAD-11 OPS-09 | [[Corridor-Cases]] |
 | SCT-01 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-02 | [[Ordinary-Transfers]] | policy | S077 S172 S173 S194 S197 S225 S226 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 MSG-03 PRF-02 CLR-01 CLR-02 | [[Ordinary-Cases]] |
@@ -104,7 +104,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] |
 | REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 OPS-09 | [[Delayed-Confirmation]] |
-| REC-03 | [[Payment-Recovery]] | policy | - | COR-05 | - |
+| REC-03 | [[Payment-Recovery]] | policy | - | COR-05 | [[Corridor-Cases]] |
 | REC-04 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-05 | [[Payment-Recovery]] | policy | S051 S160 | MSG-01 | [[Delayed-Confirmation]] |
 | REC-06 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
@@ -112,9 +112,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | REC-08 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | R1 | [[Payment-Rules]] | policy | S037 S038 | CFG-02 CFG-03 ENT-09 | [[Ordinary-Cases]] |
 | R2 | [[Payment-Rules]] | policy | S037 S039 S041 | CFG-02 CFG-03 | [[Delayed-Confirmation]] |
-| R3 | [[Payment-Rules]] | mixed | S027 | CFG-02 CFG-03 | [[Business-Specifications]] |
-| R4 | [[Payment-Rules]] | mixed | S027 | CFG-02 CFG-03 | [[Ledger-Trials]] |
-| R5 | [[Payment-Rules]] | policy | - | CFG-02 | [[Business-Specifications]] |
+| R3 | [[Payment-Rules]] | policy | S066 S030 S027 | CFG-02 CFG-03 MAD-01 MAD-02 MAD-03 MAD-04 MAD-05 MAD-06 | [[Corridor-Cases]] |
+| R4 | [[Payment-Rules]] | policy | S066 S030 S027 | CFG-02 CFG-03 MAD-01 MAD-02 MAD-03 MAD-04 MAD-05 MAD-06 | [[Corridor-Cases]] |
+| R5 | [[Payment-Rules]] | policy | S066 | CFG-02 MAD-01 MAD-05 | [[Corridor-Cases]] |
 | R6 | [[Payment-Rules]] | policy | - | CFG-02 | [[Business-Specifications]] |
 | VOP-01 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
 | VOP-02 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
@@ -166,3 +166,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EVAL-02 | [[Agent-Evaluation]] | policy | S217 S222 | EVAL-01 | [[Agent-Evaluation]] |
 | EVAL-03 | [[Agent-Evaluation]] | policy | S217 S218 S219 | EVAL-02 AGT-04 | [[Agent-Evaluation]] |
 | EVAL-04 | [[Agent-Evaluation]] | policy | S218 S220 S221 | EVAL-03 | [[Agent-Evaluation]] |
+| MAD-06 | [[Moroccan-Exchange-Controls]] | policy | S251 S252 S253 S254 S255 S256 S257 S258 S259 S270 S271 S272 S273 S274 S275 S277 | CFG-05 MSG-03 MAD-14 OPS-09 | [[Corridor-Cases]] |
+| MAD-07 | [[Moroccan-Exchange-Controls]] | policy | S250 S276 S077 S186 S204 | CFG-04 FX-03 FX-04 ACC-02 ACC-03 ACC-05 ACC-06 MSG-02 R3 R4 | [[Corridor-Cases]] |
+| MAD-08 | [[Moroccan-Exchange-Controls]] | policy | S066 S239 S240 S241 S077 S186 S204 | MAD-06 COR-05 MAD-13 | [[Corridor-Cases]] |
+| MAD-09 | [[Moroccan-Exchange-Controls]] | policy | S066 S179 S250 S276 S248 S249 | MAD-07 MAD-08 COR-06 REC-04 REC-05 REC-07 MAD-15 | [[Corridor-Cases]] |
+| MAD-10 | [[Moroccan-Exchange-Controls]] | policy | S066 S179 S239 S241 | MAD-09 OPS-09 COR-04 REC-01 REC-03 REC-06 REC-08 MSG-04 MSG-05 MSG-08 | [[Corridor-Cases]] |
+| MAD-11 | [[Moroccan-Exchange-Controls]] | external | S066 | - | [[Corridor-Cases]] |
+| MAD-12 | [[Moroccan-Exchange-Controls]] | external | S066 | - | [[Corridor-Cases]] |
+| MAD-13 | [[Moroccan-Exchange-Controls]] | external | S066 | - | [[Corridor-Cases]] |
+| MAD-14 | [[Moroccan-Exchange-Controls]] | external | S270 | - | [[Corridor-Cases]] |
+| MAD-15 | [[Moroccan-Exchange-Controls]] | external | S066 | - | [[Corridor-Cases]] |

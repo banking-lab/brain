@@ -6,5 +6,11 @@ Declare the territories whose law applies to the facts, the shared layers needed
 |---|---|---|---|---|
 | G014 | BE FR | EU | Q013/notice Q013/proof Q013/liability Q013/trigger Q013/timing Q013/value Q013/recovery Q013/withdrawal | 2026-12-29 |
 | G002 | BE FR | EU | Q006/usage Q006/refusal Q012/access | 2026-12-29 |
+| G003 | MA BE FR | EU@BE,FR | Q015/scope Q015/data Q015/access Q016/authority Q016/withdrawal Q017/reporting Q017/remedy | 2026-12-29 |
+| G004 | MA BE FR | EU@BE,FR | Q018/price Q018/collection | 2026-12-29 |
 
-See [[Legal-Authorities]], [[Legal-Findings]] and [[Ordinary-Liability]]. Both scenarios assume a local consumer and local payer bank in each country, euro area bank counterparties and a direct electronic order. No particular customer agreement established. For Q013 test withdrawal before dispatch separately from the booked debit. Test collection only after restoration. G002 concerns the instant product only.
+See [[Legal-Authorities]], [[Legal-Findings]] and [[Ordinary-Liability]]. G002 and G014 assume a local consumer and local payer bank in each country, euro area bank counterparties and a direct electronic order. No particular customer agreement established. For Q013 test withdrawal before dispatch separately from the booked debit. Test collection only after restoration. G002 concerns the instant product only.
+
+For mixed corridors, map each actor and leg before selecting shared law. A bare layer applies to every listed jurisdiction. Write EU@BE,FR in [[Legal-Scope]] to require EU authority for BE and FR only. Explain exclusions, extraterritorial effects and role changes manually. Vary the endpoint while holding the intermediary fixed. Recheck domestic account restrictions even when the message stays local.
+
+G003 and G004 concern the corporate fixture in [[Moroccan-Exchange-Controls]], new 2026 contracts without earlier rights, ordinary domestic establishments, electronic instructions and direct or serial EUR settlement. No consumer assumption, actual choice of law or agreed derogation. EU law is assessed on BE and FR legs, including transfers to MA. It can affect required downstream evidence without becoming the basis for MA domestic exchange permission. Check any independent EU establishment or processing nexus before extending this map.

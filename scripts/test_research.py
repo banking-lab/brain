@@ -4,7 +4,7 @@ from datetime import date
 from io import StringIO
 from unittest.mock import patch
 import research
-from review import cues
+from review import cues, draft_questions
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,6 +13,17 @@ from research import Audit, SKILLS, closure
 
 
 class DraftCueTests(unittest.TestCase):
+    def test_booking_capacity_prompt_without_a_named_limit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "Example.md"
+            for line in ("Available EUR below principal", "Check available funds", "Consume matching hold"):
+                path.write_text(line, encoding="utf-8")
+                output = StringIO()
+                with redirect_stdout(output):
+                    draft_questions(path)
+                self.assertIn("[capacity]", output.getvalue())
+                self.assertIn("Replay at zero available", output.getvalue())
+
     def test_authority_changes_and_collection(self):
         for word in ("revocation", "revoked", "irrevocability", "revoking"):
             self.assertIn("consent", cues(word))
@@ -310,6 +321,25 @@ class HarnessTests(unittest.TestCase):
             self.assertIn("Q001/timing/XX verify applicable official authority for EU", flags)
         self.gov("Legal-Scope", "# Empty")
         self.assertIn("declare legal jurisdictions and issues", self.audit().blockers.legal.tasks("G001"))
+
+    def test_url_path_is_not_a_rule_but_link_label_is(self):
+        self.write("01-Research/Study.md", "[ABC-22](https://example.org/TAR-04.pdf)")
+        errors = str(self.audit().errors)
+        self.assertIn("undefined ABC-22", errors)
+        self.assertNotIn("undefined TAR-04", errors)
+
+    def test_shared_layer_only_applies_to_named_territories(self):
+        self.work_fixture()
+        for target in ("XX", "YY", "XX,YY"):
+            self.gov("Legal-Scope", f"| G001 | XX YY | EU@{target} | Q001/timing | 2026-01-01 |")
+            legal = self.audit().blockers.legal
+            self.assertIn("EU", legal.areas("G001"))
+            self.assertEqual("Q001/timing/XX verify applicable official authority for EU"
+                             in legal.tasks("G001"), "XX" in target)
+            self.assertIn("Q001/timing/YY assess separately", legal.tasks("G001"))
+        for invalid in ("EU@", "EU@ZZ", "EU@XX,XX", "EU EU@XX", "XX@YY"):
+            self.gov("Legal-Scope", f"| G001 | XX YY | {invalid} | Q001/timing | 2026-01-01 |")
+            self.assertIn("G001 invalid legal coverage scope", self.audit().errors)
 
     def test_shared_law_and_bank_terms_cannot_replace_local_law(self):
         self.work_fixture()

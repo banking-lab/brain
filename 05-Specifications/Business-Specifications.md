@@ -14,7 +14,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
 | [[Correspondent-Operations]] | COR | Funding, direct and serial messages and missing advice |
 | [[Foreign-Exchange]] | FX | Rate source, duration, rounding and two-currency journals |
-| [[Moroccan-Exchange-Controls]] | MAD | Fictional permissions, documents and purpose exclusions |
+| [[Moroccan-Exchange-Controls]] | MAD | Service imports, exports, restrictions and recovery in [[Corridor-Cases]] |
 | [[Clearing-Settlement]] | CLR | Prefunding, queue order, finality and failed returns |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
