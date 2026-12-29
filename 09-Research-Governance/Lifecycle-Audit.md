@@ -103,13 +103,13 @@ Each round found a rule that treated one event as settling a legal fact. A payme
 
 | Stage of a restriction | Part of the money | Proof | Decision |
 |---|---|---|---|
-| Notice arrives | Specified amount or whole balance | Was missing. An unverified notice now stops new debits and goes to REVIEW | Qualified reviewer |
-| Order pending or sent | ACC-09 and ACC-10 | Durable order of the two, settlement times | Recorded legal decision |
+| Notice arrives | Specified amount or whole balance | Was missing. An unverified notice now counts as an unknown kind | Qualified reviewer |
+| Order pending or sent | ACC-09 and ACC-10 | Durable order of the two, settlement times | Recorded legal decision where contested |
 | New credit, return or remedy | Protected part, then the missing part | Code, payer or origin, and times | Recorded decision on reach |
-| Restriction narrows | Recorded limit | Was missing. An official document or the creditor's notice | None beyond that proof |
+| Restriction narrows | Recorded limit | Was missing. An official document or the creditor's notice | None for the limit. Contested amounts still need one |
 | Creditor is paid | Due amount only | Named document and objections | Recorded decision |
 | Insolvency opens | Unchanged | Judgment, under [[Account-Holder-Events]] | Recorded decision |
-| Restriction ends | Contested amounts, all or none | Served order, notified release, official act or recorded finding on expiry | None after that proof |
+| Restriction ends | Contested amounts, all or none | Served order, notified release, official act or recorded finding on expiry | None if nothing was paid and no other legal restriction remains |
 
 The two missing proofs were added to ACC-08 and to the paragraph on proof. Both are local proposals. This check used the existing notes only and does not replace a new challenge.
 
