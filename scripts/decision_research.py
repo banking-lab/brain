@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from hashlib import sha256
 import json
 import re
+import unicodedata
 
 LAYERS = ("law", "guidance", "scheme", "operator", "standard", "bank")
 STATES = {"binding", "discretion", "context", "excluded", "searched", "unavailable", "pending"}
@@ -12,6 +13,13 @@ ROUTES = {"research", "conflict", "requirement", "choice"}
 
 def blank(value):
     return value.strip().casefold() in {"", "-", "?", "tbd", "todo", "unknown", "n/a"}
+
+
+def same_name(author, reviewer):
+    """Compare names by words. Extra words around the same name do not make another person."""
+    a, b = (set(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", n).casefold())) for n in (author, reviewer))
+    # A name without words identifies nobody, so it cannot show independence.
+    return not a or not b or a <= b or b <= a
 
 
 class DecisionResearch:

@@ -86,6 +86,10 @@ class IdTests(Repository):
         self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S563"})
         (self.root / "Draft.md").write_text("Planned S048–52", encoding="utf-8")
         self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": "S053"})
+        for text, free in (("S048-52", "S053"), ("S048—52", "S053"), ("S048 – 52", "S053"), ("S048 to 52", "S053"),
+                           ("S048–2026", "S049"), ("S048-1", "S049"), ("S048 to\n52", "S049")):
+            (self.root / "Draft.md").write_text(text, encoding="utf-8")
+            self.assertEqual(parallel.next_ids(self.root, ["S"]), {"S": free}, text)
         # A stash belongs to no branch.
         (self.root / TABLE).write_text(self.base + "| S070 | stashed |\n", encoding="utf-8")
         self.git("stash", "-q")
@@ -264,7 +268,8 @@ class ChangeTests(Repository):
         for cells, reason in (({"result": "objected"}, "result objected: independent challenge outstanding"),
                               ({"checked": "2026-01-01"}, "challenge predates resolution attempt"),
                               ({"objection": "No reframe named"}, "must test a recorded reframe"),
-                              ({"reviewer": author}, "author cannot independently challenge")):
+                              ({"reviewer": author}, "author cannot independently challenge"),
+                              ({"reviewer": author + " (agent)."}, "author cannot independently challenge")):
             with self.subTest(reason):
                 self.renew(**cells)
                 clear, text = self.output(parallel.report_changes, self.gap)
