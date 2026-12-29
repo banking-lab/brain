@@ -84,3 +84,8 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E300 | G016 | FR | reproduction | unconfirmed | 1978 ruling before the payment services rules | S386 in the Juricaf copy | No later confirmation searched |
 | E301 | G016 | FR | reproduction | unconfirmed | 1988 ruling | S387 in the Juricaf copy | No later confirmation searched |
 | E302 | G016 | FR | reproduction | unconfirmed | 2010 ruling | S388 in the Juricaf copy | No later confirmation found |
+| E312 | G016 | FR | reproduction | unconfirmed | 2022 ruling, partly quashed in 2024 | S396 in the Juricaf copy | The quashing covers incoming credits only |
+| E313 | G016 | FR | reproduction | unconfirmed | 2024 ruling, later appeal ruling not found | S397 in the Juricaf copy | Court and Légifrance sites refused access |
+| E314 | G016 | EU | official | unconfirmed | 2015 text as adopted, later amendments not checked | S398 through the EU Publications Office | Applies to cross-border cases |
+| E315 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 in an unofficial edition | Légifrance refused access |
+| E316 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026 | S371 in an unofficial edition | The official Justel page was not used |
