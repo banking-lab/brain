@@ -215,7 +215,7 @@ An eighth agent, new to the notes, found every answer to the seventh sound and p
 | What to declare to a French creditor | S334 L211-3, R. 211‑4 and R. 211‑5 | Stated, with the contested payment included |
 | The fallback case named two results and no facts | None found | It now gives facts from which a reader must see the doubt |
 
-The other four combinations fall to the fallback, and the four legal questions are recorded as open in [[Lifecycle-Evidence]]. The fallback names no last decision maker, and a refund deadline can pass while it runs. Both points are for the project owner to weigh. The new amounts were worked out by hand.
+The other four combinations fall to the fallback, and the four legal questions are recorded as open in [[Lifecycle-Evidence]]. The challenge also found that the fallback had no final end, because a missed limit only moved the case up a level. [[Account-Lifecycle]] now proposes one under **How the fallback ends**, and [[Held-Money-Options]] prepares the choice for the project owner. The new amounts were worked out by hand.
 
 ## Limits
 
