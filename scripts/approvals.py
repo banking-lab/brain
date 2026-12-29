@@ -82,7 +82,7 @@ def warnings(root, base, tree):
         name = KINDS[kind]
         waiting = kind != "Owner approved"
         # When both lines name the same text, the warning about the approval covers the review.
-        if waiting and revisions <= records[rule].get("Owner approved", set()):
+        if waiting and revisions == records[rule].get("Owner approved"):
             continue
         if rule not in now.matrix or rule not in now.defs:
             result.append(f"The {name} covers {rule}, which is now removed or undefined.")

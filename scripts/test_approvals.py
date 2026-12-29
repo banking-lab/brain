@@ -202,6 +202,13 @@ class ApprovalTests(TestCase):
         self.assertIn("The independent review of ZZ-02", text)
         self.commit((approvals.LOG, "# Decisions\n\n" + line + approved.replace(self.old, "b" * 64)))
         self.assertEqual([t.split(" of ")[0] for t in self.found()], ["The independent review", "The owner approval"])
+        # Lines that share only some revisions are checked on their own.
+        self.commit((approvals.LOG, "# Decisions\n\n" + line + approved + approved.replace(self.old, current)))
+        self.assertEqual([t.split(" ZZ-02")[0] for t in self.found()
+                          if "does not cover" in t], ["The independent review of"])
+        self.commit((approvals.LOG, "# Decisions\n\n" + line + line.replace(self.old, "b" * 64) + approved))
+        self.assertEqual(sorted(t.split(" ZZ-02")[0] for t in self.found() if "does not cover" in t),
+                         ["The independent review of", "The owner approval of"])
         # A new approval at a revision that only a review had is new.
         self.commit((approvals.LOG, "# Decisions\n\n" + line + approved))
         self.assertIn("This change records the owner approval", self.found()[0])
