@@ -1,12 +1,20 @@
 # Decision log
 
+## 2026-12-29 — Operational evidence rules approved
+
+The owner approved OPS-01 to OPS-09 in [[Operational-Evidence]] at the revision below. The choice offered was to approve the rules and leave the settings open. The rules had passed the independent life cycle review recorded in the next entry, and settings can be chosen when a run is planned. See [[Evidence-Control-Review]].
+
+- Owner approved OPS-09 cb51dc360f8b968603458e8744dd1b1591916f30cb8c67b5a4b8ca8fe3fa3a88
+
+The approval covers OPS-09 and its eight prerequisites at that revision only. Every value in the settings table stays open, and the suggestions in the review note are not adopted. A verdict that needs a missing setting is still inconclusive. The approval covers no other rule that depends on these nine, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. For that reason the note keeps its draft label until its next reviewed edit.
+
 ## 2026-12-29 — Life cycle review of the operational evidence rules
 
 This entry records a review, not an owner decision. The attestation below is withdrawn. Two readers in a separate test pointed to an alert that nobody acknowledges and to evidence that expires while its case is open. Both gaps were real. Three new agent reviewers then followed every alert, record and case from start to finish. Two passed the corrected set. After four last points were corrected, one of those two passed the exact revision below. None proposed wording. See [[Evidence-Control-Review]].
 
 - Independent review passed OPS-09 cb51dc360f8b968603458e8744dd1b1591916f30cb8c67b5a4b8ca8fe3fa3a88
 
-The line covers OPS-09 and its eight prerequisites at that revision only. The owner has not approved these rules. No builder release follows.
+The line covers OPS-09 and its eight prerequisites at that revision only. When this review was recorded the owner had not approved these rules. The entry above holds the later approval. No builder release follows.
 
 ## 2026-12-29 — Renewed independent review of the operational evidence rules
 
