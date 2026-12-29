@@ -112,6 +112,10 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E386 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
 | E383 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S355 quotes L211-2 |
 | E422 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
+| E460 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E461 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
+| E462 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
+| E463 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
 | E384 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused automated access |
 | E385 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
 | E408 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 64, 71, 72 and 74. National law applies them |
@@ -124,6 +128,11 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E418 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 730-3 and 1342-3. Légifrance refused access on earlier attempts |
 | E419 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Article 240. No newer consolidation found |
 | E421 | G016 | EU | official | applicable | 2026-12-29 | S051 euro area credit institution after October 2025 | S069, question 60, is the Commission's own reading of the same article |
+| E425 | G016 | MA | official | unconfirmed | Collection updated to the end of 2023. Circular in force since 19 September 2019 | S442 | Articles 38, 40, 41, 43 and 55 to 58 of the model. The scanned Official Bulletin no. 6814 on the central bank's site agrees where compared, in circular Articles 1 to 4 and model Articles 20 to 28 and 57 to 66. Later changes not confirmed |
+| E426 | G016 | MA | official | unconfirmed | Collection updated to the end of 2023. Signed 19 May 2022, applicable after six months | S442 | Articles 5 to 8. Later changes not confirmed |
+| E427 | G017 | MA | official | unconfirmed | Collection updated to the end of 2023. Circular in force since 19 September 2019 | S442 | Articles 15 to 20 and 24 of the model. The scanned Official Bulletin no. 6814 on the central bank's site agrees on Article 24. Articles 15 to 19 were not compared. Later changes not confirmed |
+| E470 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 587, 600, 757 and 758-3. Légifrance refused access on earlier attempts |
+| E472 | G016 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 September 2021 and 1 July 2022 | S406 | Articles 3.148, 3.150, 3.159 and 4.17. The official Justel page was not used |
 | E416 | G016 | MA | reproduction | unconfirmed | 2012 rulings, further appeal not checked | S440 | Nos. 768 and 420 of 2012. Read on a private site |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date. An independent reviewer found the same text in the articles used |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
