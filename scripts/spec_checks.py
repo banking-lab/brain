@@ -296,10 +296,14 @@ class Verification:
             for group in sorted(self.active):
                 self.record(group, "inventory", "model", ["reconcile-independent-model"])
 
+    def parts(self, groups):
+        """List what a fingerprint rests on, as file, reason and content."""
+        return [(MODEL + ".md", "verification", self.notes[MODEL]), (TRACES + ".md", "verification", self.notes[TRACES]),
+                ("Reviewed-Scope.json", "verification", self.baseline),
+                *(("Rules and cases", "verified under " + LABEL[g], self.pins[g]) for g in sorted(groups))]
+
     def fingerprint(self, groups):
-        parts = [self.notes[MODEL], self.notes[TRACES], self.baseline]
-        parts.extend(self.pins[g] for g in sorted(groups))
-        return digest(json.dumps(parts, sort_keys=True))
+        return digest(json.dumps([content for *_, content in self.parts(groups)], sort_keys=True))
 
     def impact(self, src):
         for key, rid, path in self.claims.get(src, []):
