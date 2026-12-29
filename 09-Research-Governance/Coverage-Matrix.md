@@ -212,4 +212,4 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-08 | [[Payment-Exceptions]] | external | S077 S191 S335 S371 | - | [[Exception-Cases]] |
 | EXC-09 | [[Payment-Exceptions]] | policy | S077 S190 S335 S371 | EXC-07 ACC-17 ACC-11 ACC-20 ACC-21 CFG-06 | [[Exception-Cases]] |
 | EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 | [[Exception-Cases]] |
-| EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S472 S473 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
+| EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S442 S472 S473 S487 S491 S492 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
