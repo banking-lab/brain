@@ -15,8 +15,8 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E044 | G002 | EU | official | applicable | 2026-12-29 | S077 authorised orders | - |
 | E103 | G002 | BE | official | historical | 28 June 2018 adoption | Chamber PDF p. 39 | Justel returned challenge, S083 historical reproduction only |
 | E104 | G002 | FR | index | unconfirmed | L133-10 search excerpt | Légifrance chapter view inaccessible | S082 compilation blocked on retry. E122 verified underlying provision |
-| E105 | G014 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF pp. 229–236 | 2018 text agrees on VII.55/3. Later amendment search did not certify December coverage |
-| E117 | G002 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF p. 232 | Compared adoption and Dutch consolidation cutoff. No December assurance |
+| E105 | G014 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF pp. 229–236 | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
+| E117 | G002 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF p. 232 | E220 and E222 found no later change in unofficial copies |
 | E111 | G014 | DE | official | unconfirmed | Rolling edition for comparison | Ministry statute §675y | Compared with Article 89. German law outside both payer jurisdictions |
 | E119 | G014 | EU | official | unconfirmed | Future application | Council text Article 124 | Parliament status confirms signature only. Recheck published edition |
 | E120 | G014 | EU | official | unconfirmed | Future repeal | Article 48 in Council text | Compared successor application in Article 124. Recheck OJ dates |
@@ -29,7 +29,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E135 | G003 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
 | E136 | G003 | MA | official | unconfirmed | 2021 consolidation | S253 8–10,16–17 | CNASNU guides address freezing only |
 | E137 | G003 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
-| E138 | G003 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked, subsequent chain incomplete |
+| E138 | G003 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
 | E139 | G003 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E140 | G003 | EU | official | applicable | 2026-12-29 | S270 4–13,23 | - |
 | E141 | G003 | MA | official | applicable | 2026-12-29 | S238 1,2,4,8 | - |
@@ -43,10 +43,14 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E170 | G004 | MA | official | applicable | 2026-12-29 | S066 1–14,19–22,69–85,95–99,227–229 | - |
 | E171 | G004 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
 | E173 | G004 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
-| E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked, subsequent chain incomplete |
+| E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
 | E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E194 | G004 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
 | E164 | G003 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
 | E202 | G004 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
 | E165 | G003 | EU | official | applicable | 2026-12-29 | GDPR Chapter V | - |
 | E166 | G003 | BE | official | unconfirmed | Bilateral BE and MA, entry 30 April 2009 | UNTS 2588 Art 12 | OECD status and national ministry searches do not confirm all later treaty changes |
+| E219 | G014 | BE | reproduction | unconfirmed | Updated to 3 December 2026 | S328 private Dutch consolidation | S329 French text agrees on the articles read in both except VII.41 §1. Official Justel page requires a human visitor |
+| E220 | G002 | BE | reproduction | unconfirmed | Updated to 3 December 2026 | S328 private Dutch consolidation | S329 French VII.49 agrees. Official Justel page requires a human visitor |
+| E221 | G014 | BE | index | unconfirmed | Issues through 29 December 2026 | S327 private daily index | S328 consolidation agrees through 3 December. Official issue pages refused |
+| E222 | G002 | BE | reproduction | unconfirmed | Published 24 December 2026 | S330 private copy | Official issue PDF refused. S327 index lists the same number and date |

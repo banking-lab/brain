@@ -8,7 +8,7 @@ Only the documented behavior below was inspected. No institution was contacted a
 | I002 | G002 | E011 | reference | Solaris SEPA Instant Limits documentation checked 2026-12-28 | Describes successful usage and remaining amount by UTC day | No proof of admission behavior under missing confirmation. No access assumed |
 | I003 | G002 | E001 E003 | simulation | Fictional BE and FR comparison design v1 | Proposed controllable clock and isolated order histories | Design only. Self-authored behavior cannot validate external practice |
 | I004 | G002 | E034 | sandbox | ClearBank EU guide 2026-12-28 | Simulate a delayed outbound result | Customer counter managed by client |
-| I005 | G002 | E035 E011 | sandbox | Solaris guides 2026-12-28 | Success and rejection examples plus daily usage documentation | No identified bank-side withholding control |
+| I005 | G002 | E035 E011 | sandbox | Solaris guides 2026-12-29 | Success, rejection and unresolved READY_FOR_CLEARING cases plus daily usage and limit failure reason | Partner access needed. No restoration of the first amount while unresolved and no documented second-order outcome |
 | I006 | G002 | E036 | reference | Mambu configuration 2026-12-28 | Incoming rejection timer | Wrong direction |
 | I007 | G002 | E037 | open-source | Mandas Core edfac6a | Public description of simulated transfers | No source files to inspect in pinned tree |
 | I008 | G002 | E038 | integration-test | ScalaScript fb05dec | Proposed timeout and test coverage | No matching published test trace located |
@@ -24,7 +24,7 @@ Only the documented behavior below was inspected. No institution was contacted a
 | I018 | G002 | E058 | reference | Primorska hranilnica Vipava SI October 2025 consumer terms before §9.3 checked 2026-12-28 | Conditional return language and authorization to reserve again pending result | No comparable duration or daily admission outcome established |
 | I019 | G002 | E059 | reference | DKB DE business account FAQ on instant limits checked 2026-12-28 | General transfer or file limit first and additional account limit across channels | Business setting only. No pending daily comparison |
 | I020 | G002 | E063 | reference | Oracle Banking Digital Experience 25.1.2 table 5-3 checked 2026-12-28 | Available and used amounts and counts for transactions and groups | Display only. No attribution of pending daily usage or linkage to the deposit hold. |
-| I021 | G014 | E076 | reference | Oracle SCT 14.7.5 | Accounting queue | No national liability trigger from status |
+| I021 | G014 | E076 | reference | Oracle SCT 14.7.5 | Accounting queue. A network reject posts automatic reversal entries | Silent on missing proof. No national liability trigger from status |
 | I022 | G014 | E077 | integration-test | Public GitHub search 29 December 2026 | Candidate screening for delayed reject and reimbursement | No matching test in screened results |
 | I023 | G014 | E078 | sandbox | Solaris public SCT guide 29 December 2026 | Reference for retries | Public guide lacks paired fault and remedy control |
 | I024 | G003 | E152 | reference | DDB January 2020 | Individual records, corrections and linked retries | No current bank acknowledgment or tested channel |
