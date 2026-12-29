@@ -68,3 +68,5 @@ Without Python, compare the first cells of rule tables to the matrix, follow sou
 
 Before indexing, draw the posting sequence from the governing procedure. At each boundary record the deciding actor, send time, receipt time, booked balance, availability and outstanding duty. Move one event across the clock, replay after a compensating entry and test two failures together. Trace operative prose to a numbered rule and its public evidence even where no cue fires. See [[Draft-Review]].
 Before narrowing to one product, follow the comparison procedure in [[Draft-Review]]. Treat a missing peer mechanism as a lead even when the original rule has binding evidence. Compare each relevant architecture separately and preserve the governing authority of each.
+
+For mixed corridors, map each actor and leg before selecting shared law. A bare layer applies to every listed jurisdiction. Write EU@BE,FR in [[Legal-Scope]] to require EU authority for BE and FR only. Explain exclusions, extraterritorial effects and role changes manually. Vary the endpoint while holding the intermediary fixed. Recheck domestic account restrictions even when the message stays local.

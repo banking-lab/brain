@@ -92,3 +92,54 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E131 | G014 | bank | context | S230 | 2026-12-29 | CCF | pp. 16–18 | FR retail transfer | Correct execution established later may support recovery of an undue refund. No specific B trigger or mandatory debit method |
 | E132 | G014 | bank | excluded | S231 | 2026-12-29 | ICBC Paris | VI.2.4.3 p. 35 and client definition pp. 5–6 | Professional account | Explicit reversal clause outside consumer scope |
 | E133 | G014 | law | context | S204 | 2026-12-29 | France | Civil Code 1302–1302-3 and 1347–1348-2 | Restitution and set-off | Check amount due, invocation, protections, agreement or judicial route independently of transfer proof |
+| E134 | G003 | law | context | S066 | 2026-12-29 | Office des Changes | 1–14,19–22,69–85,95–99,227–229 | MA business wire via FR | Specific basis, immediate access, asymmetric cancellation |
+| E135 | G003 | law | context | S250 | 2026-12-29 | Justice | 519–523 | MA business wire via FR | Payer debit distinct from underlying debt discharge |
+| E136 | G003 | law | context | S253 | 2026-12-29 | Justice | 8–10,16–17 | MA business wire via FR | Suspicion and opposition have different effects |
+| E137 | G003 | law | context | S077 | 2026-12-29 | EU | 2(4),61,78–80,87,89 | MA business wire via FR | One-leg exclusion limits execution remedy |
+| E138 | G003 | law | context | S186 | 2026-12-29 | Belgium | VII.2,Book-VII | MA business wire via FR | One-leg scope, August publication limit |
+| E139 | G003 | law | context | S204 | 2026-12-29 | France | L133-1-IV,L133-22 | MA business wire via FR | Exclude ordinary execution package on this route |
+| E140 | G003 | law | context | S270 | 2026-12-29 | EU | 4–13,23 | MA business wire via FR | Individual and intermediary checks |
+| E141 | G003 | law | context | S238 | 2026-12-29 | Office des Changes | 1,2,4,8 | MA business wire via FR | CFC exception defeats uniform group fee test |
+| E142 | G003 | guidance | context | S252 | 2026-12-29 | CNASNU | pp22–28 | MA business wire via FR | Freeze after unresolved identification assessment |
+| E143 | G003 | guidance | context | S035 | 2026-12-29 | Office des Changes | art85 | MA business wire via FR | Invoice and/or contract plus additional proofs |
+| E144 | G003 | scheme | excluded | S037 | 2026-12-28 | EPC | geographic-list-v8 | MA business wire via FR | Morocco outside listed SEPA geography |
+| E145 | G003 | operator | context | S030 | 2026-12-28 | Swift | UETR | MA business wire via FR | Correlation without posting proof |
+| E146 | G003 | standard | context | S179 | 2026-12-29 | PMPG | scenario-2 | MA business wire via FR | Serial return after book transfer |
+| E147 | G003 | bank | context | S242 | 2026-12-29 | BOA | enterprise-SWIFT | MA business wire via FR | Inward and outward service, no restriction chronology |
+| E148 | G003 | bank | context | S243 | 2026-12-29 | Attijariwafa | international | MA business wire via FR | Finance and hedging distinct from execution |
+| E149 | G003 | bank | context | S244 | 2026-12-29 | BMCI | international-tariff | MA business wire via FR | Different transfer minima, no allocation on return |
+| E150 | G003 | bank | context | S194 | 2026-12-29 | Crelan | pp68–69 | Adjacent foreign terms | Possession and correspondent evidence differ |
+| E151 | G003 | bank | context | S197 | 2026-12-29 | SG | p25 | Adjacent foreign terms | Channel timing in consumer terms |
+| E152 | G003 | implementation | context | S239 | 2026-12-29 | Office des Changes | DDB-2020-pp8–12,41 | MA business wire via FR | Correction and individual files, verify current version |
+| E153 | G003 | implementation | context | S247 | 2026-12-29 | Office des Changes | SMART-launch | MA business wire via FR | Electronic applications without matching filing receipt |
+| E154 | G003 | guidance | context | S271 | 2026-12-29 | EBA | paras17–20 | MA business wire via FR | Linked payments across accounts |
+| E155 | G003 | guidance | context | S273 | 2026-12-29 | NBB | arts47–51 | MA business wire via FR | Separate Belgian reporting |
+| E156 | G003 | guidance | context | S274 | 2026-12-29 | ACPR | paras156–158 | MA business wire via FR | French reporting process |
+| E157 | G003 | law | context | S254 | 2026-12-29 | CNDP | 23,43–44 | MA business wire via FR | Data security and transfer conditions |
+| E158 | G003 | law | context | S241 | 2026-12-29 | BAM | LC2018/2-arts2–7 | MA business wire via FR | Market pricing and commission separate from customer loss |
+| E159 | G003 | law | context | S251 | 2026-12-29 | BAM | 16/W/2026-arts1–3 | MA business wire via FR | Reproduced wire amendment, authenticate |
+| E160 | G003 | law | context | S258 | 2026-12-29 | BAM | 5/W/2017-arts27–29,43,45–47 | MA business wire via FR | Missing fields and correspondent controls, reconstructed |
+| E161 | G003 | law | context | S245 | 2026-12-29 | DGI | CGI-art15 | MA business wire via FR | Nonresident gross income classification |
+| E162 | G003 | law | context | S246 | 2026-12-29 | France | treaty-art16 | MA business wire via FR | Technical studies require separate classification |
+| E163 | G003 | law | context | S272 | 2026-12-29 | EU | 13,19,24,33,35,39 | MA business wire via FR | Correspondent diligence and confidentiality |
+| E170 | G004 | law | context | S066 | 2026-12-29 | Office des Changes | 1–14,19–22,69–85,95–99,227–229 | MA business wire via FR | Specific basis, immediate access, asymmetric cancellation |
+| E171 | G004 | law | context | S250 | 2026-12-29 | Justice | 519–523 | MA business wire via FR | Payer debit distinct from underlying debt discharge |
+| E173 | G004 | law | context | S077 | 2026-12-29 | EU | 2(4),61,78–80,87,89 | MA business wire via FR | One-leg exclusion limits execution remedy |
+| E174 | G004 | law | context | S186 | 2026-12-29 | Belgium | VII.2,Book-VII | MA business wire via FR | One-leg scope, August publication limit |
+| E175 | G004 | law | context | S204 | 2026-12-29 | France | L133-1-IV,L133-22 | MA business wire via FR | Exclude ordinary execution package on this route |
+| E178 | G004 | guidance | context | S252 | 2026-12-29 | CNASNU | pp22–28 | MA business wire via FR | Freeze after unresolved identification assessment |
+| E180 | G004 | scheme | excluded | S037 | 2026-12-28 | EPC | geographic-list-v8 | MA business wire via FR | Morocco outside listed SEPA geography |
+| E181 | G004 | operator | context | S030 | 2026-12-28 | Swift | UETR | MA business wire via FR | Correlation without posting proof |
+| E182 | G004 | standard | context | S179 | 2026-12-29 | PMPG | scenario-2 | MA business wire via FR | Serial return after book transfer |
+| E183 | G004 | bank | context | S242 | 2026-12-29 | BOA | enterprise-SWIFT | MA business wire via FR | Inward and outward service, no restriction chronology |
+| E185 | G004 | bank | context | S244 | 2026-12-29 | BMCI | international-tariff | MA business wire via FR | Different transfer minima, no allocation on return |
+| E186 | G004 | bank | context | S194 | 2026-12-29 | Crelan | pp68–69 | Adjacent foreign terms | Possession and correspondent evidence differ |
+| E187 | G004 | bank | context | S197 | 2026-12-29 | SG | p25 | Adjacent foreign terms | Channel timing in consumer terms |
+| E194 | G004 | law | context | S241 | 2026-12-29 | BAM | LC2018/2-arts2–7 | MA business wire via FR | Market pricing and commission separate from customer loss |
+| E200 | G004 | bank | context | S248 | 2026-12-29 | HSBC UK | returns | Adjacent foreign terms | Then-current price can change principal received |
+| E201 | G004 | bank | context | S249 | 2026-12-29 | Lloyds | Mayfair-p14 | Adjacent foreign terms | Standard rate can produce loss |
+| E164 | G003 | law | context | S276 | 2026-12-29 | Justice | Arabic arts 521–523 | MA debtor | Debit, effective credit and substitute fault separate |
+| E202 | G004 | law | context | S276 | 2026-12-29 | Justice | Arabic arts 521–523 | MA debtor | Debit, effective credit and substitute fault separate |
+| E165 | G003 | law | context | S277 | 2026-12-29 | EU | GDPR arts 44–49 | EU personal data exports | Separate safeguards for onward transfers |
+| E166 | G003 | law | context | S278 | 2026-12-29 | Belgium and Morocco | Art 12(3) | Belgian service provider | Check place of service and establishment, no inferred exemption |
+| E167 | G003 | guidance | context | S279 | 2026-12-29 | OECD | rows 12 and 71 | Treaty status | Signature alone insufficient |

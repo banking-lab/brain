@@ -7,11 +7,11 @@ Apply R3 and R4. [[Decision-Log]] fixes FR's role. [[Correspondent-Payments]] ex
 | Rule | Condition at FR | Required action |
 |---|---|---|
 | COR-01 | Customer order authorized, MA checks complete, valid quote and authorized instruction | Match sender, destination, UETR, amount, mandate and expected deposit owners. A network acknowledgment alone authorizes no posting. |
-| COR-02 | Sender deposit available EUR below required principal | Reject before booking. Record funding reason. Origin releases only on definitive failure. |
+| COR-02 | Sender deposit (FR customer on direct outward) available EUR below required principal | Reject before booking. Record funding reason. Origin releases only on definitive failure. |
 | COR-03 | Funds sufficient and no existing journal for this transfer | Lock the affected balances and book the applicable pair below together. Preserve the outcome before issuing advice. |
 | COR-04 | Identical instruction arrives again | Return existing result. Recover missing delivery from the original journal. Never rebook. Changed economics under the same identity require investigation. |
-| COR-05 | Advice or account evidence missing at destination | Hold the case open. Ask FR for the missing evidence. Block speculative conversion and credit. |
-| COR-06 | Both records agree on reference, parties, value date, currency and amount | Apply one beneficiary credit with [[Foreign-Exchange]] where relevant. Notify origin of final availability. |
+| COR-05 | Advice or account evidence missing at destination | Hold the case open. Ask FR for the missing evidence. Block speculative conversion and credit. Apply immediate access escalation in [[Moroccan-Exchange-Controls]] even before the inquiry alarm. |
+| COR-06 | Current authority and access checks pass and both records agree on reference, parties, value date, currency and amount | Apply or verify one beneficiary credit with [[Foreign-Exchange]] where relevant. Notify origin of final availability. |
 
 | Direction | FR debit | FR credit |
 |---|---|---|

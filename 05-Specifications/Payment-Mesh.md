@@ -8,7 +8,7 @@ See [[Payment-Rules]] for proposed eligibility conditions, thresholds, examples 
 
 A customer selects a source account, beneficiary name and account, amount, currency, purpose and speed. Before authorization show the bank, destination, expected debit, recipient amount or estimate, fees, exchange quote and expiry if applicable, expected delivery window and verification warnings. Record the authorized terms. Material changes require a fresh decision. Give the customer one reference for tracking, investigation and recovery.
 
-BE and FR serve EUR accounts. MA serves MAD accounts and, for explicitly eligible fixtures, EUR accounts. Assume BE and FR participate in both SEPA products. For the examples, prefund both EUR correspondent accounts at FR and allow no overdrafts. Participation, permissions and liquidity must be initialized independently.
+BE and FR serve EUR accounts. MA serves ordinary MAD customer accounts in these examples. Its EUR nostro at FR is a bank asset. Customer EUR and convertible accounts require separate eligibility review and stay outside the proposed slice. Assume BE and FR participate in both SEPA products. For the examples, prefund both EUR correspondent accounts at FR and allow no overdrafts. Participation, permissions and liquidity must be initialized independently.
 
 ## Six directions
 
@@ -77,7 +77,7 @@ Use the same starting customer amounts with roles swapped. At receipt reserve cu
 
 ### BE → MA via FR, EUR 100 paid out in MAD
 
-Assume zero fees, an approved incoming purpose and a fictional rate of 10.80 MAD per EUR locked by MA on authorization. Start BE's customer at €200, the BE and MA deposits at FR at €500 and €300, and the MA customer at MAD 20. Each row below describes a balanced local journal, with intermediate reservations omitted.
+Assume zero fees, the fictional service export in [[Moroccan-Exchange-Controls]] and a fictional rate of 10.80 MAD per EUR locked by MA on authorization. Start BE's customer at €200, the BE and MA deposits at FR at €500 and €300, and the MA customer at MAD 20. Each row below describes a balanced local journal, with intermediate reservations omitted.
 
 | Book | Debit | Credit |
 |---|---|---|
@@ -99,7 +99,7 @@ Track customer order, bank processing, message delivery, settlement, recipient a
 | Missing mandate, expired quote, required document absent or insufficient customer funds | Explain refusal, review or requote before dispatch | No money movement or silent change of terms |
 | Customer retries or network redelivers | Same order or message result, separate attempt record | No second reservation, debit, FX trade or credit |
 | Rejection before settlement | Verify reason and posting state. Release only intact holds. For an ordinary booked debit verify one linked recredit or reuse a prior remedy under SCT-04 and SCT-18 in [[Ordinary-Transfers]] | No interbank settlement, second credit or release of a consumed hold |
-| FR has booked but MA has no matched advice | Show funds in transit and open an investigation | No second FR movement, speculative credit or claim of failure |
+| FR has booked but MA has no matched advice | Show funding and access separately. Investigate immediately, recognise proven incoming value once and flag any access delay under [[Moroccan-Exchange-Controls]] | No second FR movement, speculative credit or claim of failure |
 | Recall denied or return pending | Show original result and separate recovery status | No promise of refund or deletion of history |
 | Apparent success | One authorized set of balanced entries, required notices and recipient availability | No unrelated account changes, hidden duplicate or compensating refund masking a duplicate |
 

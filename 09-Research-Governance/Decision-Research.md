@@ -6,6 +6,8 @@ For legal questions, declare [[Legal-Scope]] before synthesis. Match each jurisd
 |---|---|---|---|---|---|---|
 | G002 | research | - | Restore funds and respect user limits. | Successful usage and interbank reservation are different. | None of the nine banks compared in [[Market-Comparison]] documents the K001 second-order decision. K002 and K003 permissions do not answer it. | Compare the two fictional variants under [[Simulation-Review]]. Seek applicable authority before any live policy choice. |
 | G014 | research | - | Prompt remedy where liable | User notice, trace and liability have distinct triggers. H007–H010 tested in [[Ordinary-Liability]] | Effect of missing proof before and after notice | Keep Q013 open. No policy recommendation |
+| G003 | research | - | Check exact purpose, wire data and restraints separately | Immediate access can conflict with missing information. Withdrawal can precede debit after FR booking | Governing terms, receipt event, reporting edition and authority | Keep decisions external. No product recommendation |
+| G004 | research | - | Preserve original currency cap and separate compensation | Current trade value can differ from amount owed | Allocation, price and fees under actual mandates | Record discrepancy only. No owner rate choice |
 
 ## When this applies
 

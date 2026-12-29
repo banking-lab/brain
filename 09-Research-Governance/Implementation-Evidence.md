@@ -27,3 +27,6 @@ Only the documented behavior below was inspected. No institution was contacted a
 | I021 | G014 | E076 | reference | Oracle SCT 14.7.5 | Accounting queue | No national liability trigger from status |
 | I022 | G014 | E077 | integration-test | Public GitHub search 29 December 2026 | Candidate screening for delayed reject and reimbursement | No matching test in screened results |
 | I023 | G014 | E078 | sandbox | Solaris public SCT guide 29 December 2026 | Reference for retries | Public guide lacks paired fault and remedy control |
+| I024 | G003 | E152 | reference | DDB January 2020 | Individual records, corrections and linked retries | No current bank acknowledgment or tested channel |
+| I025 | G003 | E153 | support | SMART launch notice | Electronic submission path | No proof of payment execution or accepted declaration |
+| I026 | G004 | E182 | reference | PMPG May 2025 scenario 2 | Two return messages after intermediary settlement | No tested FX allocation |

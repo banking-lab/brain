@@ -20,9 +20,22 @@ class LegalReview:
         self.scope = audit.table("Legal-Scope", "Gap", 5)
         self.authorities = defaultdict(dict)
         self.findings = defaultdict(dict)
+        self.layers = {}
         for gap, (areas, common, issues, when) in list(self.scope.items()):
-            names = areas.split() + ([] if common == "-" else common.split())
-            if (gap not in audit.gaps or blank(areas) or blank(issues)
+            # A shared instrument may govern only some legs of a corridor.
+            names = areas.split()
+            layers = self.layers[gap] = {area: [] for area in names}
+            valid = True
+            for token in ([] if common == "-" else common.split()):
+                layer, scoped, targets = token.partition("@")
+                members = targets.split(",") if scoped else list(layers)
+                if len(set(members)) != len(members) or not set(members) <= layers.keys():
+                    valid = False
+                    break
+                names.append(layer)
+                for area in members:
+                    layers[area].append(layer)
+            if (not valid or gap not in audit.gaps or blank(areas) or blank(issues)
                     or len(set(names)) != len(names)
                     or not all(re.fullmatch("[A-Z][A-Z0-9-]+", name) for name in names)
                     or not all(re.fullmatch("Q[0-9]{3,}/[a-z][a-z-]*", i) for i in issues.split())
@@ -65,7 +78,8 @@ class LegalReview:
 
     def areas(self, gap):
         areas, common, *_ = self.scope[gap]
-        return areas.split() + ([] if common == "-" else common.split())
+        return areas.split() + list(dict.fromkeys(
+            layer for layers in self.layers[gap].values() for layer in layers))
 
     def expected(self, gap):
         areas, _, issues, _ = self.scope[gap]
@@ -132,7 +146,7 @@ class LegalReview:
             refs = set(row.refs.split())
             if not refs <= set(q.evidence.split()):
                 tasks.append(f"{key} link finding evidence in {qid}")
-            for needed in [area] + ([] if common == "-" else common.split()):
+            for needed in [area] + self.layers[gap][area]:
                 local = [ref for ref in refs if verified.get(ref) == needed]
                 if not local:
                     tasks.append(f"{key} verify applicable official authority for {needed}")
