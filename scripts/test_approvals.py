@@ -236,3 +236,25 @@ class VerifiedRuleTests(TestCase):
             with self.subTest(name), patch.object(new.verification, "parts", return_value=other):
                 self.assertNotEqual(old.attested(rule), new.attested(rule))
                 self.assertEqual(approvals.causes(old, new, rule), [f"{name}: {why}"])
+
+    def test_state_of_other_checks_is_called_unrelated(self):
+        """Books pins rows that MSG-09 never uses, yet one shared file holds the state of every check."""
+        root = Path(__file__).resolve().parents[1]
+        old, new = (approvals.research.Audit(root, date.today()) for _ in range(2))
+        self.assertEqual(approvals.unrelated(old, new, "MSG-09"), [])
+        for table, keys, expected in (
+                ("bindings", "B", ["Books"]), ("coverage", "BX", ["Books", "Expanded corridor"]),
+                ("bindings", "M", []), ("coverage", "BP", []), ("sources", "B", [])):
+            baseline = {k: dict(v) if isinstance(v, dict) else v for k, v in old.verification.baseline.items()}
+            baseline[table].update(dict.fromkeys(keys, "changed"))
+            with self.subTest(table=table, keys=keys), patch.object(new.verification, "baseline", baseline):
+                self.assertNotEqual(old.attested("MSG-09"), new.attested("MSG-09"))
+                self.assertEqual(approvals.unrelated(old, new, "MSG-09"), expected)
+                with patch.dict(new.verification.pins, P="changed"):
+                    self.assertEqual(approvals.unrelated(old, new, "MSG-09"), [])
+        with patch.object(approvals, "load", side_effect=[new, old]), \
+                patch.object(approvals, "read_log", return_value=f"- Owner approved MSG-09 {old.attested('MSG-09')}\n"), \
+                patch.dict(new.verification.baseline, bindings=dict(new.verification.baseline["bindings"], B="changed")):
+            (text,) = approvals.warnings(root, "base", "tree")
+        self.assertIn("Only the recorded state of other checks moved it (Books)", text)
+        self.assertIn("still no longer counts", text)

@@ -51,6 +51,27 @@ def causes(old, new, rule):
     return [f"{name}: {', '.join(why)}" for name, why in found.items()]
 
 
+def unrelated(old, new, rule):
+    """Name the models behind a moved revision when none of them checks the rule set. Otherwise return nothing."""
+    def rest(audit):
+        return [part for part in audit.inputs(rule) + audit.verified_inputs(rule) if part[0] != "Reviewed-Scope.json"]
+
+    if not (old.verification and new.verification) or rest(old) != rest(new):
+        return []
+    before, after = old.verification.baseline, new.verification.baseline
+    names = set()
+    for key in before.keys() | after.keys():
+        a, b = before.get(key), after.get(key)
+        if a == b:
+            continue
+        if key not in ("bindings", "coverage"):
+            return []
+        a, b = a or {}, b or {}
+        names |= {g for g in a.keys() | b.keys() if a.get(g) != b.get(g)}
+    groups = old.verified_groups(rule) | new.verified_groups(rule)
+    return sorted(research.spec_checks.LABEL.get(g, g) for g in names) if groups and not names & groups else []
+
+
 def read_log(root, tree):
     if not git(root, "ls-tree", tree, "--", LOG):
         return ""
@@ -104,6 +125,9 @@ def warnings(root, base, tree):
                 advice = f" {again[0].upper()}{again[1:]}, or mark the line withdrawn."
             if was and was != current:
                 text += " Changed here: " + "; ".join(causes(old, now, rule)) + "."
+                if others := unrelated(old, now, rule):
+                    text += (f" Only the recorded state of other checks moved it ({', '.join(others)}). The rules and "
+                             f"checks of {rule} are unchanged, but the line still no longer counts.")
         except (ValueError, KeyError, OSError) as error:
             text += f" The cause is unknown because the earlier files cannot be read ({error})."
         result.append(text + advice)
