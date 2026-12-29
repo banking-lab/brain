@@ -26,14 +26,14 @@ Example: €150 may be part of the sum that a French bank must leave to the hold
 ## What the owner would decide
 
 1. Which option applies.
-2. With B, the limits: the next working day and the third working day for possible protected income, five and ten working days for the rest, and a review every ten working days after that. All are proposed values with no source behind them.
+2. With B, the limits. They are the next working day and the third working day for possible protected income, five and ten working days for the rest, and a review every ten working days after that. A French one-off sum also needs two: two months after the attachment if no creditor asks for payment, and ten working days after an objection without a court case. All are proposed values with no source behind them.
 3. Whether the bank carries the risk for income that is released without a decision.
 4. Whether the bank pays a refund from its own money when a legal deadline comes before the decision.
 5. Which role is the last decision maker.
 
 ## Limits
 
-- B does not free all protected income quickly. Three kinds still wait. A one-off sum at FR waits for the end of 15 working days and then for the creditor's chance to object (S334 R. 162‑5). Coded income credited in the 30 days before an attachment at BE waits for the bailiff's or creditor's computation (S337 Article 1411quater). Income under a European order and at MA waits for a decision. No waiting period was found in the Moroccan text read (S350), and B releases nothing on time alone there.
+- B does not free all protected income quickly. Three kinds still wait. A one-off sum at FR waits for the end of 15 working days. What the free money does not cover then waits for the creditor's chance to object (S334 R. 162‑5). Coded income credited in the 30 days before an attachment at BE waits for the bailiff's or creditor's computation (S337 Article 1411quater). Income under a European order and at MA waits for a decision. No waiting period was found in the Moroccan text read (S350), and B releases nothing on time alone there.
 - An earlier version of B released a one-off sum after three working days, before the French waiting period ended. An independent challenge found it.
 - B does not end every case. A court or adviser may never answer. The money then stays held, with a review every ten working days.
 - This is a design choice for fictional banks. It does not answer the legal question in G015, which stays open in [[Knowledge-Gaps]].

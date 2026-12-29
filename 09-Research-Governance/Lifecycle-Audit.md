@@ -229,13 +229,13 @@ A ninth agent, new to the notes, confirmed the closing rules in all three countr
 
 | Objection | Source | Change |
 |---|---|---|
-| A protected one-off sum at FR was held without an end or released after three working days | S334 R. 162‑5 and R. 162‑6 | **One-off sum** in [[Account-Lifecycle]] gives the legal steps. Time alone never shortens them |
+| A protected one-off sum at FR was held without an end or released after three working days | S334 R. 162‑5 and R. 162‑6 | **One-off sum** in [[Account-Lifecycle]] gives the legal steps. Time alone never shortens them. The day to escalate a step that never comes is a proposed value |
 | The same defect at BE, found when the other countries were checked | S337 Article 1411quater | Coded money credited in the 30 days before an attachment waits for the copy of the computation |
 | It was unclear whether a rule that asks for a decision without a time starts the limits | None found | It does. Waiting for an event that a rule or the law names is not a late decision |
 | A payment sent before closing stayed contested although a European order allowed its debit | S346 Article 24(2) | ACC-10 decides, as if the account were open |
 | The fallback did not end every case | None found | A review every ten working days is proposed. [[Held-Money-Options]] now says that money can stay held |
 
-No waiting period was found in the Moroccan text read, and time alone releases nothing there. The amounts in the new cases were worked out by hand. The other combinations that the challenge listed fall to the fallback. Its legal questions are recorded as open in [[Lifecycle-Evidence]].
+No waiting period was found in the Moroccan text read, and time alone releases nothing there. The amounts in the new cases were worked out by hand. The other combinations that the challenge listed fall to the fallback. Its legal questions are recorded as open in [[Lifecycle-Evidence]]. The first draft of the steps looked at one attachment at a time and would have paid €50 of protected money to two creditors. It also held a later one-off sum longer than unprotected money. An independent reviewer found both and seven smaller points, and they were corrected.
 
 ## Limits
 
