@@ -60,6 +60,23 @@ A business holds €200 and orders €50 on Monday. A court opens its liquidatio
 
 KBC carries out payments entered before a death with a later date. Beobank deletes standing orders on notice, while Crelan may continue them. KBC and the French ministry describe incoming transfers as continuing, while Crédit Mutuel blocks credits initiated after the death and the scheme allows a return. Crelan completes orders pending when the relationship ends, a second bank in Belgium settles operations in progress (S411), and Crelan and bankB protect themselves for orders carried out before notice of a death. None of the Belgian or French terms read describes one order already sent and not yet debited at a death. The Dutch terms in S395 go furthest. They let the bank finish such an order for a short time even after notice.
 
+## What the objections have in common
+
+The three objections to G016 share one cause with those to G015. A rule named an event, but not always the part of the money it covers, what proves it or who decides. On 29 December every stage of both notes was checked with these three questions. This used existing notes only and does not replace a new challenge.
+
+| Stage | Part of the money | Proof | Decision |
+|---|---|---|---|
+| Event reported | Assets the procedure covers | Was missing. An official document, confirmed with its issuer | Qualified reviewer |
+| Report disproved | All marks of that report | Was missing. The issuer's answer, an official document or the holder in person | Qualified reviewer |
+| Order unsent | The held amount | Durable order of event and sending | Recorded decision |
+| Order sent and settled | The held amount or exposure | Receipt, event and settlement times, and first notice where a cell needs it | The tables, or a recorded decision if contested |
+| Hold, return or new credit | The full amount, less open exposure | Origin and cause | Recorded decision before any payment |
+| Payment to heirs or a representative | Amount named in the document | Scope and force were missing. The document must name acts and money | Recorded decision |
+| B's money on a joint account | Only the amount that B proves | Origin of the money | Was missing. Qualified reviewer |
+| Objection to separate signing | None is divided | Verified right to object | None to stop, all concerned to return |
+| Event ends | Was missing. Nothing already contested or kept apart is freed | Same proof as the start | Recorded decision for each amount |
+| Bank ends the account | Each open item | Notice, period and ground | Recorded decision without full notice |
+
 ## Not established
 
 - French and Moroccan consumer debt settlement, and safeguard or other procedures. Only the Belgian consumer procedure was read.
