@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 REPO = "banking-lab/brain"
 
@@ -78,6 +79,12 @@ def finish(args):
                 "Merging records work without granting banking policy or builder approval.")
         pulls = [api("pulls", "-f", f"head={branch}", "-f", "base=main", "-f",
                      "title=" + git("log", "-1", "--format=%s"), "-f", "body=" + body)]
+    # GitHub can report the previous head briefly after a push.
+    for _ in range(5):
+        if len(pulls) != 1 or pulls[0]["head"]["sha"] == head:
+            break
+        time.sleep(3)
+        pulls = api("pulls", *params)
     require(len(pulls) == 1 and pulls[0]["head"]["sha"] == head and pulls[0]["base"]["sha"] == base,
             "Check the open PR and its revisions.")
     pr = pulls[0]

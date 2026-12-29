@@ -60,6 +60,9 @@ class DraftTests(TemporaryCase):
             self.assertIn("Lifecycle review [no wording match, still ask]", text)
         self.assertRegex(text, r"No wording matched for: .*\bdeadline\b.*not clearance")
 
+    def test_scanned_amendments_are_questioned(self):
+        self.assertRegex(self.prompts("Hello"), r"\[authority\].*page image.*struck-through")
+
     def test_every_location_is_listed(self):
         self.assertIn("Race review [possible lines Draft.md:1,3]", self.prompts("Retry\nplain\nCancel"))
         self.assertIn("Draft.md:1,2,3,4,5,6,7,8,9]", self.prompts("\n".join(["Account close dialog"] * 9)))
@@ -132,7 +135,11 @@ class ImpactTests(TestCase):
             if cells[0] in gaps:
                 for sid in re.findall(r"S\d+", cells[3]):
                     self.assertLessEqual(gaps[cells[0]], set(self.data[sid]["open_gaps"]), (sid, cells[0]))
-        # A gap reached only through prerequisites also counts.
+            if cells[0] in gaps:
+                for sid in re.findall(r"S\d+", cells[3]):
+                    self.assertLessEqual(set(self.data[cells[0]]["open_gaps"]), set(self.data[sid]["open_gaps"]))
+        # A gap reached only through prerequisites also counts, for a rule and for its sources.
+        self.assertIn("G002", self.data["S326"]["open_gaps"])
         self.assertEqual(gaps["BKS-04"], set())
         self.assertIn("G002", self.data["BKS-04"]["open_gaps"])
         self.assertEqual(self.data["CFG-01"]["open_gaps"], [])

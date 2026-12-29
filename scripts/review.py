@@ -7,7 +7,7 @@ QUESTIONS = {
     "sequence": "Who decides, sends, receives and books? Delay each across the deadline. Distinguish a hold release from recredit after debit and replay after a remedy.",
     "priority": "Which gate wins two simultaneous failures? Try equality and adjacent units, invalid precision and a retry under changed inputs.",
     "outcome": "Who acts, under what authority, and what observable result distinguishes refusal from success?",
-    "authority": "Which clause requires each action? Separate optional choices and show what happens without them.",
+    "authority": "Which clause requires each action? Separate optional choices and show what happens without them. For a scan or amending text, was the page image checked for struck-through words?",
     "deadline": "Whose clock and receipt govern? Compare one unit before, at and after, early impossibility and restart.",
     "proof": "Which issuer and event prove each state? Separate acceptance, settlement and availability. Try conflicting evidence.",
     "capacity": "Is this a fresh debit or consumption of this order’s own hold? Replay at zero available. Can a second order proceed while unresolved, after either result and across rollover? Check concurrent reservations.",
