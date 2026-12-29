@@ -118,6 +118,8 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E463 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
 | E474 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
 | E475 | G015 | EU | official | unconfirmed | Consolidated 16 November 2026, later amendments not searched | S332 through the EU Publications Office | EUR-Lex refused automated access |
+| E530 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E531 | G015 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 from codes.droit.org | Unofficial reproduction |
 | E384 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused automated access |
 | E385 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
 | E408 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 64, 71, 72 and 74. National law applies them |
