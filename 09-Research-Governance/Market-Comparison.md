@@ -92,3 +92,14 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M100 | G016 | K030 | E440 | Belgian accounts, Argenta | different | unclear | documented | Transfers are not carried out while the accounts are blocked after notice of death. A transfer already sent is not singled out |
 | M101 | G017 | K034 | E441 | Belgian accounts of spouses, Argenta | different | unclear | documented | The block covers the spouse's accounts too. A co-holder's transfer already sent is not singled out |
 | M102 | G016 | K030 | E442 | French consumer accounts, Crédit Mutuel | different | unclear | silent | Nothing initiated after the death is posted. An earlier order is not addressed |
+| M103 | G016 | K032 | E479 | Belgian accounts under a usufruct, Argenta | different | unclear | documented | The bank may ask the bare owners and usufructuaries to agree before any operation. A credit after a death is not named |
+| M104 | G016 | K032 | E480 | Belgian accounts under a usufruct, Beobank | different | unclear | documented | Instructions need the signatures of both sides unless agreed otherwise. A credit after a death is not named |
+| M105 | G016 | K032 | E481 | Belgian savings and term accounts under a usufruct, Belfius | different | unclear | documented | Capital is blocked and withdrawals need both signatures unless agreed otherwise. A credit after a death is not named |
+| M106 | G016 | K032 | E482 | Belgian accounts under a usufruct, Crelan | different | unclear | documented | The bank asks both sides to agree unless one holds a special mandate. A credit after a death is not named |
+| M107 | G016 | K032 | E483 | Belgian accounts under a usufruct, ABN AMRO | different | unclear | documented | The bank may require agreement or a joint instruction. A credit after a death is not named |
+| M108 | G016 | K032 | E489 | Belgian estates, Belfius | different | unclear | documented | All heirs must agree, also for the share of one heir. A credit after a death is not named |
+| M109 | G016 | K032 | E490 | Belgian estates, ABN AMRO | different | unclear | documented | Every operation needs the written agreement of all heirs. A credit after a death is not named |
+| M110 | G016 | K032 | E491 | Belgian estates, Crelan | different | unclear | documented | Release needs joint instructions of the heirs. A credit after a death is not named |
+| M111 | G016 | K032 | E492 | Belgian estates, Beobank | different | unclear | documented | Release needs the written agreement of those entitled. A credit after a death is not named |
+| M112 | G016 | K032 | E493 | Belgian estates, Argenta | different | unclear | documented | The bank may require everyone to agree, and accounts can pass to the surviving spouse. A credit after a death is not named |
+| M113 | G016 | K032 | E494 | Belgian estates, ING | different | unclear | documented | The bank may require the written consent of all heirs. A credit after a death is not named |

@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-29 — Independent review of the message rules
+
+This entry records a review, not an owner decision. Five agent reviewers who proposed no wording examined MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]]. Four followed each order, message, request and sum of money from start to finish, the last without having seen an earlier version. One compared the external claims with the scheme documents. The last readings found nothing that must be fixed first. [[Message-Rules-Review]] owns the findings, the readings behind the final text and the known limits. Nothing was executed.
+
+- Independent review passed MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
+
+The line covers MSG-09 and its prerequisites at that revision only. The owner has not approved these 13 rules. The approval of OPS-01 to OPS-09 below is unchanged. No builder release follows.
+
 ## 2026-12-29 — Operational evidence rules approved
 
 The owner approved OPS-01 to OPS-09 in [[Operational-Evidence]] at the revision below. The choice offered was to approve the rules and leave the settings open. The rules had passed the independent life cycle review recorded in the next entry, and settings can be chosen when a run is planned. See [[Evidence-Control-Review]].
