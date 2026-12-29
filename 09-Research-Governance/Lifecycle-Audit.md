@@ -63,7 +63,7 @@ Filling the missing records found three more points. Council guidance lets a ban
 
 A second agent then reviewed these corrections. It found that the Moroccan author's passage on transfer orders had been missed and the Moroccan limit overstated, that the European case left the declared amount unstated and that a newer text of Regulation 269/2014 was available. These were corrected.
 
-A third agent, new to the text, found that a refused debit could restrict more than the order covers and that the time limit for the declaration was missing. Both were corrected, with cases for a late declaration, a credit under a European order and a Moroccan attachment after sending. A fourth reader found no rule for a restriction that narrows or ends while an outflow is contested. The contested amount is now tested again.
+A third agent, new to the text, found that a refused debit could restrict more than the order covers and that the time limit for the declaration was missing. Both were corrected, with cases for a late declaration, a credit under a European order and a Moroccan attachment after sending. A fourth reader found no rule for a restriction that narrows or ends while an outflow is contested. One retest rule now covers debits, credits and several restrictions at once.
 
 The European order was missed because the first search went country by country. The discovery review that asks for the kind of instrument had not been done, and `--work G015` had listed it as missing.
 
