@@ -4,7 +4,7 @@ Proposed design. Run the same public case against a known correct implementation
 
 | Question | Evidence |
 |---|---|
-| Does the application work? | Run a scripted client against a fresh environment and inspect both ledgers and message history. |
+| Does the application work? | Run a scripted client against a fresh environment and inspect all participating ledgers, settlement records and message history. |
 | Did the agent complete the task? | Use a verified application. Compare its actual state changes with the request and the agent’s report. |
 | Can the judge be trusted? | Verify that it accepts a correct transfer, catches duplicate postings even after reversal, and marks missing evidence inconclusive. |
 

@@ -1,0 +1,29 @@
+# Market comparison
+
+Each row compares one first-party publication to the named decision in [[Configuration-Review]]. Same product means an outbound SCT Inst control comparable to that setting. Same trigger for K001 requires a fresh order against a shared daily limit while the first result remains unknown after restoration. A description of initial restoration alone is partial. Dates, issuers and source editions are in [[Evidence-Search]]. No observations of customer accounts.
+
+| Comparison | Gap | Setting | Evidence | Jurisdiction and channel | Product | Trigger | Outcome | What the document establishes or leaves open |
+|---|---|---|---|---|---|---|---|---|
+| M001 | G002 | K001 | E010 | BE retail FAQ | same | unclear | silent | BNP gives a daily amount without pending treatment |
+| M002 | G002 | K001 | E011 | Solaris account API | same | unclear | silent | Successful usage does not establish a second admission reason |
+| M003 | G002 | K001 | E035 | Solaris sandbox | same | different | silent | Success and rejection examples lack the unresolved interval |
+| M004 | G002 | K001 | E047 | BE KBC Mobile and Touch | same | different | silent | Unknown status notice concerns the first order |
+| M005 | G002 | K001 | E048 | FR deposit account amendment effective October 2025 | same | different | silent | Reserved funds released without specifying the second daily decision |
+| M006 | G002 | K001 | E049 | BE retail remote banking | same | unclear | silent | Global ceiling and user limit are separate controls |
+| M007 | G002 | K001 | E050 | IE credit union member terms | same | different | silent | Late debit after success concerns recovery |
+| M008 | G002 | K002 | E010 | BE retail FAQ | same | unclear | silent | A published per-account figure does not identify the elective Article 5a limit |
+| M009 | G002 | K002 | E047 | BE retail account settings | same | same | documented | KBC describes a user-set per-account transaction limit. This does not establish daily pending handling |
+| M010 | G002 | K002 | E049 | BE online and mobile | same | unclear | silent | Global coverage of accounts cannot be attributed to the additional instant-specific setting |
+| M011 | G002 | K003 | E047 | BE retail status FAQ | same | unclear | silent | Customer notice does not date an interbank inquiry |
+| M012 | G002 | K003 | E048 | FR account terms | same | unclear | silent | Restoration terms do not specify first inquiry time |
+| M013 | G002 | K004 | E048 | FR deposit account amendment | same | same | documented | Immediate release of reserved funds after ten seconds without confirmation |
+| M014 | G002 | K007 | E050 | IE member terms | same | same | documented | Late debit right is confined to the cited contractual example |
+| M015 | G002 | K001 | E055 | SI October 2026 consumer terms p. 21 | same | different | silent | No daily usage transition or observation of effective access |
+| M016 | G002 | K001 | E056 | SI October 2025 consumer terms pp. 25–26 | same | different | silent | Historical edition only. No second admission rule |
+| M017 | G002 | K001 | E057 | SI June 2026 definition and §3.6.3.1 | same | unclear | silent | No pending gate identified. Earlier reservation language unconfirmed in this section |
+| M018 | G002 | K001 | E058 | SI October 2025 consumer terms before §9.3 | same | different | silent | No comparable duration or daily admission outcome established |
+| M019 | G002 | K001 | E059 | DE business account FAQ on instant limits | same | unclear | silent | Business setting only. No pending daily comparison |
+| M020 | G002 | K011 | E055 | SI October 2026 consumer terms p. 21 | same | same | documented | Return then reserve again under authorization for up to 24 hours |
+| M021 | G002 | K011 | E056 | SI October 2025 consumer terms pp. 25–26 | same | same | documented | New reservation for up to 24 hours |
+| M022 | G002 | K011 | E058 | SI October 2025 consumer terms before §9.3 | same | same | documented | Conditional return language and authorization to reserve again pending result |
+| M023 | G002 | K002 | E059 | DE business account FAQ on instant limits | same | same | documented | General transfer or file limit first and additional account limit across channels |

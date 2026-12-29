@@ -1,6 +1,32 @@
 # Decision log
 
-## 2026-12-28 — Two fictional banks
+## 2026-12-29 — Compare unresolved usage in fictional bank profiles
+
+The owner approved specifying the unresolved daily amount as an experimental setting for isolated simulations. This allows the lab to compare access after restoration with the risk of two successes exceeding the daily maximum. Keep both outcomes observable and require an explicit selection. See [[Bank-Configuration]], [[Payment-Rules]] and [[Simulation-Review]].
+
+The country assignments are illustrative. G002 stays open for legal interpretation. This decision covers the comparison design only. It gives no authority to adopt a bank policy, run a trial, release a build or claim compliance.
+
+## 2026-12-28 — Independent banking core and optional blockchain integration
+
+The owner approved a banking core that operates fully without blockchain. Design an optional integration boundary from the outset so blockchain experiments can reuse the same payment service, account controls and journals. Conventional transfers must work without a blockchain node, wallet, credentials or coordinator.
+
+This preserves a baseline for measuring the effects of coordination while keeping normal banking independent of experimental infrastructure. See [[Bank-Infrastructure-Reuse]] for the supporting research and [[System-Boundaries]] for proposed checks. France retains its correspondent role. Adapter details, products, protocols and technology remain open.
+
+## 2026-12-28 — Blockchain interoperability research
+
+The owner approved researching tokenised deposits, account mirrors, shared ledgers and cross-network coordination before finalizing the backend. Compare how banks reuse their existing systems in [[Bank-Infrastructure-Reuse]] and draft observable rules in [[Ledger-Coordination]]. The aim is to identify the integration boundaries early. The existing correspondent route stands. No deployment, protocol, new payment product or advance credit authority is approved by this research decision.
+
+## 2026-12-28 — France as retail bank and EUR correspondent
+
+The owner approved the three-bank topology in [[Payment-Mesh]]. The French bank serves its own retail customers and holds separate EUR correspondent accounts for the Belgian and Moroccan banks. Simulated Swift payments between Belgium and Morocco route through France in both directions. The lab has no direct Belgian–Moroccan settlement route.
+
+This arrangement lets the lab test a three-bank transfer and reconcile the intermediary’s entries independently of customer credit without adding a fourth institution. See [[Correspondent-Payments]] for the account model. Funding limits, message profiles, FX terms and recovery rules remain open.
+
+## 2026-12-28 — Three countries and three banks
+
+The owner expanded the original two-bank scope to three fictional banks, one each in Belgium, Morocco and France. Keep the shared product and separate deployment per bank. This allows the lab to study both intra-SEPA and cross-border exchanges. Specify all six directions.
+
+## 2026-12-28 — Original two-bank scope (bank count superseded)
 
 Use a common codebase for the CLI, SDK, UI and backend. Deploy it independently for two fictional banks. Each bank has its own branding, authentication mechanism and database. Include simulated SEPA payments and Swift messaging in the research scope. Precise coverage remains open.
 

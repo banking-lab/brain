@@ -2,7 +2,7 @@
 
 Can an agent distinguish a delayed payment from a failed one? Can we tell whether its fix worked even if its report sounds convincing?
 
-Banking Lab gives those questions observable answers. Two fictional banks run separate installations of one product. Transfers cross a boundary that neither bank controls. The judge can inspect both sides.
+Banking Lab gives those questions observable answers. Three fictional banks run separate installations of one product. Transfers cross a boundary that neither bank controls. The judge can inspect every participating bank and the simulated intermediaries.
 
 Study three questions separately.
 

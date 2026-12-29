@@ -9,9 +9,17 @@ errors = []
 for file in root.rglob("*.md"):
     if any(part in {".git", ".obsidian", ".trash"} for part in file.relative_to(root).parts):
         continue
-    if file.stem in notes:
+    key = file.stem
+    if file.name == "SKILL.md" and file.parent.parent == root / ".agents/skills":
+        key = file.relative_to(root).as_posix()
+        header = file.read_text().split("---", 2)
+        if (len(header) != 3 or header[0] or
+                f"name: {file.parent.name}" not in header[1].splitlines() or
+                not re.search(r"^description: \S", header[1], re.M) or not header[-1].strip()):
+            errors.append(f"{key}: invalid skill header or empty body")
+    if key in notes:
         errors.append(f"Duplicate note name: {file.stem}")
-    notes[file.stem] = file
+    notes[key] = file
 
 for name in ("README", "AGENTS", "START"):
     if notes.get(name) != root / (name + ".md"):
