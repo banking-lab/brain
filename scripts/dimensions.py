@@ -80,12 +80,16 @@ class Dimensions:
             print(" -", issue)
         print("Execution authority and runtime results are not established by this report.")
 
+        assessed = bool(gaps)
         if not gaps:
             print("Regulatory certainty: UNASSESSED here. Check applicable authorities manually.")
         for gap in gaps:
             if gap not in b.legal.scope:
+                assessed = False
                 print("Regulatory certainty:", gap, "UNASSESSED")
                 continue
+            if set(b.legal.expected(gap)) - b.legal.findings[gap].keys():
+                assessed = False
             flags = b.legal.tasks(gap, deciding=True)
             # Include the additional opinion gate when the legal interpretation workflow is installed.
             if hasattr(b, "interpretation"):
@@ -96,4 +100,8 @@ class Dimensions:
                 print(" -", flag)
         _, reasons = a.readiness(rule)
         print("Release:", "BLOCKED" if reasons else "Check human authorization", "| --ready", rule)
-        return not (reasons or issues or absent or missing or defects or not gaps)
+        # A completed assessment can explicitly record open legal issues.
+        complete = assessed and not (issues or absent or missing or defects)
+        print("Assessment records:", "COMPLETE" if complete else "INCOMPLETE",
+              "| report status only, never a release check")
+        return complete

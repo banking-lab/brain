@@ -355,19 +355,27 @@ class HarnessTests(unittest.TestCase):
             "Other input | Log refusal", "A1 | EARLY refusal") +
             "\n| outcome recovery | ZZ-02 | A2 | LATE pass once after recovery | Repeat | No log |")
 
-    def dimension_status(self):
+    def dimension_status(self, expected=2):
         with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()) as out:
-            self.assertEqual(research.main(["--as-of", "2026-01-01", "--status", "ZZ-02"]), 2)
+            self.assertEqual(research.main(["--as-of", "2026-01-01", "--status", "ZZ-02"]), expected)
         return out.getvalue()
 
     def test_conditional_coverage_never_clears_legal_or_release_gates(self):
         self.dimension_fixture()
-        report = self.dimension_status()
+        report = self.dimension_status(0)
+        self.assertIn("Assessment records: COMPLETE", report)
+        self.assertIn("ZZ-02 G001", self.audit().readiness("ZZ-02")[1])
         for label in ("completeness: CONDITIONAL", "2/2 rules", "readiness: DESIGN ONLY",
                       "certainty: G001 OPEN", "Release: BLOCKED"):
             self.assertIn(label, report)
         self.gov("Readiness-Dimensions", self.boundaries.splitlines()[1])
         self.assertIn("unassessed boundary G001/ZZ-01", self.dimension_status())
+
+    def test_missing_finding_or_unassessed_scope_cannot_pass_status(self):
+        self.assertIn("UNASSESSED", self.dimension_status())
+        self.dimension_fixture()
+        self.gov("Legal-Findings", "# Empty")
+        self.assertIn("Assessment records: INCOMPLETE", self.dimension_status())
 
     def test_simulation_controls_independent_of_case_coverage(self):
         self.dimension_fixture()
@@ -392,7 +400,7 @@ class HarnessTests(unittest.TestCase):
         self.register("legal", "incomplete")
         self.write("05-Specifications/Example.md", self.profiles.split("\n\n")[0])
         self.gov("Readiness-Dimensions", self.boundaries.replace("profile | A1", "input | A1"))
-        report = self.dimension_status()
+        report = self.dimension_status(0)
         self.assertIn("ZZ-02 input", report)
         self.assertIn("certainty: G001 OPEN", report)
         self.assertIn("Release: BLOCKED", report)
