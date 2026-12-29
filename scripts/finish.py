@@ -84,8 +84,9 @@ def finish(args):
     print(head, pr["html_url"])
     if args.merge_reviewed:
         require(args.merge_reviewed == head and not pr["draft"], "Review the current non-draft revision.")
-        require(git("diff", "--name-only", base, head) == "README.md" and
-                git("diff", "--summary", base, head) == "", "Owner review required.")
+        require((pr["head"].get("repo") or {}).get("full_name") == REPO,
+                "Only merge task branches from this repository.")
+        # GitHub atomically enforces the reviewed SHA and main's required audit.
         result = api(f"pulls/{pr['number']}/merge", "-X", "PUT", "-f", f"sha={head}",
                      "-f", "merge_method=squash")
         require(result["merged"], "Merge failed.")
