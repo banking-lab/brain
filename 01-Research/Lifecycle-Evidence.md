@@ -33,4 +33,4 @@ The same €80 credit has different outcomes. A sanctions freeze can accept the 
 - Belgian rules on closing an account with payments in progress, and on a freeze. Only attachment was read.
 - When a French transfer counts as made under S339, and what S338 means for a debit booked before the attachment. In Belgium, whether initiation or the debit marks the line. No ruling on an outgoing transfer under attachment was identified.
 - Whether a freeze or attachment that takes effect after dispatch stops the bank from completing the customer debit, reaches a later credit or prevents reversal of a mistaken credit. The same question covers an ordinary payment already debited but not settled, and whether a frozen instant credit confirms availability. Registered as G015 in [[Knowledge-Gaps]].
-- Whether an order given shortly before death survives it. French and Belgian insolvency and succession law were not searched.
+- Death, incapacity, insolvency and closure by the bank. See [[Holder-Event-Evidence]].

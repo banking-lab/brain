@@ -54,7 +54,7 @@ An independent agent then read the sources and reviewed this follow-up. It found
 - G015 has four recorded attempts and a comparison of two banks, both silent. Its discovery review, legal interpretations, operator and scheme search and independent challenge have not been done. `--work G015` lists them.
 - Structured review of BKS-05 stays blocked by open gaps in its dependencies.
 - Choosing between a contested hold and another safe treatment, closing order and lapse of unused approvals are proposals for the owner.
-- Death, incapacity, insolvency and closure by the bank stop at REVIEW.
+- Death, incapacity, insolvency and closure by the bank were outside this audit. They now follow [[Account-Holder-Events]] under G016.
 - The existing payment examples were not executed. Tags and structure checks do not show that a case is legally correct.
 
 Reopen on a ruling on transfers in progress, a new restriction kind or a change to the closing model.

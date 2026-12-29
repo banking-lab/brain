@@ -64,3 +64,13 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E231 | G015 | BE | reproduction | unconfirmed | Updated to 22 December 2026 | S337 | Official Justel page refused automated access |
 | E232 | G015 | FR | official | unconfirmed | 2022 ruling, later rulings not searched fully | S338 on the court's site | S334 gives the code text it applies |
 | E233 | G015 | FR | official | unconfirmed | 2003 ruling under the 1991 law, later rulings not searched fully | S339 on the court's site | S334 gives the current code text |
+| E280 | G016 | FR | official | unconfirmed | 2021 ruling, later rulings not read | S370 through a hosted reader | Court site refused access to later decisions |
+| E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date, not compared for Book XX |
+| E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
+| E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
+| E285 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Légifrance refused access on the pages tried |
+| E286 | G016 | BE | reproduction | unconfirmed | Updated to 2 April 2026, unofficial | S372 | Official portal not retried. It refused access for G015 |
+| E287 | G016 | BE | reproduction | unconfirmed | Updated to 2 April 2026, unofficial. Regional rules not reviewed | S373 | S376 describes the same duty in practice |
+| E288 | G016 | MA | official | unconfirmed | 2019 consolidation | S250 | S381 agrees on 60 days for closure by the bank |
+| E289 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | No later consolidation searched |
+| E293 | G016 | EU | official | applicable | 2026-12-29 | S077 Articles 55 and 80 | - |
