@@ -37,12 +37,14 @@ The same day a search for the payer's own transfer in progress changed four poin
 
 | Finding | Earlier draft | Now |
 |---|---|---|
-| A French ruling bars earlier transfers from reducing an attached balance | Contested until any decision | ACC-10 keeps the outflow as bank exposure at FR unless a reviewer distinguishes the ruling |
+| A French ruling bars earlier transfers from reducing an attached balance | Contested until any decision | ACC-10 keeps an ordinary outflow as bank exposure at FR unless a reviewer distinguishes the ruling. Extending this to instant holds is a local proposal |
 | A Belgian attachment blocks the whole claim | Limited to the debt, which left money spendable that should be blocked | Whole balance until a recorded limit |
 | A French ruling covers a transfer made before the attachment | Reach open | ACC-12 records the sending time as well |
 | French guidance asks for authorisation before a frozen account is closed | Closure could end the account | ACC-13 waits for the authority |
 
-Belgian commentary is divided on an outgoing order and no ruling was found. Moroccan case law could not be read. A freeze after sending is not addressed by the guidance found. Those cases stay contested.
+Belgian commentary is divided on an outgoing order and no ruling on that case was identified. No Moroccan ruling was found, and the case law site tried refused access. A freeze after sending is not addressed by the guidance found. Those cases stay contested.
+
+An independent agent then read the sources and reviewed this follow-up. It found that the French limit to the debt had been dropped after the first 15 working days, that unavailable money was treated as attached money, and that the ruling was stretched to instant payments. It also found overstated or undated source descriptions. These were corrected, and the pull request records the review of the corrected version.
 
 ## Limits
 
