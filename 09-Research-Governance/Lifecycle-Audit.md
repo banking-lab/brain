@@ -97,6 +97,22 @@ A third agent found the earlier points answered, except the discharged payer, an
 
 Smaller points were added too: a notice to the holder, an enforcement measure that replaces a European order, money held for an order that may still be sent, the label on the Moroccan tax notice and S425 on insolvency.
 
+### What the three rounds have in common
+
+Each round found a rule that treated one event as settling a legal fact. A payment, a release, an insolvency or an attachment changed the money, but the rule did not say which part of the money, on what proof or by whose decision. The other rules were checked stage by stage with those three questions.
+
+| Stage of a restriction | Part of the money | Proof | Decision |
+|---|---|---|---|
+| Notice arrives | Specified amount or whole balance | Was missing. An unverified notice now stops new debits and goes to REVIEW | Qualified reviewer |
+| Order pending or sent | ACC-09 and ACC-10 | Durable order of the two, settlement times | Recorded legal decision |
+| New credit, return or remedy | Protected part, then the missing part | Code, payer or origin, and times | Recorded decision on reach |
+| Restriction narrows | Recorded limit | Was missing. An official document or the creditor's notice | None beyond that proof |
+| Creditor is paid | Due amount only | Named document and objections | Recorded decision |
+| Insolvency opens | Unchanged | Judgment, under [[Account-Holder-Events]] | Recorded decision |
+| Restriction ends | Contested amounts, all or none | Served order, notified release, official act or recorded finding on expiry | None after that proof |
+
+The two missing proofs were added to ACC-08 and to the paragraph on proof. Both are local proposals. This check used the existing notes only and does not replace a new challenge.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
