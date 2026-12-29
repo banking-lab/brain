@@ -74,3 +74,4 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E288 | G016 | MA | official | unconfirmed | 2019 consolidation | S250 | S381 agrees on 60 days for closure by the bank |
 | E289 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | No later consolidation searched |
 | E293 | G016 | EU | official | applicable | 2026-12-29 | S077 Articles 55 and 80 | - |
+| E299 | G016 | BE | reproduction | unconfirmed | Same unofficial text as S337 | S337 | Official portal not retried |

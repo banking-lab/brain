@@ -200,3 +200,4 @@ Record one investigation per row under the conventions in [[Decision-Research]].
 | E296 | G016 | bank | context | S385 | 2026-12-29 | Beobank | Articles 18.1 and 18.2 | Belgian accounts after a death | Standing orders and direct debits deleted on notice. A sent transfer is not addressed |
 | E297 | G016 | bank | context | S345 | 2026-12-29 | Crédit Mutuel | Articles 14 and 15.2 | French business accounts after a death or closure | Nothing initiated after death is posted. Cover kept for operations in progress at closure. Earlier orders not addressed |
 | E298 | G016 | scheme | context | S176 | 2026-12-29 | EPC | Code MD07 | Ordinary credit transfer to a payee who has died | Return allowed, barred in some countries. Payer death not addressed |
+| E299 | G016 | law | context | S337 | 2026-12-29 | Belgium | Article 1675/7 | Belgian consumer debt settlement | Assets become unavailable the day after the notice is drawn up. A sent transfer is not mentioned |
