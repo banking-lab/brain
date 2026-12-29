@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+while read -r src local_oid dst remote_oid
+do
+    if [ "$dst" = refs/heads/main ]; then
+        echo "Use a pull request for main." >&2
+        exit 1
+    fi
+    case "$local_oid" in
+        *[!0]*)
+            if [ "$(git write-tree)" != "$(git rev-parse "$local_oid^{tree}")" ]; then
+                echo "The push must match the validated index." >&2
+                exit 1
+            fi
+            python3 -B scripts/validate.py
+            ;;
+    esac
+done

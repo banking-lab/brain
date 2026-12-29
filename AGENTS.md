@@ -17,6 +17,14 @@ Read [README.md](README.md), the [current handoff](START.md), the [decision log]
 - Keep findings and decisions in the notes that own them. When the project state changes, refresh the current handoff in START.md with the date, next task, evidence links and unresolved questions. Keep private chat history out of the handoff.
 - Check local links and instruction pointers with `python3 scripts/check_vault.py` from the root. Without Python, follow the index links, resolve wikilinks by filename and inspect the instruction pointers manually. Run `git diff --check` for edits and report what was actually verified.
 
+## Finish every editing task
+
+- Use this workflow with any agent or by hand. Read-only tasks need no commit. Respect explicit local-only requests. The owner authorizes scoped task pushes and pull requests to the existing Banking Lab origin. Keep GitHub Actions disabled while private. Revisit CI and branch protection when public.
+- Review the tracked hooks and run `python3 -B scripts/finish.py --install` once per clone. Use Python 3.10+, Git and authenticated GitHub CLI. For an existing hook setup, preserve it and integrate the checks before proceeding. Start new work from freshly fetched origin/main on a unique `task/<name>` branch. Isolate unrelated work in a separate worktree.
+- Inspect the diff and new files for sensitive data and scope. Stage only the task's paths or hunks. Review `git diff --cached`. From the root run `python3 -B scripts/finish.py -m "Describe the completed change"`. It commits, pushes and opens or reuses a pull request. Use `--resume` after a successful commit if delivery was interrupted. Never force push or bypass failed checks.
+- Request an independent read-only agent review of the full PR diff at the exact head. Resolve findings and repeat review after changes. If unavailable, leave the PR open and report the gap. Only for a README-only typo or link correction with a clean independent review, run `python3 -B scripts/finish.py --merge-reviewed FULL_SHA` automatically. This command treats the supplied revision as the caller's review attestation. Leave everything else for owner merge. A merge confers no policy, experiment or builder approval.
+- Before ending, verify `git status -sb`, the remote revision and PR state. Report the commit, PR, checks, review and any unfinished work. Git hooks run on commits and pushes. Agents must invoke the finish step themselves. Local hooks cannot enforce rules on other clones.
+
 ## Research harness
 
 - For research or specification work follow [Research methodology](09-Research-Governance/Research-Methodology.md). The portable workflows in .agents/skills/ are also readable as ordinary Markdown.

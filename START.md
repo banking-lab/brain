@@ -6,6 +6,7 @@ For tools that do not discover repository instructions, paste this prompt with y
 
 ## Current handoff · 2026-12-29
 
+- **Delivery** — Follow [Finish every editing task](AGENTS.md#finish-every-editing-task). Local checks run on commit and push. Revisit hosted checks and main protection when public.
 - **Stage** — research and specification. The owner approved an independent banking core with optional blockchain integration designed in from the start. France remains the EUR correspondent. No application or judge has been built.
 - **Agreed scope** — [Decision log](07-Decisions/Decision-Log.md).
 - **Evidence** — [European credit transfers](01-Research/European-Credit-Transfers.md), [ISO 20022](02-Domain-Knowledge/Payment-Messages.md) and [correspondent payments](01-Research/Correspondent-Payments.md) are documentary research.
