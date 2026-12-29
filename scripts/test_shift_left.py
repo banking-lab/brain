@@ -4,6 +4,7 @@ from datetime import date
 from io import StringIO
 import json
 import os
+import re
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -59,8 +60,9 @@ class DraftTests(TemporaryCase):
             self.assertIn("Lifecycle review [no wording match, still ask]", text)
         self.assertRegex(text, r"No wording matched for: .*\bdeadline\b.*not clearance")
 
-    def test_locations_are_grouped(self):
-        self.assertIn("Race review [possible lines Draft.md:1, Draft.md:3]", self.prompts("Retry\nplain\nCancel"))
+    def test_every_location_is_listed(self):
+        self.assertIn("Race review [possible lines Draft.md:1,3]", self.prompts("Retry\nplain\nCancel"))
+        self.assertIn("Draft.md:1,2,3,4,5,6,7,8,9]", self.prompts("\n".join(["Account close dialog"] * 9)))
 
 
 class ImpactTests(TestCase):
@@ -89,10 +91,44 @@ class ImpactTests(TestCase):
 
     def test_cited_sources_never_look_unused(self):
         self.assertEqual(self.data["S091"]["impact"], [])
-        self.assertIn("G002", self.data["S091"]["decision_research"])
-        for sid, cells in self.audit.sources.items():
-            url = research.URL.search(cells[0])[1].split("#")[0]
-            self.assertEqual(self.data[sid]["named_or_cited_in"], sorted(self.audit.urls[url]), sid)
+        self.assertIn("G002", self.data["S091"]["open_gaps"])
+        self.assertIn("Ordinary-Liability", self.data["S186"]["named_or_cited_in"])
+
+    def test_named_notes_match_the_files(self):
+        # Read the files directly. Comparing with the audit's own maps hid missing mentions.
+        texts = {p.stem: p.read_text(encoding="utf-8") for area in research.AREAS
+                 for p in (sl.ROOT / area).rglob("*.md")}
+        words = {name: set(re.findall(r"[A-Za-z0-9-]+", re.sub(r"\]\([^)]*\)", "]", text)))
+                 for name, text in texts.items()}
+        for key, row in self.data.items():
+            named = {name for name in texts if key in words[name]}
+            if key in self.audit.sources:
+                url = re.search(r"\]\(([^)#]+)", self.audit.sources[key][0])[1]
+                named |= {name for name, text in texts.items() if re.search(re.escape(url) + r"[)#]", text)}
+            self.assertLessEqual(named, set(row["named_or_cited_in"]), key)
+
+    def test_governance_mentions(self):
+        self.assertIn("Knowledge-Gaps", self.data["ACC-01"]["governance_notes"])
+        for sid in self.audit.sources:
+            row = self.data[sid]
+            if not any(row[n] for n in ("impact", "named_or_cited_in", "governance_notes", "open_gaps")):
+                for folder in (sl.GOV, "07-Decisions"):
+                    for path in (sl.ROOT / folder).glob("*.md"):
+                        if path.stem not in research.INDEXES:
+                            self.assertNotRegex(path.read_text(encoding="utf-8"), rf"\b{sid}\b", path.name)
+
+    def test_open_gaps_and_flags(self):
+        table = (sl.ROOT / sl.GOV / "Knowledge-Gaps.md").read_text(encoding="utf-8")
+        for gap, rules in re.findall(r"^\| (G\d+) \| ([^|]+) \|", table, re.M):
+            self.assertIn(gap, self.data[gap]["open_gaps"])
+            for rid in rules.split():
+                self.assertIn(gap, self.data[rid]["open_gaps"])
+                self.assertIn(gap, self.data[rid]["direct_flags"][rid])
+        self.assertIn("G002", self.data["REC-02"]["open_gaps"])
+        self.assertEqual(self.data["CFG-01"]["open_gaps"], [])
+        with redirect_stdout(StringIO()) as out:
+            research.main(["--impact", "INS-07"])
+        self.assertRegex(out.getvalue(), r"Open gaps .*: G002\nDirect flags INS-07: G002")
 
     def test_commands_show_the_same_relations(self):
         for args in (["--impact", "ACC-01"], ["--review", "ACC-01"]):
@@ -189,6 +225,12 @@ class IndexTests(TemporaryCase):
         with self.assertRaisesRegex(ValueError, "broken vault"):
             self.get()
 
+    def test_change_during_indexing_is_refused(self):
+        with patch.object(sl, "fingerprint", side_effect=["before", "after"]), \
+                self.assertRaisesRegex(ValueError, "changed during indexing"):
+            self.get()
+        self.assertFalse(self.file.exists())
+
     def test_fingerprint_covers_every_input(self):
         seen = {sl.fingerprint(self.root)}
         for name in ("scripts/x.py", ".agents/skills/x/SKILL.md", "09-Research-Governance/X.md", "42-New/X.md"):
@@ -230,21 +272,47 @@ class DeliveryTests(TemporaryCase):
         sl.check_diff("main", staged, self.root)
 
     def test_valid_record(self):
-        good = RECORD.replace("one thing", "another thing")
+        good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
         for staged in (True, False):
             for where in ("START.md", sl.FINDINGS):
                 self.check(record=good, where=where, staged=staged)
+        for evidence in ("[a](a.py)", "../scripts/a.py", "./scripts/a.py", "a.py", "[[Note#Part]]", "commit 0123abc",
+                         "test_real passes", "https://github.com/banking-lab/brain/pull/15", "PR #15",
+                         "[[05-Specifications/Note|the note]]", "R1 changed"):
+            with self.subTest(evidence):
+                files = {"scripts/a.py", "START.md", "05-Specifications/Note.md"}
+                fields = sl.RECORD.findall(good.replace("See `scripts/a.py`", evidence))[0]
+                self.assertEqual(sl.record_problems(
+                    fields, files, {"R1"}, {"0123abc", "test_real"}.__contains__), [])
+        self.check(record=good.replace("Return to audit", "None."))
+        self.git("reset", "-q", "--hard", "main")
+        self.write("scripts/test_a.py", "def test_real(self):")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "test")
+        head = subprocess.check_output(["git", "-C", str(self.root), "rev-parse", "--short=9", "HEAD"], text=True)
+        self.git("branch", "-f", "main")
+        for staged in (True, False):
+            for evidence in ("Commit " + head.strip(), "test_real passes"):
+                self.check(record=good.replace("See `scripts/a.py`", evidence), staged=staged)
+            with self.assertRaises(ValueError):
+                self.check(record=good.replace("See `scripts/a.py`", "test_missing at 1234567"), staged=staged)
         self.git("config", "color.diff", "always")
         self.check(record=good)
 
     def test_worthless_records(self):
-        good = RECORD.replace("one thing", "another thing")
+        good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
         for record in (
                 None, RECORD, RECORD.replace("Probe one thing", "probe, one thing!"),
                 RECORD.replace("swapped", "swapped again"),
                 "- Task: question Counterexample: attempted case Disposition: classification "
                 "Evidence: result Resume: next action",
                 "- Task: x Counterexample: y Disposition: z Evidence: a Resume: b",
+                "- Task: tbd tbd Counterexample: tbd tbd Disposition: Isolated draft error Evidence: `scripts/a.py` Resume: tbd",
+                good.replace("scripts/a.py", "README.md"),
+                "- Task: my question Counterexample: an attempted case Disposition: existing checks suffice classification "
+                "Evidence: `scripts/a.py` Resume: the next action",
+                good.replace("scripts/a.py", "START.md"), good.replace("Three orders swapped", "None"),
+                RECORD.replace("Probe one thing", "Something reworded entirely"),
                 good.replace("Isolated draft error", "All is fine"),
                 good.replace("scripts/a.py", "scripts/missing.py"),
                 good.replace("See `scripts/a.py`", "It works now"),
@@ -258,6 +326,7 @@ class DeliveryTests(TemporaryCase):
                      "09-Research-Governance/Coverage-Matrix.md", "42-Unheard-Of/X.md"):
             with self.subTest(path), self.assertRaisesRegex(ValueError, "Add a shift-left record"):
                 self.check(path)
+        self.assertEqual(sl.EXEMPT, {"README.md", "LICENSE", "START.md", sl.FINDINGS})
         for path in sl.EXEMPT:
             self.check(path)
 
@@ -272,6 +341,11 @@ class DeliveryTests(TemporaryCase):
         self.git("commit", "-qam", "work")
         with self.assertRaises(ValueError):
             sl.check_diff("main", False, self.root)
+
+    def test_rename_out_of_scope_is_seen(self):
+        self.git("mv", "-f", "scripts/a.py", "README.md")
+        with self.assertRaisesRegex(ValueError, "scripts/a.py"):
+            sl.check_diff("main", True, self.root)
 
     def test_bad_base_is_reported(self):
         with self.assertRaises(ValueError):
@@ -316,13 +390,17 @@ class QueueTests(TemporaryCase):
         queued = dict(self.first, state="queued")
         active = dict(self.first, id="other", state="active", owner="someone")
         self.handoff("- **Next task** — `first` for R1", queued)
-        self.handoff("- **Next task** — continue `other`", active, queued)
+        self.handoff("- **Next task** — `other`, already started", active, queued)
         self.handoff("- **Next task** — none eligible", self.first)
+        self.handoff("- **Next task** — `first`, starting from `main`. Uses SHA-256, ISO-20022, PR-15, "
+                     "R2026 and CT-01. Run `python3 -B scripts/shift_left.py next`", queued)
         for line, task in [("- **Next task** — repeat the finished audit", queued),
                            ("- **Next task** — `other`", queued), ("no task", queued),
                            ("- **Next task** — `first`", self.first),
                            ("- **Next task** — `first`\n- **Next task** — `first`", queued),
-                           ("- **Next task** — `first` for ZZ-99", queued),
+                           ("- **Next task** — `first` for R99", queued),
+                           ("- **Next task** — the finished audit, not `first`", queued),
+                           ("- **Next task** — none eligible", queued),
                            ("- **Next task** — `first`", dict(queued, rule="ZZ-99")),
                            ("- **Next task** — `first`", dict(queued, state="odd"))]:
             with self.subTest(line), self.assertRaises(ValueError):
@@ -335,11 +413,12 @@ class QueueTests(TemporaryCase):
 class CommandTests(TestCase):
     def test_options_reach_the_checks(self):
         with patch.object(sl, "lookup", return_value={}) as lookup, patch.object(sl, "check_diff") as check, \
-                redirect_stdout(StringIO()):
+                redirect_stdout(StringIO()) as out:
             for extra, fresh in ([], False), (["--fresh"], True):
                 with patch.object(sys, "argv", ["x", "assess", "ACC-01", *extra]):
                     sl.main()
                 self.assertEqual(lookup.call_args.args, (sl.ROOT, ["ACC-01"], fresh))
+                self.assertIn("An empty list is not clearance", out.getvalue())
             for extra, staged in ([], False), (["--staged"], True):
                 with patch.object(sys, "argv", ["x", "delivery", "main", *extra]):
                     sl.main()

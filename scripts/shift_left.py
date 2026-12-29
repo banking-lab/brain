@@ -22,6 +22,7 @@ RECORD = re.compile(r"^- Task: (.+) Counterexample: (.+) Disposition: (.+) Evide
 FIELDS = ("Task", "Counterexample", "Disposition", "Evidence", "Resume")
 DISPOSITIONS = ("reusable method weakness", "isolated draft error", "missing source or authority",
                 "owner trade-off", "existing checks suffice")
+FILLER = set("question attempted case classification result next action tbd todo na n a x y z see".split())
 
 
 def select(tasks, rules):
@@ -147,21 +148,26 @@ def words(text):
     return re.findall(r"\w+", text.casefold())
 
 
-def record_problems(fields, files, ids):
+def record_problems(fields, files, ids, exists=lambda name: False):
     """Check form and that evidence points at something real. A reviewer judges the content."""
     problems = []
-    template = ("question", "attempted case", "classification", "result", "next action")
-    for name, value, unfilled in zip(FIELDS, fields, template):
-        if len(words(value)) < 2 or " ".join(words(value)) == unfilled:
+    for name, value in zip(FIELDS, fields):
+        said = set(words(value)) - FILLER
+        if len(said) < (1 if name == "Evidence" or "none" in said and name == "Resume" else 2):
             problems.append(f"{name} is empty or still a placeholder")
     if not fields[2].casefold().startswith(DISPOSITIONS):
-        problems.append("Disposition must start with a finding named in Harness-Improvement.md")
-    stems = {Path(f).stem for f in files}
-    cited = re.findall(r"[\w./-]+\.(?:md|py|json|yml)\b", fields[3])
-    notes = re.findall(r"\[\[([^\]|#]+)", fields[3])
+        problems.append("Disposition must start with one of: " + ", ".join(DISPOSITIONS))
+    # Accept root paths, relative links and wikilinks by comparing the trailing path.
+    cited = [re.sub(r"^(?:\.{1,2}/)+", "", c) for c in re.findall(r"[\w./-]+\.(?:md|py|json|yml)\b", fields[3])]
+    cited += [n.strip().removesuffix(".md") + ".md" for n in re.findall(r"\[\[([^\]|#]+)", fields[3])]
     named = re.findall(r"\b(?:[A-Z]{2,8}-\d{2,}|R\d+|[SG]\d{3,}|HF\d{2,})\b", fields[3])
-    if not (set(cited) & files or set(notes) & stems or set(named) & ids):
-        problems.append("Evidence must name an existing file, note or indexed ID")
+    # The record's own files and the front page are not evidence for it.
+    usable = files - EXEMPT
+    checkable = re.findall(r"\b(?:[0-9a-f]{7,40}|test_\w+)\b", fields[3])
+    pull = re.search(r"(?:/pull/|\bPR #?|#)\d+\b", fields[3])
+    if not (any(("/" + f).endswith("/" + c) for c in cited for f in usable)
+            or set(named) & ids or any(map(exists, checkable)) or pull):
+        problems.append("Evidence must name an existing file, note, indexed ID, test or commit, or a pull request")
     return problems
 
 
@@ -186,8 +192,23 @@ def check_diff(base, staged=False, root=ROOT):
         return "\n".join(git("show", f"{revision}:{n}") for n in names if n in available)
 
     now = "" if staged else "HEAD"
-    old = {tuple(words(r[0])) for r in RECORD.findall(read(base, ("START.md", FINDINGS)))}
-    new = [r for r in RECORD.findall(read(now, ("START.md", FINDINGS))) if tuple(words(r[0])) not in old]
+    def key(fields):
+        return tuple(tuple(words(f)) for f in fields)
+
+    def exists(name):
+        try:
+            if name.startswith("test_"):
+                return bool(git("grep", "-l", *(["--cached"] if staged else []), "-e", f"def {name}(",
+                                *([] if staged else ["HEAD"]), "--", "scripts"))
+            return git("cat-file", "-t", name).strip() == "commit"
+        except ValueError:
+            return False
+
+    # A reworded Task over old content, or old Task over new content, is not a new record.
+    old = [key(r) for r in RECORD.findall(read(base, ("START.md", FINDINGS)))]
+    tasks, bodies = {r[0] for r in old}, {r[1:] for r in old}
+    new = [r for r in RECORD.findall(read(now, ("START.md", FINDINGS)))
+           if key(r)[0] not in tasks and key(r)[1:] not in bodies]
     if not new:
         raise ValueError("Add a shift-left record with a new Task as described in Harness-Improvement.md. "
                          "Changed: " + ", ".join(sorted(changed - EXEMPT)[:5]))
@@ -195,7 +216,7 @@ def check_diff(base, staged=False, root=ROOT):
                                                 "Harness-Findings")])
     ids = set(re.findall(r"^\| ([A-Z]+-?\d+) \|", index, re.M))
     for record in new:
-        problems = record_problems(record, files, ids)
+        problems = record_problems(record, files, ids, exists)
         if problems:
             raise ValueError(f"Shift-left record '{record[0][:60]}': " + ". ".join(problems))
 
@@ -217,11 +238,14 @@ def check_handoff(root):
     if len(lines) != 1:
         raise ValueError("START.md needs exactly one Next task line")
     allowed = {t["id"] for t in tasks if t["state"] == "active"} | ({task["id"]} if task else set())
-    named = set(re.findall(r"`([a-z][a-z0-9-]*)`", lines[0]))
-    if not (named and named <= allowed if allowed else "none eligible" in lines[0].casefold()):
-        raise ValueError("START.md Next task must name only active or next eligible queue IDs: "
+    lead = re.match(r" — (?:`([a-z][a-z0-9-]*)`|none eligible\b)", lines[0])
+    if not lead or (lead[1] not in allowed if allowed else lead[1]):
+        raise ValueError("START.md Next task must start with an active or the next eligible queue ID: "
                          + (", ".join(sorted(allowed)) or "none eligible"))
-    unknown = set(re.findall(r"\b" + research.RULE + r"\b", text)) - rules
+    # Only prefixes in use, so standards such as SHA-256 are not mistaken for rules.
+    prefixes = {re.match("[A-Z]+", r)[0] for r in rules}
+    unknown = {r for r in re.findall(r"\b" + research.RULE + r"\b", text)
+               if re.match("[A-Z]+", r)[0] in prefixes} - rules - set().union(*research.NON_RULES.values())
     if unknown:
         raise ValueError("START.md names unknown rules " + ", ".join(sorted(unknown)))
 
@@ -258,7 +282,8 @@ def main():
         keys = args.keys
     for key, row in lookup(ROOT, keys, args.fresh).items():
         print(key, json.dumps(row, sort_keys=True))
-    print("Only declared relations are searched. An empty list is not clearance. Unlinked rules are leads.")
+    from review import UNSEARCHED
+    print("An empty list is not clearance. Unlinked rules are leads.", UNSEARCHED)
     print("Advisory only. Challenge the framing and test a contrary case. Resume the original task.")
 
 

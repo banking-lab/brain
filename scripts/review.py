@@ -36,6 +36,8 @@ CUES = {
     "consent": r"authori[sz]\w*|consent|revok(?:e[ds]?|ing)|(?:ir)?revocab(?:le|ility)|revocations?|eligib\w*|route|verification|payee check",
 }
 PATTERNS = {key: re.compile(r"\b(?:" + pattern + r")\b", re.I) for key, pattern in CUES.items()}
+UNSEARCHED = ("Root files, Templates, skills and scripts are not searched, nor prose that "
+              "describes a rule without its ID.")
 HEADER = ["Checks", "Rules", "Trigger", "Expected evidence", "Forbidden", "Inconclusive if"]
 
 
@@ -93,9 +95,12 @@ def print_prompts(lines):
     """Ask every shared question once. Wording only decides which lines to list."""
     lines = list(lines)
     for name, (_, question) in PROMPTS.items():
-        found = list(dict.fromkeys(place for place, text in lines
-                                   if all(p.search(text) for p in PROMPT_PATTERNS[name])))
-        leads = ", ".join(found[:5]) + (f" and {len(found) - 5} more" if len(found) > 5 else "")
+        found = {}
+        for (note, n), text in lines:
+            if all(p.search(text) for p in PROMPT_PATTERNS[name]):
+                found.setdefault(note, set()).add(n)
+        # List every line. A cut-off list can hide the only relevant one.
+        leads = "; ".join(f"{note}:{','.join(map(str, sorted(ns)))}" for note, ns in found.items())
         print(f"{name} [{'possible lines ' + leads if leads else 'no wording match, still ask'}] {question}")
 
 
@@ -106,7 +111,7 @@ def draft_questions(path):
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.startswith(("#", "Draft for owner review")):
             continue
-        lines.append((f"{path.name}:{n}", line))
+        lines.append(((path.name, n), line))
         flags = cues(line)
         # Capacity at reservation and at booking can refer to the same funds.
         if re.search(r"\b(?:available (?:[A-Z]{3} |customer )?(?:below|balance|funds|amount)|"
