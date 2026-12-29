@@ -161,9 +161,10 @@ class Audit:
                 continue
             form = re.search(r"(?:^|[ .])Form: (scan|amending|scan amending|text)$", scope)
             rest = scope[:form.start()] if form else scope
-            # One exact mark at the end. Refuse a label that opens a sentence or precedes a mark word,
+            # One exact mark at the end. Refuse a label that opens a sentence or precedes a mark word with punctuation between,
             # so ordinary wording such as a claim form stays valid.
-            stray = re.search(r"(?:^|[.(\]]\s*)forms?\s*[:;=].{0,20}|\bforms?\s*[:;=]\s*(?:scan|amending|text)", rest, re.I)
+            stray = re.search(r"(?:^|[.;(\]*-]\s*)forms?\s*[:;=].{0,20}|\b(?:forms?|from)\s*[^\w\s]\W*(?:scan|amending|text)\w*",
+                              rest, re.I)
             if stray:
                 self.errors.append(f"{key} source form must end the scope once as Form: scan, amending, "
                                    f"scan amending or text. Found: {stray[0].strip()}")

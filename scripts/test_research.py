@@ -123,9 +123,13 @@ class HarnessTests(unittest.TestCase):
             self.assertEqual(audit.forms.get("S001"), form)
         for mark in ("Form: Amending", "Form: amending, scan", "form: scan", "Form: scanned", "Form: scan. Later note", "Form:",
                      "Form: scan amending. Form: text", "Forms: amending", "Form; scan", "Form = scan", "(Form: scan)",
-                     "Form: ammending", "Copy read, form: scan"):
+                     "Form: ammending", "Copy read, form: scan", "[note] Form: ammending", "Copy read; Form: ammending",
+                     "- Form: ammending", "**Form:** scan", "Form, scan", "From: scan", "From: scan. Form: text",
+                     "Form – amending. Form: text", "Form = ammending"):
             self.gov("Source-Registry", self.source.replace("Section 1", "Section 1. " + mark))
-            self.assertTrue(any("source form" in e and "orm" in e.split("Found")[1] for e in self.audit().errors), mark)
+            found = [e.split("Found: ")[1] for e in self.audit().errors if "source form" in e]
+            self.assertTrue(found and found[0] in "Section 1. " + mark, mark)
+            self.assertTrue(mark == "Form:" or len(found[0]) > 7, mark)
         for phrase in ("Read from text layer", "Claim form: Annex II", "Applies from amending act 2026/1", "Form 12 only",
                        "Order form; see Annex", "Copy from scan service", "Unofficial form of the text"):
             self.gov("Source-Registry", self.source.replace("Section 1", phrase + ". Form: scan"))
