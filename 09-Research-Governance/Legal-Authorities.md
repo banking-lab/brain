@@ -204,6 +204,12 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E556 | G017 | MA | official | unconfirmed | Consolidated 18 March 2021, later amendments not reviewed | Copy saved earlier on this date from the ministry's portal, which refused a later connection | WIPO Lex link returned a web page and not the text |
 | E557 | G016 | FR | reproduction | historical | Ruling of 2011 on its own facts | S480 Juricaf copy | Official site not opened. S347 cites the same article for bank accounts |
 | E559 | G016 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 | Unofficial copy of Article 882 |
+| E563 | G017 | FR | reproduction | historical | Ruling of 2010 under the old consumer code | S483 copy of the French commission | Later appeal not checked |
+| E564 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S484 | Unofficial copy of named articles |
+| E565 | G017 | FR | reproduction | historical | Ruling of 2009 under the old consumer code | S490 copy of the French commission | Later appeal not checked |
+| E567 | G017 | BE | reproduction | unconfirmed | Consolidation read on 29 December 2026 | S486 | Unofficial French text |
+| E568 | G017 | MA | reproduction | unconfirmed | Text of 2011 | S487 | Private copy. The ministry's site refused the connection |
+| E570 | G017 | FR | reproduction | historical | Ruling of 1996 on its own facts | S489 Juricaf copy | Official site not opened |
 | E542 | G017 | FR | reproduction | historical | Ruling on its own facts | S476 Juricaf copy | Official site not opened |
 | E543 | G017 | FR | reproduction | historical | Ruling on its own facts | S477 Juricaf copy | Official site not opened |
 | E544 | G017 | FR | reproduction | historical | Ruling on its own facts | S478 Juricaf copy | Official site not opened |
