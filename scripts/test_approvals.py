@@ -196,7 +196,10 @@ class ApprovalTests(TestCase):
         for lines, passes in (
                 ([self.withdrawn()], True),
                 ([approved + now], True),
-                ([approved + self.old, approved + now], True),
+                ([self.withdrawn(), approved + now], True),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, REASON.")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, x.")], False),
+                ([self.withdrawn(start="- Withdrawn 2099-01-01, a new limit was needed.")], False),
                 ([], False),
                 ([approved + self.old], False),
                 ([approved + "a" * 64], False),
@@ -217,6 +220,80 @@ class ApprovalTests(TestCase):
                     path.write_bytes(path.read_text(encoding="utf-8").replace("\n", end).encode())
                     self.git("add", "-A")
                     self.kept(staged=True) if passes else self.undone(staged=True)
+
+    def test_an_ended_approval_comes_back_only_with_a_new_line(self):
+        live, review = "- Owner approved ZZ-02 " + self.old, "- Independent review passed ZZ-02 " + self.old
+        mark = "- Withdrawn 2026-01-01, a new limit was needed. "
+        self.git("checkout", "-q", "main")
+        self.log(mark + live[2:], mark + review[2:])
+        self.git("commit", "-qam", "ended")
+        self.git("checkout", "-q", "-B", "task")
+        for lines, problem in (([live, mark + review[2:]], "owner approval of ZZ-02 at"), ([mark + live[2:], review], "independent review of ZZ-02 at"),
+                               ([live, review], "takes the mark off"), ([mark + live[2:], mark + review[2:], live, review], ""),
+                               ([mark + live[2:], mark + review[2:], live, "- Owner approved ZZ-02 " + "a" * 64], "more than one approval")):
+            self.log(*lines)
+            self.git("add", "-A")
+            with self.subTest(lines):
+                if problem:
+                    with self.assertRaisesRegex(ValueError, problem) as caught:
+                        approvals.keep(self.root, "main", True)
+                    self.assertNotIsInstance(caught.exception, approvals.Undone)
+                else:
+                    self.kept(staged=True)
+        # Two live lines that main already holds do not stop other work.
+        self.git("checkout", "-qf", "main")
+        self.log(live, "- Owner approved ZZ-02 " + "a" * 64)
+        self.git("commit", "-qam", "two")
+        self.git("checkout", "-q", "-B", "task")
+        self.commit(("README.md", "x"))
+        self.kept()
+
+    def test_a_push_may_wait_for_the_answer(self):
+        self.edit(NOTE, "Other", "Changed")
+        with (self.root / shift_left.FINDINGS).open("w") as log:
+            log.write(test_parallel.RECORD.format("Change the example rule").replace("a Disposition: b Evidence: c "
+                      "Resume: d", "Renew an approval Disposition: Existing checks suffice. Evidence: [[Example]] Resume: None"))
+        self.git("add", "-A")
+        self.git("commit", "-qm", "record")
+        with redirect_stdout(StringIO()) as out:
+            shift_left.check_diff("main", root=self.root, push=True)
+        self.assertRegex(out.getvalue(), "undoes owner approvals .*cannot be merged before")
+        with redirect_stdout(StringIO()), self.assertRaises(approvals.Undone):
+            shift_left.check_diff("main", root=self.root)
+        self.commit((approvals.LOG, "# Decisions\n\n" + self.withdrawn().replace("2026-01-01", "2026-02-30") + "\n"))
+        with redirect_stdout(StringIO()) as out:
+            shift_left.check_diff("main", root=self.root, push=True)
+        self.assertIn("cannot be merged before", out.getvalue())
+
+    def test_an_approved_set_that_stops_counting_is_named(self):
+        every = "outcome authority logging monitoring audit tracing privacy proof"
+        self.git("checkout", "-q", "main")
+        cases = (self.root / "05-Specifications/Cases.md").read_text(encoding="utf-8")
+        self.commit(("05-Specifications/Cases.md", cases.replace("outcome authority", every)))
+        rev = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.log(f"- Independent review passed ZZ-02 {rev}", f"- Owner approved ZZ-02 {rev}")
+        self.git("commit", "-qam", "approved")
+        source = (self.root / "09-Research-Governance/Source-Registry.md").read_text(encoding="utf-8")
+        self.commit(("09-Research-Governance/Source-Registry.md", source.replace("| 30 |", "| 3650 |")))
+        rev = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.log(f"- Independent review passed ZZ-02 {rev}", f"- Owner approved ZZ-02 {rev}")
+        self.git("commit", "-qam", "approved again")
+        self.assertEqual(approvals.load(self.root, "HEAD").ready(), ["ZZ-02"])
+        self.git("checkout", "-q", "-B", "task")
+        self.commit(("README.md", "x"))
+        self.assertEqual(self.found(), [])
+        self.commit(("09-Research-Governance/Knowledge-Gaps.md", "| G001 | ZZ-01 | Conflict | Check |"))
+        self.assertRegex(" ".join(self.found()), "The approved set ZZ-02 stops counting: .*ZZ-01 G001")
+        self.kept()
+        # A mark on the wrong line is easy to set, because the log starts with the newest entry.
+        self.git("reset", "-q", "--hard", "main")
+        for text in ("", "Changed"):
+            if text:
+                self.edit(NOTE, "Other", text)
+            self.log(self.withdrawn(rev))
+            self.git("commit", "-qam", "mark", "--allow-empty")
+            self.kept()
+            self.assertRegex(" ".join(self.found()), "The approved set ZZ-02 stops counting: .*missing owner approved")
 
     def test_a_dropped_line_and_a_removed_rule_are_refused(self):
         self.commit((approvals.LOG, "# Decisions\n"))

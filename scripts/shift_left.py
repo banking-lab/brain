@@ -176,7 +176,7 @@ def record_problems(fields, files, ids, exists=lambda name: False):
     return problems
 
 
-def check_diff(base, staged=False, root=ROOT):
+def check_diff(base, staged=False, root=ROOT, push=False):
     def git(*args):
         run = subprocess.run(["git", "-C", str(root), *args], stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, text=True, encoding="utf-8")
@@ -193,7 +193,13 @@ def check_diff(base, staged=False, root=ROOT):
     # First, so that a missing record below cannot hide it.
     import approvals
     approvals.warn(root, base, staged)
-    approvals.keep(root, base, staged)
+    try:
+        approvals.keep(root, base, staged)
+    except approvals.Undone as error:
+        # Someone must read a new text before the owner can answer. The hosted check and the merge refuse it until then.
+        if not push:
+            raise
+        approvals.show_warnings([f"{error} You can push this for a review and the owner's answer. It cannot be merged before."], "Not mergeable")
     import reviewed
     reviewed.check(root, upstream, staged)
     listing = ["ls-files", "-z"] if staged else ["ls-tree", "-r", "-z", "--name-only", "HEAD"]
@@ -298,6 +304,7 @@ def main():
     sub = cmd.add_parser("delivery")
     sub.add_argument("base")
     sub.add_argument("--staged", action="store_true")
+    sub.add_argument("--push", action="store_true", help="only warn about an approval that would end, because a push merges nothing")
     sub = cmd.add_parser("ids", help="next unused IDs and clashes with other branches")
     sub.add_argument("prefixes", nargs="+")
     sub = cmd.add_parser("changes", help="what changed since the recorded challenge of a gap")
@@ -314,7 +321,7 @@ def main():
             raise SystemExit(2)
         return
     if args.command == "delivery":
-        check_diff(args.base, args.staged)
+        check_diff(args.base, args.staged, push=args.push)
         return
     if args.command == "handoff":
         check_handoff(ROOT)
