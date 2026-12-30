@@ -28,8 +28,8 @@ One agent followed 15 payments through the earlier text and found eight points a
 The reader and the reviewer of the full difference passed the 28 rules, and the reviewer of sources passed what the text says about them. Three small wordings in ACC-25 and SCT-21 followed, which reviewers had suggested. The reader and the reviewer of the full difference read them again and passed. After that only the script changed, which gave the revisions below, and the reviewer of the full difference checked that no word of the rules had changed. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
 
 ```text
-SCT-21 be8050b2c66801061affb7d827fb34dc5a95a84c2c25aa44070f9ecda0bc1ae2
-SCT-06 40412210c99d23dd9653bd2c8e8d5e5bc78f9ce3cd5568d896d1507e64842cfb
+SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+SCT-06 7b5bc605b511d27ffe5a1ce5f3759904c35e13963bd06e4285315edfdd3fb0ea
 ```
 
 `python3 -B scripts/research.py --ready SCT-21` prints the current revision, and the same works for SCT-06. If one differs, this result no longer applies to it.
@@ -39,12 +39,12 @@ SCT-06 40412210c99d23dd9653bd2c8e8d5e5bc78f9ce3cd5568d896d1507e64842cfb
 The approvals of the message rules, the clearing rules and EXC-01 need a renewal, although no word of their rules, cases, sources or table rows changed. A revision used to cover the whole file with the recorded reviews of models. A change for one rule therefore undid the approval of others. The script now counts the checks that belong to the rule set and every other check that tests one of its rules. That correction itself changes the three revisions once.
 
 ```text
-MSG-09 762eb62ab7e0387a2a4f3dffe0fdcd7c444177093df0ec2710bfbf082175c3a0
-CLR-08 0f531cf8800dd52432b361ba67a1b79669fe1bcb3cd5ca7e937630671e4d154c
-EXC-01 fedac29ff48c90d3ea52e4d1e67d644e848a4d6a2a7f05e528e40bdefc9cb949
+MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
+CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
+EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
 ```
 
-A reviewer compared what the old and the new state cover with the same script and found it identical. Work on checks that test only other rules no longer reaches these approvals. A first version of the correction overlooked some checks that belong to another group, which the separate project Banking Lab Evals found. A new test now changes and deletes every row of the model for each of the five revisions, and each check of a covered rule moves the revision. R1, R2, R6, OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
+A reviewer compared what the old and the new state cover with the same script and found it identical. Work on checks that test only other rules no longer reaches these approvals. A first version of the correction overlooked some checks that belong to another group, which the separate project Banking Lab Evals found. A second version overlooked rows whose example also tests a covered rule, which a reviewer found. A new test now changes and deletes every row of the model for each of the five revisions. Each row that names a covered rule, itself or through its example, moves the revision. R1, R2, R6, OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
 
 ## What the owner should know
 

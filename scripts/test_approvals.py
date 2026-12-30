@@ -573,7 +573,8 @@ class VerifiedRuleTests(TestCase):
         root = Path(__file__).resolve().parents[1]
         audit = approvals.research.Audit(root, date.today())
         checks, model = audit.verification, audit.verification.notes["Verification-Model"]
-        lines, paths = model.splitlines(), {key: row[1] for key, row in checks.data["Path"].items()}
+        lines = model.splitlines()
+        paths = {key: {row[1], *re.findall(r"[A-Z]+-?\d+", checks.observed[key][1])} for key, row in checks.data["Path"].items()}
 
         def unnoticed(rule):
             """Yield each row that can change or go away without moving the revision, with every rule that it names in any way."""
@@ -584,7 +585,7 @@ class VerifiedRuleTests(TestCase):
                     with patch.dict(checks.notes, {"Verification-Model": "\n".join(lines[:n] + other + lines[n + 1:])}):
                         if line and checks.fingerprint(groups, scope) == before:
                             words = {cell.strip() for cell in line.split("|")}
-                            yield line, (words | {paths[w] for w in words & paths.keys()}) & scope
+                            yield line, words.union(*(paths[w] for w in words & paths.keys())) & scope
 
         quiet = {rule: list(unnoticed(rule)) for rule in ("MSG-09", "CLR-08", "EXC-01", "SCT-06", "SCT-21")}
         for rule, rows in quiet.items():
@@ -594,7 +595,8 @@ class VerifiedRuleTests(TestCase):
         for row, moves in (("| unsent | O | SCT-03 |", {"SCT-06", "SCT-21"}), ("| reject | O | SCT-04 |", {"SCT-21"}),
                            ("| reject-send | O | SCT-11 |", {"SCT-21"}), ("| cut | O | clearing | reject |", {"SCT-21"}),
                            ("| original-reference | D | MSG-02 |", quiet.keys()), ("| service-replay | I | CLR-06 |", {"CLR-08", "SCT-06", "SCT-21"}),
-                           ("| hold | X | ACC-02 |", {"SCT-06", "SCT-21"}), ("| double | O | SCT-20 |", set()), ("| export | X | MAD-04 |", set())):
+                           ("| hold | X | ACC-02 |", {"SCT-06", "SCT-21"}), ("| repair-advice | X | COR-04 |", quiet.keys()),
+                           ("| absent-credit | I | payee | unapplied |", {"SCT-06", "SCT-21"}), ("| serial-reject | C | funding |", {"SCT-06", "SCT-21"}), ("| double | O | SCT-20 |", set()), ("| export | X | MAD-04 |", set())):
             self.assertEqual(model.count(row), 1)
             with self.subTest(row=row):
                 self.assertEqual({rule for rule, rows in quiet.items() if not any(line.startswith(row) for line, _ in rows)}, set(moves))

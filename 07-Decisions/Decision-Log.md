@@ -4,11 +4,11 @@
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 28 rules for an ordinary euro payment from the hold to its end. The last readings found nothing that must be fixed first. They also found that no word of the message rules, the clearing rules and EXC-01 changed, although a correction of the script moved their revisions. [[Ordinary-Payment-Review]] owns the scope, the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed SCT-21 be8050b2c66801061affb7d827fb34dc5a95a84c2c25aa44070f9ecda0bc1ae2
-- Independent review passed SCT-06 40412210c99d23dd9653bd2c8e8d5e5bc78f9ce3cd5568d896d1507e64842cfb
-- Independent review passed MSG-09 762eb62ab7e0387a2a4f3dffe0fdcd7c444177093df0ec2710bfbf082175c3a0
-- Independent review passed CLR-08 0f531cf8800dd52432b361ba67a1b79669fe1bcb3cd5ca7e937630671e4d154c
-- Independent review passed EXC-01 fedac29ff48c90d3ea52e4d1e67d644e848a4d6a2a7f05e528e40bdefc9cb949
+- Independent review passed SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+- Independent review passed SCT-06 7b5bc605b511d27ffe5a1ce5f3759904c35e13963bd06e4285315edfdd3fb0ea
+- Independent review passed MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
+- Independent review passed CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
+- Independent review passed EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
 
 Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 28 rules or renewed the three approvals when this was recorded. No builder release follows.
 
