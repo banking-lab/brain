@@ -259,6 +259,8 @@ def check_handoff(root):
     rules = known_rules(root)
     tasks = json.loads((root / QUEUE).read_text(encoding="utf-8"))
     task = select(tasks, rules)
+    import issues
+    issues.check(tasks)
     text = (root / "START.md").read_text(encoding="utf-8")
     lines = re.findall(r"^- \*\*Next task\*\*(.*)$", text, re.M)
     if len(lines) != 1:
@@ -318,6 +320,10 @@ def main():
         from parallel import check_findings
         check_findings(ROOT)
         print("Queue is valid and START.md agrees with it.")
+        import issues
+        hint = issues.hint(json.loads((ROOT / QUEUE).read_text(encoding="utf-8")))
+        if hint:
+            print(hint)
         return
     if args.command == "next":
         tasks = json.loads((ROOT / QUEUE).read_text())

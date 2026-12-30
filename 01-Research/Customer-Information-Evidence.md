@@ -51,8 +51,15 @@ A payer owes a charge for using a payment instrument only if its full amount was
 | BE and FR | S077 Article 52. The bank and its supervisor, the service, the form and time of consent and withdrawal, receipt, cut-off and execution time, limits if they can be agreed, all charges and rates and whether a new rate applies at once, means and language and how often information comes, safe keeping and notice, liability of payer and bank also for late or wrong execution, changes with silence as consent if agreed, length and end, law and court if agreed, complaints | |
 | BE and FR | The information is free (S077 Article 40, S371 VII.7, S335 L314-7 for its own chapter). At FR a customer who is no consumer may agree to less only for the parts that S335 L314-5 names | |
 | BE | S371 VII.22 adds the company number, the address of the complaints body and how to reach the Economic Inspection | Unofficial French text |
-| FR | S335 L312-1-1 and L312-1-6 leave the content of the contract of a deposit account to an order. S748 says that the order of 29 July 2009 also asked for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account | The present order could not be opened. S748 is a study of 2009 |
+| FR | S335 L312-1-1 and L312-1-6 leave the content of the contract of a deposit account to an order. S748 says that the order of 29 July 2009 also asked for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account | The present order could not be opened. S748 is a study of 2009. **The missing French order** below names the text |
 | MA | S442, model of the central bank. Also personal data, joint accounts, seizures, tax and the move to another bank | Model contract, not compared clause by clause |
+
+**The missing French order.** Not read, checked on 30 December 2026.
+
+- *Text.* Arrêté du 29 juillet 2009 relatif aux relations entre les prestataires de services de paiement et leurs clients en matière d'obligations d'information des utilisateurs de services de paiement et précisant les principales stipulations devant figurer dans les conventions de compte de dépôt et les contrats-cadres de services de paiement, JORFTEXT000020915427. Needed is the version in force, with every article on the content of the contract. Search results show that an order of 14 March 2019 changed it (JORFTEXT000038233015) and that Article 9 has a newer version (LEGIARTI000043899720).
+- *Where.* Légifrance, under the numbers above. Article 2 has the number LEGIARTI000038250681. The text is no source of this vault until somebody has read it. The site refused all requests of the tools used here. No full copy was found elsewhere.
+- *What would give access.* A person opens the version in force in a browser and saves it as a file in the project, or the text is read through the official interface of Légifrance, which needs an account. No payment is known to be needed.
+- *What to do then.* Compare each item with **What the contract says** in [[Account-Contract]]. An item that is missing there changes INF-01 and needs a new review and approval.
 
 ## Morocco
 
