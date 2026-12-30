@@ -21,7 +21,8 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Moroccan-Exchange-Controls]] | MAD | Service imports, exports, restrictions and recovery in [[Corridor-Cases]] |
 | [[Clearing-Settlement]] | CLR | Prefunding, queue order, finality and failed returns |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
-| [[Payment-Exceptions]] | EXC | Unmatched money, recall of an instant transfer and payments the customer did not order, with [[Exception-Cases]] |
+| [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
+| [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 

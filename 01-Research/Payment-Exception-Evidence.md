@@ -1,6 +1,6 @@
 # Payment exception evidence
 
-Checked 29 December 2026 for [[Payment-Exceptions]]. The question was what a bank must do with money it cannot match, how fast it must answer a recall of an instant transfer, and when it must refund a payment that the customer did not order. These are readings of public texts, not legal advice.
+Checked 29 December 2026 for [[Payment-Exceptions]] and [[Payment-Exception-Basics]]. The question was what a bank must do with money it cannot match, how fast it must answer a recall of an instant transfer, and when it must refund a payment that the customer did not order. These are readings of public texts, not legal advice.
 
 ## What other rules already cover
 
