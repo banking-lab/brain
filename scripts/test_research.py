@@ -1152,6 +1152,33 @@ class HarnessTests(unittest.TestCase):
         self.assertNotEqual(rev, self.audit().revision("ZZ-02"))
         self.assertTrue(self.audit().readiness("ZZ-02")[1])
 
+    def test_the_quick_count_equals_the_full_one(self):
+        self.write("05-Specifications/Cases.md", self.cases.replace(
+            "outcome authority", "outcome authority logging monitoring audit tracing privacy proof"))
+        rev = self.audit().revision("ZZ-02")
+        review, approval = f"- Independent review passed ZZ-02 {rev}", f"- Owner approved ZZ-02 {rev}"
+        old = "0" * 64
+        logs = {"": [], approval: [], review: [], f"{review}\n{approval}": ["ZZ-02"],
+                f"{review}\n- Owner approved ZZ-02 {old}": [],
+                f"{review}\n- Owner approved ZZ-02 {old}\n{approval}": ["ZZ-02"],
+                f"{review}\n{approval}\n- Owner approved ZZ-01 {rev}\n- Owner approved ZZ-99 {rev}": ["ZZ-02"],
+                f"{review}\n{approval} and more": [], f"{review}\n {approval}": [],
+                f"{review}\n- Owner approved": [], f"{review}\n- Withdrawn {approval[2:]}": []}
+        for log, expected in logs.items():
+            self.write("07-Decisions/Decision-Log.md", log)
+            audit = self.audit()
+            with self.subTest(log):
+                self.assertEqual(audit.ready(), expected)
+                self.assertEqual(audit.ready(), [r for r in audit.defs if not audit.readiness(r)[1]])
+        # The report works out only the rules with an approval line. All others cost minutes and can never pass.
+        self.write("07-Decisions/Decision-Log.md", f"{review}\n{approval}")
+        for day, count in ((1, 1), (31, 0)):
+            with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()) as out, patch.object(
+                    research.Audit, "readiness", autospec=True, side_effect=research.Audit.readiness) as asked:
+                research.main(["--as-of", f"2026-01-{day:02}"])
+            self.assertIn(f"{count} rule scopes pass recorded readiness checks.", out.getvalue())
+            self.assertEqual([call.args[1] for call in asked.call_args_list], ["ZZ-02"])
+
     def test_mixed_and_missing_examples(self):
         self.write("05-Specifications/Cases.md", "")
         self.gov("Coverage-Matrix", self.matrix.replace("external", "mixed").replace("[[Cases]]", "-"))
