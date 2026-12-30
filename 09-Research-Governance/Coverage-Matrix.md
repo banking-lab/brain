@@ -234,14 +234,26 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S442 S472 S473 S487 S491 S492 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
 | EXC-12 | [[Payment-Exceptions]] | policy | S250 S342 S371 S378 S384 S385 S442 S471 S472 S502 S535 S536 | EXC-07 EXC-09 EXC-10 ACC-26 ACC-18 SUS-03 SUS-05 CFG-05 SUS-11 | [[Exception-Cases]] |
 | EXC-13 | [[Payment-Exceptions]] | policy | - | EXC-10 EXC-12 ACC-25 ACC-17 DRM-06 LGN-08 WAP-05 UNF-04 UNF-06 CFG-05 WAP-02 | [[Exception-Cases]] |
-| SUS-01 | [[Stopped-Payments]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] |
+| CHK-01 | [[Payment-Checks]] | policy | S340 S584 | SUS-01 SUS-03 SCT-03 ENT-10 OPS-09 CHK-02 CHK-03 CHK-04 CHK-05 CHK-06 | [[Payment-Check-Cases]] |
+| CHK-02 | [[Payment-Checks]] | policy | - | CHK-08 | [[Payment-Check-Cases]] |
+| CHK-03 | [[Payment-Checks]] | policy | S051 S069 S584 | SUS-01 ACC-01 ACC-25 CHK-04 CHK-08 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-04 | [[Payment-Checks]] | policy | S340 S584 | CHK-08 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-05 | [[Payment-Checks]] | policy | S494 S335 | SUS-03 CHK-08 | [[Payment-Check-Cases]] |
+| CHK-06 | [[Payment-Checks]] | policy | S494 S498 S335 S495 | SUS-03 CHK-07 CHK-08 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-07 | [[Payment-Checks]] | policy | S494 S498 S335 | SCT-02 ACC-05 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-08 | [[Payment-Checks]] | policy | S077 | SCT-03 SCT-13 SCT-14 ACC-05 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-09 | [[Payment-Checks]] | policy | S077 S494 S335 S493 | SUS-08 SCT-13 OPS-09 | [[Payment-Check-Cases]] |
+| CHK-10 | [[Payment-Checks]] | policy | S340 S584 | SCT-05 SCT-06 SCT-12 ACC-26 CHK-04 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-11 | [[Payment-Checks]] | policy | S069 S077 S584 | SUS-01 SCT-05 ACC-27 CHK-04 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-12 | [[Payment-Checks]] | policy | S494 S498 S335 S495 S077 | SUS-03 ACC-02 ACC-03 SCT-05 CHK-06 CHK-07 CHK-09 CHK-10 | [[Payment-Check-Cases]] |
+| SUS-01 | [[Payment-Checks]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] [[Payment-Check-Cases]] |
 | SUS-02 | [[Stopped-Payments]] | policy | S051 S069 S252 S259 | SUS-01 SUS-08 ACC-03 ACC-08 ACC-25 ACC-27 INS-04 INS-12 INS-13 MAD-06 MSG-02 | [[Stopped-Payment-Cases]] |
-| SUS-03 | [[Stopped-Payments]] | external | S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
+| SUS-03 | [[Payment-Checks]] | external | S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] [[Payment-Check-Cases]] |
 | SUS-04 | [[Stopped-Payments]] | policy | S493 S069 S077 S494 S495 S335 S253 | SUS-03 SUS-08 SUS-09 SUS-10 INS-01 INS-04 MAD-06 SCT-01 SCT-02 EXC-09 | [[Stopped-Payment-Cases]] |
 | SUS-05 | [[Stopped-Payments]] | policy | S493 S495 S335 S494 S160 | SUS-03 SUS-04 SUS-10 ACC-03 ACC-08 INS-04 INS-12 INS-13 EXC-04 EXC-05 EXC-06 MAD-06 | [[Stopped-Payment-Cases]] |
 | SUS-06 | [[Stopped-Payments]] | external | S077 S371 S069 S495 | - | [[Stopped-Payment-Cases]] |
 | SUS-07 | [[Stopped-Payments]] | policy | S077 S069 S495 S342 | SUS-04 SUS-06 SUS-08 CFG-06 VOP-01 VOP-02 VOP-03 VOP-04 SCT-01 SCT-02 EXC-07 EXC-09 EXC-10 EXC-11 | [[Stopped-Payment-Cases]] |
-| SUS-08 | [[Stopped-Payments]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
+| SUS-08 | [[Payment-Checks]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] [[Payment-Check-Cases]] |
 | SUS-09 | [[Stopped-Payments]] | policy | S077 S493 S494 S335 S253 S491 | SUS-08 OPS-09 CPL-04 CPL-05 | [[Stopped-Payment-Cases]] |
 | SUS-10 | [[Stopped-Payments]] | policy | S494 S495 S498 S335 S253 S497 | SUS-03 ACC-08 ACC-26 ACC-19 SCT-06 SCT-12 | [[Stopped-Payment-Cases]] |
 | SUS-11 | [[Stopped-Payments]] | policy | S349 S332 S340 S335 S252 S257 | SUS-02 SUS-08 SUS-09 ACC-08 ACC-25 ACC-27 MAD-06 INF-10 CPL-01 | [[Stopped-Payment-Cases]] |
@@ -278,10 +290,20 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PDA-03 | [[Personal-Data]] | mixed | S660 S661 S662 S650 S651 S648 S254 | PDA-02 VEW-01 VEW-04 INF-07 | [[Personal-Data-Cases]] |
 | PDA-04 | [[Personal-Data]] | mixed | S520 S335 S253 S254 | SUS-09 AUQ-03 AUQ-05 | [[Personal-Data-Cases]] |
 | PDA-05 | [[Personal-Data]] | mixed | S660 S254 S656 S371 | PDA-02 DAT-04 DAT-05 BKS-05 WAP-01 | [[Personal-Data-Cases]] |
-| PDA-06 | [[Personal-Data]] | mixed | S660 S520 S335 S253 S254 S377 S371 S523 S655 S659 | PDA-02 END-01 FHM-01 CPL-04 | [[Personal-Data-Cases]] |
+| PDA-06 | [[Personal-Data]] | mixed | S660 S520 S335 S253 S254 S377 S371 S523 S655 S659 | PDA-02 END-01 FHM-01 CPL-04 AUQ-05 DRM-05 | [[Personal-Data-Cases]] |
 | PDA-07 | [[Personal-Data]] | mixed | S660 S254 S520 | PDA-02 | [[Personal-Data-Cases]] |
-| PDA-08 | [[Personal-Data]] | mixed | S652 S653 S655 S660 S648 S254 S657 | PDA-02 ACC-18 MND-01 OPN-05 | [[Personal-Data-Cases]] |
+| PDA-08 | [[Personal-Data]] | mixed | S652 S653 S655 S660 S648 S254 S657 | PDA-02 ACC-18 MND-01 OPN-05 FLG-07 | [[Personal-Data-Cases]] |
 | PDA-09 | [[Personal-Data]] | mixed | S660 S648 S662 S254 S656 S658 S657 | PDA-02 PER-01 CPL-04 | [[Personal-Data-Cases]] |
+| DLK-01 | [[Data-Leaks]] | mixed | S660 S688 | OPS-05 LGN-01 LGN-02 LGN-07 FLG-04 KEY-05 | [[Data-Leak-Cases]] |
+| DLK-02 | [[Data-Leaks]] | mixed | S660 S688 S694 | DLK-01 | [[Data-Leak-Cases]] |
+| DLK-03 | [[Data-Leaks]] | mixed | S688 | DLK-01 | [[Data-Leak-Cases]] |
+| DLK-04 | [[Data-Leaks]] | mixed | S660 S688 S689 | DLK-02 | [[Data-Leak-Cases]] |
+| DLK-05 | [[Data-Leaks]] | mixed | S660 S688 S698 S254 S697 | DLK-04 PDA-02 | [[Data-Leak-Cases]] |
+| DLK-06 | [[Data-Leaks]] | mixed | S660 S688 S689 S696 S613 | DLK-04 PDA-03 PDA-04 INF-09 CPL-01 EXC-07 LGN-01 | [[Data-Leak-Cases]] |
+| DLK-07 | [[Data-Leaks]] | mixed | S660 S520 S335 S652 S253 S254 | DLK-05 DLK-06 AUQ-03 AUQ-05 PDA-04 | [[Data-Leak-Cases]] |
+| DLK-08 | [[Data-Leaks]] | mixed | S613 S686 S687 S690 S691 S692 S693 | DLK-01 OPS-03 | [[Data-Leak-Cases]] |
+| DLK-09 | [[Data-Leaks]] | mixed | S660 S688 S690 | DLK-04 DLK-05 DLK-06 DLK-07 | [[Data-Leak-Cases]] |
+| DLK-10 | [[Data-Leaks]] | mixed | S660 S688 | DLK-04 PDA-06 DAY-04 OPS-05 | [[Data-Leak-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
@@ -406,7 +428,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | AUQ-05 | [[Authority-Questions]] | policy | S635 S636 S639 S600 S646 S648 S253 S335 S520 | SUS-09 CPL-01 VEW-05 OPS-05 DAY-03 DAY-04 | [[Authority-Question-Cases]] |
 | AUQ-06 | [[Authority-Questions]] | policy | S647 S254 S084 S644 S636 | AUQ-02 | [[Authority-Question-Cases]] |
 | AUQ-07 | [[Authority-Questions]] | policy | S635 S335 S643 | AUQ-02 ACC-08 ACC-09 SUS-10 | [[Authority-Question-Cases]] |
-| AUQ-08 | [[Authority-Questions]] | policy | S277 S643 S644 | AUQ-03 AUQ-05 OPS-04 | [[Authority-Question-Cases]] |
+| AUQ-08 | [[Authority-Questions]] | policy | S277 S643 S644 | AUQ-03 AUQ-05 OPS-04 DLK-05 DLK-06 DLK-07 | [[Authority-Question-Cases]] |
 | KEY-01 | [[Bank-Keys]] | policy | S614 S632 | SYS-01 SYS-02 OPS-01 OPS-05 | [[Bank-Keys-Cases]] |
 | KEY-02 | [[Bank-Keys]] | policy | S631 | KEY-01 SYS-05 OPS-03 | [[Bank-Keys-Cases]] |
 | KEY-03 | [[Bank-Keys]] | policy | S632 | KEY-01 KEY-02 MSG-01 MSG-04 MSG-09 OPS-06 SCT-21 | [[Bank-Keys-Cases]] |

@@ -21,7 +21,7 @@ def records(read):
         for _, cells in research.rows(read(path)):
             if len(cells) > revision and re.fullmatch("[0-9a-f]{64}", cells[revision]):
                 found.add((kind, cells[name], cells[revision]))
-    found |= {("owner pick", key, revision) for key, revision in PICK.findall(read(approvals.LOG))}
+    found |= {("owner pick", key, revision) for key, _, revision in PICK.findall(read(approvals.LOG))}
     return found | {(approvals.KINDS[k], rule, r) for k, rule, r in approvals.RECORDED.findall(read(approvals.LOG))}
 
 

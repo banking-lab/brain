@@ -47,7 +47,7 @@ The share says nothing about the design or about work on rules that are missing.
 | What a person sees | VEW-01 VEW-02 VEW-03 VEW-04 VEW-05 VEW-06 | |
 | Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 | |
 | What the customers read | INF-01 INF-03 INF-04 INF-05 INF-06 INF-09 | INF-10 CPL-01 |
-| Names and signs of crime | SUS-04 SUS-12 | SUS-02 SUS-03 SUS-05 SUS-07 SUS-08 SUS-09 SUS-10 SUS-11 |
+| Names and signs of crime | SUS-01 CHK-01 CHK-02 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 CHK-10 CHK-11 CHK-12 | SUS-02 SUS-03 SUS-05 SUS-07 SUS-08 SUS-09 SUS-10 SUS-11 |
 | Messages | MSG-01 MSG-02 MSG-03 MSG-04 MSG-05 MSG-07 MSG-08 MSG-09 PRF-02 PRF-03 | |
 | The payment from the hold to its end | SCT-01 SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-08 SCT-09 SCT-10 SCT-11 SCT-12 SCT-13 SCT-14 SCT-18 SCT-20 SCT-21 | SCT-15 SCT-16 SCT-17 SCT-19 SCT-22 ACC-25 ACC-26 ACC-27 ACC-28 |
 | The service | CLR-01 CLR-02 CLR-04 CLR-05 CLR-06 CLR-07 CLR-08 | |
@@ -58,27 +58,26 @@ An independent reader made this list from the notes, step by step, without havin
 
 ## Why rules are held up
 
-On 30 December 2026 the script named 39 held-up rules in the middle column. [[Knowledge-Gaps]] names none of them. Each is held up only because it builds on another rule with an open question. Most of those rules are about something outside this release. SUS-12, for example, waits for a Moroccan rule, INF-04 for instant payments, and the login for changed limits.
+On 30 December 2026 the script named 37 held-up rules in the middle column. [[Knowledge-Gaps]] names none of them. Each is held up only because it builds on another rule with an open question. Most of those rules are about something outside this release. INF-04, for example, waits for a rule on instant payments, and the login for changed limits.
 
-Some of the 39 do touch a point that no source settles. The release keeps away from each one by what it leaves out:
+Some of the 37 do touch a point that no source settles. The release keeps away from each one by what it leaves out:
 
 | Open point | Rule | What keeps the release away from it |
 |---|---|---|
 | Whether a login sent by post or through the application was handed over properly, see **What stays open** in [[First-Logins]] | FLG-02 | The login is handed over in person |
 | SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04, SCT-20 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
 | What a bank may still do with money and orders when an account is attached or frozen, or its holder dies, loses control or becomes insolvent (G015, G016) | INF-04, INF-09, OPN-09, VEW-02 | None of this happens in a run. If it does, the stop rule applies |
-| Refusing an order while an alert is not settled, which carries a legal risk | SUS-04, SUS-12 | No alert occurs. If one does, the stop rule applies |
 
 So the release needs no new legal answer as long as it stays inside these limits. A smaller text can free its rules.
 
-[[Payment-Exception-Basics]] and [[Account-Change-Basics]] show how. The clear part of a rule becomes a rule of its own with the same result, and names what it leaves to the full rule. Then the clear part can be reviewed and approved alone.
+[[Payment-Exception-Basics]], [[Account-Change-Basics]] and [[Payment-Checks]] show how. The clear part of a rule becomes a rule of its own with the same result, and names what it leaves to the full rule. Then the clear part can be reviewed and approved alone.
 
 ## Order of the remaining approvals
 
 | Step | Rules | What is needed |
 |---|---|---|
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
-| 2 | SUS-04 SUS-12 | A part for an ordinary payment between BE and FR. Every payment passes it |
+| 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
 | 3 | The rest of the right-hand column | One new stop rule for this release: record the event, take no new order and allow no use of the money that the event can touch, keep the deadlines and texts of the approved rules, and give the case to a person. A payment that was already sent, and money that arrives, is still booked by its own rule |
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06, SCT-20 | A part for one adult with one account and ordinary payments, without SCT-22 |
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | A short admission of two made-up customers whom the run declares as checked |
