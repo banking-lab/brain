@@ -36,6 +36,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
 | [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
+| [[Authority-Questions]] | AUQ | Who may ask a bank for data about a customer, what it gives, by when and what the customer learns, with [[Authority-Question-Cases]] |
 | [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account and payments of a wrong amount, with [[Wrong-Account-Cases]] |
 | [[Customer-Information]] | INF | What a customer is told in the contract, before and after an order, on a refusal and in statements, with [[Customer-Information-Cases]] |
 | [[Account-View]] | VEW | What a person sees of an account and its payments between two statements, with [[Account-View-Cases]] |
