@@ -370,7 +370,7 @@ class ApprovalTests(TestCase):
         self.prepare("See [[Plain]].", (other, text))
         with patch.dict(approvals.SHARED, {"Plain": ("# ",)}):
             self.edit(other, "Nothing else", "Nothing more")
-            self.assertIn("Plain.md (changes shared text under 'the title'), from Example", self.notices()[0])
+            self.assertIn("Plain.md (changes shared text anywhere in it), from Example", self.notices()[0])
         with patch.dict(approvals.SHARED, {"Plain": ("## Common", "| Side |")}):
             for old, new, expected in (
                     ("nothing.", "nothing. Never do this.", "'Common'"), ("1. Missing proof decides nothing.\n", "", "'Common'"),

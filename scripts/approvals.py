@@ -208,8 +208,8 @@ def outside(root, base, tree, now, rules, logs):
             defined = {m[1] for m in ROW.finditer(exact)} & ids
             nearby = named_ids(near) & ids - defined
             old, new = (show(root, r, path) for r in (base, tree))
-            shared = [start.strip("#| ") or "the title" for start in SHARED.get(Path(path).stem, ()) if passage(old, start) != passage(new, start)]
-            words = [w for w in (shared and "changes shared text under " + ", ".join(f"'{s}'" for s in shared),
+            shared = [f"under '{start.strip('#| ')}'" if start != "# " else "anywhere in it" for start in SHARED.get(Path(path).stem, ()) if passage(old, start) != passage(new, start)]
+            words = [w for w in (shared and "changes shared text " + ", ".join(shared),
                                  defined and "changes " + ", ".join(sorted(defined)),
                                  nearby and "mentions " + ", ".join(sorted(nearby))) if w]
             (found if words else plain).append(Path(path).name + (f" ({'; '.join(words)})" if words else "")
