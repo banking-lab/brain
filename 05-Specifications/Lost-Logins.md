@@ -64,9 +64,10 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 | In the risky time, whose start nobody knows, and no answer yet | The same | The bank suspects misuse. Point 4 of **Whose order it was** applies, with its deadline at the end of the next business day |
 
 - An instant order in the risky time that has no result yet was already sent. Trace it, and never send a second one.
-- If an order needs several signatures and one was given with this login in the risky time, that signature does not count until the owner has confirmed it. The other signatures stay, and the order waits as in the third row until its time limit. If the signature is denied, the first row ends the whole order, and a new order needs all signatures.
+- If an order that has not been sent needs several signatures and one was given with this login in the risky time, that signature does not count until the owner has confirmed it, a holder has accepted the order as *Taken back* allows, or REVIEW has decided that it stands. The other signatures stay, and the order waits as in the third row until its time limit. If the signature is denied, the first row ends the whole order, and a new order needs all signatures.
 - A confirmation comes by a safe way or in person, never through the blocked login. A later order needs a new consent.
-- At MA the law makes an order irrevocable and lets it be opposed only after loss or theft, or if the payee is insolvent. Stopping an order because a login was merely known to somebody else is therefore a local choice there, with a legal risk if the order was real.
+- At MA a transfer order can be withdrawn until the account is debited (S250 Article 521). If a login is a means of payment under Article 329, Article 330 makes an order given with it irrevocable and allows opposition only after loss or theft, or if the payee is insolvent. Which article prevails is not settled. Stopping an order that the owner has neither denied nor withdrawn is therefore a local choice there, with a legal risk if the order was real.
+- A confirmed order does not end the block of a login that was lost.
 - An order that has been refused does not come back when the login is unblocked.
 
 ## Failed attempts
@@ -82,7 +83,7 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 2. *New, not opened again.* If somebody else may have had or known the login, all its parts are replaced, and the old ones never work again. This also holds if a lost device is found. Only a login that nobody else can have had or known can be opened again with the same device, for example after a wrong alert, after wrong attempts or if a missing device was at home all the time.
 3. *Delivery.* Two parts of a login never go through the same channel. Each has to be activated by the owner before its first use. Until then the bank bears the risk of sending.
 4. *Contact data.* A telephone number, address or device that was changed in the risky time, or less than seven days ago, is not used for the check or for delivery. Seven days is a proposed value.
-5. *When.* The owner can ask for a new login, or for the end of a block, at any hour of any day by at least one way that does not need the login. The law asks for this at BE and FR. Access is given as soon as the check has succeeded, and never later because a refund or a complaint is still open.
+5. *When.* The owner can ask for a new login, or for the end of a block, at any hour of any day by at least one way that does not need the login. The law asks for this at BE and FR for the end of a block. Access is given as soon as the check has succeeded, and never later because a refund or a complaint is still open.
 6. *Login of an agent.* If the holder asked for the block, a new login also needs the holder's agreement and a mandate that is still in force. If a joint holder reported the login of the other, the owner alone decides.
 7. *Owner who died or lost control.* No new login. The rules of [[Account-Holder-Events]] decide who gets access.
 8. *Price.* The report, the block and the new login cost nothing in the lab. The law at BE and FR would allow the direct cost of a replacement.

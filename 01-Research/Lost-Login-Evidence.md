@@ -23,7 +23,7 @@ S051, S077, S078, S199, S335, S342, S371 and S225 were already in the registry a
 | A login is sent unasked only as a replacement | Article 70(1)(b) | VII.39, 2° | L. 133‑15 I |
 | The bank bears the risk of sending a login or its codes | Article 70(2) | VII.39, 6° | L. 133‑15 IV |
 
-A contract with a customer who is not a consumer can depart from some of this, among it the loss after the report (S077 Article 61, L. 133‑2). Belfius does so in article 51.2.
+A contract with a customer who is not a consumer can depart from some of this, among it the loss after the report (S077 Article 61, VII.29, L. 133‑2). Belfius does so in article 51.2.
 
 The law speaks of preventing use after the report. It says nothing on orders that were given before the report and not yet sent. The rules for them follow from consent: an order that the owner did not give lacks it. How to treat an order that nobody has confirmed is a local choice.
 
@@ -52,7 +52,7 @@ These are single contracts. They show how banks act and not what the law asks.
 
 ## Morocco
 
-The commerce code (S250) has a general rule. A means of payment is any instrument that lets a person transfer funds, whatever its technical form, and contracts about it must respect the mandatory rules that follow (Article 329). An order given with it is irrevocable. Payment can be opposed only after loss or theft of the means of payment, or if the payee is in insolvency proceedings (Article 330). The words could cover an online login, but no text or ruling that says so was found. A block or a stop for another reason, such as a code that somebody saw, goes further than these words. The lab does it as a local choice.
+The commerce code (S250) has a general rule. A means of payment is any instrument that lets a person transfer funds, whatever its technical form, and contracts about it must respect the mandatory rules that follow (Article 329). An order given with it is irrevocable. Payment can be opposed only after loss or theft of the means of payment, or if the payee is in insolvency proceedings (Article 330). For transfers Article 521 says that an order can be withdrawn until the account is debited. The words of Article 329 could cover an online login, but no text or ruling that says so was found. A block or a stop for another reason, such as a code that somebody saw, goes further than these words. The lab does it as a local choice.
 
 No Moroccan rule was found that names a lost login to the online banking of a bank. S442 was searched for loss, theft, block and opposition, up to its edition of the end of 2023. It has rules for near cases:
 
@@ -77,7 +77,7 @@ The text was signed on 16 December 2026 and was not found as published.
 
 ## Not established
 
-- Whether an online login is a means of payment under Articles 329 and 330 of the Moroccan commerce code, and whether misuse without loss or theft allows an opposition. The code was read in a copy of 2019.
+- Whether an online login is a means of payment under Articles 329 and 330 of the Moroccan commerce code, whether misuse without loss or theft allows an opposition, and whether Article 330 or Article 521 prevails for a transfer. The code was read in a copy of 2019.
 - The French ministerial order on account contracts was not read, because the official site refused access.
 - What a court would say about an order that was given after the loss and that nobody confirms.
 - Whether a Moroccan court would uphold the terms of S532 and S533 against a consumer.
