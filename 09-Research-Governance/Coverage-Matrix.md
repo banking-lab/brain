@@ -411,6 +411,6 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TAX-02 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S681 S682 S520 | TAX-01 BUS-09 | [[Business-Tax-Cases]] |
 | TAX-03 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S681 S683 S520 | TAX-02 BUS-03 ASC-04 | [[Business-Tax-Cases]] |
 | TAX-04 | [[Business-Tax-Residence]] | mixed | S335 S624 S626 S590 S681 S684 S685 | TAX-01 TAX-03 BUS-05 BUS-06 BUS-07 | [[Business-Tax-Cases]] |
-| TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S681 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 | [[Business-Tax-Cases]] |
-| TAX-06 | [[Business-Tax-Residence]] | mixed | S681 S682 | TAX-02 TAX-05 BUS-09 | [[Business-Tax-Cases]] |
+| TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S681 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 PER-02 | [[Business-Tax-Cases]] |
+| TAX-06 | [[Business-Tax-Residence]] | mixed | S681 S682 | TAX-02 TAX-05 BUS-09 PER-02 | [[Business-Tax-Cases]] |
 | TAX-07 | [[Business-Tax-Residence]] | mixed | S625 S335 | DAT-06 TRD-02 TRD-03 TRD-04 | [[Business-Tax-Cases]] |
