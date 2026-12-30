@@ -15,7 +15,7 @@ A first release does not handle every event that can happen. These rules say wha
 - a missing result, under SCT-07, SCT-14, SCT-18 and SCT-21
 - a refusal, under SCT-13. An order that meets all agreed conditions may be refused only if the law forbids it, so an event stops new orders only where the table below says so.
 
-A listed name or a sign of crime money is no handed-over event. A separate set of rules on these checks belongs to the release, see [[First-Release]], and [[Stopped-Payments]] holds the full drafts. The reason stays secret. Two events near them are in the table: a payer who may be deceived, and a freeze that may have hit the wrong person.
+A listed name or a sign of crime money is no handed-over event. For an ordinary payment the approved rules in [[Payment-Checks]] decide, and [[Stopped-Payments]] holds the full drafts. The reason stays secret. Two events near them are in the table: a payer who may be deceived, and a freeze that may have hit the wrong person.
 
 ## Rules
 
@@ -31,8 +31,8 @@ Two or more events stop separately. What is stopped goes on only when none of th
 
 | Event | Full rule | New orders | Order that is not sent | Money on the account |
 |---|---|---|---|---|
-| Somebody reports that the holder died, lost control of their affairs or is in an insolvency procedure, or a recorded fact speaks against the identity of the holder. A request to a court without a judgment and a document that has only expired are no such events | ACC-15 to ACC-18, OPN-11 | None from this account, by anybody | Waits. The check **Account** or **Right to order** in SCT-03 does not pass | Stays. Nobody uses it |
-| The holder asks to close the account | ACC-13 | Go on until the closing takes effect. Then ACC-01 refuses them | Goes on | Stays usable until the closing. The rest is not paid out before the decision |
+| Somebody reports that the holder died, lost control of their affairs or is in an insolvency procedure, or a recorded fact speaks against the identity of the holder. A request to a court without a judgment and a document that has only expired are no such events | ACC-15, ACC-29, ACC-30, OPN-11 | None from this account, by anybody | Waits. The check **Account** or **Right to order** in SCT-03 does not pass | Stays. Nobody uses it |
+| The holder asks to close the account, or the bank wants to end it | ACC-31, ACC-32 | Go on until the closing takes effect. Then ACC-01 refuses them | Goes on | Stays usable until the closing. The rest is not paid out before the decision |
 | A login is lost, stolen, used by somebody else or handed to the wrong person, or the bank doubts who gave an order with it | LGN-01 to LGN-03, FLG-04, FLG-07, SUS-07 | None with this login. It is blocked at once, and the account and other logins stay as they are | One that was given with this login since the time that the reporter names waits, or all that are not sent if no time is known. Others go on | Can be used in every other way that the holder has |
 | A person has no login that works | FLG-05 | The person cannot order alone. The account stays open | Goes on | Stays usable. Texts go by letter |
 | Another bank asks for money back or asks about a payment, or a customer wants the bank to do so | SCT-15 to SCT-17, SCT-19 | Go on | Goes on | Stays usable. Nothing is debited from the payee. A payee who agrees can give the money back with a new transfer, as SCT-12 says |
@@ -41,7 +41,7 @@ Two or more events stop separately. What is stopped goes on only when none of th
 | A frozen holder says that the freeze hit the wrong person | SUS-11 | None, as long as the freeze is recorded | Waits | Stays frozen until the authority or an approved rule ends the freeze |
 | Somebody complains, or a text was missing or wrong | CPL-01, INF-10 | Go on | Goes on | Stays usable |
 | A wrong entry is found on an account that is restricted, closed or closing | ACC-28 | As the restriction or the closing allows | As the restriction or the closing allows | The amount in question is set apart. Nothing is corrected against the holder |
-| A difference in the books of the bank stays open at the close of the day | BKS-04 | Go on | Goes on | Stays usable. No money of a customer is set apart for it |
+| A difference in the books of the bank stays open at the close of the day | BKS-06 | Go on | Goes on | Stays usable. No money of a customer is set apart for it |
 | What the bank owes while no result is proven, or whether a withdrawal counts | SCT-22 | Go on | Waits only if the withdrawal is in question | Stays as SCT-07 and SCT-18 leave it |
 | The bank has too little money at the service | LIQ-03, LIQ-06, LIQ-07 | Go on. The bank does not refuse them for this | Is sent. The service keeps it in its queue under CLR-02 | Stays usable. The decision maker asks at once for more money at the service |
 | A key of the bank or the service may be in other hands | KEY-05, KEY-06 | Are taken and held. The payer sees that they are not sent yet | Waits. The bank tells every other side of the link at once by a contact that both recorded before, and not with the key. It signs nothing with this key from the report on, and it acts on no message signed with it that it receives after the report. It keeps such a message apart and does not reject it | Stays usable inside the bank |

@@ -90,8 +90,8 @@ def log_warnings(before, after):
         # Never suggest an approval for a line that does not itself claim one.
         yield (f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else." if kind
                else f"'{line}' names a revision but does not count as a review or an approval. Check what it should record.")
-    for key, revision in sorted(set(PICK.findall(before)) - set(PICK.findall(after))):
-        if f"Owner picked {key} {revision}" not in "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn")):
+    for key, rules, revision in sorted(set(PICK.findall(before)) - set(PICK.findall(after))):
+        if f"Owner picked {key} for {rules} {revision}" not in "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn")):
             yield (f"This change drops the owner's pick of {key} at {revision}. Restore the line, or start it with "
                    "'- Withdrawn' and give the reason.")
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
@@ -137,13 +137,14 @@ READS = {
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
     "Customer-Accounts": {**COMMON, "Account-Holder-Events": ("## A sent order that settles",), "Account-Lifecycle": ("**Restricted amount.**",), "Account-Mandates": ("## Recording a power",),
-                          "Correspondent-Operations": ("| Direction |",), "Instant-Transfers": ("### Investigation and accounting",)},
+                          "Correspondent-Operations": ("| Direction |",), "Instant-Transfers": ("### Investigation and accounting",), "Payment-Recovery": ("# ",)},
     "Delayed-Confirmation": {**COMMON, **dict.fromkeys(("Instant-Transfers", "Payment-Recovery", "Payment-Rules"), ("# ",))},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
     "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
     "Operational-Evidence": {"Ordinary-Transfers": DEADLINE},
     "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": DEADLINE},
     "Ordinary-Transfers": {**COMMON, "Stopped-Payments": ("## Before sending", "## How a stop ends")},
+    "Payment-Checks": {**COMMON},
     "Payment-Entry": {**COMMON, "Payment-Rules": ("## Which route", "## Which amount")},
     "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
     "Payment-Recovery": {**COMMON, "Foreign-Exchange": ("| Direction |",)},
