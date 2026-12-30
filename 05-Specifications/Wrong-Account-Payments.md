@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note covers a payment that the payer ordered and that reached somebody the payer did not mean. It says when a bank must refund, how the banks try to get the money back and what the payer learns. Sources and limits are in [[Wrong-Account-Evidence]]. Public cases are in [[Wrong-Account-Cases]].
 
-**Which rule comes first.** If the payer denies the order, or somebody other than a bank in the payment changed the account number after the payer wrote the order, EXC-07 to EXC-12 apply. A bank that used another number for an order that the payer gave follows WAP-05 and not EXC-09. A payment sent twice or for a wrong amount follows SCT-15, SCT-16, EXC-04 or EXC-05. A restricted or closed account follows [[Account-Lifecycle]], and a dead holder or one who lost control [[Account-Holder-Events]]. Money that fits no payment follows EXC-01. A suspicion of crime follows [[Stopped-Payments]] in addition to this note.
+**Which rule comes first.** If the payer denies the order, or somebody other than a bank in the payment changed the account number after the payer wrote the order, EXC-07 to EXC-12 apply. A bank that used another number for an order that the payer gave follows WAP-05 and not EXC-09. A payment sent twice follows EXC-09. A payment for a wrong amount follows WAP-08. A restricted or closed account follows [[Account-Lifecycle]], and a dead holder or one who lost control [[Account-Holder-Events]]. Money that fits no payment follows EXC-01. A suspicion of crime follows [[Stopped-Payments]] in addition to this note.
 
 **Words.** The *ordered number* is the account number that the payer confirmed. The *payee check* compares it with the name that the payer entered, see VOP-01 to VOP-04. The *wrong payee* is the holder who received the money.
 
@@ -19,6 +19,7 @@ This note covers a payment that the payer ordered and that reached somebody the 
 | WAP-05 | A bank used another number than the ordered one, or credited another account | Follow **When a bank made the mistake**. |
 | WAP-06 | The money is to come back from the wrong payee | Follow **Getting the money back**. The wrong payee's account is never debited without agreement. |
 | WAP-07 | The payer's bank or the payee's bank is in MA | Follow **Payments at MA**. |
+| WAP-08 | A payment is debited, sent or credited for another amount than the ordered one, or the payer ordered a wrong amount | Follow **A wrong amount**. |
 
 ## After a report
 
@@ -73,7 +74,7 @@ The payer's bank uses the way that fits the state of the payment.
 | Sent, result not known or not settled | Wait for the result under the rule of the product. Send no request yet |
 | Settled ordinary transfer | One request under SCT-16 |
 | Settled instant transfer | One request under EXC-05 and EXC-06 |
-| Booked between two accounts of the same bank | The bank asks the payee itself. The steps and days of **Payee bank** in [[Payment-Exceptions]] apply, as a local choice |
+| Booked between two accounts of the same bank | The bank asks the payee itself. The steps and days of **Payee bank** in [[Payment-Exceptions]] apply, as a local choice. The days are business days of the bank and count from the day on which the payee is asked, as in EXC-12 |
 | Settled international payment | Ask the next bank on the original path. If there is no final answer after 15 business days, alert operations. This value is a proposal, because no scheme gives one |
 | Account unknown, or already closed when the money arrived | The rejection or return of the product brings the money back. No request is needed while it is due. If the money stays with the former holder, or is kept under a restriction or a stop, use the row above that fits the product. The payee's bank then follows step 6 of **Payee bank** in [[Payment-Exceptions]] |
 | Account closed only after the credit | The row above that fits the product. The payee's bank follows the same step 6 |
@@ -106,6 +107,21 @@ The lab charges nothing for the recovery. That is a local choice.
 3. Without agreement the exposure stays open and the assigned operator decides about a claim.
 
 If the payee's bank cannot be shown to have received the amount in time, the payer's bank is liable to the payer (S077 Article 89(1)).
+
+## A wrong amount
+
+Use the first line that fits. The steps and times of **After a report** apply.
+
+| What the records show | Result |
+|---|---|
+| The payer ordered this amount by mistake | No refund. The payer can ask for the money back by the table in **Getting the money back** |
+| The payer's bank debited another amount than the ordered one, or sent another amount to the next bank | Nobody with authority ordered this payment. EXC-07 or EXC-11 gives back the whole debit. The recovery uses SCT-15 or EXC-04 with the reason technical error, or EXC-12 inside one bank. The bank tells the payer that the ordered payment needs a new order and that the payee may still hold money. If the payee received exactly the ordered amount, that is proof of the original order, and **After the refund** in [[Payment-Exceptions]] decides whether the bank may debit it |
+| The payer's bank debited and sent the right amount, and a bank between passed on less | The payer's bank gives back the missing part, by the time in **After a report**, point 4, unless it proves that the payee's bank received the whole. The banks settle the rest among themselves. The payer never gets the part that arrived |
+| The same, and a bank between passed on more | No refund, because the payer paid what was ordered. The payee's bank treats the excess as unmatched money under EXC-01 |
+| The payee's bank received the right amount and credited less | It credits the rest on the day on which it learns of it, with the value date that a correct credit would have had. The payer gets no refund |
+| The payee's bank received the right amount and credited more | The payee keeps the ordered amount. The bank asks for the excess and debits it only with agreement, once. Without agreement the exposure follows EXC-13. On a restricted or closed account ACC-14 comes first |
+
+At BE and FR the law makes the payer's bank answer for a payment inside the Union that was carried out badly until the payee's bank has the money, and it speaks of the amount of that payment (S077, Article 89(1), and S335, L133-22). That only the missing part is given back is a reading of this lab, because the payee has the rest. For a payment to or from MA these articles do not apply (S335, L133-1 IV). The same result is a local choice there. If the payer's bank is in MA, REVIEW decides as in step 2 of **Payments at MA**. A late report follows **Late reports**.
 
 ## Payments at MA
 

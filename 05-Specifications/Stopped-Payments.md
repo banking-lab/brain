@@ -50,6 +50,7 @@ Each ground stops a payment or money separately. When one ends, the stop stays u
 | Already sent | Do nothing to it. Its result is recorded as usual. If the match is confirmed, ACC-10 applies |
 | Settled for this customer | BE and FR credit it once and keep it unusable. MA records it in restricted suspense |
 | Money already on the account | No new debit |
+| Attachment or European order against this customer | Record it with its time, and block and declare what the law asks. Pay the creditor nothing while the alert is open. The assigned operator is told on the same day which day is the last to pay. If the match is confirmed, the freeze decides, see [[Account-Lifecycle]]. The creditor learns only that a payment is not possible yet, and compliance approves the text |
 
 An instant payment that already received its positive answer counts as settled for this customer. The bank then completes it under INS-12 and INS-13 before the amount becomes unusable.
 

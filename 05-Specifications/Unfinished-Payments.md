@@ -16,6 +16,16 @@ This note gives an end to three situations that other rules leave open. An inter
 | UNF-04 | The payee's bank has the money, but the payer's bank has no proof that the payee was credited | A debit that the payer already had stands. Follow **Booked but not credited**. |
 | UNF-05 | The payee's bank has the money of an international payment and cannot credit it | Follow **Money that cannot be credited**. |
 | UNF-06 | A payment settled and the payee was credited, but the payer had already got the money back under INS-07, SCT-18 or UNF-03 | Follow **Success after the money was given back**. |
+| UNF-07 | The payer wants to withdraw an international order that has not been sent | Follow **Withdrawal before sending**. |
+
+## Withdrawal before sending
+
+| Payer's bank | Until when |
+|---|---|
+| BE and FR | Until the order counts as received. An order placed after the cut-off or on a closed day counts as received on the next business day, so it can be withdrawn until that day begins. After that the law gives the payer no right to withdraw it, also if the payee's bank is outside the Union (S077, Articles 2(4) and 80, and S335, L133-1 IV and L133-8). The bank says so at once and sends the order. The payer can ask for the money back after the settlement, see [[Wrong-Account-Payments]] |
+| MA | Until the debit, also after sending, see step 1 of **No proof of the booking** and [[Moroccan-Exchange-Controls]] |
+
+The law lets the bank and the payer agree on a withdrawal after the receipt. The draft does not use that, as in SCT-01, so that no employee can undo a received order. The owner can choose otherwise below. A withdrawal in time is recorded in one durable order with the sending. It ends the order, lifts the hold once and is confirmed at once. A payer who says that they never gave the order denies it, and EXC-09 comes first. A payer who fears a fraud follows [[Stopped-Payments]].
 
 ## No proof of the booking
 
@@ -62,7 +72,7 @@ The payee has the money, the payer has it too, and the bank carries the amount a
 1. *Tell the payer* at once that the payment arrived after all and that the bank has not debited it.
 2. *Check.* For an instant or ordinary payment whose credit is not proven, the bank asks as in steps 3 and 6 of **Booked but not credited**, and counts from the proven settlement. By the end of business day 5 after both the settlement and the credit of the payee were proven, two operators record four points. The payment settled. The payee was credited. The payer got the money back and nothing of it has returned to the bank. No denial, wrong account case, mistake by a bank or effective withdrawal by the payer explains the payment. If one does, its own rule applies and these steps end. For a withdrawal at MA that is **Independent checks** in [[Moroccan-Exchange-Controls]], and the payer is not asked to pay.
 3. *Ask.* On the same day the bank asks the payer to agree to one debit. The text names the payment, the amount and the last day for the answer. It says that the payee was paid, that the bank debits nothing without agreement, and that it may otherwise claim the amount. The payer has 14 days. Silence means no.
-4. *With agreement* debit once, at most the open exposure or the loss booked for it, and only from free money, with the value date of that day. If the free money is less, debit nothing and ask whether the payer wants to pay in parts. Each part then needs its own agreed amount and day. If no agreement on parts exists 14 days later, or a part is not paid, step 5 applies to what is open and counts from that day. If the amount was already booked as a loss, the debit reverses that loss. On a joint account everyone whose signature the account needs must agree. A restriction, death or loss of control follows its own rule, and agreement alone is then not enough. Nothing is debited from money owed to a former holder, who can only pay separately. At MA this step stays closed until the owner has decided G004, because the exposure is in EUR and the payer's money in MAD. Steps 3 and 5 wait for the same reason, because no rule says in which currency the bank could claim. Two operators record the exposure in EUR with an owner and review it once a month.
+4. *With agreement* debit once, at most the open exposure or the loss booked for it, and only from free money, with the value date of that day. If the free money is less, debit nothing and ask whether the payer wants to pay in parts. Each part then needs its own agreed amount and day. If no agreement on parts exists 14 days later, or a part is not paid, step 5 applies to what is open and counts from that day. If the amount was already booked as a loss, the debit reverses that loss. On a joint account everyone whose signature the account needs must agree. This is no debit under ACC-24, because the money went back to this same account and its holders ordered the payment. A restriction, death or loss of control follows its own rule, and agreement alone is then not enough. Nothing is debited from money owed to a former holder, who can only pay separately. At MA this step stays closed until the owner has decided G004, because the exposure is in EUR and the payer's money in MAD. Steps 3 and 5 wait for the same reason, because no rule says in which currency the bank could claim. Two operators record the exposure in EUR with an owner and review it once a month.
 5. *Without agreement* debit nothing. By the end of business day 10 after the last day for the answer, the last decision maker decides with legal advice either to claim the amount outside the account or to book it as a loss. The claim changes nothing on the account. If a court or the payer later settles it, the money clears the exposure.
 6. *Money that comes back later* first covers the open exposure or the booked loss. The payer gets only what was debited under step 4 and is still missing.
 
@@ -82,6 +92,13 @@ An operator who took part in the payment does not decide steps 2 and 5 alone. Un
 | D. Agreed time of one day, then the hold ends | One day | More payments run late, and the risk is higher |
 
 Four days is the usual time that the Banque de France names for the public (S541). It is also the longest time that EU law allows by agreement inside the Union.
+
+**Can the payer still withdraw a received order at BE or FR?**
+
+| Choice | For the payer | For the bank |
+|---|---|---|
+| A. No, as for ordinary transfers. Suggested | A mistake can be repaired only by asking for the money back | One rule for every product, and no employee undoes a received order |
+| B. Yes, until the order is sent | A mistake noticed at once costs nothing | It must agree to this in the contract and test it in the same step as the sending. At FR it could even charge for it |
 
 **Other values**
 
