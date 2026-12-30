@@ -248,15 +248,23 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OPN-08 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-02 OPN-04 CFG-05 | [[Account-Opening-Cases]] |
 | OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-08 ACC-12 ACC-13 ACC-19 SCT-12 MAD-04 MAD-05 SUS-02 SUS-05 | [[Account-Opening-Cases]] |
 | OPN-10 | [[Account-Opening]] | mixed | S524 S526 | OPN-08 | [[Account-Opening-Cases]] |
+| OPN-11 | [[Account-Opening]] | mixed | S520 S335 S258 S253 | OPN-02 ACC-08 ACC-09 ACC-11 ACC-19 | [[Account-Opening-Cases]] |
+| OPN-12 | [[Account-Opening]] | mixed | S258 | OPN-09 ACC-11 ACC-13 | [[Account-Opening-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
 | DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-11 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 | [[Dormant-Account-Cases]] |
 | DRM-05 | [[Dormant-Accounts]] | mixed | S527 S528 S529 S335 S258 S531 | DRM-04 | [[Dormant-Account-Cases]] |
 | DRM-06 | [[Dormant-Accounts]] | mixed | S527 | DRM-04 ACC-11 | [[Dormant-Account-Cases]] |
+| UNF-01 | [[Unfinished-Payments]] | policy | S077 S371 S335 S540 S447 S450 S541 | REC-03 | [[Unfinished-Payment-Cases]] |
+| UNF-02 | [[Unfinished-Payments]] | policy | S077 | UNF-01 ACC-09 SUS-04 SUS-10 | [[Unfinished-Payment-Cases]] |
+| UNF-03 | [[Unfinished-Payments]] | policy | S077 S371 S335 S250 S442 | UNF-01 REC-03 REC-04 REC-08 COR-02 COR-03 MAD-07 ACC-10 ACC-11 ACC-13 ACC-17 ACC-18 | [[Unfinished-Payment-Cases]] |
+| UNF-04 | [[Unfinished-Payments]] | policy | S250 S470 | UNF-01 UNF-05 REC-05 REC-06 COR-05 | [[Unfinished-Payment-Cases]] |
+| UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-12 COR-06 EXC-01 MAD-04 MAD-05 MAD-06 MAD-08 MAD-09 OPN-09 | [[Unfinished-Payment-Cases]] |
+| UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-08 INS-11 SCT-18 UNF-03 ACC-11 | [[Unfinished-Payment-Cases]] |
 | INF-01 | [[Customer-Information]] | external | S077 S371 S335 S442 | - | [[Customer-Information-Cases]] |
 | INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-19 | [[Customer-Information-Cases]] |
-| INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 WAP-07 | [[Customer-Information-Cases]] |
+| INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 UNF-01 WAP-07 | [[Customer-Information-Cases]] |
 | INF-04 | [[Customer-Information]] | policy | S077 S371 S335 S442 S510 | INS-06 INS-07 INS-11 SCT-02 SCT-07 SCT-11 SCT-12 SCT-18 ACC-11 EXC-07 EXC-09 INF-09 VOP-01 VOP-02 VOP-03 VOP-04 WAP-02 WAP-05 WAP-06 | [[Customer-Information-Cases]] |
 | INF-05 | [[Customer-Information]] | policy | S077 S371 S335 S442 | ACC-12 INF-09 | [[Customer-Information-Cases]] |
 | INF-06 | [[Customer-Information]] | policy | S077 S371 S335 | SUS-08 SUS-09 SCT-13 ACC-03 INF-09 | [[Customer-Information-Cases]] |

@@ -274,6 +274,54 @@ Other readers without access to these notes then read the rules on older commits
 
 Two points on closing are not about attached money and remain to be corrected: whether an unsent order is stopped when the holder's own closing takes effect, and how a correspondent payment booked in France before the closing ends.
 
+## Second audit, one account and one payment from start to end
+
+30 December 2026. This audit follows one account from opening to dormancy and closing, and one payment from the order to a refund or complaint, at each bank. It compares all rules in main at 3ff0c45. The four newest sets were read from their drafts. They are customer information, complaints and lost logins at f3a0fd3 and wrong accounts at 925345b. One reader did this by reading. Nothing was executed, no source was opened again, and no rule was changed.
+
+**Where the path breaks**
+
+| Step | BE | FR | MA |
+|---|---|---|---|
+| Opening | Finding 5 if identity is doubted later | As BE | As BE, and finding 6 for an account opened at a distance |
+| Someone else may act for the holder | Finding 3 | Finding 3 | Finding 3 |
+| Payment inside one bank | Finding 8 if it was denied | As BE | As BE |
+| Ordinary or instant payment to the other EU bank | No break for the customer. Finding 12 for the bank | As BE | Not offered |
+| International payment out | Finding 1 | Finding 1 | Findings 1 and 2 |
+| International payment in | Finding 11 | Finding 11 | Findings 2 and 11 |
+| Login lost, or payment denied | Finding 4 | Finding 4 | Finding 4 |
+| Payment to a wrong account | Finding 9 | Finding 9 | None found |
+| Complaint about damage | Finding 7 | Finding 7 | Finding 7 |
+| Dormancy | None found | None found | None found |
+| Closing and money left over | Findings 10 and 13 | Findings 10 and 13 | Findings 6 and 10 |
+
+**Findings, in the order of the harm they could do**
+
+The order is a judgement. Money or access that a customer loses without an end comes first, then money paid to the wrong person, then a loss for the bank, then wording. “Disagree” means that two texts give different results, “no rule” that an event has none, and “not written” that a rule relies on something that no note states.
+
+| No. | Kind | What happens | Where |
+|---|---|---|---|
+| 1 | No rule, not written | The result of an international payment never arrives. The payer's money stays held without an end. REC-05 forbids a refund for missing advice alone, and REC-08 only alerts. SCT-18 and INS-07 give the money back for the other products. The “agreed time” for an international payment, on which four notes rely, has no value and no owner | REC-03, REC-05, REC-08, **Time limit** in [[Stopped-Payments]], INF-03, INF-06, LGN-03 |
+| 2 | Disagree, no rule | Accounts can be opened only for private persons, but the Moroccan rules clear only payments between companies. A private person's payment abroad from MA is therefore always closed as not executed. Money that reaches MA for them goes to REVIEW under MAD-05 and stays in suspense. No rule says by when somebody decides or what follows without a decision | OPN-01, MAD-02 to MAD-05, MAD-08 |
+| 3 | No rule, not written | Many rules trust a “recorded mandate”, a director's signing power or a list of holders. No rule says how the bank checks, records, changes or ends one after the opening, or how a holder joins or leaves. A false mandate could empty an account, and a mandate that has ended could stay on record | CFG-06, EXC-09, LGN-06, ACC-20. Only OPN-02 and **Someone who acts for the holder** in [[Account-Opening]] touch it |
+| 4 | Disagree | A customer takes back a denial. One note ends the block on the login. The lost login draft keeps it closed and asks for a new login if somebody else may know it. A report by another holder also leaves the login open in the first note and blocks it in the second. Only the new draft says which comes first, and it does so for the login and unsent orders. Read alone, the first note reopens a stolen login | *Taken back* and point 4 of **Whose order it was** in [[Payment-Exceptions]], LGN-01, LGN-06 |
+| 5 | No rule | The bank later doubts who the holder is and blocks the whole account. The review on every working day covers only stops under [[Stopped-Payments]]. No rule gives this block a review or a last day | **First state** in [[Account-Opening]], ACC-08 |
+| 6 | Disagree | An account opened at a distance at MA may not pay out before the visit to the branch, also on closing. ACC-13 pays out the spendable balance, and ACC-11 asks only for a verified instruction and a check of restrictions. Neither names the visit. Money could go to a person whose identity was never confirmed, or stay with the bank if the visit never happens | **First state** in [[Account-Opening]], ACC-11, ACC-13 |
+| 7 | Disagree | A customer proves damage from wrong information. That draft sends the claim to a complaint and lets REVIEW decide. The complaints draft allows a payment only if a rule allows it. No rule does, so nobody can pay a justified claim | INF-10, **What a complaint does not change**, WAP-02 |
+| 8 | No rule | A customer denies a payment to an account at the same bank. The bank refunds, but no rule says how it asks the payee or gets the money back. The wrong account draft covers only orders that the customer gave. Already queued as `own-bank-recovery` | EXC-10 |
+| 9 | Disagree | A payer who cannot recover money from a wrong account gets the payee's name and address. The information draft says that a payer learns nothing about the other's account beyond the reasons for a refusal. Either the payer loses what the law gives, or personal data are given against a rule | WAP-03, INF-09 |
+| 10 | No rule | A former holder does not say where the money left after closing should go. The bank owes it without an end, and no rule searches for the person. [[Dormant-Accounts]] names this as open and lets compliance decide before any of it goes to a fund | ACC-11, ACC-13, **Not covered** in [[Dormant-Accounts]] |
+| 11 | No rule | An international payment arrives for a closed account, or at MA for one that may not take it yet. It goes back as a new payment, but no rule gives a day. For an unknown account number two notes point to “the rule of the product”, and this product has none. Only EXC-01 and EXC-02 could fill that | **Settled before closing, credited after** in [[Account-Lifecycle]], **First state** in [[Account-Opening]], **Getting the money back** in the wrong account draft |
+| 12 | No rule | The bank restores the payer, and then the payment arrives after all. The bank carries the loss, and no rule says who decides on it or when. A denied and a wrong payment have such a step | INS-08, SCT-18 |
+| 13 | Not written | ACC-19 relies on “the grounds the law lists” for ending a basic account, and no rule lists them. ACC-13 relies on the holder's notice period, and no rule gives it. [[Holder-Event-Evidence]] and [[Lifecycle-Evidence]] hold part of both | ACC-13, ACC-19 |
+| 14 | Not written | A customer whose login is blocked can order at a branch with proof of identity. The order rules cover only electronic orders and do not say how consent and the payee check work there | **The block** in the lost login draft, ENT-07, ENT-09, CFG-05 |
+| 15 | Disagree, wording | [[Stopped-Payments]] says that the complaint periods at BE and FR are open, but CPL-04 sets them. Several account rules name standing orders and cash, which the payment rules leave out | **What people are told**, DRM-01, [[Payment-Rules]] |
+
+**What was done with the findings, 30 December 2026.** UNF-01 to UNF-06 in [[Unfinished-Payments]] draft an answer to findings 1, 11 and 12. OPN-11 and OPN-12 in [[Account-Opening]] do so for findings 5 and 6. The table above shows the state before them. Finding 1 was too broad for MA, where the draft lets the payer withdraw a transfer until the debit. BE has no such way out. Findings 3, 10, 13 and 14 are tasks in the [work queue](Work-Queue.json). Findings 4, 7, 8 and 9 went to the authors of the drafts that they concern, and finding 2 is a question to the owner. For finding 15, [[Stopped-Payments]] now points to the complaint periods, and [[Dormant-Accounts]] says that the payment rules offer no cards, cash or standing orders. The four newest sets are now in main. They were compared again only where they meet the new rules. [[Lost-Logins]] refuses an unsent order at its time limit, as UNF-02 does. [[Customer-Complaints]] lets no complaint to the bank delay or move money. A mediation stops the collection, and UNF-06 now says so.
+
+**Checked and in agreement.** The periods for complaints at MA agree with EXC-11, and a complaint never delays a refund. A dormant account that is stopped, attached or frozen is not handed over. An alert on one joint holder, an attachment together with a stop, and money for a closed account that is stopped longer than three days had no answer in the twelfth challenge. The corrections in the wrong account draft answer all three.
+
+**Limits of the second audit.** Finding 2 depends on the open question to the owner whether businesses may hold accounts. Whether a law limits the time in finding 1 was read afterwards, see [[Unfinished-Payment-Evidence]]. None was found. The order of the findings is no legal assessment.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.

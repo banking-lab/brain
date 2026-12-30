@@ -32,6 +32,8 @@ This note covers a private person's payment account that nobody uses, from the l
 
 On a joint account a sign from one holder counts for the account. This is a reading for all three countries. A sign that waits for REVIEW stops the transfer until it is decided.
 
+The laws name cards, cash and standing orders, so the table does too. [[Payment-Rules]] offers none of them yet. Their rows matter only once the lab adds one.
+
 ## When an account is dormant
 
 | Bank | Dormant from |
