@@ -45,6 +45,13 @@ def cues(text):
     return {key for key, pattern in PATTERNS.items() if pattern.search(text)}
 
 
+def example_notes(cell):
+    """Name the notes with public cases in an index cell such as [[One]] or [[One]] [[Two]]."""
+    names = re.findall(r"\[\[([^\[\]|]+)\]\]", cell)
+    exact = " ".join(f"[[{name}]]" for name in names) == cell and len(names) == len(set(names))
+    return names if exact else []
+
+
 def case_rows(body):
     # A heading or prose mention cannot satisfy an evidence requirement.
     active = False
