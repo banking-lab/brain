@@ -150,5 +150,5 @@ The fallback does not reach a wait for which a rule names a day but no end. An u
 These legal questions were not found recorded as open. They stay here until the notes that own the evidence take them over:
 
 - **G015** — Do the creditor's 15 days to contest start before the bank has told the creditor of the kept part? What follows if the bank frees periodic income or wages without telling the creditor (S334 R. 162-4 and R. 162-9)? Does the holder's duty to return an excess relieve the bank?
-- **G016** — Does a second creditor's attachment reach money that was away with the first creditor and comes back?
+- **G016** — [[Holder-Event-Evidence]] now records whether a second creditor's attachment reaches money that was away with the first creditor and comes back.
 - **G017** — Can a holder deny an order given with an agent's login? When the refund deadline then starts is already the task `disputed-consent-rulings` in the work queue, but no question of the gap owns it. [[Payment-Exception-Evidence]] discusses both. Can a set-off clause agreed with a trader be void? French Civil Code Article 1171 is not limited to consumers and is not yet a source here.
