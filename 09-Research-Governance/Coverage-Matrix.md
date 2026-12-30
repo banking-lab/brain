@@ -382,7 +382,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-02 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
 | FBK-01 | [[Failed-Banks]] | policy | S680 S681 S682 S683 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
-| FBK-02 | [[Failed-Banks]] | policy | S680 S335 S077 S160 | FBK-01 SCT-04 SCT-13 INS-06 UNF-02 CLR-05 SUS-04 INF-06 SYS-02 FBK-09 | [[Failed-Bank-Cases]] |
+| FBK-02 | [[Failed-Banks]] | policy | S680 S335 S077 S160 | FBK-01 SCT-03 SCT-04 SCT-13 INS-06 UNF-02 CLR-05 SUS-04 INF-06 SYS-02 FBK-09 | [[Failed-Bank-Cases]] |
 | FBK-03 | [[Failed-Banks]] | policy | S077 S682 S683 S377 S250 | FBK-01 SCT-14 UNF-03 UNF-04 UNF-06 EXC-13 EXC-07 INS-07 SCT-18 | [[Failed-Bank-Cases]] |
 | FBK-04 | [[Failed-Banks]] | policy | S160 S371 S377 S250 | FBK-01 SCT-06 SCT-12 EXC-01 EXC-02 EXC-03 EXC-06 OWN-03 UNF-05 SUS-09 | [[Failed-Bank-Cases]] |
 | FBK-05 | [[Failed-Banks]] | policy | S682 S371 S377 S250 S084 | FBK-01 COR-01 COR-03 UNF-01 MSG-03 OWN-02 OWN-03 ACC-08 KEY-03 KEY-05 KEY-06 | [[Failed-Bank-Cases]] |
@@ -395,7 +395,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S335 S511 S684 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
 | PRD-04 | [[Withdrawn-Products]] | policy | S077 S371 | PRD-02 PRD-03 INF-06 CFG-04 SCT-02 MND-02 DRM-04 | [[Withdrawn-Product-Cases]] |
 | PRD-05 | [[Withdrawn-Products]] | policy | S250 | PRD-04 CFG-02 EXC-07 COR-01 UNF-05 ACC-26 END-01 SYS-02 | [[Withdrawn-Product-Cases]] |
-| PRD-06 | [[Withdrawn-Products]] | policy | S051 S077 S371 S335 | SYS-02 CFG-04 INF-06 INF-10 UNF-02 UNF-03 SCT-21 BRO-02 | [[Withdrawn-Product-Cases]] |
+| PRD-06 | [[Withdrawn-Products]] | policy | S051 S077 S371 S335 | SYS-02 CFG-04 INF-06 INF-10 UNF-02 UNF-03 SCT-03 BRO-02 | [[Withdrawn-Product-Cases]] |
 | PRD-07 | [[Withdrawn-Products]] | policy | S051 S077 | INF-02 CFG-01 ENT-03 ENT-05 | [[Withdrawn-Product-Cases]] |
 | PRD-08 | [[Withdrawn-Products]] | policy | S084 | INF-01 BRO-06 END-01 OPS-05 CPL-01 MND-03 | [[Withdrawn-Product-Cases]] |
 | PRD-09 | [[Withdrawn-Products]] | policy | S051 S335 | PRD-01 INF-02 LGN-07 MND-01 KEY-07 | [[Withdrawn-Product-Cases]] |
@@ -434,8 +434,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LIQ-05 | [[Settlement-Money]] | policy | S053 | LIQ-03 OWN-01 OWN-03 OWN-04 CLR-04 SYS-09 DAY-02 | [[Settlement-Money-Cases]] |
 | LIQ-06 | [[Settlement-Money]] | policy | S051 S069 S077 S371 | LIQ-01 LIQ-03 INS-01 SCT-03 SCT-21 COR-02 FX-03 UNF-01 UNF-02 INF-03 | [[Settlement-Money-Cases]] |
 | LIQ-07 | [[Settlement-Money]] | policy | S077 S176 | SCT-04 SCT-13 SCT-14 INS-06 COR-02 UNF-02 INF-04 INF-06 | [[Settlement-Money-Cases]] |
-| LIQ-08 | [[Settlement-Money]] | policy | S077 S176 | LIQ-01 LIQ-03 SCT-06 SCT-12 SCT-19 EXC-06 UNF-05 CLR-08 | [[Settlement-Money-Cases]] |
-| LIQ-09 | [[Settlement-Money]] | policy | S053 | LIQ-03 LIQ-05 SYS-02 SYS-08 INS-07 | [[Settlement-Money-Cases]] |
+| LIQ-08 | [[Settlement-Money]] | policy | S077 S176 | LIQ-01 LIQ-03 SCT-06 SCT-12 SCT-19 EXC-06 UNF-05 CLR-08 FBK-04 | [[Settlement-Money-Cases]] |
+| LIQ-09 | [[Settlement-Money]] | policy | S053 | LIQ-03 LIQ-05 SYS-02 SYS-08 INS-07 FBK-05 FBK-06 FBK-09 | [[Settlement-Money-Cases]] |
 | DAY-01 | [[Operating-Day]] | policy | - | OPS-03 SYS-04 CFG-02 SUS-01 | [[Operating-Day-Cases]] |
 | DAY-02 | [[Operating-Day]] | policy | - | BKS-02 BKS-04 BKS-05 OWN-04 OWN-01 COR-03 MSG-08 | [[Operating-Day-Cases]] |
 | DAY-03 | [[Operating-Day]] | policy | - | CFG-07 OPS-03 CFG-05 SUS-08 SUS-09 | [[Operating-Day-Cases]] |
