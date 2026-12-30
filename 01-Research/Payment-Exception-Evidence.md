@@ -26,7 +26,7 @@ The texts agree that money without a cause goes back to the one who sent it. Non
 
 ## Recall of an instant transfer
 
-S092, version 1.2 of 30 September 2026, §§4.3.2.2 and 4.3.2.3, pp. 39–45, was read in full for this question.
+S092, version 1.2 of 30 September 2026, §§4.3.2.2 and 4.3.2.3, pp. 39–45, was read in full for this question. It does not define the reason fraud. S177, version 7.1 of September 2026, gives two causes for the code FRAD. One is a payer who “claims to be a victim of a fraudulently executed” transaction, the other is a manipulated system of the payer bank. It neither names nor excludes a payer who was deceived into giving the order.
 
 | Point | Recall by the payer bank | Request by the payer |
 |---|---|---|
