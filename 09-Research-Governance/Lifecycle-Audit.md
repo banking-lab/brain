@@ -332,7 +332,7 @@ The order is a judgement. Money or access that a customer loses without an end c
 |---|---|---|---|
 | 1 | No rule | A thief uses a stolen login to close the account and name an account for the money, or to agree to a debit. The rules treat only orders, limits and new powers as suspect | Corrected in LGN-08, END-01, FHM-04 |
 | 2 | No rule | The bank debits a customer after a refund although the holder is bankrupt or has died, or a creditor has attached the account | Corrected in **After the refund** in [[Payment-Exceptions]] |
-| 3 | No rule | The bank confirms a freeze by mistake. Nothing says how the person gets out, and nothing says what a frozen holder is told | Queued, `mistaken-freeze` |
+| 3 | No rule | The bank confirms a freeze by mistake. Nothing says how the person gets out, and nothing says what a frozen holder is told | Drafted in SUS-11, after the audit |
 | 4 | Disagree | An authority stops an international payment for days. One rule then lets two people send it, another never sends after the agreed time | Corrected in SUS-10 and UNF-02 |
 | 5 | Disagree with an approved rule | MSG-02 asks for a quote on every international order. INF-03 said that a payer at BE or FR sees no rate | Corrected in INF-03 |
 | 6 | Disagree | A payee under suspicion is asked to give an instant payment back, which could warn them. Inside one bank the rule already forbids that | Corrected in EXC-06 and WAP-06. SCT-16 has the same gap for other ordinary requests. Queued, `payment-decisions` |
