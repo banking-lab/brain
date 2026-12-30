@@ -10,6 +10,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
 | [[Customer-Data]] | DAT | When a bank looks again at the data of a private person, an expired document, a new name, a move, tax residence and questions without an answer, with [[Customer-Data-Cases]] |
+| [[Data-Leaks]] | DLK | What a bank does when data about a person reach a stranger, are changed or are lost: the first hour, the danger, whom it tells by when, and secret data, with [[Data-Leak-Cases]] |
 | [[Personal-Data]] | PDA | What a person can ask about their own data, what the bank does not show, corrections, how long data are kept and when they are erased, with [[Personal-Data-Cases]] |
 | [[Business-Account-Opening]] | BUS | How a company opens an account, who owns it and who signs, refusal, later changes, its end and an unused account, with [[Business-Account-Cases]] |
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
@@ -50,6 +51,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
 | [[Operating-Day]] | DAY | Start and close of a day, handover between shifts, dated steps, month and year, with [[Operating-Day-Cases]] |
 | [[Outside-Changes]] | CHG | New scheme rules, hours of a service, terms of FR or a law with a fixed day: judging, preparing, which version counts and a moved day, with [[Outside-Change-Cases]] |
+| [[System-Faults]] | FIX | A fault or a security hole in the running software: the report, the stop, finding and correcting wrong bookings, opening again and telling others, with [[System-Fault-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.
