@@ -32,18 +32,18 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 | SCT-02, G014 | SCT-03, INF-04, SUS-04 | An order after the cut-off or on a closed day is withdrawn before sending, and the right to do so is not clear | Never. The order came before 16:00 |
 | SCT-07, G014 | INF-04, INF-03 | The result is not proven at B, the first instant after the business day that follows the receipt | Never while the proof comes first |
 | SCT-18, G014 | INF-04, SUS-04 | Money is owed to the payer while the result is open, or was already given back | Never |
-| ACC-10, G015 | SCT-01, SCT-03 | A restriction meets an order before or after sending | Never |
-| ACC-11, G015 | SCT-01, INF-04 | Money becomes free or comes back on a restricted or closed account | Never |
-| ACC-12, G015 | SCT-05, INF-05 | Money arrives for a restricted payee | Never |
+| ACC-10, G015 | INF-04, SUS-04 | A restriction meets an order before or after sending | Never |
+| ACC-11, G015 | INF-04, INF-05 | Money becomes free or comes back on a restricted or closed account | Never |
+| ACC-12, G015 | INF-04, SUS-05 | Money arrives for a restricted payee | Never |
 | ACC-14, G015 | No rule of the ten steps | A mistaken credit on a restricted account | Never |
 
 G014 asks when the bank must give money back if the debit is booked and nothing proves by B that the bank of the payee had it. G015 asks what happens to a payment if an attachment or a freeze takes effect after it was sent, and also whether the bank must then seek its cancellation.
 
 **An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match of an own customer becomes a freeze, and G015 can then matter. A confirmed payee at the other bank ends the order. [[Stopped-Payments]] has these rules, so they belong to the first version. SCT-03 and SCT-05 do not name them, and the matrix cannot list them there, because SUS-04 and SUS-12 already depend on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
 
-**Result.** With the facts of the example every possible answer to both questions gives the same balances, messages and notices. The dependencies are still right. They are needed as soon as one of the named facts changes, and a real product meets those facts. So they stay in the matrix, and the readiness report goes on blocking SCT-01, SCT-03 and SCT-05 as whole rules.
+**Result.** With the facts of the example every possible answer to both questions gives the same balances, messages and notices. The dependencies are still right. They are needed as soon as one of the named facts changes, and a real product meets those facts. So they stay in the matrix. The readiness report goes on blocking SCT-03 and SCT-05 for G014. SCT-01, SCT-03 and SCT-05 no longer reach G015, because they need only the settled part in [[Account-Change-Basics]]. A restricted account still leads to G015. **Limit** there sends such a case to the full drafts, or to REVIEW without a debit.
 
-**What would remove the block honestly.** A rule that mixes a clear part with an open one blocks everything that builds on it. The clear part and the open part can stand in two rules, with the same results as before. For G015 this split of ACC-10, ACC-11, ACC-12 and ACC-14 is in work. For G014 the same can be tried.
+**What would remove the block honestly.** A rule that mixes a clear part with an open one blocks everything that builds on it. The clear part and the open part can stand in two rules, with the same results as before. For G015, ACC-25 to ACC-28 in [[Account-Change-Basics]] now hold the clear part of ACC-10, ACC-11, ACC-12 and ACC-14. For G014 the same can be tried.
 
 | Clear part | Open part | Rule |
 |---|---|---|
@@ -84,7 +84,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 | What a customer sees between two monthly statements | INF-07 covers the statement and [[Bank-Configuration]] lets the holder inspect the account. No rule says which balances, entries and open payments the screen shows, how far back, and how it treats a result that is not known | Draft it with [[Customer-Information]] |
 | What the payer is told when an ordinary payment has settled | **After an order** in [[Customer-Information]] has a line for the result of an instant payment only. REC-05 shows “funded, recipient pending”, and REC-06 completes when the bank of the payee confirms the credit. No rule makes that bank tell the origin, so an ordinary payment can stay pending forever | Draft it with the view above. The suggestion is a last state “the bank of the payee has the money”, which does not claim that the payee was credited |
 | The checks of names and crime signs in the rules for sending and crediting | SCT-03 and SCT-05 do not name them, so a builder who reads only these leaves them out | Name them in both rules when SCT-03 is next reviewed, and find a way to show them in the readiness report |
-| The clear and the open parts of SCT-02 and SCT-07 in one rule | They block the example, although no answer changes it | Split them after the one for G015 is in |
+| The clear and the open parts of SCT-02 and SCT-07 in one rule | They block the example, although no answer changes it | Split them as [[Account-Change-Basics]] did for G015 |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
 | Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Task `vendor-installation` |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
