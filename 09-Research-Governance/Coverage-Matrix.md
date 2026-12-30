@@ -317,7 +317,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LST-01 | [[Freeze-Lists]] | mixed | S340 S069 S738 S724 S725 S726 S728 S259 S584 | SUS-01 DAY-04 | [[Freeze-List-Cases]] |
 | LST-02 | [[Freeze-Lists]] | mixed | S051 S259 | LST-01 SUS-03 | [[Freeze-List-Cases]] |
 | LST-03 | [[Freeze-Lists]] | mixed | S069 S584 S737 S727 | LST-01 LST-02 SUS-02 | [[Freeze-List-Cases]] |
-| LST-04 | [[Freeze-Lists]] | mixed | S051 S069 S584 S738 S252 | LST-03 SUS-01 SUS-02 SUS-12 | [[Freeze-List-Cases]] |
+| LST-04 | [[Freeze-Lists]] | mixed | S051 S069 S584 S738 S252 | LST-03 SUS-01 SUS-02 SUS-12 ASC-09 | [[Freeze-List-Cases]] |
 | LST-05 | [[Freeze-Lists]] | policy | S340 S069 | LST-02 LST-04 SUS-09 SUS-12 | [[Freeze-List-Cases]] |
 | LST-06 | [[Freeze-Lists]] | mixed | S259 S340 | LST-03 ACC-08 SUS-11 DAY-04 | [[Freeze-List-Cases]] |
 | LST-07 | [[Freeze-Lists]] | external | S259 S252 | LST-04 SUS-02 | [[Freeze-List-Cases]] |

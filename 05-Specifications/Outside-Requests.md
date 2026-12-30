@@ -6,7 +6,7 @@ This note says what a bank does when somebody who is not its customer writes abo
 
 **Words.** A *tip* is a message that an account holds stolen money, belongs to a deceiver or is about to be used by one. A *stranger* is anybody whom the bank does not recognise as a customer with a right to the answer. *Compliance* is the group that decides under [[Stopped-Payments]].
 
-**Which rule comes first.** One message can hold several things. Each part follows its own rule from the same moment, and no part waits for another. A payment that a customer did not order follows EXC-07, a wrong account WAP-04, a dissatisfaction or a claim against this bank CPL-01, a lost login LGN-01, a question about own data PDA-02, and a body with a right of its own to ask [[Authority-Questions]]. This note covers what is left.
+**Which rule comes first.** One message can hold several things. Each part follows its own rule from the same moment, and no part waits for another. A payment that a customer did not order follows EXC-07, a wrong account WAP-04, a dissatisfaction or a claim against this bank CPL-01, a lost login LGN-01, a question about own data PDA-02, a sign that data have leaked DLK-01, and a body with a right of its own to ask [[Authority-Questions]]. This note covers what is left.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|
@@ -67,7 +67,7 @@ This part covers money that was credited to a customer and that nobody has asked
 | Holder | Every statement of the own accounts that is still kept |
 | Holder of a joint account, also a former one | The same for the time in which the person was a holder, up to the last day as holder |
 | Former customer | The same. The bank first makes sure who asks, as **Who is at the counter** in [[Branch-Orders]] says, or in a way for **A person who cannot come** |
-| Company | Its directors of today can ask for every period. A former director or agent gets nothing |
+| Company or association | Its directors or board members of today can ask for every period. A former one or a former agent gets nothing |
 | Agent | What the power names, while it lasts |
 | Holder who lost control of the account | No statement under this rule. Own data under PDA-03. The verified representative asks for the rest, see the next line |
 | Representative, heir | What **Other people** in [[Personal-Data]] and [[Account-Holder-Events]] give |
@@ -97,7 +97,7 @@ A confirmation is a paper that a customer can show to a landlord, an office or a
 
 | | BE | FR | MA |
 |---|---|---|---|
-| Who asks the bank | The company. The auditor can require its board to ask (S716). An agreement between the auditors and the banks uses the same way (S718) | The auditor whom the law calls *commissaire aux comptes* can ask third parties directly (S377 L. 821‑61, S719) | The *commissaire aux comptes* of a public company can ask directly (S543 Article 167). For another kind of company only with the order of the company, as a cautious local choice, because that law was not read |
+| Who asks the bank | The company. The auditor can require its board to ask (S716). An agreement between the auditors and the banks uses the same way (S718) | The auditor whom the law calls *commissaire aux comptes* can ask third parties directly (S377 L. 821‑61, S719) | The *commissaire aux comptes* of a public company can ask directly (S543 Article 167). For another kind of company only with the order of the company, as a cautious local choice, because that law was not read. The auditor of an association needs an order of the association at every bank, for the same reason |
 | Can the bank refer to its secrecy? | It answers on the order of its customer, so the question does not arise | Not towards this auditor within the mandate. The right covers information. Papers need a court | Not if the bank holds money of the company and the question has to do directly with the audit (S543 Article 168). Papers need the president of the court |
 | Any other accountant or adviser | Only with an order of the company | The same | The same |
 
