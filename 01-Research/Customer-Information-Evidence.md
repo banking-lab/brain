@@ -2,7 +2,7 @@
 
 Checked 30 December 2026 for [[Customer-Information]]. The question was what a bank in Belgium, France or Morocco must tell a customer about a payment, before and after it, when it refuses the order and in regular statements, and what follows if it does not. These are readings of public texts, not legal advice.
 
-Five sources were already in the registry and were read further for this note: S077, S371, S335, S442 and S342.
+Five sources were already in the registry and were read further for this note: S077, S371, S335, S442 and S342. S748 is new.
 
 ## What other notes already cover
 
@@ -43,6 +43,15 @@ A customer who is no consumer can agree to other rules on this information (S077
 **If information is missing.** The period of 13 months for reporting a payment does not apply if the bank did not provide or make available the information about this payment (S077 Article 71(1), S335 L. 133‑24). The Belgian period runs from the debit or the credit (S371 VII.41). The Belgian text of VII.41 names VII.4 to VII.26. The information after a debit or credit stands in VII.27 and VII.28. The directive names its whole Title III, so the narrow Belgian wording may be an error. The Dutch version of VII.41 differs further, see [[Belgian-Update-Check]]. The directive and L. 133‑24 also refer to information given as their other articles require. Articles 57 and 58 and L. 314‑14 ask the bank to provide it, unless regular information was agreed. Information that was only made available may therefore not be enough for the period to run.
 
 A payer owes a charge for using a payment instrument only if its full amount was known before the order (S077 Article 60(3), S371 VII.11, S335 L. 112‑13).
+
+## What the contract must hold
+
+| Country | Finding | Limit |
+|---|---|---|
+| BE and FR | S077 Article 52. The bank and its supervisor, the service, the form and time of consent and withdrawal, receipt, cut-off and execution time, limits if they can be agreed, all charges and rates and whether a new rate applies at once, means and language and how often information comes, safe keeping and notice, liability of payer and bank also for late or wrong execution, changes with silence as consent if agreed, length and end, law and court if agreed, complaints | |
+| BE | S371 VII.22 adds the company number, the address of the complaints body and how to reach the Economic Inspection | Unofficial French text |
+| FR | S335 L312-1-1 and L312-1-6 leave the content of the contract of a deposit account to an order. S748 says that the order of 29 July 2009 also asked for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account | The present order could not be opened. S748 is a study of 2009 |
+| MA | S442, model of the central bank. Also personal data, joint accounts, seizures, tax and the move to another bank | Model contract, not compared clause by clause |
 
 ## Morocco
 

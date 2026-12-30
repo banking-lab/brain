@@ -332,7 +332,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PER-02 | [[Counting-Periods]] | mixed | S576 S577 S578 S579 S580 S371 S335 | PER-01 EXC-07 INF-02 WAP-02 WAP-05 LGN-08 MND-03 | [[Counting-Period-Cases]] |
 | PER-03 | [[Counting-Periods]] | policy | - | PER-01 LGN-01 UNF-06 MND-03 SUS-11 INF-09 | [[Counting-Period-Cases]] |
 | PER-04 | [[Counting-Periods]] | policy | S491 | PER-01 EXC-13 CPL-04 | [[Counting-Period-Cases]] |
-| INF-01 | [[Account-Contract]] | external | S077 S371 S335 S442 | - | [[Bank-Setup-Cases]] |
+| INF-01 | [[Account-Contract]] | policy | S077 S371 S335 S442 S748 | - | [[Bank-Setup-Cases]] |
 | INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-19 END-02 END-03 | [[Customer-Information-Cases]] |
 | INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 SCT-22 UNF-01 WAP-07 MSG-02 | [[Customer-Information-Cases]] |
 | INF-04 | [[Customer-Information]] | policy | S077 S371 S335 S442 S510 | INS-06 INS-07 INS-11 SCT-02 SCT-07 SCT-11 SCT-12 SCT-18 SCT-22 ACC-26 EXC-07 EXC-09 INF-09 VOP-01 VOP-02 VOP-03 VOP-04 WAP-02 WAP-05 WAP-06 | [[Customer-Information-Cases]] |

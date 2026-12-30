@@ -27,9 +27,9 @@ The customer gets the contract in good time before agreeing to it. The law also 
 
 ## Law and choice
 
-At BE and FR the law asks for this information (S077 Articles 51 to 53, S371 VII.21 to VII.23, S335 L312-1-1 and L314-12). It is free (S077 Article 40, S371 VII.7, S335 L314-7).
+INF-01 stands as a rule of this lab, because it gives all three banks one list. Most of it is law at BE and FR. The law there asks for this information (S077 Articles 51 to 53, S371 VII.21 to VII.23, S335 L312-1-1 and L314-12). It is free (S077 Article 40, S371 VII.7). For a deposit account at FR this rests on the directive.
 
-- *FR.* A ministerial order of 29 July 2009 sets the content of the contract of a deposit account. Its present text could not be read. According to a study of that year it also asks for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account. The list here is therefore not proven complete for FR, and a real bank must compare it with the order. No French article that was read says that a customer can ask for the contract at any time. That rests on the directive.
+- *FR.* A ministerial order of 29 July 2009 sets the content of the contract of a deposit account. Its present text could not be read. According to a study of that year (S748) it also asked for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account. The list here is therefore not proven complete for FR, and a real bank must compare it with the order. No French article that was read says that a customer can ask for the contract at any time. That rests on the directive.
 - *No consumer.* The law lets such a customer agree to less at BE and for most of this at FR. At FR a person who acts professionally must still get a written contract whose content an order sets (S335 L312-1-6). The lab gives every customer the same list, as a local choice.
 - *MA.* The law asks for a written agreement and a copy for the customer (S442). A model of the central bank names clauses that this list does not hold, for example on personal data, joint accounts, seizures and tax. The items that the model does not name, and a free copy at any time later, are local choices.
 - *Spending limits.* The law asks whether limits can be agreed. How to change them is an addition of this lab.
