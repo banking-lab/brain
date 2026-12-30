@@ -27,11 +27,13 @@ The other rules start from an account that exists. This note covers the time bef
 
 | Bank | Who the person is | How the bank verifies it | Other facts needed |
 |---|---|---|---|
-| BE | Name, first name, place and date of birth and, as far as possible, address (S520 Art 26) | Evidence that suits the risk (S520 Art 27) | Purpose, before opening (S520 Art 34) |
-| FR | Name, first names, date and place of birth (S335 R. 561‑5) | Valid original with photo and a copy, or a listed electronic identity (S335 R. 561‑5‑1). Only if neither is possible, at least two of the measures listed for that case (R. 561‑5‑2) | Purpose and nature, before opening (S335 L. 561‑5‑1) |
-| MA | The customer record of S258 circular 5/W/2017 Art 14, with exact address, occupation, origin of the money and purpose | Valid official document with photo. An expired one is never accepted. An interview is recorded and signed (Art 13). From abroad one more identity document (Art 20) | The bank must establish the address and may decline if it cannot (Art 22) |
+| BE | Name, first name, place and date of birth and, as far as possible, address (S520 Art 26) | Evidence that suits the risk (S520 Art 27) | Purpose, before opening (S520 Art 34). Tax residence, at the opening (S624) |
+| FR | Name, first names, date and place of birth (S335 R. 561‑5) | Valid original with photo and a copy, or a listed electronic identity (S335 R. 561‑5‑1). Only if neither is possible, at least two of the measures listed for that case (R. 561‑5‑2) | Purpose and nature, before opening (S335 L. 561‑5‑1). Tax residence, before opening (S335 L. 564‑1) |
+| MA | The customer record of S258 circular 5/W/2017 Art 14, with exact address, occupation, origin of the money and purpose | Valid official document with photo. An expired one is never accepted. An interview is recorded and signed (Art 13). From abroad one more identity document (Art 20) | The bank must establish the address and may decline if it cannot (Art 22). Tax residence, at the opening (S626 Art 214) |
 
 **Prominent public office.** Every bank asks before opening whether the person holds such an office or is a close relative or associate of someone who does. If so, the person is checked only when the origin of the money and wealth is established and the opening is approved. At BE a senior manager approves, at FR a member of the executive body or someone it has authorised, and at MA the management body (S520 Art 41, S335 R. 561‑20‑2, S258 directive 2/W/2019 Art 7, with S253 Art 4 for relatives and associates). Closer monitoring follows. The office alone is no reason to refuse. The approval may be withheld only for the risk in point 3 of the list, with the same record. If it is still missing at the time limit, point 2 applies.
+
+**Tax residence.** The person signs a statement on where they are resident for tax. What it holds, and what follows if it is missing, is in **Tax residence** of [[Customer-Data]]. A person without it is not checked.
 
 **No fixed address.** At BE and FR a missing address alone is no reason to refuse. The bank records how the person can be reached. MA must establish an address, so it asks for other evidence first and may decline only if none exists.
 
@@ -114,7 +116,7 @@ If the bank later doubts who the holder is, OPN-11 applies. MA also uses the not
 
 ## Doubt about the holder
 
-This part is about who the holder is. If somebody else may have used the holder's login, that is another question, see **Doubt about who ordered** in [[Stopped-Payments]]. An expired document, an old address or a changed name is no doubt by itself. The bank then asks for the new data and the account works as before.
+This part is about who the holder is. If somebody else may have used the holder's login, that is another question, see **Doubt about who ordered** in [[Stopped-Payments]]. An expired document, an old address or a changed name is no doubt by itself. The account works as before, and [[Customer-Data]] says what the bank asks for and what follows without an answer.
 
 1. *Start.* Record on the same day the fact behind the doubt. Tell the holder what is missing, how to bring it and the last day, by a way that the bank already knew. The last day is business day 10 after the message was delivered. If it cannot be delivered, REVIEW decides by the end of the fifth business day after the last failure. It orders one more search for an address or treats the last day as reached. If the fact also raises a suspicion, **What people are told** in [[Stopped-Payments]] gives the text. At MA doubt about the identity of the person who orders or receives a payment is enough for a report. SUS-03 therefore asks for one at once for each such payment, and the last day is not awaited.
 2. *Until then.* Record a bank's own debit block under ACC-08 with this ground. It covers the whole account, also a joint one. Money still comes in. An unsent order waits under ACC-09 and is refused at its time limit. A sent one goes on. Two operators can limit the block to larger or unusual payments if the fact leaves only a small risk.
