@@ -39,6 +39,8 @@ SUS-01, SUS-03 and SUS-08 only state the law. They stand in [[Payment-Checks]] a
 
 ## While a name is checked
 
+For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
+
 | Payment of the customer | Until the alert is settled |
 |---|---|
 | New order of this customer, of any kind | Refuse at once under SUS-08. No new hold. For ordinary and international orders this is a local choice with the legal risk in **Before sending**, point 4 |
@@ -131,7 +133,7 @@ For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]
 
 | Ground | What the bank may not or does not say | Why |
 |---|---|---|
-| Suspicion, report or opposition | At BE, that a report was, is being or will be made, or that an analysis is under way or possible. At FR, the report, what happened to it and the opposition. At MA, the report and the decisions about it | Law of each country |
+| Suspicion, report or opposition | At BE and FR, what the table **What stays secret** in [[Payment-Checks]] says. At MA, the report and the decisions about it | Law of each country |
 | Question of the unit or in a criminal inquiry | That it was asked, answered or refused | [[Authority-Questions]] gives the law and the text |
 | Alert about crime money that is not settled | That the bank is checking for crime money | Law at BE. Local choice at FR and MA, because the refusal could reveal a later report |
 | Possible listed name | That the name is being compared | Local choice. No law on this was read |
