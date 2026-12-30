@@ -4,7 +4,7 @@
 
 ## Why this set
 
-The first release meets events that it does not handle to the end, such as a reported death, a stolen login or a complaint. The full rules for them are 26 draft rules in other notes, some with open legal questions. These three rules say what a bank does until then. They reach only approved rules and no open gap. They name no draft rule, so a later change of a draft does not undo an approval. [[First-Release]] holds the map from each event to its draft.
+The first release meets events that it does not handle to the end, such as a reported death, a stolen login or a complaint. The full rules for them are 26 draft rules in other notes, and one of them waits for an open legal question. These three rules say what a bank does until then. They reach only approved rules and no open gap. They name no draft rule, so a later change of a draft does not undo an approval. [[First-Release]] holds the map from each event to its draft.
 
 ## Method
 
@@ -43,7 +43,8 @@ HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
 - **Late payment.** An order that waits because of such a report, a reported login or a stolen key can miss its time and end unpaid. The bank answers for that, so this is a legal risk.
 - **Lost login.** Only that login is blocked and not the account. It stays blocked even if the report was false, until a rule for giving a new one is approved. The law wants it back once the reason has ended, so this is a legal risk.
 - **Money back.** If another bank asks for money back, the answer is always no, even if the payee agrees. The payee can order a new transfer. The rulebook of the scheme expects a yes in that case, and the law asks the banks to cooperate, so this is a legal risk.
-- **Stolen key.** A payment that already waits at the service still settles. If the key of the service is stolen, a payee gets the money only after the service has confirmed it another way, which can be later than the law wants.
+- **Stolen key.** A payment that already waits at the service still settles. If the key of the service is stolen, a payee gets the money only after the service has confirmed it another way, which can be later than the law wants. This is a legal risk.
+- **Wrong payee.** If a payer reports a wrong payee before the payment is sent, it still goes out. The law would let the bank and the payer agree to stop it.
 - **People and dates.** A named person decides each case. A deputy is called one business day before a date. Who comes after the deputy is not decided, see question A2 in [[Owner-Choices]].
 - **Open cases.** Money of a dead holder, for example, stays where it is until the full rule is approved.
 
