@@ -417,8 +417,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-04 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
 | CHG-01 | [[Outside-Changes]] | policy | S160 | SYS-02 KEY-02 DAY-04 | [[Outside-Change-Cases]] |
 | CHG-02 | [[Outside-Changes]] | policy | S160 S613 S614 S703 | CHG-01 CHG-04 INF-02 SYS-02 SYS-06 KEY-07 DAY-04 PER-04 | [[Outside-Change-Cases]] |
-| CHG-03 | [[Outside-Changes]] | policy | S703 S704 | CHG-02 SYS-02 CFG-02 OPS-03 DAY-04 | [[Outside-Change-Cases]] |
-| CHG-04 | [[Outside-Changes]] | policy | S160 S703 S706 | CFG-01 CFG-04 INF-02 SCT-02 SCT-03 SCT-15 SCT-19 SCT-21 CLR-01 MSG-05 MSG-07 EXC-04 PER-04 | [[Outside-Change-Cases]] |
+| CHG-03 | [[Outside-Changes]] | policy | S703 S704 | CHG-02 SYS-02 CFG-02 OPS-03 DAY-04 EXC-01 | [[Outside-Change-Cases]] |
+| CHG-04 | [[Outside-Changes]] | policy | S160 S703 S706 | CFG-01 CFG-04 INF-02 SCT-02 SCT-03 SCT-12 SCT-15 SCT-19 SCT-21 CLR-01 MSG-05 MSG-07 EXC-04 PER-04 | [[Outside-Change-Cases]] |
 | CHG-05 | [[Outside-Changes]] | policy | S160 S704 S705 | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 | [[Outside-Change-Cases]] |
-| CHG-06 | [[Outside-Changes]] | policy | - | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 SCT-21 | [[Outside-Change-Cases]] |
-| CHG-07 | [[Outside-Changes]] | policy | S703 | CHG-04 SYS-08 OPS-05 SCT-15 DAY-04 | [[Outside-Change-Cases]] |
+| CHG-06 | [[Outside-Changes]] | policy | - | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 SCT-21 EXC-01 | [[Outside-Change-Cases]] |
+| CHG-07 | [[Outside-Changes]] | policy | S703 | CHG-04 SYS-08 OPS-05 SCT-15 EXC-04 DAY-04 | [[Outside-Change-Cases]] |
