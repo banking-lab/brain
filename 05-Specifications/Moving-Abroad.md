@@ -14,7 +14,7 @@ A person may want an account in another country, because of a move, a job or a p
 |---|---|---|
 | MOV-01 | A private person tells the bank that they want an account in another country | Follow **Three separate wishes**. A wish to open an account abroad is no request to end the old one. |
 | MOV-02 | The person wants the list | Give it free of charge under **The list**. |
-| MOV-03 | The person wants the balance sent or the account ended with help | Follow **The day**. |
+| MOV-03 | The person wants the account ended with help, with or without the transfer | Follow **The day**. |
 | MOV-04 | The balance is to go to the new account | Follow **The balance**. |
 | MOV-05 | Something stands against the closing on the day | Follow **What can stand in the way**. Tell the person without delay. |
 | MOV-06 | A person moves to or from Morocco | Follow **To and from Morocco**. |
@@ -25,8 +25,9 @@ A person may want an account in another country, because of a move, a job or a p
 1. The bank asks which of these the person wants, together or alone, and records each answer with its day: the list, the transfer of the balance, the end of the account.
 2. It explains the days below. It also says that a payer who still uses the old number after the end gets the money back, so employers and others must know the new number first. It suggests ending the account only when the first wage has arrived on the new one.
 3. A question about an account abroad, a new address abroad or a login from abroad starts nothing of this. The bank may point to the help. A wish to open an account abroad alone does not make the tax residence doubtful either.
-4. All three parts are free (S701, S702 and S335 L. 312‑1‑7 I and V). The payout itself has no price, because the lab has no fees.
-5. The person can keep both accounts. Neither bank asks for the end of the other account.
+4. All three parts are free. For the list the law says so (S701 §1, S335 L. 312‑1‑7 V, S521 Art 11). For the end it does too (S371 VII.25, S335 L. 312‑1‑7 I). A free payout is a local choice, because the lab has no fees.
+5. The Belgian law also names the end of cards and other means of payment (S701 §1). The lab has none. The login loses its view with the end of the account.
+6. The person can keep both accounts. Neither bank asks for the end of the other account.
 
 ## The list
 
@@ -40,18 +41,18 @@ A person may want an account in another country, because of a move, a job or a p
 
 ## The day
 
-1. *With help.* The person names a day for the transfer and for the end. It is business day 6 after the request or later (S701 §2, S335 L. 312‑1‑7 V). If none is named, the bank asks. Until there is an answer, it only gives the list.
+1. *With help.* The person names one day for the transfer and the end. It is business day 6 after the request or later (S701 §2, S335 L. 312‑1‑7 V). If none is named, the bank asks. Until there is an answer, it only gives the list.
 2. *Sooner.* The person can still use END-01 alone and end the account earlier, because the laws let a holder leave at once or with the short notice there. The bank says what is lost, which is only the time to prepare. It gives the list all the same, before the account ends. This is a reading. The directive lets both sides agree on an earlier day, and the two national texts do not mention it.
-3. *Two different days.* The balance can go before the end. Money that arrives later then goes with a last payout on the day of the end.
+3. *Money before the end.* A person who wants to send the balance earlier, or without ending the account, gives an ordinary order on the day on which it shall go. The bank does not keep an order for a later day, because dated orders are not in the lab. What is left then goes with the payout on the day of the end.
 4. *Change of mind.* Point 4 of **The holder ends the account** in [[Ending-Accounts]] applies, also to the transfer as long as it is not sent. The person can move the day. A new day needs no new six days if it is later than the old one.
-5. *A joint account.* The transfer and the end need every holder, as END-01 says for the end. Before a single request to end it counts, the bank explains that nobody can sign alone any more once it has effect. A transfer of the whole balance without the end is an ordinary order, and the signing rule of the account decides.
+5. *A joint account.* The end, and the transfer that goes with it, need every holder as END-01 says. When the bank asks one holder which parts they want, it explains that a request to end the account by one holder stops separate signing from its receipt. The exception at FR after a death or a loss of capacity is in END-01. An order to send the balance without the end follows the signing rule of the account.
 
 ## The balance
 
 1. *What the person gives.* The name of the new bank and the number of the new account. Without both, the laws ask for no transfer. The account can belong to the person alone or with others. If it belongs only to somebody else, it is no move but an ordinary payout under END-01.
 2. *An early check.* On the day on which it gets these data the bank checks the name with the number, if the new bank takes part in that check. It looks at the limits of the account too. If the name does not fit or a limit is too low, it says so on the same day, so that the person can correct it before the day. The check before the payout is made again.
-3. *On the day.* The bank pays out the balance as an order of the person, as point 5 of **The holder ends the account** in [[Ending-Accounts]] says. If the day has come and the name still does not fit, the person decides. The bank neither guesses nor splits the amount.
-4. *No data yet, or a wrong number.* If the person asked to end the account and the data are missing, the bank asks before the day whether the account shall end anyway. Without an answer it stays open and works, and the request to end it lapses ten business days after the day. That is a local choice, because a person without any account would be worse off. If the person wants the end anyway, the money stays owed under ACC-26.
+3. *On the day.* The bank pays out the balance as an order of the person, as point 5 of **The holder ends the account** in [[Ending-Accounts]] says. The bank neither guesses the account nor splits the amount.
+4. *No data, or a name that does not fit.* The bank asks at the latest two business days before the day, a proposed value. It says that the account ends on the day in any case, that the money then stays owed under ACC-26 until the person names an account, and that the person can move the day or take the request back. Without an answer it does just that. The laws tie the transfer to these data and not the end (S701 §1 and §2), and END-01 and FHM-01 say the same.
 5. *The payout comes back.* If the account is still open, the money is credited again. If it has ended, the bank owes it under ACC-26 and asks for another account by the end of the next business day. The old account is not opened again.
 6. *Order.* The account ends only after the payout has been sent. A payout that is sent and has no result on the day does not keep the account open longer than END-01 allows.
 
@@ -60,10 +61,11 @@ A person may want an account in another country, because of a move, a job or a p
 | On the named day | What happens |
 |---|---|
 | An unsent order of the person | The bank showed it at the request. It is sent before the end or ends with the account, as the person chose |
-| A sent payment without a result | The bank says that this keeps the account open. What is free goes to the new account on the day if the person wants it. The account ends with the result, but at the latest when END-01 says |
-| Money that the person owes the bank on this account | The same. The bank names the amount. It takes nothing from another account |
+| A sent payment without a result, BE and FR | The bank says that this keeps the account open. What is free goes to the new account on the day if the person wants it. The account ends with the result, but at the latest when END-01 says |
+| A sent payment without a result, MA | The account ends on the day. The payment is then an open item of the liquidation, as ACC-13 says. The bank tells the person and pays what is free as far as **To and from Morocco** allows |
+| Money that the person owes the bank on this account | The same as for such a payment at this bank. The bank names the amount. It takes nothing from another account |
 | An attachment, a freeze or another legal restriction | What it covers stays. What is free can go. **Closed under a restriction** in [[Account-Change-Basics]] and ACC-13 say whether the account can end |
-| A stop whose reason is secret | A true but general text that compliance approved. No word about the stop |
+| A stop whose reason is secret | A true but general text that compliance approved. No word about the stop. What is free can go. The account ends or stays as **Unsent when the holder closes** in [[Account-Lifecycle]] says, and the money that is stopped stays held also after the end |
 | Death or loss of control, also as an unverified report | The request and a payout that is not sent stop, as END-01 says |
 
 1. *When the bank says it.* At once if the obstacle exists at the request, and otherwise by the end of the business day on which it learns of it. The Belgian law says “without delay” (S701 §2). For FR the cross-border text is silent, and the bank does the same as a local choice. So does MA.
@@ -74,7 +76,7 @@ A person may want an account in another country, because of a move, a job or a p
 
 1. *From BE to MA.* The Belgian text speaks of a bank “in another country” and not of another member state (S701 §1). By its words BE owes the full help here too. The balance goes as an international payment, and the bank says before the day what the route costs in time and that Morocco decides under its own rules how the money can be used.
 2. *From FR to MA.* The French text names only another member state. The suggestion is the same help as at BE. Question 102 in [[Owner-Choices]] asks.
-3. *From MA.* No Moroccan text asks for help with a move abroad. The directive on moving accounts begins with a request at the new bank and is about banks under Moroccan supervision (S442 directive 5/W/2019). The suggestion is that MA also gives the list for 13 months within six business days. The six months and 30 business days of the directive are not used, because they are made for two Moroccan banks. The request to end the account follows END-01 with its times for MA.
+3. *From MA.* No Moroccan text asks for help with a move abroad. The directive on moving accounts begins with a request at the new bank and names no bank abroad. That it covers only banks under Moroccan supervision is a reading (S442 directive 5/W/2019). The suggestion is that MA also gives the list for 13 months within six business days. The six months and 30 business days of the directive are not used, because they are made for two Moroccan banks. The request to end the account follows END-01 with its times for MA.
 4. *Money from MA.* The move usually changes the status for exchange control, and **When a holder leaves Morocco** in [[Customer-Data]] applies from the moment at which the bank knows of it. Before the bank confirms an end, it says that the balance can go abroad only with a basis under MAD-11, and that without one it stays owed after the end. It suggests ending the account only after REVIEW has named the basis or found none. The person can still end it at once. An account that was opened at a distance also needs OPN-12 first.
 5. *To MA as the new bank.* It opens the account under [[Account-Opening]]. Opened at a distance, it takes only credits until the visit. The bank tells the person this before the old account ends, if it knows of the move.
 
