@@ -539,34 +539,30 @@ class VerifiedRuleTests(TestCase):
             if re.search(r"\b(?:appl(?:y|ies|ied|ying)|follows?|(?:re-?)?us(?:e|es|ing)|comply|observe|governs?)\b|\b(?:under|per) \[\[", sentence, re.I):
                 yield from ((note, sentence) for note in sorted(approvals.linked(sentence)))
 
-    def test_state_of_other_checks_is_called_unrelated(self):
-        """Books pins rows that MSG-09 never uses, yet one shared file holds the state of every check."""
+    def test_only_its_own_checks_move_a_revision(self):
+        """Books and Ordinary pin rows that MSG-09 never uses. Their state must not undo its approval, and its own state must."""
         root = Path(__file__).resolve().parents[1]
         old, new = (approvals.research.Audit(root, date.today()) for _ in range(2))
-        self.assertEqual(approvals.unrelated(old, new, "MSG-09"), [])
-        for table, keys, expected in (
-                ("bindings", "B", ["Books"]), ("coverage", "BX", ["Books", "Expanded corridor"]),
-                ("bindings", "M", []), ("coverage", "BP", []), ("sources", "B", [])):
-            baseline = {k: dict(v) if isinstance(v, dict) else v for k, v in old.verification.baseline.items()}
-            baseline[table].update(dict.fromkeys(keys, "changed"))
-            with self.subTest(table=table, keys=keys), patch.object(new.verification, "baseline", baseline):
-                self.assertNotEqual(old.attested("MSG-09"), new.attested("MSG-09"))
-                self.assertEqual(approvals.unrelated(old, new, "MSG-09"), expected)
-                with patch.dict(new.verification.pins, P="changed"):
-                    self.assertEqual(approvals.unrelated(old, new, "MSG-09"), [])
-        approved = f"- Owner approved MSG-09 {old.attested('MSG-09')}\n"
-        bindings = dict(old.verification.baseline["bindings"], B="changed")
-        # A line that was stale before, or names a wrong revision, covers another text.
-        # Nor may the checks themselves have changed, because both versions run the ones in this clone.
-        for line, code, covered in ((approved, "", True), (approved, "scripts/spec_checks.py", False),
-                                    ("- Owner approved MSG-09 " + "a" * 64 + "\n", "", False)):
-            with self.subTest(covered=covered, code=code), patch.object(approvals, "load", side_effect=[new, old]), \
-                    patch.object(approvals, "git", side_effect=lambda *a: code if a[-1] == "scripts" else ""), \
-                    patch.object(approvals, "read_log", return_value=line), \
-                    patch.dict(new.verification.baseline, bindings=bindings):
-                (text,) = approvals.warnings(root, "base", "tree")
-                self.assertEqual("Only the recorded state of other checks moved it (Books)" in text, covered)
-                self.assertEqual("but the owner approval no longer counts" in text, covered)
+        checks = new.verification
+        for table, key, moves in (("bindings", "O", False), ("coverage", "B", False), ("sources", "S321", False), ("bindings", "M", True),
+                                  ("coverage", "P", True), ("sources", "S067", True)):
+            self.assertIn(key, checks.baseline[table])
+            with self.subTest(table=table, key=key), patch.dict(checks.baseline[table], {key: "changed"}):
+                self.assertEqual(old.attested("MSG-09") != new.attested("MSG-09"), moves)
+        model = checks.notes["Verification-Model"]
+        for row, moves in (("| reject | O | SCT-04 |", False), ("| rejection | O | SCT-11 |", False), ("| item-identity | M | PRF-02 |", True),
+                           ("Match a unique trigger", True)):
+            self.assertEqual(model.count(row), 1)
+            with self.subTest(row=row), patch.dict(checks.notes, {"Verification-Model": model.replace(row, row + " changed")}):
+                self.assertEqual(old.attested("MSG-09") != new.attested("MSG-09"), moves)
+        with patch.dict(checks.pins, O="changed"):
+            self.assertEqual(old.attested("MSG-09"), new.attested("MSG-09"))
+        with patch.dict(checks.pins, M="changed"):
+            self.assertNotEqual(old.attested("MSG-09"), new.attested("MSG-09"))
+
+    def test_changed_checks_are_named_as_a_possible_cause(self):
+        root = Path(__file__).resolve().parents[1]
+        old, new = (approvals.research.Audit(root, date.today()) for _ in range(2))
         # A change to the checks may be what moved the revision, so an old stale state is not asserted.
         for code in ("", "scripts/spec_checks.py"):
             with self.subTest(code=code), patch.object(approvals, "load", side_effect=[new, old]), \

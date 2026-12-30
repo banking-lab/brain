@@ -64,6 +64,14 @@ def within(low, high, limit, test):
     return "in" if high <= last else "out" if low > last else "U"
 
 
+def own_rows(text, groups):
+    """Leave out each model row that names another check in its second cell. Keep every other line, also where no check is named."""
+    def other(line):
+        cells = line.split("|")
+        return line.startswith("|") and len(cells) > 2 and cells[2].strip() in LABEL.keys() - groups
+    return "\n".join(line for line in text.splitlines() if not other(line))
+
+
 def units(account, eur):
     if not re.fullmatch(r"[A-Z]{2}\.(EUR|MAD)\.[a-z]+", account) or eur <= 0:
         raise ValueError(f"invalid account or amount {account}")
@@ -296,10 +304,17 @@ class Verification:
             for group in sorted(self.active):
                 self.record(group, "inventory", "model", ["reconcile-independent-model"])
 
+    def own_state(self, groups):
+        """Return the recorded state of these checks only. The model has its own part, so its digest is left out."""
+        used = {src for src, claims in self.claims.items() if any(self.data["Path"][path][0] in groups for *_, path in claims)}
+        return {kind: {key: value for key, value in self.baseline[kind].items() if key in keep}
+                for kind, keep in (("bindings", groups), ("coverage", groups), ("sources", used))}
+
     def parts(self, groups):
         """List what a fingerprint rests on, as file, reason and content."""
-        return [(MODEL + ".md", "verification", self.notes[MODEL]), (TRACES + ".md", "verification", self.notes[TRACES]),
-                ("Reviewed-Scope.json", "verification", self.baseline),
+        return [(MODEL + ".md", "verification", own_rows(self.notes[MODEL], groups)),
+                (TRACES + ".md", "verification", self.notes[TRACES]),
+                ("Reviewed-Scope.json", "verification", self.own_state(groups)),
                 *(("Rules and cases", "verified under " + LABEL[g], self.pins[g]) for g in sorted(groups))]
 
     def fingerprint(self, groups):
