@@ -25,7 +25,7 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 
 **Method.** Keep all facts of the example. Give the open question each answer that is still possible. Compare what customers, both books and the service show. If nothing differs, the question cannot change this payment. Then change one fact at a time until something differs.
 
-**Which rules count.** G014 is recorded for SCT-02, SCT-07 and SCT-18, and G015 for ACC-10, ACC-11, ACC-12 and ACC-14. From the rules in the ten steps, all dependencies in [[Coverage-Matrix]] at this revision were followed to their ends. They reach six of these seven rules. Many paths lead to each, so the test looks at the rule at the end of the path and asks whether it ever speaks in the example.
+**Which rules count.** When this test was made, G014 was recorded for SCT-02, SCT-07 and SCT-18, and G015 for ACC-10, ACC-11, ACC-12 and ACC-14. Since then SCT-22 holds the open part of G014. From the rules in the ten steps, all dependencies in [[Coverage-Matrix]] at the revision of that test were followed to their ends. They reached six of these seven rules. Many paths lead to each, so the test looks at the rule at the end of the path and asks whether it ever speaks in the example.
 
 | Rule at the end | Reached for example from | When it speaks | In the example |
 |---|---|---|---|
@@ -41,17 +41,17 @@ G014 asks when the bank must give money back if the debit is booked and nothing 
 
 **An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match of an own customer becomes a freeze, and G015 can then matter. A confirmed payee at the other bank ends the order. [[Stopped-Payments]] has these rules, so they belong to the first version. SCT-03 and SCT-05 do not name them, and the matrix cannot list them there, because SUS-04 and SUS-12 already depend on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
 
-**Result.** With the facts of the example every possible answer to both questions gives the same balances, messages and notices. The dependencies are still right. They are needed as soon as one of the named facts changes, and a real product meets those facts. So they stay in the matrix. The readiness report goes on blocking SCT-03 and SCT-05 for G014. SCT-01, SCT-03 and SCT-05 no longer reach G015, because they need only the settled part in [[Account-Change-Basics]]. A restricted account still leads to G015. **Limit** there sends such a case to the full drafts, or to REVIEW without a debit.
+**Result.** With the facts of the example every possible answer to both questions gives the same balances, messages and notices. The dependencies are still right. They are needed as soon as one of the named facts changes, and a real product meets those facts. So they stay in the matrix. SCT-01, SCT-02, SCT-03 and SCT-05 reach neither question any more. They need only the settled part in [[Account-Change-Basics]] and a decision under SCT-22 as an input, not the answer itself. They still need an independent review and the owner's approval. A restricted account still leads to G015. **Limit** there sends such a case to the full drafts, or to REVIEW without a debit.
 
-**What would remove the block honestly.** A rule that mixes a clear part with an open one blocks everything that builds on it. The clear part and the open part can stand in two rules, with the same results as before. For G015, ACC-25 to ACC-28 in [[Account-Change-Basics]] now hold the clear part of ACC-10, ACC-11, ACC-12 and ACC-14. For G014 the same can be tried.
+**What would remove the block honestly.** A rule that mixes a clear part with an open one blocks everything that builds on it. The clear part and the open part can stand in two rules, with the same results as before. For G015, ACC-25 to ACC-28 in [[Account-Change-Basics]] now hold the clear part of ACC-10, ACC-11, ACC-12 and ACC-14. For G014, SCT-22 in [[Ordinary-Transfers]] now holds the three open questions, and the clear parts stay where they were.
 
-| Clear part | Open part | Rule |
+| Clear part, in this rule | Open part, now in SCT-22 | Rule |
 |---|---|---|
-| Late intake, one hold, a clear withdrawal, a clear refusal of it | What to do while the right to withdraw is undecided | SCT-02 |
+| Late intake, one hold, a clear withdrawal, a clear refusal of it | Whether the withdrawal counts | SCT-02 |
 | One case, one question to the service, the alert and the record at B | What the bank owes at B without proof | SCT-07 |
-| How a duty that is established is booked, and what a later result does | None of its own. It waits for the answer above | SCT-18 |
+| How a duty that is established is booked, and what a later result does | Whether the bank may claim the money back after later proof | SCT-18 |
 
-SCT-18 already speaks only of an established duty. Whether G014 must name it at all is a question for the review of that gap. A judge of a first version can test the example without the open parts. If one of the named facts occurs in a run, all duties and clocks of the banks go on as their rules say. Only the verdict on the open part is inconclusive, and that part goes to REVIEW.
+The words of these three rules did not change, because they never gave an answer to the open question. SCT-04, SCT-06, SCT-07, SCT-18, SCT-19 and SCT-21 stay blocked by G015 alone. SCT-04 and SCT-18 name ACC-11 instead of ACC-26, and their words are part of the approved message rules. The task `verified-revision-scope` in the work queue would change both together. A judge of a first version can test the example without the open parts. If one of the named facts occurs in a run, all duties and clocks of the banks go on as their rules say. Only the verdict on the open part is inconclusive, and that part goes to REVIEW.
 
 ## A lost confirmation
 
@@ -81,8 +81,8 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 | Missing | Why it matters | Next step |
 |---|---|---|
-| The checks of names and crime signs in the rules for sending and crediting | SCT-03 and SCT-05 do not name them, so a builder who reads only these leaves them out | Name them in both rules when SCT-03 is next reviewed, and find a way to show them in the readiness report |
-| The clear and the open parts of SCT-02 and SCT-07 in one rule | They block the example, although no answer changes it | Split them as [[Account-Change-Basics]] did for G015 |
+| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | Name them in SCT-03 when its words can change, and find a way to show them in the report |
+| A rejection and the question to the service still wait for G015 | SCT-04 and SCT-18 name ACC-11, so SCT-07 and SCT-21 wait with them, although no account in the example is restricted | Name ACC-26 in both when the message rules are next approved |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
 | Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]], not approved |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
