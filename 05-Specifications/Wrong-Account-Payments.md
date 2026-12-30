@@ -107,7 +107,7 @@ The lab charges nothing for the recovery. That is a local choice.
 2. It asks the customer who got the money by mistake. It debits that customer only with agreement, once, and clears the exposure. If that account is restricted, closing or closed, or its holder has died or lost control, agreement alone is not enough and its own rule must also allow the debit. This follows a French ruling about a transfer credited to the payee (S502) and is a local choice for this case and for BE and MA.
 3. Without agreement the exposure stays open, and EXC-13 says who decides about a claim and by when.
 
-If the payee's bank cannot be shown to have received the amount in time, the payer's bank is liable to the payer (S077 Article 89(1)). Whether missing proof alone already makes a refund due is decided under SCT-22 in [[Transfer-Recovery]].
+If the payee's bank cannot be shown to have received the amount in time, the payer's bank is liable to the payer (S077 Article 89(1)). Whether missing proof alone already makes a refund due is decided in the case that SCT-07 opens. The open question stays in SCT-22 in [[Transfer-Recovery]].
 
 ## A wrong amount
 

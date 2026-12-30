@@ -54,8 +54,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 ACC-27 ACC-25 ACC-26 | [[Delayed-Confirmation]] |
 | INS-15 | [[Instant-Transfers]] | policy | S051 S068 | INS-01 ENT-01 ENT-04 ENT-05 MSG-01 MSG-03 PRF-01 | [[Delayed-Confirmation]] |
 | INS-16 | [[Instant-Transfers]] | external | S039 S050 | INS-05 | [[Delayed-Confirmation]] |
-| INS-17 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-04 INS-13 MSG-04 ACC-05 REC-07 ACC-25 ACC-26 ACC-29 ACC-30 | [[Instant-Result-Cases]] |
-| INS-18 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 S160 | INS-17 ACC-02 | [[Instant-Result-Cases]] |
+| INS-17 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-04 INS-13 MSG-04 ACC-05 REC-07 ACC-25 ACC-26 ACC-29 ACC-30 INS-03 INS-05 | [[Instant-Result-Cases]] |
+| INS-18 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 S160 | INS-17 ACC-02 INS-03 REC-07 | [[Instant-Result-Cases]] |
 | INS-19 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-18 MSG-04 CLR-04 CLR-06 REC-07 | [[Instant-Result-Cases]] |
 | INS-01 | [[Instant-Transfers]] | external | S039 S050 S051 | R2 ENT-03 | [[Delayed-Confirmation]] |
 | INS-02 | [[Instant-Transfers]] | policy | S050 S053 | INS-15 CLR-03 ACC-07 | [[Delayed-Confirmation]] |
@@ -229,7 +229,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-30 | [[Holder-Change-Basics]] | policy | - | ACC-15 ACC-26 | [[Holder-Change-Cases]] |
 | ACC-31 | [[Holder-Change-Basics]] | policy | S250 S335 S345 S371 S381 S390 S411 S442 S444 | ACC-15 ACC-29 ACC-30 ACC-32 | [[Holder-Change-Cases]] |
 | ACC-32 | [[Holder-Change-Basics]] | policy | S077 S250 S340 | ACC-02 ACC-25 ACC-26 | [[Holder-Change-Cases]] |
-| ACC-33 | [[Holder-Change-Basics]] | policy | S250 S345 S371 S378 S408 S442 | ACC-15 ACC-30 | [[Holder-Change-Cases]] |
+| ACC-33 | [[Holder-Change-Basics]] | policy | S250 S345 S371 S378 S408 S442 | ACC-15 ACC-30 ACC-29 | [[Holder-Change-Cases]] |
 | ACC-34 | [[Holder-Change-Basics]] | policy | S378 S380 S442 S474 | ACC-02 ACC-33 | [[Holder-Change-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
@@ -314,11 +314,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DRM-06 | [[Dormant-Accounts]] | mixed | S527 | DRM-04 ACC-26 | [[Dormant-Account-Cases]] |
 | UNF-01 | [[Unfinished-Payments]] | policy | S077 S371 S335 S540 S447 S450 S541 | REC-03 | [[Unfinished-Payment-Cases]] |
 | UNF-02 | [[Unfinished-Payments]] | policy | S077 | UNF-01 ACC-09 SUS-04 SUS-10 | [[Unfinished-Payment-Cases]] |
-| UNF-03 | [[Unfinished-Payments]] | policy | S077 S371 S335 S250 S442 | UNF-01 REC-03 REC-04 REC-08 COR-02 COR-07 MAD-16 ACC-25 ACC-26 ACC-32 ACC-29 ACC-30 | [[Unfinished-Payment-Cases]] |
+| UNF-03 | [[Unfinished-Payments]] | policy | S077 S371 S335 S250 S442 | UNF-01 REC-03 REC-04 REC-08 COR-02 COR-07 MAD-16 ACC-25 ACC-26 ACC-32 ACC-29 ACC-30 ACC-31 | [[Unfinished-Payment-Cases]] |
 | UNF-04 | [[Unfinished-Payments]] | policy | S250 S470 | UNF-01 UNF-05 REC-05 REC-06 COR-08 CFG-05 | [[Unfinished-Payment-Cases]] |
 | UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-27 COR-08 EXC-01 MAD-16 MAD-05 MAD-17 OPN-09 | [[Unfinished-Payment-Cases]] |
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-19 SCT-18 UNF-03 ACC-26 CFG-05 ACC-34 EXC-09 | [[Unfinished-Payment-Cases]] |
-| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 | [[Unfinished-Payment-Cases]] |
+| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 | [[Unfinished-Payment-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-26 ACC-32 ACC-33 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-31 OPN-09 OPN-11 DRM-01 ACC-33 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
@@ -369,7 +369,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FHM-01 | [[Former-Holder-Money]] | policy | S197 S384 S385 | ACC-32 ACC-31 END-01 | [[Former-Holder-Cases]] |
 | FHM-02 | [[Former-Holder-Money]] | policy | S342 S378 S372 S377 S472 S250 | ACC-26 ACC-32 BKS-06 UNF-03 ACC-25 | [[Former-Holder-Cases]] |
 | FHM-03 | [[Former-Holder-Money]] | policy | S527 S335 | FHM-02 INF-09 ACC-30 | [[Former-Holder-Cases]] |
-| FHM-04 | [[Former-Holder-Money]] | policy | S384 S385 S197 S378 S442 | FHM-01 FHM-02 MND-01 ACC-08 ACC-26 ACC-30 OPN-11 OPN-12 END-01 LGN-08 ACC-32 UNF-03 ACC-33 ACC-25 | [[Former-Holder-Cases]] |
+| FHM-04 | [[Former-Holder-Money]] | policy | S384 S385 S197 S378 S442 | FHM-01 FHM-02 MND-01 ACC-08 ACC-26 ACC-30 OPN-11 OPN-12 END-01 LGN-08 ACC-32 UNF-03 ACC-33 ACC-25 ACC-31 | [[Former-Holder-Cases]] |
 | FHM-05 | [[Former-Holder-Money]] | mixed | S548 S378 S472 S529 S527 S335 S258 | FHM-02 FHM-03 DRM-04 OPN-11 | [[Former-Holder-Cases]] |
 | FHM-06 | [[Former-Holder-Money]] | mixed | S529 S335 | FHM-05 DRM-06 | [[Former-Holder-Cases]] |
 | BUS-01 | [[Business-Account-Opening]] | mixed | S377 S543 S544 S590 S592 S258 S520 S335 | MND-01 | [[Business-Account-Cases]] |
