@@ -140,10 +140,11 @@ The paragraphs under **Applying them** say what the words in these rows mean. Fo
 
 ## People and tasks
 
+CFG-07, on an employee, agent or service that loses its grant with a task open, stands in [[Bank-Administrators]].
+
 | Rule | Condition | Result |
 |---|---|---|
 | CFG-06 | A person loses customer authority after giving a valid order | Judge the order by the authority in force when it was given. Later loss is not a withdrawal and does not cancel it. Refuse that person any further view, change or withdrawal. Current holders take over questions and receive notices. If authority was already missing when the order was given, or misuse is suspected, stop unsent work, go to REVIEW and preserve the original clocks. After sending, investigate the original. |
-| CFG-07 | An employee, agent or service loses its grant with a task open | The bank's duty and its clocks continue. Deny any action not durably decided before the loss, including retries. Keep effects already decided. An approval that has not been used lapses with its approver's grant and needs a fresh one. Reassign to one currently authorised owner. If nobody qualifies, escalate immediately. Automatic hold releases, notices and alerts still run through the service. |
 
 ## Applying them
 

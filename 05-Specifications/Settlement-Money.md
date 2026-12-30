@@ -4,6 +4,8 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says how a bank keeps enough of its own money where payments settle, and what it does for customers when it has too little. Nothing here is approved. Sources and limits are in [[Settlement-Money-Evidence]], and public cases in [[Settlement-Money-Cases]].
 
+For an ordinary payment between BE and FR in the first release, [[Bank-Day]] comes first. This note serves every other case and what those rules leave open.
+
 **The main idea.** A bank promises its customers payments, but the services and FR settle only what the bank has already put there. A shortage is the bank's own problem. So the bank asks for money before it runs out, never blames the customer or the payee, and first keeps what must go back to somebody.
 
 **Which rule comes first.** [[Clearing-Settlement]] is approved and stays as it is. It says when a service settles, queues or rejects, and that no money moves from one service to the other. This note adds no step at a service. [[Correspondent-Operations]] owns the check at FR, [[Bank-Own-Accounts]] the bookings and [[Operating-Day]] the comparison at a cut.
