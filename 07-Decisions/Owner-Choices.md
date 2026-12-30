@@ -136,8 +136,8 @@ Question A has three smaller parts that are still open:
 
 | No. | Question | Suggestion | If the answer is different | Where |
 |---|---|---|---|---|
-| 70 | May one person set up an empty bank alone? | Yes, until it opens. Other people then confirm every step | Two people from the first step. Nobody can test an installation alone | [[Bank-Installation]] |
-| 71 | May two people named in advance step in if administrators are missing? | Yes, with an alert. They get no right to money or cases | No. If fewer than two administrators are left, nobody can change the bank any more | [[Bank-Installation]] |
+| 70 | May one person set up an empty bank alone? Accepted with the approval of 30 December 2026 | Yes, until it opens. Other people then confirm every step | Two people from the first step. Nobody can test an installation alone | [[Bank-Administrators]] |
+| 71 | May two people named in advance step in if administrators are missing? Accepted with the approval of 30 December 2026 | Yes, with an alert. They get no right to money or cases | No. If fewer than two administrators are left, nobody can change the bank any more | [[Bank-Administrators]] |
 | 72 | May an employee of the vendor see live data of a bank? | Only one case, for a limited time, after the bank allows it | Never. The bank then has to solve every case itself | [[Bank-Installation]] |
 | 73 | May a bank need a service of the vendor to run, such as a licence check? | No | Yes. One fault at the vendor can then stop all three banks | [[Bank-Installation]] |
 | 74 | Where does the first money in the lab come from? | One declared amount for each account at its start, with an equal entry called simulated funding | From sources such as cash or salaries, which need their own rules | [[Bank-Installation]] |

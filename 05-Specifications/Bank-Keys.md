@@ -8,51 +8,18 @@ Everything here is simulated. No real certificate, key or network is used, and n
 
 **Words used here.**
 
-- A *signing key* belongs to one bank or one simulated service, its *owner*. It has a *secret part*, with which the owner signs, and a *public part*, with which others check the signature. It has nothing to do with the *order key* that a customer's order carries under MSG-02, and nothing with a login.
-- A *link* is the way between two sides that exchange messages directly. For the first transfer these are BE with the ordinary service and FR with the ordinary service. An account at FR gives BE and MA a link with FR.
-- The *second path* is a contact that both sides recorded when they joined, with names. It uses neither the link nor the key in question. Contact data that arrives together with a new key or a report never counts. A change of the contact is confirmed over the old one, or in person if the old one is lost.
-- The *fingerprint* is a short value computed from the public part. Equal fingerprints show that both sides hold the same public part.
+- *Signing key*, *owner*, *secret part*, *public part*, *link*, *second path*, *fingerprint* and *two people* mean what [[Signing-Keys]] says.
 - A *link check* is a signed question without money and its signed answer, recorded as an envelope under MSG-01. It is no payment message, belongs to no product and names no order.
-- *Two people* has the meaning of [[Bank-Installation]]. At a bank they are two administrators, or an administrator and the reserve approver who may take the place of the other. A service names two people of its own for its keys. They work for no bank.
+
+KEY-01 to KEY-03 stand in [[Signing-Keys]], with the parts **Creating a key**, **Making a key known** and **Signing and checking**.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|
-| KEY-01 | A bank or a service needs a signing key | The owner creates it itself, for one link and one purpose. The secret part never leaves the owner. Follow **Creating a key**. |
-| KEY-02 | The other side receives a new public part | It counts only after two people on each side have confirmed the same facts by the second path. Follow **Making a key known**. |
-| KEY-03 | A message is about to leave or arrives | Sign with the one current key. Check the signature once, at the recorded receipt time, before anything else. Follow **Signing and checking**. |
 | KEY-04 | A key comes near its end | Bring the next key into use before that. No key is extended. Follow **Renewing a key**. |
 | KEY-05 | Somebody reports or suspects that a key is in other hands | Pause it at once on the word of one person. End it when its owner confirms. Follow **A stolen key**. |
 | KEY-06 | A stolen key signed messages, or may have | Isolate what has moved no money, leave what is booked and compare. Follow **Messages under a stolen key**. |
 | KEY-07 | A link is new, or something on it has changed | No customer uses it until a rehearsal and a link check have passed. Follow **Showing that a link works**. |
 | KEY-08 | A bank or service starts from an older copy | No key in the copy counts until the other side confirms its state. Follow **Keys after a restore**. |
-
-## Creating a key
-
-1. One person proposes the new key, and another approves it, as SYS-02 asks for a change by administrators. The owner's own installation then creates it. Neither the vendor, a service nor another bank creates a key for somebody else.
-2. Each link has its own keys, one for each side. A rehearsal has other keys than real use. A theft on one link then says nothing about the others.
-3. The secret part stays where it was created. No person can read it. It is in no message, record, case, order to the vendor or readable backup. If it is lost, nobody restores it. The owner creates a new key.
-4. No person signs a message by hand. The service of the owner signs only what the rules of the product let out, and only for the newest generation of the installation. An administrator therefore cannot send a payment with a key, and an operator cannot create one.
-5. The owner keeps a list of all its keys and of those of the other sides. For each it shows owner, link, fingerprint, who proposed, approved and confirmed it, its start and end, and a report if there was one. The outside record holds this list, but never a secret part.
-
-## Making a key known
-
-1. The owner sends the public part. Until it is confirmed it is *announced*. Nothing signed with it counts.
-2. Over the second path both sides compare the owner, the link, the fingerprint, the start and the end. On each side one person compares and another confirms the entry. The person who proposed the key is neither of the two on the owner's side. If no second administrator is left, a reserve approver takes that part.
-3. If one fact differs, or the contact cannot be reached, the key stays announced, and both sides raise an alert. An earlier key goes on until its own end.
-4. A start or end is one instant in UTC. Both sides name it also in their local time when they confirm. The start belongs to the period and the end does not.
-5. The first two keys of a link are made known in the same way. The written agreement to join names the contacts of the second path.
-
-## Signing and checking
-
-1. **One current key.** A sender signs with one key at a time. Two keys are valid during a change, but only for the receiver.
-2. **Time.** The receiver checks owner, link, signature and period with the time at which it recorded the receipt. A time that the message states does not count, because whoever holds the key can write it. If the receiver's clock is not reliable enough to decide, OPS-06 applies and the message is isolated.
-3. **Once.** A message that passed keeps this result. An item that waits in a queue is not checked again when its key ends. Only a theft changes this, see below.
-4. **Failure.** A message with an unknown, announced, paused or ended key, or with the key of somebody else, is isolated. It has not passed the first step of validation in [[Message-Contracts]]. Its message ID is therefore not taken, and a forged message cannot block the genuine one with the same ID. Nobody answers it over the link.
-5. **Repeat.** A stored message that is sent after a change of keys carries the signature of the current key. Its ID, content and creation time stay. A new signature is no other content. If an earlier copy was isolated for its key, the repeat is the first one that counts, with its own receipt time. The isolated copy is then closed as a repeat.
-6. **Late, but genuine.** The sender can also confirm an isolated message by the second path. Whichever comes first counts, the confirmation or the repeat. The other changes nothing. If the fault was the receiver's, for example because it had lost the entry of a confirmed key, the message is processed once with its original receipt time, as [[Message-Contracts]] says.
-7. **Relayed messages.** Each side checks the signature of the side from which it gets the message. FR therefore checks the ordinary service and not BE. The service names the bank whose key it checked. Who may give a result remains with MSG-04.
-
-The bank that sent an isolated message sees no result. It follows SCT-21 in [[Ordinary-Transfers]] and neither pays again nor gives the money back for that reason alone.
 
 ## Renewing a key
 
@@ -61,7 +28,7 @@ The bank that sent an isolated message sees no result. It follows SCT-21 in [[Or
 3. The sender does a link check with the new key. Only after a correct answer does it sign other messages with it. An entry in its own list does not prove that the other side is ready.
 4. If the link check fails, the sender goes on with the old key until its end. It repeats the check after the fault is found.
 5. At the end the receiver accepts the old key no more. The sender destroys the secret part. Both keep the public part and the list, so that old messages can still be checked for as long as they are kept under OPS-05.
-6. If no new key is ready at the end, the bank *cannot sign*. This stops only its own sending. The link stays on in CFG-02, so messages of the other side with its own valid key still count, and the service rejects nothing that is on its way to this bank. It is no lost route under CFG-04 either. The bank refuses new orders for this link before a hold. An order that it has already accepted waits. If an ordinary one cannot leave before its last window, **When an order can no longer be sent** in [[Ordinary-Transfers]] applies. An international one follows its agreed time under UNF-02 or UNF-03, and an instant one the clock of [[Instant-Transfers]]. No period stops.
+6. If no new key is ready at the end, the bank *cannot sign*. This stops only its own sending. For receiving, the link stays on in CFG-02, so messages of the other side with its own valid key still count, and the service rejects nothing that is on its way to this bank. It is no lost route under CFG-04 either. The bank refuses new orders for this link before a hold. An order that it has already accepted waits. If an ordinary one cannot leave before its last window, **When an order can no longer be sent** in [[Ordinary-Transfers]] applies. An international one follows its agreed time under UNF-02 or UNF-03, and an instant one the clock of [[Instant-Transfers]]. No period stops.
 
 A bank never switches a link off to change a key. The service would reject each item that arrives in that time.
 
@@ -84,7 +51,7 @@ The owner itself stops signing with the key when it learns of the suspicion. If 
 These steps begin when the owner has confirmed the theft. Until then the pause isolates everything that was signed with the key and has moved no money.
 
 1. **Which messages.** All that were received with the key from the time that the owner named. A message that was received earlier counts, because nobody else had the key then. If the pause isolated it, it gets its place back.
-2. **No money moved yet.** Each is isolated until the owner has compared it with what it really sent. The owner hands over a list of the message IDs and contents by the second path. Two operators of the owner confirm it. A repeat with the same ID and content under a new key that KEY-02 has confirmed is an equal proof. A forged message that passed the check has taken its message ID. Once it is found forged, it gives the ID up. The genuine message with the same ID counts from its own receipt and is no conflict. At a service two of its own operators then record the finding, as **Messages that a service has isolated** in [[Clearing-Settlement]] says.
+2. **No money moved yet.** Each is isolated until the owner has compared it with what it really sent. The owner hands over a list of the message IDs and contents by the second path. Two operators of the owner confirm it. For a message that is no instruction, a repeat with the same ID and content under a new key that KEY-02 has confirmed is an equal proof. A forged message that passed the check has taken its message ID. Once it is found forged, it gives the ID up. The genuine message with the same ID counts from its own receipt and is no conflict. At a service two of its own operators then record the finding, as **Messages that a service has isolated** in [[Clearing-Settlement]] says.
 3. **Order.** Messages whose last window comes first are compared first. A confirmed item keeps its place in the queue. If its last window has passed, the service rejects it and SCT-04 applies. If a Return misses its window, the rule for a late Return in [[Clearing-Settlement]] applies, and the money is still owed to the payer's bank.
 4. **Already booked or settled.** It stays. Both sides list these payments and open a discrepancy under REC-07 for each that the owner did not send. A customer who was debited follows EXC-07 or EXC-11. No side reverses an entry alone.
 5. **Passed on.** Whoever has already passed such a payment on tells the next bank at once. That bank decides under its own rules whether money that is not credited yet can wait.
@@ -100,7 +67,7 @@ These steps begin when the owner has confirmed the theft. Until then the pause i
 
 ## Showing that a link works
 
-**Rehearsal.** It runs in a separate run with its own identities, accounts, money and keys. Nothing of it enters the books or message histories of the real use. For each product and each direction both sides record these results from their own side:
+**Rehearsal.** It runs in a separate run with its own identities, accounts, money and keys. **The rehearsal** in [[Service-Setup]] says how banks open in it. Nothing of it enters the books or message histories of the real use. For each product and each direction both sides record these results from their own side:
 
 | Step for ordinary transfers from BE to FR | What both must show |
 |---|---|
@@ -114,7 +81,7 @@ These steps begin when the owner has confirmed the theft. Until then the pause i
 
 A rehearsal of one product, direction or message version says nothing about another. A result that only one side can show is inconclusive, and the link stays closed for that product.
 
-**Link check.** On the real link each side sends one link check with its current key and gets the right answer. Each also sends one that is signed with a key made for this purpose and never announced. The other side must isolate it and tell this by the second path. If no answer comes within ten minutes, the check has failed. A link check moves no money and creates no order, so a bank that is still closed can do it.
+**Link check.** On the real link each side sends one link check with its newest confirmed key and gets the right answer. Each also sends one that is signed with a key made for this purpose and never announced. The other side must isolate it and tell this by the second path. If no answer comes within ten minutes, the check has failed. A link check moves no money and creates no order, so a bank that is still closed can do it.
 
 **Opening the link.** Two people on each side confirm by the second path what passed, for which product, direction and version, and the time of the start. SYS-09 needs this before a bank counts another one as reachable, and the link is operational in CFG-02 only from then on.
 
