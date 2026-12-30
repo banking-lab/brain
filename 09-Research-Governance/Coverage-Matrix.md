@@ -202,16 +202,16 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
 | BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |
-| EXC-01 | [[Payment-Exceptions]] | policy | S470 S179 S326 | MSG-07 MSG-09 | [[Exception-Cases]] |
+| EXC-01 | [[Payment-Exception-Basics]] | policy | S470 S179 S326 | MSG-07 MSG-09 | [[Exception-Basics-Cases]] |
 | EXC-02 | [[Payment-Exceptions]] | policy | S160 S179 S378 S471 S472 S470 | EXC-01 MAD-06 MAD-09 MAD-15 SCT-12 | [[Exception-Cases]] |
 | EXC-03 | [[Payment-Exceptions]] | policy | S160 S179 S378 | EXC-02 MSG-07 MAD-09 | [[Exception-Cases]] |
-| EXC-04 | [[Payment-Exceptions]] | external | S092 S160 | - | [[Exception-Cases]] |
-| EXC-05 | [[Payment-Exceptions]] | external | S092 S160 | EXC-04 | [[Exception-Cases]] |
+| EXC-04 | [[Payment-Exception-Basics]] | external | S092 S160 | OPS-09 | [[Exception-Basics-Cases]] |
+| EXC-05 | [[Payment-Exception-Basics]] | external | S092 S160 | EXC-04 | [[Exception-Basics-Cases]] |
 | EXC-06 | [[Payment-Exceptions]] | policy | S092 S160 | EXC-04 EXC-05 INS-08 INS-10 MSG-06 MSG-07 PRF-01 SCT-19 ACC-11 ACC-18 | [[Exception-Cases]] |
-| EXC-07 | [[Payment-Exceptions]] | external | S077 S190 S191 S335 S371 | - | [[Exception-Cases]] |
-| EXC-08 | [[Payment-Exceptions]] | external | S077 S191 S335 S371 | - | [[Exception-Cases]] |
-| EXC-09 | [[Payment-Exceptions]] | policy | S077 S190 S335 S371 | EXC-07 ACC-17 ACC-11 ACC-20 ACC-21 CFG-06 | [[Exception-Cases]] |
-| EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 | [[Exception-Cases]] |
+| EXC-07 | [[Payment-Exception-Basics]] | external | S077 S190 S191 S335 S371 | OPS-09 | [[Exception-Basics-Cases]] |
+| EXC-08 | [[Payment-Exception-Basics]] | external | S077 S190 S191 S335 S371 S508 | OPS-09 | [[Exception-Basics-Cases]] |
+| EXC-09 | [[Payment-Exceptions]] | policy | S077 S190 S335 S371 S372 S378 | EXC-07 ACC-17 ACC-11 ACC-20 ACC-21 CFG-06 | [[Exception-Cases]] |
+| EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 S372 S378 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 | [[Exception-Cases]] |
 | EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S442 S472 S473 S487 S491 S492 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
 | SUS-01 | [[Stopped-Payments]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] |
 | SUS-02 | [[Stopped-Payments]] | policy | S051 S069 S252 S259 | SUS-01 SUS-08 ACC-03 ACC-08 ACC-10 ACC-12 INS-04 INS-12 INS-13 MAD-06 | [[Stopped-Payment-Cases]] |
@@ -230,3 +230,19 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-05 | [[Wrong-Account-Payments]] | policy | S077 S502 | ACC-11 ACC-12 SCT-15 EXC-04 EXC-10 | [[Wrong-Account-Cases]] |
 | WAP-06 | [[Wrong-Account-Payments]] | policy | S077 S502 S504 | WAP-03 SCT-01 SCT-02 SCT-16 EXC-05 EXC-06 SUS-05 | [[Wrong-Account-Cases]] |
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 | [[Wrong-Account-Cases]] |
+| OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | - | [[Account-Opening-Cases]] |
+| OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 | OPN-01 | [[Account-Opening-Cases]] |
+| OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
+| OPN-04 | [[Account-Opening]] | mixed | S371 S520 S521 S522 S335 S253 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
+| OPN-05 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
+| OPN-06 | [[Account-Opening]] | mixed | S371 S521 S335 | OPN-01 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
+| OPN-07 | [[Account-Opening]] | mixed | S335 S371 S258 | OPN-02 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
+| OPN-08 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-02 OPN-04 CFG-05 | [[Account-Opening-Cases]] |
+| OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-08 ACC-12 ACC-13 ACC-19 SCT-12 MAD-04 MAD-05 SUS-02 SUS-05 | [[Account-Opening-Cases]] |
+| OPN-10 | [[Account-Opening]] | mixed | S524 S526 | OPN-08 | [[Account-Opening-Cases]] |
+| DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
+| DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
+| DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
+| DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-11 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 | [[Dormant-Account-Cases]] |
+| DRM-05 | [[Dormant-Accounts]] | mixed | S527 S528 S529 S335 S258 S531 | DRM-04 | [[Dormant-Account-Cases]] |
+| DRM-06 | [[Dormant-Accounts]] | mixed | S527 | DRM-04 ACC-11 | [[Dormant-Account-Cases]] |
