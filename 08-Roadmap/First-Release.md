@@ -51,16 +51,16 @@ The share says nothing about the design or about work on rules that are missing.
 
 | Part | In full | Recognised |
 |---|---|---|
-| Installing and opening a bank | SYS-01 SYS-02 SYS-04 LAU-01 LAU-02 LAU-03 LAU-05 LAU-06 | SYS-05 SYS-08 |
+| Installing and opening a bank | SYS-01 SYS-02 LAU-01 LAU-02 LAU-03 LAU-05 LAU-06 | SYS-04 SYS-05 SYS-08 |
 | Settings and rights | CFG-01 CFG-02 CFG-03 CFG-05 | CFG-04 CFG-06 CFG-07 |
 | Keys and links | KEY-01 KEY-02 KEY-03 LAU-04 | KEY-05 KEY-06 |
-| Two customers and their accounts | OPN-02 OPN-04 OPN-08 OPN-09 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
-| Login | FLG-01 FLG-02 FLG-03 LGN-05 | FLG-04 FLG-05 FLG-07 LGN-01 LGN-02 LGN-03 LGN-04 |
+| Two customers and their accounts | CUS-01 CUS-02 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
+| Login | CUS-03 CUS-04 CUS-05 CUS-06 | FLG-07 LGN-03 |
 | The bank's own books and day | BOK-01 BOK-02 BOK-03 BOK-04 BOK-05 BOK-06 BOK-07 BOK-08 | |
 | The bank's own money | BOK-09 BOK-10 | |
-| What a person sees | VEW-01 VEW-02 VEW-03 VEW-04 VEW-05 VEW-06 | |
+| What a person sees | SEE-01 SEE-02 SEE-03 SEE-04 SEE-05 SEE-06 | |
 | Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 NCK-01 NCK-02 NCK-03 NCK-04 NCK-05 | |
-| What the customers read | INF-01 INF-03 INF-04 INF-05 INF-06 INF-09 | INF-10 CPL-01 |
+| What the customers read | INF-01 NTC-01 NTC-02 NTC-03 NTC-04 NTC-05 NTC-06 | INF-10 CPL-01 |
 | Names and signs of crime | SUS-01 CHK-01 CHK-02 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 CHK-10 CHK-11 CHK-12 | SUS-02 SUS-03 SUS-05 SUS-07 SUS-08 SUS-09 SUS-10 SUS-11 |
 | Messages | MSG-01 MSG-02 MSG-03 MSG-04 MSG-05 MSG-07 MSG-08 MSG-09 PRF-02 PRF-03 | |
 | The payment from the hold to its end | SCT-01 SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-08 SCT-09 SCT-10 SCT-11 SCT-12 SCT-13 SCT-14 SCT-18 SCT-21 | SCT-15 SCT-16 SCT-17 SCT-19 SCT-22 ACC-25 ACC-26 ACC-27 ACC-28 |
@@ -69,7 +69,7 @@ The share says nothing about the design or about work on rules that are missing.
 | Events handed to a person | HND-01 HND-02 HND-03 | |
 | Evidence for the judge | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 | OPS-07 |
 
-An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. The rules of [[Handed-Over-Cases]], [[Name-Check-Link]] and [[Service-Setup]] came later and fill gaps that the first reader had found. Every rule that the steps in [[First-Payment]] name is in it.
+An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. The rules of [[Handed-Over-Cases]], [[Name-Check-Link]] and [[Service-Setup]] came later and fill gaps that the first reader had found. The NTC, SEE and CUS rules replaced longer drafts later. The two readers did not see them. Every rule that the steps in [[First-Payment]] name is in it.
 
 ## Why rules are held up
 
@@ -81,9 +81,9 @@ Some rules do touch a point that no source settles. The release keeps away from 
 
 | Open point | Rule | What keeps the release away from it |
 |---|---|---|
-| Whether a login sent by post or through the application was handed over properly, see **What stays open** in [[First-Logins]] | FLG-02 | The login is handed over in person |
-| SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
-| What a bank may still do with money and orders when an account is attached or frozen, or its holder dies, loses control or becomes insolvent (G015, G016) | INF-04, INF-09, OPN-09, VEW-02 | None of this happens in a run. If it does, the stop rule applies |
+| Whether a login sent by post or through the application was handed over properly, see **What stays open** in [[First-Logins]] | FLG-02 | CUS-03 hands the login over in person only |
+| SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | NTC-01, NTC-02, SEE-04 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
+| What a bank may still do with money and orders when an account is attached or frozen, or its holder dies, loses control or becomes insolvent (G015, G016) | NTC-02, NTC-05, CUS-02, SEE-02 | None of this happens in a run. If it does, the stop rule applies |
 
 So the release needs no new legal answer as long as it stays inside these limits. The settled rules send a case outside them to REVIEW, and the money stays where it is.
 
@@ -91,12 +91,12 @@ So the release needs no new legal answer as long as it stays inside these limits
 
 | Step | Rules | What is needed |
 |---|---|---|
-| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | Done. The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
+| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. INF-01 has changed since, because the French order could then be read. It passed a new review and goes to the owner with step 4. The other seven stay approved. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
 | 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from SYS-08 in step 8, ACC-28, where BOK-02 and REC-07 decide, and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
-| 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Write a short text first for those that build on many rules outside the release |
-| 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
-| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | As in step 4 |
+| 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Drafted in [[Payment-Notices]] and [[Payment-View]] as short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. They passed the review in [[Customer-Side-Review]] and wait for the owner. Steps 4 to 6 go to the owner together, because their rules name each other |
+| 5 | CUS-01 CUS-02 | Drafted in [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
+| 6 | CUS-03 to CUS-06 | Drafted in [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
 | 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
 | 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | The first six are drafted in [[Bank-Start]] as short rules for this payment. They stand in for SYS-03, SYS-08, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on them |
 
@@ -106,7 +106,7 @@ These drafts would handle the events of [[Handed-Over-Cases]] to their end. The 
 |---|---|
 | Death, loss of control, insolvency or a doubt about the identity | ACC-15, ACC-29, ACC-30, OPN-11 |
 | End of an account | ACC-31, ACC-32 |
-| Lost or stolen login, or none that works | LGN-01 to LGN-04, FLG-04, FLG-05, FLG-07 |
+| Lost or stolen login, or none that works | CUS-06 for the block and the new login, once it is approved. Otherwise LGN-01 to LGN-04, FLG-04, FLG-05, FLG-07 |
 | Request or question of another bank or the customer | SCT-15 to SCT-17, SCT-19 |
 | Wrong payee | WAP-02, WAP-04 |
 | Fear that the payer is deceived, freeze on the wrong person | SUS-07, SUS-11 |
@@ -116,9 +116,11 @@ These drafts would handle the events of [[Handed-Over-Cases]] to their end. The 
 
 A start from an older copy has no line there, because LAU-06 keeps the bank closed. Neither has a wrong entry on a restricted or closing account (ACC-28). BOK-02 keeps it as an item of the bank, and a correction against the holder waits for the full draft.
 
-A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
+A fresh reader followed the four runs with exact amounts through the rules that stood in the list on that day. The money added up in each of them. That was before the NTC, SEE, CUS, BOK and LAU rules took their place.
 
-A review of a rule covers everything that it builds on. For most rules of steps 4 to 6 that reaches far outside the release, for VEW-06 to more than 100 rules, so a short text is the better way there too. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
+The set-up, the rehearsal and the four runs were then followed again through all the short rules, with [[First-Run-Values]]. The money adds up in each run. The gaps that this walk found are corrected.
+
+A review of a rule covers everything that it builds on. The short rules of steps 3 to 8 bring in no rule from outside the list that is not approved. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
 
 No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
 

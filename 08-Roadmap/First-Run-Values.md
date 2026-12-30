@@ -35,11 +35,11 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 | Customers | €200 for Anna with the ID M-Anna and €20 for Marc with the ID M-Marc, each booked once against simulated funding on Monday 1 March at 09:00. Nothing is booked before Monday, so the first cut is that of Monday | BOK-03 |
 | Who confirms the first money of a customer | The last decision maker and the deputy of the bank, one after the other. The reviewer of the first cut compares it with this sheet | BOK-03 |
 | Low mark | €100 at each bank, proposed by the last decision maker and confirmed by the deputy before the opening. No run takes the free money below it | BOK-10 |
-| Limits | Both banks have recorded, in version 1 of their settings, that they have no limit for one ordinary order. Neither customer has set one. Fees are zero | ENT-08, ENT-10, INF-03 |
+| Limits | Both banks have recorded, in version 1 of their settings, that they have no limit for one ordinary order. Neither customer has set one. Fees are zero | ENT-08, ENT-10, NTC-01 |
 
 ## The two customers
 
-These facts are invented. Both people came in person with a valid document of their own.
+These facts are invented. Both people came in person with a valid document of their own, as **What the run declares** in [[First-Customers]] asks.
 
 | Fact | Anna Peeters | Marc Petit |
 |---|---|---|
@@ -72,7 +72,7 @@ Anna looks at the account on Tuesday at 11:00, 13:00 and 17:30 and on Wednesday 
 | Session of an employee | Ends after 15 minutes without activity | CFG-05 |
 | Look through all rights | Every 30 days, first at the set-up | SYS-02 |
 | Longest closing without a decision | Four hours | LAU-05 |
-| Full rules for the events of HND-01 | None for any line of its table, with one exception. For a key of the check link it is NCK-03. If a rule for the block of a lost login and for a new one is approved before the run, the run names it here | HND-01 |
+| Full rules for the events of HND-01 | None for any line of its table, with one exception. For a key of the check link it is NCK-03. For a lost login CUS-06 is the full rule for the block and the new login, once it is approved | HND-01 |
 
 ## Checks
 
@@ -82,8 +82,8 @@ Anna looks at the account on Tuesday at 11:00, 13:00 and 17:30 and on Wednesday 
 | Names for the account of Marc | *Marc Petit* is a match. *Marc Petitt* and *M. Petit* are almost a match. Every other name is no match | VOP-01 to VOP-04, NCK-02 |
 | Freeze lists | One version, *L1*, in force from the set-up to the end of the follow-up. It holds three invented entries. The run declares that no name of a customer resembles one of them. Both banks compare all their customers every day, although instant transfers are off | SUS-01, CHK-01, CHK-10 |
 | Signs of crime money | The run declares *no sign* for each order at BE and for each credit at FR. The software records this as the result of the check, with its time and the source *declared by the run* | CHK-01, CHK-12 |
-| Strong authentication | Two parts of different kinds for each sign-in and each order, bound to amount and payee. The identity provider of the run says whether each part was right | CFG-05, LGN-05 |
-| Session of a customer | Ends after five minutes without activity, as [[Account-View]] says | VEW-01 |
+| Strong authentication | Two parts of different kinds for each sign-in and each order, bound to amount and payee. The identity provider of the run says whether each part was right | CFG-05, CUS-05 |
+| Session of a customer | Ends after five minutes without activity, as **Signing in** in [[First-Customers]] says | CUS-05 |
 | Proof for the first administrator | Works once and for 24 hours | SYS-01 |
 | Keys | Valid from the start of the set-up until the end of April 2027, so none is renewed in a run | KEY-01, LAU-04 |
 
