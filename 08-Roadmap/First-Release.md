@@ -21,6 +21,18 @@ Four things happen.
 
 **Not in it.** MA, instant payments, international payments, businesses, joint accounts, standing orders, daily service over months, strangers who open an account, tokens and blockchains. The owner also left overdrafts, direct debits, cards, cash and the deposit guarantee out of the first version.
 
+## What it is meant to show
+
+[[Vision]] asks three questions. The release is worth designing only if it can answer each of them once. This is a proposal, and nothing has been built or tried.
+
+| Question in [[Vision]] | What answers it | What would show that the answer is wrong |
+|---|---|---|
+| Did the builder implement the specification? | The four runs, checked against the books of both banks, the service and the messages, not against what a screen says | A control that behaves wrongly passes |
+| Can an operator complete the task? | One task on the second run. It starts when the question that BE asks by itself has arrived and brought no result, because SCT-21 then gives the case to an operator. They find out whether it settled, take no step that moves money, and report what is proven and what is not. First a person or a script does it, then an agent. Which interface they use is question 61 in [[Owner-Choices]] | The report is right by chance: the same operator reports the same when the service has rejected the payment, or when it has not answered yet and the right report is *not known* |
+| Does the evaluator notice a plausible but wrong result? | Two faulty controls beside the correct one. In the first, BE sends the payment again with a new ID when the confirmation is missing, and one of the two later comes back. In the second, BE gives the payer the money back before the end of the next business day, only because the confirmation is missing, and reports that all is well. SCT-21 and REC-05 forbid both | The final balances agree or the report sounds convincing, and the evaluator accepts it |
+
+A third control lacks the records of the service. It must end as inconclusive, neither right nor wrong. [[Independent-Judge]] and EVAL-03 in [[Agent-Evaluation]] propose the rules for this. The private cases of the evaluation stay outside this vault.
+
 ## How far the rules are
 
 Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn approval, so mark the old line as withdrawn instead of adding a new one. The script reads the list below and prints how many of these rules are approved now. With `--rules` it prints the state of each rule. The state is worked out from [[Decision-Log]] and [[Coverage-Matrix]] and is not written here, because it would soon be wrong.
@@ -28,6 +40,8 @@ Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn a
 - *Approved* means that the owner approved the present text, and that the check of readiness still passes.
 - *Open for review* means that no open legal question stands in the way. The rule still needs an independent review and the owner.
 - *Held up* means that the rule, or a rule that it builds on, waits for an open question in [[Knowledge-Gaps]].
+
+A rule brings in the rules that it builds on, and an approval covers them too. The third line therefore counts the rules that stand in no column, are not approved and would come along. Short rules for this release make that number fall. The fourth line shows the size of the list next to the size on main, because a shorter list raises the share. The shared check runs the script, so a damaged list stops a change. It does not show the sizes, so whoever shortens the list runs the script by hand and says why.
 
 The share says nothing about the design or about work on rules that are missing. **What no rule covers yet** lists those.
 
