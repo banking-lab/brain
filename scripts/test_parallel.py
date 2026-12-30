@@ -424,7 +424,7 @@ class UpdateTests(Repository):
 
     def test_ranges_name_every_rule_in_them(self):
         for text in ("MSG-01 to MSG-09", "MSG-01 through MSG-09", "MSG-01–09", "MSG-01-MSG-09", "MSG-01 … MSG-09", "MSG-01\nto 09",
-                     "**MSG-01** to `MSG-09`", "_MSG-04_ ends", "MSG-01 to _MSG-09_"):
+                     "**MSG-01** to `MSG-09`", "_MSG-04_ ends", "__MSG-04__", "MSG-01 to _MSG-09_"):
             self.assertIn("MSG-04", parallel.named_ids(text), text)
         self.assertEqual(parallel.named_ids("A424–26"), {"A424", "A425", "A426"})
         self.assertEqual(parallel.named_ids("L133-8 and R211-22, A424-26"), {"L133", "R211", "A424", "A425", "A426"})
