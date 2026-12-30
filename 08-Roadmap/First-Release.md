@@ -56,8 +56,8 @@ The share says nothing about the design or about work on rules that are missing.
 | Keys and links | KEY-01 KEY-02 KEY-03 KEY-04 KEY-07 KEY-08 | KEY-05 KEY-06 |
 | Two customers and their accounts | CUS-01 CUS-02 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
 | Login | CUS-03 CUS-04 CUS-05 CUS-06 | FLG-07 LGN-03 |
-| The bank's own books | OWN-01 OWN-02 OWN-03 OWN-04 BKS-06 DAY-01 DAY-02 DAY-04 DAY-06 | |
-| The bank's own money | LIQ-01 LIQ-02 | LIQ-03 LIQ-06 LIQ-07 |
+| The bank's own books and day | BOK-01 BOK-02 BOK-03 BOK-04 BOK-05 BOK-06 BOK-07 BOK-08 | |
+| The bank's own money | BOK-09 BOK-10 | |
 | What a person sees | SEE-01 SEE-02 SEE-03 SEE-04 SEE-05 SEE-06 | |
 | Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 NCK-01 NCK-02 NCK-03 NCK-04 NCK-05 | |
 | What the customers read | INF-01 NTC-01 NTC-02 NTC-03 NTC-04 NTC-05 NTC-06 | INF-10 CPL-01 |
@@ -73,9 +73,9 @@ An independent reader made this list from the notes, step by step, without havin
 
 ## Why rules are held up
 
-On 30 December 2026 the script named 37 held-up rules in the middle column, and [[Knowledge-Gaps]] named none of them. Each was held up only because it built on another rule with an open question. On the same day the settled parts of those other rules became rules of their own in [[Holder-Change-Basics]], [[Instant-Result-Basics]] and [[Corridor-Basics]]. Nearly all links now lead there. BKS-06 stands in for BKS-01, BKS-02 and BKS-04 in the list, and ACC-29 to ACC-32 stand in for ACC-13 and ACC-16 to ACC-19.
+On 30 December 2026 the script named 37 held-up rules in the middle column, and [[Knowledge-Gaps]] named none of them. Each was held up only because it built on another rule with an open question. On the same day the settled parts of those other rules became rules of their own in [[Holder-Change-Basics]], [[Instant-Result-Basics]] and [[Corridor-Basics]]. Nearly all links now lead there. BOK-01 to BOK-10 stand in for the rules on the bank's books, day and money, and ACC-29 to ACC-32 stand in for ACC-13 and ACC-16 to ACC-19.
 
-SCT-20 is no longer in the list. It asks for a comparison of all histories of a payment and includes the open part of a late result. In the four runs BKS-06, OWN-04 and DAY-02 compare the books with the service item by item, REC-07 handles a contradiction, and OPS-04 and OPS-06 hold the history and the times. Of the whole list only SCT-22, in the right-hand column, is still held up. It is that open part, and the release only has to recognise it.
+SCT-20 is no longer in the list. It asks for a comparison of all histories of a payment and includes the open part of a late result. In the four runs BOK-04 and BOK-06 compare the books with the service item by item, REC-07 handles a contradiction, and OPS-04 and OPS-06 hold the history and the times. Of the whole list only SCT-22, in the right-hand column, is still held up. It is that open part, and the release only has to recognise it.
 
 Some rules do touch a point that no source settles. The release keeps away from each one by what it leaves out:
 
@@ -97,14 +97,16 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Drafted in [[Payment-Notices]] and [[Payment-View]] as short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. They passed the review in [[Customer-Side-Review]] and wait for the owner. Steps 4 to 6 go to the owner together, because their rules name each other |
 | 5 | CUS-01 CUS-02 | Drafted in [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
 | 6 | CUS-03 to CUS-06 | Drafted in [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
-| 7 | OWN-01 to OWN-04, BKS-06, DAY-01 DAY-02 DAY-04 DAY-06, LIQ-01 LIQ-02 | Review them after the exchange named below |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Review them after the exchange named below. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
+| 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
+| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Write a short text first for the SYS and KEY rules. The present ones still name earlier drafts that shorter rules replace here, see below. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
 
-A fresh reader followed the four runs with exact amounts through the rules that stood in the list on that day. The money added up in each of them. That was before the NTC, SEE and CUS rules, so the texts and figures of these need a run of their own.
+A fresh reader followed the four runs with exact amounts through the rules that stood in the list on that day. The money added up in each of them. That was before the NTC, SEE, CUS and BOK rules took their place.
 
-Some drafts of steps 7 and 8 still name the longer drafts, SYS-03, SYS-04, SYS-09 and DAY-01 among them. Before their review, name CUS-02 there instead of OPN-08, CUS-05 instead of the part of SYS-04 on signing in, and NTC-02 to NTC-05 instead of INF-04. Otherwise the longer drafts come back with them.
+SYS-03 and SYS-09 still name longer drafts. A short text for step 8 names CUS-02 instead of OPN-08, CUS-05 instead of the part of SYS-04 on signing in, NTC-02 to NTC-05 instead of INF-04, and BOK-01 to BOK-10 instead of the earlier rules on the bank's books. Otherwise the longer drafts come back with them.
 
-No legal question stands in the way of steps 4 to 8. A shorter text for this release is a choice for a simpler design. It costs a second text that must agree with the first.
+A review of a rule covers everything that it builds on. For most rules of steps 4 to 6 that reaches far outside the release, for VEW-06 to more than 100 rules, so a short text is the better way there too. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
+
+No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
 
 **What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key, as **The rehearsal** in [[Service-Setup]] allows.
 
