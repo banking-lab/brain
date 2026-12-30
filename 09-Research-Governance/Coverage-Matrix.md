@@ -273,6 +273,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAT-05 | [[Customer-Data]] | mixed | S371 S335 S066 S258 S521 | LGN-07 DAT-06 DAT-07 END-03 MAD-11 R5 | [[Customer-Data-Cases]] |
 | DAT-06 | [[Customer-Data]] | mixed | S335 S371 S622 S401 S624 S625 S626 | PER-01 | [[Customer-Data-Cases]] |
 | DAT-07 | [[Customer-Data]] | mixed | S520 S335 S253 S258 | OPN-11 INF-09 ACC-08 ACC-09 ACC-19 END-02 END-03 | [[Customer-Data-Cases]] |
+| PDA-01 | [[Personal-Data]] | mixed | S660 S254 S520 S652 S657 | INF-01 OPN-01 | [[Personal-Data-Cases]] |
+| PDA-02 | [[Personal-Data]] | mixed | S660 S648 S656 | LGN-01 LGN-07 BRO-01 CPL-01 | [[Personal-Data-Cases]] |
+| PDA-03 | [[Personal-Data]] | mixed | S660 S661 S662 S650 S651 S648 S254 | PDA-02 VEW-01 VEW-04 INF-07 | [[Personal-Data-Cases]] |
+| PDA-04 | [[Personal-Data]] | mixed | S520 S335 S253 S254 | SUS-09 AUQ-03 AUQ-05 | [[Personal-Data-Cases]] |
+| PDA-05 | [[Personal-Data]] | mixed | S660 S254 S656 S371 | PDA-02 DAT-04 DAT-05 BKS-05 WAP-01 | [[Personal-Data-Cases]] |
+| PDA-06 | [[Personal-Data]] | mixed | S660 S520 S335 S253 S254 S377 S371 S523 S655 S659 | PDA-02 END-01 FHM-01 CPL-04 | [[Personal-Data-Cases]] |
+| PDA-07 | [[Personal-Data]] | mixed | S660 S254 S520 | PDA-02 | [[Personal-Data-Cases]] |
+| PDA-08 | [[Personal-Data]] | mixed | S652 S653 S655 S660 S648 S254 S657 | PDA-02 ACC-18 MND-01 OPN-05 | [[Personal-Data-Cases]] |
+| PDA-09 | [[Personal-Data]] | mixed | S660 S648 S662 S254 S656 S658 S657 | PDA-02 PER-01 CPL-04 | [[Personal-Data-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
@@ -406,3 +415,19 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAY-04 | [[Operating-Day]] | policy | - | PER-01 PER-02 OPS-03 | [[Operating-Day-Cases]] |
 | DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
 | DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-04 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
+| ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
+| ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 S672 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
+| ASC-03 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 S609 | ASC-02 MND-01 MND-05 | [[Association-Cases]] |
+| ASC-04 | [[Association-Accounts]] | mixed | S520 S335 S258 S593 S610 S671 S673 | ASC-02 OPN-02 BUS-03 BUS-04 | [[Association-Cases]] |
+| ASC-05 | [[Association-Accounts]] | mixed | S590 S258 S371 S335 S611 S520 S349 S584 | ASC-02 ASC-03 ASC-04 BUS-05 BUS-06 BUS-07 BUS-08 BUS-09 BUS-11 ACC-08 SUS-11 | [[Association-Cases]] |
+| ASC-06 | [[Association-Accounts]] | mixed | S605 S542 S606 S608 S671 | ASC-03 ASC-04 MND-05 BUS-09 | [[Association-Cases]] |
+| ASC-07 | [[Association-Accounts]] | policy | S605 | ASC-03 ASC-06 MND-05 MND-07 | [[Association-Cases]] |
+| ASC-08 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 | ASC-03 ASC-07 BUS-10 BUS-12 ACC-26 ACC-15 FHM-03 | [[Association-Cases]] |
+| ASC-09 | [[Association-Accounts]] | mixed | S605 S606 S608 | ASC-01 OPN-02 | [[Association-Cases]] |
+| TAX-01 | [[Business-Tax-Residence]] | mixed | S335 S624 S625 S626 S711 | BUS-01 BUS-02 ASC-02 | [[Business-Tax-Cases]] |
+| TAX-02 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S711 S712 S520 | TAX-01 BUS-09 | [[Business-Tax-Cases]] |
+| TAX-03 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S711 S713 S520 | TAX-02 BUS-03 ASC-04 | [[Business-Tax-Cases]] |
+| TAX-04 | [[Business-Tax-Residence]] | mixed | S335 S624 S626 S590 S711 S714 S715 | TAX-01 TAX-03 BUS-05 BUS-06 BUS-07 | [[Business-Tax-Cases]] |
+| TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S711 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 PER-02 | [[Business-Tax-Cases]] |
+| TAX-06 | [[Business-Tax-Residence]] | mixed | S711 S712 | TAX-02 TAX-05 BUS-09 PER-02 | [[Business-Tax-Cases]] |
+| TAX-07 | [[Business-Tax-Residence]] | mixed | S625 S335 | DAT-06 TRD-02 TRD-03 TRD-04 | [[Business-Tax-Cases]] |
