@@ -8,7 +8,7 @@ Read the vendor decision in [[Decision-Log]] first. This is an initial review ma
 |---|---|
 | What changed? | The deployment decision now has checks for a clean install, independent operation and an upgrade at one bank. None has been executed. |
 | What is documented? | [[Business-Specifications]] has a public scenario for each of the six directed bank pairs. The denominator is three senders times two other banks. This measures route examples only. |
-| What blocks the first transfer? | For the ordinary BE to FR example, the combined dependencies of R1, SCT-01, CLR-04 and SCT-05 reach G014 and G015 at revision 0dc220d. Trace each path in [[Coverage-Matrix]] against [[Knowledge-Gaps]] before treating it as a necessary blocker. |
+| What blocks the first transfer? | For the ordinary BE to FR example, the combined dependencies of R1, SCT-01, CLR-04 and SCT-05 reach G014 and G015 at revision eca9ab7. R1 and CLR-04 reach neither gap. Trace each path in [[Coverage-Matrix]] against [[Knowledge-Gaps]] before treating it as a necessary blocker. |
 | What can proceed? | Test the installation assumptions and trace a repeat payment from a blank customer profile. Follow the [queue](../09-Research-Governance/Work-Queue.json) for current work. |
 | What needs a decision? | Which interfaces ship first, which release combinations must interoperate and whether saved payees are in scope. See [[Owner-Choices]] for bank policy questions. |
 | Are we ready? | The prototype has no end-to-end handoff. Apply [[Roadmap]] and [[Definition-Of-Ready]] to the selected scope. |
