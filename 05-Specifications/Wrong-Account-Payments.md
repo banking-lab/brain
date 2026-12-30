@@ -75,7 +75,8 @@ The payer's bank uses the way that fits the state of the payment.
 | Settled instant transfer | One request under EXC-05 and EXC-06 |
 | Booked between two accounts of the same bank | The bank asks the payee itself. The steps and days of **Payee bank** in [[Payment-Exceptions]] apply, as a local choice |
 | Settled international payment | Ask the next bank on the original path. If there is no final answer after 15 business days, alert operations. This value is a proposal, because no scheme gives one |
-| Account unknown or closed | The rejection or return of the product brings the money back. No request is needed |
+| Account unknown, or already closed when the money arrived | The rejection or return of the product brings the money back. No request is needed while it is due. If the money stays with the former holder, or is kept under a restriction or a stop, use the row above that fits the product. The payee's bank then follows step 6 of **Payee bank** in [[Payment-Exceptions]] |
+| Account closed only after the credit | The row above that fits the product. The payee's bank follows the same step 6 |
 
 If the payer's bank or a bank between made the mistake, SCT-15 or EXC-04 with the reason technical error replaces the request in this table. When its period has ended, no request by the payer replaces it, as EXC-10 says. The operator can then only ask the other bank over the agreed channel. If such a request had already been sent before the mistake was found, a Recall can still follow within its period. Both share one recovery balance under **Crossed requests** in [[Payment-Exceptions]].
 

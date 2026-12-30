@@ -222,7 +222,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SUS-07 | [[Stopped-Payments]] | policy | S077 S069 S495 S342 | SUS-04 SUS-06 SUS-08 CFG-06 VOP-01 VOP-02 VOP-03 VOP-04 SCT-01 SCT-02 EXC-07 EXC-09 EXC-10 EXC-11 | [[Stopped-Payment-Cases]] |
 | SUS-08 | [[Stopped-Payments]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
 | SUS-09 | [[Stopped-Payments]] | policy | S077 S493 S494 S335 S253 S491 | SUS-08 OPS-09 EXC-11 | [[Stopped-Payment-Cases]] |
-| SUS-10 | [[Stopped-Payments]] | policy | S494 S495 S498 S335 S253 S497 | SUS-03 ACC-08 ACC-11 ACC-19 SCT-12 | [[Stopped-Payment-Cases]] |
+| SUS-10 | [[Stopped-Payments]] | policy | S494 S495 S498 S335 S253 S497 | SUS-03 ACC-08 ACC-11 ACC-19 SCT-06 SCT-12 | [[Stopped-Payment-Cases]] |
 | WAP-01 | [[Wrong-Account-Payments]] | external | S077 S335 S371 S499 S500 S501 S051 | - | [[Wrong-Account-Cases]] |
 | WAP-02 | [[Wrong-Account-Payments]] | external | S051 S069 | - | [[Wrong-Account-Cases]] |
 | WAP-03 | [[Wrong-Account-Payments]] | external | S077 S335 S371 | - | [[Wrong-Account-Cases]] |
