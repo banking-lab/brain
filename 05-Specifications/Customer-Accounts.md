@@ -17,7 +17,7 @@ If an account is restricted or closed, or a person loses authority, while an ord
 
 For ordinary transfers see [[Ordinary-Transfers]] for consumption at pre-send debit. No hold remains to convert on settlement.
 
-**Set apart.** An amount is set apart if a recorded restriction covers it or could cover it, or if it is contested. The drafts in [[Account-Lifecycle]] say how much that is. If the bank cannot tell, the order goes to REVIEW and nothing is held.
+**Set apart.** An amount is set apart if a recorded restriction covers it or could cover it, or if it is contested. How much that is stands in the drafts of [[Account-Lifecycle]]. As long as they are not approved, an assigned person decides the amount and records it. Until then an order that meets such a restriction goes to REVIEW, and nothing is held.
 
 **Journal convention.** Debit a deposit liability to reduce a customer balance. Credit a bank asset to reduce it. Each bank balances each currency separately. Keep an immutable journal reference linking order, leg and posting role. Each role books once per leg. A hold is separate from the journal. Corrections get linked entries.
 

@@ -110,7 +110,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 SCT-13 MSG-03 PRF-02 CFG-02 CLR-01 CLR-02 ACC-05 ACC-25 ACC-26 | [[Ordinary-Cases]] [[First-Payment-Cases]] [[Ordinary-Payment-Cases]] |
 | SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 ACC-26 | [[Ordinary-Cases]] [[First-Payment-Cases]] [[Ordinary-Payment-Cases]] |
 | SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 MSG-08 REC-05 REC-06 ACC-26 ACC-27 | [[Ordinary-Cases]] [[First-Payment-Cases]] [[Ordinary-Payment-Cases]] |
-| SCT-06 | [[Ordinary-Transfers]] | policy | S160 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 ACC-26 ACC-27 REC-07 | [[Ordinary-Cases]] [[Ordinary-Payment-Cases]] |
+| SCT-06 | [[Ordinary-Transfers]] | policy | S160 S176 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 ACC-26 ACC-27 REC-07 | [[Ordinary-Cases]] [[Ordinary-Payment-Cases]] |
 | SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] [[First-Payment-Cases]] [[Ordinary-Payment-Cases]] |
 | REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 OPS-09 | [[Delayed-Confirmation]] |
@@ -155,8 +155,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-09 | [[Ordinary-Transfers]] | external | S160 | - | [[Ordinary-Cases]] |
 | SCT-10 | [[Ordinary-Transfers]] | external | S077 S160 | - | [[Ordinary-Cases]] |
 | SCT-11 | [[Ordinary-Transfers]] | external | S160 S051 | - | [[Ordinary-Cases]] |
-| SCT-12 | [[Ordinary-Transfers]] | external | S160 S177 | - | [[Ordinary-Cases]] [[Ordinary-Payment-Cases]] |
-| SCT-13 | [[Ordinary-Transfers]] | external | S077 | - | [[Ordinary-Cases]] |
+| SCT-12 | [[Ordinary-Transfers]] | external | S160 S176 S177 | - | [[Ordinary-Cases]] [[Ordinary-Payment-Cases]] |
+| SCT-13 | [[Ordinary-Transfers]] | external | S077 | - | [[Ordinary-Cases]] [[Ordinary-Payment-Cases]] |
 | SCT-14 | [[Ordinary-Transfers]] | external | S077 S051 S204 S186 S187 S189 | - | [[Ordinary-Cases]] |
 | SCT-15 | [[Transfer-Recovery]] | external | S160 S177 | - | [[Ordinary-Cases]] |
 | SCT-16 | [[Transfer-Recovery]] | external | S160 S177 | - | [[Ordinary-Cases]] |

@@ -81,7 +81,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 | Missing | Why it matters | Next step |
 |---|---|---|
-| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | Name them in SCT-03 when its words can change, and find a way to show them in the report |
+| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | SCT-03 checks them through that section. The matrix cannot name SUS-04 and SUS-12 there, because both build on SCT-03. Find a way to show them in the report |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
 | Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]], not approved |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
