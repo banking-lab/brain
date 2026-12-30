@@ -268,7 +268,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
-| DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-26 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 FHM-03 SUS-11 | [[Dormant-Account-Cases]] |
+| DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-26 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 FHM-03 SUS-11 OWN-03 | [[Dormant-Account-Cases]] |
 | DRM-05 | [[Dormant-Accounts]] | mixed | S527 S528 S529 S335 S258 S531 | DRM-04 | [[Dormant-Account-Cases]] |
 | DRM-06 | [[Dormant-Accounts]] | mixed | S527 | DRM-04 ACC-26 | [[Dormant-Account-Cases]] |
 | UNF-01 | [[Unfinished-Payments]] | policy | S077 S371 S335 S540 S447 S450 S541 | REC-03 | [[Unfinished-Payment-Cases]] |
@@ -356,7 +356,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
 | SYS-01 | [[Bank-Installation]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Installation-Cases]] |
 | SYS-02 | [[Bank-Installation]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-07 | [[Installation-Cases]] |
-| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 | [[Installation-Cases]] |
+| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 OWN-03 | [[Installation-Cases]] |
 | SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Installation]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Installation-Cases]] |
 | SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
@@ -365,7 +365,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
 | OWN-01 | [[Bank-Own-Accounts]] | policy | - | BKS-01 CFG-05 ACC-04 FX-05 OPS-03 | [[Bank-Own-Account-Cases]] |
-| OWN-02 | [[Bank-Own-Accounts]] | policy | - | OWN-01 MSG-07 SCT-04 SCT-05 SCT-18 INS-08 ACC-26 ACC-27 MAD-06 EXC-01 | [[Bank-Own-Account-Cases]] |
-| OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 DRM-04 OWN-01 | [[Bank-Own-Account-Cases]] |
+| OWN-02 | [[Bank-Own-Accounts]] | policy | - | OWN-01 MSG-07 SCT-04 SCT-05 SCT-18 INS-08 ACC-26 ACC-27 MAD-06 EXC-01 DRM-06 SYS-08 ACC-18 ACC-28 | [[Bank-Own-Account-Cases]] |
+| OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 OWN-01 | [[Bank-Own-Account-Cases]] |
 | OWN-04 | [[Bank-Own-Accounts]] | policy | - | BKS-02 BKS-04 OWN-02 FX-05 | [[Bank-Own-Account-Cases]] |
 | OWN-05 | [[Bank-Own-Accounts]] | policy | - | EXC-13 CFG-05 UNF-06 OWN-02 INF-10 | [[Bank-Own-Account-Cases]] |
