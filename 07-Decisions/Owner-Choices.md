@@ -110,6 +110,8 @@ Question A has three smaller parts that are still open:
 | 75 | Can a bank leave the lab, with its money, customers and records handled by rules? | Not in the first version | Yes. Rules for its open payments, debts and evidence must be written first | [[Bank-Installation]] |
 | 82 | After a restore a bank cannot explain what happened on some accounts. How long do they stay closed for debits? | Until it is explained. The last decision maker looks at each at a fixed interval. The customer may be without the money for a long time | The bank opens them after a fixed time and bears the loss if money leaves twice | [[Bank-Installation]] |
 | 83 | Somebody steals the key of one bank and sends a payment that another bank books. Which bank bears the loss? | The bank whose key was stolen, until its report arrives. After that the bank that still accepts the key | Another split, agreed between the banks. Until it is decided the amount stays an open case | [[Bank-Installation]] |
+| 88 | Does a customer who asks learn that an authority asked for their data? | No. Everybody gets the same text that names no single case, unless the customer shows the paper of a tax office, a customs office, a social security body, a civil court or a bailiff | Yes, where no law keeps it secret. Customers of BE and FR then learn more, and silence shows a criminal inquiry | [[Authority-Questions]] |
+| 89 | How long may a bank take if neither the request nor the law names a time? | Ten business days, and five for a criminal inquiry at FR | Another number. The law at FR asks for an answer as soon as possible in a criminal inquiry | [[Authority-Questions]] |
 
 ## Values
 
@@ -129,6 +131,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Sole traders | The same times to decide, the same age of an extract and the same yearly look as for companies. Three monthly questions before the bank stops asking, one year for “EI” to leave the title after the trade ended, five business days for REVIEW when the whole business passes to somebody else, see [[Sole-Trader-Accounts]] |
 | Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
+| Questions from authorities | Ten business days without a time in the request or the law, and five in a French criminal inquiry, see [[Authority-Questions]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
 | Information and branch | Statement by the fifth business day, five business days until a letter counts as delivered, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
 | Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so. After a death the heirs get the full period again, see [[Counting-Periods]] |
