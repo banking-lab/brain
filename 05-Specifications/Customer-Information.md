@@ -51,6 +51,8 @@ The law also lists rights for cards with two brands and refunds of direct debits
 
 At MA the law asks for the notice before the change applies. The two months are a local choice there.
 
+If the change takes a product away or lowers a limit of the bank, [[Withdrawn-Products]] adds how it is carried out. The closing of a branch is no change under this part, and PRD-08 there decides.
+
 ## Before an order
 
 | Item | Content |
@@ -59,7 +61,7 @@ At MA the law asks for the notice before the change applies. The two months are 
 | Amount | Amount and currency. Charges, also when they are zero |
 | Conversion between EUR and MAD | Both amounts, the rate and the time at which the quote ends, under FX-01. The rate comes from MA in both directions |
 | Time | Same bank: at once. Ordinary: when the order counts as received and the last day on which the payee's bank gets the money. Instant: ten seconds after receipt for the result. International: the day on which the agreed time in UNF-01 ends, and that crediting the payee can take longer |
-| Withdrawal | Until when the order can still be withdrawn. For an ordinary order after the cut-off or on a closed day the law does not settle this, see SCT-22 in [[Ordinary-Transfers]]. The display then says until when the payer can ask for it, which is the moment at which the order counts as received, and that the bank sends nothing until it has decided on a request that came before |
+| Withdrawal | Until when the order can still be withdrawn. For an ordinary order after the cut-off or on a closed day the law does not settle this, see SCT-22 in [[Transfer-Recovery]]. The display then says until when the payer can ask for it, which is the moment at which the order counts as received, and that the bank sends nothing until it has decided on a request that came before |
 
 MSG-02 asks for a quote on every international order. If a bank at BE or FR sends euros to MA, it shows the quote that MA gave, says that MA converts the euros and adds no rate of its own. Without a valid quote there is no order. The payer is told that MA credits the payee only when its own checks allow it, so the amount in dirhams is what MA owes at that rate and no promise of a day.
 
@@ -85,7 +87,7 @@ If the money is credited to a restricted account and cannot be used, the notice 
 
 - **Who was paid.** The reference alone is not enough. The notice names the payee in a way that the payer recognises. It shows the name that the payer entered and the account number, and says if the name check found a difference. That this is enough to identify the payee of a transfer is a reading of the lab. A name that the name check returned is shown as VOP-01 to VOP-04 allow, never more than that.
 - **Honest words.** A notice says what the record proves. “Sent” does not mean “arrived”. “Arrived at the payee's bank” needs the settlement or the confirmation that the rule of the service requires. Without a result the notice says that it is not yet known.
-- **Reasons from another bank.** Give the reason in plain words, unless it would reveal a death, a loss of control, a restriction or a suspicion. Then say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment.
+- **Reasons from another bank.** Give the reason in plain words, unless it would reveal a death, a loss of control, a restriction or a suspicion. Then say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment. If the payment failed because this bank had too little money at the service or at FR, LIQ-07 in [[Settlement-Money]] gives the words.
 - **One event, one notice.** The step that decides the event also records the duty to send the notice. After a crash the bank sends the missing one. If it may have been sent already, it is sent again with the same number, marked as a repeat.
 
 ## To the payee

@@ -23,9 +23,10 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |
 | [[Joint-Account-Claims]] | ACC | The bank's own claims against a joint account or one of its holders |
 | [[Payment-Entry]] | R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP, ACC-01 | Route, gates, check of the payee and right to the account for euro payments between BE and FR |
-| [[Payment-Rules]] | R3 to R5, ENT-03 to ENT-05, ENT-10, LIM | Other routes, limits and what follows the gates |
+| [[Payment-Rules]] | R3 to R5, ENT-03 to ENT-05, LIM | Other routes, limits and what follows the gates |
 | [[Operational-Evidence]] | OPS | Logging, monitoring, tracing, audit, privacy and independent proof |
-| [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]]. [[First-Payment]] follows one payment through all rules, with [[First-Payment-Cases]] |
+| [[Ordinary-Transfers]] | ENT-10, SCT-01 to SCT-14, SCT-18, SCT-21 | Hold, sending, credit, rejection, Return and missing result, with [[Ordinary-Payment-Cases]] and [[Ordinary-Cases]]. [[First-Payment]] follows one payment through all rules, with [[First-Payment-Cases]] |
+| [[Transfer-Recovery]] | SCT-15 to SCT-17, SCT-19, SCT-20, SCT-22 | Recall, inquiry, reconciliation and the questions that the law leaves open |
 | [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
 | [[Correspondent-Operations]] | COR | Funding, direct and serial messages and missing advice |
 | [[Foreign-Exchange]] | FX | Rate source, duration, rounding and two-currency journals |
@@ -48,8 +49,11 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
 | [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
 | [[Bank-Installation]] | SYS | First administrator, opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
+| [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
+| [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
 | [[Bank-Keys]] | KEY | Signing keys of banks and services: creation, confirmation, change, theft and restore, and what shows that a new link works, with [[Bank-Keys-Cases]] |
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
+| [[Settlement-Money]] | LIQ | How a bank keeps enough money at the services and at FR, and what customers hear when it has too little, with [[Settlement-Money-Cases]] |
 | [[Operating-Day]] | DAY | Start and close of a day, handover between shifts, dated steps, month and year, with [[Operating-Day-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
