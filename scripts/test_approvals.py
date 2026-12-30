@@ -262,9 +262,12 @@ class ApprovalTests(TestCase):
         self.git("checkout", "-q", "-B", "task")
         self.edit(NOTE, "Other", "Changed")
         self.undone("Example.md: defines ZZ-01")
-        self.log(self.withdrawn(), self.withdrawn(start="- Withdrawn 2026-02-01, a second limit was needed."))
-        self.git("add", "-A")
-        self.kept(staged=True)
+        old, live = self.withdrawn(), "- Owner approved ZZ-02 " + self.old
+        for lines, passes in (([old.replace("limit", " limit"), live], False), ([old.replace("new", "low"), live], False),
+                              ([old, old], True), ([old, self.withdrawn(start="- Withdrawn 2026-02-01, a second limit was needed.")], True)):
+            self.log(*lines)
+            self.git("add", "-A")
+            self.kept(staged=True) if passes else self.undone(staged=True)
 
     def test_a_base_that_cannot_be_read_stops_the_change(self):
         self.git("checkout", "-q", "main")
@@ -284,7 +287,8 @@ class ApprovalTests(TestCase):
     def test_every_undone_rule_is_named_once_with_its_cause(self):
         self.git("checkout", "-q", "main")
         first = approvals.load(self.root, "HEAD").attested("ZZ-01")
-        self.log(f"- Owner approved ZZ-01 {'b' * 64}", f"- Owner approved ZZ-01 {first}", f"- Owner approved ZZ-02 {self.old}")
+        self.log(f"- Owner approved ZZ-01 {'0' * 64}", f"- Owner approved ZZ-01 {first}", f"- Owner approved ZZ-01 {'f' * 64}",
+                 f"- Owner approved ZZ-77 {'0' * 64}", f"- Owner approved ZZ-02 {self.old}")
         self.git("commit", "-qam", "both")
         self.git("checkout", "-q", "-B", "task")
         self.edit("09-Research-Governance/Source-Registry.md", "Section 1", "Section 2")

@@ -1,5 +1,5 @@
 """Warn when a change moves a reviewed revision, and refuse one that silently undoes an owner approval. Changes no file."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 import io
 import os
@@ -101,7 +101,7 @@ def log_warnings(before, after):
     for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
         if f"{kind} {rule} {revision}" not in withdrawn:
             yield (f"This change drops the {KINDS[kind]} of {rule} at {revision}. Restore the line, or start it with "
-                   "'- Withdrawn' and give the reason.")
+                   "'- Withdrawn YYYY-MM-DD, REASON.'.")
 
 
 # Tables that say what an ID means, with the cells to leave out. A new checking date or interval changes no meaning.
@@ -313,15 +313,16 @@ def on_main(root, base, rules):
 
 def withdrawals(before, after):
     """Return the approvals that this change marks as withdrawn. An older mark says nothing about a line that counted again since."""
-    found = set()
-    for line in set(after.splitlines()) - set(before.splitlines()):
-        match = re.fullmatch(r"- Withdrawn ([0-9-]{10}), (.*\w.*) Owner approved (\S+) ([0-9a-f]{64})", line)
-        try:
-            if match and date.fromisoformat(match[1]):
-                found.add((match[3], match[4]))
-        except ValueError:
-            pass
-    return found
+    def marks(log):
+        found = Counter()
+        for day, _, rule, revision in re.findall(r"(?m)^- Withdrawn ([0-9-]{10}), (.*\w.*) Owner approved (\S+) ([0-9a-f]{64})$", log):
+            try:
+                found[rule, revision] += bool(date.fromisoformat(day))
+            except ValueError:
+                pass
+        return found
+
+    return set(marks(after) - marks(before))
 
 
 def keep(root, base, staged):
