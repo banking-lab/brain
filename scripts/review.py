@@ -78,7 +78,7 @@ CONTAINS = "say|name|mention|state|cover|set|speak|define|give|fix|contain|answe
 PROMPTS = {
     "Money given back": (
         (r"\b(refund\w*|re-?credit\w*|restor\w*|releas\w*|payable|return(?:s|ed)?)\b"
-         r"|\b(?:gives?|given|goes|go|gets?|comes?)\b[^.|]{0,40}\bback\b|\bcredits? the (?:payer|payee|customer|account|deposit)\b",),
+         r"|\b(?:gives?|given|goes|go|gets?|comes?)\b[^.|]{0,40}\bback\b|\bcredits? the (?:[^.|]{1,20} to the )?(?:payer|payee|customer|account|deposit|estate)\b|\blift\w* (?:\w+ ){0,2}hold\b",),
         "For each sentence that gives money back, find every other sentence in any note that can do so for "
         "the same payment. Run each pair in both orders with amounts. What if the money is already back?"),
     "Lifecycle review": (

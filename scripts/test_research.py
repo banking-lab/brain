@@ -29,7 +29,8 @@ class DraftCueTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "Draft.md"
             for line, found in (("Refund the payer once", True), ("The payable goes back to the deposit once", True),
-                                ("If the answer fails, credit the payee once", True), ("Send a monthly letter", False)):
+                                ("If the answer fails, credit the payee once", True), ("Lift the hold once", True),
+                                ("A refusal credits the €50 to the estate once", True), ("Send a monthly letter", False)):
                 path.write_text(line, encoding="utf-8")
                 output = StringIO()
                 with redirect_stdout(output):
