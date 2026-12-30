@@ -1,5 +1,21 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the rules for opening a bank, the name check and the service
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined LAU-01 to LAU-06 in [[Bank-Start]], NCK-01 to NCK-05 in [[Name-Check-Link]] and SVC-01 to SVC-08 in [[Service-Setup]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] own the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed LAU-01 4f9961c5c42f0ef302972660264638e9e978b3b0825348ff75bb7581be8447d6
+- Independent review passed NCK-03 e7fca82eb6bcba78ac496a18edb290510817930c14f54bc9c36436ffc5de700e
+- Independent review passed NCK-04 e240e80ecd394b41c4db12c8c324cb3a3d79a1c3bf6d8fac4afb3766ff616849
+- Independent review passed NCK-05 3649f23961538b77c14b2bc09468a7fb8aeda28676b946d5798f6f598ae3257d
+- Independent review passed SVC-01 523d4b6bf7ebdca826dd4a7bf792efd5e16b7ff42f4f5e394b4d21b4ff79da60
+- Independent review passed SVC-03 11ecad1b873a113dfd53f2c970675cc442533466dd38898aee0ffab9a18d475d
+- Independent review passed SVC-05 29c78a81624d71cfff5f59c1c231dc6131819c372ef139a4eebd7e55e16ca708
+- Independent review passed SVC-07 9f387667beb4a2f0dec585a9875ec8c93dd860247db1887d4950577d2c5f3017
+- Independent review passed SVC-08 878ff16d344f9e4eb58e607e3af0d0aead31ae739e70cc401a41a54d5e78a0d0
+
+Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. The owner had not approved these 19 rules, or the completed INF-01 that they build on, when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Independent review of the rules for events handed to a person
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined HND-01 to HND-03 in [[Handed-Over-Cases]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Handed-Over-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.

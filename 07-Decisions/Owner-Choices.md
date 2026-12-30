@@ -159,6 +159,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Wrong account or amount | Refund by the next business day, escalation of an international payment after 15, information in five, see [[Wrong-Account-Payments]] |
 | Checks on an ordinary payment | Decision 30 minutes before the last window, sending one minute before it if the authority is silent, next business day for the link to a listed person and for a sign on credited money, a question to the authority every five business days and a review every ten, see [[Payment-Checks]] |
 | Opening a bank | Ten minutes for the answer in the check of a link. How long a closing can last without a decision is declared by the bank, see [[Bank-Start]] |
+| Name check and clearing service | Alert after more than ten checks without an order in 24 hours, a question to the service 30 minutes after a missing statement, and three people of the service, see [[Name-Check-Link]] and [[Service-Setup]] |
 | The bank's day | Start recorded by 10:00, statement of the service by 00:15 and asked for at 00:30, result of a cut by the end of the next open day, last decision maker after three more open days, see [[Bank-Day]] |
 | Events handed to a person | Deputy one business day before a date, next business day for a receipt, for a check of a reported death and for a request to another bank, and a new try each week, see [[Handed-Over-Cases]] |
 | Stopped payments | 1,000 ms for the check of an instant order, end of the business day inside one bank, one, five and ten business days for a freeze on the wrong person, Saturday as no working day at FR and MA, see [[Stopped-Payments]] |
@@ -186,7 +187,7 @@ No law that was read sets these values, except where the row says so. Some follo
 ## Not in this list
 
 - Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
-- Approvals. The 18 rules for the customer side and the completed INF-01 are waiting, see [[Customer-Side-Review]].
+- Approvals. The 18 rules for the customer side and the completed INF-01 are waiting, see [[Customer-Side-Review]]. HND-01 to HND-03 are waiting too, see [[Handed-Over-Review]], and so are the 19 rules for opening a bank, the name check and the service, see [[Bank-Start-Review]] and [[Name-Check-Service-Review]].
 - The settings of a run in [[Operational-Evidence]]. They are chosen when a run is planned.
 - Legal questions. They stay with the researcher or with counsel, see [[Knowledge-Gaps]].
 - Local choices that the text marks as cautious and that no note offers as a question. A reader who wants another result can ask for it at any time.
