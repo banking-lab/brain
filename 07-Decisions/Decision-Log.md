@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the basic exception rules
+
+This entry records a review, not an owner decision. Four agent reviewers who did not write the rules examined EXC-01, EXC-04, EXC-05, EXC-07 and EXC-08 in [[Payment-Exception-Basics]]. Three followed payments, reports, refunds and recalls through the rules, two of them without having seen an earlier version at their first reading. One compared the external claims with the sources. The last readings found nothing that must be fixed first. [[Exception-Basics-Review]] owns the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed EXC-01 254ea42fd7fcacb5a5eee431ef52cdb40f801da56cf74f75b1997ec1fb1f1ee8
+- Independent review passed EXC-04 ec8dfcd1471ad38d128acd95ed03d88a23a1392051a5b69b43047d51e530799f
+- Independent review passed EXC-05 a5aa4650332572f87151a1685fa95a71ddf8d3adfe4bdd1715fcd16c2cc9f4c3
+- Independent review passed EXC-07 f9ed6021c3abaf6db109086c4726d72dd8190f0c16627e1ebbaf78da63a5d603
+- Independent review passed EXC-08 2815e9d02735eecd98319c05f47eb822ca286b3773d96bad4c232fa1ef2c8d8f
+
+The lines cover these rules at those revisions only. The owner has not approved them. No builder release follows.
+
 ## 2026-12-29 — Five choices for the payment exception rules
 
 The owner accepted the five suggestions for [[Payment-Exceptions]] by choosing “Use the five suggestions”. The choices are the owner's. The offer said that the 11 rules themselves stay unapproved drafts.
