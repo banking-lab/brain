@@ -1,0 +1,96 @@
+# Ending accounts
+
+Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+ACC-13 and ACC-19 say what happens to open payments and to the balance when an account ends. This note says who may end it, for which reason, with how much notice and in which form. Sources and limits are in [[Ending-Account-Evidence]]. Public cases are in [[Ending-Account-Cases]].
+
+**Which rule comes first.** The death, incapacity or insolvency of a holder follows [[Account-Holder-Events]] and [[Joint-Account-Events]]. A restriction and open payments follow [[Account-Lifecycle]], the money of an account without a sign of life [[Dormant-Accounts]], and a doubt about who the holder is OPN-11 in [[Account-Opening]].
+
+**Words.** A *basic account* at BE is one opened as a basic banking service. At FR it is one opened because the Banque de France named the bank. MA has no such account, so the rules for other accounts apply there. The *body for complaints* is the one that S371 names for basic accounts. For this lab that is Ombudsfin. Months are counted as [[Dormant-Accounts]] says under **Counting**.
+
+| Rule | Condition | Decision |
+|---|---|---|
+| END-01 | A holder asks to end the account | The holder needs no reason and pays nothing. Follow **The holder ends the account**. |
+| END-02 | The bank wants to end an account that is no basic account | It needs one of the reasons in **The bank ends another account** and gives notice under ACC-19. |
+| END-03 | The bank wants to end a basic account at BE or FR | It needs one of the grounds in **The bank ends a basic account**. No contract can add one. |
+| END-04 | The bank has decided to end an account | Send the letter in **What the letter says**. Without a valid letter the notice does not start. |
+| END-05 | A complaint, a mediation or a decision of an outside body concerns an ending by the bank | Follow **If the ending is disputed**. |
+
+## The holder ends the account
+
+1. *Who.* Every signature that the agreement asks for, as [[Account-Mandates]] defines it. An agent needs a recorded power in force that names the closing of the account. If only one holder of a joint account asks, the request already works as an objection under **Objection** in [[Joint-Account-Events]]. From its receipt nobody can order alone any more. The bank tells the other holders on the same day. The account goes on until all have agreed, unless the agreement lets one holder close it. For MA see **Closing by one holder** there.
+2. *How.* In writing with a signature, at a branch or by the login with strong authentication. The bank confirms the identity and sends a receipt at once. S442 asks for a signed request and the receipt at MA. At BE and FR both are local choices. The holder gives back cards and cheques if there are any, which the lab does not offer yet. The bank shows every unsent order first, as **Order not sent when the holder closes** in [[Account-Lifecycle]] asks.
+3. *When it ends.*
+
+   | Bank | The law allows | The draft |
+   |---|---|---|
+   | BE | At once, unless a notice of at most one month was agreed (S371 VII.25) | The account ends on the day that the holder names, or on the day of the request if none is named. If an open item has no result then, it ends with that result, but at the latest one month after the request or on the named day if that is later |
+   | FR | At any time, unless the agreement has a notice of at most 30 days (S335 L. 312‑1‑1 V) | The same with 30 days in place of one month |
+   | MA | Without notice (S250 Art 503, S442 directive 2/W/2022 Art 8) | On the day that the holder names, or at once if none is named. Before it confirms, the bank says that unsent orders end with the account. The liquidation of ACC-13 follows. The bank says within one month what became of the request. It gives a certificate of the closing, or the reasons if it could not close (S442 directive 2/W/2022 Art 4) |
+
+   The contract at BE and FR therefore names this notice. It only gives open payments time to finish. The bank never uses it to keep a customer whose account has no open item.
+4. *Change of mind.* Until the account has ended the holder can take the request back in the same way. On a joint account the end of separate signing stays. It returns only under **End of an objection** in [[Joint-Account-Events]].
+5. *Balance.* The request says where the money goes. The holder can name an own account or somebody else's. The payout is an order of the holder. It needs the same payee check, limits and, at MA, the same exchange rules as any other payment, and it goes out before the account ends or as a payment of what is owed after it. If the check shows no match, the bank asks and pays nothing before the holder has decided. Without a valid answer the money stays owed under ACC-11. OPN-12 comes first for an account at MA opened at a distance.
+
+## The bank ends another account
+
+The law of the three countries asks for notice but does not list reasons for an ordinary account. A bank could therefore end one without a reason. The draft does not allow that. A customer without an account cannot receive a wage or pay the rent, and the reason lets a customer correct a mistake. The bank may end the account only for one of these reasons.
+
+1. The law forbids the bank to continue. OPN-11 and compliance decide.
+2. The holder used the account on purpose for something illegal, as far as recorded facts show.
+3. The holder gave false information that mattered for the opening.
+4. The holder threatened or insulted staff again after a written warning.
+5. The holder rejected new terms, and the bank cannot keep the old ones.
+6. At MA only, no money has arrived for six months since the opening, see **First state** in [[Account-Opening]].
+
+Otherwise an unused account ends only under [[Dormant-Accounts]]. A low balance, debts, a complaint, a mediation or a lost login is never a reason.
+
+**Notice.** At least two months at BE and FR, at least 60 days at MA. BE also needs a contract that lets the bank end it. A shorter notice is possible only for reason 1, or at MA for a serious fault that S250 Article 525 describes. ACC-19 asks for the recorded decision.
+
+## The bank ends a basic account
+
+| Ground | BE (S371 VII.59 §2) | FR (S335 L. 312‑1 IV) | Notice |
+|---|---|---|---|
+| Illegal use | The holder used the account on purpose for illegal ends | The holder used it on purpose for operations that the bank has reasons to suspect of illegal ends | None needed |
+| Conviction | For fraud, breach of trust, fraudulent bankruptcy or forgery in the last five years. The bank does not use one that it knew at the opening, see [[Account-Opening]] | No ground | None. The ending takes effect at once at BE |
+| Wrong information | Only if right information would have shown that there was no right to the account | Any inaccurate information. The draft uses it only if it mattered for the right, as at BE | None needed |
+| No longer resident | The holder no longer meets the condition on residence | The holder no longer meets the condition on domicile or residence | Two months |
+| Another account | An account in Belgium with the same services, or one with an average yearly balance above the limit that the law adjusts each year. An account that the holder declares will be closed does not count | A second account opened later in France that gives the same basic services | Two months |
+| Not used | No payment for more than 24 months in a row. The draft does not use this ground unless the owner chooses it in [[Dormant-Accounts]] | No ground | Two months |
+| Abuse of staff | No ground | Repeated incivility toward staff | Two months |
+| Duties against money laundering | Not in the list. See below | The bank is in a case of S335 L. 561‑8 | Two months, during which the bank carries out no operation that L. 561‑8 forbids |
+
+1. *Facts first.* Two operators record the fact and its proof. Except for illegal use and where the text of SUS-09 applies, the bank asks the holder first and gives 10 business days to answer or to put things right. This step is a local choice.
+2. *Never a ground.* At BE a debt settlement or a credit agreement (S371 VII.59 §3). At FR an entry in the payment incident files.
+3. *BE and money laundering.* S520 orders the bank to end a relationship if it cannot do its checks, unless a rule of the supervisor allows other limits. The list for basic accounts does not name this case. The block of OPN-11 stays, and REVIEW decides which text prevails. The bank does not present it as one of the listed grounds.
+
+## What the letter says
+
+| Bank | Content and form |
+|---|---|
+| BE, basic account | In writing and free. The specific reason and its explanation, the routes to complain and appeal, and the name, address, telephone number and e-mail of the body for complaints and of the supervising ministry (S371 VII.59/1). The decision also goes to that body without delay, and to a debt mediator if there is one (VII.59/2) |
+| FR, basic account | On paper and free. The reason, the bank's customer service and the mediator. The Banque de France gets the decision for information (S335 L. 312‑1 IV) |
+| BE and FR, other accounts | On paper or in another form that lasts, as the law asks for the notice. The reason and where to complain are local choices |
+| MA | By letter to the last known address. The reason and where to complain are local choices |
+
+Every letter names the last day on which the account can be used. If a notice is needed, that day leaves enough time for the delivery, as a local choice 10 business days more than the notice needs. An ending without notice takes effect when the letter reaches the holder. The letter also says what happens to open payments and how to say where the money goes. At BE it adds that every bank, also this one, must offer a basic account to a person who has the right to it. At FR it adds that the Banque de France can name a bank.
+
+**Reasons that must stay secret.** No letter says or hints that a suspicion was or may be reported. **Reasons that must stay secret** in [[Account-Opening]] says what the letter contains then. At FR the law lets a letter leave out the reason only for national security or public order. Compliance therefore approves a true but general text.
+
+**Delivery.** The notice runs from the day after the letter reaches the holder. If less than the full notice is left then, the bank sends a new letter with a later day. If a letter comes back, the bank uses another channel under INF-09 on the next business day, and the notice runs from that delivery. If that fails too, REVIEW decides by the end of the fifth business day after the last failure. It can order one more search for an address, or drop the ending. The account stays open meanwhile. If the law forbids the bank to continue, the block of OPN-11 holds in that time. If recorded facts show illegal use, two operators can put a bank's own debit block under ACC-08 on the account until REVIEW has decided. For wrong information or a conviction the account works as before until then.
+
+## If the ending is disputed
+
+1. A complaint is answered under [[Customer-Complaints]]. It does not stop the ending, as that note says. If the bank sees before the end that its ground was wrong, it withdraws the letter on the same day and the account goes on.
+2. At BE the body for complaints can cancel the ending of a basic account or name another bank, and its decision binds the bank. If the decision comes before the end, the account goes on. If it comes later, OPN-07 and OPN-08 apply. The bank asks for nothing that it already has. If no point of **When another body names the bank** stands against it, the bank offers the agreement by the end of the next business day. The account opens as soon as the holder accepts. With the offer the bank asks whether the balance that it still owes should go there, and pays it under ACC-11.
+3. If the bank finds after the end that its ground was wrong, it offers the holder an account of the same kind. If the holder accepts, OPN-08 applies in the same way. *Compensation* in [[Customer-Information]] covers proven harm.
+4. A second ending for the same facts is not allowed.
+
+## Choices for the owner
+
+| Choice | Suggestion | Alternative |
+|---|---|---|
+| Notice of the holder at BE and FR | At most one month and 30 days, shorter if nothing is open | None, which leaves open payments as items owed after the end |
+| Reasons for an ordinary account | Only the six above | Any reason with notice, as the law allows |
+| Time to answer before a decision | 10 business days | None, or another time |
+| Ending while a complaint is open | End on the day in the letter | Wait for the first answer. A holder then keeps the account longer, and so does one who misuses it |

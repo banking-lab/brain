@@ -262,6 +262,16 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-04 | [[Unfinished-Payments]] | policy | S250 S470 | UNF-01 UNF-05 REC-05 REC-06 COR-05 | [[Unfinished-Payment-Cases]] |
 | UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-12 COR-06 EXC-01 MAD-04 MAD-05 MAD-06 MAD-08 MAD-09 OPN-09 | [[Unfinished-Payment-Cases]] |
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-08 INS-11 SCT-18 UNF-03 ACC-11 | [[Unfinished-Payment-Cases]] |
+| END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 | ACC-11 ACC-13 ACC-20 MND-02 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 | [[Ending-Account-Cases]] |
+| END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-19 OPN-09 OPN-11 DRM-01 | [[Ending-Account-Cases]] |
+| END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-19 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
+| END-04 | [[Ending-Accounts]] | mixed | S371 S335 S442 | END-02 END-03 SUS-09 INF-09 | [[Ending-Account-Cases]] |
+| END-05 | [[Ending-Accounts]] | mixed | S371 | END-03 ACC-11 CPL-02 CPL-07 OPN-07 OPN-08 INF-10 | [[Ending-Account-Cases]] |
+| BRO-01 | [[Branch-Orders]] | policy | S077 S250 S258 | CFG-05 OPN-11 LGN-02 MND-02 | [[Branch-Order-Cases]] |
+| BRO-02 | [[Branch-Orders]] | mixed | S051 S069 | BRO-01 VOP-01 VOP-02 VOP-03 VOP-04 ENT-03 ENT-05 ENT-07 INF-03 WAP-07 LGN-07 FX-01 MAD-01 MAD-02 MND-02 | [[Branch-Order-Cases]] |
+| BRO-03 | [[Branch-Orders]] | mixed | S077 S335 S371 S250 | BRO-02 ENT-10 | [[Branch-Order-Cases]] |
+| BRO-04 | [[Branch-Orders]] | mixed | S051 S077 | BRO-03 SCT-01 SCT-02 UNF-01 INF-04 | [[Branch-Order-Cases]] |
+| BRO-05 | [[Branch-Orders]] | policy | S051 S077 | BRO-04 INF-04 INF-06 MSG-02 EXC-07 EXC-09 EXC-11 | [[Branch-Order-Cases]] |
 | INF-01 | [[Customer-Information]] | external | S077 S371 S335 S442 | - | [[Customer-Information-Cases]] |
 | INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-19 | [[Customer-Information-Cases]] |
 | INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 UNF-01 WAP-07 | [[Customer-Information-Cases]] |
