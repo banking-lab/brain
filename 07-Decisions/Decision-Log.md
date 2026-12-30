@@ -1,5 +1,18 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the rules for the customer side
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined NTC-01 to NTC-06 in [[Payment-Notices]], SEE-01 to SEE-06 in [[Payment-View]], CUS-01 to CUS-06 in [[First-Customers]] and the completed INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Customer-Side-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
+- Independent review passed NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
+- Independent review passed NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
+- Independent review passed SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
+- Independent review passed SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
+- Independent review passed INF-01 031822b3a6911ca5761320ffb49e05c53ba4aebe6ffcff1db8d28fc556a8ce13
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved these rules when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Rules for setting up a bank approved
 
 The owner approved eight rules by choosing “Approve the 8 rules” on the question “Approve the 8 rules for setting up a bank, its keys and the contract?”. They are SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. They had passed the independent review recorded below.
