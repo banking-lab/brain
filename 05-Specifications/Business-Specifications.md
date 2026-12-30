@@ -9,6 +9,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Configuration]] | CFG | Membership, account currencies, service permissions and configuration changes |
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
+| [[Customer-Data]] | DAT | When a bank looks again at the data of a private person, an expired document, a new name, a move, tax residence and questions without an answer, with [[Customer-Data-Cases]] |
 | [[Business-Account-Opening]] | BUS | How a company opens an account, who owns it and who signs, refusal, later changes, its end and an unused account, with [[Business-Account-Cases]] |
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
 | [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |

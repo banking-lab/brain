@@ -81,7 +81,7 @@ If the bank decides earlier that it refuses the order, it ends it and tells the 
 
 **After a crash.** A stored instruction that is proven not to have left the bank is delivered after the restart if its last window has not passed. **A restriction after the sending** names the exception. An instruction whose delivery is uncertain is not sent again, neither under the same nor under a new ID, until it is proven that it has not left. SCT-21 asks for its state. A receipt for a file proves nothing about an item in it. If it is proven that nothing has left and nothing can still leave, the bank moves the payable back to the deposit once, as SCT-04 does.
 
-**A restriction after the sending.** ACC-25 applies. If a legal restriction is recorded while it is proven that the instruction has not left the bank, the delivery waits for the decision under **Limit** in [[Account-Change-Basics]]. If nobody has decided by the last window, nothing leaves any more, and the payable goes back to the deposit once under ACC-26. A bank block or a request to close does not stop the delivery.
+**A restriction after the sending.** ACC-25 applies. If a legal restriction is recorded while it is proven that the instruction has not left the bank, the delivery waits for the decision under **Limit** in [[Account-Change-Basics]]. If nobody has decided by the last window, nothing leaves any more, and the payable goes back to the deposit once under ACC-26. A bank block or a request to close that is recorded after the sending does not stop the delivery. If a block or a closing was recorded before and should have stopped the order, ACC-25 says what follows.
 
 ## From the sending to the end
 
