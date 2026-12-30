@@ -271,11 +271,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CPL-06 | [[Customer-Complaints]] | policy | S077 S371 S335 S442 S484 S514 S515 S516 | INF-09 SUS-09 | [[Customer-Complaint-Cases]] |
 | CPL-07 | [[Customer-Complaints]] | policy | S371 S514 S442 S516 S378 | CPL-01 CPL-04 SUS-09 | [[Customer-Complaint-Cases]] |
 | CPL-08 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | INF-01 | [[Customer-Complaint-Cases]] |
-| MND-01 | [[Account-Mandates]] | policy | S372 S378 S472 S520 S335 S258 S442 S197 S450 | OPN-02 ACC-20 | [[Account-Mandate-Cases]] |
+| MND-01 | [[Account-Mandates]] | policy | S372 S378 S472 S520 S335 S258 S442 S197 S450 | OPN-02 ACC-20 LGN-01 LGN-07 | [[Account-Mandate-Cases]] |
 | MND-02 | [[Account-Mandates]] | policy | S372 S378 S542 S377 | CFG-05 MND-01 | [[Account-Mandate-Cases]] |
 | MND-03 | [[Account-Mandates]] | policy | S372 S378 S472 S442 S342 S384 S385 S197 | MND-01 CFG-06 ACC-20 | [[Account-Mandate-Cases]] |
 | MND-04 | [[Account-Mandates]] | policy | S372 S378 S472 S442 | CFG-03 CFG-06 EXC-07 EXC-09 MND-01 MND-03 | [[Account-Mandate-Cases]] |
 | MND-05 | [[Account-Mandates]] | policy | S542 S377 S250 S543 S544 S545 | MND-01 MND-03 MND-04 ACC-15 | [[Account-Mandate-Cases]] |
 | MND-06 | [[Account-Mandates]] | policy | S197 S384 S442 S547 | OPN-02 ACC-13 ACC-20 MND-03 | [[Account-Mandate-Cases]] |
-| MND-07 | [[Account-Mandates]] | policy | S378 S197 S442 | MND-02 MND-04 MND-05 | [[Account-Mandate-Cases]] |
+| MND-07 | [[Account-Mandates]] | policy | S378 S197 S442 | MND-02 MND-03 MND-04 MND-05 | [[Account-Mandate-Cases]] |
 | MND-08 | [[Account-Mandates]] | external | S524 S526 S546 | MND-01 MND-03 MND-06 | [[Account-Mandate-Cases]] |

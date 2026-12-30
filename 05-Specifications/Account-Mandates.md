@@ -6,6 +6,11 @@ This note says how a bank records, changes and ends the power of a person to act
 
 **Words.** An *agent* acts for a holder because the holder gave a mandate. A *director* acts for a company because the law, its statutes or an appointment says so. The owner has not decided whether businesses may hold accounts. Everything about directors and companies applies only if they may. Until then a test that depends on it is inconclusive. A *power* is what one agent or director may do on one account. A *notice of end* is any statement that a power has ended, was withdrawn or was given up.
 
+**Two terms that other rules use.**
+
+- *A recorded power in force.* All of these are true at the moment that counts. The bank has recorded the power under MND-01. Its first day has come and its last day has not passed. No end, stop or dispute under MND-03, MND-05 or MND-07 applies to it. No event in [[Account-Holder-Events]] or [[Joint-Account-Events]] has stopped it. The act lies within what the record names. A holder of a sole account needs no such record for their own acts. For an order the moment that counts is when the last needed signature is given.
+- *Every signature that the agreement asks for.* The agreement on record says whose signature is needed for this kind of act. Each needed signature comes from the holder named there, or from somebody with a recorded power in force to sign for that holder. One person who signs for two holders counts for both only if the record says so for each. On a joint account the recorded state decides. “Each alone” asks for one holder's signature. “All together” asks for that of every holder. “Unproved” counts as “all together” for anything new. For a company the recorded signing rule decides. All needed signatures must still count at the same moment, when the last one is given.
+
 **Which rule comes first.** The rules in [[Account-Holder-Events]] and [[Joint-Account-Events]] decide when a holder has died, lost control or become insolvent, and also about a mandate that then starts or ends. EXC-07 to EXC-11 decide about a payment that somebody denies. [[Lost-Logins]] decides about a login that somebody else may have used. CFG-06 decides about an order that was given before a power ended.
 
 A change of power never blocks the account. Money still arrives, and everyone else whose power is recorded can go on.
@@ -16,7 +21,7 @@ A change of power never blocks the account. Money still arrives, and everyone el
 |---|---|---|
 | MND-01 | A holder asks the bank to record a new power or a wider one | Follow **Recording a power**. Until the bank has recorded it, the person sees nothing and can order nothing. |
 | MND-02 | A person with a recorded power acts | Allow only what the record names, under CFG-05. Follow **What a power covers**. |
-| MND-03 | The bank receives a notice of end or a request for a narrower power, or an end date is reached | Stop the power at once, then check. Follow **Ending a power**. |
+| MND-03 | The bank receives a notice of end or a request for a narrower power, or a last day is over | Stop what is to end at once, then check. Follow **Ending a power**. A request for a narrower power stops only the part that is to end. A notice that names a later day sets the last day, and the power goes on until then. For a director the part **Directors** decides instead. |
 | MND-04 | An order was given near the time of a change | Follow **Orders around a change**. |
 | MND-05 | A company reports a new director, a director who left or new signing rules | Follow **Directors**. |
 | MND-06 | A person wants to join or leave a joint account, or the holders want to change who may sign | Follow **Joint holders**. |
@@ -26,12 +31,13 @@ A change of power never blocks the account. Money still arrives, and everyone el
 ## Recording a power
 
 1. *Who can give it.* A sole holder. For a company, those who may bind it. On a joint account the table below applies. An agent cannot give a power to somebody else, widen their own, or add or remove a holder. That is a local choice, because the law can allow an agent to pass a mandate on.
-2. *Form.* In writing with the holder's signature, or online with the holder's own login and strong authentication. A document from a notary or a court is also accepted. The laws of BE and FR accept a spoken mandate, but the bank must be able to prove it. So the bank asks for one of these forms.
-3. *Content.* The request names the person, the holder, each account, the first day and any last day. It says separately whether the person may see the account, give orders, dispute payments for the holder and close the account. It gives any limit, says whether the person signs alone or with whom, and whether earlier powers stay. What the request does not name is not given. Without an answer on earlier powers the request is not complete.
-4. *Checks.* Before the first act the bank identifies the person, verifies the identity as OPN-02 requires for a holder, checks the proof of the power and searches for a freeze. The law asks for the first three at BE and FR and for identification data at MA. The rest is a local choice.
+2. *Form.* In writing with the holder's signature, or online with the holder's own login and strong authentication. A document from a notary or a court is also accepted. The laws of all three countries accept a spoken mandate, but the bank must be able to prove it. So the bank asks for one of these forms.
+3. *Content.* The request names the person, the holder, each account, the first day and any last day. It says separately whether the person may see the account, give orders, dispute payments for the holder and close the account. It gives any limit and says whether that is per payment or per day. It says whether the person signs alone or with whom, and whether earlier powers stay. What the request does not name is not given. Without an answer on earlier powers the request is not complete.
+4. *Checks.* Before the first act the bank identifies the person, verifies the identity as OPN-02 requires for a holder, checks the proof of the power and searches for a freeze. The law asks for the first three at BE and FR. At MA the bank must make sure of the identity of agents, collect the same data as for a customer and, for a company, the documents that name them or fix the powers. It must also compare customers and those who give orders with the sanctions lists. That all of this is done for a later agent before the first act is a local choice at MA, and the search for a freeze is one at BE and FR. A possible match that is not settled stops the recording like a failed check, but the bank gives only a true and general reason.
 5. *Decision.* The bank records the power or refuses it by the end of the next business day after the last document needed. It refuses if a check fails, if the request is unclear or if the person giving it could not. It tells the holder why, unless the reason must stay secret as described in [[Account-Opening]]. A refused power changes nothing else. The period is a proposed value.
 6. *Start.* The power starts when it is recorded, or on a later first day that the holder chose. It is never backdated. An order given earlier by that person had no authority, and MND-04 applies.
-7. *Notice.* Tell every current holder at once, by a safe way as defined in [[Lost-Logins]], who got which power. A thief could otherwise add an agent without being noticed. If a holder says that they did not give it, stop the power at once and treat it as misuse of the login or signature that was used.
+7. *Notice.* Tell every current holder at once, by a safe way as defined in [[Lost-Logins]], who got which power. A thief could otherwise add an agent without being noticed. If the holder who is named as giving it says that they did not, stop the power at once and treat it as misuse of the login or signature that was used. Another holder who disagrees can object as **Joint holders** says.
+8. *Login reported lost or misused.* Every power that was recorded with that login in the risky time stops with the block of the login. It returns only when the holder confirms it. This adds to LGN-07.
 
 | Joint account | Who must give a mandate |
 |---|---|
@@ -46,29 +52,31 @@ That one holder is enough on an account “each alone” is a local choice. Fren
 
 ## What a power covers
 
-- *Orders.* An order within the recorded power counts as the holder's order. The power to give orders covers every kind of payment that the holder may use, up to the limit, unless the record says less.
+- *Orders.* An order within the recorded power counts as the holder's order. The power to give orders covers every kind of payment that the holder may use, up to the limit, unless the record says less. An order above the agent's own limit is outside the power. Refuse it as FORBIDDEN before a hold. An order within it is then tested against the holder's limits as usual.
+- *Own orders.* The power to give orders includes asking about them and withdrawing them, as far as the product allows. A request to get the money back needs the power to dispute.
 - *Payment to the agent.* A payment from the holder's account to the agent's own account is within the power unless the record forbids it. It is no sign of misuse on its own. The request form asks the holder about it.
-- *Not covered unless named.* Disputing a payment for the holder, seeing complaints, changing the holder's address, telephone number or limit, and closing the account.
-- *Internal limits.* If a company's statutes limit a director and the bank's record does not, the record decides. Whether the company is bound beyond that is between the company and its director. If the company asks the bank to record a limit or a second signature, the bank applies it from then on.
+- *Not covered unless named.* An agent may not dispute a payment that somebody else gave, see complaints, change the holder's address, telephone number or limit, or close the account. An agent can still deny an order that was given with the agent's own login, as **Who can deny** in [[Payment-Exceptions]] says.
+- *Directors.* A director who may bind the company alone can do all of this for it, unless the record says less. Directors who bind it only together do it together.
+- *Limits in the statutes.* A limit on what a director may do that stands only in the statutes does not bind the bank under the laws read. A published rule on who signs, alone or together, does at BE. If the bank finds that its record does not fit the statutes, it corrects the record at once. REVIEW decides about earlier orders and about a claim of the company, because the bank had to check. If the company asks the bank to record a limit or a second signature, the bank applies it from then on.
 - *One person, several positions.* Each power is recorded and ended separately. A person who is both a holder and an agent for somebody else keeps their own account when the mandate ends.
 
 ## Ending a power
 
 1. *Stop first.* From the moment the bank receives the notice, that person's power to see and to order stops. The bank does not wait for a form, a letter or the agent. A notice by telephone or in a branch counts. This is a local choice. Belgian terms often allow the bank one to three business days, and the Moroccan model agreement asks for a written notice.
-2. *Then check.* By the end of the next business day the bank checks that the notice came from somebody in the table below. If so, the end stands. If somebody else gave it, the bank tells the holder and gives the power back in the same step that records the result. If the bank cannot find out, the power stays stopped and REVIEW decides with the holder.
+2. *Then check.* By the end of the next business day the bank checks that the notice came from somebody in the table below. If so, the end stands. If somebody else gave it, the bank tells the holder and gives the power back in the same step that records the result. If the bank cannot find out, the power stays stopped and REVIEW decides with the holder. When a power is given back, a signature given before the stop counts again. An order that was refused does not come back. After a notice that was not proved, another one about the same person stops the power only if the verified holder or the agent gives it, or with proof.
 3. *Who learns it.* The bank confirms the end and its time to every current holder. It reminds the person who ended the mandate that they must tell the agent themselves. The agent learns only that the access has ended. If the agent gave up the mandate, the bank tells the holder at once, because nobody may be left to act.
-4. *No reason needed.* The holder can end a mandate at any time without a reason, and a clause that says otherwise does not stop the bank. At MA the code says this in words.
+4. *No reason needed.* The holder can end a mandate at any time without a reason, and a clause that says otherwise does not stop the bank. At MA the code says so, with one exception that matters here. A mandate that was also given in the interest of the agent or of somebody else ends only with that person's consent (S472, Article 931). The bank still stops it at once, as a cautious local choice, and REVIEW decides.
 5. *What ends with it.* The logins and the view that this person had for this holder. Their own accounts and their powers for others stay. A later request from the former agent for information goes to the holder.
-6. *A new power does not end an old one.* The holder says in the request whether the earlier ones stay.
+6. *A new power does not end an old one.* The holder says in the request whether the earlier ones stay. This is a local choice. At BE and FR a new agent for the same matter ends the first one's mandate once the first is told, so the bank asks instead of guessing.
 
 | Whose power | Who can end it | From when it counts for the bank |
 |---|---|---|
 | Agent of a sole holder | The holder, or the agent | The notice arrives |
-| Agent of all joint holders | Any one of them, or the agent | The notice arrives. The mandate then ends for all. The others may give a new one as the table above allows. At MA the code asks for the agreement of all who gave an indivisible mandate, so this is a cautious local choice there |
+| Agent of all joint holders | Any one of them, or the agent | The notice arrives. The mandate then ends for all. The others may give a new one as the table above allows. This is a local choice. At BE and FR it follows bank terms. At MA the code asks for the agreement of all who gave a mandate for a matter that cannot be divided |
 | Agent of one joint holder | That holder, or the agent. Another holder can object as **Joint holders** says | The notice arrives |
-| Director | The company, or the director, see **Directors** | The notice arrives with the proof named there |
-| Any of them, last day in the record | Nobody has to act | The end of that day. The bank reminds the holder 30 days before, a proposed value |
-| Agent or director who died, or who can no longer act for themselves | Anybody can report it | The report arrives. If it is disproved, the power returns |
+| Director | The company, or the director | See **Directors** |
+| Any of them, last day in the record | Nobody has to act | The end of that day in the bank's own time zone. The bank reminds the holder 30 days before, a proposed value |
+| Agent or director who died, or who can no longer act for themselves | Anybody can report it | For an agent, when the report arrives. If it is disproved, the power returns. For a director, see **Directors** |
 | Agent who became insolvent | Anybody can report it | The report arrives. REVIEW decides whether this mandate ends, because the laws do not say the same |
 | Any of them, account closed | Follows the closing | The closing takes effect. A power to dispute earlier payments stays only if the holder says so |
 
@@ -78,12 +86,13 @@ That one holder is enough on an account “each alone” is a local choice. Fren
 
 | Order | Treatment |
 |---|---|
+| Given under a power that the holder named in the record did not give | The person had no authority, although the record showed it. The holder's statement is a denial of every order that this person gave, and EXC-07 to EXC-09 decide. An order not sent is stopped at once and ends when the holder is verified |
 | Given while the power was in force, not sent yet | It goes on (CFG-06). The holder is shown it with the confirmation of the end and can withdraw it as far as the product allows, or deny it |
 | Given while the power was in force, sent | It keeps its normal result |
 | Given after the bank received the notice | Refuse it as FORBIDDEN before any hold |
-| Given after the power had ended, but before the bank was told | If it is not sent, stop it. If it was sent, *Lack of authority on record* in [[Payment-Exceptions]] decides. That part gives the money back as a cautious local choice. The law may protect a bank that did not know |
+| Given after the power had ended, but before the bank was told | *Lack of authority on record* in [[Payment-Exceptions]] decides for an unsent and for a sent order. That part gives the money back as a cautious local choice, once the time of the end is proved. The law may protect a bank that did not know. A statement or letter of the holder or the agent alone does not prove an earlier end, because they could write it together afterwards. Without other proof the end counts from the notice, unless REVIEW decides otherwise |
 | Given before the power was recorded | The person had no authority. If it is not sent, end it. If it was sent, **Orders without valid consent** in [[Account-Holder-Events]] applies |
-| Needs several signatures, and one signer loses the power before the last one signs | That signature no longer counts. The order was not yet given. It waits for another valid signature until its time limit. This is a local choice |
+| Needs several signatures, and one signer loses the power before the last one signs | That signature no longer counts. The order was not yet given. It waits for another valid signature until its time limit. This is a local choice. If the power is given back after an unproved notice, the signature counts again |
 
 The notice and the acceptance of an order get one durable order in the bank's records, also if they arrive together. The later of the two meets the state that the earlier one left. A retry never changes it.
 
@@ -92,10 +101,10 @@ The end of a power is no denial of older orders. Whoever says that an older orde
 ## Directors
 
 1. *Proof of a new director.* The decision that appointed the person, the statutes or signing rules that apply, and an extract of the public register. The bank checks at every change that the power fits the law and the statutes. The French Court of Cassation asks this of a bank. The same check at BE and MA is a local choice.
-2. *Not published yet.* The bank may act on a proven decision before the register shows it, because the company cannot use the missing entry against the bank. It looks at the register again after one month. If the entry is still missing, it asks the company and goes to REVIEW. The recorded power stays meanwhile.
-3. *A director who left.* A notice with the decision or the register entry stops the power at once. It can come from the company, from the director concerned or from a new director. The bank does not wait for the publication, although the law protects somebody who relied on the register. A notice from a recorded director or agent of the company without proof also stops the power, but only until the end of the next business day unless the proof arrives. A notice without proof from anybody else changes nothing yet. The bank asks the company the same day.
+2. *Not published yet.* The bank may act on a proven decision before the register shows it, because the company cannot use the missing entry against the bank. A decision can be forged. So the bank first asks every director recorded until then, by a safe way as defined in [[Lost-Logins]]. If one of them says that the decision is false, or none of them answers, nobody whose power rests on it can act until the register shows the entry or REVIEW has checked the decision with its issuer. If they confirm it, or the register already shows it, the power is recorded. It looks at the register again after one month. If the entry is still missing, it asks the company and goes to REVIEW. The recorded power stays meanwhile.
+3. *A director who left.* A notice with the decision or the register entry stops the power at once, whoever brings it. The bank does not wait for the publication. The company cannot use an unpublished change against somebody who did not know it, but the bank now does. If the director says that the decision is false, **Doubt and dispute** applies. A notice without proof from a recorded director or agent of the company also stops the power, but only until the end of the next business day unless the proof arrives. The same person can do this only once about the same director. Any other notice without proof changes nothing yet, also one that says that the director died or can no longer act. The bank asks the company and the director the same day.
 4. *Resignation.* A director who says that they have resigned loses the access at once. The bank tells the company.
-5. *Agents of the company.* A mandate that a former director signed for the company stays, because the company gave it. The bank sends the new director the list of all recorded powers and asks which ones end.
+5. *Agents of the company.* A mandate that a director signed for the company while in office stays, because the company gave it. One that was signed after the proven end, or on a day that is not proved, stops at once, and its orders follow the row for orders after an end that the bank did not know. The bank sends the new director the list of all recorded powers and asks which ones end.
 6. *Nobody left.* If no director or agent is left, or those left can only sign together with somebody missing, the account takes no new order. Money still arrives and older orders follow the table above. The bank tells the company at its last known address. It accepts a new director under point 1, or a person whom a court has named. It never chooses one itself.
 7. *Not an event of the company.* The death, incapacity or insolvency of a director is no event of the holder under ACC-15. It ends only that person's power. If the company itself becomes insolvent or is dissolved, [[Account-Holder-Events]] decides.
 
@@ -104,16 +113,16 @@ The end of a power is no denial of older orders. Whoever says that an older orde
 1. *Joining.* As a local choice nobody is added to an open account. The people who want an account together ask for a joint one under [[Account-Opening]], and the holder of the old one moves the money with an ordinary order. So each new holder is checked, the shares and earlier events of the old account stay clear, and a restriction on the old account cannot reach the newcomer.
 2. *Leaving.* No holder can be taken off an open account, and none can turn it into the sole account of another. A holder who wants to leave tells the bank. The notice works as an objection under **Objection** in [[Joint-Account-Events]] from the moment it arrives, so nothing new is sent without all holders. The bank tells the others the same day.
 3. *The money.* The bank divides nothing by itself. The holders tell it together in writing who gets what. Then the account closes under ACC-13 and each may ask for an own one. If they do not agree, the account stays “all together” until they do or a court decides. At MA a registered letter from one holder can also lead to closing, see **Moroccan joint accounts** there.
-4. *Debts.* Leaving frees nobody from what was owed before. The lab has no overdraft, so this concerns only an amount that the bank may still claim.
+4. *Debts.* Leaving frees nobody from what was owed before or from operations in progress. The lab has no overdraft, so this concerns only an amount that the bank may still claim.
 5. *From “each alone” to “all together”.* Any one holder can bring this about, as an objection. The way back needs all of them, see **End of an objection** there.
-6. *Agents.* Agents of all holders stay when an account becomes “all together”, unless a holder ends the mandate. An agent of one holder then gives only that holder's signature.
+6. *Agents.* An objection or a notice of leaving also stops the power of an agent of all holders, until every holder confirms it in writing. Otherwise one holder could still empty the account through that agent. An agent of one holder keeps the power, but on an account “all together” gives only that holder's signature.
 
 ## Doubt and dispute
 
-- *Doubt whether an order is covered.* The bank stops the order before sending, asks the holder the same day by a safe way and says exactly what it asks. Silence never gives a power. Without an answer the order is refused at its time limit. An instant order is refused at once. French law lets a bank read silence as a yes if its letter said so. This lab does not use that.
+- *Doubt whether an order is covered.* The bank stops the order before sending, asks the holder for whom the agent acts the same day by a safe way and says exactly what it asks. For a common agent it asks all holders, and one no is enough. Silence never gives a power. Without an answer the order is refused at its time limit. An instant order is refused at once. French law lets a bank read silence as a yes if its letter said so. This lab does not use that.
 - *Two proven and opposite claims.* For example two directors each bring a decision that removed the other. The bank does not judge which is right. It stops the power of both to act alone and accepts only what both sign, until one of them brings a later decision that the other accepts, a court decides, or the register settles it and REVIEW agrees. It tells both the same thing.
-- *One proven claim.* It prevails over one without proof.
-- *Older orders.* A dispute changes nothing about an order that was given with a recorded power before the first claim reached the bank. The company can still withdraw or deny it as the rules allow.
+- *One proven claim.* It prevails over one without proof. Saying that the other's document is false is no claim without proof. It goes to REVIEW, and until then nobody whose power rests on that document can act. The power that the document would end stays stopped too, unless the register still shows that person and does not show the change.
+- *Older orders.* A dispute changes nothing about an order that was given with a recorded power before a claim against that person reached the bank. The company can still withdraw or deny it as the rules allow.
 - *Record missing.* If the bank cannot show who gave a power or when, the person can order nothing new, and REVIEW looks for the document or asks the holder. Orders already sent follow the rules on consent.
 
 REVIEW decides by the end of the next business day or records why it could not. It then escalates each business day.
@@ -123,10 +132,10 @@ REVIEW decides by the end of the next business day or records why it could not. 
 | Bank | What is reported | By when |
 |---|---|---|
 | BE | The start and the end of the position of holder, joint holder or agent, for each person, to the central contact point (S524) | Business day 5 after the day of the change, counted as in [[Account-Opening]] |
-| FR | A changed holder or agent, with the full current record of the account, to the national file of accounts (S526). For a company that includes its legal representatives and whoever holds a delegation of power. A person who may only sign is not reported (S546) | One month after the change |
+| FR | A changed holder or agent, with the full current record of the account, to the national file of accounts (S526). Whoever holds a procuration is reported, also on a company's account, and so are a company's legal representatives and holders of a delegation of power. S546 leaves out a mere delegation of signature at a company. If it is not clear whether that is a procuration, REVIEW decides before the last day | One month after the change |
 | MA | No such register was found | Not applicable |
 
-A power that was stopped and given back within the check of MND-03 did not end, and nothing is reported. No live register is contacted.
+A power that was stopped and given back within the check of MND-03 did not end, and nothing is reported. The day of the change is the day from which the end counts for the bank, also if an earlier end is proved later. No live register is contacted.
 
 ## Choices for the owner
 
