@@ -151,7 +151,7 @@ This applies to every challenge, challenge of an opinion and review of a rule se
 3. Only then write the record, from that report and in a later commit. Name the commit. Keep each objection, also one that has been answered. Until the report is there, write no result, not even as a draft. The handoff can say that the review is pending.
 4. If the text changes afterwards, also through a merge, the reviewer says whether the result still holds, and for which commit.
 
-The delivery check refuses a new record, or a new owner approval, whose revision no commit without that record gives. It cannot see whether a reviewer read that commit or what the report says. A review of a version that never reached this history belongs in prose and not in the table.
+The delivery check refuses a new record, or a new owner approval, whose revision no commit without that record gives. It cannot see whether a reviewer read that commit or what the report says. A result written too early therefore passes if its text was already committed, so step 3 is up to the author. A review of a version that never reached this history belongs in prose and not in the table.
 
 | Finding | Route and boundary |
 |---|---|

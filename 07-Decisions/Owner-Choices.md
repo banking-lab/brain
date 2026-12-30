@@ -119,6 +119,8 @@ Question A has three smaller parts that are still open:
 | 85 | Must a login that was activated at a distance wait before its first payment? | No, until the new EU rule of four hours applies | Yes, four hours already now. A thief has less time, and a new customer waits | [[First-Logins]] |
 | 86 | May a customer of MA who opened at a distance look at the account online before the visit? | No. A login could be a means of payment that the model agreement excludes | Yes, to look only. Counsel should confirm it first | [[First-Logins]] |
 | 87 | Does the bank give a small device to a person without a smartphone? | Yes, free of charge | No. The person orders at the branch only | [[First-Logins]] |
+| 88 | Does a customer who asks learn that an authority asked for their data? | No. Everybody gets the same text that names no single case, unless the customer shows the paper of a tax office, a customs office, a social security body, a civil court or a bailiff | Yes, where no law keeps it secret. Customers of BE and FR then learn more, and silence shows a criminal inquiry | [[Authority-Questions]] |
+| 89 | How long may a bank take if neither the request nor the law names a time? | Ten business days, and five for a criminal inquiry at FR | Another number. The law at FR asks for an answer as soon as possible in a criminal inquiry | [[Authority-Questions]] |
 
 ## Values
 
@@ -139,6 +141,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Customer data | A look begins six months before the five years or the one year end. Ten business days for an answer, three monthly reminders, ten business days for the decision after them, six months for a paper that an office still has to make. Two business days to check a fact that comes late. Twelve months after the end of a public office. At MA five business days for the basis after a move, and a new look every three months without one. The French 30, 60, 30 and 30 days for the tax residence also at BE and MA, see [[Customer-Data]] |
 | Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
+| Questions from authorities | Ten business days without a time in the request or the law, and five in a French criminal inquiry, see [[Authority-Questions]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
 | Information and branch | Statement by the fifth business day, five business days until a letter counts as delivered, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
 | Keys | Twelve months for a key, seven days in which the old and the new one both count, alerts 30 and seven days before the end, 30 minutes to call back after a report and ten minutes for the answer to a link check, see [[Bank-Keys]] |
