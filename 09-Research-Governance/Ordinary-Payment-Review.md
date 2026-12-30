@@ -29,7 +29,7 @@ The reader and the reviewer of the full difference passed the 28 rules, and the 
 
 ```text
 SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
-SCT-06 7b5bc605b511d27ffe5a1ce5f3759904c35e13963bd06e4285315edfdd3fb0ea
+SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
 ```
 
 `python3 -B scripts/research.py --ready SCT-21` prints the current revision, and the same works for SCT-06. If one differs, this result no longer applies to it.

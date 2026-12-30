@@ -574,7 +574,11 @@ class VerifiedRuleTests(TestCase):
         audit = approvals.research.Audit(root, date.today())
         checks, model = audit.verification, audit.verification.notes["Verification-Model"]
         lines = model.splitlines()
-        paths = {key: {row[1], *re.findall(r"[A-Z]+-?\d+", checks.observed[key][1])} for key, row in checks.data["Path"].items()}
+        word, paths = re.compile(r"\b[A-Z]{1,4}-?\d+\b"), {}
+        # Find each example in the raw note, so that this test does not share a mistake with the code that it checks.
+        for key, (_, rule, note, trigger, _) in checks.data["Path"].items():
+            (example,) = (line for line in checks.notes[note].splitlines() if line.startswith("|") and trigger in line and rule in word.findall(line))
+            paths[key] = {rule, *word.findall(example)}
 
         def unnoticed(rule):
             """Yield each row that can change or go away without moving the revision, with every rule that it names in any way."""
@@ -584,16 +588,16 @@ class VerifiedRuleTests(TestCase):
                 for other in ([line + " weaker"], []):
                     with patch.dict(checks.notes, {"Verification-Model": "\n".join(lines[:n] + other + lines[n + 1:])}):
                         if line and checks.fingerprint(groups, scope) == before:
-                            words = {cell.strip() for cell in line.split("|")}
-                            yield line, words.union(*(paths[w] for w in words & paths.keys())) & scope
+                            cells = {cell.strip() for cell in line.split("|")}
+                            yield line, set(word.findall(line)).union(*(paths[c] for c in cells & paths.keys())) & scope
 
         quiet = {rule: list(unnoticed(rule)) for rule in ("MSG-09", "CLR-08", "EXC-01", "SCT-06", "SCT-21")}
         for rule, rows in quiet.items():
             with self.subTest(rule=rule):
                 self.assertEqual([line for line, named in rows if named], [])
-        # The rows that an outside reviewer found, each with the sets that hold its rule, and rows of rules outside every set. SCT-06 needs neither SCT-04 nor SCT-11.
-        for row, moves in (("| unsent | O | SCT-03 |", {"SCT-06", "SCT-21"}), ("| reject | O | SCT-04 |", {"SCT-21"}),
-                           ("| reject-send | O | SCT-11 |", {"SCT-21"}), ("| cut | O | clearing | reject |", {"SCT-21"}),
+        # The rows that an outside reviewer found, each with the sets that hold its rule, and rows of rules outside every set.
+        for row, moves in (("| unsent | O | SCT-03 |", {"SCT-06", "SCT-21"}), ("| reject | O | SCT-04 |", {"SCT-06", "SCT-21"}),
+                           ("| reject-send | O | SCT-11 |", {"SCT-06", "SCT-21"}), ("| cut | O | clearing | reject |", {"SCT-06", "SCT-21"}),
                            ("| original-reference | D | MSG-02 |", quiet.keys()), ("| service-replay | I | CLR-06 |", {"CLR-08", "SCT-06", "SCT-21"}),
                            ("| hold | X | ACC-02 |", {"SCT-06", "SCT-21"}), ("| repair-advice | X | COR-04 |", quiet.keys()),
                            ("| absent-credit | I | payee | unapplied |", {"SCT-06", "SCT-21"}), ("| serial-reject | C | funding |", {"SCT-06", "SCT-21"}), ("| double | O | SCT-20 |", set()), ("| export | X | MAD-04 |", set())):
