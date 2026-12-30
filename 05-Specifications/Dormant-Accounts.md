@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-This note covers a private person's payment account that nobody uses, from the last sign of its holder until the money belongs to the state. In each country the bank first hands the money to a public fund. That fund is the Caisse des Dépôts et Consignations at BE, the Caisse des dépôts et consignations at FR and the Caisse de Dépôt et de Gestion at MA. All three are simulated. Sources and limits are in [[Dormant-Account-Evidence]]. Public cases are in [[Dormant-Account-Cases]]. Savings, securities, safes and business accounts are not covered.
+This note covers a private person's payment account that nobody uses, from the last sign of its holder until the money belongs to the state. In each country the bank first hands the money to a public fund. That fund is the Caisse des Dépôts et Consignations at BE, the Caisse des dépôts et consignations at FR and the Caisse de Dépôt et de Gestion at MA. All three are simulated. Sources and limits are in [[Dormant-Account-Evidence]]. Public cases are in [[Dormant-Account-Cases]]. Savings, securities and safes are not covered. For the account of a company BUS-12 in [[Business-Account-Opening]] says which parts of this note apply.
 
 **Which rule comes first.** A dormant account is still an ordinary account. Money can come in and the holder can use it at any time until step 1 under **Handing over the money**. Until then [[Account-Lifecycle]], [[Account-Holder-Events]] and [[Joint-Account-Events]] apply unchanged. After it this note is an exception to ACC-13, ACC-18, ACC-19 and ACC-22. The fund does not receive the money for itself. It keeps it for the holder or the heirs, so their agreement is not needed. If this note and another rule still give two results, **When the rules leave a doubt** in [[Account-Lifecycle]] applies, and the money stays at the bank.
 
@@ -130,4 +130,4 @@ Money that the bank already owes to a former holder after another kind of closin
 
 ## When to look again
 
-Look again if the Belgian limit or period changes, if Morocco sets a time for the transfer, or if the owner allows savings or business accounts.
+Look again if the Belgian limit or period changes, if Morocco sets a time for the transfer, or if the owner allows savings accounts.
