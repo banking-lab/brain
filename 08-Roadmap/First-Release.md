@@ -76,7 +76,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 
 | Step | Rules | What is needed |
 |---|---|---|
-| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | Reviewed in [[Bank-Setup-Review]]. The owner's answer is needed. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
+| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | Done. The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
 | 3 | The rest of the right-hand column | One new stop rule for this release: record the event, take no new order and allow no use of the money that the event can touch, keep the deadlines and texts of the approved rules, and give the case to a person. A payment that was already sent, and money that arrives, is still booked by its own rule |
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Review them as they are |
