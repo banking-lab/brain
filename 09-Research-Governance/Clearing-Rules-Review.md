@@ -33,7 +33,7 @@ Both readers passed CLR-01 to CLR-08 and CFG-02, and the source reviewer passed 
 CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
 ```
 
-`python3 -B scripts/research.py --ready CLR-08` prints the current revision. If it differs, this result no longer applies.
+`python3 -B scripts/research.py --ready CLR-08` prints the current revision. If it differs, this result no longer applies. On 30 December the owner renewed the approval at a new revision without a change of words, see [[Entry-Rules-Review]].
 
 ## What the owner should know
 

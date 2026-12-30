@@ -32,6 +32,8 @@ Question A has three smaller parts that are still open:
 | 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | None yet. The drafts leave them out | Each of them needs new rules | [Handoff](../START.md) |
 | 3 | Do payments with a separate cover payment and instant payments with one bank outside the SEPA area come in a second phase? | None yet | They are added or dropped | [[Payment-Mesh]] |
 | 59 | Can a payer keep a list of payees, or copy an earlier payment? | Neither in the first version. The payer enters name and number again | Yes. The list or the copy only fills in the data, and the bank shows the payee before the payer agrees. The check of the name and the authorization stay due for each payment | [[First-Payment]] |
+| 61 | Which ways to use a bank come first: the screens for customers, the screens for employees, the command line, the packages for developers or the interface for software agents? | None yet | The order of the milestones changes | [[Product-Coverage]] |
+| 62 | Must banks that run different releases of the software be able to pay each other, and how far may the releases be apart? | Yes, as long as they still speak a message version that all of them have agreed. How far apart is not proposed | If all banks must run the same release, one bank's upgrade needs the others | [[Bank-Installation]] and [[Product-Coverage]] |
 | 76 | Can a bank in the lab define a product of its own? | No. Each bank switches the products given to it on or off and sets their limits. These are local, ordinary euro, instant euro and international payments, at MA only local and international ones | Yes. Rules for the definition, the approval, the contract and the end of a product must be written first | [[Product-Coverage]] |
 | 77 | Does a bank in the lab report statistics, tax data and incidents of the whole bank to authorities? | Not in the first version. Reports about one customer or one payment stay, such as a suspicion. [[Customer-Complaints]] already leaves the reports of the complaints unit outside | Yes. The duties of each country must be researched, and the reports go to a simulated authority | [[Product-Coverage]] |
 
@@ -114,7 +116,7 @@ No law that was read sets these values, except where the row says so. Some follo
 
 | Subject | Proposed values |
 |---|---|
-| Held money | Next working day and five working days for the first decision, three and ten for the last decision maker, and a review every ten. A one-off sum at FR two months or ten working days, see [[Account-Lifecycle]] |
+| Held money | Saturday as no working day in the French 15 working days. Next working day and five working days for the first decision, three and ten for the last decision maker, and a review every ten. A one-off sum at FR two months or ten working days, see [[Account-Lifecycle]] |
 | Open losses | Facts in five business days, decision in ten more, a question to another bank closed after 15, monthly review, management after a year, see [[Payment-Exceptions]] |
 | International payments | Cut-off at 16:00, return in three business days, decision at MA on day 3 and at the latest on day 10, last decision maker after 15, 14 days for the payer to answer. The question repeated every five days follows a guideline. See [[Unfinished-Payments]] |
 | Wrong account or amount | Refund by the next business day, escalation of an international payment after 15, information in five, see [[Wrong-Account-Payments]] |

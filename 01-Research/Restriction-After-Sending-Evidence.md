@@ -29,6 +29,7 @@
 | Mistaken credit of the bank under an attachment | A lawyer |
 | Order that the bank sent by mistake after it had recorded the restriction, customer debit | A lawyer. Not searched yet |
 | Money in suspense after a rejected Return, reached by an attachment or not | A lawyer. Not searched yet |
+| Payer's right to that money if the Return failed only because the bank lacked cover | A lawyer. Not searched yet |
 
 The owner can choose a careful result for the lab in the meantime, see question 52 in [[Owner-Choices]]. That settles none of these questions.
 

@@ -62,6 +62,26 @@ class DraftTests(TemporaryCase):
                 ("At FR and MA the texts read do not say so.", True),
                 ("The Moroccan circular does not name a period.", True),
                 ("If the statutes are silent, the bank asks.", True),
+                # Forms that the second pattern passed over, taken from notes in the vault or modelled on them.
+                ("Neither text speaks of a login.", True),
+                ("None of the three sources says this.", True),
+                ("The laws set no time for this.", True),
+                ("The text sets no period.", True),
+                ("The law orders a refusal but names no way to find out.", True),
+                ("Article 24(2) does not say whether it counts.", True),
+                ("S250 does not define the words.", True),
+                ("No such decree was found.", True),
+                ("None of the texts names it.", True),
+                ("The code does not regulate this.", True),
+                ("We could not find a ruling.", True),
+                ("The directive gives no answer.", True),
+                ("The guidelines do not address this.", True),
+                ("The code contains no such rule.", True),
+                ("The regulation text does not fix a day.", True),
+                ("No circular was found.", True),
+                ("The customer has no right by law.", False),
+                ("Neither bank says why.", False),
+                ("The law sets a period of ten days.", False),
                 ("The bank has no doubt and refuses nobody.", False),
                 ("The bank does not say that it reported.", False),
                 ("The judgment names the assets covered.", False)]:
@@ -94,7 +114,7 @@ class ImpactTests(TestCase):
         cls.data = sl.build(sl.ROOT)
 
     def test_related_rules_without_a_declared_link_are_visible(self):
-        row = self.data["ACC-01"]
+        row = self.data["ACC-02"]
         seen = {r for name in ("impact", "prerequisites", "unlinked_same_case", "unlinked_same_note")
                 for r in row[name]}
         self.assertLessEqual({"ACC-05", "ACC-06", "CFG-05"}, seen)
@@ -403,16 +423,17 @@ class DeliveryTests(TemporaryCase):
         """The author finds the weakness, records it and leaves the check as it was."""
         good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
         weak = good.replace("Isolated draft error", "Reusable method weakness, recorded only")
-        task, done = '[{"id": "improve", "state": "queued"}]', '[{"id": "old", "state": "done"}]'
-        self.git("checkout", "-q", "main")
-        self.write(sl.QUEUE, done.replace("done", "queued"))
-        self.git("add", "-A")
-        self.git("commit", "-qm", "queue")
-        self.git("checkout", "-qB", "work")
+        task = '[{"id": "improve-it", "state": "%s"}]'
+        named = weak.replace("Return to audit", "Leave it to `improve-it`")
         for path, record, text, expected in (
-                ("05-Specifications/X.md", weak, "x", 1), (sl.GOV + "/Knowledge-Gaps.md", weak, "x", 1), (sl.QUEUE, weak, done, 1),
+                ("05-Specifications/X.md", weak, "x", 1), (sl.GOV + "/Knowledge-Gaps.md", weak, "x", 1), (sl.QUEUE, weak, task % "queued", 1),
+                (sl.QUEUE, named, task % "queued", 0), (sl.QUEUE, named, task % "blocked", 0), (sl.QUEUE, named, task % "done", 1),
+                (sl.QUEUE, named.replace("improve-it", "improve-it-all"), task % "queued", 1),
+                (sl.QUEUE, named.replace("improve-it", "re-improve-it"), task % "queued", 1), (sl.QUEUE, named.replace("`improve-it`", "improve-it"), task % "queued", 1),
+                (sl.QUEUE, named, '[{"id": null, "state": "queued"}]', 1), (sl.QUEUE, named, '[{"id": 5}]', 1), (sl.QUEUE, named, "{damaged", 1),
+                (sl.QUEUE, good.replace("Return to audit", "Leave it to `improve-it`") + "\n" + weak.replace("Probe", "Test").replace("Three", "Four"), task % "queued", 1),
                 ("05-Specifications/X.md", good, "x", 0), ("scripts/a.py", weak, "x", 0), (".agents/skills/x/SKILL.md", weak, "x", 0),
-                (sl.GOV + "/Draft-Review.md", weak, "x", 0), (sl.QUEUE, weak, task, 0)):
+                (sl.GOV + "/Draft-Review.md", weak, "x", 0), (sl.GOV + "/History-Review.md", weak, "x", 0)):
             for staged in (True, False):
                 with self.subTest(path=path, text=text, staged=staged, record=record), redirect_stdout(StringIO()) as out:
                     self.check(path, record, staged=staged, text=text)
