@@ -8,7 +8,7 @@ import re
 import tarfile
 from tempfile import TemporaryDirectory
 
-from parallel import edited, git, linked, named_ids
+from parallel import GOV, ROW, edited, git, linked, named_ids, show
 import research
 
 LOG = "07-Decisions/Decision-Log.md"
@@ -86,8 +86,14 @@ def unclear(log):
         kind = next((k for k in KINDS if words.startswith(k.casefold())), None)
         # Prose such as "Owner approved the plan" is fine. A rule or a revision after those words is not.
         rest = re.sub(r"\W+", " ", line).strip()[len(kind or ""):]
-        if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and (
-                re.match(r" [A-Z]{1,8} ?\d", rest) or re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)):
+        short = re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)
+        # A pull request is not a rule set, so its commit is no revision unless a recorded one starts that way.
+        request = re.match(r"\s*(?:PR|pull request) ?\d", rest, re.I)
+        about = (not request or re.search(r"\b" + research.RULE + r"\b", line)
+                 or short and any(revision.startswith(short[0].lower()) for *_, revision in RECORDED.findall(log)))
+        if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and about and (
+                re.match(r" [A-Z]{1,8} ?\d", rest) or short) or not kind and not request and short and line.lstrip().startswith(("-", "*")) and re.search(
+                r"\b(?:pass|approv)", line, re.I) and re.search(r"\b" + research.RULE + r"\b", line):
             result[line] = kind
     return result
 
@@ -108,27 +114,96 @@ def log_warnings(before, after):
                    "'- Withdrawn' and give the reason.")
 
 
-def outside(root, base, tree, now, rules):
-    """Name changed notes that a recorded rule set sends its readers to but that its revision does not cover."""
-    changed = git(root, "diff", "--no-renames", "--name-only", "-z", base, tree).split("\0")
+# Tables that say what an ID means, with the cells to leave out. A new checking date or interval changes no meaning.
+MEANING = {"Coverage-Matrix": (), "Source-Registry": (2, 3), "Knowledge-Gaps": ()}
+
+
+def moved_rows(root, base, tree):
+    """Return the IDs whose row changed, appeared or went away, by table, with the rules that a gap row names."""
+    found = defaultdict(dict)
+    for table, skip in MEANING.items():
+        old, new = ({cells[0]: [c for i, c in enumerate(cells) if i not in skip] for _, cells in research.rows(
+            show(root, r, f"{GOV}/{table}.md")) if cells and named_ids(cells[0])} for r in (base, tree))
+        if table == "Source-Registry":
+            # The last cell lists citing notes, which come and go. The words between them can limit the source.
+            for rows in (old, new):
+                for cells in rows.values():
+                    cells[-1] = " ".join(re.findall(r"\b(?!and\b)\w+", re.sub(r"\[\[[^\]]*\]\]", " ", cells[-1])))
+        for key in old.keys() | new.keys():
+            pair = old.get(key, []), new.get(key, [])
+            if pair[0] != pair[1]:
+                affected = " ".join(row[1] for row in pair if len(row) > 1) if table == "Knowledge-Gaps" else ""
+                # A gap that names * affects every rule.
+                found[table][key] = named_ids(affected) | ({"*"} if "*" in affected.split() else set())
+    return found
+
+
+def decisions(before, after):
+    """Name each decision that was edited, added or removed. The review and approval lines have their own warnings."""
+    def sections(log):
+        found = defaultdict(str)
+        title = "text above the first decision"
+        for line in log.splitlines():
+            if line.startswith("## "):
+                title = line[3:].strip()
+            else:
+                found[title] += line + "\n"
+        return found
+
+    def plain(text):
+        return [line.split() for line in text.splitlines() if line.strip()
+                and not RECORDED.fullmatch(line) and not (line.startswith("- Withdrawn") and re.search(r"\b[0-9a-f]{64}\b", line))]
+
+    old, new = sections(before), sections(after)
+    return sorted(t for t in old.keys() | new.keys() if sum(plain(old.get(t, "")), []) != sum(plain(new.get(t, "")), [])
+                  # A new entry that records a review or approval of a rule set is taken to decide nothing else.
+                  and not (t not in old and RECORDED.search(new[t])))
+
+
+def outside(root, base, tree, now, rules, logs):
+    """Name changed text that a recorded rule set sends its readers to but that its revision does not cover."""
+    changed = [p for p in git(root, "diff", "--no-renames", "--name-only", "-z", base, tree).split("\0") if p.endswith(".md")]
+    # A changed space or blank line says nothing new.
+    changed = [p for p in changed if git(root, "diff", "--no-renames", "--no-ext-diff", "-b", "--ignore-blank-lines", base, tree, "--", p)]
+    rows = moved_rows(root, base, tree) if {Path(p).stem for p in changed} & MEANING.keys() else {}
+    titles = decisions(*logs) if LOG in changed else []
     for rule in rules:
         scope = research.closure([rule], now.dependencies)
         own = {now.defs[r] for r in scope} | {now.matrix[r][-1][2:-2] for r in scope if now.matrix[r][-1] != "-"}
-        covered = {name for name, *_ in now.inputs(rule) + now.verified_inputs(rule)} | {Path(LOG).name}
+        inputs = now.inputs(rule) + now.verified_inputs(rule)
+        covered = {name for name, *_ in inputs} | {Path(LOG).name}
         named = {note: named_ids(now.notes[note]) - scope for note in own}
         links = {note: linked(now.notes[note]) | {now.defs[i] for i in named[note] if i in now.defs} for note in own}
-        found = []
-        for path in sorted(p for p in changed if p.endswith(".md") and Path(p).name not in covered):
+        # The approved rules count as well. Text elsewhere that changes one of them matters most.
+        ids = scope.union(*named.values())
+        found, plain = [], []
+        for path in sorted(p for p in changed if Path(p).name not in covered):
             readers = sorted(note for note in own if Path(path).stem in links[note])
-            if readers:
-                # Rules that the approved notes name come first, because their meaning is the likeliest to matter.
-                ids = named_ids(edited(root, base, tree, path)[1])
-                used = sorted(ids & set().union(*(named[n] for n in readers)))
-                found.append(f"{Path(path).name}" + (f" ({', '.join(used)})" if used else "") + f", from {', '.join(readers)}")
+            if not readers:
+                continue
+            # The rules whose own row changed come first, because their meaning is the likeliest to matter.
+            exact, near, _ = edited(root, base, tree, path)
+            defined = {m[1] for m in ROW.finditer(exact)} & ids
+            nearby = named_ids(near) & ids - defined
+            words = [w for w in (defined and "changes " + ", ".join(sorted(defined)),
+                                 nearby and "mentions " + ", ".join(sorted(nearby))) if w]
+            (found if words else plain).append(Path(path).name + (f" ({'; '.join(words)})" if words else "")
+                                               + f", from {', '.join(readers)}")
+        known = {why[4:] for _, why, _ in inputs if why.startswith("row ")}
+        for table, keys in sorted(rows.items()):
+            hit = sorted(k for k, affected in keys.items() if k not in known and (k in ids or affected & {*scope, "*"}))
+            if hit:
+                found.append(f"{table}.md (row {', '.join(hit)})")
+        readers = sorted(note for note in own if Path(LOG).stem in links[note])
+        if titles and readers:
+            found.append(f"{Path(LOG).name} ({'; '.join(titles)}), from {', '.join(readers)}")
         if found:
             yield (f"The notes of {rule} send readers to text that its review or approval does not cover, and this change "
                    f"edits it: {'; '.join(found)}. This alone does not undo the recorded lines. Check that the rules of {rule} still "
                    "hold with the new text, and tell the owner if they do not.")
+        if plain:
+            yield (f"Lower priority: this change edits notes that the notes of {rule} link to, but the edited text names no rule, source "
+                   f"or gap that they use: {'; '.join(plain)}.")
 
 
 def warnings(root, base, tree):
@@ -139,6 +214,8 @@ def warnings(root, base, tree):
     if not records:
         return result
     now, old = load(root, tree), None
+    # Both versions run the checks in this clone, so a change to them can alter what the same recorded state means.
+    code = bool(git(root, "diff", "--name-only", base, tree, "--", "scripts").strip())
     for rule, kind, revisions in sorted((r, k, v) for r, kinds in records.items() for k, v in kinds.items()):
         name = KINDS[kind]
         waiting = kind != "Owner approved"
@@ -161,20 +238,25 @@ def warnings(root, base, tree):
             if revisions - earlier[rule][kind]:
                 text += f" This change records the {name}, so check the revision it names."
             elif was not in revisions:
-                text += " It was already stale before this change."
+                text += (" It was stale before this change, or this change to scripts/ alters how revisions are computed. Run the "
+                         "check at the earlier commit to tell which." if code else " It was already stale before this change.")
                 advice = f" {again[0].upper()}{again[1:]}, or mark the line withdrawn."
             if was and was != current:
                 text += " Changed here: " + "; ".join(causes(old, now, rule)) + "."
                 # Measured from the text that the line covers, never from one that was already stale.
-                # A change to the checks themselves may alter what the same recorded state means.
-                if was in revisions and not git(root, "diff", "--name-only", base, tree, "--", "scripts").strip() and (
-                        others := unrelated(old, now, rule)):
+                if was in revisions and not code and (others := unrelated(old, now, rule)):
                     text += (f" Only the recorded state of other checks moved it ({', '.join(others)}). The rules and "
                              f"checks of {rule} are unchanged, but the {name} no longer counts.")
         except (ValueError, KeyError, OSError) as error:
             text += f" The cause is unknown because the earlier files cannot be read ({error})."
         result.append(text + advice)
-    return result + list(outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs)))
+    try:
+        result += outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs),
+                          (logs[base], logs[tree]))
+    except Exception as error:
+        # The warnings above stand on their own and must not be lost.
+        result.append(f"Text outside the recorded reviews and approvals was not checked: {error}")
+    return result
 
 
 def warn(root, base, staged):
@@ -185,7 +267,7 @@ def warn(root, base, staged):
         found = [f"Approvals and reviews were not checked: {error}"]
     for text in found:
         # One plain line each. File names and rule text could otherwise start a workflow command.
-        text = " ".join(text.split()).encode("ascii", "backslashreplace").decode()
+        text = " ".join(text.replace("\u2014", "-").split()).encode("ascii", "backslashreplace").decode()
         print("WARNING:", text)
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print("::warning title=Approval or review::" + text.replace("%", "%25"))
