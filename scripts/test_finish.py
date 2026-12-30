@@ -110,6 +110,17 @@ class DeliveryTests(unittest.TestCase):
 
     def test_credential_pattern(self):
         self.assertTrue(validate.SECRET.search(b"ghp_" + b"x" * 32))
+        # Built from parts, so that this file does not look like a leak itself.
+        prefix, plain, mixed = b"sk" + b"-", b"x" * 32, b"abcdefgh1" * 4
+        for before in (b"", b"\n", b'"', b"'", b"=", b": ", b"_", b"7", b"/"):
+            for key in (plain, mixed, mixed.upper()):
+                self.assertTrue(validate.SECRET.search(before + prefix + key), before)
+        # A letter in front, such as the n of an escaped line break, hides no key.
+        for key in (plain, mixed, b"ant-api03-" + b"x" * 24, b"proj-" + b"x" * 24 + b"Q"):
+            self.assertTrue(validate.SECRET.search(b"\\n" + prefix + key), key)
+        for text in (b"https://www.ecb.europa.eu/task-force-on-the-instant-payments-regulation.en.pdf",
+                     b"risk-management-of-ordinary-payments", b"a desk-based-review-of-the-sources"):
+            self.assertIsNone(validate.SECRET.search(text), text)
 
 
 class RepeatTests(unittest.TestCase):

@@ -59,7 +59,7 @@ def check(root, base, staged):
         if not missing:
             return
     names = ", ".join(f"{kind} of {key} at {revision[:8]}" for kind, key, revision in sorted(missing))
-    text = (f"No commit on this branch gives the revision of this new record: {names}. The text and its result may have arrived together. "
+    text = (f"No compared commit gives the revision of this new record: {names}. The text and its result may have arrived together. "
             "Take the record out, commit the text, have that commit read and record what the answer says. If it was read before, a squash, "
             "a rebase, a newer main or a change to scripts/ may have moved the revision. Then ask the reviewer to confirm the new commit.")
     if unread:
