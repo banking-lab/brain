@@ -29,7 +29,7 @@ A login block never blocks the account. Money still arrives, and orders of other
 3. *Block first, check later.* Do not wait for proof of identity, a form or a letter. Block, then check who reported. If the report did not come from the owner, contact the owner at once by a safe way. As a local choice a plausible report by anybody is enough for the block, because a wrong block does less harm than a wrong payment.
 4. *What to ask.* When the owner last had the login safely, which orders and changes since then are theirs, and how to reach them. The block does not wait for the answers.
 5. *What the owner gets.* A number, the time of the report, what is blocked, how to pay meanwhile and how to get a new login. For 18 months the bank gives proof of the report on request.
-6. *Time.* The report counts from the moment when the bank received it. If its reporting line did not work, that is recorded, and **Who bears the loss** in [[Payment-Exceptions]] applies.
+6. *Time.* The report counts from the moment when the bank received it. If its reporting line did not work, that is recorded, and **Who bears the loss** in [[Payment-Exception-Basics]] applies.
 
 A forgotten password that nobody else knows is no such report. The owner only needs **A new login**.
 
