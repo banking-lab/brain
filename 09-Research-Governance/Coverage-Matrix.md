@@ -226,6 +226,6 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DRM-01 | [[Dormant-Accounts]] | mixed | S507 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S507 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S507 S510 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
-| DRM-04 | [[Dormant-Accounts]] | mixed | S507 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 | [[Dormant-Account-Cases]] |
+| DRM-04 | [[Dormant-Accounts]] | mixed | S507 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-11 ACC-13 ACC-18 ACC-19 ACC-22 | [[Dormant-Account-Cases]] |
 | DRM-05 | [[Dormant-Accounts]] | mixed | S507 S508 S509 S335 S258 S511 | DRM-04 | [[Dormant-Account-Cases]] |
-| DRM-06 | [[Dormant-Accounts]] | mixed | S507 | DRM-04 | [[Dormant-Account-Cases]] |
+| DRM-06 | [[Dormant-Accounts]] | mixed | S507 | DRM-04 ACC-11 | [[Dormant-Account-Cases]] |
