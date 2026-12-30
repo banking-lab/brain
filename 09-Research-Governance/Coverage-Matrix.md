@@ -254,7 +254,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 CPL-04 CPL-05 UNF-07 | [[Wrong-Account-Cases]] |
 | WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-28 UNF-06 | [[Wrong-Account-Cases]] |
 | OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | ACC-15 ACC-18 | [[Account-Opening-Cases]] |
-| OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 | OPN-01 | [[Account-Opening-Cases]] |
+| OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 S624 S626 | OPN-01 DAT-06 | [[Account-Opening-Cases]] |
 | OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-04 | [[Account-Opening]] | mixed | S371 S520 S521 S522 S335 S253 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
 | OPN-05 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
@@ -265,6 +265,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OPN-10 | [[Account-Opening]] | mixed | S524 S526 | OPN-08 | [[Account-Opening-Cases]] |
 | OPN-11 | [[Account-Opening]] | mixed | S520 S335 S258 S253 | OPN-02 ACC-08 ACC-09 ACC-26 ACC-19 INF-09 | [[Account-Opening-Cases]] |
 | OPN-12 | [[Account-Opening]] | mixed | S258 | OPN-09 ACC-26 ACC-13 ACC-18 | [[Account-Opening-Cases]] |
+| DAT-01 | [[Customer-Data]] | mixed | S520 S335 S258 S523 S627 | OPN-02 | [[Customer-Data-Cases]] |
+| DAT-02 | [[Customer-Data]] | mixed | S520 S335 S258 | DAT-01 OPN-02 INF-09 DRM-01 ACC-19 LGN-07 MND-02 | [[Customer-Data-Cases]] |
+| DAT-03 | [[Customer-Data]] | mixed | S623 S258 S520 | DAT-01 DAT-07 BRO-01 | [[Customer-Data-Cases]] |
+| DAT-04 | [[Customer-Data]] | mixed | S520 S335 S623 S258 | DAT-01 DAT-07 LGN-07 MND-08 SUS-01 | [[Customer-Data-Cases]] |
+| DAT-05 | [[Customer-Data]] | mixed | S371 S335 S066 S258 S521 | LGN-07 DAT-06 DAT-07 END-03 MAD-11 | [[Customer-Data-Cases]] |
+| DAT-06 | [[Customer-Data]] | mixed | S335 S371 S622 S401 S624 S625 S626 | PER-01 | [[Customer-Data-Cases]] |
+| DAT-07 | [[Customer-Data]] | mixed | S520 S335 S253 S258 | OPN-11 INF-09 ACC-19 END-03 | [[Customer-Data-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
