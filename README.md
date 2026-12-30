@@ -32,6 +32,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | How can we verify a result? | [Independent judge](06-Evaluation-Strategy/Independent-Judge.md) |
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |
 | What is left for the owner to choose? | [Owner choices](07-Decisions/Owner-Choices.md) |
+| Which legal questions are open? | [Open legal questions](07-Decisions/Open-Legal-Questions.md) |
 | What comes next? | [Roadmap](08-Roadmap/Roadmap.md) |
 
 ## Research workflow
