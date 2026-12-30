@@ -58,6 +58,7 @@ Question A has three smaller parts that are still open:
 | 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part, with exceptions in the note. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
 | 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
 | 45 | A payer who is on no list orders a payment to a person on a freeze list. Is the payer's money free again after the refusal? | Yes, once two people have checked by the next business day that the payer does not act for the listed person and is not owned or controlled by that person | It stays held until the authority has answered. The payer then waits without a known end | [[Stopped-Payments]] |
+| 52 | May the lab use one careful result while the law is open on an attachment or a freeze that comes after a payment was sent? | Yes. The bank carries the amount as its own exposure, and nothing is debited or released without a decision, apart from the exceptions in ACC-10. The customer cannot use the held money or some later credits in that time, although the law may later say that they were free. The bank may lose the amount, or pay a payer back who is also free of the debt. A yes does not settle the law. The gap stays open until a source or a lawyer answers it | Use only ACC-25 to ACC-28 in the first version, so that a person decides each such case | [[Account-Lifecycle]], [[Account-Change-Basics]] |
 | 25 | Does a notice that ends a mandate count at once and in any form? | Yes | Only in writing or after one to three days. The former agent can then still pay | [[Account-Mandates]] |
 | 26 | Can one joint holder end the mandate of an agent of all? | Yes, in every country | At MA all must sign, and the agent stays until then | [[Account-Mandates]] |
 | 27 | Can a holder be added to or taken off an open account? | No, a new account is opened | Yes if all agree. Many rules then need a date for each holder | [[Account-Mandates]] |
@@ -92,6 +93,18 @@ Question A has three smaller parts that are still open:
 | 56 | May a person who trades in their own name use a private account for the trade? | Yes. The bank asks about the trade and offers a business account | No. The bank asks the person to move the trade and otherwise ends the private account. A basic account cannot be ended for this | [[Sole-Trader-Accounts]] |
 | 57 | Can a private account be turned into a business account? | No. The person opens a second one | Yes, with a new title. At FR older private money then lies on an account for the trade | [[Sole-Trader-Accounts]] |
 | 58 | May the bank take what a sole trader owes it from their other account? | Never | At BE and MA with a clear clause and a notice. At FR the law keeps the two parts of the property apart | [[Sole-Trader-Accounts]] |
+
+## Running the software
+
+| No. | Question | Suggestion | If the answer is different | Where |
+|---|---|---|---|---|
+| 70 | May one person set up an empty bank alone? | Yes, until it opens. Other people then confirm every step | Two people from the first step. Nobody can test an installation alone | [[Bank-Installation]] |
+| 71 | May two people named in advance step in if administrators are missing? | Yes, with an alert. They get no right to money or cases | No. If fewer than two administrators are left, nobody can change the bank any more | [[Bank-Installation]] |
+| 72 | May an employee of the vendor see live data of a bank? | Only one case, for a limited time, after the bank allows it | Never. The bank then has to solve every case itself | [[Bank-Installation]] |
+| 73 | May a bank need a service of the vendor to run, such as a licence check? | No | Yes. One fault at the vendor can then stop all three banks | [[Bank-Installation]] |
+| 74 | Where does the first money in the lab come from? | One declared amount for each account at its start, with an equal entry called simulated funding | From sources such as cash or salaries, which need their own rules | [[Bank-Installation]] |
+| 75 | Can a bank leave the lab, with its money, customers and records handled by rules? | Not in the first version | Yes. Rules for its open payments, debts and evidence must be written first | [[Bank-Installation]] |
+| 82 | After a restore a bank cannot explain what happened on some accounts. How long do they stay closed for debits? | Until it is explained. The last decision maker looks at each at a fixed interval. The customer may be without the money for a long time | The bank opens them after a fixed time and bears the loss if money leaves twice | [[Bank-Installation]] |
 
 ## Values
 

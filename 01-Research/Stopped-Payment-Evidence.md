@@ -8,7 +8,7 @@ Four sources were already in the registry and were read further for this note: S
 
 | Subject | Covered by | What was missing |
 |---|---|---|
-| A confirmed asset freeze | ACC-08 to ACC-14 in [[Account-Lifecycle]] | The time between a possible match and its result |
+| A confirmed asset freeze | ACC-08 to ACC-14 in [[Account-Lifecycle]] and ACC-25 to ACC-28 in [[Account-Change-Basics]] | The time between a possible match and its result |
 | Missing sender or payee data | MAD-06 and MAD-14, [[European-Corridor]] and [[Moroccan-Vigilance]] | Missing data alone is no suspicion at BE and FR. At MA doubt about the identity of the person who ordered or receives is itself a reason to report (S253 Article 9) |
 | Reports to the financial intelligence units | [[European-Corridor]] and [[Moroccan-Vigilance]], as findings without numbered rules for BE and FR | What happens to the payment, the hold and the money meanwhile |
 | Refusal of an order | SCT-13 for ordinary transfers | Refusal of an instant order, and a refusal whose reason must stay secret |
