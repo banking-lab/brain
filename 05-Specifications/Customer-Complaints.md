@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says how a bank handles any complaint: what counts as one, when it is confirmed and answered, what the answer says and where the customer can go next. Sources and limits are in [[Customer-Complaint-Evidence]]. Public cases are in [[Customer-Complaint-Cases]]. Advertising, credit and insurance are outside the lab.
 
-**Which rule comes first.** These rules set the periods and the content of an answer. They never decide what happens to the money. EXC-07 to EXC-11 decide about a payment that was not ordered, and **Answer at MA** in [[Payment-Exceptions]] stays the rule for such a report at MA. SUS-09 keeps back a reason that must stay secret. INF-09 says how any message reaches the customer.
+**Which rule comes first.** These rules set the periods and the content of an answer. They never decide what happens to the money. EXC-07 to EXC-12 decide about a payment that was not ordered, and **Answer at MA** in [[Payment-Exceptions]] stays the rule for such a report at MA. SUS-09 keeps back a reason that must stay secret. INF-09 says how any message reaches the customer.
 
 What the law asks is marked in **Time** and **Where to go next**. Every other point without a source in the evidence note is a local choice.
 

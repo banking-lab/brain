@@ -212,14 +212,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-01 | [[Payment-Exception-Basics]] | policy | S470 S179 S326 | MSG-07 MSG-09 | [[Exception-Basics-Cases]] |
 | EXC-02 | [[Payment-Exceptions]] | policy | S160 S179 S378 S471 S472 S470 | EXC-01 MAD-06 MAD-09 MAD-15 SCT-12 | [[Exception-Cases]] |
 | EXC-03 | [[Payment-Exceptions]] | policy | S160 S179 S378 | EXC-02 MSG-07 MAD-09 | [[Exception-Cases]] |
-| EXC-04 | [[Payment-Exception-Basics]] | external | S092 S160 | OPS-09 | [[Exception-Basics-Cases]] |
-| EXC-05 | [[Payment-Exception-Basics]] | external | S092 S160 | EXC-04 | [[Exception-Basics-Cases]] |
+| EXC-04 | [[Payment-Exception-Basics]] | external | S092 S160 S177 | OPS-09 | [[Exception-Basics-Cases]] |
+| EXC-05 | [[Payment-Exception-Basics]] | external | S092 S160 S177 | EXC-04 | [[Exception-Basics-Cases]] |
 | EXC-06 | [[Payment-Exceptions]] | policy | S092 S160 | EXC-04 EXC-05 INS-08 INS-10 MSG-06 MSG-07 PRF-01 SCT-19 ACC-11 ACC-18 | [[Exception-Cases]] |
 | EXC-07 | [[Payment-Exception-Basics]] | external | S077 S190 S191 S335 S371 | OPS-09 | [[Exception-Basics-Cases]] |
 | EXC-08 | [[Payment-Exception-Basics]] | external | S077 S190 S191 S335 S371 S508 | OPS-09 | [[Exception-Basics-Cases]] |
 | EXC-09 | [[Payment-Exceptions]] | policy | S077 S190 S335 S371 S372 S378 | EXC-07 ACC-17 ACC-11 ACC-20 ACC-21 CFG-06 | [[Exception-Cases]] |
 | EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 S372 S378 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 | [[Exception-Cases]] |
 | EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S442 S472 S473 S487 S491 S492 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
+| EXC-12 | [[Payment-Exceptions]] | policy | S250 S342 S371 S378 S384 S385 S442 S471 S472 S502 S535 S536 | EXC-07 EXC-09 EXC-10 ACC-11 ACC-18 SUS-03 SUS-05 | [[Exception-Cases]] |
 | SUS-01 | [[Stopped-Payments]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] |
 | SUS-02 | [[Stopped-Payments]] | policy | S051 S069 S252 S259 | SUS-01 SUS-08 ACC-03 ACC-08 ACC-10 ACC-12 INS-04 INS-12 INS-13 MAD-06 | [[Stopped-Payment-Cases]] |
 | SUS-03 | [[Stopped-Payments]] | external | S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |

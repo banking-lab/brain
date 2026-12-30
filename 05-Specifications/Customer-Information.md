@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says what a bank tells its customer about a payment and an account: in the contract, before an order, after it, on a refusal and in regular statements. Sources and limits are in [[Customer-Information-Evidence]]. Public cases are in [[Customer-Information-Cases]]. Opening an account, yearly tax documents and advertising are outside this note.
 
-**Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-06, INS-07 and INS-11 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-11 decide about a payment that was not ordered.
+**Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-06, INS-07 and INS-11 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-12 decide about a payment that was not ordered.
 
 **Provided and made available.** The bank *provides* information if it sends it or actively says where it is. It only *makes it available* if the customer has to look for it.
 
@@ -76,7 +76,7 @@ A changed item starts a new display and needs a new consent. The record keeps wh
 | Refused by another bank or by the service after sending, not instant | That the payment did not arrive, the reason under **Reasons from another bank**, and what happened to the hold or the debit | On the same business day as the bank learns it |
 | Money comes back and is credited to the payer | Reference of the original, amount, value date and the reason. If it is less than the payment, how much is missing | On the same business day as the credit |
 | Money comes back and is not credited | Reference of the original, that it came back, and that it covers an amount that the customer already has back or is still being checked | On the business day on which the bank learns it |
-| Refund or correction by the bank, also under WAP-02 and WAP-05, and a debit to which a wrong payee agreed | Reference of the original, amount, value date and why. Each notice goes only to the customer whose account it is | On the same business day as the credit or the debit |
+| Refund or correction by the bank, also under WAP-02, WAP-05 and EXC-12, and a debit to which a payee agreed under those rules | Reference of the original, amount, value date and why. Each notice goes only to the customer whose account it is | On the same business day as the credit or the debit |
 | Held, or without a result, longer than announced | Whether the order was sent, that its result is still open, and what the rule for that case allows the bank to say | On the business day on which the announced time ends |
 
 If the money is credited to a restricted account and cannot be used, the notice says so in the way that **To the payee** describes. If a return is credited only in part, one notice names both parts. If a hold stays for a reason that must stay secret, SUS-09 gives the text.
