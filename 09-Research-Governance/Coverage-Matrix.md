@@ -234,14 +234,26 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S442 S472 S473 S487 S491 S492 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
 | EXC-12 | [[Payment-Exceptions]] | policy | S250 S342 S371 S378 S384 S385 S442 S471 S472 S502 S535 S536 | EXC-07 EXC-09 EXC-10 ACC-26 ACC-18 SUS-03 SUS-05 CFG-05 SUS-11 | [[Exception-Cases]] |
 | EXC-13 | [[Payment-Exceptions]] | policy | - | EXC-10 EXC-12 ACC-25 ACC-17 DRM-06 LGN-08 WAP-05 UNF-04 UNF-06 CFG-05 WAP-02 | [[Exception-Cases]] |
-| SUS-01 | [[Stopped-Payments]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] |
+| CHK-01 | [[Payment-Checks]] | policy | S340 S584 | SUS-01 SUS-03 SCT-03 ENT-10 OPS-09 CHK-02 CHK-03 CHK-04 CHK-05 CHK-06 | [[Payment-Check-Cases]] |
+| CHK-02 | [[Payment-Checks]] | policy | - | CHK-08 | [[Payment-Check-Cases]] |
+| CHK-03 | [[Payment-Checks]] | policy | S051 S069 | SUS-01 ACC-01 ACC-25 CHK-08 | [[Payment-Check-Cases]] |
+| CHK-04 | [[Payment-Checks]] | policy | S340 S584 | CHK-08 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-05 | [[Payment-Checks]] | policy | S494 S335 | SUS-03 CHK-08 | [[Payment-Check-Cases]] |
+| CHK-06 | [[Payment-Checks]] | policy | S494 S498 S335 S495 | SUS-03 CHK-07 CHK-08 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-07 | [[Payment-Checks]] | policy | S494 S498 S335 | SCT-02 ACC-05 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-08 | [[Payment-Checks]] | policy | S077 | SCT-03 SCT-13 SCT-14 ACC-05 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-09 | [[Payment-Checks]] | policy | S077 S494 S335 S493 | SUS-08 SCT-13 OPS-09 | [[Payment-Check-Cases]] |
+| CHK-10 | [[Payment-Checks]] | policy | S340 S584 | SCT-05 SCT-06 SCT-12 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-11 | [[Payment-Checks]] | policy | S069 | SUS-01 SCT-05 ACC-27 CHK-09 | [[Payment-Check-Cases]] |
+| CHK-12 | [[Payment-Checks]] | policy | S494 S335 S495 | SUS-03 ACC-02 ACC-03 SCT-05 CHK-06 CHK-07 CHK-09 CHK-10 | [[Payment-Check-Cases]] |
+| SUS-01 | [[Payment-Checks]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] [[Payment-Check-Cases]] |
 | SUS-02 | [[Stopped-Payments]] | policy | S051 S069 S252 S259 | SUS-01 SUS-08 ACC-03 ACC-08 ACC-25 ACC-27 INS-04 INS-12 INS-13 MAD-06 MSG-02 | [[Stopped-Payment-Cases]] |
-| SUS-03 | [[Stopped-Payments]] | external | S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
+| SUS-03 | [[Payment-Checks]] | external | S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] [[Payment-Check-Cases]] |
 | SUS-04 | [[Stopped-Payments]] | policy | S493 S069 S077 S494 S495 S335 S253 | SUS-03 SUS-08 SUS-09 SUS-10 INS-01 INS-04 MAD-06 SCT-01 SCT-02 EXC-09 | [[Stopped-Payment-Cases]] |
 | SUS-05 | [[Stopped-Payments]] | policy | S493 S495 S335 S494 S160 | SUS-03 SUS-04 SUS-10 ACC-03 ACC-08 INS-04 INS-12 INS-13 EXC-04 EXC-05 EXC-06 MAD-06 | [[Stopped-Payment-Cases]] |
 | SUS-06 | [[Stopped-Payments]] | external | S077 S371 S069 S495 | - | [[Stopped-Payment-Cases]] |
 | SUS-07 | [[Stopped-Payments]] | policy | S077 S069 S495 S342 | SUS-04 SUS-06 SUS-08 CFG-06 VOP-01 VOP-02 VOP-03 VOP-04 SCT-01 SCT-02 EXC-07 EXC-09 EXC-10 EXC-11 | [[Stopped-Payment-Cases]] |
-| SUS-08 | [[Stopped-Payments]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
+| SUS-08 | [[Payment-Checks]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] [[Payment-Check-Cases]] |
 | SUS-09 | [[Stopped-Payments]] | policy | S077 S493 S494 S335 S253 S491 | SUS-08 OPS-09 CPL-04 CPL-05 | [[Stopped-Payment-Cases]] |
 | SUS-10 | [[Stopped-Payments]] | policy | S494 S495 S498 S335 S253 S497 | SUS-03 ACC-08 ACC-26 ACC-19 SCT-06 SCT-12 | [[Stopped-Payment-Cases]] |
 | SUS-11 | [[Stopped-Payments]] | policy | S349 S332 S340 S335 S252 S257 | SUS-02 SUS-08 SUS-09 ACC-08 ACC-25 ACC-27 MAD-06 INF-10 CPL-01 | [[Stopped-Payment-Cases]] |
