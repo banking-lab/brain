@@ -213,3 +213,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-09 | [[Payment-Exceptions]] | policy | S077 S190 S335 S371 | EXC-07 ACC-17 ACC-11 ACC-20 ACC-21 CFG-06 | [[Exception-Cases]] |
 | EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 | [[Exception-Cases]] |
 | EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S472 S473 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
+| OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | - | [[Account-Opening-Cases]] |
+| OPN-02 | [[Account-Opening]] | mixed | S493 S335 S258 S253 S250 | OPN-01 | [[Account-Opening-Cases]] |
+| OPN-03 | [[Account-Opening]] | mixed | S371 S494 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
+| OPN-04 | [[Account-Opening]] | mixed | S371 S493 S494 S495 S335 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
+| OPN-05 | [[Account-Opening]] | mixed | S371 S493 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
+| OPN-06 | [[Account-Opening]] | mixed | S371 S494 S335 | OPN-01 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
+| OPN-07 | [[Account-Opening]] | mixed | S335 S371 S258 | OPN-02 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
+| OPN-08 | [[Account-Opening]] | mixed | S371 S493 S335 S258 | OPN-02 OPN-04 | [[Account-Opening-Cases]] |
+| OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-19 SCT-12 | [[Account-Opening-Cases]] |
+| OPN-10 | [[Account-Opening]] | mixed | S497 S499 | OPN-08 | [[Account-Opening-Cases]] |
