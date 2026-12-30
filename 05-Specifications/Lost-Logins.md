@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-This note says what a bank does when a customer's login is lost, stolen, known to somebody else or used by somebody else: the report, the block, the orders that were already given, a new login and the change of a limit or of contact data. Sources and limits are in [[Lost-Login-Evidence]]. Public cases are in [[Lost-Login-Cases]]. Cards, payment initiation services and crimes against the bank's own systems are outside the lab.
+This note says what a bank does when a customer's login is lost, stolen, known to somebody else or used by somebody else: the report, the block, the orders that were already given, a new login and the change of a limit or of contact data. Sources and limits are in [[Lost-Login-Evidence]]. Public cases are in [[Lost-Login-Cases]]. How a person gets a login for the first time is in [[First-Logins]]. Cards, payment initiation services and crimes against the bank's own systems are outside the lab.
 
 **Words.** A *login* is everything that one person uses to reach the bank and to give an order: name, password, code, device, application or fingerprint. Its *owner* is that person, who can be a holder, an agent or a director. The law calls it a payment instrument. A *safe way* to reach the owner is one that the bank already knew before the trouble started and that does not use the login concerned. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
 
@@ -87,7 +87,7 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 3. *Delivery.* Two parts of a login never go through the same channel. Each has to be activated by the owner before its first use. Until then the bank bears the risk of sending.
 4. *Contact data.* A telephone number, address or device that was changed in the risky time, or less than seven days ago, is not used for the check or for delivery. Seven days is a proposed value.
 5. *When.* The owner can ask for a new login, or for the end of a block, at any hour of any day by at least one way that does not need the login. The law asks for this at BE and FR for the end of a block. Access is given as soon as the check has succeeded, and never later because a refund or a complaint is still open.
-6. *Login of an agent.* If the holder asked for the block, a new login also needs the holder's agreement and a mandate that is still in force. If a joint holder reported the login of the other, the owner alone decides.
+6. *Login of an agent.* If the holder asked for the block, a new login also needs the holder's agreement and a mandate that is still in force. This concerns only the role for that holder, see **Several roles** in [[First-Logins]]. If a joint holder reported the login of the other, the owner alone decides.
 7. *Owner who died or lost control.* No new login. The rules of [[Account-Holder-Events]] decide who gets access.
 8. *Price.* The report, the block and the new login cost nothing in the lab. The law at BE and FR would allow the direct cost of a replacement.
 
