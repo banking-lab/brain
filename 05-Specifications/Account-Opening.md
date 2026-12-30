@@ -79,7 +79,7 @@ The following facts are never a reason to refuse. They are debt settlement or a 
 | FR | The last document needed arrives | Business day 6 |
 | FR, no answer to a person with the right | The request is handed over at the counter or its receipt is confirmed | Calendar day 15. This limit does not start a decision under OPN-04. If no decision was given by its end, send the certificate of refusal with the reason, for example the missing document, on the next open business day and point to the Banque de France. The request stays open at FR, so a later complete file can still lead to an account |
 | FR, named by the Banque de France | The decision of the Banque de France arrives, then the last document | List of documents by business day 3, then account by business day 3 after the last document |
-| BE, told by the complaints body, and MA, named by Bank Al-Maghrib | The decision arrives, then the last document | No legal limit was found. The suggestion follows the French row, with the list of documents by business day 3 and the account by business day 3 after the last document. The bank asks for nothing that it already has |
+| BE, told by the complaints body, and MA, named by Bank Al-Maghrib | The decision arrives, then the last document | No legal limit was found. The suggestion follows the French row, with the list of documents by business day 3 and the account by business day 3 after the last document. If nothing is missing, the days start with the decision. The bank asks for nothing that it already has. If this bank had ended the account, END-05 in [[Ending-Accounts]] comes first |
 | MA, and an ordinary account at BE | The last document needed arrives | No legal limit was found. The owner sets one. The suggestion is business day 10, as at BE |
 
 If the period at BE ends while the person is not checked, point 2 applies and a new request is possible at any time. A request that waits for documents without a running limit, or for the person to accept the agreement, lapses after a period that the owner sets. It counts from the last list of missing documents, or from the offer of the agreement. A French certificate does not restart it. Documents or acceptance on the last day still count. At MA compliance decides before a lapse whether the missing data must be reported. The suggestion is six months. A lapse is not a refusal, and the person is told.
@@ -110,7 +110,7 @@ A basic account at BE may cost the customer at most €12 a year. MA may charge 
 
 A suspicion or a possible listed name that comes up after the opening follows [[Stopped-Payments]].
 
-If the bank later doubts who the holder is, OPN-11 applies. MA also uses the notice of ACC-19 for an account without any credit after six months. Its directive of 2010 allows closing without notice, but the later Article 503 of the Commercial Code requires it.
+If the bank later doubts who the holder is, OPN-11 applies. MA also uses the notice of ACC-19 for an account without any credit after six months, if reason 6 in [[Ending-Accounts]] is met. Its directive of 2010 allows closing without notice, but the later Article 503 of the Commercial Code requires it.
 
 ## Doubt about the holder
 
@@ -132,7 +132,7 @@ The Moroccan ban on money out before the visit also covers the payout on closing
 2. The account can close without the visit. Its balance is then an obligation to the former holder under ACC-11. The former holder can complete the visit at any branch later. The same steps confirm identity, and the bank then pays under ACC-11.
 3. If the person cannot come, compliance decides within ten business days after they say so whether identity can be confirmed in a way that the letter of 2020 treats as physical presence. Without that the money stays owed, and compliance reviews the case once a year. FHM-05 in [[Former-Holder-Money]] says whether such money ever goes to a public fund.
 4. A payment that a law requires, for example to a creditor, does not wait for the visit.
-5. If the holder dies or loses control before the visit, no visit of that holder is asked for. Whoever ACC-18 names as entitled is identified in person at a branch and proves the right. If the documents leave a doubt about who the holder was, compliance decides within ten business days whether they prove it. The model agreement does not speak of this case, so this is a reading that counsel checks.
+5. If the holder dies or loses control before the visit, no visit of that holder is asked for. Whoever ACC-18 names as entitled is identified in person at a branch and proves the right. If the documents leave a doubt about who the holder was, compliance decides within ten business days whether they prove it. The model agreement does not speak of this case, so this is a reading that counsel checks. The same identification replaces the visit in **First state** if the account stays open for a holder who lost control.
 
 If the bank ends the account itself, the same condition applies to the payout.
 

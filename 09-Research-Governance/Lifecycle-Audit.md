@@ -408,7 +408,7 @@ One reader followed 24 new made-up lives through information, complaints, branch
 | F6 | Branch | Somebody who cannot sign or read could order nothing | [[Branch-Orders]] BRO-03 |
 | F7 | Periods | No rule named the day on which a text counts as delivered | [[Customer-Information]] INF-09 |
 | F8 | Opening | A bank told by another body to open had no last day at BE and MA | [[Account-Opening]] OPN-07 |
-| F9 | Complaint | The bank could not send a customer good news while Ombudsfin had the case | [[Customer-Complaints]] CPL-05 |
+| F9 | Complaint | The bank could not send a customer good news while Ombudsfin had the case | [[Customer-Complaints]] CPL-07 |
 | F10 | Complaint | A decision against an ending led to no step at FR, MA and for an ordinary account at BE | [[Ending-Accounts]] END-05 |
 | F11 | Joint account | One holder rejected a change and the other agreed | [[Customer-Information]] INF-02 |
 | F12 | Ending | Two notes disagreed on silence about new terms | [[Ending-Accounts]] END-02 |

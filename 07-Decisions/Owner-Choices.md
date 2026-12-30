@@ -95,10 +95,10 @@ No law that was read sets these values, except where the row says so. Some follo
 | Logins | One hour of block after five wrong attempts, two business days for the check of a block, seven days for changed contact data. The five attempts are the most that the law allows at BE and FR. See [[Lost-Logins]] |
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |
 | Opening | Ten business days to decide at MA and for an ordinary account at BE. For a basic account at BE that is law. Six months for an unfinished request, twice ten business days to prove an identity, see [[Account-Opening]] |
-| Ending | Ten business days for a confirmation or an answer, and ten more than the notice needs for the delivery, see [[Ending-Accounts]] |
+| Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
-| Information and branch | Statement by the fifth business day, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
+| Information and branch | Statement by the fifth business day, five business days until a letter counts as delivered, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
 | Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so. After a death the heirs get the full period again, see [[Counting-Periods]] |
 
 ## Not in this list

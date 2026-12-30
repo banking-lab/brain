@@ -247,7 +247,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-06 | [[Wrong-Account-Payments]] | policy | S077 S502 S504 | WAP-03 SCT-01 SCT-02 SCT-16 EXC-05 EXC-06 SUS-05 SUS-03 | [[Wrong-Account-Cases]] |
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 CPL-04 CPL-05 UNF-07 | [[Wrong-Account-Cases]] |
 | WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-14 UNF-06 | [[Wrong-Account-Cases]] |
-| OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | - | [[Account-Opening-Cases]] |
+| OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | ACC-15 ACC-18 | [[Account-Opening-Cases]] |
 | OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-04 | [[Account-Opening]] | mixed | S371 S520 S521 S522 S335 S253 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
@@ -257,8 +257,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OPN-08 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-02 OPN-04 CFG-05 | [[Account-Opening-Cases]] |
 | OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-08 ACC-12 ACC-13 ACC-19 SCT-12 MAD-04 MAD-05 SUS-02 SUS-05 | [[Account-Opening-Cases]] |
 | OPN-10 | [[Account-Opening]] | mixed | S524 S526 | OPN-08 | [[Account-Opening-Cases]] |
-| OPN-11 | [[Account-Opening]] | mixed | S520 S335 S258 S253 | OPN-02 ACC-08 ACC-09 ACC-11 ACC-19 | [[Account-Opening-Cases]] |
-| OPN-12 | [[Account-Opening]] | mixed | S258 | OPN-09 ACC-11 ACC-13 | [[Account-Opening-Cases]] |
+| OPN-11 | [[Account-Opening]] | mixed | S520 S335 S258 S253 | OPN-02 ACC-08 ACC-09 ACC-11 ACC-19 INF-09 | [[Account-Opening-Cases]] |
+| OPN-12 | [[Account-Opening]] | mixed | S258 | OPN-09 ACC-11 ACC-13 ACC-18 | [[Account-Opening-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
@@ -276,7 +276,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-19 OPN-09 OPN-11 DRM-01 ACC-20 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-19 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
 | END-04 | [[Ending-Accounts]] | mixed | S371 S335 S442 S524 S526 | END-01 END-02 END-03 SUS-09 INF-09 MND-08 ACC-15 ACC-17 ACC-18 ACC-22 SUS-11 | [[Ending-Account-Cases]] |
-| END-05 | [[Ending-Accounts]] | mixed | S371 | END-03 ACC-11 CPL-02 CPL-07 OPN-07 OPN-08 INF-10 | [[Ending-Account-Cases]] |
+| END-05 | [[Ending-Accounts]] | mixed | S371 | END-03 ACC-11 CPL-02 CPL-07 OPN-07 OPN-08 INF-10 OPN-04 | [[Ending-Account-Cases]] |
 | BRO-01 | [[Branch-Orders]] | policy | S077 S250 S258 | CFG-05 OPN-11 LGN-02 MND-02 MND-04 MND-07 | [[Branch-Order-Cases]] |
 | BRO-02 | [[Branch-Orders]] | mixed | S051 S069 | BRO-01 VOP-01 VOP-02 VOP-03 VOP-04 ENT-03 ENT-05 ENT-07 INF-03 WAP-07 LGN-07 FX-01 MAD-01 MAD-02 MND-01 MND-02 | [[Branch-Order-Cases]] |
 | BRO-03 | [[Branch-Orders]] | mixed | S077 S335 S371 S250 S580 | BRO-02 ENT-10 | [[Branch-Order-Cases]] |
@@ -287,7 +287,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PER-03 | [[Counting-Periods]] | policy | - | PER-01 LGN-01 UNF-06 MND-03 SUS-11 INF-09 | [[Counting-Period-Cases]] |
 | PER-04 | [[Counting-Periods]] | policy | S491 | PER-01 EXC-13 CPL-04 | [[Counting-Period-Cases]] |
 | INF-01 | [[Customer-Information]] | external | S077 S371 S335 S442 | - | [[Customer-Information-Cases]] |
-| INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-19 | [[Customer-Information-Cases]] |
+| INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-19 END-02 END-03 | [[Customer-Information-Cases]] |
 | INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 UNF-01 WAP-07 MSG-02 | [[Customer-Information-Cases]] |
 | INF-04 | [[Customer-Information]] | policy | S077 S371 S335 S442 S510 | INS-06 INS-07 INS-11 SCT-02 SCT-07 SCT-11 SCT-12 SCT-18 ACC-11 EXC-07 EXC-09 INF-09 VOP-01 VOP-02 VOP-03 VOP-04 WAP-02 WAP-05 WAP-06 | [[Customer-Information-Cases]] |
 | INF-05 | [[Customer-Information]] | policy | S077 S371 S335 S442 | ACC-12 INF-09 | [[Customer-Information-Cases]] |
