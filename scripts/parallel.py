@@ -9,6 +9,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 
 import research
+from review import example_notes
 
 GOV = "09-Research-Governance"
 CHALLENGES = GOV + "/Independent-Challenges.md"
@@ -143,8 +144,8 @@ def inputs(audit, gap):
         named[kind, rid] = [audit.matrix[rid], audit.drafts[rid][1]]
         note = audit.defs[rid]
         named["defining note", note] = audit.notes[note]
-        if audit.matrix[rid][-1] != "-":
-            named["example note", audit.matrix[rid][-1][2:-2]] = audit.notes[audit.matrix[rid][-1][2:-2]]
+        for note in example_notes(audit.matrix[rid][-1]):
+            named["example note", note] = audit.notes[note]
         for source in audit.evidence[rid]:
             named["source", source] = audit.sources[source]
             url = research.URL.search(audit.sources[source][0])[1].split("#")[0]

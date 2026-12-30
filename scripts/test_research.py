@@ -1087,6 +1087,28 @@ class HarnessTests(unittest.TestCase):
                 self.gov("Coverage-Matrix", bad)
                 self.assertTrue(self.audit().errors)
 
+    def test_cases_can_stand_in_several_notes(self):
+        """An approval can freeze a case note, so a rule outside it needs a second note for new cases."""
+        extra = self.cases.splitlines()
+        self.write("05-Specifications/More.md", "\n".join([*extra[:2], "| proof | ZZ-02 | Lost log | Report it | Guess | No log |"]))
+        self.assertIn("More:3 ZZ-02 case outside indexed example", self.audit().errors)
+        both = self.matrix.replace("ZZ-01 | [[Cases]]", "ZZ-01 | [[Cases]] [[More]]")
+        self.gov("Coverage-Matrix", both)
+        audit = self.audit()
+        self.assertFalse(audit.errors)
+        self.assertFalse({"outcome", "proof"} & audit.missing.get("ZZ-02", set()))
+        self.assertEqual([p for p, why, _ in audit.inputs("ZZ-02") if why == "examples for ZZ-02"], ["Cases.md", "More.md"])
+        # A change to either note must move the revision of its rule and of no other.
+        before = audit.revision("ZZ-01"), audit.revision("ZZ-02")
+        self.write("05-Specifications/More.md", "\n".join([*extra[:2], "| proof | ZZ-02 | Lost log | Repair it | Guess | No log |"]))
+        after = self.audit()
+        self.assertEqual(after.revision("ZZ-01"), before[0])
+        self.assertNotEqual(after.revision("ZZ-02"), before[1])
+        for bad in ("[[Cases]] [[Missing]]", "[[Cases]] [[Cases]]", "[[Cases]], [[More]]", "[[Cases]] -", "[[Cases]] [[Study]]"):
+            with self.subTest(bad=bad):
+                self.gov("Coverage-Matrix", self.matrix.replace("ZZ-01 | [[Cases]]", "ZZ-01 | " + bad))
+                self.assertIn("ZZ-02 invalid example reference " + bad, self.audit().errors)
+
     def test_citation_and_dates(self):
         self.assertFalse(self.audit(30).source_issues)
         self.assertIn("S001", self.audit(31).source_issues)
