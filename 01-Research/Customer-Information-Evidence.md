@@ -30,7 +30,7 @@ The rules of S077, Title III, are nearly the same in both countries. They cover 
 | Regular information | Article 57(2). The payer may ask for it at least once a month, free of charge | VII.27 §2. The King may order more. No such decree was found | L. 314‑14 II. The bank may not refuse a free copy on paper once a month |
 | Yearly charges | Not in S077 | VII.4/2. For consumers, by the end of February, under the title “relevé de frais”, with a link to the comparison website. Free on paper if the consumer asks | L. 314‑7 III. For natural persons and associations, during January |
 | Cost of the information | Article 40. Free. A charge only for more than the law asks | VII.7 | L. 314‑7 I and II |
-| Proof | Article 41. The bank must prove that it informed | VII.8 | No article found in the monetary code. The civil code was not read for this |
+| Proof | Article 41. The bank must prove that it informed | VII.8 | L. 317‑2, for the information of chapters II and IV, on accounts and on payment services |
 
 A customer who is no consumer can agree to other rules on this information (S077 Article 38, S371 VII.5, S335 L. 314‑5). French law excepts the yearly charges. The notice of a refusal does not belong to this group (S077 Article 61, S371 VII.29).
 
@@ -40,7 +40,7 @@ A customer who is no consumer can agree to other rules on this information (S077
 
 **Silence as consent.** S511 says that the directive does not limit which changes can be agreed by silence. For a consumer the clause can still be unfair.
 
-**If information is missing.** The period of 13 months for reporting a payment does not apply if the bank did not provide or make available the information about this payment (S077 Article 71(1), S335 L. 133‑24). The Belgian text of VII.41 names VII.4 to VII.26. The information after a debit or credit stands in VII.27 and VII.28. The directive names its whole Title III, so the narrow Belgian wording may be an error. The Dutch version of VII.41 differs further, see [[Belgian-Update-Check]]. The directive and L. 133‑24 also refer to information given as their other articles require. Articles 57 and 58 and L. 314‑14 ask the bank to provide it, unless regular information was agreed. Information that was only made available may therefore not be enough for the period to run.
+**If information is missing.** The period of 13 months for reporting a payment does not apply if the bank did not provide or make available the information about this payment (S077 Article 71(1), S335 L. 133‑24). The Belgian period runs from the debit or the credit (S371 VII.41). The Belgian text of VII.41 names VII.4 to VII.26. The information after a debit or credit stands in VII.27 and VII.28. The directive names its whole Title III, so the narrow Belgian wording may be an error. The Dutch version of VII.41 differs further, see [[Belgian-Update-Check]]. The directive and L. 133‑24 also refer to information given as their other articles require. Articles 57 and 58 and L. 314‑14 ask the bank to provide it, unless regular information was agreed. Information that was only made available may therefore not be enough for the period to run.
 
 A payer owes a charge for using a payment instrument only if its full amount was known before the order (S077 Article 60(3), S371 VII.11, S335 L. 112‑13).
 
@@ -71,7 +71,6 @@ S199 Articles 13, 16, 20 and 25 will ask for more. The payer will see the commer
 ## Not established
 
 - What the French ministerial orders on account contracts and on the information after a payment say in detail. The official site refused access. The rules take the items from S077.
-- Which French article makes the bank prove that it informed the customer. S077 Article 41 requires such a rule of every member state. The rules apply it.
 - Whether a Belgian customer keeps the right to report after 13 months when only the information after the debit was missing. The rules follow the directive.
 - Whether the 13 months end the right to report if the information was only made available although the bank had to provide it. The rules send this to REVIEW too.
 - Whether information that is given late starts a new period of 13 months. The rules send this to REVIEW.
