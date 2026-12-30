@@ -80,8 +80,8 @@ def read_log(root, tree):
 def unclear(log):
     """Find lines that look like a review or approval but do not count as one, with the kind that their first words name."""
     result = {}
-    # A rule typed in lower case counts only if the log records rules of that kind, unlike "dec-29" or "pull request-77".
-    kinds_of_rule = {name for match in RECORDED.finditer(log) for name in re.findall(r"\b([A-Z]{2,8})-\d", match[0])}
+    # A rule typed in lower case counts only if the log names rules of that kind, unlike "dec-29" or "pull request-77".
+    kinds_of_rule = set(re.findall(r"\b([A-Z]{2,8})-\d", log))
     for line in log.splitlines():
         words = " ".join(re.findall(r"\w+", line)).casefold()
         if RECORDED.fullmatch(line) or words.startswith("withdrawn"):
@@ -141,13 +141,19 @@ def moved_rows(root, base, tree):
     return found
 
 
-# Text without an ID that approved notes tell their readers to use, by note and the start of a line in it.
-# A heading stands for its section, any other line for its paragraph or table.
-# "# " stands for the whole note, for notes that readers must apply without being told which part.
-SHARED = {"Business-Specifications": ("## Common behavior for every rule",), "Foreign-Exchange": ("| Direction |",),
-          "Ledger-Trials": ("| Direction |", "The rate is"), **dict.fromkeys((
-              "Correspondent-Operations", "Instant-Transfers", "Moroccan-Exchange-Controls", "Ordinary-Transfers",
-              "Payment-Recovery"), ("# ",))}
+# Text without an ID that a recorded note tells its readers to use: by that note, by the note with the text, then the start of a line.
+# A heading stands for its section, any other line for its paragraph or table, and "# " for the whole note if no part is named.
+COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
+READS = {
+    "Bank-Configuration": {**COMMON, "Ordinary-Transfers": ("Research draft", "Use a unique posting role")},
+    "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
+    "Delayed-Confirmation": {**COMMON, "Instant-Transfers": ("# ",), "Payment-Recovery": ("# ",)},
+    "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
+    "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
+    "Operational-Evidence": {"Ordinary-Transfers": ("Research draft",)},
+    "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": ("Research draft",)},
+    "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
+}
 
 
 def passage(text, start):
@@ -190,6 +196,8 @@ def outside(root, base, tree, now, rules, logs):
     changed = [p for p in changed if git(root, "diff", "--no-renames", "--no-ext-diff", "-b", "--ignore-blank-lines", base, tree, "--", p)]
     rows = moved_rows(root, base, tree) if {Path(p).stem for p in changed} & MEANING.keys() else {}
     titles = decisions(*logs) if LOG in changed else []
+    # Rule sets that share their notes would repeat the same notice, so it names all of them once.
+    full, low = {}, {}
     for rule in rules:
         scope = research.closure([rule], now.dependencies)
         own = {now.defs[r] for r in scope} | {note for r in scope for note in example_notes(now.matrix[r][-1])}
@@ -209,7 +217,9 @@ def outside(root, base, tree, now, rules, logs):
             defined = {m[1] for m in ROW.finditer(exact)} & ids
             nearby = named_ids(near) & ids - defined
             old, new = (show(root, r, path) for r in (base, tree))
-            shared = [f"under '{start.strip('#| ')}'" if start != "# " else "anywhere in it" for start in SHARED.get(Path(path).stem, ()) if passage(old, start) != passage(new, start)]
+            starts = dict.fromkeys(start for note in readers for start in READS.get(note, {}).get(Path(path).stem, ()))
+            shared = ["anywhere in it"] if "# " in starts else [
+                f"under '{start.strip('#| ')}'" for start in starts if passage(old, start) != passage(new, start)]
             words = [w for w in (shared and "changes shared text " + ", ".join(shared),
                                  defined and "changes " + ", ".join(sorted(defined)),
                                  nearby and "mentions " + ", ".join(sorted(nearby))) if w]
@@ -223,13 +233,17 @@ def outside(root, base, tree, now, rules, logs):
         readers = sorted(note for note in own if Path(LOG).stem in links[note])
         if titles and readers:
             found.append(f"{Path(LOG).name} ({'; '.join(titles)}), from {', '.join(readers)}")
-        if found:
-            yield (f"The notes of {rule} send readers to text that its review or approval does not cover, and this change "
-                   f"edits it: {'; '.join(found)}. This alone does not undo the recorded lines. Check that the rules of {rule} still "
-                   "hold with the new text, and tell the owner if they do not.")
-        if plain:
-            yield (f"Lower priority: this change edits notes that the notes of {rule} link to, but the edited text names no rule, source "
-                   f"or gap that they use by its ID: {'; '.join(plain)}. A rule without an ID may still have changed.")
+        for texts, notices in ((found, full), (plain, low)):
+            if texts:
+                notices.setdefault("; ".join(texts), []).append(rule)
+    for text, same in full.items():
+        rule = ", ".join(same)
+        yield (f"The notes of {rule} send readers to text that its review or approval does not cover, and this change "
+               f"edits it: {text}. This alone does not undo the recorded lines. Check that the rules of {rule} still "
+               "hold with the new text, and tell the owner if they do not.")
+    for text, same in low.items():
+        yield (f"Lower priority: this change edits notes that the notes of {', '.join(same)} link to, but the edited text names no rule, source "
+               f"or gap that they use by its ID: {text}. A rule without an ID may still have changed.")
 
 
 def warnings(root, base, tree):
