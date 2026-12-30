@@ -51,8 +51,8 @@ def check(root, base, staged):
         try:
             audit = approvals.load(root, commit, strict=False)
             missing -= {r for r in open_here if computed(audit, *r[:2]) == r[2]}
-            # With an error, such as a file that only a later check asks for, an equal revision counts and another one says nothing.
-            if audit.errors and missing & open_here:
+            # The revision of a rule set also covers checks that do not run when a file is missing or wrong. Another one then says nothing.
+            if audit.errors and any(kind not in FIND for kind, _, _ in missing & open_here):
                 unread.append(f"{commit[:9]} ({audit.errors[0]})")
         except Exception as error:
             unread.append(f"{commit[:9]} ({type(error).__name__})")
@@ -60,8 +60,9 @@ def check(root, base, staged):
             return
     names = ", ".join(f"{kind} of {key} at {revision[:8]}" for kind, key, revision in sorted(missing))
     text = (f"No compared commit gives the revision of this new record: {names}. The text and its result may have arrived together. "
-            "Take the record out, commit the text, have that commit read and record what the answer says. If it was read before, a squash, "
-            "a rebase, a newer main or a change to scripts/ may have moved the revision. Then ask the reviewer to confirm the new commit.")
+            "Take the record out, commit the text, have that commit read and record what the answer says. If it was read before, that was "
+            "perhaps on another branch, or a squash, a rebase, a newer main or a change to scripts/ moved the revision. Then ask the "
+            "reviewer to confirm the commit on this branch.")
     if unread:
         approvals.show_warnings([f"{text} Inconclusive, because these commits were not compared: {', '.join(unread[:5])}."], "Review record")
     else:

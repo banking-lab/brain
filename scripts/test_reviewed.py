@@ -164,6 +164,12 @@ class ReviewedTests(TestCase):
         with redirect_stdout(StringIO()) as out:
             reviewed.check(self.root, "main", False)
         self.assertIn("missing skill research-domain", out.getvalue())
+        # A challenge does not rest on those checks, so an error elsewhere is no excuse for it.
+        self.commit((approvals.LOG, "# Decisions"))
+        self.change("Changed again")
+        self.record("challenge")
+        self.commit()
+        self.refused("challenge")
 
     def test_a_long_branch_is_inconclusive(self):
         self.change("Changed")
