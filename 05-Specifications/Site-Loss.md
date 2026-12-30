@@ -14,7 +14,7 @@ This note says how a bank goes on when the place where its store runs or its peo
 | SIT-04 | The bank is moving, or has moved | Tell others, take reports and keep every deadline from the first hour. Follow **What goes on meanwhile**. |
 | SIT-05 | The bank has not opened four hours after the loss | The last decision maker decides what follows. Follow **If it takes too long**. |
 | SIT-06 | People cannot work where they normally do | They work from the second place or another safe one with the same rights. Follow **Who works from where**. |
-| SIT-07 | Only the second place is lost | The bank stays open as long as the outside record can be written. Follow **Loss of the second place**. |
+| SIT-07 | Only the second place is lost, or the bank has moved and has no other place left | The bank stays open as long as the outside record can be written. Follow **Loss of the second place**. |
 | SIT-08 | The main place can be used again, or another one takes its role | Move back like in an upgrade, never by switching both on. Follow **Moving back**. |
 | SIT-09 | A bank wants to open for the first time, a year has passed since the last test, or something important has changed | Move to the second place as a test. Follow **Testing**. |
 
@@ -23,11 +23,10 @@ This note says how a bank goes on when the place where its store runs or its peo
 1. *Main place.* The store that acts for the bank.
 2. *Second place.* The outside record, a copy of the store that is at most 24 hours old, the software of the release in use and the means to run it. The outside record is locked apart from the copy, because whoever works on the store or a copy may not change it. The independent outage record of OPS-01 stands apart from both.
 3. *Signing keys.* A secret part never leaves the place where it was created, as KEY-01 says. The second place therefore creates its own *reserve key* for each link. Its public part is made known beforehand under **Making a key known** in [[Bank-Keys]], but without a start. Until a move it is announced, stays locked and signs nothing. A bank without a reserve key needs a new one after the loss, and that takes longer.
-4. *Distance.* No law that was read names a number of kilometres. The bank writes down why one event cannot reach both places. It looks at least at flooding, fire and explosions nearby, power, telephone and data lines, the roads that lead there, a closed area around one of the places, and people who work at both. Two places in one zone that can be flooded are not allowed.
-5. *On paper.* Both places and each reserve approver hold the plan and the list of people, telephone numbers and second paths of the other banks and services, because the plan is needed when nothing else works. The list is a secret paper and is renewed every three months.
-6. *People.* The two administrators, or the two reserve approvers, never both work at the same place on the same day without somebody of the other pair elsewhere. The last decision maker has a deputy who works somewhere else.
+4. *Distance.* No text that was read gives a number of kilometres for every bank. For banks that Belgium counts as systemically important its supervisor names 15 kilometres as an aim, and 100 against disasters of a whole region, and lets a bank depart from both with reasons (S751). The banks of the lab are not systemically important. That is a declared assumption. The bank writes down why one event cannot reach both places. It looks at least at flooding, fire and explosions nearby, power, telephone and data lines, the roads that lead there, a closed area around one of the places, and people who work at both. Two places in one zone that can be flooded are not allowed.
+5. *On paper.* Both places and each reserve approver hold the plan and the list of people, telephone numbers and second paths of the other banks and services, because the plan is needed when nothing else works. In the same way the contact of this bank that every other bank and service has recorded for the second path works without the main place. The list is a secret paper and is renewed every three months.
+6. *People.* The two administrators, or the two reserve approvers, never both work at the same place on the same day without somebody of the other pair elsewhere. The last decision maker has a deputy who works somewhere else. **One place acts** says what a deputy may not do.
 7. *Firms.* If a firm runs one of the places, the contract holds the same duties. The bank asks which other customers need the same place at the same time.
-
 8. *Signing in.* The identity provider, or a second one that is prepared under **Identity provider** in [[Bank-Installation]], can be reached without the main place. Otherwise nobody could sign in at the second place.
 
 A run may declare that a bank has one place only. The loss of that place then ends in [[Failed-Banks]], and the run says so.
@@ -36,26 +35,29 @@ A run may declare that a bank has one place only. The loss of that place then en
 
 1. The safety of people comes first. Nobody goes back for a machine or a paper.
 2. The first person of the bank who learns of it calls an administrator or a reserve approver from the list. The time at which this person learned of it is the *discovery*. The *hour of the loss* is the earliest time at which the loss is proven. It can be earlier, for example at night.
-3. Two people decide, each from the group of administrators and reserve approvers, and at least one of them is an administrator. If none can be reached, both reserve approvers decide, as in **Missing administrators** in [[Bank-Installation]]. They can decide by telephone after a call back to the numbers on the list. The decision, its time and its reason go into the outside record.
+3. Two people decide, each from the group of administrators and reserve approvers, and at least one of them is an administrator. If none can be reached, both reserve approvers decide, as in **Missing administrators** in [[Bank-Installation]]. They can decide by telephone after a call back to the numbers on the list. The decision, its time and its reason go into the outside record. It counts only when the last decision maker has released it, see **One place acts**.
 4. They decide to move if the main place is destroyed or closed by an authority, or if nobody can say within 30 minutes of the discovery, with a reason, that it will work again within two hours of it. If a promised return does not happen, they decide anew at once.
 5. The bank is closed from the hour of the loss, also if nobody has decided yet. **While a bank is closed** in [[Bank-Installation]] applies.
 
 A short failure of power or of a line that ends before the decision is no move. The bank goes on with its newest store.
 
-If the main place comes back after the decision, but before the second place has booked or sent anything, two people can call off the move. The newest store is better than a copy. If a key of the main place has already ended for a link, that link needs a new key first.
+If the main place comes back after the decision, but before the second place has booked or sent anything, two people can call off the move, and the last decision maker releases that too. The newest store is better than a copy. If a key of the main place has already ended for a link, that link needs a new key first.
 
 ## One place acts
 
 The worst result is not a closed bank but two that both send. A main place that seems dead can still run behind a cut line.
 
-1. *Shut the outside record.* From the decision on, the outside record takes nothing more from the main place. The store there can then tell nobody anything new, because an event must stand in the outside record first.
-2. *Stop the main place.* One of two proofs is recorded for every link. The first holds for all links: somebody has seen that the machines are destroyed or switched off. The record names this person, and a source outside the bank, such as the fire service, is better. The second holds for one link only. The owner tells the other side by the second path that the key of the main place ends now and that the reserve key starts, and the other side confirms both. From then on it isolates whatever the main place still sends. Silence is no proof.
-3. *A link without a proof* stays shut. The second place sends nothing over it and answers nothing there. The other links and the bank's own book do not wait for it. A side that nobody can reach could not take a payment either. If it can be reached and does not confirm, the last decision maker decides before the last window of whatever is due there what the bank does instead, and records it. The bank still owes the money on its day. If the loss came with a break-in, or strangers could reach the machines, KEY-05 applies to the keys as well.
-4. *Start.* The second place starts a new generation from its copy. This is a restore, so SYS-08 and **Restored copy** apply in full, and KEY-08 for the keys.
-5. *What is usually missing.* An event is in the outside record before anybody was told. So the record holds everything that a customer or a bank was told, and the lost interval can be explained from it, if it has no gap. An event that never reached it was told to nobody, unless the outside record had an outage then.
-6. *Links.* A link check under KEY-07 follows for each service and bank before the first message.
-7. *Open.* The bank opens as step 12 of **Restored copy** says, account by account if needed.
-8. *If the main place wakes up*, its keys have ended and the outside record refuses it. If the first proof was wrong and a key still counts somewhere, that key is ended at once as under step 2, and the case is an open one with an owner. Whoever sees it switches it off and calls an administrator. Nothing that it recorded after the hour of the loss counts by itself. It is compared like any other source.
+1. *One release.* A cut line can leave two people on each side who both think that the other place is lost. One pair wants to move, and the other wants a new outside record. Neither step counts before the last decision maker has released it and recorded that the other was not released. The bank follows the first release only. A deputy can release a move if the last decision maker cannot be reached, but only with the first proof of step 4. A deputy never releases a new outside record. If nobody can release anything, the bank stays closed, and **If it takes too long** applies.
+2. *A store without its outside record.* A bank with two places stops all work in its store as soon as the outside record cannot be written. It books nothing and tells nobody a result until the last decision maker has recorded that no move was released. Only then does its setting for a store failure in OPS-01 count. A short outage therefore costs a telephone call.
+3. *Shut the outside record.* From the release of a move the outside record takes nothing more from the main place.
+4. *Prove that the main place has stopped.* One of two proofs is recorded for every link. The first holds for all links and for the bank's own book: somebody has seen that the machines are destroyed or switched off. The record names this person, and a source outside the bank, such as the fire service, is better. The second holds for one link only: the other side has confirmed the change of key in step 5. Silence is no proof. Without the first proof the bank's own book can start as well, because step 2 has stopped the store of the main place.
+5. *Change the key on every link*, whichever proof there is, because the key of the main place never comes to the second one. Two people of the bank and two of the other side take part, and none of them proposed the reserve key. The other side calls back the contact that it has recorded, so a stranger who calls cannot end or start a key. Both name one instant in UTC at which the old key ends and the reserve key starts, and the end of the reserve key at most twelve months later. The overlap of KEY-04 does not apply here. From that instant the other side isolates whatever the main place still sends. What it had already accepted keeps its place.
+6. *A link without a changed key* stays shut. The second place sends nothing over it and answers nothing there. The other links and the bank's own book do not wait for it. If something is due there, the last decision maker decides before its last window what the bank does instead, and records it. The bank still owes the money on its day. If the loss came with a break-in, or strangers could reach the machines, KEY-05 applies to the keys as well.
+7. *Start.* The second place starts a new generation from its copy. This is a restore, so SYS-08 and **Restored copy** apply in full, and KEY-08 for the keys.
+8. *What is usually missing.* An event is in the outside record before anybody was told. So the record holds everything that a customer or a bank was told, and the lost interval can be explained from it, if it has no gap. An event that never reached it was told to nobody, unless the outside record had an outage then.
+9. *Links.* A link check under KEY-07 with the new key follows for each service and bank before the first other message.
+10. *Open.* The bank opens as step 12 of **Restored copy** says, account by account if needed.
+11. *If the main place wakes up*, its keys have ended and the outside record refuses it. Where a link has not changed its key yet, step 5 follows at once. If the first proof was wrong, that is an open case with an owner. Whoever sees it switches it off and calls an administrator. Nothing that it recorded after the hour of the loss counts by itself. It is compared like any other source.
 
 ## What goes on meanwhile
 
@@ -86,31 +88,32 @@ The worst result is not a closed bank but two that both send. A main place that 
 
 ## Loss of the second place
 
-1. The outside record can no longer be written there. The setting for a store failure in OPS-01 applies at once. A bank that stops for it is closed.
-2. The bank sets up the outside record at another safe place within four hours. It counts only after two people have compared the last number and the count with the store. A place that was prepared beforehand makes this a matter of minutes. After four hours **If it takes too long** applies.
-3. Two people set up a new second place within ten business days, with a full copy and an outside record that is proven complete. Until then only the outside record stands elsewhere. An alert stays open, and the management knows.
-4. If papers or copies stood there, DLK-01 asks whether a stranger could get them.
+1. The outside record can no longer be written there. Step 2 of **One place acts** applies at once, and after the word of the last decision maker the setting for a store failure in OPS-01. A bank that stops is closed.
+2. The bank sets up the outside record at another safe place within four hours. It counts only after two people have compared the last number and the count with the store, and after the release in step 1 of **One place acts**. A place that was prepared beforehand makes this a matter of minutes. After four hours **If it takes too long** applies.
+3. Two people set up a new second place within ten business days, with a full copy, an outside record that is proven complete and new reserve keys that are made known under KEY-02. Until then only the outside record stands elsewhere. An alert stays open, and the management knows.
+4. If papers or copies stood there, DLK-01 asks whether a stranger could get them. The reserve keys of the lost place are withdrawn on every link at once, by the second path, and never start.
 5. After a move the main place is gone, and the store and the outside record stand together. Points 2 and 3 therefore apply from the opening at the second place, unless the main place can be used again before that.
 
 ## Moving back
 
 1. A move back is planned. Two people propose and approve it under SYS-02, for a time without a window or a close, and never within 24 hours of the opening at the second place.
-2. The steps **Cut**, **One generation acts** and **After** of **Upgrade** in [[Bank-Installation]] apply, with the same release at both places. The new place starts from the store of the second one, never from what was left at the main place.
-3. Before the bank opens, the outside record and a fresh copy stand at the other place again. If the bank stays where it is, the second place becomes the main one and another second place is chosen under SIT-01.
+2. The steps **Cut**, **One generation acts** and **After** of **Upgrade** in [[Bank-Installation]] apply, with the same release at both places. The new place starts from the store of the second one, never from what was left at the main place. Its old keys have ended for good. The place to which the bank moves creates new keys beforehand, and the change of key goes as in step 5 of **One place acts**.
+3. Before the bank opens, the outside record, a fresh copy and reserve keys stand at the other place again. If the bank stays where it is, the second place becomes the main one and another second place is chosen under SIT-01.
 4. The old store of the main place is kept as evidence under OPS-05 and cannot be started.
 
 ## Testing
 
 1. Before the first opening, at least once a year, and after a change of a place, of the way copies are made or of the people on the list, the bank tests the move. Like the rehearsal of KEY-07 the test has its own installation, accounts, money, keys and invented customers. It starts at the main place, moves and works at the second one for one business day, with a payment in each direction, a report of a stolen login and a close. The real bank does not move, so there are never two places that act for it.
 2. The test measures the time from the declared loss to the opening, the age of the copy, the events that were missing and the people who could not be reached.
-3. A second test uses only the paper list, at a time that was not announced to the people on it.
+3. A second test, also once a year, uses only the paper list, at a time that was not announced to the people on it.
 4. The result goes to the management. If the four hours were missed, or something could not be explained, that is an open case with an owner, and the test is repeated within three months.
 5. A test never touches real reports or deadlines. If one of them suffers, the test ends at once.
 
 ## Not settled yet
 
-- The 30 minutes, 45 minutes, two hours, four hours, 24 hours, three months and ten business days are proposals. The law asks each bank to set its own.
+- The 30 minutes, 45 minutes, two hours, four hours, 24 hours, three months and ten business days are proposals. The law asks each bank to set its own. For the most important functions of a systemically important bank the Belgian supervisor names two hours as an aim (S751).
 - Whether the second store follows the first one all the time or starts from a copy is question 133 in [[Owner-Choices]]. The rules above hold for both. A store that follows makes the copy newer and the move faster, and it can also copy a mistake within seconds.
 - How long a bank may be out is question 132.
 - What a simulated service does when it loses its own place is not covered. No rule of the services names a second place.
+- If neither the last decision maker nor a proof for the deputy is there, the bank stays closed. A third person with the same power would shorten that and make two releases possible again.
 - What the bank owes a customer who had a loss because the bank was out was not researched.

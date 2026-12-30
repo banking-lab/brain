@@ -129,7 +129,7 @@ Question A has three smaller parts that are still open:
 | 115 | Does a payee who sends money back see the account number of the payer? | Yes, in the form that makes the payment | No. The payee waits for a request of the payer's bank | [[Outside-Requests]] |
 | 130 | May payments go on if no official source of a freeze list can be reached for a day? | Yes, with the last version. Those to or from another country go on after a person has looked in another place for a new measure | They stop. No new name is missed, and many customers wait | [[Freeze-Lists]] |
 | 131 | Does MA also compare names with the lists of the European Union? | No. No Moroccan text read makes them law, and BE and FR compare their side | Yes. A match is found before money leaves MA, and people are stopped whom no Moroccan law freezes | [[Freeze-Lists]] |
-| 132 | How long may a bank be out after the loss of its main place? | Four hours until it opens at the second place, on every day. The law asks each bank to set its own time | One business day. Cheaper with fewer people, and payments of a whole day wait | [[Site-Loss]] |
+| 132 | How long may a bank be out after the loss of its main place? | Four hours until it opens at the second place, on every day. The law asks each bank to set its own time. Belgium names two hours as an aim, for systemically important banks only | One business day. Cheaper with fewer people, and payments of a whole day wait | [[Site-Loss]] |
 | 133 | Does the second store follow the first one all the time? | No. It starts from a copy that is at most a day old, and the outside record fills the rest | Yes. The bank opens within minutes, and a mistake is copied within seconds | [[Site-Loss]] |
 
 ## Running the software
