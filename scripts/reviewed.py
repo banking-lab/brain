@@ -43,7 +43,7 @@ def check(root, base, staged):
         tips += merging.read_text().split() if merging.exists() else []
     seen = list(dict.fromkeys(tips + parallel.git(root, "rev-list", "--parents", *tips, "--not", base).split()))
     # A reviewer reads a recent commit. Without a limit a long branch could outlast the hosted check.
-    unread = [f"{len(seen) - LIMIT} older ones"] if len(seen) > LIMIT else []
+    unread, partly = [f"{len(seen) - LIMIT} older ones"] if len(seen) > LIMIT else [], []
     for commit in seen[:LIMIT]:
         open_here = missing - at(commit)
         if not open_here:
@@ -51,17 +51,22 @@ def check(root, base, staged):
         try:
             audit = approvals.load(root, commit, strict=False)
             missing -= {r for r in open_here if computed(audit, *r[:2]) == r[2]}
-            # With an error, such as a file that only a later check asks for, an equal revision counts and another one says nothing.
-            if audit.errors and missing & open_here:
-                unread.append(f"{commit[:9]} ({audit.errors[0]})")
+            # The revision of a rule set also covers checks that do not run when a file is missing or wrong. Another one then says nothing.
+            if audit.errors and any(kind not in FIND for kind, _, _ in missing & open_here):
+                partly.append(f"{commit[:9]} ({audit.errors[0]})")
         except Exception as error:
             unread.append(f"{commit[:9]} ({type(error).__name__})")
         if not missing:
             return
+    # A challenge that every commit refutes is refused first. The doubt about the other records shows once it is gone.
+    if partly and not unread and any(kind in FIND for kind, _, _ in missing):
+        missing, partly = {r for r in missing if r[0] in FIND}, []
+    unread += partly
     names = ", ".join(f"{kind} of {key} at {revision[:8]}" for kind, key, revision in sorted(missing))
-    text = (f"No commit on this branch gives the revision of this new record: {names}. The text and its result may have arrived together. "
-            "Take the record out, commit the text, have that commit read and record what the answer says. If it was read before, a squash, "
-            "a rebase, a newer main or a change to scripts/ may have moved the revision. Then ask the reviewer to confirm the new commit.")
+    text = (f"No compared commit gives the revision of this new record: {names}. The text and its result may have arrived together. "
+            "Take the record out, commit the text, have that commit read and record what the answer says. If it was read before, that was "
+            "perhaps on another branch, or a squash, a rebase, a newer main or a change to scripts/ moved the revision. Then ask the "
+            "reviewer to confirm the commit on this branch.")
     if unread:
         approvals.show_warnings([f"{text} Inconclusive, because these commits were not compared: {', '.join(unread[:5])}."], "Review record")
     else:
