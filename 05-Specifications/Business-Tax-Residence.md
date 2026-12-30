@@ -27,7 +27,7 @@ The laws of all three countries ask a bank to find out where a business that ope
 3. *Is it plausible?* The bank compares it with the papers of the opening. If the two do not fit, it asks for an explanation or a new statement before it decides. A seat in one country and a management in another need an explanation. A branch, a customer or a supplier abroad alone does not.
 4. *Resident nowhere.* A company can say that it is resident for tax in no country, for example because only its partners pay tax. This is a complete statement if it also gives the address of its main office. The bank then records the country of that office.
 5. *Who is not asked.* A signer or a representative who is no owner states nothing about their own residence. The same holds for a board member at MA whom the bank identifies only by its local choice.
-6. *An owner statement that nobody needs.* An active company may hand one in unasked. The bank uses it for nothing and tells the company that it was not needed. It is a paper that no rule asked for, so the owner can have it erased under PDA-06 in [[Personal-Data]].
+6. *An owner statement that nobody needs.* An active company may hand one in unasked. The bank does not use it to judge the tax residence and tells the company that it was not needed. If it shows another owner or contradicts the papers, BUS-03 or BUS-09 applies. No rule needs the paper for tax. So the owner can have it erased under PDA-06 in [[Personal-Data]], unless one of those two needs it.
 
 ## Active or passive
 

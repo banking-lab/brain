@@ -107,7 +107,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 
 ## Erasure
 
-1. *What goes on request.* Data for advertising, data that were used only with a consent that is now taken back, contact data and names of use that no rule needs, copies that were made without need, papers that no rule asked for, and wrong data that no proof needs. They go within ten business days at BE and FR and within ten days at MA.
+1. *What goes on request.* Data for advertising, data that were used only with a consent that is now taken back, contact data and names of use that no rule needs, copies that were made without need, papers that no rule needs, and wrong data that no proof needs. They go within ten business days at BE and FR and within ten days at MA.
 2. *What stays.* For each other kind of data the answer names the law or the claim that needs it and the period in **How long data stay**. A person with an open account learns that the contract needs them too. They can end the account under [[Ending-Accounts]], and the bank does not take the request as that.
 3. *After the end of the relationship.* Data that stay are taken out of daily use. The bank uses them only for a duty by law, a claim, money that it still owes, a request of the person and the proof of these. They are used for no advertising and for no new decision about an account.
 4. *The end of a period.* The bank erases within one month after the last day, without being asked. It also erases what the control file holds.
