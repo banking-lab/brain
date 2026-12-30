@@ -127,11 +127,11 @@ COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
 DEADLINE = ("Research draft", "Use a unique posting role")
 READS = {
     "Account-Change-Basics": {**COMMON, "Account-Holder-Events": ("## A sent order that settles", "**Orders without valid consent.**"),
-                              "Account-Lifecycle": ("**Returned payments.**",), "Stopped-Payments": ("## How a stop ends",)},
+                              "Account-Lifecycle": ("**Returned payments.**",), "Joint-Account-Events": ("## Objection",), "Stopped-Payments": ("## How a stop ends",)},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
-    "Customer-Accounts": {**COMMON, "Account-Lifecycle": ("**Restricted amount.**",), "Account-Mandates": ("## Recording a power",),
+    "Customer-Accounts": {**COMMON, "Account-Holder-Events": ("## A sent order that settles",), "Account-Lifecycle": ("**Restricted amount.**",), "Account-Mandates": ("## Recording a power",),
                           "Correspondent-Operations": ("| Direction |",), "Instant-Transfers": ("### Investigation and accounting",)},
     "Delayed-Confirmation": {**COMMON, **dict.fromkeys(("Instant-Transfers", "Payment-Recovery", "Payment-Rules"), ("# ",))},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},

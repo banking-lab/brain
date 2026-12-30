@@ -14,10 +14,10 @@ One agent followed 15 payments through the earlier text and found eight points a
 
 | Subject | Problem | Correction |
 |---|---|---|
-| Time of sending | Nobody said when a waiting order ends | It ends after 16:00 on the next open day, and the bank reviews what it owes |
+| Time of sending | Nobody said when the bank sends an accepted order | It sends at once when every check passes. An order that never passes them ends as before, after 16:00 on the open day after its receipt, and the bank reviews what it owes |
 | Change before sending | A death, a loss of the right or a block after the order was not tested | **Before sending** lists the checks, and ENT-10 tests recorded blocks first |
 | Crash | It was open whether a stored instruction is sent again | Only if it is proven that it never left the bank |
-| Missing result | No times for questions, and nobody had to decide | Times for questions and alerts, and a person decides |
+| Missing result | The part that needs no legal answer was mixed with the open questions. A return had no times for questions | The questions, alerts and the decision of a person stand in this set, also for a return. The open questions stand in [[Transfer-Recovery]] |
 | Return | No codes, no value date and no end of the questions about it | **Return** has all three |
 | Position at the service | A net change could be taken as proof | Only the entry for the item counts |
 | Overlooked block | No result for an order that was sent in spite of a recorded block or closing | ACC-25 opens an incident and says what follows |
@@ -25,7 +25,7 @@ One agent followed 15 payments through the earlier text and found eight points a
 
 ## Result
 
-All three passed the 28 rules. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
+The reader and the reviewer of the full difference passed the 28 rules, and the reviewer of sources passed what the text says about them. Three small wordings in ACC-25 and SCT-21 followed, which reviewers had suggested. The reader and the reviewer of the full difference read them again and passed the revisions below. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
 
 ```text
 SCT-21 ad349ff63e945e94d0c36e1f8717c94b4080fa60dfe8102cb43c1e36cea4d521
@@ -49,12 +49,14 @@ A reviewer compared what the old and the new state cover with the same script an
 ## What the owner should know
 
 - **Sent at once.** Every order is sent as soon as its checks pass, not in batches. The payer can then hardly withdraw it.
-- **Closed route.** The money stays held until 16:00 on the next open day. Then the order ends, the money is free again and the bank reviews what it owes.
+- **Closed route.** The money stays held until 16:00 on the open day after the day on which the order counts as received. Then the order ends, the money is free again and the bank reviews what it owes. An order from Friday at 17:00 counts as received on Monday and ends after 16:00 on Tuesday.
+- **Late orders.** An order from 16:00 on, or on a closed day, holds the money at once. It is sent only on the next open day at 09:00.
+- **Undecided withdrawal.** While nobody has decided on a request to withdraw, nothing is sent. If nobody decides in time, the order ends unpaid and the bank reviews what it owes.
 - **No result.** The bank asks at fixed times. If nothing is proven at the deadline, a person decides whether the payer gets the money back.
 - **Settled after a refund.** The payer keeps the money, and the bank carries the loss until it is cleared.
 - **Return.** The payer gets the money back with the value date of the original debit.
 - **What the payer sees last.** The bank of the payee has the money. The payer does not learn whether the payee was credited.
-- **Overlooked block.** If the bank sends a valid order in spite of its own block, the debit stays and the bank reviews what it owes.
+- **Overlooked block.** If the bank sends a valid order in spite of its own block and the payment has left or may have left, the debit stays and the bank reviews what it owes. If it is proven that nothing has left, a person decides. Without a decision in time the money goes back.
 - **Not enough to build.** The checks on crime signs and names, and the rules on deaths, legal restrictions and disputes, are still drafts. The set takes their result as given.
 
 **Sources and choices** in [[Ordinary-Transfers]] lists all local choices.
