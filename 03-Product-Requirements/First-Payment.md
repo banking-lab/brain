@@ -17,7 +17,7 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 | 5. The payer authorizes with strong authentication tied to amount and payee | One authorization for this one order | The part **Shared authority for direct orders** in [[Bank-Configuration]] | No |
 | 6. BE accepts | €200 booked, €150 available, one hold, a reference and the time of receipt | SCT-01, SCT-08, ACC-02, INF-04 | No |
 | 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | SUS-04, SUS-12, SCT-03, SCT-09, MSG-03, INF-04 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
-| 8. The service settles | €50 moves once from BE to FR, with one settlement number | CLR-01, CLR-02, CLR-04, CLR-07 | No |
+| 8. The service settles | €50 moves once from BE to FR, with one settlement number | CLR-01, CLR-02, CLR-04, CLR-07 | Only if a restriction takes effect after the sending. Whether BE must then ask the service to cancel the item is open (G015) |
 | 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | SUS-05, SUS-12, SCT-05, SCT-10, INF-05 | Only if the payee's account is restricted (G015) |
 | 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. No rule yet says how, see **What is still missing** | SCT-05, CLR-06, REC-05 | Only if nothing proves the result by the end of the next business day (G014) |
 
@@ -37,9 +37,9 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 | ACC-12, G015 | SCT-05, INF-05 | Money arrives for a restricted payee | Never |
 | ACC-14, G015 | No rule of the ten steps | A mistaken credit on a restricted account | Never |
 
-G014 asks when the bank must give money back if the debit is booked and nothing proves by B that the bank of the payee had it. G015 asks what happens to a payment if an attachment or a freeze takes effect after it was sent.
+G014 asks when the bank must give money back if the debit is booked and nothing proves by B that the bank of the payee had it. G015 asks what happens to a payment if an attachment or a freeze takes effect after it was sent, and also whether the bank must then seek its cancellation.
 
-**An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match becomes a freeze, and G015 can then matter. [[Stopped-Payments]] has these rules, so they belong to the first version. SCT-03 and SCT-05 do not name them, and the matrix cannot list them there, because SUS-04 and SUS-12 already depend on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
+**An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match of an own customer becomes a freeze, and G015 can then matter. A confirmed payee at the other bank ends the order. [[Stopped-Payments]] has these rules, so they belong to the first version. SCT-03 and SCT-05 do not name them, and the matrix cannot list them there, because SUS-04 and SUS-12 already depend on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
 
 **Result.** With the facts of the example every possible answer to both questions gives the same balances, messages and notices. The dependencies are still right. They are needed as soon as one of the named facts changes, and a real product meets those facts. So they stay in the matrix, and the readiness report goes on blocking SCT-01, SCT-03 and SCT-05 as whole rules.
 
@@ -55,15 +55,16 @@ SCT-18 already speaks only of an established duty. Whether G014 must name it at 
 
 ## A lost confirmation
 
-The service has settled, but its message to BE is lost. The money of the payee is not touched by this. What BE knows decides the rest. Only the fourth run differs, because there the service rejected the item.
+The service has settled, but its message to BE is lost. The money of the payee is not touched by this. What BE knows decides the rest. Only the run with a rejection differs, because there the service rejected the item.
 
 | Run | What is seen | Open question |
 |---|---|---|
-| The message comes late, before B | The same balances as in the example. No case is needed | None |
+| The message comes before the first question is due | The same balances as in the example. No investigation opens | None |
+| The message comes later, but before B | The same balances. One investigation opened and is closed | None |
 | The message is lost, and the service answers the question of BE before B | The same balances, with a record of the question | None |
-| The message is lost, and the service answers only after B | One case, one alert and an assessment at B. Whether BE already had to give back €50 is open | G014 |
+| The message is lost, and the service answers only after B | One overdue case with one alert, and an assessment at B. Whether BE already had to give back €50 is open | G014 |
 | The service answers before B that it rejected the item | The payer has €200 again. SCT-04 decides | None |
-| Nobody asks before B | The same as the third run, although an answer was there to be had | G014, without need |
+| Nobody asks before B | The same as the run before the rejection, although an answer was there to be had | G014, without need |
 
 The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service repeat a notice until its delivery is proven, so a single lost message heals itself. If the way from the service to BE stays broken, nothing did before B, because SCT-07 asks for the first time at B. SCT-21 in [[Ordinary-Transfers]] now proposes that the bank asks earlier. It does not answer G014. It makes that question rarer.
 
@@ -71,7 +72,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 1. *Without a list.* The payer enters name and number again. This is a new order with its own reference, check, authorization, hold and notices. Two equal orders are two payments. A repeated request with the same key is not, as MSG-02 says.
 2. *The check is due each time.* The law asks for it after the payer gives the data and before each authorization (S051, Article 5c). The Commission's services say that this also holds for a payee whom the payer has paid before or put on a list, and that no check is asked for when the entry on the list is made (S612, questions 93, 94 and 133). For a standing order the check is due when the payer sets it up (question 113), but the first version has none. The document says that it does not express the position of the Commission in law. If the payer does not type both, the bank must show whom it found, so that the payer can confirm the payee before the authorization.
-3. *The authorization is due each time.* The law would let a bank leave out the strong authentication for a payee on a list of trusted payees, and for the later payments of a series with the same amount and payee. It asks for it whenever the list is made or changed and when the series starts (S078, Articles 13 and 14). [[Bank-Configuration]] uses no such exception.
+3. *The authorization is due each time.* The law would let a bank leave out the strong authentication for a payee on a list of trusted payees, and for the later payments of a series with the same amount and payee. It asks for it whenever the list or the series is made or changed (S078, Articles 13 and 14). [[Bank-Configuration]] uses no such exception.
 4. *If a list is offered later.* It only fills in a name and a number. A change of the list never changes an order that was given, a notice or the history, because an order keeps what the payer authorized. If the check returns another name than the one on the list, the payer decides, and the list does not change by itself. An agent sees and changes the list only as far as the recorded power says. These points are proposals.
 
 [[Payment-Exception-Basics]] speaks of a payer who “chose a saved payee”. This is one example of a way to order and does not promise a list. The first version needs none, and also no button that copies an earlier payment. Whether one of them comes later is question 59 in [[Owner-Choices]].

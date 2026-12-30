@@ -38,12 +38,12 @@ Research draft · 2026-12-29. Both R1 directions, direct single electronic EUR, 
 This proposal is for SCT-21. It covers a dispatched original for which the bank has no proof that it settled, was rejected or was cancelled. A Return follows SCT-06. Each question follows the **Outgoing inquiry sequence** in [[Message-Contracts]].
 
 1. *Times.* The first question is due 30 minutes after the first window at or after the dispatch. If no window is left for the item, it is due 30 minutes after the dispatch. The next ones are due 30 minutes after each later window of the item. After its last window, or if none was left, one is due every hour until B. The service can run a missed window late on the same day, so an answer can still appear in the evening.
-2. *Case.* When the first question is due, the bank opens one case for the item and stores the question with its ID there before it sends it. The case raises no alarm by itself.
-3. *Question not shown to have arrived.* At the next due time the bank sends the same question again with the same ID. This assumes that the service removes duplicates and answers a repeat with what it knows then. If it does not, the assigned operator acts as the sequence says. An answer proves that the question arrived.
-4. *Question answered, but no result yet.* The bank asks nothing more by itself. At the next due time it gives the assigned operator the task to request one further linked question. If the operator has not done so by the due time after that, the task escalates.
+2. *Investigation.* When the first question is due, the bank opens one investigation of the item and stores the question with its ID there before it sends it. Opening it raises no alert. If it is still open after 24 elapsed hours, REC-08 alerts operations once.
+3. *It is not proven that the question arrived.* At the next due time the bank sends the same question again with the same ID. This assumes that the service removes duplicates and answers a repeat with what it knows then. If it does not, the assigned operator acts as the sequence says. An answer also proves that the question arrived.
+4. *The question arrived, and there is no answer or no result yet.* The bank asks nothing more by itself. At the next due time it gives the assigned operator the task to request one further linked question. If the operator has not done so by the due time after that, the task escalates.
 5. *After a restart of the bank.* One question or one task at once for all due times that were missed.
-6. *End.* Proof of a result ends the questions. At B the same case becomes the overdue case of SCT-07. Its question to the service follows steps 3 and 4, and the operator requests a linked one at once if it is needed.
-7. *Sent at or after B.* The review of the missing dispatch is open already. The first question is still due 30 minutes after the dispatch and belongs to that review.
+6. *End.* Proof of a result ends the questions and closes the investigation. At B, SCT-07 opens its overdue case with its own alert and its own 24 hours. The investigation moves into that case with all its questions and answers and stays unresolved there. It raises no further alert of its own. If no earlier question is proven to have arrived, SCT-07 sends the same one again. If one has arrived, the assigned operator requests the linked one at once.
+7. *Sent at or after B.* The review of the missing dispatch is open already. One question is due 30 minutes after the dispatch and belongs to that review. The assigned operator decides on any further one.
 
 The service answers with its record of the item and the bank's position. The bank's own books cannot confirm a settlement that it has not booked yet. The question is an inquiry record under MSG-05 between the bank and the service, not a message under PRF-02. The 30 minutes and the hour are proposed values. Until there is proof, the payer sees that the payment was sent and that its result is not yet known.
 
@@ -56,7 +56,7 @@ The service answers with its record of the item and the bank's position. The ban
 | Received but isolated, so that it has no result yet | Record it and alert operations at once. It is neither waiting in the queue nor rejected. Go on with step 4 |
 | No such item | Alert operations at once and let SCT-03 decide about the delivery. It is no proof of a failure. Go on with step 4 |
 | The answer does not agree with the bank's position at the service or with an earlier proven result | REC-07. Post nothing from either of them alone |
-| None | Record it and go on with step 3 |
+| None | Record it. Go on with step 3 or, if the question is proven to have arrived, with step 4 |
 
 The envelope record of an instruction under SCT-03 names 16:00 on D+1 as the last window for [[Clearing-Settlement]]. A Return under SCT-06 is sent as soon as the bank knows that it cannot credit the money, so that it can settle at the next window. It names 16:00 on the third open day after the settlement. The debit of suspense waits until the Return has settled. If the Return is rejected for lack of cover, the money stays in suspense, an overdue case opens, and the bank sends a new Return once it has cover.
 
