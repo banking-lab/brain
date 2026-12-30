@@ -167,6 +167,9 @@ class RepeatTests(unittest.TestCase):
         with patch.object(validate, "date") as day:
             day.today.return_value = date.today() + timedelta(days=1)
             self.assertTrue(self.ran())
+        self.assertTrue(self.ran())
+        with patch.object(validate.sys, "version", "2.0 (other)"):
+            self.assertTrue(self.ran())
 
     def test_failures_and_a_moving_index_are_not_remembered(self):
         self.checks("self.fail()")
