@@ -33,7 +33,7 @@ The share says nothing about the design or about work on rules that are missing.
 
 ## The list
 
-*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software notices it, stops safely and gives it to a person.
+*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person.
 
 | Part | In full | Recognised |
 |---|---|---|
@@ -52,6 +52,7 @@ The share says nothing about the design or about work on rules that are missing.
 | The payment from the hold to its end | SCT-01 SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-08 SCT-09 SCT-10 SCT-11 SCT-12 SCT-13 SCT-14 SCT-18 SCT-20 SCT-21 | SCT-15 SCT-16 SCT-17 SCT-19 SCT-22 ACC-25 ACC-26 ACC-27 ACC-28 |
 | The service | CLR-01 CLR-02 CLR-04 CLR-05 CLR-06 CLR-07 CLR-08 | |
 | A missing or doubtful result | REC-01 REC-05 REC-07 REC-08 | EXC-01 EXC-07 WAP-04 |
+| Events handed to a person | HND-01 HND-02 HND-03 | |
 | Evidence for the judge | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 | OPS-07 |
 
 An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. Every rule that the steps in [[First-Payment]] name is in it.
@@ -79,7 +80,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 |---|---|---|
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
 | 2 | SUS-04 SUS-12 | A part for an ordinary payment between BE and FR. Every payment passes it |
-| 3 | The rest of the right-hand column | One new stop rule for this release: record the event, take no new order and allow no use of the money that the event can touch, keep the deadlines and texts of the approved rules, and give the case to a person. A payment that was already sent, and money that arrives, is still booked by its own rule |
+| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from the rules on listed names and crime money. For those a separate set on the checks of an ordinary payment is under review. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06, SCT-20 | A part for one adult with one account and ordinary payments, without SCT-22 |
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | A short admission of two made-up customers whom the run declares as checked |
 | 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-04 LGN-05 | A part for one person with one login that is handed over in person |
