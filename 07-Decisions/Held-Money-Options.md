@@ -1,6 +1,6 @@
 # Options for money held in doubt
 
-Prepared 29 December 2026 and rewritten 30 December 2026 for the project owner. Not decided. Nothing here is an approval. A decision belongs in [[Decision-Log]].
+Prepared 29 December 2026 and rewritten 30 December 2026 for the project owner. On 30 December 2026 the owner chose option B, see [[Decision-Log]]. Points 2 to 5 of **What the owner would decide** are still open. The rest of this note stays as it was when the owner chose.
 
 ## The question
 

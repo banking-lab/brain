@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-The other rules start from an account that exists. This note covers the time before that, from a person's request until the first payment may run. It covers payment accounts for private persons at BE, FR and MA. The owner has not decided whether children or businesses may hold accounts, so no rule here decides their requests. Sources and limits are in [[Account-Opening-Evidence]]. Public cases are in [[Account-Opening-Cases]].
+The other rules start from an account that exists. This note covers the time before that, from a person's request until the first payment may run. It covers payment accounts for private persons at BE, FR and MA. Businesses may hold accounts too, as the owner decided on 30 December 2026, see [[Decision-Log]]. The rules for opening one are still to be written, so no rule here decides such a request. The owner has not decided whether children may hold accounts. Sources and limits are in [[Account-Opening-Evidence]]. Public cases are in [[Account-Opening-Cases]].
 
 **Words used here.** A *basic account* is the account that BE must offer under S371 VII.57, or that FR opens after the Banque de France has named it. An *ordinary account* is any other payment account. A person is *checked* when the bank has established who they are, has verified it against evidence, and knows what the account is for. For a person with a prominent public office it also needs the steps under **Prominent public office**.
 

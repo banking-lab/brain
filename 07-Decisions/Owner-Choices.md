@@ -1,6 +1,6 @@
 # Choices for the owner
 
-Prepared 30 December 2026. Nothing here is decided or approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
+Prepared 30 December 2026. Apart from **Already answered**, nothing here is decided. Nothing is approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
 
 ## How to use this list
 
@@ -8,15 +8,17 @@ Prepared 30 December 2026. Nothing here is decided or approved. This note collec
 - **When.** No question here blocks the drafting. Each should be answered before the owner approves the rules that it belongs to, because that approval also accepts the suggestions and values in their text. The questions about what exists in the lab should come first, because other rules follow from them.
 - **What an answer does.** It approves no rule and closes no open gap. Most of these drafts also wait for open gaps, see [[Definition-Of-Ready]].
 
-## Already asked
+## Already answered
 
-| Letter | Question | Suggestion | If the answer is different | Where |
-|---|---|---|---|---|
-| A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | It is held without any limit, every doubt goes to a court or authority at once, or income or all of it becomes free at a limit at the risk of the bank | [[Held-Money-Options]] |
-| B | When does the payer get the held money back if an international payment has no result? | After four common business days, which are days on which all three banks are open | Later, never without a result, or after one day. The money is blocked for longer, or the bank bears more late payments | [[Unfinished-Payments]] |
-| C | May businesses hold accounts? | Yes. This suggestion stands in the question and in no draft | After a yes, rules for opening a business account must still be written. After a no, nobody at MA could pay abroad without a new rule, because the Moroccan rules clear only payments of companies. The rules on companies and directors would then not be needed | [[Account-Opening]], [[Account-Mandates]], [[Lifecycle-Audit]] |
+[[Decision-Log]] holds the answers of 30 December 2026.
 
-Question A has three smaller parts that were not asked yet:
+| Letter | Question | Answer | Where |
+|---|---|---|---|
+| A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | [[Held-Money-Options]] |
+| B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
+| C | May businesses hold accounts? | Yes. Rules for opening a business account must still be written | [[Account-Opening]], [[Account-Mandates]] |
+
+Question A has three smaller parts that are still open:
 
 - A1. Does the bank pay a refund on its legal day from its own money, also if the held money is not decided? Suggested yes.
 - A2. Which person at the bank is the last decision maker? Many rules use this role. No suggestion.
@@ -34,7 +36,7 @@ Question A has three smaller parts that were not asked yet:
 
 | No. | Question | Suggestion | If the answer is different | Where |
 |---|---|---|---|---|
-| 5 | May a company accept an order that one of its directors denies, if that director cannot bind it alone? This matters only if businesses may hold accounts | Yes, before the refund and unless the bank found a stranger behind it. An order that is not sent yet ends all the same, and the company gives a new one | The bank refunds first and claims the money back | [[Payment-Exceptions]] |
+| 5 | May a company accept an order that one of its directors denies, if that director cannot bind it alone? | Yes, before the refund and unless the bank found a stranger behind it. An order that is not sent yet ends all the same, and the company gives a new one | The bank refunds first and claims the money back | [[Payment-Exceptions]] |
 | 7 | A payment between two customers of the same bank was made by the bank's own mistake, such as a second execution. Does the bank ask the payee before it takes the money back? For a denied payment the owner has chosen yes | Yes, in the same way | The bank takes it back where its terms allow that and bears fewer losses. A French ruling allows it only with the payee's agreement or such a term | [[Payment-Exceptions]] |
 | 8 | A payment succeeds after the payer got the money back. Does the bank ask the payer before a debit? | Yes. Silence counts as no, and the bank then claims the money or bears the loss | It debits without asking if the contract allows it | [[Unfinished-Payments]] |
 | 9 | If the payer agrees to that debit, may the Moroccan bank make it in dirhams? | Not until it is settled who bears a difference in the exchange rate, which is open question G004 | It debits the dirhams of the original order at most and bears the difference in the rate | [[Unfinished-Payments]] |
@@ -54,6 +56,7 @@ Question A has three smaller parts that were not asked yet:
 | 23 | Does a bank ever refuse to pay a former holder because the claim is too old? | No | Yes, once counsel has confirmed the time limits | [[Former-Holder-Money]] |
 | 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part, with exceptions in the note. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
 | 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
+| 45 | A payer who is on no list orders a payment to a person on a freeze list. Is the payer's money free again after the refusal? | Yes, once two people have checked by the next business day that the payer does not act for the listed person and is not owned or controlled by that person | It stays held until the authority has answered. The payer then waits without a known end | [[Stopped-Payments]] |
 | 25 | Does a notice that ends a mandate count at once and in any form? | Yes | Only in writing or after one to three days. The former agent can then still pay | [[Account-Mandates]] |
 | 26 | Can one joint holder end the mandate of an agent of all? | Yes, in every country | At MA all must sign, and the agent stays until then | [[Account-Mandates]] |
 | 27 | Can a holder be added to or taken off an open account? | No, a new account is opened | Yes if all agree. Many rules then need a date for each holder | [[Account-Mandates]] |
