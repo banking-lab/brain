@@ -114,7 +114,7 @@ The strictest rule of the three countries applies at every bank as a local choic
 - *While an order waits.* If the customer asks, the answer is that the order has not been executed yet. The status in every channel says the same. If an order waits beyond its time limit because of an opposition, the bank says nothing more than that.
 - *Money that arrived.* If credited money is not usable, the balance shows it as not available. If the customer asks, the bank says only that the amount cannot be used yet.
 - *Questions to the customer.* The bank may ask about the purpose or the origin of money, in the words that it uses for any check. The question does not mention a suspicion, a report or an authority.
-- *Complaint.* A customer at MA who disputes a refusal or a stop starts the periods of **Answer at MA** in [[Payment-Exceptions]] (S491). At BE and FR an answer is due within 15 business days. If a reason outside the bank's control prevents it, the bank says so by then and answers within 35 (S077 Article 101(2)). The answer gives no reason that stays secret.
+- *Complaint.* A customer who disputes a refusal or a stop starts the periods of **Time** and **More time** in [[Customer-Complaints]] at every bank. The answer gives no reason that stays secret.
 - *Other bank.* Use a permitted reason that is true and reveals nothing. If there is none, the assigned operator settles the wording with the other bank over the agreed channel.
 - *Staff and records.* Only the people who decide see the ground, the report and the opposition. Support staff, operating agents, public traces and ordinary logs show only that the order waits, was sent or was refused, and a case number that explains nothing. OPS-01 to OPS-09 apply to the restricted record.
 
