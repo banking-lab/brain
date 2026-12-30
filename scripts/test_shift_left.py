@@ -418,16 +418,15 @@ class DeliveryTests(TemporaryCase):
         """The author finds the weakness, records it and leaves the check as it was."""
         good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
         weak = good.replace("Isolated draft error", "Reusable method weakness, recorded only")
-        task, done = '[{"id": "improve", "state": "queued"}]', '[{"id": "old", "state": "done"}]'
-        self.git("checkout", "-q", "main")
-        self.write(sl.QUEUE, done.replace("done", "queued"))
-        self.git("add", "-A")
-        self.git("commit", "-qm", "queue")
-        self.git("checkout", "-qB", "work")
+        task = '[{"id": "improve-it", "state": "%s"}]'
+        named = weak.replace("Return to audit", "Leave it to `improve-it`")
         for path, record, text, expected in (
-                ("05-Specifications/X.md", weak, "x", 1), (sl.GOV + "/Knowledge-Gaps.md", weak, "x", 1), (sl.QUEUE, weak, done, 1),
+                ("05-Specifications/X.md", weak, "x", 1), (sl.GOV + "/Knowledge-Gaps.md", weak, "x", 1), (sl.QUEUE, weak, task % "queued", 1),
+                (sl.QUEUE, named, task % "queued", 0), (sl.QUEUE, named, task % "blocked", 0), (sl.QUEUE, named, task % "done", 1),
+                (sl.QUEUE, named.replace("improve-it", "improve-it-all"), task % "queued", 1), (sl.QUEUE, named, "{damaged", 1),
+                (sl.QUEUE, good + "\n" + weak.replace("Probe", "Test").replace("Three", "Four"), task % "queued", 1),
                 ("05-Specifications/X.md", good, "x", 0), ("scripts/a.py", weak, "x", 0), (".agents/skills/x/SKILL.md", weak, "x", 0),
-                (sl.GOV + "/Draft-Review.md", weak, "x", 0), (sl.QUEUE, weak, task, 0)):
+                (sl.GOV + "/Draft-Review.md", weak, "x", 0)):
             for staged in (True, False):
                 with self.subTest(path=path, text=text, staged=staged, record=record), redirect_stdout(StringIO()) as out:
                     self.check(path, record, staged=staged, text=text)
