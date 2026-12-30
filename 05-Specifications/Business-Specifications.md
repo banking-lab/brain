@@ -13,11 +13,13 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
 | [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |
 | [[Former-Holder-Money]] | FHM | Money that a bank still owes after an account has closed, the search for the person and the end of the debt, with [[Former-Holder-Cases]] |
-| [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with [[Lifecycle-Cases]] |
+| [[Account-Change-Basics]] | ACC | What holds when an account is restricted or closed during a payment, whatever the answer to the open legal question, with [[Account-Change-Cases]] |
+| [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with the parts that wait for that answer and [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |
 | [[Joint-Account-Claims]] | ACC | The bank's own claims against a joint account or one of its holders |
-| [[Payment-Rules]] | R, ENT, LIM, VOP | Eligibility, verification, refusal priority and limit consumption |
+| [[Payment-Entry]] | R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP, ACC-01 | Route, gates, check of the payee and right to the account for euro payments between BE and FR |
+| [[Payment-Rules]] | R3 to R5, ENT-03 to ENT-05, ENT-10, LIM | Other routes, limits and what follows the gates |
 | [[Operational-Evidence]] | OPS | Logging, monitoring, tracing, audit, privacy and independent proof |
 | [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]]. [[First-Payment]] follows one payment through all rules, with [[First-Payment-Cases]] |
 | [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
@@ -34,10 +36,12 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
 | [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account and payments of a wrong amount, with [[Wrong-Account-Cases]] |
 | [[Customer-Information]] | INF | What a customer is told in the contract, before and after an order, on a refusal and in statements, with [[Customer-Information-Cases]] |
+| [[Account-View]] | VEW | What a person sees of an account and its payments between two statements, with [[Account-View-Cases]] |
 | [[Customer-Complaints]] | CPL | What counts as a complaint, when it is answered, what the answer says and where the customer can go next, with [[Customer-Complaint-Cases]] |
 | [[Account-Mandates]] | MND | How the power of an agent or a director is recorded, changed and ended, and how somebody joins or leaves a joint account, with [[Account-Mandate-Cases]] |
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
 | [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
+| [[Bank-Installation]] | SYS | First administrator, opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.

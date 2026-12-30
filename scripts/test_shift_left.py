@@ -109,7 +109,7 @@ class ImpactTests(TestCase):
         cls.data = sl.build(sl.ROOT)
 
     def test_related_rules_without_a_declared_link_are_visible(self):
-        row = self.data["ACC-01"]
+        row = self.data["ACC-02"]
         seen = {r for name in ("impact", "prerequisites", "unlinked_same_case", "unlinked_same_note")
                 for r in row[name]}
         self.assertLessEqual({"ACC-05", "ACC-06", "CFG-05"}, seen)

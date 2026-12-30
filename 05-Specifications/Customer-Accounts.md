@@ -2,17 +2,16 @@
 
 Draft for owner review · 2026-12-28 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-Local ledger proposal for each bank. Only a holder, or a person whose power for the holder is recorded under [[Account-Mandates]], can initiate a customer order in this slice. Only a locally assigned case operator may inquire under [[Bank-Configuration]]. A customer cannot post directly to a settlement, correspondent or FX account.
+Local ledger proposal for each bank. Only a holder, or a person whose power for the holder is recorded under [[Account-Mandates]], can initiate a customer order in this slice. Only a locally assigned case operator may inquire under [[Bank-Configuration]]. A customer cannot post directly to a settlement, correspondent or FX account. ACC-01 in [[Payment-Entry]] says when the state of the source account stops a new order. It holds for every product.
 
 | Rule | Condition | Result |
 |---|---|---|
-| ACC-01 | Source closed, frozen for debit, wrong currency or unauthorized | Refuse a new order before a hold. Hide account details from unauthorized users. |
 | ACC-02 | Active source and full debit ≤ booked balance less active holds and any contested or restricted amount under ACC-08 | Reserve once. Available falls, booked stays unchanged. No overdraft. |
 | ACC-03 | Insufficient available amount | INSUFFICIENT_FUNDS. Never partially reserve. |
 | ACC-04 | Local accounts active, distinct and eligible | In one balanced entry debit payer deposit liability and credit recipient deposit liability. Reject identical accounts. No external message. |
-| ACC-05 | Definitive failure before booking | Release the matching hold once. A restricted or closed account follows ACC-11. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
+| ACC-05 | Definitive failure before booking | Release the matching hold once. A restricted or closed account follows ACC-26. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
 | ACC-06 | Authoritative success with outstanding hold | Replace the hold with the final debit in one local transaction. If the account was restricted after sending follow ACC-10. After timeout restoration follow [[Instant-Transfers]] instead. |
-| ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. A freeze that still permits crediting follows ACC-12. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
+| ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. A freeze that still permits crediting follows ACC-27. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
 
 If an account is restricted or closed, or a person loses authority, while an order is outstanding, use [[Account-Lifecycle]]. If the holder dies, loses capacity or becomes insolvent, or the bank ends the account, [[Account-Holder-Events]] prevails over any conflicting rule.
 

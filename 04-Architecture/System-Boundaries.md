@@ -20,4 +20,4 @@ See [[Payment-Mesh]] for the proposed division between clearing, settlement and 
 
 See [[Decision-Log]] for the decision and [[Ledger-Integration]] for one proposed adapter design.
 
-A deployment test should run all three banks from the same version, switch banks in the client and verify that identities and cached data stay separate. No technology stack or repository split beyond this vault has been selected.
+See [[Bank-Installation]] for the proposed life of one installation. A deployment test should run all three banks from the same version, switch banks in the client and verify that identities and cached data stay separate. It does not replace the test of an upgrade at one bank. No technology stack or repository split beyond this vault has been selected.

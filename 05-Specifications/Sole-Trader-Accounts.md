@@ -81,7 +81,7 @@ A request that waits lapses after six months, as in OPN-06.
 ## Opening the business account
 
 1. The holder is the person. The record adds the purpose “trade”, the register number and the business name. The account has its own number, its own agreement and its own balance.
-2. *Name of the account.* At FR the title must hold the person's name, or the name in use, directly before or after “entrepreneur individuel” or “EI” (S377 R. 526‑27). At BE and MA the title shows the person's name and may add the business name. The bank tells the trader to give customers the name in the title, because the payee check of VOP-01 to VOP-04 in [[Payment-Rules]] compares names at BE and FR.
+2. *Name of the account.* At FR the title must hold the person's name, or the name in use, directly before or after “entrepreneur individuel” or “EI” (S377 R. 526‑27). At BE and MA the title shows the person's name and may add the business name. The bank tells the trader to give customers the name in the title, because the payee check of VOP-01 to VOP-04 in [[Payment-Entry]] compares names at BE and FR.
 3. *First state.* As OPN-09 says, also for the visit to the branch at MA.
 4. *Protection.* The trader has the same rights about payments as a private person. The laws of BE and FR allow less for payments of a trade. The lab does not use that.
 5. *Registers.* OPN-10 applies.
