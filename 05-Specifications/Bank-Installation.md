@@ -8,42 +8,20 @@ These rules follow one bank from an empty copy of the vendor software to its fir
 
 **Words used here.**
 
-- An *installation* is one bank's running copy with its own store. It has an ID that is never used again, also not after a new installation of the same bank. Each upgrade, each return to an earlier release and each restore starts a new *generation* of it with a higher number.
-- An *administrator* sets up the installation. The role gives no right to see or change an order, an account or a case. The table of actors in [[Bank-Configuration]] still refuses those actions.
-- Two *reserve approvers* are members of staff whom the bank names on the day of the installation, outside the software. They are neither administrators nor operators. They only act where this note names them.
-- *Two people* means two different members of staff. The bank links each user account to one person in its staff records. Two accounts of one person count as one.
-- The *outside record* is a second copy of what the bank decides, kept where nobody who works on the store can change it. It holds each event of OPS-01 with the content needed to repeat it: orders with their terms, holds and bookings with account, amount and value date, messages, rights, blocks, freezes, mandates, reports, withdrawals, order keys, used authorisations, configuration versions, used proofs and the list of signing keys in [[Bank-Keys]], without a secret part. The store records an event first. The event must then be in the outside record before a message leaves or anybody is told or shown the result. If the outside record cannot be written, the setting for a store failure in OPS-01 applies. Work that goes on is entered as soon as possible. The independent outage record of OPS-01 keeps the start and the end, and what was not entered later counts as unexplained. Access and disposal follow OPS-05.
+- *Installation*, *generation*, *administrator*, *reserve approver*, *last decision maker*, *auditor*, *two people* and *outside record* mean what [[Bank-Administrators]] says.
 - A *closed* bank accepts no new order, sends no order and allows no change by a person, apart from the steps that this note names. **While a bank is closed** says what goes on.
+
+SYS-01, SYS-02 and SYS-05 stand in [[Bank-Administrators]], with the parts **First administrators**, **Changes by administrators** and **Missing administrators**.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|
-| SYS-01 | An installation has no administrator yet | Accept one action only, the appointment of the first administrator. It needs the single-use proof that this bank created for this installation. Follow **First administrators**. |
-| SYS-02 | An administrator grants or removes a right, prepares a configuration version or plans an upgrade | One person proposes and another approves. Follow **Changes by administrators**. |
 | SYS-03 | A bank wants to serve its first customer | Stay closed until every item in **Opening the bank** is met and confirmed. Name each missing item. Whenever the bank is closed later, follow **While a bank is closed**. |
 | SYS-04 | A person signs in, the bank changes its identity provider or that provider fails | Know a person by provider, identifier and version of the link together. Follow **Identity provider**. |
-| SYS-05 | Only one administrator can act, or none | The reserve approvers take the place of the missing one. Nobody else can. Follow **Missing administrators**. |
 | SYS-06 | A bank installs another release | Check the release and the store, let one generation act at a time and compare the store before and after. Follow **Upgrade**. |
 | SYS-07 | A bank wants to go back to the earlier release | Use the store of the cut only if nothing but the upgrade itself and what the outside record holds under step 5 of **Upgrade** came after it. Later work is never dropped. Follow **Going back**. |
 | SYS-08 | A bank starts from a copy that may be older than its last record | Stay closed until the lost interval is explained. Follow **Restored copy**. |
 | SYS-09 | A bank joins a simulated service, opens an account at FR for its euros or puts first money into an account | Start only when both sides confirm the same facts and the link has passed KEY-07. Follow **Joining the other banks**. |
 | SYS-10 | The vendor wants to help a bank or one of its services fails | No standing access. The bank keeps running without the vendor. Follow **Vendor**. |
-
-## First administrators
-
-1. The bank creates the proof itself when it installs. It is different for every installation. The vendor does not know it, and no release contains a default name or password.
-2. Whoever reaches the installation without the proof gets a refusal that shows nothing about the bank.
-3. With the proof the bank sets, in one step, the link to its identity provider and the identifiers there of the first administrator and both reserve approvers. The administrator then signs in once through the link. Only a successful sign-in completes the step. If it fails, nothing is kept and the proof can be used again until its end.
-4. After a success the proof is void, also if the software starts again or an older copy is restored. The outside record holds who was appointed, when and for which installation, never the proof itself.
-5. The first administrator proposes the second. One of the reserve approvers approves both appointments, after a sign-in through the link. The last decision maker makes sure, by a way that the first administrator does not control, that each of the two identifiers belongs to the person named in the bank's written appointment. The result is in the outside record. Without this check a first administrator could enter an accomplice who then approves everything. The same check follows every new proof. Until the bank opens, the first administrator may do everything else alone. Each such step is marked and needs the approval of the second administrator before the opening.
-
-## Changes by administrators
-
-- The person who approves is not the person who proposed, not the person who gets the right and not the one who carries out an upgrade. A reserve approver approves if no other administrator can.
-- Nobody holds an administrator right and an operator right at the same time.
-- One administrator can suspend any right, one product or the whole bank alone and at once. A suspended bank is closed, so **While a bank is closed** applies. For a suspended product **An emergency** in [[Withdrawn-Products]] says how long it can last. Ending the suspension needs a proposal and an approval. A suspension of an administrator alerts both reserve approvers. The suspended person cannot propose or approve anything about it. The two reserve approvers together can end it, suspend the other administrator as well, or both. Nobody can suspend a reserve approver through the software.
-- A configuration version starts at its approval or later, never in the past. A version that has been in force is never edited. A correction is a new version and says which earlier decisions it concerns. CFG-01 to CFG-04 then decide which version counts for an order.
-- Opening a customer's account or recording a mandate is no change by an administrator. The rules in [[Account-Opening]] and [[Account-Mandates]] own it, and it creates no new version for the whole bank.
-- The bank looks through all rights at a fixed interval that it declares. A right that nobody confirms is suspended.
 
 ## Opening the bank
 
@@ -67,7 +45,7 @@ A product that another bank or a service cannot confirm yet stays off. It does n
 
 A closed bank still owes what other rules demand. These steps go on, and all of them reach the outside record:
 
-- the steps on signing keys in [[Bank-Keys]]: creating one, making it known, pausing it, ending a pause and the link check. None of them moves money
+- the steps on signing keys in [[Signing-Keys]] and [[Bank-Keys]]: creating one, making it known, pausing it, ending a pause and the link check. None of them moves money
 - receiving messages, orders to withdraw, reports, denials and complaints, by another route if the software cannot take them
 - blocks, freezes and suspensions, at once
 - refunds, restorations, hold releases, notices and answers to other banks on the day that their rule names. After a restore the limits in **Restored copy** apply
@@ -86,17 +64,8 @@ Every closing is a case with an owner and an alert under OPS-03. If it lasts bey
 - Each other employee and each holder is linked again with fresh evidence against the record that the bank already has. A holder gets a new login as LGN-06 in [[Lost-Logins]] says.
 - A customer, agent or signer gets the first login as [[First-Logins]] says. In the step of the activation the bank links the identifier at the provider to the person whom it checked, never by a search for the name.
 - If the provider fails, nobody can start a new session. Bookings, refunds, notices and deadlines that need no person go on. A session that is already open ends at its normal time and never later. A right that the bank itself has withdrawn ends at once. A step that needs an operator waits with an alert, and its period runs on. A block after a report never waits. The bank keeps a way to enter it that does not need the provider, and that way can only block.
-- If the provider is lost for good, or a restored copy knows only a link that has ended, nobody can sign in to add another. This counts as *None can act* in **Missing administrators**. The new proof then sets a new link, and the old one gives no access any more.
+- If the provider is lost for good, or a restored copy knows only a link that has ended, nobody can sign in to add another. This counts as *None can act* in **Missing administrators** in [[Bank-Administrators]]. The new proof then sets a new link, and the old one gives no access any more.
 - A failure of the provider is no failure of the bank. Other banks still get their answers.
-
-## Missing administrators
-
-- *One can act.* A reserve approver approves the proposals of that administrator, first of all the appointment of another one. If the last administrator wants to leave, the right ends when the successor has signed in.
-- *None can act.* Both reserve approvers together create a new single-use proof as in SYS-01. They do this at the installation itself and need no sign-in. The last decision maker checks who they are and records it in the outside record. The new administrator can only appoint a second one, whom a reserve approver approves, before doing anything else.
-- *A reserve approver is missing.* Two administrators name another one. The remaining reserve approver gets an alert and can object. An objection goes to the last decision maker of the bank. A reserve approver whose login is stolen, or who acts against the bank, counts as missing once the last decision maker has recorded this in the outside record. The right ends in that step. A stolen login is blocked before that, at the report.
-- *Fewer than two administrators can act and a reserve approver is missing.* The last decision maker names the missing reserve approvers outside the software and records why. Until then the services go on under the last configuration.
-
-Each use of this part alerts all administrators, the reserve approvers and the auditor. The vendor and whoever runs the store cannot create an administrator.
 
 ## Upgrade
 
@@ -141,7 +110,7 @@ The approved answers in [[Clearing-Settlement]] cover one item at a time. A bank
 ## Joining the other banks
 
 - A bank becomes reachable for a product at a time that both banks and the service have confirmed. An entry in the bank's own list does not make another bank reachable.
-- Each side confirms the address and the signing key of the other through a second path. [[Bank-Keys]] says who creates a key, how it changes, what follows a theft and what shows that a new link works. No product starts before that.
+- Each side confirms the address and the signing key of the other through a second path. [[Signing-Keys]] says who creates a key and makes it known, and [[Bank-Keys]] how it changes, what follows a theft and what shows that a new link works. No product starts before that.
 - For an account at FR both sides confirm owner, account, currency, opening balance and time. If one fact differs, no payment uses the account.
 
 ### First money
@@ -164,6 +133,6 @@ Money at a clearing service follows the opening position and the funding events 
 
 - **A list for an interval.** No approved rule lets a bank ask a service or FR for all its items in a period. Without it SYS-08 often ends inconclusive. The list needs a change to approved clearing and message rules, so it is its own task in the [work queue](../09-Research-Governance/Work-Queue.json).
 - **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service or its account at FR and stay. Its money, open items, debts to customers and evidence would need rules first.
-- **Values.** The limit for a session, the end of an unused proof, the interval for looking through rights, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. A test that needs one is inconclusive until the bank declares it.
+- **Values.** The limit for a session, the end of an unused proof, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. A test that needs one is inconclusive until the bank declares it.
 - **An upgrade of the simulated services.** Only the banks are covered here.
 - **MA.** Which duties on information systems the Moroccan supervisor sets has not been read. The rules here are lab choices at all three banks.

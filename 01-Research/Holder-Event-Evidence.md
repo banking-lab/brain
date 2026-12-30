@@ -1,6 +1,6 @@
 # Holder event evidence
 
-Checked 29 December 2026. Question: what happens to an accepted, sent, debited or incoming payment when the account holder dies, loses capacity or becomes insolvent, or when the bank ends the account? Belgium, France and Morocco were read separately. An independent reader worked from the texts before any rule was written. See [[Account-Holder-Events]] for the proposals and [[Holder-Event-Cases]] for the public cases.
+Checked 29 December 2026. Question: what happens to an accepted, sent, debited or incoming payment when the account holder dies, loses capacity or becomes insolvent, or when the bank ends the account? Belgium, France and Morocco were read separately. An independent reader worked from the texts before any rule was written. See [[Account-Holder-Events]] for the proposals and [[Holder-Event-Cases]] for the public cases. Many French texts below were read in unofficial copies. [[Official-Law-Check]] confirms the wording of the French articles, and that no later EU act changes the articles used.
 
 Only one line of rulings read here decides transfers in progress at the bank and not yet debited to the customer when the event occurs. It covers one French liquidation (S370, S396, S397). The closest Belgian ruling points the other way. Morocco has a general rule for operations in progress. The texts do not support one legal answer for all three countries.
 
