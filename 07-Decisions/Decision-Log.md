@@ -22,6 +22,22 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 
 Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 15 rules when this was recorded. No builder release follows.
 
+## 2026-12-30 — A careful lab result where no law or ruling gives a clear answer
+
+The question was “How should the lab treat cases where no law or ruling gives a clear answer?” The owner picked “Choose a careful lab result” on a card. The option said: “You pick from prepared suggestions. Rules move on, marked as not legally confirmed. A lawyer checks them before any real use.” The other options were to get a lawyer's answer first and to leave those cases out.
+
+The owner was told that this applies only where research found no clear answer, that the rules follow the law in every option where it is clear, and that each rule set still needs the owner's approval.
+
+This settles the approach. It picks no result, closes no question in [[Knowledge-Gaps]], confirms nothing legally and approves no rule, no run and no handoff to builders. The method does not allow such a rule to move on yet. Until a reviewed change of the method says how the pick is recorded and how the mark stays visible, every present check applies as before.
+
+## 2026-12-30 — The first release is designed first, without five products
+
+The question was “Do you agree with designing the first release first, and with leaving those five products out?” The owner answered “yes ok” and went on to ask how far the work is in percent. The five products are overdrafts, direct debits, cards, cash and the deposit guarantee.
+
+The owner was told that each of the five needs new rules, that the first release is two banks and an ordinary euro payment from BE to FR, and that rules on crime and name checks, customer notices, the account view, basic login and installing a bank still have to be approved. The message to the owner also said that this part could then be designed while work on the other rules continues.
+
+This answers question 2 in [[Owner-Choices]] for the first version. Whether one of the five comes later is open. [[First-Release]] proposes which rules the release needs. The owner has not seen that list, so it is not part of the answer. The entry approves no text of a rule, no design, no run and no handoff to builders.
+
 ## 2026-12-30 — Ordinary payment rules approved and three approvals renewed
 
 The owner approved the 28 rules for an ordinary euro payment from the hold to its end by choosing “Approve the 28 and renew the three”. They are ENT-10, SCT-01 to SCT-14, SCT-18 and SCT-21 in [[Ordinary-Transfers]], ACC-02, ACC-03 and ACC-05 in [[Customer-Accounts]], ACC-25 to ACC-27 in [[Account-Change-Basics]], and REC-01 and REC-05 to REC-08 in [[Payment-Recovery]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.
