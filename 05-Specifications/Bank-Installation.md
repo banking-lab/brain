@@ -70,7 +70,7 @@ A closed bank still owes what other rules demand. These steps go on, and all of 
 - receiving messages, orders to withdraw, reports, denials and complaints, by another route if the software cannot take them
 - blocks, freezes and suspensions, at once
 - refunds, restorations, hold releases, notices and answers to other banks on the day that their rule names. After a restore the limits in **Restored copy** apply
-- alerts and the work of operators on open cases
+- alerts, the work of operators on open cases, and the cuts with their checks under [[Operating-Day]]
 - steps on money that is already on its way: the credit of money that settled, the debit in place of a hold once a success is proven, a Return on its due day, and the questions about a missing result under SCT-21, INS-10 and REC-03. During an upgrade they wait in the outside record as step 5 of **Upgrade** says, and none may miss its due day for that reason. A Return whose last day ends before the opening goes out in time for the 16:00 window of that day, like a refund that is due, and stands in the outside record under that step
 
 A question of the service whether an instant transfer can be accepted gets a refusal at once, because a closed bank cannot promise to make the money usable in time. If the bank had already agreed before it closed, it credits the money as soon as it can.
