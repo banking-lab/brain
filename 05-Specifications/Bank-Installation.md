@@ -40,7 +40,7 @@ These rules follow one bank from an empty copy of the vendor software to its fir
 
 - The person who approves is not the person who proposed, not the person who gets the right and not the one who carries out an upgrade. A reserve approver approves if no other administrator can.
 - Nobody holds an administrator right and an operator right at the same time.
-- One administrator can suspend any right, one product or the whole bank alone and at once. A suspended bank is closed, so **While a bank is closed** applies. Ending the suspension needs a proposal and an approval. A suspension of an administrator alerts both reserve approvers. The suspended person cannot propose or approve anything about it. The two reserve approvers together can end it, suspend the other administrator as well, or both. Nobody can suspend a reserve approver through the software.
+- One administrator can suspend any right, one product or the whole bank alone and at once. A suspended bank is closed, so **While a bank is closed** applies. For a suspended product **An emergency** in [[Withdrawn-Products]] says how long it can last. Ending the suspension needs a proposal and an approval. A suspension of an administrator alerts both reserve approvers. The suspended person cannot propose or approve anything about it. The two reserve approvers together can end it, suspend the other administrator as well, or both. Nobody can suspend a reserve approver through the software.
 - A configuration version starts at its approval or later, never in the past. A version that has been in force is never edited. A correction is a new version and says which earlier decisions it concerns. CFG-01 to CFG-04 then decide which version counts for an order.
 - Opening a customer's account or recording a mandate is no change by an administrator. The rules in [[Account-Opening]] and [[Account-Mandates]] own it, and it creates no new version for the whole bank.
 - The bank looks through all rights at a fixed interval that it declares. A right that nobody confirms is suspended.
@@ -72,11 +72,12 @@ A closed bank still owes what other rules demand. These steps go on, and all of 
 - blocks, freezes and suspensions, at once
 - refunds, restorations, hold releases, notices and answers to other banks on the day that their rule names. After a restore the limits in **Restored copy** apply
 - alerts, the work of operators on open cases, and the cuts with their checks under [[Operating-Day]]
+- requests for more money at the services and at FR under [[Settlement-Money]]
 - steps on money that is already on its way: the credit of money that settled, the debit in place of a hold once a success is proven, a Return on its due day, and the questions about a missing result under SCT-21, INS-10 and REC-03. During an upgrade they wait in the outside record as step 5 of **Upgrade** says, and none may miss its due day for that reason. A Return whose last day ends before the opening goes out in time for the 16:00 window of that day, like a refund that is due, and stands in the outside record under that step
 
 A question of the service whether an instant transfer can be accepted gets a refusal at once, because a closed bank cannot promise to make the money usable in time. If the bank had already agreed before it closed, it credits the money as soon as it can.
 
-Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. No period of a customer or of another bank stops because the bank is closed.
+Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. No period of a customer or of another bank stops because the bank is closed. If the bank never comes back, [[Failed-Banks]] says what the others do.
 
 ## Identity provider
 
@@ -145,7 +146,7 @@ The approved answers in [[Clearing-Settlement]] cover one item at a time. A bank
 
 ### First money
 
-All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. A second amount for the same account is refused.
+All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. A second amount for the same account is refused. The accounts of BE and MA at FR can get more later, but only through a request under [[Settlement-Money]].
 
 Money at a clearing service follows the opening position and the funding events in [[Clearing-Settlement]], also later ones. The opening position is the first amount of the bank's own account for that service, and no second one is entered for it. The bank's own books follow each such event automatically. Nobody enters it by hand.
 
