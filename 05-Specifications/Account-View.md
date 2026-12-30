@@ -15,7 +15,7 @@ This note says what a person sees who opens an account online between two statem
 | VEW-03 | The right is proven | Show the entries and the payments under **The lists**. |
 | VEW-04 | A payment is shown | Use the words of **Words for a payment** for the state that the record proves. |
 | VEW-05 | A restriction, a stop or a contested amount keeps money from use | Show the amount as not available. Give a reason only as far as the rule that keeps the money allows it. Follow **Money that cannot be used**. |
-| VEW-06 | The books cannot be read, or the figures are older than the proposed limit | Follow **Old or missing figures**. Never show a guess or a zero in place of a figure that is not known. |
+| VEW-06 | The books cannot be read, the figures are older than the proposed limit, or the bank restored a copy and the account is not explained yet | Follow **Old or missing figures**. Never show a guess or a zero in place of a figure that is not known. |
 
 ## Who sees what
 
@@ -23,7 +23,7 @@ This note says what a person sees who opens an account online between two statem
 |---|---|
 | Holder | Everything under this note for the own account, as far back as **The lists** says |
 | Holder of a joint account | The same for the whole account, with the name of the person who gave each order |
-| Remaining holder of a joint account after an event of [[Joint-Account-Events]] | The same as before, also while nobody may order. This is a local choice, because that note decides only who may order and who is paid. The view says that orders are stopped. It names the event only as far as the bank has told this holder. At MA a verified death closes the account. The view then ends as for every closed account, and this holder gets the last statement and the notices on what is still open |
+| Remaining holder of a joint account after an event of [[Joint-Account-Events]] | The same as before, also while nobody may order. This is a local choice, because that note decides only who may order and who is paid. The view says that orders are stopped. It names the event only as far as the bank has told this holder. At MA a verified death closes the account. The view then ends as for every closed account, and this holder gets the last statement and the notices on what is still open. If REVIEW decides under **Moroccan joint accounts** there that the account continues, the view returns |
 | A holder who lost control of the account | Nothing while CFG-06 or ACC-15 stops the access. The verified representative sees what the document of appointment covers |
 | Heirs | No online view. [[Account-Holder-Events]] says what they get and who decides |
 | Agent or person with a power | Only if the recorded power says that the person may see the account. What the power names, from its first day. Older entries only if the power names them. If the person may order but not see, only the own orders and their state, with the words of the notice |
@@ -52,7 +52,7 @@ The three figures come from one state of the books and add up. Each hold is list
 
 1. *Entries.* Each booked entry with everything that **Statement** in [[Customer-Information]] lists for an entry, the newest first. A wrong entry stays and the correction names it. An entry that belongs to a payment leads to that payment. Entries keep the order in which they were booked. If one is added while a person turns the pages, no other entry is repeated or left out.
 2. *Payments.* Each order and payment of the account, also one that was refused or withdrawn or came back. It shows reference, the payee as entered, account number, amount, charges, the time of receipt, its state, the time of that state and what happened to the money. At a conversion it shows both amounts and the rate. An order that is not sent shows only the days that were named at the receipt. They do not change while it waits, whatever the reason. For a sent one without a result the view gives the last text that the bank sent about it.
-3. *Two equal payments* stay two lines with two references. If the answer to an order was lost, the payer finds the order here once, if the bank has it. If not, the view says that the bank has no such order yet and how to ask. It does not tell the payer to order again.
+3. *Two equal payments* stay two lines with two references. If the answer to an order was lost, the payer finds the order here once, if the bank has it. If not, the view says that the bank has no such order yet and how to ask. It does not tell the payer to order again. After a restore **Old or missing figures** applies instead.
 4. *How far back.* Five years, or less if the account is younger. This is a proposed value, the same as for the mailbox. For older data the customer asks the bank, which answers from the records that it still has.
 5. *After the end.* The view ends with the login. Before that the customer gets the last statement and can take a copy of the texts, as [[Customer-Information]] says. What is still open afterwards reaches the former holder by notice.
 
@@ -101,6 +101,7 @@ The view shows two things apart: what is proven about the payment, and what happ
 - *Limit.* The figures are at most 60 seconds old, a proposed value. The view always names their moment. It is never older than an order or a notice that this person already gave or got. After a notice of a success the next view shows it.
 - *Older.* Show the last proven figures with their moment and say that newer entries may be missing. New orders follow their own rules and use the books, never the view.
 - *Not readable.* Say that the figures cannot be shown now, and give a way to reach the bank. Alert operations. A payment whose state cannot be read shows “We cannot show the state now”. That is not a result.
+- *After a restore.* The books can be read and still lack entries. Until every item that can concern the account is explained under **Restored copy** in [[Bank-Installation]], this point comes before all others. The figures carry the start of the lost interval as their moment, with the words that later entries may be missing. An order or a payment that the interval can touch shows “Not known since” that time, unless its result is proven from outside the copy. So does a question for an order that is not found. The view never says that there is no such order or that a payment was not executed.
 - *Notices go on.* A failure of the view delays no notice, clock or duty of the bank.
 
 ## Values and choices for the owner

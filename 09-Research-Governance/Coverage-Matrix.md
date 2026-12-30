@@ -308,7 +308,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | VEW-03 | [[Account-View]] | policy | S442 | INF-07 INF-09 | [[Account-View-Cases]] |
 | VEW-04 | [[Account-View]] | policy | S077 | INF-04 INF-10 INS-07 INS-08 INS-11 SCT-05 SCT-07 SCT-19 SCT-20 SCT-21 CLR-05 MSG-04 REC-05 REC-06 REC-07 REC-08 SCT-18 UNF-03 UNF-04 UNF-06 UNF-07 | [[Account-View-Cases]] |
 | VEW-05 | [[Account-View]] | policy | - | ACC-08 SUS-08 SUS-09 SUS-11 | [[Account-View-Cases]] |
-| VEW-06 | [[Account-View]] | policy | - | ACC-02 VEW-02 | [[Account-View-Cases]] |
+| VEW-06 | [[Account-View]] | policy | - | ACC-02 VEW-02 SYS-08 | [[Account-View-Cases]] |
 | CPL-01 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | EXC-11 | [[Customer-Complaint-Cases]] |
 | CPL-02 | [[Customer-Complaints]] | policy | S077 S335 S491 | EXC-07 EXC-11 ACC-15 INF-10 LGN-01 | [[Customer-Complaint-Cases]] |
 | CPL-03 | [[Customer-Complaints]] | policy | S491 S512 S517 | CPL-01 INF-09 | [[Customer-Complaint-Cases]] |
