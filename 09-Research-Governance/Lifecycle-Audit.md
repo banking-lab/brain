@@ -445,6 +445,40 @@ One reader followed 18 made-up customers on 30 December 2026 who had no login, c
 
 The fourth audit had opened the counter to people without a login. Nobody had asked what happens if they cannot reach it. The reader read the text and no legal source.
 
+## Fifth audit
+
+Two fresh readers followed 47 made-up lives of accounts, companies and sole traders on 30 December 2026. In 25 places two rules gave different results or none. All are corrected as drafts, and each has a public example. The readers then tried to break the corrections twice. In the first round 15 of the 25 were too wide, too narrow or left a rest. In the second round four small points were left.
+
+| No. | Area | What did not fit | Where it is corrected |
+|---|---|---|---|
+| F1 | Clearing | A denied or mistaken payment that still waited at the service was not cancelled | [[Ordinary-Transfers]] after the table of answers |
+| F2 | Balance | Money in quarantine could be spent | [[Account-Lifecycle]] **Balance** |
+| F3 | Stop | An ordinary order released after its last window could never settle | [[Stopped-Payments]] **How a stop ends**, [[Ordinary-Transfers]] step 7 |
+| F4 | Closing | Money settled before the closing went back if it was processed later | [[Account-Lifecycle]] **Settled before closing, credited after** |
+| F5 | Recall | An agreed answer failed because the bank lacked cover | [[Payment-Exceptions]] **Sending a positive answer** |
+| F6 | Seizure | No test for a seizure of a part of the balance | [[Account-Lifecycle]] **Reading these rows** |
+| F7 | Return | The last moment of the three days was not named | [[Account-Lifecycle]] **Closed under a restriction** |
+| F8 | Joint account | One holder's request to close was read in two ways | [[Account-Change-Basics]] **Words** |
+| F9 | Wrong credit | A customer who was closing fell between two rules | [[Wrong-Account-Payments]] |
+| F10 | MA | A former holder's withdrawal had no rule | [[Account-Lifecycle]] **Reading these rows** |
+| F11 | Branch | A withdrawal by telephone that nobody could confirm had no decision | [[Branch-Orders]] |
+| F12 | Correction | Two rules asked for different rights to debit | [[Account-Lifecycle]] **Reading these rows** |
+| F13 | Company | A director's closing request went on after the dissolution | [[Ending-Accounts]], [[Business-Account-Opening]] BUS-10 |
+| F14 | Company | A frozen account could end by law and pay out | [[Account-Lifecycle]] **Closed under a restriction** |
+| F15 | Company | The death of a shareholder could end the account | [[Business-Account-Opening]] **Later changes** |
+| F16 | Trader, BE | The protected bands could count once per payment | [[Sole-Trader-Accounts]] **A creditor of a trader** |
+| F17 | Company | A closed bankruptcy seemed to give the directors their power back | [[Account-Holder-Events]] |
+| F18 | Company | A report without proof had two effects | [[Business-Account-Opening]] BUS-10 |
+| F19 | Trader, FR | The private account stopped although the judgment left it out | [[Account-Holder-Events]] |
+| F20 | Attachment | One attachment on several accounts had no split | [[Account-Lifecycle]] **One national attachment on several accounts** |
+| F21 | Trader | A new trade after a bankruptcy had no rule at MA | [[Sole-Trader-Accounts]] **Death and insolvency of a trader** |
+| F22 | Instant orders | A day to decide does not fit an order of ten seconds | [[Sole-Trader-Accounts]], [[Business-Account-Opening]] |
+| F23 | Freeze | A hearing seemed to end a freeze because of an owner | [[Business-Account-Opening]] BUS-05 and BUS-09 |
+| F24 | Trader, BE | A doubt about the identity used the wrong list of grounds | [[Sole-Trader-Accounts]] TRD-04 |
+| F25 | Complaint | Nobody received the answer of a company that had ended | [[Customer-Complaints]] |
+
+The readers read the text and searched no legal source. That a company can go on after its insolvency is closed is not proved here, so the rule asks the register.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
