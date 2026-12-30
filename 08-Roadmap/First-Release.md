@@ -4,9 +4,17 @@ Proposed list · 2026-12-30. The owner decided to design this release before the
 
 ## What the release does
 
-Two banks, BE and FR, run the same software, each with its own store, login service and staff. One simulated service settles ordinary euro transfers. Two made-up customers each have a login, which the bank handed over in person, and money at the start. No check of names or signs of crime ends with an alert. Four things happen.
+Two banks, BE and FR, run the same software, each with its own store, login service and staff. One simulated service settles ordinary euro transfers. Two made-up customers each have a login, which the bank handed over in person, and money at the start. In all four runs these limits hold:
 
-1. *A payment.* The customer of BE pays the customer of FR. The order comes on an open day before 16:00, so nobody asks what holds for a late one.
+- Every order comes on an open day before 16:00.
+- No check of names or signs of crime ends with an alert.
+- No account is attached, frozen or restricted in another way.
+- No customer dies, loses control of the account or becomes insolvent.
+- Nobody denies a payment.
+
+Four things happen.
+
+1. *A payment.* The customer of BE pays the customer of FR.
 2. *A lost confirmation.* The payment settles, but BE does not hear of it. The service can answer before the end of the next business day.
 3. *A rejection.* The service rejects the payment, and the payer has the money back.
 4. *A denied access.* A login of one bank opens nothing at the other.
@@ -15,7 +23,7 @@ Two banks, BE and FR, run the same software, each with its own store, login serv
 
 ## How far the rules are
 
-Run `python3 -B scripts/release.py`. It reads the list below and prints how many of these rules are approved now. With `--rules` it prints the state of each rule. The state is worked out from [[Decision-Log]] and [[Coverage-Matrix]] and is not written here, because it would soon be wrong.
+Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn approval, so mark the old line as withdrawn instead of adding a new one. The script reads the list below and prints how many of these rules are approved now. With `--rules` it prints the state of each rule. The state is worked out from [[Decision-Log]] and [[Coverage-Matrix]] and is not written here, because it would soon be wrong.
 
 - *Approved* means that the owner approved the present text, and that the check of readiness still passes.
 - *Open for review* means that no open legal question stands in the way. The rule still needs an independent review and the owner.
@@ -58,6 +66,7 @@ Some of the 39 do touch a point that no source settles. The release keeps away f
 |---|---|---|
 | Whether a login sent by post or through the application was handed over properly, see **What stays open** in [[First-Logins]] | FLG-02 | The login is handed over in person |
 | SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04, SCT-20 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
+| What a bank may still do with money and orders when an account is attached or frozen, or its holder dies, loses control or becomes insolvent (G015, G016) | INF-04, INF-09, OPN-09, VEW-02 | None of this happens in a run. If it does, the stop rule applies |
 | Refusing an order while an alert is not settled, which carries a legal risk | SUS-04, SUS-12 | No alert occurs. If one does, the stop rule applies |
 
 So the release needs no new legal answer as long as it stays inside these limits. A smaller text can free its rules.
