@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says how a bank handles any complaint: what counts as one, when it is confirmed and answered, what the answer says and where the customer can go next. Sources and limits are in [[Customer-Complaint-Evidence]]. Public cases are in [[Customer-Complaint-Cases]]. Advertising, credit and insurance are outside the lab.
 
-**Which rule comes first.** These rules set the periods and the content of an answer. They never decide what happens to the money. EXC-07 to EXC-11 decide about a payment that was not ordered, and **Answer at MA** in [[Payment-Exceptions]] stays the rule for such a report at MA. SUS-09 keeps back a reason that must stay secret. INF-09 says how any message reaches the customer.
+**Which rule comes first.** These rules set the periods and the content of an answer. They never decide what happens to the money. EXC-07 to EXC-12 decide about a payment that was not ordered, and **Answer at MA** in [[Payment-Exceptions]] stays the rule for such a report at MA. SUS-09 keeps back a reason that must stay secret. INF-09 says how any message reaches the customer. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
 
 What the law asks is marked in **Time** and **Where to go next**. Every other point without a source in the evidence note is a local choice.
 
@@ -61,6 +61,8 @@ This is the latest day. The bank answers as soon as it knows the result. If anot
 **Inadmissible at MA.** The bank has ten business days after receipt to say with reasons that it will not examine a complaint, and it names the ways to appeal. The bank uses this only if the complaint does not concern the bank at all. At BE and FR there is no such shortcut. A complaint about somebody else gets an answer that says so.
 
 **If the person is not identified.** Ask once for what is missing, in the receipt. The period goes on. If the proof is still missing on the latest day, the answer says what the bank could check without it and reveals nothing about an account.
+
+**If the person dies or loses control.** The complaint goes on with its first day. The answer goes to the verified representative, office holder or heirs. If nobody is verified by the latest day, the bank finishes the answer, records why it was not delivered and sends it by the end of the next business day after somebody is. The complaint is closed with the finished answer. The time to go to a mediator can still end, so the letter to the heirs names that time. An answer to heirs gives no detail of what the dead holder did, unless they need it for a claim that they make. If there was a first letter about an ending, the answer says what END-04 in [[Ending-Accounts]] makes of it. It no longer counts, or it is paused, or the ending stands or goes on. Compliance approves this text. At MA it is not a special circumstance for more time by itself. This is a local choice.
 
 ## More time
 

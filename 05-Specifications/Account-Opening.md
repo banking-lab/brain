@@ -20,6 +20,8 @@ The other rules start from an account that exists. This note covers the time bef
 | OPN-08 | OPN-04 allows the account and the person has accepted the written agreement | In one recorded step repeat the search for a freeze, then create one account with its holder, agreement version, currency, a zero balance, the first state below, its entry among the bank's permitted accounts and the holder's right to use it under CFG-05. A freeze stops this step unless a recorded authorisation covers that same freeze. So does a possible match that is not settled. BE and FR open in EUR, MA in MAD. There is no overdraft. Give the person the account number only now. A replay returns the same account. If any part fails, nothing opens and OPN-04 decides again. |
 | OPN-09 | The account is open | Apply the table **First state**. From this moment the other rules treat it as any other account. |
 | OPN-10 | The account is open and the law requires a report to a national register | BE reports to the central contact point by the fifth business day. FR reports to the national file of accounts within one month. A late or failed report opens a case. It never blocks the customer's payments or undoes the opening. No live register is contacted. |
+| OPN-11 | The bank later doubts who a holder is | Follow **Doubt about the holder**. |
+| OPN-12 | An account at MA that was opened at a distance closes before the holder's visit to the branch | Follow **Closing before the visit**. |
 
 ## Checks before opening
 
@@ -107,7 +109,30 @@ A basic account at BE may cost the customer at most €12 a year. MA may charge 
 
 A suspicion or a possible listed name that comes up after the opening follows [[Stopped-Payments]].
 
-If the bank later doubts who the holder is, it does not undo the opening. It restricts the account under [[Account-Lifecycle]] and may end it under ACC-19. MA also uses that notice for an account without any credit after six months. Its directive of 2010 allows closing without notice, but the later Article 503 of the Commercial Code requires it.
+If the bank later doubts who the holder is, OPN-11 applies. MA also uses the notice of ACC-19 for an account without any credit after six months. Its directive of 2010 allows closing without notice, but the later Article 503 of the Commercial Code requires it.
+
+## Doubt about the holder
+
+This part is about who the holder is. If somebody else may have used the holder's login, that is another question, see **Doubt about who ordered** in [[Stopped-Payments]]. An expired document, an old address or a changed name is no doubt by itself. The bank then asks for the new data and the account works as before.
+
+1. *Start.* Record on the same day the fact behind the doubt. Tell the holder what is missing, how to bring it and the last day, by a way that the bank already knew. The last day is business day 10. If the fact also raises a suspicion, **What people are told** in [[Stopped-Payments]] gives the text. At MA doubt about the identity of the person who orders or receives a payment is enough for a report. SUS-03 therefore asks for one at once for each such payment, and the last day is not awaited.
+2. *Until then.* Record a bank's own debit block under ACC-08 with this ground. It covers the whole account, also a joint one. Money still comes in. An unsent order waits under ACC-09 and is refused at its time limit. A sent one goes on. Two operators can limit the block to larger or unusual payments if the fact leaves only a small risk.
+3. *Review.* The block has an owner, who checks it on every business day. Lift it on the day on which identity is confirmed. If a named document is on its way, two operators can give ten more business days once.
+4. *Last day.* If identity is confirmed, the account works again. If it cannot be verified, the law of all three countries forbids further operations for this person and requires the bank to end the relationship. These duties are in S520 Art 33 and 35, S335 L. 561‑8 and S258 circular 5/W/2017 Art 26. At BE a rule of the supervisor can allow other limits (S520 Art 33). Compliance decides so on that day and considers a report, which MA makes at once if none was made before. ACC-19 then applies, and its decision on a shorter notice names this ground. For a basic account at BE or FR compliance first checks whether a ground in **The bank ends a basic account** in [[Ending-Accounts]] is met. If none is, the block stays, REVIEW decides within five business days and names the text that prevails.
+5. *The money.* It becomes an obligation under ACC-11 and is paid only once it is verified who may receive it. The block never lets the bank keep the money as income. As a local choice, a joint account ends for all holders, because the law speaks only of the person who cannot be verified. The bank offers a holder whose identity is not in doubt an account of their own. What the holders share stays owed to them together and is paid only on an instruction that all of them can validly give or on a court decision.
+
+The block before the last day and the days are local choices. The laws set no time. A wrong block harms a real holder, so the time is short and the review is daily.
+
+## Closing before the visit
+
+The Moroccan ban on money out before the visit also covers the payout on closing. OPN-12 therefore adds a condition to ACC-11 and ACC-13.
+
+1. Before the bank confirms the closing, it tells the holder that the balance is paid only after the visit. The holder can wait with the closing.
+2. The account can close without the visit. Its balance is then an obligation to the former holder under ACC-11. The former holder can complete the visit at any branch later. The same steps confirm identity, and the bank then pays under ACC-11.
+3. If the person cannot come, compliance decides within ten business days after they say so whether identity can be confirmed in a way that the letter of 2020 treats as physical presence. Without that the money stays owed, and compliance reviews the case once a year. FHM-05 in [[Former-Holder-Money]] says whether such money ever goes to a public fund.
+4. A payment that a law requires, for example to a creditor, does not wait for the visit.
+
+If the bank ends the account itself, the same condition applies to the payout.
 
 ## Choices for the owner
 
@@ -117,6 +142,7 @@ If the bank later doubts who the holder is, it does not undo the opening. It res
 | BE refuses a basic account because of another account or savings | Do not use it | Use it. Every refusal then needs evidence of the other account |
 | MA time to decide, and an ordinary account at BE | Ten business days | Another period, stated to the customer |
 | Time before an unfinished request lapses | Six months | Another period |
+| Time to prove identity after a later doubt | Ten business days, once ten more | Another period. A longer one keeps a real holder blocked for longer |
 | MA limits an account opened on instruction to cash | Do not use it | Use it. Such customers cannot send transfers |
 
 Children and businesses are a separate question to the owner. Until it is answered a request from either is out of scope, and a test that depends on it is inconclusive.

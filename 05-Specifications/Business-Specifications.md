@@ -10,6 +10,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
 | [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |
+| [[Former-Holder-Money]] | FHM | Money that a bank still owes after an account has closed, the search for the person and the end of the debt, with [[Former-Holder-Cases]] |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |
@@ -23,13 +24,18 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Moroccan-Exchange-Controls]] | MAD | Service imports, exports, restrictions and recovery in [[Corridor-Cases]] |
 | [[Clearing-Settlement]] | CLR | Prefunding, queue order, finality and failed returns |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
+| [[Unfinished-Payments]] | UNF | International payments without a result or that cannot be credited, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
+| [[Ending-Accounts]] | END | Who may end an account, for which reason, with how much notice and in which form, with [[Ending-Account-Cases]] |
+| [[Branch-Orders]] | BRO | Orders that a holder gives at a branch, with [[Branch-Order-Cases]] |
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
 | [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
-| [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account, with [[Wrong-Account-Cases]] |
+| [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account and payments of a wrong amount, with [[Wrong-Account-Cases]] |
 | [[Customer-Information]] | INF | What a customer is told in the contract, before and after an order, on a refusal and in statements, with [[Customer-Information-Cases]] |
 | [[Customer-Complaints]] | CPL | What counts as a complaint, when it is answered, what the answer says and where the customer can go next, with [[Customer-Complaint-Cases]] |
+| [[Account-Mandates]] | MND | How the power of an agent or a director is recorded, changed and ended, and how somebody joins or leaves a joint account, with [[Account-Mandate-Cases]] |
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
+| [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.

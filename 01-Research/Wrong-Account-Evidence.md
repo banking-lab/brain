@@ -49,11 +49,15 @@ Bank secrecy at MA comes from [[Moroccan-Vigilance]] (Law 103-12, Articles 180 a
 
 S199 Article 78 keeps the rule on wrong numbers and asks that a fee for recovery is reasonable. Article 51 extends the payee check to all credit transfers, also outside the euro. Article 58 repeats for them the refund by the payer's bank and the compensation by the bank that failed. It was signed on 16 December 2026 and was not found as published on 30 December. Its publication is a reason to review WAP-01 to WAP-03 and WAP-07.
 
+## A wrong amount
+
+S335 L133-22 makes the payer's bank answer for a payment that was carried out badly until the payee's bank has received “le montant de l'opération de paiement”. It then gives back “son montant” and restores the account. S077 Article 89(1) says the same. Neither text says what follows if only a part arrived. The draft gives back the missing part, because the payee has the rest. The contrary reading is that the bank gives back the whole and settles with the payee's bank. L133-1 IV leaves L133-22 out if only one of the two banks is in France. No ruling on a wrong amount was looked for.
+
 ## Not established
 
 - Within how many days a refund counts as “without delay”.
 - Who proves that a failed check caused the wrong payment.
 - Whether the 13 months of Article 71 limit a refund for a failed payee check.
-- Whether a payee's bank may correct its own booking on a wrong account without the customer's agreement. The rules ask for agreement.
+- Whether a payee's bank may correct its own booking on a wrong account without the customer's agreement. The rules ask for agreement. [[Own-Bank-Recovery-Evidence]] gives terms of Belgian banks and a Moroccan model clause (S442, model Article 45) that allow a bank to correct its mistakes.
 - Whether a bank may give the payee's name to a payer against data protection objections. The laws ask for all relevant information and name no list.
 - Any Moroccan duty towards a payer who gave a wrong number.

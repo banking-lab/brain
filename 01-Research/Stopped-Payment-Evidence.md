@@ -22,6 +22,22 @@ Four sources were already in the registry and were read further for this note: S
 | S069 questions 155, 156, 159 and 163 | The check includes the work on an alert and cannot wait for the next business day. While an alert on a customer is open, the bank is expected to suspend instant transfers for that customer. A measure published after the daily check needs a second check that day | Commission staff answers, not binding |
 | S252 and S259, see [[Moroccan-Vigilance]] | In Morocco an identity that stays plausible after analysis is treated as a match. The result is reported within eight hours of publication | Moroccan lists. Ordinary and international payments only in this lab |
 
+## A freeze on the wrong person
+
+Read on 30 December 2026. Only the sources below were read for this question. No ruling was searched.
+
+| Source | Finding | Limit |
+|---|---|---|
+| S349, paragraphs 8 to 17 | It can happen that money of a person who was not meant is frozen because the features match. The person should turn to the bank or to the authority. The bank should use every source it has to establish who the customer is, and inform the authority if it cannot settle the question. The authority examines the claim and tells the person or the bank the result. Unsettled claims go to the Council or to the UN committee. Paragraphs 9a and 9b concern natural persons whose features match in full. They must not be worse off than a listed one, can get permissions for basic needs and should be allowed to open an account whose money is treated as frozen meanwhile. If they prove not to be listed, “the asset freeze will fall away” | Council guidance, not binding. It does not say in terms that a bank may end a recorded freeze alone |
+| S332 Article 4(1) and Article 10(1) | The authority may permit payments for basic needs such as food, rent, medicine and taxes. Freezing in good faith creates no liability unless negligence is proved | One sanctions regime. Others have similar articles, which were not compared |
+| S340, paragraphs 157 to 169 and 178 | A bank that has shown that the customer is not the person meant lifts the alert and freezes nothing. If it cannot tell, it sends the Treasury a declaration of a possible namesake with the documents. The Treasury confirms one or the other. If a doubt stays there, the bank decides itself, informs the Treasury and is not liable. If it does not freeze, it watches the customer more closely. Paragraph 178 lets banks ask the Treasury about a namesake while they carry out a freeze. A bank may keep a list of cleared customers if it checks it again after changes | French guidance. It speaks of an alert before a freeze and not of a freeze already recorded |
+| S340, paragraphs 185, 209 to 213, 271 to 275 | The authority notifies the person. Banks are invited to tell the customer that the block follows from a freeze decision, and may add how to contest it and how to get permissions. When a freeze ends the bank lifts every restriction without waiting for a confirmation. A bank that froze the wrong person because of an error of the administration counts as acting in good faith, unless it knew of the error | French guidance |
+| S335 L. 562-13 | The state answers for damage caused by a national freeze that a bank carried out in good faith | National French measures only |
+| S252, about pages 23 and 28 to 32 | A match in part is reported to the national commission. The commission can lift the measures for a party in good faith who was affected by mistake. Staff may not warn the customer before the freeze | Read through a machine summary of the file, because the direct download failed. Page numbers can be off by one |
+| S257, about pages 8 to 17 | A person who believes that a similar name is the cause can apply to the commission. It decides on basic needs within 10 days and on an appeal against the local list within 30 days | In Arabic, read through a machine summary |
+
+For Belgium the Treasury has a web page on namesakes. It could not be read, because it asks for a test that only a person can pass. Two pages of the National Bank on freezes were opened and do not mention namesakes. The rule at BE therefore rests on the European guidance alone. That a bank at BE or FR may end a recorded freeze by itself is a reading of this lab. The guidance asks it to settle the question from its own sources first.
+
 ## Suspicion of crime money
 
 | Country | Finding | Limit |
@@ -59,6 +75,10 @@ The Belgian unit accepts a report after an instant payment, and the Maltese answ
 
 ## Not established
 
+- Whether a bank at BE or FR may end a freeze that it recorded by mistake without asking the authority. SUS-11 allows it only if the features exclude the listed person, and the authority is told the same day.
+- Whether a bank must open an account for a natural person whose match is still open, as S349 paragraph 9b recommends. [[Account-Opening]] opens nothing while the match is open.
+- What an authority must do, and by when, if its own list names the wrong person. SUS-11 only says that the authority or a court can end that freeze.
+- What the Belgian Treasury asks of a bank and a customer in the case of a namesake.
 - Whether a bank at BE or FR may keep back the reason of a refusal for a mere alert or a possible listed name. No law that forbids the reason was found there, except at BE for an analysis of crime money. The rules keep it back and mark the risk.
 - Whether a bank may refuse an order because an alert is not settled at the time limit. S077 Article 79(2) points against it, S495 paragraph 43 speaks for a suspension. The rules refuse and mark this as a legal risk.
 - What a Moroccan bank must tell a customer about a refusal, and by when. The common rule is a local choice there.
