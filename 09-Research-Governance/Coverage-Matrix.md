@@ -29,7 +29,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | COR-05 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 MSG-08 | [[Corridor-Cases]] |
 | COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 ACC-27 | [[Corridor-Cases]] |
 | COR-07 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | MAD-16 COR-02 CFG-03 MSG-08 | [[Corridor-Basic-Cases]] |
-| COR-08 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | COR-07 FX-02 FX-03 MSG-08 ACC-27 | [[Corridor-Basic-Cases]] |
+| COR-08 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | COR-07 FX-02 FX-03 MSG-08 ACC-27 ACC-25 ACC-29 | [[Corridor-Basic-Cases]] |
 | ACC-01 | [[Payment-Entry]] | policy | S077 S078 S079 S084 | CFG-05 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
@@ -146,7 +146,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DEP-09 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
 | DEP-10 | [[Tokenised-Deposits]] | policy | S581 S582 S583 | DEP-06 ACC-08 ACC-09 SUS-02 LGN-01 | [[Ledger-Cases]] |
 | DEP-11 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-10 ACC-15 ACC-29 ACC-30 | [[Ledger-Cases]] |
-| DEP-12 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-05 DEP-10 ACC-26 ACC-32 END-04 | [[Ledger-Cases]] |
+| DEP-12 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-05 DEP-10 ACC-26 ACC-32 ACC-31 END-04 | [[Ledger-Cases]] |
 | DEP-13 | [[Tokenised-Deposits]] | policy | S581 S582 S077 | DEP-06 DEP-07 DEP-08 EXC-07 EXC-08 EXC-09 EXC-10 EXC-12 EXC-13 WAP-04 WAP-08 | [[Ledger-Cases]] |
 | DEP-14 | [[Tokenised-Deposits]] | policy | - | DEP-01 | [[Ledger-Cases]] |
 | ENT-08 | [[Payment-Entry]] | external | S067 | - | [[Payment-Entry-Cases]] [[Ordinary-Cases]] |
