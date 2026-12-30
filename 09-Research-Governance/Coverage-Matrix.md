@@ -393,3 +393,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 OWN-01 | [[Bank-Own-Account-Cases]] |
 | OWN-04 | [[Bank-Own-Accounts]] | policy | - | BKS-02 BKS-04 OWN-02 FX-05 | [[Bank-Own-Account-Cases]] |
 | OWN-05 | [[Bank-Own-Accounts]] | policy | - | EXC-13 CFG-05 UNF-06 OWN-02 INF-10 | [[Bank-Own-Account-Cases]] |
+| DAY-01 | [[Operating-Day]] | policy | - | OPS-03 SYS-04 CFG-02 SUS-01 | [[Operating-Day-Cases]] |
+| DAY-02 | [[Operating-Day]] | policy | - | BKS-02 BKS-04 BKS-05 OWN-04 OWN-01 COR-03 MSG-08 | [[Operating-Day-Cases]] |
+| DAY-03 | [[Operating-Day]] | policy | - | CFG-07 OPS-03 CFG-05 SUS-08 SUS-09 | [[Operating-Day-Cases]] |
+| DAY-04 | [[Operating-Day]] | policy | - | PER-01 PER-02 OPS-03 | [[Operating-Day-Cases]] |
+| DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
+| DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-04 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
