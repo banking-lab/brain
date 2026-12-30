@@ -69,7 +69,7 @@ The rules named are examples. The two optional experiments add accounts of their
   1. The difference stays open under OWN-04 until the mistake is proven and the independent reviewer of BKS-04 has confirmed it. Nothing is corrected automatically.
   2. A linked entry then puts that account of the bank right against an exposure for the same payment. At MA an exchange that was booked twice is first reversed at its own rate. The exposure is then in MAD.
   3. An allowed correction later debits the account that holds the wrong credit and ends the exposure. If that is money owed to a former holder, ACC-26 and ACC-28 decide whether it may be lowered. OWN-05 applies if the bank bears the amount.
-  4. A customer who was debited by mistake gets the money back under the rule of the payment, not through this step.
+  4. A customer who was debited by mistake gets the money back first, under the rule of the payment. That refund opens the exposure, and point 2 then ends it. If the review is ready earlier, book the refund and point 2 in one step.
 - If a court decides that nothing is owed to a former holder, the item moves to suspense until the decision, or a later one, names who gets the money. The bank does not keep it as income.
 - A customer's own deposit account can hold money that is marked quarantined or contested. It stays there and is not moved to suspense for that reason alone.
 
