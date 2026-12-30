@@ -1,6 +1,6 @@
 # Payment checks review
 
-30 December 2026. Scope is CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]] with their cases in [[Payment-Check-Cases]] and [[Stopped-Payment-Cases]]. These are 15 rules. They build on approved rules in [[Ordinary-Transfers]], [[Payment-Entry]], [[Customer-Accounts]], [[Account-Change-Basics]] and [[Operational-Evidence]]. This is a documentary review by agents. Nothing was executed. The review gives no owner approval, legal conclusion or builder release.
+30 December 2026. Scope is CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]] with their cases in [[Payment-Check-Cases]] and [[Stopped-Payment-Cases]]. These are 15 rules. They build on approved rules in [[Ordinary-Transfers]], [[Payment-Entry]], [[Customer-Accounts]], [[Account-Change-Basics]] and [[Operational-Evidence]]. This is a documentary review by agents. Nothing was executed. The review itself gives no owner approval, legal conclusion or builder release. [[Decision-Log]] records the approval that the owner gave afterwards.
 
 ## Why this set
 

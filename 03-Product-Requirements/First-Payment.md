@@ -81,7 +81,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 | Missing | Why it matters | Next step |
 |---|---|---|
-| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | CHK-01 to CHK-12 in [[Payment-Checks]] now propose them for this payment. They build on SCT-03, so the reports of CHK-01, CHK-11 and CHK-12 together show the payment and its checks. They need the owner's approval |
+| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | CHK-01 to CHK-12 in [[Payment-Checks]] hold them for this payment, and the owner approved them. They build on SCT-03, so the reports of CHK-01, CHK-11 and CHK-12 together show the payment and its checks |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
 | Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]] and FLG-01 to FLG-07 in [[First-Logins]], not approved |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
