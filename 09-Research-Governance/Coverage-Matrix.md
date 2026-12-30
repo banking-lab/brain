@@ -372,7 +372,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | KEY-05 | [[Bank-Keys]] | policy | S614 S631 S632 | KEY-02 KEY-03 KEY-04 SYS-02 CLR-07 OPS-03 | [[Bank-Keys-Cases]] |
 | KEY-06 | [[Bank-Keys]] | policy | S632 | KEY-02 KEY-05 CLR-02 CLR-04 CLR-05 CLR-08 MSG-09 REC-07 SCT-04 SCT-05 SCT-06 SCT-18 SCT-19 SCT-21 UNF-01 UNF-03 UNF-06 EXC-07 EXC-11 EXC-13 | [[Bank-Keys-Cases]] |
 | KEY-07 | [[Bank-Keys]] | policy | S633 S634 | KEY-02 KEY-03 KEY-04 CFG-02 MSG-01 SCT-04 SCT-05 SCT-06 SCT-21 | [[Bank-Keys-Cases]] |
-| KEY-08 | [[Bank-Keys]] | policy | S631 S632 | KEY-01 KEY-02 KEY-03 KEY-07 OPS-01 | [[Bank-Keys-Cases]] |
+| KEY-08 | [[Bank-Keys]] | policy | S631 S632 | KEY-01 KEY-02 KEY-03 KEY-05 KEY-07 OPS-01 | [[Bank-Keys-Cases]] |
 | OWN-01 | [[Bank-Own-Accounts]] | policy | - | BKS-01 CFG-05 ACC-04 FX-05 OPS-03 | [[Bank-Own-Account-Cases]] |
 | OWN-02 | [[Bank-Own-Accounts]] | policy | - | OWN-01 MSG-07 SCT-04 SCT-05 SCT-18 INS-08 ACC-26 ACC-27 MAD-06 EXC-01 DRM-06 SYS-08 ACC-18 ACC-28 REC-07 BKS-04 FX-05 | [[Bank-Own-Account-Cases]] |
 | OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 OWN-01 | [[Bank-Own-Account-Cases]] |
