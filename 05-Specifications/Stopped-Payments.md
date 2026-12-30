@@ -125,6 +125,7 @@ A contract can promise the bank wider rights. This note does not rely on such a 
 | Ground | What the bank may not or does not say | Why |
 |---|---|---|
 | Suspicion, report or opposition | At BE, that a report was, is being or will be made, or that an analysis is under way or possible. At FR, the report, what happened to it and the opposition. At MA, the report and the decisions about it | Law of each country |
+| Question of the unit or in a criminal inquiry | That it was asked, answered or refused | [[Authority-Questions]] gives the law and the text |
 | Alert about crime money that is not settled | That the bank is checking for crime money | Law at BE. Local choice at FR and MA, because the refusal could reveal a later report |
 | Possible listed name | That the name is being compared | Local choice. No law on this was read |
 | Fear that the payer is deceived, doubt about who ordered, or missing money | Nothing. The bank gives the real reason, unless the missing money is an amount stopped for one of the grounds above. Only the notice of a block may be left out for security | S077 Articles 79(1) and 68(3) |
