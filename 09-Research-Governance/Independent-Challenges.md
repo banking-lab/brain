@@ -9,9 +9,9 @@ Record actual reviewer findings only under [[Blocker-Resolution]]. A framing cha
 | G003 | Independent corridor and form reviewer | 2026-12-29 | passed | c62d9da4d7897c2f70421e469d6b5907ac2f1cebdd6aea9ecebac6c16e910b5c | D036 shifts advice and not legal status. ACC-18 keeps a credit apart until REVIEW in an MA safeguard procedure although loss of control is unproved. | A452 gives no authority to delay for missing wire data alone. E134 keeps immediate access. The delay is a local draft and Q015 stays qualified. |
 | G004 | Independent corridor and form reviewer | 2026-12-29 | passed | edf6e0e1c12ff91e90588825a272a933bb1adffad08695e097026261755c437d | D050 varies price, not when conversion is forced. ACC-18 credits a return to an MA account that stays open, so a MAD amount is needed at once. | A456 finds no rule that decides price or bearer. Automatic allocation stays stopped under this gap. E182 and E194 supply no return price. |
 | G007 | Independent restriction reviewer | 2026-12-29 | passed | cf2a4b9b19997aee0d4d024e7443124695600c2dff0cc567829810eefd04a5ac | D060 a creditor may be paid from restricted money that a suspended unsent order still holds, while a copied payload could still be sent. | A457 requires suspension to stop copied work and finds no proof at every exit. A459 and A463 leave it open. E212 E214 E217 E218 show no such control. |
-| G015 | Eleventh attachment and joint account reader, second round | 2026-12-30 | passed | 143a0ccbff3d1bd811d6adfc3ac43eb264ce882504139b5ef27b6087ae6f4311 | D071 the instrument decides more than the country. It does not decide alone for a natural person. Under the same European order for €180 a sent €50 is debited in France, where the subsistence sum leaves the money free, and can be contested in Belgium. | The rules handle it, because a European order covers its amount less what national law exempts. Only the wording of D071 leaves it out, so read it with D120. See below. |
-| G016 | Eleventh attachment and joint account reader, second round | 2026-12-30 | passed | d3737a29254ebf2d6ba6c637779cf0bb376ce53f2338c5037b7cc58ca549eb43 | D143 ask first whose debt it is. In France a creditor of one heir may not be able to attach that heir's undivided part at all (S378, Article 815-17, and S480). The heir's money would then be held back wrongly until a decision. | [[Account-Holder-Events]] states this under *Contrary reading* and asks for a decision the same day. See below. |
-| G017 | Eleventh attachment and joint account reader, second round | 2026-12-30 | passed | 51fabb24d93cd4b0bdc02b1285ba702ea87031d93994aeb29d879dce719afe04 | D109 first settle whose order it is. That the holder is the payer who can deny an agent's order is a reading of S371 VII.42 without a ruling. It can cost the bank the refund of a valid order. | [[Payment-Exceptions]] names the reading and the missing ruling. The search is the task `disputed-consent-rulings` in the work queue. See below. |
+| G015 | Thirteenth attachment and joint account reader | 2026-12-30 | passed | 7119777dfcb6cc7686053f7b6d57019b498ab87ad41b4f9799888ceb632c69e1 | D071 the instrument decides more than the country. That a withdrawal in Morocco still counts after an attachment reached the money is a reading without a text or ruling. If it is wrong, the payer keeps MAD 1,080 and the bank carries €100. | **Withdrawn at MA** in [[Account-Lifecycle]] marks the reading and asks counsel to confirm it for large amounts. See below. |
+| G016 | Thirteenth attachment and joint account reader | 2026-12-30 | passed | 72551ecc5eec418515438913e2805a66bfdcbcce9b0b0c802f4a180fbc8f1523 | D135 the share is right but the total moves. A bank that pays the heirs the full €200 after a payer asked for €50 back may face that payer later, and no opinion weighs this. | Rule and public case now agree that a mere request does not lower the total. The legal question is listed below. |
+| G017 | Thirteenth attachment and joint account reader | 2026-12-30 | passed | 2665cdec2c6f4b6cdaa82b0c0baa6933e6020d5ed51ab97532004f038a1325e4 | D119 the objection, more than the event, ends the other holder's power. Once an account needs all signatures, the rules do not say outright that a holder may withdraw their own sent order alone. | The public case in [[Joint-Account-Cases]] shows it. The legal question is listed below. D109 was tested for the withdrawal too. |
 
 Earlier 29 December framing passes on G014 `0009301b5c19a7a496bb211ab4fc769c93cb59d152cc5afe6ec9eb52f6d35106` and G002 `7c2f311f3bdc26cd127520bdd7cd32c8e1077176f03d51cd8253684dfdab525d` covered delayed proof, prior credit and alternative gates. Superseded by the follow-through review.
 
@@ -172,12 +172,12 @@ EXC-01 to EXC-11 each give one safe result. One choice of the owner is open in [
 - The choices for Morocco go further than the official model agreement requires.
 - The new EU regulation will require a review of EXC-07 to EXC-10.
 
-Two places give one result only when two sentences are read together, and one of them read alone gives a wrong amount. They should be made clearer before the owner is asked to approve the rules concerned. Both were clarified on 30 December 2026 with public cases, and a recheck of the new text is still due:
+Two places give one result only when two sentences are read together, and one of them read alone gives a wrong amount. They should be made clearer before the owner is asked to approve the rules concerned. Both were clarified on 30 December 2026 with public cases, and the recheck of the new text found nothing that blocks:
 
 - An unsent order is opposed by the unit that receives reports of suspicion. It also lacks a required signature or was given with a dead holder's login. **Orders without valid consent** in [[Account-Holder-Events]] says to release the hold. [[Stopped-Payments]] keeps every stop until each ground has ended, but its express priority names only a withdrawal or a denial.
 - One director's login was used, and another director who may bind the company alone denies the order. The table **Who can deny** in [[Payment-Exceptions]] says that another director cannot. The paragraph below it says that a company denies through whoever may bind it alone or together. No public case covers this.
 
-[[Stopped-Payments]] does not yet say three things. Does an alert about one joint holder stop an order of the other? Can an attachment and a stopped amount count the same euros? With €250, an attachment of €120 and €50 stopped, €80 or €130 could be spendable, and €80 is the cautious result. What follows when an opposition on a closed account outlasts the three days for a SEPA return?
+At that commit [[Stopped-Payments]] did not say three things. Does an alert about one joint holder stop an order of the other? Can an attachment and a stopped amount count the same euros? With €250, an attachment of €120 and €50 stopped, €80 or €130 could be spendable, and €80 is the cautious result. What follows when an opposition on a closed account outlasts the three days for a SEPA return?
 
 Seven smaller points can wait:
 
@@ -193,3 +193,44 @@ These legal questions are new. The two of G015 are now open in [[Lifecycle-Evide
 
 - **G016 and G017** — May a bank keep the customer's money under an opposition after the order was withdrawn, denied or found invalid?
 - **G017** — If one person who may bind a company alone denies an order that another gave, does the refund deadline start?
+
+Those three results, now superseded, were at the revisions of commit `3aa443d`: G015 `143a0ccbff3d1bd811d6adfc3ac43eb264ce882504139b5ef27b6087ae6f4311` passed, G016 `d3737a29254ebf2d6ba6c637779cf0bb376ce53f2338c5037b7cc58ca549eb43` passed and G017 `51fabb24d93cd4b0bdc02b1285ba702ea87031d93994aeb29d879dce719afe04` passed. The same reader then rechecked the two clarified places at commit `385042b` and found nothing that blocks. PR 87 answered three smaller points of that recheck. ACC-16 still has no pointer to the hold that an opposition keeps.
+
+A reader new to the notes made a thirteenth challenge of the three gaps at commit `054bd2e`, after more than ten new rule notes had been added. The reader tested those notes only where they meet the gaps. G017 passed. G015 and G016 were objected to with one blocking point each, at `e89f17a2480f1f5dcd06ce8d9e4536ace4ae25279a067267ca9595f9a5641ea4` and `6ce4dfbdda70e0ee80ef7041a70bbcd81b549837fe9b920940eee50b1e5b197c`. The revision of G017 was `d1e819068f9e26746add4dfd4cd34b1dd6ace5e1acefd93b7707f1e30e9f6dbf`. PR 113 answered both points, and the same reader, who had proposed no wording, checked the answers at commit `e8dc481`. All three gaps passed there. The results in the table and V051 to V053 in [[Opinion-Challenges]] belong to `e8dc481`, and no opinion needs to be revised. A pass is no approval, and the gaps stay open because legal evidence is still missing. These findings still need checking at the sources.
+
+At `054bd2e` G015 had one blocking conflict between express rules. A payer in Morocco can withdraw an order until the debit, also after the sending. A company has MAD 2,000, of which MAD 1,080 is held for a sent €100. An attachment makes that amount contested, the company withdraws and the creditor then releases the attachment unpaid. [[Unfinished-Payments]] and [[Moroccan-Exchange-Controls]] allow no debit. [[Account-Lifecycle]] listed what stops the debit after a release, and a withdrawal was not in the list. The company would have lost MAD 1,080. Now the final amount is the same whether the withdrawal or the attachment comes first. The reader also traced a limit, a payment to the creditor, a freeze, an opposition, a closing, a death and a joint account.
+
+G016 had one blocking conflict between a rule and its public case. A payer says that €50 was sent by mistake to an estate of €200, and A's creditor has attached €40. The rule had been changed to say that a mere request is no claim, so A gets €60 and B €100. The case still gave €35 and €75 and forbade the other result. It now gives €60 and €100, and €35 and €75 only if the payer goes to court.
+
+The reader found SUS-12 and the part on a payment that FR passes on sound where they meet money that is attached, inherited or on a joint account. At `054bd2e` [[Held-Money-Options]] was a fair basis and [[Owner-Choices]] stated the choices on these gaps as the rules have them. The owner has since chosen option B.
+
+In these places the rules leave a doubt or need two notes to be read together, and there is one safe result:
+
+- ACC-15 resumes "the normal rules, including the final debit" when a reported death is disproved. It does not point to **Withdrawn at MA**, so a reader of that row alone could debit a withdrawn order. This pointer should come first.
+- After a limit to MAD 500, no day is named for the decision on a withdrawn amount. It stays held under the limits of the fallback.
+- SUS-12 does not say how to find what is left of a listed payer's credit in a mixed balance. The higher amount stays unusable.
+- [[Account-Lifecycle]] does not say whether Saturday counts in the French 15 working days. The later day is safe.
+- An international credit reaches a closed and attached account in Belgium. It stays until a decision.
+- A token transfer waits while a European order covers only a part of the balance. ACC-09 lets it go on, and one sentence in [[Tokenised-Deposits]] can be read to stop it.
+- A bank in between passes on too much to an attached payee. The excess stays unusable.
+- There is an open name alert about one heir, and another heir asks for a share. Nobody is paid until the alert is settled.
+- One joint holder may close the account alone and names an own account. The money goes out on the word of both.
+- A frozen company account in France is dissolved. BUS-10 says that it closes and ACC-13 that it does not end without permission. The money stays restricted either way.
+
+These wording points can wait:
+
+- The authorisation path and the repeated test in ACC-10 do not lead to the rule on a withdrawal.
+- **Withdrawn at MA** asks counsel to confirm "a large amount" without naming one.
+- The time limits for held money are missing from the numbered choices in [[Owner-Choices]], and its value table does not say whether Saturday is a working day.
+- After a death in France, a request to close waits for a confirmation while a notice of leaving works at once.
+- [[Joint-Account-Claims]] does not repeat that a mere request is no claim.
+- **Orders without valid consent** does not mention that a report period can end on a closed day.
+- In **One-off sum** a new sentence separates "it" from the creditor.
+
+These legal questions were not found recorded as open under a gap. They stay here until the notes that own the evidence take them over:
+
+- **G015** — Does a withdrawal in Morocco still count after an attachment or freeze reached the money, and does the money then fall to the creditor? Does Saturday count in the 15 working days of S334 L162-1? Does a closed last day extend the creditor's 15 days in S334 R. 162-5? May the bank free the payer's money when only the payee is a confirmed listed person? [[Stopped-Payment-Evidence]] discusses the last one.
+- **G016** — May a bank pay the heirs money that a payer has asked back?
+- **G017** — May one holder in Morocco withdraw their own sent order alone once the account needs all signatures?
+
+The reader opened S250 Article 521 on the ministry's site, and S334 L162-1 and R. 162-5 to R. 162-8 in an unofficial copy. No other source was opened, and none in the recheck. The evidence note for company accounts was not read. Matrimonial property, usufruct, foreign estates, several currencies, an attachment on a French company while its only shareholder takes it over, and the arithmetic of most older cases were not tested. No program over orders of events was run. Customer information, complaints, book controls and ordinary transfers were read only where they meet the gaps.
