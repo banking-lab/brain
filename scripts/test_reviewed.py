@@ -174,6 +174,41 @@ class ReviewedTests(TestCase):
         self.commit()
         self.refused("challenge")
 
+    def test_an_honest_challenge_excuses_no_early_review(self):
+        skill = ".agents/skills/research-domain/SKILL.md"
+        text = (self.root / skill).read_text(encoding="utf-8")
+        self.git("rm", "-q", skill)
+        self.change("Changed")
+        self.record("independent review")
+        self.commit()
+        self.record("challenge")
+        self.commit()
+        self.write(skill, text)
+        self.commit()
+        self.refused("independent review")
+
+    def test_one_unreadable_commit_keeps_a_challenge_open(self):
+        self.git("rm", "-q", ".agents/skills/research-domain/SKILL.md")
+        self.commit()
+        self.write("Unread.md", "# Unread")
+        self.commit()
+        self.change("Changed")
+        self.record("challenge")
+        self.record("independent review")
+        self.commit()
+        load, calls = approvals.load, []
+
+        def first_fails(*args, **more):
+            calls.append(args)
+            if len(calls) == 1:
+                raise KeyError("x")
+            return load(*args, **more)
+
+        with patch.object(approvals, "load", side_effect=first_fails), redirect_stdout(StringIO()) as out:
+            reviewed.check(self.root, "main", False)
+        self.assertIn("KeyError", out.getvalue())
+        self.assertIn("missing skill", out.getvalue())
+
     def test_a_long_branch_is_inconclusive(self):
         self.change("Changed")
         self.record("challenge")

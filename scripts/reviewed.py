@@ -52,15 +52,16 @@ def check(root, base, staged):
             audit = approvals.load(root, commit, strict=False)
             missing -= {r for r in open_here if computed(audit, *r[:2]) == r[2]}
             # The revision of a rule set also covers checks that do not run when a file is missing or wrong. Another one then says nothing.
-            if audit.errors:
+            if audit.errors and any(kind not in FIND for kind, _, _ in missing & open_here):
                 partly.append(f"{commit[:9]} ({audit.errors[0]})")
         except Exception as error:
             unread.append(f"{commit[:9]} ({type(error).__name__})")
         if not missing:
             return
+    # A challenge that every commit refutes is refused first. The doubt about the other records shows once it is gone.
     if partly and not unread and any(kind in FIND for kind, _, _ in missing):
         missing, partly = {r for r in missing if r[0] in FIND}, []
-    unread += partly if any(kind not in FIND for kind, _, _ in missing) else []
+    unread += partly
     names = ", ".join(f"{kind} of {key} at {revision[:8]}" for kind, key, revision in sorted(missing))
     text = (f"No compared commit gives the revision of this new record: {names}. The text and its result may have arrived together. "
             "Take the record out, commit the text, have that commit read and record what the answer says. If it was read before, that was "
