@@ -38,13 +38,13 @@ The line covers CLR-08 and its prerequisites at that revision only, which includ
 
 ## 2026-12-30 — Product direction and coverage method as standing guidance
 
-The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md).
+The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md). The request was an instruction, and no question is on record. The deciding words were “Treat its product vision, completeness methodology and durable directive workflow as standing guidance from now on.”
 
 This adopts a direction and a way of working. The milestones, inventory and tests in [[Product-Coverage]] and [[Roadmap]] remain proposals. This entry approves no banking rule, no feature, no run and no handoff to builders.
 
 ## 2026-12-30 — Vendor software and independent installations
 
-The owner clarified the three-bank decision of 2026-12-28. The provider ships a common product. For a given release, each bank receives the same backend binaries, CLI, SDK packages and UI distributions. A bank configures and deploys its copy without a bank-specific build of the vendor core. It operates its own backend processes, databases, identity integration, sessions and branding. No bank relies on another bank's application runtime or direct database access. The simulated networks and correspondent accounts remain separate interbank arrangements.
+The owner clarified the three-bank decision of 2026-12-28. The provider ships a common product. For a given release, each bank receives the same backend binaries, CLI, SDK packages and UI distributions. A bank configures and deploys its copy without a bank-specific build of the vendor core. It operates its own backend processes, databases, identity integration, sessions and branding. No bank relies on another bank's application runtime or direct database access. The simulated networks and correspondent accounts remain separate interbank arrangements. This entry came in with pull request 121. The owner's own words for it are not on record here. The owner later made its product vision standing guidance, see the entry above.
 
 This decision establishes the deployment boundary. Supported release combinations, upgrade windows, extension mechanisms and particular banking policies remain open. See [[Product-Coverage]] for proposed tests.
 
