@@ -46,4 +46,4 @@ S253, S254, S277, S335, S371, S377, S520 and S523 were already in the registry a
 
 One French bank publishes its periods (S659). It keeps the data of the account, the complaints and the checks five years after the last account has closed, and data for books and taxes five years longer. That supports the five years at FR and proves no duty. It counts the ten years for a payment from the closing of all accounts, and the draft counts them from the end of the year of the booking. It keeps recorded calls about payments seven years after the call. No list of a Belgian or Moroccan bank was compared.
 
-The Belgian law of 30 July 2018 and the original of the Moroccan decree could not be opened. The duty to tell people about a leak of data, the rules on cookies and those on the staff of a bank were not read.
+The Belgian law of 30 July 2018 and the original of the Moroccan decree could not be opened. The duty to tell people about a leak of data was not read for this note. [[Data-Leak-Evidence]] holds it. The rules on cookies and those on the staff of a bank were not read.
