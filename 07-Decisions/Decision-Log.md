@@ -10,6 +10,28 @@ The owner answered three questions that the drafts had left open, by choosing on
 
 The question on held money did not name the numbers of days in the stages, the last decision maker, refunds from the bank's own money or the Belgian computation. They stay proposals. Whether children may hold accounts stays open. This entry approves no text of a rule, no legal conclusion, no run and no handoff to builders.
 
+## 2026-12-30 — Three choices for payments that somebody disputes
+
+The owner answered three questions about the drafts in [[Payment-Exceptions]] and took the suggested answer each time. The choices are the owner's.
+
+- “Let it stand”. Somebody who cannot deny a payment reports it, nobody who can deny it answers and nothing points to misuse. The payment stands, and nothing is refunded until somebody entitled to deny it does. The owner was told that a login record alone does not prove consent and that no ruling on this was found.
+- “Keep the stronger protection”. The bank in Morocco does not use the two defences of the model agreement of Bank Al-Maghrib. A late report alone is no reason to refuse a refund, and the bank must show more than its own login record. The owner was told that no ruling was found and that local counsel must still confirm this.
+- “Always ask first”. If a denied payment stayed inside one bank, the bank asks the payee before it takes the money back, also if its terms would allow a debit without asking. The owner was told that the bank bears the loss if the payee refuses or spends the money.
+
+The third question named only a denied payment. That the bank also asks after its own mistake stays a proposal, see [[Owner-Choices]]. This entry approves no text of a rule, no legal conclusion, no run and no handoff to builders.
+
+## 2026-12-30 — Basic exception rules approved
+
+The owner approved EXC-01, EXC-04, EXC-05, EXC-07 and EXC-08 in [[Payment-Exception-Basics]] at the revisions below by choosing “Approve the five rules”. The rules had passed the second independent review recorded in the next entry. The owner was told of two findings first. The refund despite evidence of consent goes further than one Belgian order and a French recommendation ask. A customer who knowingly approved a payment but was deceived gets no refund, although some French courts are reported to give one. [[Exception-Basics-Review]] lists the other risks and the known limits the owner was pointed to.
+
+- Owner approved EXC-01 d368e8e97f7af17cd6d2fc190da67062916631e48ca43884025804eb730d7211
+- Owner approved EXC-04 01cb906b5afa3be83a422e8870b454c59217ef2ff3b96ea254d626f9dab54aa5
+- Owner approved EXC-05 e5343270cf92e3f90fbdb50ce137ed2cc1b83b3994b33a0ffb6b303a3b2b0e01
+- Owner approved EXC-07 e3f3efef3628759572351fb40db883a58dfb5e10f33db3b7b4b9e192d21df61d
+- Owner approved EXC-08 71492240cadd5beee4413379f6d150ef834a71c6e4d7ae0e904d62f1528c94f5
+
+The approval covers these five rules at those revisions only. Their prerequisites were already approved below. It approves none of the other exception rules, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The note still carries the heading of a draft for that reason.
+
 ## 2026-12-30 — Second review of the basic exception rules
 
 This entry records a review, not an owner decision. After the review below, a search found rulings on payments that a customer denies, see [[Disputed-Consent-Evidence]]. EXC-01, EXC-04, EXC-05, EXC-07 and EXC-08 share one note, and its text was corrected before the owner had answered the request for approval, so that request was withdrawn. A new reader who had seen no earlier version and the source reviewer read the corrected text until nothing was left that must be fixed. [[Exception-Basics-Review]] owns the findings and what the owner should know. Nothing was executed.
@@ -20,7 +42,7 @@ This entry records a review, not an owner decision. After the review below, a se
 - Independent review passed EXC-07 e3f3efef3628759572351fb40db883a58dfb5e10f33db3b7b4b9e192d21df61d
 - Independent review passed EXC-08 71492240cadd5beee4413379f6d150ef834a71c6e4d7ae0e904d62f1528c94f5
 
-The lines cover these rules at those revisions only and replace the ones below. The owner has not approved them. No builder release follows.
+The lines cover these rules at those revisions only and replace the ones below. When this review was recorded the owner had not approved them. The entry above holds the later approval. No builder release follows.
 
 ## 2026-12-30 — Independent review of the basic exception rules
 

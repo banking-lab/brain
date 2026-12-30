@@ -42,7 +42,7 @@ If the last day for an answer, an objection or a report of a person is a closed 
 - *A change of the contract.* Under INF-02 a rejection on that next business day counts from the start of the change.
 - *Never shorter.* This rule only gives a person more time. It moves no step that the bank must take, and no scheme period between banks.
 - *The bank's own step.* If the bank must act at the latest on a closed day, it acts on the last business day before it. If the bank may act only after a period has passed, it waits until the whole period has ended and until the time of the person under this part has ended too. It can then act from the next business day on, unless its own rule names another day.
-- *The 13 months.* This is about EXC-07, and about WAP-02, WAP-05 and LGN-08, which use the same period. EXC-07 does not say what a closed last day changes. A report on the next business day goes to REVIEW on that day, with this question and the possible refund deadline recorded, and REVIEW decides before that deadline. It treats it as in time at BE, and at FR as a cautious reading. No ruling on this period was found.
+- *The 13 months.* This is about EXC-07, and about WAP-02, WAP-05 and LGN-08, which use the same period. EXC-07 does not say what a closed last day changes. A report on the next business day goes to REVIEW on that day, with this question and the possible refund deadline recorded, and REVIEW decides before that deadline. It treats it as in time at BE, and at FR as a cautious reading. No ruling on this period was found. The approved text of EXC-07 agrees with this but does not say that the possible refund deadline is recorded. It should get one sentence on that when it is next opened for another reason.
 
 ## Something happens during the period
 
