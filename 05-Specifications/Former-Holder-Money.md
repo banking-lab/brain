@@ -30,7 +30,7 @@ Periods are counted as in **Counting** in [[Dormant-Accounts]]. [[Counting-Perio
 - Each amount has its own entry: former holders, amount, currency, cause, day it was owed, day it became free, restrictions, last sign, known addresses and every message. BKS-05 lists it with its age.
 - The bank charges no fee on it and pays no interest unless the agreement or the law gives some. It never offsets it, books it as income or reopens the account. That holds for small amounts too.
 - As a local choice the bank never relies on the time after which a claim can no longer be enforced. Those times are ten years at BE, five at FR and fifteen or five at MA. Whether and from when they run for this money is open. Such a time ends no entry.
-- The record and the addresses are kept as long as the debt exists and until any claim against the fund has ended. For money whose deposit could not be told to the person they are kept without an end.
+- The record and the addresses are kept as long as the debt exists and until any claim against the fund has ended. For money whose deposit could not be told to the person they are kept as long as the bank can still owe it. The record then holds only what is needed to recognise and pay the person, as **How long data stay** in [[Personal-Data]] says.
 
 ## Finding the person
 
@@ -79,7 +79,7 @@ An answer of the identified person without everything needed is a sign. It gives
 
 1. The former holder has the money, proven by settlement.
 2. Somebody who can receive it for them has it: a representative, an office holder, the heirs, or a creditor under a court or enforcement decision.
-3. The fund has proven that it received the money, and the former holder has been told of the deposit. If that message did not reach the person, the entry is closed as sent to the fund, but the bank still answers for it. It keeps the record without an end. A payment that compliance then allows is the bank's own loss, less what the fund paid.
+3. The fund has proven that it received the money, and the former holder has been told of the deposit. If that message did not reach the person, the entry is closed as sent to the fund, but the bank still answers for it. It keeps the record as long as it can still owe the money. A payment that compliance then allows is the bank's own loss, less what the fund paid.
 4. A court decides that nothing is owed.
 5. The money was held for a payment, and that payment is proven before a payout has been sent. The entry then settles it, as ACC-13 and UNF-03 say. If a legal restriction covers or could cover the entry, **Limit** in [[Account-Change-Basics]] comes first.
 
