@@ -346,7 +346,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PER-02 | [[Counting-Periods]] | mixed | S576 S577 S578 S579 S580 S371 S335 | PER-01 EXC-07 INF-02 WAP-02 WAP-05 LGN-08 MND-03 | [[Counting-Period-Cases]] |
 | PER-03 | [[Counting-Periods]] | policy | - | PER-01 LGN-01 UNF-06 MND-03 SUS-11 INF-09 | [[Counting-Period-Cases]] |
 | PER-04 | [[Counting-Periods]] | policy | S491 | PER-01 EXC-13 CPL-04 | [[Counting-Period-Cases]] |
-| INF-01 | [[Account-Contract]] | policy | S077 S371 S335 S442 S748 | - | [[Bank-Setup-Cases]] |
+| INF-01 | [[Account-Contract]] | policy | S077 S371 S335 S442 S749 | - | [[Bank-Setup-Cases]] [[Customer-Side-Cases]] |
 | INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-31 END-02 END-03 | [[Customer-Information-Cases]] |
 | INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 SCT-02 UNF-01 WAP-07 MSG-02 | [[Customer-Information-Cases]] |
 | INF-04 | [[Customer-Information]] | policy | S077 S371 S335 S442 S510 | INS-17 INS-18 INS-19 SCT-02 SCT-07 SCT-11 SCT-12 SCT-18 SCT-21 ACC-26 EXC-07 EXC-09 INF-09 VOP-01 VOP-02 VOP-03 VOP-04 WAP-02 WAP-05 WAP-06 | [[Customer-Information-Cases]] |
@@ -356,23 +356,23 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
 | INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-26 ACC-32 ACC-15 ACC-31 ACC-33 WAP-03 | [[Customer-Information-Cases]] |
 | INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 S471 S378 S472 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-26 WAP-02 WAP-05 CFG-05 | [[Customer-Information-Cases]] |
-| NTC-01 | [[Payment-Notices]] | policy | S077 S371 S335 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 ENT-09 SCT-01 SCT-02 SCT-08 SCT-10 | [[Customer-Side-Cases]] |
-| NTC-02 | [[Payment-Notices]] | policy | S077 S371 S335 S510 | SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-11 SCT-12 SCT-18 SCT-21 ENT-10 VOP-02 CHK-09 NTC-05 | [[Customer-Side-Cases]] |
-| NTC-03 | [[Payment-Notices]] | policy | S077 S371 S335 | SCT-13 ENT-09 ENT-10 ACC-01 MSG-02 CHK-08 CHK-09 SCT-03 NTC-05 | [[Customer-Side-Cases]] |
-| NTC-04 | [[Payment-Notices]] | policy | S077 S371 S335 | SCT-05 SCT-10 CHK-09 CHK-10 NTC-05 | [[Customer-Side-Cases]] |
+| NTC-01 | [[Payment-Notices]] | policy | S077 S371 S335 S749 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 ENT-09 SCT-01 SCT-02 SCT-08 SCT-10 | [[Customer-Side-Cases]] |
+| NTC-02 | [[Payment-Notices]] | policy | S077 S371 S335 S510 S749 | SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-11 SCT-12 SCT-18 SCT-21 ENT-10 VOP-02 CHK-09 NTC-05 CHK-07 CHK-12 | [[Customer-Side-Cases]] |
+| NTC-03 | [[Payment-Notices]] | policy | S077 S371 S335 | SCT-13 ENT-09 ENT-10 ACC-01 MSG-02 CHK-08 CHK-09 SCT-03 NTC-05 R6 | [[Customer-Side-Cases]] |
+| NTC-04 | [[Payment-Notices]] | policy | S077 S371 S335 S749 | SCT-05 SCT-10 CHK-09 CHK-10 NTC-05 CHK-11 CHK-12 | [[Customer-Side-Cases]] |
 | NTC-05 | [[Payment-Notices]] | policy | S077 S509 S371 S335 | INF-01 OPS-09 CUS-05 CUS-06 | [[Customer-Side-Cases]] |
 | NTC-06 | [[Payment-Notices]] | policy | S077 S335 S371 | NTC-05 REC-07 | [[Customer-Side-Cases]] |
 | SEE-01 | [[Payment-View]] | policy | S077 | CFG-05 CHK-09 CUS-05 | [[Customer-Side-Cases]] |
-| SEE-02 | [[Payment-View]] | policy | - | SEE-01 ACC-02 ACC-05 | [[Customer-Side-Cases]] |
+| SEE-02 | [[Payment-View]] | policy | - | SEE-01 ACC-02 ACC-05 CHK-03 CHK-07 CHK-11 CHK-12 | [[Customer-Side-Cases]] |
 | SEE-03 | [[Payment-View]] | policy | S077 | SEE-01 MSG-02 SCT-01 SCT-02 | [[Customer-Side-Cases]] |
-| SEE-04 | [[Payment-View]] | policy | S077 | SEE-03 NTC-02 NTC-03 SCT-03 SCT-04 SCT-05 SCT-06 SCT-18 SCT-21 REC-05 REC-07 | [[Customer-Side-Cases]] |
-| SEE-05 | [[Payment-View]] | policy | - | SEE-02 SEE-04 CHK-09 | [[Customer-Side-Cases]] |
+| SEE-04 | [[Payment-View]] | policy | S077 | SEE-03 NTC-02 NTC-03 SCT-03 SCT-04 SCT-05 SCT-06 SCT-18 SCT-21 REC-05 REC-07 NTC-04 | [[Customer-Side-Cases]] |
+| SEE-05 | [[Payment-View]] | policy | - | SEE-02 SEE-04 CHK-09 CHK-03 CHK-07 CHK-11 CHK-12 NTC-03 | [[Customer-Side-Cases]] |
 | SEE-06 | [[Payment-View]] | policy | - | SEE-02 SEE-04 OPS-09 | [[Customer-Side-Cases]] |
-| CUS-01 | [[First-Customers]] | policy | S520 S335 S371 | SUS-01 CFG-05 CFG-07 SYS-02 | [[Customer-Side-Cases]] |
-| CUS-02 | [[First-Customers]] | policy | S335 S371 S520 | CUS-01 INF-01 CFG-05 ACC-02 SUS-01 | [[Customer-Side-Cases]] |
+| CUS-01 | [[First-Customers]] | policy | S520 S335 S371 S624 | SUS-01 CFG-05 CFG-07 SYS-02 | [[Customer-Side-Cases]] |
+| CUS-02 | [[First-Customers]] | policy | S335 S371 S520 | CUS-01 INF-01 CFG-05 ACC-02 SUS-01 VOP-01 ACC-01 | [[Customer-Side-Cases]] |
 | CUS-03 | [[First-Customers]] | policy | S077 S078 S371 S335 | CUS-02 SYS-02 | [[Customer-Side-Cases]] |
 | CUS-04 | [[First-Customers]] | policy | S078 S077 | CUS-03 SYS-01 OPS-01 | [[Customer-Side-Cases]] |
-| CUS-05 | [[First-Customers]] | policy | S078 | CUS-04 CFG-05 OPS-03 | [[Customer-Side-Cases]] |
+| CUS-05 | [[First-Customers]] | policy | S077 S078 | CUS-04 CFG-05 OPS-03 ENT-09 | [[Customer-Side-Cases]] |
 | CUS-06 | [[First-Customers]] | policy | S077 S078 S371 S335 | CUS-04 CUS-05 SCT-03 EXC-07 EXC-08 OPS-09 | [[Customer-Side-Cases]] |
 | VEW-01 | [[Account-View]] | policy | S078 S442 S621 | CFG-05 CFG-06 MND-01 MND-03 MND-05 ACC-15 ACC-33 | [[Account-View-Cases]] |
 | VEW-02 | [[Account-View]] | policy | - | ACC-02 ACC-08 ACC-28 ACC-30 ACC-33 | [[Account-View-Cases]] |

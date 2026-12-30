@@ -69,7 +69,7 @@ The share says nothing about the design or about work on rules that are missing.
 | Events handed to a person | HND-01 HND-02 HND-03 | |
 | Evidence for the judge | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 | OPS-07 |
 
-An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. The rules of [[Handed-Over-Cases]], [[Name-Check-Link]] and [[Service-Setup]] came later and fill gaps that the first reader had found. Every rule that the steps in [[First-Payment]] name is in it.
+An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. The rules of [[Handed-Over-Cases]], [[Name-Check-Link]] and [[Service-Setup]] came later and fill gaps that the first reader had found. The NTC, SEE and CUS rules replaced longer drafts later. The two readers did not see them. Every rule that the steps in [[First-Payment]] name is in it.
 
 ## Why rules are held up
 
@@ -94,13 +94,15 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | Done. The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
 | 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
-| 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Drafted in [[Payment-Notices]] and [[Payment-View]] as short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. They need an independent review and the owner, together with steps 5 and 6 |
+| 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Drafted in [[Payment-Notices]] and [[Payment-View]] as short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. They need an independent review and the owner. Steps 4 to 6 go to the owner together, because their rules name each other |
 | 5 | CUS-01 CUS-02 | Drafted in [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
-| 6 | CUS-03 to CUS-06 | Drafted in [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02, LGN-04 and LGN-05 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
+| 6 | CUS-03 to CUS-06 | Drafted in [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
 | 7 | OWN-01 to OWN-04, BKS-06, DAY-01 DAY-02 DAY-04 DAY-06, LIQ-01 LIQ-02 | Review them as they are |
 | 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Review them as they are. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
 
-A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them.
+A fresh reader followed the four runs with exact amounts through the rules that stood in the list on that day. The money added up in each of them. That was before the NTC, SEE and CUS rules, so the texts and figures of these need a run of their own.
+
+Some drafts of steps 7 and 8 still name the longer drafts, SYS-03, SYS-04 and DAY-01 among them. Before their review, name CUS-02 there instead of OPN-08, CUS-05 instead of the part of SYS-04 on signing in, and NTC-02 to NTC-05 instead of INF-04. Otherwise the longer drafts come back with them.
 
 No legal question stands in the way of steps 4 to 8. A shorter text for this release is a choice for a simpler design. It costs a second text that must agree with the first.
 

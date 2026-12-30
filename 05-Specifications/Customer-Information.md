@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-For an ordinary euro payment of a private sole holder between BE and FR, NTC-01 to NTC-06 in [[Payment-Notices]] take the place of INF-03 to INF-06 and INF-09. This note adds what they leave to it.
+For an ordinary euro payment of a private sole holder between BE and FR, NTC-01 to NTC-06 in [[Payment-Notices]] take the place of INF-03 to INF-06 and INF-09, and NTC-06 of the part of INF-10 on notices of this payment. This note adds what they leave to it.
 
 This note says what a bank tells its customer about a payment and an account: in the contract, before an order, after it, on a refusal and in regular statements. Sources and limits are in [[Customer-Information-Evidence]]. Public cases are in [[Customer-Information-Cases]]. What an account shows between two statements is in [[Account-View]]. Opening an account, yearly tax documents and advertising are outside this note.
 

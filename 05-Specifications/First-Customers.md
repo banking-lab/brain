@@ -14,8 +14,10 @@ These rules give a bank of the first release its customers. They say how a made-
 - the text on personal data, in [[Personal-Data]]
 - a login for an agent, a joint holder or a signer, and one that is sent or activated at a distance, in [[First-Logins]]
 - what follows for orders that were given with a lost login, and a change of telephone number or address, in [[Lost-Logins]]
+- a payment that was debited when the login is reported and is proven not to have left the bank, in [[Handed-Over-Cases]]
 - a change of the identity provider and a restored copy, in [[Bank-Installation]]
 - how the first money reaches an account, in [[Bank-Own-Accounts]] and [[Corridor-Basics]]
+- a provider that looks at the account or starts a payment for the customer. The law gives the customer a right to use one, so a real bank cannot leave this out. No rule of this release covers it
 - the end of an account, in [[Ending-Accounts]] and [[Account-Lifecycle]].
 
 If such a point occurs and its draft is not approved, the case goes to REVIEW, and every time limit goes on running.
@@ -39,7 +41,7 @@ A declared fact stands in place of the check that the law asks for. A judge can 
 
 1. One admitting operator enters the person with the declared facts. A second one compares them with the declaration of the run and confirms. An operator cannot confirm an own entry and cannot admit themselves.
 2. The bank compares the person with the freeze lists that it uses, as SUS-01 asks for its customers, and records the list version.
-3. If a fact is missing or differs, or the comparison finds a possible match or could not be made, nobody is admitted and no account opens. The case goes to REVIEW. The person hears only that the bank cannot open the account now.
+3. If a fact is missing or differs, or the comparison finds a possible match or could not be made, nobody is admitted and no account opens. The case goes to REVIEW. The person hears only that the bank cannot open the account now. A real bank would have to give its reason in writing, unless a law forbids it, and say where the person can turn.
 4. Somebody whom the run does not declare for this bank is not admitted. A customer of the other bank counts as nobody here.
 
 ## The account
@@ -78,28 +80,33 @@ Opening an account changes no setting of the bank and needs no administrator. An
 5. *Wrong attempts.* After five in a row the login is blocked for one hour. The screen then says that it is blocked and until when, and the holder is told by letter and e-mail that the next five in a row block it until **Block and new login** has been followed. An attempt during the hour is refused and does not count. A successful sign-in sets the count to zero. The end of the hour does not. The screen never says which element was wrong. The count survives a restart.
 6. *An unknown login.* An attempt with an identifier that the bank does not know gets the same words and the same behaviour as a wrong attempt with a known one.
 7. *The provider fails.* Nobody can start a session, and operations are alerted. A session that is open ends at its normal time. Payments, notices and time limits go on. A report under CUS-06 still blocks at once.
-8. *Employees* sign in under the same points 1, 2, 4 and 6. Which rights they have is a matter of [[Bank-Administrators]] and CFG-05.
+8. *Employees* sign in under the same points 1, 2, 4 and 6. After five wrong attempts in a row their login is blocked for one hour with an alert to operations, and after five more until two people end the block. Which rights they have is a matter of [[Bank-Administrators]] and CFG-05.
 
 ## Block and new login
 
-1. *A report.* The holder can report at any hour, free of charge and without the login. A plausible report by anybody is enough. The bank blocks first and checks afterwards who reported.
-2. *The bank's own signs.* Facts that concern the safety of the login are a ground to block it. An unusual amount, a complaint or a lack of money alone is none. The holder is told of the block and its reason, before it if possible and otherwise at once after it, unless this would endanger security or the law forbids it.
+1. *A report.* The holder can report at any hour, free of charge and without the login, and can ask in the same way to end a block. The bank confirms each report with its time and gives the holder proof of it on request for 18 months. A plausible report by anybody is enough. The bank blocks first and checks afterwards who reported.
+2. *The bank's own signs.* Facts that concern the safety of the login, or a suspicion that somebody else uses it, are a ground to block it. The contract must name them, as item 7 in [[Account-Contract]] asks. An unusual amount, a complaint or a lack of money alone is none. The holder is told of the block and its reason, before it if possible and otherwise at once after it, unless this would endanger security or the law forbids it.
 3. *What it does.* The block and its record are one durable step. It ends every session and refuses every access, order and authorisation with this login. The screen says only that the login is blocked and how to reach the bank. Money still arrives. Other logins stay open. If the bank cannot read whether a login is blocked, it accepts nothing with it.
-4. *Orders.* An order that was sent goes on. An order that was given with the login and is not sent puts the right to order in doubt. SCT-03 therefore holds it, and the case goes to REVIEW at once. The bank asks the holder, by letter or telephone and never through the login, which orders are theirs. A block only because of wrong attempts is no such doubt.
+4. *Orders.* An order that was sent goes on. An order that was given with the login since the time that the reporter names, or every one if no time is known, and is not sent puts the right to order in doubt. SCT-03 therefore holds it, and the case goes to REVIEW at once. A second report that names an earlier time extends this at once. Other orders go on. The bank asks the holder, by letter or telephone and never through the login or an address or number that was changed since that time, which orders are theirs. A block only because of wrong attempts is no such doubt.
 5. *After the report* the holder bears no loss from a later use of the login, except for own fraud. If a payment is denied, EXC-07 and EXC-08 state the law, and the case goes to REVIEW.
-6. *A new login.* Only the holder gets one, in person as in **Handing over**. The old one is ended for good in the same step, with every device and secret, and never works again, also if the device is found. After a block only because of wrong attempts the holder can keep the device and choose a new secret in the visit. If the ground of the bank was wrong and nobody else can know the login, two people can end the block.
+6. *A new login.* Only the holder gets one, in person as in **Handing over**. The old one is ended for good in the same step, with every device and secret, and never works again, also if the device is found. After a block only because of wrong attempts the holder can keep the device and choose a new secret in the visit. If the ground of the block was wrong or has ended and nobody else can know the login, two people end the block at once, and the same login works again. They also record that no doubt is left about the orders that waited for this ground. SCT-03 then sends each of them if its last window has not passed.
 7. *Meanwhile.* The holder has no other way to order in this release, and the bank says so in the contract and at the block. Notices go by letter.
 
 ## Sources and choices
 
-*The law* at BE and FR asks for the identity, its verification, the purpose and the tax residence before or at the opening (S520 Articles 26, 27 and 34, S335 R. 561‑5, R. 561‑5‑1 and L. 561‑5‑1). It gives many people a right to an account (S371 VII.57, S335 L. 312‑1). It allows to link a login to its user on the premises of the bank (S078 Article 24(2)(a)), sets five minutes without activity and at most five wrong attempts in a row (S078 Article 4(3)), asks for a warning before a lasting block (Article 4(4)), and forbids a login that nobody asked for (S077 Article 70(1)(b)). It asks for a free way to report at any time, and lays the loss after the report on the bank, except for fraud of the payer (S077 Articles 70(1) and 74(3)).
+*The law* at BE and FR asks for the identity, its verification, the purpose and the tax residence before or at the opening (S520 Articles 26, 27 and 34, S335 R. 561‑5, R. 561‑5‑1 and L. 561‑5‑1, and for the tax residence S624 at BE and S335 L. 564‑1 at FR). Later changes of S624 were not read. It gives many people a right to an account, and a person who is refused learns the reason and where to turn (S371 VII.57 to VII.59, S335 L. 312‑1). It allows to link a login to its user on the premises of the bank (S078 Article 24(2)(a)), sets five minutes without activity and at most five wrong attempts in a row (S078 Article 4(3)), asks for a warning before a lasting block (Article 4(4)), and forbids to send a login that nobody asked for, except in place of an old one (S077 Article 70(1)(b)). It asks for a free way to report at any time and to ask for the end of a block, and for proof of the report for 18 months. It lets the bank block for reasons of safety or suspected misuse if the contract allows it, and asks it to end the block when the reasons have ended (S077 Articles 68 and 70(1)). It lays the loss after the report on the bank, except for fraud of the payer (S077 Article 74(3)).
 
-*Choices of this lab* are above all these points:
+*Choices with a legal risk:*
 
-- only declared persons get an account. A real bank could not do this, because the law gives a right to an account
+- An accepted order waits after a report about the login. If it was the holder's own order and misses its last window, the bank has not carried out a valid order. S077 Article 79(2) lets a bank refuse such an order only if other law forbids it, and the bank may owe the loss.
+- Only declared persons get an account. A real bank could not do this, because the law gives a right to an account.
+
+*Other choices of this lab* are above all these points:
+
 - no notice on personal data, no report to a register and no check of the tax residence takes place, because the people are invented
 - two people admit a customer
 - a login is handed over only in person. The questions of the law on a login that is sent do not arise
-- both elements at every sign-in. The law would allow less for the balance and the last 90 days
+- the bank bears every loss from the parts of a login until the activation. The law lays only the risk of sending them on the bank
+- both elements at every sign-in. The law would allow less for a look at the balance and at the payments of the last 90 days, but not at the first look and not later than 180 days after the last full sign-in (S078 Article 10)
 - one hour after five wrong attempts, and a lasting block after five more
 - a holder without a login cannot order until the next visit. A real bank would offer a branch or a telephone, for which [[Branch-Orders]] has a draft.
