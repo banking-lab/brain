@@ -76,7 +76,7 @@ The Belgian unit accepts a report after an instant payment, and the Maltese answ
 ## Not established
 
 - Whether a bank at BE or FR may end a freeze that it recorded by mistake without asking the authority. SUS-11 allows it only if the features exclude the listed person, and the authority is told the same day.
-- Whether a bank must open an account for a natural person whose match is still open, as S349 paragraph 9b recommends. [[Account-Opening]] refuses, unless another body has named the bank.
+- Whether a bank must open an account for a natural person whose match is still open, as S349 paragraph 9b recommends. [[Account-Opening]] opens nothing while the match is open.
 - What an authority must do, and by when, if its own list names the wrong person. SUS-11 only says that the authority or a court can end that freeze.
 - What the Belgian Treasury asks of a bank and a customer in the case of a namesake.
 - Whether a bank at BE or FR may keep back the reason of a refusal for a mere alert or a possible listed name. No law that forbids the reason was found there, except at BE for an analysis of crime money. The rules keep it back and mark the risk.

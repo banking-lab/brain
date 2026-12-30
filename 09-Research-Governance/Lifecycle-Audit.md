@@ -341,13 +341,13 @@ The order is a judgement. Money or access that a customer loses without an end c
 | 9 | No rule | The agent of a sole holder can go on ordering after the holder has come under guardianship or gone bankrupt | Corrected in MND-03 |
 | 10 | No rule | The holder dies, or the agent who asked loses the power, between the request to close and the closing | Corrected in END-01 |
 | 11 | Wording | Four wrong or outdated pointers, two meanings of “every signature”, and an old sentence that leaves out agents | Corrected in [[Ending-Accounts]], [[Account-Opening]], [[Branch-Orders]], [[Customer-Accounts]] |
-| 12 | No rule | The bank ends a joint account. Whose fault counts, and whose letter starts the notice | Queued, `closing-and-heirs` |
-| 13 | No rule | A former joint holder who keeps asking for money restarts every period for the other who cannot be found | Queued, `closing-and-heirs` |
-| 14 | Disagree | A joint account at MA ends because one holder could not be verified. One rule pays half, another waits | Queued, `closing-and-heirs` |
-| 15 | No rule | The Belgian limit of €250 on a joint account | Queued, `closing-and-heirs` |
-| 16 | No rule | A notice period or a complaint is running when the holder dies or loses control | Queued, `closing-and-heirs` |
-| 17 | Disagree | FR. After one heir was paid, two dates apply to the rest | Queued, `closing-and-heirs` |
-| 18 | Not written | Whether a request for wrongly sent money blocks money owed to a former holder, what happens if a payout for a former holder is proven to have failed, and the warning to a French survivor who asks to close | Queued, `closing-and-heirs` |
+| 12 | No rule | The bank ends a joint account. Whose fault counts, and whose letter starts the notice | Drafted in **A joint account** in [[Ending-Accounts]] |
+| 13 | No rule | A former joint holder who keeps asking for money restarts every period for the other who cannot be found | Drafted in FHM-05 |
+| 14 | Disagree | A joint account at MA ends because one holder could not be verified. One rule pays half, another waits | Corrected in FHM-04, which follows OPN-11 |
+| 15 | No rule | The Belgian limit of €250 on a joint account | Drafted in [[Dormant-Accounts]] |
+| 16 | No rule | A notice period or a complaint is running when the holder dies or loses control | Drafted in END-04 and CPL-04 |
+| 17 | Disagree | FR. After one heir was paid, two dates apply to the rest | Corrected in [[Dormant-Accounts]]. The law looks at whether any heir claimed, so the claim of one ends the period for the whole account |
+| 18 | Not written | Whether a request for wrongly sent money blocks money owed to a former holder, what happens if a payout for a former holder is proven to have failed, and the warning to a French survivor who asks to close | Drafted in [[Former-Holder-Money]] and END-01 |
 | 19 | No rule | Several exposures of a bank have no day on which somebody decides about them | Queued, `payment-decisions` |
 | 20 | No rule | Whether a payer at BE or FR can withdraw an international order, and until when | Queued, `payment-decisions` |
 | 21 | No rule | A payment is carried out for a wrong amount. Two notes point to rules that decide no refund | Queued, `payment-decisions` |

@@ -62,6 +62,8 @@ This is the latest day. The bank answers as soon as it knows the result. If anot
 
 **If the person is not identified.** Ask once for what is missing, in the receipt. The period goes on. If the proof is still missing on the latest day, the answer says what the bank could check without it and reveals nothing about an account.
 
+**If the person dies or loses control.** The complaint goes on with its first day. The answer goes to the verified representative, office holder or heirs. If nobody is verified by the latest day, the bank finishes the answer, records why it was not delivered and sends it by the end of the next business day after somebody is. At MA it is not a special circumstance for more time by itself. This is a local choice.
+
 ## More time
 
 1. *At BE and FR.* More time needs a reason outside the control of the bank, for example an answer that another bank still owes. Too much work, a missing decision by the bank or a slow internal team is no such reason. Send a holding reply by business day 15. It gives the reason and the last day for the full answer. That day is business day 35 after receipt at the latest, and at FR also no later than two months after the complaint was sent.
