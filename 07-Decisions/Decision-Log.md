@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-30 — Clearing rules approved
+
+The owner approved CLR-01 to CLR-08 in [[Clearing-Settlement]] and CFG-02 in [[Bank-Configuration]] by choosing “Approve the nine rules”. The rules had passed the independent review recorded below. The owner was told of three effects first. If the ordinary service is down past midnight, payments on their last day are rejected even if the money was there. Payments of BE go first, so one can fail for money that arrives seconds later. A bank short of money can miss the limit of three days for a Return. The owner was also told that the windows and the order are inventions of this lab, and was pointed to [[Clearing-Rules-Review]] for all effects and limits.
+
+- Owner approved CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
+
+The line covers CLR-08 and its prerequisites at that revision only, which include CLR-01 to CLR-07 and CFG-02. The other prerequisites were already approved below. It approves no other rule, among them CFG-01, CFG-03 and CFG-04, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The two notes still carry the heading of a draft for that reason.
+
 ## 2026-12-30 — Product direction and coverage method as standing guidance
 
 The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md).
@@ -18,7 +26,7 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 
 - Independent review passed CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
 
-The line covers CLR-08 and its prerequisites at that revision only, which include CLR-01 to CLR-07 and CFG-02. The owner has not approved these nine rules. No builder release follows.
+The line covers CLR-08 and its prerequisites at that revision only, which include CLR-01 to CLR-07 and CFG-02. The owner had not approved these nine rules when this was recorded. No builder release follows.
 
 ## 2026-12-30 — Held money, payments without a result and businesses
 
