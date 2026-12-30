@@ -358,3 +358,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 REC-07 EXC-07 EXC-11 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| FLG-01 | [[First-Logins]] | policy | S077 S371 S335 S442 | OPN-02 OPN-09 OPN-11 MND-01 LGN-07 ENT-05 | [[First-Login-Cases]] |
+| FLG-02 | [[First-Logins]] | policy | S077 S078 S225 S621 S622 S623 | FLG-01 BRO-06 | [[First-Login-Cases]] |
+| FLG-03 | [[First-Logins]] | policy | S078 S621 | FLG-01 FLG-02 LGN-02 CFG-05 | [[First-Login-Cases]] |
+| FLG-04 | [[First-Logins]] | policy | S077 S078 S371 S335 | FLG-02 FLG-03 LGN-01 | [[First-Login-Cases]] |
+| FLG-05 | [[First-Logins]] | policy | S077 | OPN-09 MND-04 INF-04 | [[First-Login-Cases]] |
+| FLG-06 | [[First-Logins]] | policy | S623 | MND-01 MND-05 CFG-05 LGN-01 | [[First-Login-Cases]] |
+| FLG-07 | [[First-Logins]] | policy | S077 S371 S335 | FLG-02 FLG-03 LGN-03 LGN-07 LGN-08 EXC-07 EXC-09 EXC-11 EXC-12 OPN-11 SUS-03 | [[First-Login-Cases]] |

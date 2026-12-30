@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-This note says what a bank does when a customer's login is lost, stolen, known to somebody else or used by somebody else: the report, the block, the orders that were already given, a new login and the change of a limit or of contact data. Sources and limits are in [[Lost-Login-Evidence]]. Public cases are in [[Lost-Login-Cases]]. Cards, payment initiation services and crimes against the bank's own systems are outside the lab.
+This note says what a bank does when a customer's login is lost, stolen, known to somebody else or used by somebody else: the report, the block, the orders that were already given, a new login and the change of a limit or of contact data. Sources and limits are in [[Lost-Login-Evidence]]. Public cases are in [[Lost-Login-Cases]]. How a person gets a login for the first time is in [[First-Logins]]. Cards, payment initiation services and crimes against the bank's own systems are outside the lab.
 
 **Words.** A *login* is everything that one person uses to reach the bank and to give an order: name, password, code, device, application or fingerprint. Its *owner* is that person, who can be a holder, an agent or a director. The law calls it a payment instrument. A *safe way* to reach the owner is one that the bank already knew before the trouble started and that does not use the login concerned. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
 

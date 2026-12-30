@@ -107,6 +107,10 @@ Question A has three smaller parts that are still open:
 | 75 | Can a bank leave the lab, with its money, customers and records handled by rules? | Not in the first version | Yes. Rules for its open payments, debts and evidence must be written first | [[Bank-Installation]] |
 | 82 | After a restore a bank cannot explain what happened on some accounts. How long do they stay closed for debits? | Until it is explained. The last decision maker looks at each at a fixed interval. The customer may be without the money for a long time | The bank opens them after a fixed time and bears the loss if money leaves twice | [[Bank-Installation]] |
 | 83 | Somebody steals the key of one bank and sends a payment that another bank books. Which bank bears the loss? | The bank whose key was stolen, until its report arrives. After that the bank that still accepts the key | Another split, agreed between the banks. Until it is decided the amount stays an open case | [[Bank-Installation]] |
+| 84 | May the bank start a login by a registered letter and a confirmed telephone number? | Yes, only for a person who can use neither the branch, a visit nor an electronic identity. Whether the law at BE and FR accepts it is open | No. Such a person has no login and orders through an agent | [[First-Logins]] |
+| 85 | Must a login that was activated at a distance wait before its first payment? | No, until the new EU rule of four hours applies | Yes, four hours already now. A thief has less time, and a new customer waits | [[First-Logins]] |
+| 86 | May a customer of MA who opened at a distance look at the account online before the visit? | No. A login could be a means of payment that the model agreement excludes | Yes, to look only. Counsel should confirm it first | [[First-Logins]] |
+| 87 | Does the bank give a small device to a person without a smartphone? | Yes, free of charge | No. The person orders at the branch only | [[First-Logins]] |
 
 ## Values
 
