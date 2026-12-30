@@ -4,7 +4,7 @@
 
 ## Why this set
 
-These rules decide the first steps of the payment that [[First-Payment]] follows. No open gap blocks them. R1 alone supports about 120 other rules. Their other prerequisites are approved.
+These rules decide the first steps of the payment that [[First-Payment]] follows. No open gap blocks them. R1 alone supports about 120 other rules. Their other prerequisites were approved before, and **Three approvals to renew** says why some of these approvals must be renewed.
 
 ## Method
 
@@ -18,7 +18,7 @@ One agent followed orders through the earlier text and found nine points. The ru
 | First reason | Several rules could refuse the same order for different reasons | One list of eight gates |
 | Closed service | A service that is off could be reported as a missing right | It is always a closed route |
 | Payee check | No limit of time and no answer for a late result | Five seconds. A later answer is discarded |
-| Payee check and MA | The rule also reached payments to MA, where no such check exists | It covers BE and FR only |
+| Payee check and MA | The rule also reached payments to MA, for which the EU rule names no check | It covers BE and FR only |
 | Joint account and company | Nobody said whose name is compared or returned | One holder is enough, and only that holder's name is returned |
 | Crash | The settings at receipt and those at the restart could give two results | Those at receipt count for the gates |
 | Several signatures | One signature could have paid | All are needed, with a new check for the last signer |
@@ -55,8 +55,8 @@ MSG-09 covers the 13 message rules, CLR-08 also the eight clearing rules and CFG
 
 - **Other banks.** A payment to a real bank in Belgium or France is refused, because the lab has three banks.
 - **Late answer about the name.** If the payee's bank answers “no match” just after five seconds, the payer is not told, even before authorising. The rulebook of the check asks for this. The payer has already read that the name is not verified and can ask again.
-- **The payer decides.** After any result of the check the payer can continue. The law allows this for the check. The money may then reach somebody else, or come back only later.
-- **Check out of order.** Payments go on with a warning when the check is down. If the fault is at the payer's own bank, this bank may have to refund a payment that went wrong.
+- **The payer decides.** After any result of the check the payer can continue. The law allows this for the check. The money may then reach somebody else, or come back only later. After a correct warning the payer normally gets no refund from the bank for a wrong payee.
+- **Check out of order.** Payments go on with a warning when the check is down. If the fault is at the payer's own bank, this bank may have to refund a payment that went wrong. A draft asks the same if nobody can tell where the fault was.
 - **Numbers can be tried.** Any customer who may order can learn from the check whether the other bank has an open account with a number.
 - **REVIEW is final for an order.** If a setting is missing, the customer has to order again later.
 - **After the gates.** A freeze or a route that closes just after the receipt can still stop an order. Somebody who loses the right to the account a second after ordering has still given a valid order.
