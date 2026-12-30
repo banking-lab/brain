@@ -82,7 +82,7 @@ Examples in [[Payment-Rules]], [[Business-Specifications]] and [[Corridor-Cases]
 
 ## After a failure
 
-1. SCT-04, INS-06, COR-02 or UNF-02 frees the money once.
+1. SCT-04, INS-17, COR-02 or UNF-02 frees the money once.
 2. The notice of INF-04, or of INF-06 if the order was never sent, says that the bank had too little money at the service or at FR, that the customer and the payee did nothing wrong, and what happened to the customer's money. If another restriction still holds the money, the notice does not call it free. It does not say only that “the other bank” or “the service” refused.
 3. The bank asks at once whether the customer still wants the payment, and says from when it can settle, if the bank knows that. A new payment needs a new order. The bank never sends the old one again.
 4. The bank opens a case for each such payment, and REVIEW decides without a complaint whether *Compensation* in [[Customer-Information]] applies, for example for a late fee or a worse exchange rate. At BE and FR a lack of own money is hardly an event outside the bank's control, but that is a reading. SCT-13 and SCT-14 keep their duties.
@@ -103,7 +103,7 @@ Examples in [[Payment-Rules]], [[Business-Specifications]] and [[Corridor-Cases]
 1. *Restored copy.* The software asks for no money until the bank has compared its requests with the list of the source and its balance with the service or FR. After that LIQ-03 goes on, and a request that the copy forgot is entered under its old ID. The balance that the service or FR states is the most that the bank can count on. SYS-08 decides which payments can be sent meanwhile.
 2. *A closed bank.* Requests go on, because returns and refunds of a closed bank do. No order of a customer is taken.
 3. *A stopped product.* The low mark stays, as long as payments can still arrive or must go back, see [[Withdrawn-Products]].
-4. *A service that is down.* Its money cannot be used elsewhere. Payments without a result still count against the free money, also if the payer already has the money back under INS-07.
+4. *A service that is down.* Its money cannot be used elsewhere. Payments without a result still count against the free money, also if the payer already has the money back under INS-18.
 5. *FR is silent or has failed.* From the moment at which the bank records the silence, the software asks for no more money there, repeats no request and withdraws the open ones at the source. It starts again when FBK-09 allows new payments. [[Failed-Banks]] decides about the money and the payments that are left. In the same way FR books no money for a bank that it has recorded as silent (FBK-05). That bank closes its request when it learns of this.
 6. *A stop for another reason.* When a shortage ends, nothing opens that another rule has closed.
 

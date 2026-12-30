@@ -48,7 +48,7 @@ A change of power never blocks the account. Money still arrives, and everyone el
 
 That one holder is enough on an account “each alone” is a local choice. French banks differ on it.
 
-**A power for later incapacity.** At BE a mandate can be made for the time when the holder can no longer decide. The bank acts on it only after proof that it is in the central register of mandates, and it goes to REVIEW as ACC-20 says. A similar document at FR or MA also goes to REVIEW.
+**A power for later incapacity.** At BE a mandate can be made for the time when the holder can no longer decide. The bank acts on it only after proof that it is in the central register of mandates, and it goes to REVIEW as ACC-33 says. A similar document at FR or MA also goes to REVIEW.
 
 ## What a power covers
 
@@ -78,7 +78,7 @@ That one holder is enough on an account “each alone” is a local choice. Fren
 | Director | The company, or the director | See **Directors** |
 | Any of them, last day in the record | Nobody has to act | The end of that day in the bank's own time zone. The bank reminds the holder 30 days before, a proposed value |
 | Agent or director who died, or who can no longer act for themselves | Anybody can report it | For an agent, when the report arrives. If it is disproved, the power returns. For a director, see **Directors** |
-| Agent of a sole holder who died or lost control, also by an insolvency | Anybody can report it | When the report arrives, as ACC-20 says for a joint account. The agent gives no new order. If the report is disproved, the power returns. A mandate made for a later incapacity goes to REVIEW, see **A power for later incapacity**. The power stays if a reorganisation or a French safeguard leaves payments with the holder, or if the record proves that the account lies outside the procedure. In a Moroccan safeguard the agent's orders need the same confirmation as the holder's, see **Moroccan safeguard** in [[Account-Holder-Events]]. This is a local choice |
+| Agent of a sole holder who died or lost control, also by an insolvency | Anybody can report it | When the report arrives, as ACC-33 says for a joint account. The agent gives no new order. If the report is disproved, the power returns. A mandate made for a later incapacity goes to REVIEW, see **A power for later incapacity**. The power stays if a reorganisation or a French safeguard leaves payments with the holder, or if the record proves that the account lies outside the procedure. In a Moroccan safeguard the agent's orders need the same confirmation as the holder's, see **Moroccan safeguard** in [[Account-Holder-Events]]. This is a local choice |
 | Agent who became insolvent | Anybody can report it | The report arrives. REVIEW decides whether this mandate ends, because the laws do not say the same |
 | Any of them, account closed | Follows the closing | The closing takes effect. A power to dispute earlier payments stays only if the holder says so |
 
@@ -119,7 +119,7 @@ The end of a power is no denial of older orders. Whoever says that an older orde
 
 1. *Joining.* As a local choice nobody is added to an open account. The people who want an account together ask for a joint one under [[Account-Opening]], and the holder of the old one moves the money with an ordinary order. So each new holder is checked, the shares and earlier events of the old account stay clear, and a restriction on the old account cannot reach the newcomer.
 2. *Leaving.* No holder can be taken off an open account, and none can turn it into the sole account of another. A holder who wants to leave tells the bank. The notice works as an objection under **Objection** in [[Joint-Account-Events]] from the moment it arrives, so nothing new is sent without all holders. The bank tells the others the same day.
-3. *The money.* The bank divides nothing by itself. The holders tell it together in writing who gets what. Then the account closes under ACC-13 and each may ask for an own one. If they do not agree, the account stays “all together” until they do or a court decides. At MA a registered letter from one holder can also lead to closing, see **Moroccan joint accounts** there.
+3. *The money.* The bank divides nothing by itself. The holders tell it together in writing who gets what. Then the account closes under ACC-32 and each may ask for an own one. If they do not agree, the account stays “all together” until they do or a court decides. At MA a registered letter from one holder can also lead to closing, see **Moroccan joint accounts** there.
 4. *Debts.* Leaving frees nobody from what was owed before or from operations in progress. The lab has no overdraft, so this concerns only an amount that the bank may still claim.
 5. *From “each alone” to “all together”.* Any one holder can bring this about, as an objection. The way back needs all of them, see **End of an objection** there.
 6. *Agents.* An objection or a notice of leaving also stops the power of an agent of all holders, until every holder confirms it in writing. Otherwise one holder could still empty the account through that agent. This is a local choice. An agent of one holder keeps the power, but on an account “all together” gives only that holder's signature.
