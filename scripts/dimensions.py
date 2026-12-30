@@ -2,10 +2,12 @@
 from collections import namedtuple
 
 if __package__:
+    from .careful import REASON
     from .decision_research import blank
     from .review import case_rows, example_notes, incomplete
     from .simulation import EXPERIMENT
 else:
+    from careful import REASON
     from decision_research import blank
     from review import case_rows, example_notes, incomplete
     from simulation import EXPERIMENT
@@ -49,13 +51,17 @@ class Dimensions:
         gaps = sorted({gap for gap, _ in pairs})
         missing = [rid for rid in sorted(scope) if rid not in a.missing or a.missing[rid]]
         defects = sorted(f"{rid} {flag}" for rid in scope for flag in a.blocks[rid]
-                         if flag not in a.gaps and flag.split()[0] not in a.source_issues)
+                         if flag not in a.gaps and flag.split()[0] not in a.source_issues
+                         and not flag.endswith(REASON))
         absent = [f"{gap}/{rid}" for gap, rid in pairs if (gap, rid) not in self.rows]
         print("Specification completeness:", "INCOMPLETE" if missing or defects or absent else
               "CONDITIONAL" if pairs else "INDEXED")
         print(f"Required public case tags: {len(scope)-len(missing)}/{len(scope)} rules. Inspect prose separately.")
         for problem in defects:
             print(" -", problem)
+        for rid in sorted(scope):
+            for key in sorted(a.careful.marks.get(rid, ())):
+                print(f"NOT LEGALLY CONFIRMED: {rid} follows {key} | --design", rule)
         for key in absent:
             print(" - unassessed boundary", key)
 

@@ -11,12 +11,14 @@ if __package__:
     from . import spec_checks, spec_mutations
     from .blockers import Blockers, COMMANDS
     from .decision_research import DecisionResearch
+    from .careful import Careful, MARK
     from .dimensions import Dimensions
     from .review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 else:
     import spec_checks, spec_mutations
     from blockers import Blockers, COMMANDS
     from decision_research import DecisionResearch
+    from careful import Careful, MARK
     from dimensions import Dimensions
     from review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 
@@ -25,7 +27,7 @@ RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
-SKILLS = "ingest-directive shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+SKILLS = "ingest-directive manage-product shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
 
 # Shaped like rule IDs in these notes but naming something else.
 NON_RULES = {
@@ -101,6 +103,7 @@ class Audit:
         self.decisions = DecisionResearch(self)
         self.blockers = Blockers(self)
         self.dimensions = Dimensions(self)
+        self.careful = Careful(self)
         self.verification = None
         if not self.errors and (self.defs.keys() & spec_checks.ROOTS.keys()
                                 or (self.gov / "Verification-Model.md").exists()):
@@ -262,7 +265,7 @@ class Audit:
 
         for rid in sorted(self.drafts.keys() & self.matrix.keys()):
             _, text = self.drafts[rid]
-            required = cues(text) | {"outcome"}
+            required = cues(MARK.sub("", text)) | {"outcome"}
             if self.matrix[rid][1] in {"external", "mixed"}:
                 required.add("authority")
             self.missing[rid] = required - covered[rid]
@@ -434,6 +437,11 @@ class Audit:
                 reasons.append(f"missing {label.lower()} for this revision")
         return revision, reasons
 
+    def ready(self):
+        """Return the rules that pass. Without an approval line none can, and working out every other revision takes minutes."""
+        named = {line.split()[3] for line in self.log.splitlines() if re.match(r"- Owner approved \S+ ", line)}
+        return [rid for rid in self.defs if rid in named and not self.readiness(rid)[1]]
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -450,6 +458,8 @@ def main(argv=None):
     mode.add_argument("--controls", metavar="RULE",
                       help="locate operational cases within one rule and its prerequisites")
     mode.add_argument("--ready", metavar="RULE")
+    mode.add_argument("--design", metavar="RULE",
+                      help="check whether a rule can move on with careful results that are not legally confirmed")
     mode.add_argument("--review", nargs="?", const="*", metavar="RULE",
                       help="review all drafts or one rule and its prerequisites before approval")
     for flag in ("invariants", "mutations"):
@@ -576,6 +586,10 @@ def main(argv=None):
             print(f"{name}:", ", ".join(links[name]) or "none found")
         print("Unlinked rules are leads, not dependencies. " + UNSEARCHED)
         return 0
+    if args.design:
+        if args.design not in audit.defs:
+            parser.error("unknown rule")
+        return 0 if audit.careful.report(args.design, closure([args.design], audit.dependencies)) else 2
     if args.ready:
         if args.ready not in audit.defs:
             parser.error("unknown rule")
@@ -610,7 +624,7 @@ def main(argv=None):
           "Run --review for draft questions and prose locations.")
     print(f"{len(audit.source_issues)} sources need review, "
           f"{sum(row[-1] == '-' for row in audit.matrix.values())} rules lack indexed examples, "
-          f"{sum(not audit.readiness(r)[1] for r in audit.defs)} rule scopes pass recorded readiness checks.")
+          f"{len(audit.ready())} rule scopes pass recorded readiness checks.")
     return 0
 
 
