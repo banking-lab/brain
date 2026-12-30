@@ -9,6 +9,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Configuration]] | CFG | Membership, account currencies, service permissions and configuration changes |
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
+| [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |

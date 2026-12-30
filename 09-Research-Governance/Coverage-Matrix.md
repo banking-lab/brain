@@ -223,3 +223,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OPN-08 | [[Account-Opening]] | mixed | S371 S500 S335 S258 | OPN-02 OPN-04 CFG-05 | [[Account-Opening-Cases]] |
 | OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-08 ACC-12 ACC-13 ACC-19 SCT-12 MAD-04 MAD-05 | [[Account-Opening-Cases]] |
 | OPN-10 | [[Account-Opening]] | mixed | S504 S506 | OPN-08 | [[Account-Opening-Cases]] |
+| DRM-01 | [[Dormant-Accounts]] | mixed | S507 S335 S258 | - | [[Dormant-Account-Cases]] |
+| DRM-02 | [[Dormant-Accounts]] | mixed | S507 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
+| DRM-03 | [[Dormant-Accounts]] | mixed | S507 S510 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
+| DRM-04 | [[Dormant-Accounts]] | mixed | S507 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 | [[Dormant-Account-Cases]] |
+| DRM-05 | [[Dormant-Accounts]] | mixed | S507 S508 S509 S335 S258 S511 | DRM-04 | [[Dormant-Account-Cases]] |
+| DRM-06 | [[Dormant-Accounts]] | mixed | S507 | DRM-04 | [[Dormant-Account-Cases]] |
