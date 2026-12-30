@@ -146,6 +146,7 @@ def moved_rows(root, base, tree):
 COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
 READS = {
     "Bank-Configuration": {**COMMON, "Ordinary-Transfers": ("Research draft", "Use a unique posting role")},
+    "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
     "Delayed-Confirmation": {**COMMON, "Instant-Transfers": ("# ",), "Payment-Recovery": ("# ",)},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
