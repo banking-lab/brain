@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from parallel import GOV, ROW, edited, git, linked, named_ids, show
 import research
+from review import example_notes
 
 LOG = "07-Decisions/Decision-Log.md"
 KINDS = {"Owner approved": "owner approval", "Independent review passed": "independent review"}
@@ -199,7 +200,7 @@ def outside(root, base, tree, now, rules, logs):
     full, low = {}, {}
     for rule in rules:
         scope = research.closure([rule], now.dependencies)
-        own = {now.defs[r] for r in scope} | {now.matrix[r][-1][2:-2] for r in scope if now.matrix[r][-1] != "-"}
+        own = {now.defs[r] for r in scope} | {note for r in scope for note in example_notes(now.matrix[r][-1])}
         inputs = now.inputs(rule) + now.verified_inputs(rule)
         covered = {name for name, *_ in inputs} | {Path(LOG).name}
         named = {note: named_ids(now.notes[note]) - scope for note in own}

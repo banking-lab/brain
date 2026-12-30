@@ -4,10 +4,10 @@ import re
 
 if __package__:
     from .decision_research import blank
-    from .review import case_rows
+    from .review import case_rows, example_notes
 else:
     from decision_research import blank
-    from review import case_rows
+    from review import case_rows, example_notes
 
 Assessment = namedtuple("Assessment", "setting disposition rule plan variants fixed boundary forbidden missing")
 EXPERIMENT = "EXPERIMENTAL_CONFIGURABLE"
@@ -104,7 +104,7 @@ class Simulation:
         if (len(pairs) < 2 or len(pairs) != len(variants) or len(set(variants.values())) != len(pairs)
                 or set(variants) & {"DEFAULT", "AUTO", "LIVE", "PRODUCTION"}):
             issues.append("use distinct explicit alternatives without a default")
-        cases = [cells for _, cells in case_rows(audit.notes.get(rule[-1][2:-2], ""))
+        cases = [cells for note in example_notes(rule[-1]) for _, cells in case_rows(audit.notes.get(note, ""))
                  if len(cells) == 6 and row.rule in cells[1].split() and "outcome" in cells[0].split()]
         issues.extend(self.profile_tasks(row.setting, variants, cases))
         for label, hypothesis in variants.items():
