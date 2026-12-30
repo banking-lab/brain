@@ -112,7 +112,7 @@ These drafts would handle the events of [[Handed-Over-Cases]] to their end. The 
 | Fear that the payer is deceived, freeze on the wrong person | SUS-07, SUS-11 |
 | Complaint, missing or wrong text | CPL-01, INF-10 |
 | What the bank owes while no result is proven | SCT-22 |
-| Key in other hands | KEY-05, KEY-06 |
+| Key in other hands | KEY-05, KEY-06. For a key of the name check NCK-03 is the full rule |
 
 A start from an older copy has no line there, because LAU-06 keeps the bank closed. Neither has a wrong entry on a restricted or closing account (ACC-28). BOK-02 keeps it as an item of the bank, and a correction against the holder waits for the full draft.
 
@@ -126,7 +126,7 @@ No legal question stands in the way of steps 4 to 8. A short text costs a second
 
 ## What no rule covers yet
 
-The same reader found these points. The share above does not count them. Five more are drafted now and stand in the list: the question for the name check in [[Name-Check-Link]], and in [[Service-Setup]] the setup of the service, the rehearsal, the cause of the rejected payment and what FR does if it never hears of a payment.
+The same reader found these points. The share above does not count them. Five more are drafted now and stand in the list: the question for the name check in [[Name-Check-Link]], in [[Bank-Start]] the rehearsal, and in [[Service-Setup]] the setup of the service, the cause of the rejected payment and what FR does if it never hears of a payment.
 
 Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] proposes values for them and describes the four runs, the second one step by step. A value that is still missing there is a gap to report.
 

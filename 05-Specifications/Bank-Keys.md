@@ -67,7 +67,7 @@ These steps begin when the owner has confirmed the theft. Until then the pause i
 
 ## Showing that a link works
 
-**Rehearsal.** It runs in a separate run with its own identities, accounts, money and keys. **The rehearsal** in [[Service-Setup]] says how banks open in it. Nothing of it enters the books or message histories of the real use. For each product and each direction both sides record these results from their own side:
+**Rehearsal.** It runs in a separate run with its own identities, accounts, money and keys. **Rehearsal** in [[Bank-Start]] says how banks open in it. Nothing of it enters the books or message histories of the real use. For each product and each direction both sides record these results from their own side:
 
 | Step for ordinary transfers from BE to FR | What both must show |
 |---|---|
