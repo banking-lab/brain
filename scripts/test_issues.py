@@ -34,12 +34,14 @@ class IssueTests(unittest.TestCase):
                               milestone=issues.MILESTONES[0]), task("three", "done")]
         made = self.github(tasks)
         self.assertEqual([i["title"] for i in made], ["One", "Second"])
-        self.assertEqual({x["name"] for x in made[1]["labels"]}, {"work queue", "blocked", "legal question"})
+        self.assertEqual({x["name"] for x in made[1]["labels"]}, {"work queue", "blocked", "legal question", "banking rules"})
         later = self.github([task(), task("two", after=["one"])])
         self.assertEqual([sorted(x["name"] for x in i["labels"]) for i in later],
-                         [["work queue"], ["waits for another task", "work queue"]])
+                         [["banking rules", "later release", "work queue"],
+                          ["banking rules", "later release", "waits for another task", "work queue"]])
         free = [task(state="done"), task("two", after=["one"])]
-        self.assertEqual(self.github(free, later)[1]["labels"], [{"name": "work queue"}])
+        self.assertEqual(self.github(free, later)[1]["labels"],
+                         [{"name": "banking rules"}, {"name": "later release"}, {"name": "work queue"}])
         self.assertIn("**Can go on when:** The law is out.", made[1]["body"])
         self.assertIn("**Comes after:** One", made[1]["body"])
         self.assertEqual(issues.plan(tasks, made), [])
@@ -55,7 +57,7 @@ class IssueTests(unittest.TestCase):
         done = task(state="done", milestone=issues.MILESTONES[1])
         after = self.github([done], made)
         self.assertEqual((after[0]["state"], after[0]["state_reason"], after[0]["labels"], after[0]["milestone"]["title"]),
-                         ("closed", "completed", [{"name": "work queue"}], issues.MILESTONES[1]))
+                         ("closed", "completed", [{"name": "banking rules"}, {"name": "work queue"}], issues.MILESTONES[1]))
         self.assertIn("**Done:** x", after[0]["body"])
         self.assertEqual(issues.plan([done], after), [])
         self.assertEqual(issues.plan([task(state="done")], []), [])
@@ -103,9 +105,10 @@ class IssueTests(unittest.TestCase):
 
     def test_the_case_of_a_label_does_not_matter(self):
         made = self.github([task(state="blocked")])
-        made[0]["labels"] = [{"name": "Work queue"}, {"name": "Blocked"}, {"name": "Mine"}]
+        made[0]["labels"] = [{"name": x} for x in ("Work queue", "Blocked", "Mine", "Later release", "Banking rules")]
         self.assertEqual(issues.plan([task(state="blocked")], made), [])
-        self.assertEqual(self.github([task()], made)[0]["labels"], [{"name": "Mine"}, {"name": "work queue"}])
+        self.assertEqual(self.github([task()], made)[0]["labels"],
+                         [{"name": x} for x in ("Mine", "banking rules", "later release", "work queue")])
 
     def test_tells_the_owner_where_to_answer(self):
         self.assertIn("answer in the Claude project", self.github([task(labels=["needs your decision"])])[0]["body"])
@@ -154,6 +157,24 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(issues.hint(tasks).split(": ")[-1], "no-title")
         self.assertEqual(issues.hint(tasks[1:]), "")
 
+    def test_every_issue_has_one_kind_and_a_place(self):
+        cases = ((task(), {"banking rules", "later release"}), (task(labels=["approval"]), {"approval", "later release"}),
+                 (task(labels=["design"], milestone=issues.MILESTONES[2]), {"design"}),
+                 (task(labels=["working method"]), {"working method"}))
+        for one, expected in cases:
+            with self.subTest(one=one):
+                made = self.github([one])
+                self.assertEqual({x["name"] for x in made[0]["labels"]}, {"work queue", *expected})
+                self.assertEqual(issues.pulls.homeless(made), [])
+        bare = {**made[0], "labels": []}
+        self.assertEqual(issues.pulls.homeless([bare, {**bare, "state": "closed"}]), [bare])
+        with self.assertRaisesRegex(ValueError, "one kind"):
+            issues.check([task(labels=["approval", "design"])])
+
+    def test_an_open_pull_request_shows_work_in_progress(self):
+        labels = issues.wanted(task("two", after=["one"]), {"one": "One"}, {"two"})["labels"]
+        self.assertTrue("in progress" in labels and issues.WAITS not in labels)
+
     def test_refuses_wrong_fields(self):
         for wrong in ({"title": ""}, {"title": " x"}, {"title": "a\nb"}, {"title": "x" * 101}, {"milestone": "Soon"}, {"milestone": None},
                       {"labels": ["blocked"]}, {"labels": "legal question"}):
@@ -182,7 +203,7 @@ class RunTests(unittest.TestCase):
             if path == "milestones/1":
                 self.text = data["description"]
                 return {}
-            number = int(path.split("/")[1]) if "/" in path else len(self.store) + 1
+            number = int(path.split("/")[1]) if "/" in path else max(self.store, default=0) + 1
             self.assertEqual(method, "PATCH" if "/" in path else "POST")
             row = self.store.setdefault(number, {"number": number, "state": "open", "milestone": None,
                                                  "author_association": "MEMBER"})
@@ -217,7 +238,7 @@ class RunTests(unittest.TestCase):
                        task("two", "done")], "--apply")
         self.assertEqual(self.writes, [("POST", "issues"), ("PATCH", "issues/1")])
         self.assertEqual((self.store[1]["state"], self.store[1]["state_reason"], self.store[1]["labels"]),
-                         ("closed", "completed", [{"name": "work queue"}]))
+                         ("closed", "completed", [{"name": "banking rules"}, {"name": "work queue"}]))
 
     def test_counts_main_and_not_the_working_tree(self):
         line = "First release, rules needed in full: 1 of 2 rules approved, 50%."
@@ -251,6 +272,26 @@ class RunTests(unittest.TestCase):
         rows = [{"number": n} for n in range(250)]
         with patch.object(issues, "api", lambda path: rows[(int(path.rsplit("=", 1)[1]) - 1) * 100:][:100]):
             self.assertEqual(issues.pages("issues"), rows)
+
+    def test_sorts_a_pull_request_after_the_issues(self):
+        pull = {"number": 50, "state": "open", "milestone": None, "labels": [], "body": "Text.", "title": "P",
+                "pull_request": {"merged_at": None}, "author_association": "MEMBER", "updated_at": "0"}
+        fact = {"files": ["05-Specifications/A.md"], "finished": ["one"], "approval": False}
+        with patch.object(issues.pulls, "look", return_value=[(pull, fact)]):
+            out = self.run_main([task(milestone=issues.MILESTONES[1])], "--apply", store={50: pull})
+        self.assertIn("0 to change", out)
+        self.assertEqual((pull["milestone"]["title"], pull["labels"], pull["body"]),
+                         (issues.MILESTONES[1], [{"name": "banking rules"}], "Text.\n\nCloses #51"))
+        self.assertIn({"name": "in progress"}, self.store[51]["labels"])
+
+    def test_sorts_one_pull_request_alone(self):
+        pull = {"number": 50, "state": "open", "milestone": None, "labels": [], "body": "", "title": "P",
+                "pull_request": {"merged_at": None}, "author_association": "MEMBER", "updated_at": "0"}
+        fact = {"files": ["scripts/a.py"], "finished": [], "approval": False}
+        with patch.object(issues.pulls, "look", return_value=[(pull, fact)]) as look:
+            self.run_main([task()], "--apply", "--pull", "50", count="2.", store={50: pull, 51: {**pull, "number": 51}})
+        self.assertEqual([r["number"] for r in look.call_args.args[0]], [50])
+        self.assertEqual((self.writes, pull["labels"]), ([("PATCH", "issues/50")], [{"name": "working method"}]))
 
     def test_a_missing_milestone_stops_before_the_first_write(self):
         with self.assertRaisesRegex(ValueError, "no milestone"):

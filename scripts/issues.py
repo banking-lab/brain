@@ -7,6 +7,11 @@ import subprocess
 import sys
 import tempfile
 
+try:
+    from . import pulls
+except ImportError:
+    import pulls
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "banking-lab/brain"
 QUEUE = "09-Research-Governance/Work-Queue.json"
@@ -15,8 +20,8 @@ OWN = "work queue"
 TRUSTED = {"OWNER", "MEMBER", "COLLABORATOR"}
 FROM_STATE = {"active": "in progress", "blocked": "blocked"}
 WAITS = "waits for another task"
-CHOSEN = {"needs your decision", "legal question"}
-MANAGED = {OWN, WAITS, *FROM_STATE.values(), *CHOSEN}
+CHOSEN = {"needs your decision", "legal question", *pulls.KINDS}
+MANAGED = {OWN, WAITS, pulls.LATER, *FROM_STATE.values(), *CHOSEN}
 MILESTONES = ("First release 1: rules approved", "First release 2: functional specification",
               "First release 3: technical design")
 CHOICES = "07-Decisions/Owner-Choices.md"
@@ -34,6 +39,8 @@ def check(tasks):
         title, labels = task.get("title", "Task"), task.get("labels", [])
         if not isinstance(title, str) or not title or title != " ".join(title.split()) or len(title) > 100:
             raise ValueError(f"{task['id']} needs a title of 1 to 100 characters on one line without extra spaces, or none")
+        if len(set(labels) & pulls.KINDS) > 1:
+            raise ValueError(f"{task['id']} may have one kind only: " + ", ".join(sorted(pulls.KINDS)))
         if any("<!--" in str(task.get(k, "")) for k in ("title", "task", "reopen", "evidence")):
             raise ValueError(f"{task['id']} may not contain an HTML comment, because one marks the issue")
         if name(task) in seen:
@@ -57,11 +64,15 @@ def quiet(text):
     return text.replace("@", "@\u200b")
 
 
-def wanted(task, waiting):
-    """The issue that a task should have."""
+def wanted(task, waiting, moving=()):
+    """The issue that a task should have. An open pull request finishes the tasks in moving."""
     done = task["state"] == "done"
     before = [waiting[i] for i in task["after"] if i in waiting]
-    labels = {OWN} if done else {OWN, *task.get("labels", [])}
+    chosen = set(task.get("labels", []))
+    kind = chosen & pulls.KINDS or {pulls.RULES}
+    labels = {OWN, *kind} if done else {OWN, *kind, *chosen}
+    if not task.get("milestone") and pulls.METHOD not in kind:
+        labels.add(pulls.LATER)
     lines = [quiet(task["task"])]
     if done:
         lines.append("**Done:** " + quiet(task["evidence"]))
@@ -75,7 +86,9 @@ def wanted(task, waiting):
     lines.append(f"Made from the task `{task['id']}` in the [work queue](https://github.com/{REPO}/blob/main/{QUEUE}). "
                  "To change it, change the task. The next merge replaces what differs here. Comments and other labels stay.")
     lines.append(f"<!-- queue task: {task['id']} -->")
-    if task["state"] in FROM_STATE:
+    if task["id"] in moving and not done:
+        labels.add(FROM_STATE["active"])
+    elif task["state"] in FROM_STATE:
         labels.add(FROM_STATE[task["state"]])
     elif before:
         labels.add(WAITS)
@@ -99,7 +112,7 @@ def label_names(issue):
     return {n.casefold() if n.casefold() in MANAGED else n for n in names}
 
 
-def plan(tasks, issues):
+def plan(tasks, issues, moving=()):
     """List the changes as (issue number or None, fields). Issues of strangers and other issues are left alone."""
     check(tasks)
     known = {t["id"] for t in tasks}
@@ -133,7 +146,7 @@ def plan(tasks, issues):
         # Finished work appears only if it belongs to a milestone. It opens here and closes in the next round.
         if done and not issue and not task.get("milestone"):
             continue
-        want = wanted(task, waiting)
+        want = wanted(task, waiting, moving)
         if not issue:
             steps.append((None, {**want, "labels": sorted(want["labels"])}))
             continue
@@ -149,6 +162,14 @@ def plan(tasks, issues):
         if change:
             steps.append((issue["number"], change))
     return steps
+
+
+def sort(tasks, rows, looked):
+    """What the pull requests lack, once the issues are right."""
+    stages = {t["id"]: t["milestone"] for t in tasks if t.get("milestone")}
+    now = {r["number"]: r for r in rows}
+    numbers = {signed(r["body"])[0]: r["number"] for r in rows if "pull_request" not in r and r["state"] == "open"}
+    return [(p["number"], c) for p, f in looked if (c := pulls.change(now[p["number"]], f, stages, numbers))]
 
 
 def progress(text, count):
@@ -196,9 +217,10 @@ def pages(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="change the issues. Without it only print the differences")
+    parser.add_argument("--pull", type=int, metavar="N", help="sort only this pull request and leave the issues alone")
     args = parser.parse_args(argv)
-    answers = {}
-    for _ in range(4):
+    answers, looked = {}, None
+    for _ in range(6):
         # Never the working tree or a fork, so that unmerged work is not published.
         subprocess.run(["git", "fetch", "-q", f"https://github.com/{REPO}", "main"], check=True)
         tasks = json.loads(subprocess.check_output(["git", "show", f"FETCH_HEAD:{QUEUE}"], text=True, encoding="utf-8"))
@@ -207,7 +229,13 @@ def main(argv=None):
         for number, issue in answers.items():
             if number not in current or current[number]["updated_at"] < issue["updated_at"]:
                 current[number] = issue
-        steps = plan(tasks, list(current.values()))
+        rows = list(current.values())
+        if looked is None:
+            looked = pulls.look([r for r in rows if args.pull in (None, r["number"])], TRUSTED, REPO, api)
+        moving = {t for pull, fact in looked if pull["state"] == "open" for t in fact["finished"]}
+        steps = [] if args.pull else plan(tasks, rows, moving)
+        if not steps:
+            steps = sort(tasks, rows, looked)
         milestones = pages("milestones")
         numbers = {m["title"]: m["number"] for m in milestones}
         missing = {f["milestone"] for _, f in steps if f.get("milestone")} - numbers.keys()
@@ -221,17 +249,19 @@ def main(argv=None):
                 issue = api(f"issues/{number}" if number else "issues", fields, "PATCH" if number else "POST")
                 answers[issue["number"]] = issue
         first = next((m for m in milestones if m["title"] == MILESTONES[0]), None)
-        text = progress(first["description"], approved()) if first and (not steps or not args.apply) else None
+        text = progress(first["description"], approved()) if first and not args.pull and (not steps or not args.apply) else None
         if text:
             print("milestone", text.splitlines()[0])
             if args.apply:
                 api(f"milestones/{first['number']}", {"description": text}, "PATCH")
         if not steps or not args.apply:
+            for row in pulls.homeless(rows):
+                print(f"#{row['number']} shows no place: {row['title']}")
             print(f"{len(steps)} to change. The queue on main has "
                   f"{sum(t['state'] != 'done' for t in tasks)} unfinished tasks.")
             return
     # Another merge may be writing at the same time.
-    raise ValueError("they still differ after four rounds")
+    raise ValueError("they still differ after six rounds")
 
 
 if __name__ == "__main__":
