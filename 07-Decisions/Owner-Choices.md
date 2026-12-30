@@ -4,31 +4,31 @@ Prepared 30 December 2026. Nothing here is decided or approved. This note collec
 
 ## How to use this list
 
-- **Answer by number.** “Suggestions 1 to 9 accepted, 7 different” is enough. “Yes” alone is unclear, because some suggestions are No.
+- **Answer by number or letter.** “Suggestions 1 to 9 accepted, 7 different” is enough. “Yes” alone is unclear, because some suggestions are No.
 - **When.** No question here blocks the drafting. Each should be answered before the owner approves the rules that it belongs to, because that approval also accepts the suggestions and values in their text. The questions about what exists in the lab should come first, because other rules follow from them.
 - **What an answer does.** It approves no rule and closes no open gap. Most of these drafts also wait for open gaps, see [[Definition-Of-Ready]].
 
 ## Already asked
 
-| Question | Suggestion | If the answer is different | Where |
-|---|---|---|---|
-| What happens to held money if nobody decides in time? | Decide in stages and keep it held | It is held without any limit, every doubt goes to a court or authority at once, or income or all of it becomes free at a limit at the risk of the bank | [[Held-Money-Options]] |
-| When does the payer get the held money back if an international payment has no result? | After four common business days, which are days on which all three banks are open | Later, never without a result, or after one day. The money is blocked for longer, or the bank bears more late payments | [[Unfinished-Payments]] |
-| May businesses hold accounts? | Yes. This suggestion stands in the question and in no draft | After a yes, rules for opening a business account must still be written. After a no, nobody at MA could pay abroad without a new rule, because the Moroccan rules clear only payments of companies. The rules on companies and directors would then not be needed | [[Account-Opening]], [[Account-Mandates]], [[Lifecycle-Audit]] |
+| Letter | Question | Suggestion | If the answer is different | Where |
+|---|---|---|---|---|
+| A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | It is held without any limit, every doubt goes to a court or authority at once, or income or all of it becomes free at a limit at the risk of the bank | [[Held-Money-Options]] |
+| B | When does the payer get the held money back if an international payment has no result? | After four common business days, which are days on which all three banks are open | Later, never without a result, or after one day. The money is blocked for longer, or the bank bears more late payments | [[Unfinished-Payments]] |
+| C | May businesses hold accounts? | Yes. This suggestion stands in the question and in no draft | After a yes, rules for opening a business account must still be written. After a no, nobody at MA could pay abroad without a new rule, because the Moroccan rules clear only payments of companies. The rules on companies and directors would then not be needed | [[Account-Opening]], [[Account-Mandates]], [[Lifecycle-Audit]] |
 
-The first question has three smaller parts that were not asked yet:
+Question A has three smaller parts that were not asked yet:
 
-- A. Does the bank pay a refund on its legal day from its own money, also if the held money is not decided? Suggested yes.
-- B. Which person at the bank is the last decision maker? Many rules use this role. No suggestion.
-- C. May a Belgian bank compute protected income itself if no bailiff has to? Suggested yes, by a qualified reviewer.
+- A1. Does the bank pay a refund on its legal day from its own money, also if the held money is not decided? Suggested yes.
+- A2. Which person at the bank is the last decision maker? Many rules use this role. No suggestion.
+- A3. May a Belgian bank compute protected income itself if no bailiff has to? Suggested yes, by a qualified reviewer.
 
 ## What exists in the lab
 
-| No. | Question | Suggestion | If the answer is different |
-|---|---|---|---|
-| 1 | May children hold accounts? | None yet. A request for a child is out of scope until this is answered | After a yes, rules on parents and consent must be written |
-| 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | None yet. The drafts leave them out | Each of them needs new rules |
-| 3 | Do payments with a separate cover payment and instant payments to or from another currency area come in a second phase? | None yet. See [[Payment-Mesh]] | They are added or dropped |
+| No. | Question | Suggestion | If the answer is different | Where |
+|---|---|---|---|---|
+| 1 | May children hold accounts? | None yet. A request for a child is out of scope until this is answered | After a yes, rules on parents and consent must be written | [[Account-Opening]] |
+| 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | None yet. The drafts leave them out | Each of them needs new rules | [Handoff](../START.md) |
+| 3 | Do payments with a separate cover payment and instant payments with one bank outside the SEPA area come in a second phase? | None yet | They are added or dropped | [[Payment-Mesh]] |
 
 ## People and money
 
@@ -39,22 +39,22 @@ The first question has three smaller parts that were not asked yet:
 | 6 | Does the bank in Morocco use the two defences of the model agreement, 30 days to dispute and its own records as proof? | No | A customer who reports late or cannot prove a theft loses more often | [[Payment-Exceptions]] |
 | 7 | A payment between two customers of the same bank was ordered by nobody with authority. Does the bank ask the payee before it takes the money back? | Yes, also after its own mistake | The bank takes it back where its terms allow that and bears fewer losses. A French ruling allows it only with the payee's agreement or such a term | [[Payment-Exceptions]] |
 | 8 | A payment succeeds after the payer got the money back. Does the bank ask the payer before a debit? | Yes. Silence counts as no, and the bank then claims the money or bears the loss | It debits without asking if the contract allows it | [[Unfinished-Payments]] |
-| 9 | May the Moroccan bank make such a debit in dirhams? | Not before the open question G004 is answered | It debits the dirhams of the original order at most and bears the difference in the rate | [[Unfinished-Payments]] |
+| 9 | If the payer agrees to that debit, may the Moroccan bank make it in dirhams? | Not until it is settled who bears a difference in the exchange rate, which is open question G004 | It debits the dirhams of the original order at most and bears the difference in the rate | [[Unfinished-Payments]] |
 | 10 | An agent orders after the mandate ended, and the bank did not know. Does the customer get the money back? | Yes, once the end is proved | The bank relies on the law that protects those who did not know, and the customer bears the loss | [[Account-Mandates]] |
 | 11 | Can a payer at BE or FR withdraw an international order that the bank has received and not sent? | No, as for ordinary transfers | Yes until the sending. A mistake noticed at once then costs nothing | [[Unfinished-Payments]] |
-| 12 | The check of the payee's name failed or cannot be proved. Who bears a doubt about whether that caused the wrong payment? | The payer's bank, also if nobody knows at which bank the technical fault was | The payer must show the cause, or REVIEW decides each case | [[Wrong-Account-Payments]] |
+| 12 | The check of the payee's name failed or cannot be proved. Who bears a doubt about whether that caused the wrong payment? | The payer's bank, also if nobody knows at which bank the technical fault was | REVIEW decides each case, or the payer must show the cause. Customers then get their money back less often. No draft holds this alternative. If the check itself cannot be proved, it goes against the bank's duty to show that it did the check | [[Wrong-Account-Payments]] |
 | 13 | A freeze hit the wrong person. May a bank at BE or FR end it alone? | Yes, if only the bank made the match and checked documents exclude it. No text read says that a bank may do this. If the bank errs, it pays a person on the list | It always asks the authority, as at MA. An innocent person then waits longer | [[Stopped-Payments]] |
 | 14 | A person's possible match with a freeze list is not settled. Does a bank open an account? | No, not before it is settled | It opens one for a natural person and treats the money as frozen, as European guidance recommends | [[Stopped-Payments]], [[Account-Opening]] |
-| 15 | An incoming instant payment looks suspicious. Is it rejected or accepted and blocked? | Rejected | It is credited and blocked until the check ends. No text of law with a clear basis for that block was found | [[Stopped-Payments]] |
-| 16 | The bank has reported a suspicion about an outgoing payment that is not instant, and the authority says nothing. Is it sent? | No at BE and MA, yes at FR. The refusal at BE carries a legal risk | The same result in all three countries, with a legal risk in at least one | [[Stopped-Payments]] |
-| 17 | Does credited money under a suspicion become free one working day after the report? | Yes | After three working days, as a new EU rule will allow from July 2027 | [[Stopped-Payments]] |
+| 15 | An incoming instant payment looks suspicious. Is it rejected or accepted and blocked? | Rejected | It is credited and blocked until the check ends. Guidance allows both ways and a French report calls a short block legitimate, but no text of law with a clear basis for it was found | [[Stopped-Payments]] |
+| 16 | The bank has reported a suspicion about an outgoing payment that is not instant, and the authority says nothing. Is it sent? | No at BE and MA, unless the refusal itself could warn the customer. Yes at FR. An instruction of the authority comes first. The refusal at BE carries a legal risk | Refusing everywhere adds a legal risk at FR. Sending everywhere avoids the risk of a refusal at BE, but suspicious money leaves the bank. No Moroccan text on this was read | [[Stopped-Payments]] |
+| 17 | Does credited money under a suspicion become free one working day after the report, if the authority does not stop it? | Yes | After three working days without an answer, as a new EU rule will allow from July 2027 | [[Stopped-Payments]] |
 | 18 | May a bank refuse an ordinary account for business reasons? | No. Everybody who passes the checks gets one | Each bank lists its reasons | [[Account-Opening]] |
 | 19 | May a Belgian bank refuse a basic account because the person has another account or savings? | No | Yes, with evidence for each refusal | [[Account-Opening]] |
 | 20 | May a bank end an ordinary account without one of the six listed reasons? | No | Yes with notice, as the law allows | [[Ending-Accounts]] |
 | 21 | May a Belgian bank end a basic account that nobody used for 24 months? | No | Yes, with two months of notice | [[Dormant-Accounts]], [[Ending-Accounts]] |
 | 22 | May money that a bank still owes after a closing go to a public fund? | Yes, after five years at BE and ten at FR and MA, with a decision each time | It stays at the bank without an end | [[Former-Holder-Money]] |
 | 23 | Does a bank ever refuse to pay a former holder because the claim is too old? | No | Yes, once counsel has confirmed the time limits | [[Former-Holder-Money]] |
-| 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part if nobody disputes it. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
+| 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part, with exceptions in the note. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
 | 25 | Does a notice that ends a mandate count at once and in any form? | Yes | Only in writing or after one to three days. The former agent can then still pay | [[Account-Mandates]] |
 | 26 | Can one joint holder end the mandate of an agent of all? | Yes, in every country | At MA all must sign, and the agent stays until then | [[Account-Mandates]] |
 | 27 | Can a holder be added to or taken off an open account? | No, a new account is opened | Yes if all agree. Many rules then need a date for each holder | [[Account-Mandates]] |
@@ -66,13 +66,13 @@ The first question has three smaller parts that were not asked yet:
 | 28 | Does the bank warn the holder of an unused account when the amount is below the limit of the law? | Yes, with one letter | No letter. The holder loses the money without a warning | [[Dormant-Accounts]] |
 | 29 | Does the bank take all steps to find a former holder also for a very small amount? | Yes | One message only, because letters can cost more than the money | [[Former-Holder-Money]] |
 | 30 | Does a login without an order keep an account in use? | Yes | No. More people lose access although they were in contact | [[Dormant-Accounts]] |
-| 31 | Does an account end on the day in the letter although a complaint is open? | Yes | It waits for the first answer. A holder keeps the account longer, and so does one who misuses it | [[Ending-Accounts]] |
+| 31 | The bank ends an account and a complaint about it is open. Does the account still end on the day in the letter? | Yes | It waits for the first answer. A holder keeps the account longer, and so does one who misuses it | [[Ending-Accounts]] |
 | 32 | Is the holder of a basic account asked before the bank ends it? | Yes, with ten business days to answer. Not after illegal use or if the reason must stay secret | The bank ends it without asking, and a mistake is found later | [[Ending-Accounts]] |
-| 33 | Must a holder at BE or FR wait before the account ends? | Only while a payment is open, at most one month at BE and 30 days at FR | It ends at once, and open payments are owed after the end | [[Ending-Accounts]] |
+| 33 | A holder at BE or FR ends the account. Must the holder wait? | Only while a payment is open, at most one month at BE and 30 days at FR | It ends at once, and open payments are owed after the end | [[Ending-Accounts]] |
 | 34 | May a Moroccan bank limit an account that was opened on instruction to cash? | No | Yes. Such customers cannot send transfers | [[Account-Opening]] |
 | 35 | Do the short periods for complaints about payments also hold for every other complaint at BE and FR? | Yes, 15 and at most 35 business days | Longer periods. A consumer at BE must still get an answer as soon as possible | [[Customer-Complaints]] |
 | 36 | Does every customer get a statement each month, a free paper copy at BE and MA and a yearly overview? | Yes | Only what the law of the country asks. At MA that is a statement every three months | [[Customer-Information]] |
-| 37 | At a branch, does the person sign on paper or on a screen? | Yes | A code sent to a telephone, which a person who lost it cannot use | [[Branch-Orders]] |
+| 37 | How does a person agree to an order at a branch? | By a signature on paper or on a screen | A code sent to a telephone, which a person who lost it cannot use | [[Branch-Orders]] |
 | 38 | Is an order accepted with an expired document? | Only with a second valid document or, at BE and FR, with a check by a second employee | It is refused until there is a valid one | [[Branch-Orders]] |
 | 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
 | 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
@@ -86,7 +86,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Held money | Next working day and five working days for the first decision, three and ten for the last decision maker, and a review every ten. A one-off sum at FR two months or ten working days, see [[Account-Lifecycle]] |
 | Open losses | Facts in five business days, decision in ten more, a question to another bank closed after 15, monthly review, management after a year, see [[Payment-Exceptions]] |
 | International payments | Cut-off at 16:00, return in three business days, decision at MA on day 3 and at the latest on day 10, last decision maker after 15, 14 days for the payer to answer. The question repeated every five days follows a guideline. See [[Unfinished-Payments]] |
-| Wrong account or amount | Refund by the next business day, escalation after 15, information in five, see [[Wrong-Account-Payments]] |
+| Wrong account or amount | Refund by the next business day, escalation of an international payment after 15, information in five, see [[Wrong-Account-Payments]] |
 | Stopped payments | 1,000 ms for the check of an instant order, end of the business day inside one bank, one, five and ten business days for a freeze on the wrong person, Saturday as no working day at FR and MA, see [[Stopped-Payments]] |
 | Logins | One hour of block after five wrong attempts, two business days for the check of a block, seven days for changed contact data. The five attempts are the most that the law allows at BE and FR. See [[Lost-Logins]] |
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |
