@@ -228,7 +228,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SUS-06 | [[Stopped-Payments]] | external | S077 S371 S069 S495 | - | [[Stopped-Payment-Cases]] |
 | SUS-07 | [[Stopped-Payments]] | policy | S077 S069 S495 S342 | SUS-04 SUS-06 SUS-08 CFG-06 VOP-01 VOP-02 VOP-03 VOP-04 SCT-01 SCT-02 EXC-07 EXC-09 EXC-10 EXC-11 | [[Stopped-Payment-Cases]] |
 | SUS-08 | [[Stopped-Payments]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
-| SUS-09 | [[Stopped-Payments]] | policy | S077 S493 S494 S335 S253 S491 | SUS-08 OPS-09 EXC-11 | [[Stopped-Payment-Cases]] |
+| SUS-09 | [[Stopped-Payments]] | policy | S077 S493 S494 S335 S253 S491 | SUS-08 OPS-09 CPL-04 CPL-05 | [[Stopped-Payment-Cases]] |
 | SUS-10 | [[Stopped-Payments]] | policy | S494 S495 S498 S335 S253 S497 | SUS-03 ACC-08 ACC-11 ACC-19 SCT-06 SCT-12 | [[Stopped-Payment-Cases]] |
 | WAP-01 | [[Wrong-Account-Payments]] | external | S077 S335 S371 S499 S500 S501 S051 | - | [[Wrong-Account-Cases]] |
 | WAP-02 | [[Wrong-Account-Payments]] | external | S051 S069 | - | [[Wrong-Account-Cases]] |
@@ -236,7 +236,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-04 | [[Wrong-Account-Payments]] | policy | S051 S069 S077 S503 S505 S506 | WAP-01 WAP-02 WAP-03 WAP-05 WAP-06 VOP-01 VOP-02 VOP-03 VOP-04 EXC-07 EXC-09 EXC-11 ACC-11 SCT-07 SCT-18 INS-07 | [[Wrong-Account-Cases]] |
 | WAP-05 | [[Wrong-Account-Payments]] | policy | S077 S502 | ACC-11 ACC-12 SCT-15 EXC-04 EXC-10 | [[Wrong-Account-Cases]] |
 | WAP-06 | [[Wrong-Account-Payments]] | policy | S077 S502 S504 | WAP-03 SCT-01 SCT-02 SCT-16 EXC-05 EXC-06 SUS-05 | [[Wrong-Account-Cases]] |
-| WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 | [[Wrong-Account-Cases]] |
+| WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 CPL-04 CPL-05 | [[Wrong-Account-Cases]] |
 | OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | - | [[Account-Opening-Cases]] |
 | OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
@@ -264,7 +264,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-11 ACC-13 ACC-15 ACC-19 ACC-20 WAP-03 | [[Customer-Information-Cases]] |
 | INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 S471 S378 S472 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-11 WAP-02 WAP-05 | [[Customer-Information-Cases]] |
 | CPL-01 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | EXC-11 | [[Customer-Complaint-Cases]] |
-| CPL-02 | [[Customer-Complaints]] | policy | S077 S335 S491 | EXC-07 EXC-11 ACC-15 INF-10 | [[Customer-Complaint-Cases]] |
+| CPL-02 | [[Customer-Complaints]] | policy | S077 S335 S491 | EXC-07 EXC-11 ACC-15 INF-10 LGN-01 | [[Customer-Complaint-Cases]] |
 | CPL-03 | [[Customer-Complaints]] | policy | S491 S512 S517 | CPL-01 INF-09 | [[Customer-Complaint-Cases]] |
 | CPL-04 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | CPL-01 EXC-11 | [[Customer-Complaint-Cases]] |
 | CPL-05 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S518 | CPL-04 EXC-11 | [[Customer-Complaint-Cases]] |
