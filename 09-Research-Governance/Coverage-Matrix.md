@@ -343,3 +343,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-09 | [[Sole-Trader-Accounts]] | mixed | S377 S371 S250 | TRD-05 TRD-06 ACC-15 ACC-18 | [[Sole-Trader-Cases]] |
 | TRD-10 | [[Sole-Trader-Accounts]] | mixed | S377 S590 | TRD-05 BUS-01 ACC-18 ACC-11 DRM-01 | [[Sole-Trader-Cases]] |
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 TRD-05 | [[Sole-Trader-Cases]] |
+| ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
+| ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
+| ASC-03 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 S609 | ASC-02 MND-01 MND-05 | [[Association-Cases]] |
+| ASC-04 | [[Association-Accounts]] | mixed | S520 S335 S258 S593 S610 | ASC-02 OPN-02 BUS-03 BUS-04 | [[Association-Cases]] |
+| ASC-05 | [[Association-Accounts]] | mixed | S590 S258 S371 S335 S611 S520 S349 | ASC-02 ASC-03 ASC-04 BUS-05 BUS-06 BUS-07 BUS-08 BUS-11 | [[Association-Cases]] |
+| ASC-06 | [[Association-Accounts]] | mixed | S605 S542 S606 S608 | ASC-03 ASC-04 MND-05 BUS-09 | [[Association-Cases]] |
+| ASC-07 | [[Association-Accounts]] | policy | S605 | ASC-03 MND-07 | [[Association-Cases]] |
+| ASC-08 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 | ASC-03 BUS-10 BUS-12 ACC-11 ACC-15 FHM-03 | [[Association-Cases]] |
+| ASC-09 | [[Association-Accounts]] | mixed | S605 S606 S608 | ASC-01 OPN-02 | [[Association-Cases]] |
