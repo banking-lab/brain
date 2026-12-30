@@ -43,7 +43,7 @@ On a joint account a sign from one holder counts for the account. This is a read
 
 **Death.** At BE the periods run on from the last sign of the holder or an heir. At MA death closes the account under ACC-18, so its money falls under **Not covered** below. The law also names those who claim under the holder, so compliance must decide before the ten years end. At FR the period after a death replaces the ten years, also if they would have ended earlier. That is a reading. On a joint account with a living holder there is no period after a death, and the signs of the living holder count.
 
-**Money that cannot be used.** An account that law, a court or a contract makes unavailable, for example because of an attachment, an asset freeze or an insolvency, does not become dormant for that reason. At BE the whole procedure stops while this lasts. The draft applies the same at FR and MA. When the money becomes available again:
+**Money that cannot be used.** An account that law, a court or a contract makes unavailable, for example because of an attachment, an asset freeze or an insolvency, does not become dormant for that reason. At BE the whole procedure stops while this lasts. The draft applies the same at FR and MA. A stop under [[Stopped-Payments]] is not such a case. It only delays steps 1 and 2 and restarts no period and no search. A confirmed freeze, a seizure or a sequestration that follows it is one. When the money becomes available again:
 
 - BE, if the five years have ended by then, looks for the holder again from the first letter, also if the sixth year has ended. REVIEW explains the delay.
 - FR, if the holder lives, always counts ten new years from that day unless a later sign starts them later. The law says this for money that was blocked by law, by contract or as security. Using it for a payment account after an attachment or a freeze is a reading that protects the holder. For a dead holder the law names no such day, so the bank tells the known heirs at once and REVIEW sets the date.
@@ -80,7 +80,7 @@ Each message says which account it concerns, what will happen, by when and how t
 ### The four steps
 
 1. **Close.** In one recorded step repeat the tests of the Belgian and Moroccan limits, and check that no sign has arrived, that every message was sent on time and that nothing in the list below is open. Then debit the whole balance, credit a named obligation called money for the fund and close the account. If a check fails, nothing changes.
-2. **Send.** In one recorded step check again for a sign and for every open item in the list below, store the reference of the transfer and release it for sending. If something is found, send nothing. The obligation then stays at the bank under ACC-11 with any restriction that reaches it. When the open item ends without a payout, step 2 may run again before the last day in the table. After that day compliance decides. Otherwise send the whole obligation once. A restart repeats the stored transfer and never creates another. The same check comes before every new attempt. FR, MA and BE above €250 give the identity of the holder, the account and the amount. BE at €250 or less gives nothing about the holder. Sending posts nothing.
+2. **Send.** In one recorded step check again for a sign and for every open item in the list below, store the reference of the transfer, release it for sending and send the whole obligation once. If something is found, send nothing. The obligation then stays at the bank under ACC-11 with any restriction that reaches it. When the open item ends without a payout, step 2 may run again before the last day in the table. After that day compliance decides. If the open item was an attachment, a freeze or anything else that made the money unavailable, step 2 does not run again. The obligation stays at the bank and compliance decides. It takes account of the longer periods under **Money that cannot be used**. A restart repeats the stored transfer and never creates another. The same check comes before every new attempt. FR, MA and BE above €250 give the identity of the holder, the account and the amount. BE at €250 or less gives nothing about the holder. Sending posts nothing.
 3. **Receipt.** When the fund proves that it has the money, debit the obligation and credit the bank's settlement asset once.
 4. **No receipt.** If the fund rejects the money, the obligation stays and the bank corrects the reason before it sends again. If the result is unknown, follow [[Payment-Recovery]] and send nothing until the first attempt has a proven result.
 
@@ -89,7 +89,7 @@ A payment to the account after step 1 is refused or returned as one to a closed 
 **Open items.** Each of these stops steps 1 and 2, but not the search.
 
 - An outstanding payment, hold, contested amount or return that is still expected.
-- An attachment, asset freeze, insolvency, other restriction or recorded suspicion, and any stop under [[Stopped-Payments]] that has not ended.
+- An attachment, asset freeze, insolvency, other restriction or open suspicion, and any stop under [[Stopped-Payments]] that has not ended.
 - A claim by an heir, a representative or a creditor, or a dispute between joint holders.
 - A sign that waits for REVIEW, or a case about a missing or late message.
 

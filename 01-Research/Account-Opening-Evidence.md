@@ -36,6 +36,7 @@ Children and businesses were left out, because the owner has not decided whether
 | May a Belgian bank refuse a person because of a past fraud conviction? | No, because the list for refusal does not name it. This is a reading |
 | May a bank refuse a person under a freeze? Only French law was found to speak of it, and only for a named bank | It refuses, except that a named French bank asks the minister. This is a cautious choice, because crediting a frozen account can be lawful |
 | May a named French bank refuse because of a risk other than identity or purpose, a missing approval or an unsettled freeze match? | Open. It opens nothing yet and escalates |
+| May a bank keep back that it is still comparing a name? No law that forbids the reason was found | It gives a true but general text. This is a local choice with a legal risk, as in [[Stopped-Payments]] |
 | Must a Belgian bank obey an order to open that S520 forbids? | Open. The bank opens nothing and escalates |
 | What may a French bank say if the real reason is a suspicion? | A true but general reason approved by compliance. No source was found that settles the wording |
 | Does the Moroccan ban on money out after opening at a distance still apply? | Assumed yes. If this is wrong the customer only visits the branch without need |
