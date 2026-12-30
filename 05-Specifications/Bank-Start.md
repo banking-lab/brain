@@ -2,7 +2,7 @@
 
 Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-These rules say what BE and FR need before they serve a customer, how they join the ordinary service, how everybody shows beforehand that payments work, and what a bank does while it is closed or when it starts again. They are short rules for an ordinary payment in euros between two banks, and stand in for the longer drafts SYS-03 and SYS-09 in [[Bank-Installation]]. LAU-03 and LAU-04 are the part of KEY-07 for this payment that [[Signing-Keys]] asks for before a payment can leave. LAU-05 is the part of **While a bank is closed** that this payment needs. Public cases are in [[Bank-Start-Cases]], sources in [[Bank-Start-Evidence]]. Everything is simulated.
+These rules say what BE and FR need before they serve a customer, how they join the ordinary service, how everybody shows beforehand that payments work, and what a bank does while it is closed or when it starts again. They are short rules for an ordinary payment in euros between two banks, and stand in for the longer drafts SYS-03 and SYS-09 in [[Bank-Installation]]. LAU-03 and LAU-04 are the part of KEY-07 for this payment that [[Signing-Keys]] asks for before a payment can leave. LAU-05 is the part of **While a bank is closed** that this payment needs. Public cases are in [[Bank-Start-Cases]], sources in [[Bank-Start-Evidence]]. Everything is simulated. Where another rule of the first release names SYS-03, SYS-09, KEY-07 or **While a bank is closed**, the rules of this note count for this payment.
 
 **What this set leaves to others.** These points are drafts in other notes and not part of an approval of this set:
 
@@ -11,7 +11,7 @@ These rules say what BE and FR need before they serve a customer, how they join 
 - a new key before an old one ends, and a stolen key, in [[Bank-Keys]]
 - a bank that stays silent or leaves, in [[Failed-Banks]]
 - a report to an authority or to customers about a lost store or a long closing, in [[Data-Leaks]]
-- how the service itself is set up, and the link on which banks check names with each other. No approved rule covers either yet.
+- how the service itself is set up, in [[Service-Setup]], and the link on which banks check names with each other, in [[Name-Check-Link]]. A bank that sends needs this link, see point 9 of **What must be there**.
 
 If such a point occurs and its draft is not approved, the case goes to REVIEW, and every time limit goes on running.
 
@@ -44,7 +44,7 @@ The bank opens only if all of these are recorded:
 6. *Customers.* The contract of INF-01 with its ten items is ready. The freeze lists that the bank uses are there in a version that is known, so that SUS-01 can begin with the first customer.
 7. *Outside record.* It holds every event so far. Its last number and count agree with the store.
 8. *Starting again.* The bank has shown with a store and an outside record of the rehearsal that it notices an older copy and stays closed with it (LAU-06).
-9. *Payments.* The bank has joined under LAU-02, the link check of LAU-04 has passed, and so has the rehearsal of LAU-03 for each direction that the bank wants to use.
+9. *Payments.* The bank has joined under LAU-02, the link check of LAU-04 has passed, and so has the rehearsal of LAU-03 for each direction that the bank wants to use. To send, the bank has also shown that it can ask the other bank for the check of a name, because ENT-07 asks for one before each order. Without this its flag for sending stays off.
 
 **Who confirms.** Two administrators confirm the opening. A reserve approver takes the place of one only if no second administrator can act (SYS-05). The same holds at a bank for every confirmation under LAU-01 to LAU-04. At the service its two people do it whom [[Signing-Keys]] names.
 
@@ -72,7 +72,7 @@ A payment can leave only when BE, FR and the service are all open and the start 
 2. *Comparing.* The people of **Who confirms** compare them over the second path. Each bank sees its own opening position and not that of the other. The service tells each bank that the other has confirmed, and which facts it has confirmed that concern both.
 3. *When it counts.* Until all three sides have confirmed the same facts, the start does not count. A bank does not treat another one as reachable because it stands in its own list. The flags and the link in CFG-02 count for this payment only from the start on.
 4. *A difference.* If one fact differs, or a side does not answer, nothing starts. All three sides are told. Nobody changes an own entry only to make it match before it is known which one is right.
-5. *A later change.* If one of these facts changes, the three sides confirm it again for a later instant. The old fact counts until then. A new address or key also needs LAU-04.
+5. *A later change.* If one of these facts changes, the three sides confirm it again for a later instant. The old fact counts until then. A new address or key also needs LAU-04. To stop is easier than to start. A bank can switch off its own flag for sending or receiving without the other two sides. It follows SYS-02 for this and chooses an instant that is not in the past. It tells the service and the other bank beforehand, and the flag is off there from this instant, or from the word if that comes later. To switch it on again needs the confirmation of all three sides.
 
 ## Rehearsal
 
