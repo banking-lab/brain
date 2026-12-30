@@ -16,9 +16,9 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 | 4. BE shows the order | Both parties, €50, no charge, the latest day of arrival, until when the order can be withdrawn and the result of the check | INF-03 | No |
 | 5. The payer authorizes with strong authentication tied to amount and payee | One authorization for this one order | The part **Shared authority for direct orders** in [[Bank-Configuration]] | No |
 | 6. BE accepts | €200 booked, €150 available, one hold, a reference and the time of receipt | SCT-01, SCT-08, ACC-02, INF-04 | No |
-| 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | SUS-04, SUS-12, SCT-03, SCT-09, MSG-03, INF-04 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
+| 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | CHK-01, SCT-03, SCT-09, MSG-03, INF-04 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
 | 8. The service settles | €50 moves once from BE to FR, with one settlement number | CLR-01, CLR-02, CLR-04, CLR-07 | Only if a restriction takes effect after the sending. Whether BE must then ask the service to cancel the item is open (G015) |
-| 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | SUS-05, SUS-12, SCT-05, SCT-10, INF-05 | Only if the payee's account is restricted (G015) |
+| 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | CHK-10, CHK-11, CHK-12, SCT-05, SCT-10, INF-05 | Only if the payee's account is restricted (G015) |
 | 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. [[Account-View]] drafts the words | SCT-05, CLR-06, REC-05, VEW-04 | Only if nothing proves the result by the end of the next business day (G014) |
 
 ## Testing the two open questions
@@ -39,7 +39,7 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 
 G014 asks when the bank must give money back if the debit is booked and nothing proves by B that the bank of the payee had it. G015 asks what happens to a payment if an attachment or a freeze takes effect after it was sent, and also whether the bank must then seek its cancellation.
 
-**An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match of an own customer becomes a freeze, and G015 can then matter. A confirmed payee at the other bank ends the order. [[Stopped-Payments]] has these rules, so they belong to the first version. SCT-03 and SCT-05 do not name them, and the matrix cannot list them there, because SUS-04 and SUS-12 already depend on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
+**An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match of an own customer becomes a freeze, and G015 can then matter. A confirmed payee at the other bank ends the order. [[Payment-Checks]] has these rules, so they belong to the first version. The matrix cannot list them for SCT-03 and SCT-05, because they build on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
 
 **Result.** With the facts of the example every possible answer to both questions gives the same balances, messages and notices. The dependencies are still right. They are needed as soon as one of the named facts changes, and a real product meets those facts. So they stay in the matrix. SCT-01, SCT-02, SCT-03 and SCT-05 reach neither question any more. They need only the settled part in [[Account-Change-Basics]] and a decision under SCT-22 as an input, not the answer itself. They still need an independent review and the owner's approval. A restricted account still leads to G015. **Limit** there sends such a case to the full drafts, or to REVIEW without a debit.
 
@@ -79,9 +79,11 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 ## What is still missing for the first version
 
+[[First-Release]] proposes which rules this version needs and names the subjects that have no rule yet.
+
 | Missing | Why it matters | Next step |
 |---|---|---|
-| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | SCT-03 checks them through that section. The matrix cannot name SUS-04 and SUS-12 there, because both build on SCT-03. Find a way to show them in the report |
+| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | CHK-01 to CHK-12 in [[Payment-Checks]] hold them for this payment, and the owner approved them. They build on SCT-03, so the reports of CHK-01, CHK-11 and CHK-12 together show the payment and its checks |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
 | Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]] and FLG-01 to FLG-07 in [[First-Logins]], not approved |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
