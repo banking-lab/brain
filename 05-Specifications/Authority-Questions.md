@@ -140,4 +140,4 @@ Five and ten business days are proposed values.
 - **Bank secrecy before a French civil judge.** The judge can order a paper from a third person unless there is a legitimate obstacle. The article on bank secrecy names only criminal proceedings. The bank puts the question to the judge before the day set, and the judge decides.
 - **A Moroccan collector.** Article 130 gives 15 days and a daily penalty, but its heavier sanction is subject to the laws on secrecy. That the bank must answer in full is a reading.
 - **Treaties.** No treaty between Morocco and Belgium or France was read.
-- **How long data is kept.** The task `personal-data` in the [work queue](../09-Research-Governance/Work-Queue.json) covers it.
+- **How long data is kept.** **How long data stay** in [[Personal-Data]] says it.

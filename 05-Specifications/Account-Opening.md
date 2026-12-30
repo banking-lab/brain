@@ -33,6 +33,8 @@ The other rules start from an account that exists. This note covers the time bef
 
 **Prominent public office.** Every bank asks before opening whether the person holds such an office or is a close relative or associate of someone who does. If so, the person is checked only when the origin of the money and wealth is established and the opening is approved. At BE a senior manager approves, at FR a member of the executive body or someone it has authorised, and at MA the management body (S520 Art 41, S335 R. 561‑20‑2, S258 directive 2/W/2019 Art 7, with S253 Art 4 for relatives and associates). Closer monitoring follows. The office alone is no reason to refuse. The approval may be withheld only for the risk in point 3 of the list, with the same record. If it is still missing at the time limit, point 2 applies.
 
+**Personal data.** Before the person hands over any data, the bank gives the text of PDA-01 in [[Personal-Data]]. How long the data of a refused or lapsed request are kept is there too.
+
 **Tax residence.** The person signs a statement on where they are resident for tax. What it holds, and what follows if it is missing, is in **Tax residence** of [[Customer-Data]]. A person without it is not checked.
 
 **No fixed address.** At BE and FR a missing address alone is no reason to refuse. The bank records how the person can be reached. MA must establish an address, so it asks for other evidence first and may decline only if none exists.
