@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-30 — Held money, payments without a result and businesses
+
+The owner answered three questions that the drafts had left open, by choosing one option on each.
+
+- **Held money.** Chosen “Decide in stages, keep it held” for the question what happens when nobody decides in time about blocked money that is in doubt. The owner was told that the customer may wait for a court's answer, that the money stays there for the creditor, and that the bank must decide on time but does not pay twice. The other options were to free proven income on day 3, to hold without a time limit and to release everything at the time limit. This is option B in [[Held-Money-Options]].
+- **International payment without a result.** Chosen “After four business days” for the question when a customer gets blocked money back. The owner was told that the customer waits four days at most, and that the bank asks the customer to pay and may bear the loss if the payment arrives later. The other options were four days and then a decision by a person, one business day, and only when a result is found. This is choice B in [[Unfinished-Payments]].
+- **Businesses.** Chosen “Yes, businesses too” for the question whether businesses may hold accounts in the lab. The owner was told that the drafted Moroccan payments between companies can then be used, and that opening a business account is not researched yet and comes next.
+
+The question on held money did not name the numbers of days in the stages, the last decision maker, refunds from the bank's own money or the Belgian computation. They stay proposals. Whether children may hold accounts stays open. This entry approves no text of a rule, no legal conclusion, no run and no handoff to builders.
+
 ## 2026-12-30 — Second review of the basic exception rules
 
 This entry records a review, not an owner decision. After the review below, a search found rulings on payments that a customer denies, see [[Disputed-Consent-Evidence]]. EXC-01, EXC-04, EXC-05, EXC-07 and EXC-08 share one note, and its text was corrected before the owner had answered the request for approval, so that request was withdrawn. A new reader who had seen no earlier version and the source reviewer read the corrected text until nothing was left that must be fixed. [[Exception-Basics-Review]] owns the findings and what the owner should know. Nothing was executed.

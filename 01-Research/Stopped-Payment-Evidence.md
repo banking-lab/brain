@@ -22,6 +22,12 @@ Four sources were already in the registry and were read further for this note: S
 | S069 questions 155, 156, 159 and 163 | The check includes the work on an alert and cannot wait for the next business day. While an alert on a customer is open, the bank is expected to suspend instant transfers for that customer. A measure published after the daily check needs a second check that day | Commission staff answers, not binding |
 | S252 and S259, see [[Moroccan-Vigilance]] | In Morocco an identity that stays plausible after analysis is treated as a match. The result is reported within eight hours of publication | Moroccan lists. Ordinary and international payments only in this lab |
 
+| S340 paragraphs 146 to 151, version of 16 March 2026 | For a transfer to or from another country the banks of the payer and the payee compare both names with the EU and French lists, unless they meet the freeze duties in another way. Instant transfers are compared only with the French list. For a transfer inside France the check of the own customers is enough. A bank in the middle may not pass on a payment of or to a listed person | French guidance. It explains the law and is not the law |
+| S340 paragraphs 162 to 167 | During an alert on a payment the bank suspends it, for money to and from the person. It may ask its customer or the other bank for details. If it cannot settle the alert, it asks the Treasury as soon as possible. If the Treasury cannot exclude the match either, the bank decides and is not liable for it | It gives no number of days |
+| S584 paragraphs 47, 48, 50 and 54 | The bank suspends a payment that raises an alert. After a confirmed match it freezes the corresponding funds, stops the payment and reports. Incoming money goes to a suspense account | EU guidelines since 30 December 2025. They do not say whether the money of a payer who is not listed is frozen if only the payee is |
+
+No Belgian or Moroccan text on the other party of a payment was read beyond S252 and S584. S252 treats an identity that stays plausible as a match and does not separate the two sides.
+
 ## A freeze on the wrong person
 
 Read on 30 December 2026. Only the sources below were read for this question. No ruling was searched.

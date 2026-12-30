@@ -90,7 +90,7 @@ If the money is credited to a restricted account and cannot be used, the notice 
 
 Reference, the payer's name as received, the text sent along, the amount credited, charges, value date, and at a conversion the rate and the amount before it.
 
-If the money is credited but cannot be used, the notice says so and gives the reason only as far as the rule that restricts it allows. Money that stands in suspense is not credited, so this rule sends no notice. The rule that keeps it there decides whom to ask or tell.
+If the money is credited but cannot be used, the notice says so and gives the reason only as far as the rule that restricts it allows. Money that stands in suspense is not credited, so this rule sends no notice. The rule that keeps it there decides whom to ask or tell. For an international payment at MA that is step 4 of **Money that cannot be credited** in [[Unfinished-Payments]].
 
 ## Refusal
 
