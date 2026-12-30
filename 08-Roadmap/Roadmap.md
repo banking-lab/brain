@@ -8,3 +8,11 @@ Proposed sequence
 4. Build one transfer between BE and FR, then add MA and exercise both directions through FR as approved in [[Decision-Log]]. Repeat it from a clean state.
 5. Run one operator task with a real agent. Preserve the evidence needed to reproduce the verdict.
 6. Add further interfaces, payment flows and evaluation frameworks as experiments justify them.
+
+## Proposed milestones and exit criteria
+
+Use [[Product-Coverage]] to propose the smallest useful release. Start with two independent installations and the ordinary BE to FR payment, including lost confirmation and a cross-bank access denial. Add daily service, then instant and correspondent routes. Include operational prerequisites in the milestone that needs them. Evaluate optional integrations separately.
+
+- **Business scope to technical design.** Name the included actors, installations, journeys and exclusions. Trace each included outcome to requirements, evidence and public cases. Account for every unresolved dependency and owner choice that can change the contract. Obtain independent challenge. If a material choice remains open, explore alternatives but leave the contract provisional.
+- **Design to implementation.** Architecture, interface and data contracts, UX and judge design can progress together once the business outcomes are explicit. Reconcile them against the same examples, including configuration errors and recovery. Apply [[Definition-Of-Ready]] and obtain explicit handoff authority for the exact scope before building. A repository merge grants none.
+- **Implementation to evaluation.** Future implementation repositories own source, packaging, migrations and executable tests. Brain retains the decisions, design rationale, proposed contracts and acceptance criteria. Plan integration checks and the faulty controls above before coding. Verify from a clean state and preserve independent observations before assessing operator or agent performance. Private evaluation material stays outside public repositories.
