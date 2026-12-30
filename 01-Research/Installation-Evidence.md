@@ -9,7 +9,7 @@ These acts apply to banks in the EU. The lab is no bank, so they guide the propo
 | Source and locator | Finding | Limit |
 |---|---|---|
 | S613 [Regulation (EU) 2022/2554, Articles 9(4)(c) and (e), 11(8) and 12](https://publications.europa.eu/resource/celex/32022R2554) | Access is limited to approved functions. Every change to systems is recorded, tested, assessed, approved, carried out and verified in a controlled manner. Records of activity before and during a disruption stay accessible. Restores are tested periodically. After an incident the bank makes the checks and reconciliations needed for the highest data integrity, also when it rebuilds data from others, so that data agrees between systems | Original text of the Official Journal. Later changes were not checked. No method is prescribed |
-| S614 [Delegated Regulation (EU) 2024/1774, Articles 17(1), 20(2) and 21](https://publications.europa.eu/resource/celex/32024R1774) | The function that approves a change is independent of those that request and carry it out. There are fall-back procedures for a change that fails, and emergency changes are assessed afterwards. Each member of staff, also of a provider, has one identity with one account. Duties are separated so that combined rights cannot get around controls. Shared accounts are limited. Emergency and administrator access is given when needed | Original text of the Official Journal. Leaves the technical form open |
+| S614 [Delegated Regulation (EU) 2024/1774, Articles 17(1), 20(2) and 21](https://publications.europa.eu/resource/celex/32024R1774) | The function that approves a change is independent of those that request and carry it out. There are fall-back procedures for a change that fails, and emergency changes are assessed afterwards. Each member of staff, also of a provider, has one identity with one account. Duties are separated so that combined rights cannot get around controls. Shared accounts are limited. Emergency and administrator access is given when needed. Rights are looked through at least once a year, and every six months for critical functions | Original text of the Official Journal. Leaves the technical form open. The registry also lists a later consolidated text of this act, which other notes use |
 
 Neither text says what a bank must tell others while its records are incomplete. SYS-08 is a local choice that carries out the idea of Article 12(7).
 
@@ -40,3 +40,18 @@ A reader who had seen no proposal followed an empty bank to its end at commit `4
 | First money, two different opening balances, false address or key, early listing | SYS-03, SYS-09 |
 | Access by the vendor and dependence on it | SYS-10 |
 | A bank that leaves, and its evidence | Open, question 75 in [[Owner-Choices]] |
+
+## What a second reader changed
+
+A reviewer walked through the first draft with times and amounts and found seven serious gaps. All are corrected and have a case.
+
+- With one administrator left nobody could approve a successor, and a change of provider locked everybody out.
+- No money could reach an account after the opening, so a bank could not join later.
+- After a restore a payment inside the bank was lost in silence, because no other bank knows of it. A withdrawn order was sent again.
+- The repeated order key was expected to find the first order, although no other bank ever sees the key. The rules would have paid twice.
+- A closed bank owed refunds that it was not allowed to book.
+- Going back to the old release revived a login that had been blocked during the upgrade.
+
+A second reading found four more in the corrected text. Holds could stay for ever after a restore. Without a record of keys nobody could order again. A refund during an upgrade kept the bank closed. An administrator who suspended the other one first could not be stopped.
+
+[[Installation-Cases]] also answers the first journeys on the public list of Banking Lab evals, which was written before the coverage map was seen: the empty installation, the first configuration, the first administrator, staff, internal accounts and opening balances, joining a service, keys, a new release and a restore. Prices, a yearly close, customers taken over from an older system and a bank that leaves are not covered here.
