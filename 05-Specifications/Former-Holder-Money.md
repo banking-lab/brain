@@ -106,4 +106,4 @@ The fund at BE may charge costs. At FR and MA the law puts the costs of a deposi
 
 ## When to look again
 
-Look again if a law or a ruling names money left after a closing, if the Moroccan fund publishes its rules for such deposits, or if business accounts get rules of their own.
+Look again if a law or a ruling names money left after a closing, if the Moroccan fund publishes its rules for such deposits, or if the draft in [[Business-Account-Opening]] on a company that no longer exists is changed.

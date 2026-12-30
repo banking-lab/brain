@@ -2,7 +2,7 @@
 
 Checked 30 December 2026. Question: when does an unused payment account count as dormant, whom must the bank look for, when does the money go to a public fund, and until when can it be claimed? Belgium, France and Morocco were read separately. See [[Dormant-Accounts]] for the proposals and [[Dormant-Account-Cases]] for the public cases.
 
-Only payment accounts of private persons were considered. No ruling and no bank terms were read.
+Only payment accounts of private persons were considered. [[Business-Account-Evidence]] looks at those of a company. No ruling and no bank terms were read.
 
 ## Sources
 

@@ -16,7 +16,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 |---|---|---|---|
 | A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | [[Held-Money-Options]] |
 | B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
-| C | May businesses hold accounts? | Yes. Rules for opening a business account must still be written | [[Account-Opening]], [[Account-Mandates]] |
+| C | May businesses hold accounts? | Yes. Rules for an ordinary company are drafted and not approved | [[Business-Account-Opening]], [[Account-Mandates]] |
 
 Question A has three smaller parts that are still open:
 
@@ -79,9 +79,14 @@ Question A has three smaller parts that are still open:
 | 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
 | 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
 | 44 | How does somebody order at a branch who cannot sign or cannot read? | At BE and FR in spoken words or by a mark, with two employees. At MA through a notary or an agent with a power from a notary | Only through an agent everywhere. A person who lost the use of the hands then depends on somebody else | [[Branch-Orders]] |
-| 46 | Do employees visit a customer who has no login and cannot come to a branch? | Yes, two of them. A notary can record everything except an order | Only a notary or an agent helps. Somebody who trusts nobody then cannot use the money | [[Branch-Orders]] |
+| 51 | Do employees visit a customer who has no login and cannot come to a branch? | Yes, two of them. A notary can record everything except an order | Only a notary or an agent helps. Somebody who trusts nobody then cannot use the money | [[Branch-Orders]] |
 | 42 | The last day for an answer of a customer is a Saturday, a Sunday or a holiday. May the customer still answer on the next business day? | Yes, at all three banks. The law says so at BE, and at MA for legal holidays. At FR it is a reading of a rule on court periods | At MA only after a legal holiday, and at FR only if a court asks for it. A customer whose bank is closed then has less time | [[Counting-Periods]] |
 | 43 | A customer in the experiment holds part of the money as tokens and dies, is frozen or closes the account. Do the rules for ordinary money also reach the tokens? | Yes. They are locked together with the ordinary money and turned back before anything is paid out. Only one adult with an account alone can hold them. This rests on the reading that a token is still a deposit | All tokens are turned back at every such event. That is simpler, but a freeze may forbid it | [[Tokenised-Deposits]] |
+| 46 | May a bank refuse a company for its own commercial reasons? | No. Every company that passes the checks gets an account | Yes, with a list of grounds. Refused companies then depend on the body that names a bank | [[Business-Account-Opening]] |
+| 47 | Does BE ask the directors of a company whether they were convicted of fraud and similar offences? The law orders a refusal then | No. It uses only an official document that it has. The risk is an account against the law | Yes, with a statement or an extract. The bank then handles sensitive data, and whether it may is open | [[Business-Account-Opening]] |
+| 48 | How does a bank at FR and MA count an owner who holds a company through another one? | In two ways, by multiplying and by following control. Whoever passes 25% in one of them counts | Only by multiplying. Somebody who controls the chain can then be missed. At BE the law asks for both | [[Business-Account-Opening]] |
+| 49 | May BE end the account that the chamber asked it to open because it was not used for twelve months, or because the company has another one? | No | Yes, with two months' notice, as the law allows | [[Business-Account-Opening]] |
+| 50 | What happens to the unused money of a Belgian company? The law on the public fund does not reach it | The bank keeps owing it and writes once a year | The bank ends the account with notice and keeps the money as owed | [[Business-Account-Opening]] |
 
 ## Values
 
@@ -97,6 +102,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Logins | One hour of block after five wrong attempts, two business days for the check of a block, seven days for changed contact data. The five attempts are the most that the law allows at BE and FR. See [[Lost-Logins]] |
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |
 | Opening | Ten business days to decide at MA and for an ordinary account at BE. For a basic account at BE that is law. Six months for an unfinished request, twice ten business days to prove an identity, see [[Account-Opening]] |
+| Companies | Six business days to decide at FR and ten at MA, an extract less than three months old, one look at the registers a year, ten business days for new papers, one business day to report a difference, warning on day 8 at BE, see [[Business-Account-Opening]] |
 | Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
