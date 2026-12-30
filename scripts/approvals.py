@@ -144,15 +144,17 @@ def moved_rows(root, base, tree):
 # Text without an ID that a recorded note tells its readers to use: by that note, by the note with the text, then the start of a line.
 # A heading stands for its section, any other line for its paragraph or table, and "# " for the whole note if no part is named.
 COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
+# The deadline B and the calendar that says which days are open.
+DEADLINE = ("Research draft", "Use a unique posting role")
 READS = {
-    "Bank-Configuration": {**COMMON, "Ordinary-Transfers": ("Research draft", "Use a unique posting role")},
+    "Bank-Configuration": {**COMMON, "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
     "Delayed-Confirmation": {**COMMON, "Instant-Transfers": ("# ",), "Payment-Recovery": ("# ",)},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
     "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
-    "Operational-Evidence": {"Ordinary-Transfers": ("Research draft",)},
-    "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": ("Research draft",)},
+    "Operational-Evidence": {"Ordinary-Transfers": DEADLINE},
+    "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": DEADLINE},
     "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
 }
 

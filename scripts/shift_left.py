@@ -22,7 +22,7 @@ RECORD = re.compile(r"^- Task: (.+) Counterexample: (.+) Disposition: (.+) Evide
 # Files that tell authors and reviewers what to do, or that check it.
 METHOD = ("AGENTS.md", "scripts/", ".agents/", ".github/", ".githooks/", *(f"{GOV}/{n}.md" for n in (
     "Blocker-Resolution", "Decision-Research", "Definition-Of-Ready", "Draft-Review", "Harness-Improvement", "Legal-Scope",
-    "Research-Methodology", "Specification-Standard", "Specification-Verification")))
+    "Product-Coverage-Review", "Research-Methodology", "Specification-Standard", "Specification-Verification")))
 FIELDS = ("Task", "Counterexample", "Disposition", "Evidence", "Resume")
 DISPOSITIONS = ("reusable method weakness", "isolated draft error", "missing source or authority",
                 "owner trade-off", "existing checks suffice")
