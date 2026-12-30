@@ -3,11 +3,11 @@ from collections import namedtuple
 
 if __package__:
     from .decision_research import blank
-    from .review import case_rows, incomplete
+    from .review import case_rows, example_notes, incomplete
     from .simulation import EXPERIMENT
 else:
     from decision_research import blank
-    from review import case_rows, incomplete
+    from review import case_rows, example_notes, incomplete
     from simulation import EXPERIMENT
 
 
@@ -34,8 +34,7 @@ class Dimensions:
                     row.mode != "fixed" and audit.matrix[rid][1] != "policy"):
                 audit.errors.append(f"{key} mode conflicts with rule or simulation assessment")
                 continue
-            note = audit.matrix[rid][-1][2:-2]
-            matches = [n for n, cells in case_rows(audit.notes.get(note, ""))
+            matches = [n for note in example_notes(audit.matrix[rid][-1]) for n, cells in case_rows(audit.notes.get(note, ""))
                        if not incomplete(cells) and "outcome" in cells[0].split()
                        and rid in cells[1].split() and row.anchor in cells[2]]
             if len(matches) != 1:

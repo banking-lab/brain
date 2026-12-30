@@ -1,6 +1,6 @@
 # Coverage matrix
 
-One row per rule definition. Read [[Specification-Standard]] before editing. These are initial impact links, subject to review. Sources for policy rows give background only. Mixed rows need separation before handoff. A dash in the last column means there is no explicitly indexed public case, even if the owning note has prose examples. A link records a mention in a public scenario, without implying execution or sufficient coverage.
+One row per rule definition. Read [[Specification-Standard]] before editing. These are initial impact links, subject to review. Sources for policy rows give background only. Mixed rows need separation before handoff. A dash in the last column means there is no explicitly indexed public case, even if the owning note has prose examples. A link records a mention in a public scenario, without implying execution or sufficient coverage. A rule can name several notes, separated by one space. Use a second one when an approval covers the first, because a new case there would undo it.
 
 | Rule | Owner | Kind | Sources | Depends on | Public example |
 |---|---|---|---|---|---|
