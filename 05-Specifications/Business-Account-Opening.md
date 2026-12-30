@@ -52,7 +52,7 @@ The owner decided on 30 December 2026 that businesses may hold accounts, see [[D
    - MA. Each manager of a SARL can bind it alone (S544). For an SA the appointing decision shows who can.
    - A company can ask the bank for a stricter rule, for example two signatures. This is an agreement with the bank and holds for its orders.
 4. *Prominent public office.* The bank asks this for each owner, representative and signer. The approval and the origin of money are needed as **Prominent public office** in [[Account-Opening]] says.
-5. *Facts for payments abroad.* MA also records whether the company is resident for exchange control and under a special regime. [[Moroccan-Exchange-Controls]] relies on it. If this is missing, the account can open, but MAD-02 to MAD-05 send a payment from or to abroad to REVIEW.
+5. *Facts for payments abroad.* MA also records whether the company is resident for exchange control and under a special regime. [[Moroccan-Exchange-Controls]] relies on it. If this is missing, the account can open, but MAD-16 sends a payment from or to abroad to REVIEW.
 6. *Someone who comes for another.* A signer who really acts for a hidden person, or a company whose address and activity nobody can explain, is not checked. A new company, a low turnover or the lack of a website is no reason by itself.
 
 ## Finding the owners

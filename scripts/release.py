@@ -1,0 +1,102 @@
+"""Print how many rules of the first release are approved."""
+import argparse
+from datetime import date
+import re
+import sys
+
+try:
+    from . import research
+except ImportError:
+    import research
+
+NOTE = "08-Roadmap/First-Release.md"
+LOG = "07-Decisions/Decision-Log.md"
+HEADER = "| Part | In full | Recognised |"
+
+
+def parts(text):
+    """Read the parts of the list as (name, full rules, recognised rules)."""
+    lines = text.splitlines()
+    if lines.count(HEADER) != 1:
+        raise ValueError(f"{NOTE} needs one table with the header {HEADER}")
+    found = []
+    start = lines.index(HEADER) + 1
+    if start >= len(lines) or not re.fullmatch(r"\|(\s*:?-+:?\s*\|){3}", lines[start].strip()):
+        raise ValueError("the line under the header must separate three columns")
+    # A row that slipped out of the table would silently change the share.
+    end = next((i for i in range(start, len(lines)) if not lines[i].startswith("|")), len(lines))
+    nearest = next((line for line in lines[end:] if line.strip()), "")
+    if nearest.lstrip().startswith("|"):
+        raise ValueError(f"a row stands outside the table: {nearest.strip()}")
+    for line in lines[start + 1:end]:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 3:
+            raise ValueError(f"three cells expected: {line}")
+        found.append((cells[0], cells[1].split(), cells[2].split()))
+    return found
+
+
+def problems(found, known):
+    """Name rules that do not exist or stand twice in the list."""
+    listed = [r for _, full, seen in found for r in full + seen]
+    if not any(full for _, full, _ in found):
+        yield "the list is empty"
+    for rule in sorted(set(listed)):
+        if rule not in known:
+            yield f"unknown rule {rule}"
+        if listed.count(rule) > 1:
+            yield f"{rule} stands in the list more than once"
+
+
+def states(audit, log):
+    """Give each rule its state. An approval counts only while its whole set still passes."""
+    approved = set()
+    for rule in set(re.findall(r"^- Owner approved (\S+) ", log, re.M)) & audit.defs.keys():
+        if not audit.readiness(rule)[1]:
+            approved |= research.closure([rule], audit.dependencies)
+    result = {}
+    for rule in audit.defs:
+        scope = research.closure([rule], audit.dependencies)
+        gaps = sorted({f for r in scope for f in audit.blocks[r]} & audit.gaps.keys())
+        result[rule] = ("approved", []) if rule in approved else ("held up", gaps) if gaps else ("open for review", [])
+    return result
+
+
+def summary(name, rules, state):
+    count = {s: sum(state[r][0] == s for r in rules) for s in ("approved", "open for review", "held up")}
+    share = 100 * count["approved"] // len(rules) if rules else 0
+    return (f"{name}: {count['approved']} of {len(rules)} rules approved, {share}%. "
+            f"Open for review {count['open for review']}, held up {count['held up']}.")
+
+
+def main(argv=None, root=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rules", action="store_true", help="print the state of every rule in the list")
+    args = parser.parse_args(argv)
+    root = root or research.ROOT
+    try:
+        audit = research.Audit(root, date.today())
+        found = parts((root / NOTE).read_text(encoding="utf-8"))
+        errors = list(audit.errors) or list(problems(found, audit.defs))
+        log = (root / LOG).read_text(encoding="utf-8")
+    except (OSError, UnicodeError, ValueError) as exc:
+        errors = [str(exc)]
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    state = states(audit, log)
+    full = [r for _, rules, _ in found for r in rules]
+    print(summary("First release, rules needed in full", full, state))
+    print(summary("Rules that it only has to recognise", [r for _, _, rules in found for r in rules], state))
+    if args.rules:
+        for name, rules, seen in found:
+            print(name)
+            for rule in rules + seen:
+                kind, gaps = state[rule]
+                print(f"  {rule} {kind}{' by ' + ' '.join(gaps) if gaps else ''}{' (recognised)' if rule in seen else ''}")
+    print("This counts approved rules only. It does not measure missing rules, design or tests.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
