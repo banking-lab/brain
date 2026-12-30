@@ -140,7 +140,8 @@ def plan(tasks, issues, moving=()):
             print(f"#{issue['number']} has the label {OWN} and no task. Close it by hand or remove the label.")
     extra += [i for key, i in found.items() if key not in known]
     steps = [(i["number"], {"state": "closed", "state_reason": "not_planned"}) for i in extra if i["state"] == "open"]
-    waiting = {t["id"]: name(t) for t in tasks if t["state"] != "done"}
+    waiting = {t["id"]: (f"#{found[t['id']]['number']} " if t["id"] in found else "") + name(t)
+               for t in tasks if t["state"] != "done"}
     for task in tasks:
         issue, done = found.get(task["id"]), task["state"] == "done"
         # Finished work appears only if it belongs to a milestone. It opens here and closes in the next round.

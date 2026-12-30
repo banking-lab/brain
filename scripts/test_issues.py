@@ -43,7 +43,10 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(self.github(free, later)[1]["labels"],
                          [{"name": "banking rules"}, {"name": "later release"}, {"name": "work queue"}])
         self.assertIn("**Can go on when:** The law is out.", made[1]["body"])
+        # The number is known from the second round on.
         self.assertIn("**Comes after:** One", made[1]["body"])
+        made = self.github(tasks, made)
+        self.assertIn("**Comes after:** #1 One", made[1]["body"])
         self.assertEqual(issues.plan(tasks, made), [])
 
     def test_follows_the_queue(self):
