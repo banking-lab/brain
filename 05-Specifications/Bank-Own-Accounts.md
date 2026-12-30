@@ -4,6 +4,8 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 A bank keeps accounts for itself as well as for its customers. This note lists them, so that every booking in the other rules has a place and nothing is booked anywhere else. The rules that it names decide when money moves. If one of them and this list differ, that rule decides about the money, and the difference is reported and corrected. All choices here are proposals, such as the separate accounts for losses and unexplained amounts. Public cases are in [[Bank-Own-Account-Cases]].
 
+For an ordinary payment between BE and FR in the first release, [[Bank-Day]] comes first. This note serves every other case and what those rules leave open.
+
 **Which side.** A customer's money is a debt of the bank and stands on the credit side. Money that the bank has at a service or at FR stands on the debit side. [[Customer-Accounts]] holds this convention. Every booking has equal debits and credits in one currency.
 
 ## The list

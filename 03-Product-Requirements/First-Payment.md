@@ -4,7 +4,7 @@ Research draft · 2026-12-30. This note follows one ordinary payment from start 
 
 ## The example
 
-A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in the draft [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in the draft [[First-Logins]].
+A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in the drafts [[Bank-Administrators]] and [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in the draft [[First-Logins]].
 
 ## Step by step
 
@@ -85,7 +85,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 |---|---|---|
 | The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | CHK-01 to CHK-12 in [[Payment-Checks]] hold them for this payment, and the owner approved them. They build on SCT-03, so the reports of CHK-01, CHK-11 and CHK-12 together show the payment and its checks |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
-| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]] and FLG-01 to FLG-07 in [[First-Logins]], not approved |
+| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01, SYS-02 and SYS-05 in [[Bank-Administrators]], SYS-03 and SYS-04 in [[Bank-Installation]] and FLG-01 to FLG-07 in [[First-Logins]], not approved |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
 
 What a customer sees between two statements, and what the payer reads once a payment has settled, was missing in the first version of this note. [[Account-View]] now drafts it.
