@@ -80,12 +80,13 @@ The debit or the refusal ends the choice, whichever is recorded first. A later a
 
 If proof beyond the login record then shows that the owner of the login did give the order, the way back ends and the other part decides again. No later debit is allowed unless the other part lets the payment stand.
 
-Four things hold whichever part decides:
+Five things hold whichever part decides:
 
-- At BE and FR a refund deadline that a denial has started never moves. The refund is made by then even if proof that the owner gave the order, or that the owner had died before it, is found earlier.
-- If the bank had recorded as verified, before it accepted the order, an event that had ended the signer's power to order, the order lacked consent whoever gave it. **Orders without valid consent** applies at once in every country, and a denial adds only the intake below.
-- At MA a contest that the other part requires stays in place until REVIEW has decided.
-- If a reported event turns out not to have happened, a denial still counts. That news alone debits nothing again.
+- *Withdrawn.* A denial ends if, before the refund, the person who made it withdraws it. If the bank's own finding of misuse was the denial, it ends if the signer confirms having given the order and has not lost control over the account. Either must reach the bank by another way than the login concerned, and no other denial of the order may be open. Then nobody disputes the order and no refund is due for this reason. After the refund such a statement counts as proof that the signer gave the order. This is a local choice.
+- *Deadline.* At BE and FR a refund deadline does not move while the denial stands. Apart from the suspected fraud under **Decision at BE and FR**, the refund is made by then even if other proof that the owner gave the order, or that the owner had died before it, is found earlier.
+- *Event already recorded.* If the bank had recorded as verified, before it accepted the order, an event that had ended the signer's power to order, the order lacked consent whoever gave it. **Orders without valid consent** applies at once in every country, and a denial adds only the intake below. The other holder of a joint account does not lose this power through an event of the first holder, see ACC-20.
+- *Contest at MA.* A contest that the other part requires stays in place until REVIEW has decided.
+- *Event disproved.* If a reported event turns out not to have happened, an open denial still counts, and the final debit in ACC-15 is not made while it does.
 
 After a denial, and in every other case, use the first point that fits, on every account.
 
