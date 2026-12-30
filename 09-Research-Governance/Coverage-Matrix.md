@@ -63,6 +63,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INS-09 | [[Instant-Transfers]] | policy | S050 S051 S160 | INS-07 ACC-02 | [[Delayed-Confirmation]] |
 | INS-10 | [[Instant-Transfers]] | policy | S039 S050 S068 S051 S160 | INS-09 INS-16 MSG-05 PRF-01 | [[Delayed-Confirmation]] |
 | INS-11 | [[Instant-Transfers]] | external | S039 S050 | INS-07 MSG-04 | [[Delayed-Confirmation]] |
+| LGN-01 | [[Lost-Logins]] | policy | S077 S371 S335 S532 S533 | EXC-09 INF-09 | [[Lost-Login-Cases]] |
+| LGN-02 | [[Lost-Logins]] | policy | S077 S371 S078 S225 | SUS-04 SUS-07 INF-09 | [[Lost-Login-Cases]] |
+| LGN-03 | [[Lost-Logins]] | policy | S077 S371 S335 | LGN-01 EXC-07 EXC-09 EXC-11 CFG-06 SUS-07 | [[Lost-Login-Cases]] |
+| LGN-04 | [[Lost-Logins]] | policy | S077 S371 S335 | LGN-01 LGN-02 | [[Lost-Login-Cases]] |
+| LGN-05 | [[Lost-Logins]] | policy | S078 S532 S225 | LGN-02 | [[Lost-Login-Cases]] |
+| LGN-06 | [[Lost-Logins]] | policy | S077 S371 S078 S532 | LGN-01 LGN-05 ACC-15 | [[Lost-Login-Cases]] |
+| LGN-07 | [[Lost-Logins]] | policy | S051 S077 S078 | ENT-03 ENT-05 LIM-01 LGN-03 INF-09 | [[Lost-Login-Cases]] |
 | LIM-01 | [[Payment-Rules]] | policy | S051 S069 S160 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
 | DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | - |
 | DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
