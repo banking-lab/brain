@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 An account can close while the bank still owes its holder money. The holder may not have said where it should go, or a payment may fail after the closing. This note says how the bank asks, how it looks for the person, how it pays and when the debt ends. Sources and limits are in [[Former-Holder-Evidence]]. Public cases are in [[Former-Holder-Cases]].
 
-**Words.** A *former holder* is every person or company that held the account when it closed. *Money owed* is any amount that ACC-11, ACC-13, ACC-19 or another rule records as a named obligation or named open item of a former holder. It is *free* while no outstanding payment, hold, contested part, restriction, stop, suspicion, or claim by somebody else stands against it. A payment whose agreed time under UNF-01 has ended without a result does not stand against it, because UNF-03 then makes the money payable. A *sign* is any contact in which the bank knows that it deals with the former holder or a verified representative, about any matter. After a death, a loss of control or an insolvency it can also be a verified heir or office holder. An order on another account at the same bank is one too. A sign of one former joint holder counts for all of them.
+**Words.** A *former holder* is every person or company that held the account when it closed. *Money owed* is any amount that ACC-11, ACC-13, ACC-19 or another rule records as a named obligation or named open item of a former holder. It is *free* while no outstanding payment, hold, contested part, restriction, stop, suspicion, or claim by somebody else stands against it. A payment that the holder ordered before the closing and whose agreed time under UNF-01 has ended without a result does not stand against it, because UNF-03 then makes the money payable. The bank's own payout stays under step 6 of **Paying**. A *sign* is any contact in which the bank knows that it deals with the former holder or a verified representative, about any matter. After a death, a loss of control or an insolvency it can also be a verified heir or office holder. An order on another account at the same bank is one too. A sign of one former joint holder counts for all of them.
 
 **Which rule comes first.** [[Account-Lifecycle]] decides whether money is owed, whether it is restricted and whether a payment must go back instead. If a former holder has died, lost control or become insolvent, [[Account-Holder-Events]] and [[Joint-Account-Events]] decide who can receive the money. The laws on unused accounts speak of accounts, so [[Dormant-Accounts]] does not send this money to a fund. That matters most at BE, where a holder of €250 or less would lose every right by that way. If an account closed there but step 2 may no longer send the money, because its last day has passed or the money had become unavailable, the money follows this note from then on. After a death at MA the decision that **Death** in [[Dormant-Accounts]] asks for comes first.
 
@@ -58,7 +58,7 @@ Periods are counted as in **Counting** in [[Dormant-Accounts]].
 6. *It fails.* A proven failure or a return makes the entry payable again once and brings the person back to step 3 of this list. If the result is unknown, follow [[Payment-Recovery]] and send nothing else.
 7. *Across a border.* At MA the money is paid in MAD inside the country. Any other payment needs [[Moroccan-Exchange-Controls]] first. Money that waits in suspense at MA is not free until the decision that it waits for.
 
-An answer of the identified person without everything needed is a sign. It gives no right to be paid. An answer from somebody not identified yet restarts nothing, but it stops the deposit until it is checked. In both cases the bank says at once what is missing.
+An answer of the identified person without everything needed is a sign. It gives no right to be paid. An answer from somebody not identified yet restarts nothing, but it stops the deposit until it is checked. If nobody has been identified one month after the bank said what is missing, it no longer stops it. That period is a proposal. In both cases the bank says at once what is missing.
 
 ## When nobody answers
 
@@ -80,7 +80,7 @@ An answer of the identified person without everything needed is a sign. It gives
 2. Somebody who can receive it for them has it: a representative, an office holder, the heirs, or a creditor under a court or enforcement decision.
 3. The fund has proven that it received the money, and the former holder has been told of the deposit. If that message did not reach the person, the entry is closed as sent to the fund, but the bank still answers for it. It keeps the record without an end. A payment that compliance then allows is the bank's own loss, less what the fund paid.
 4. A court decides that nothing is owed.
-5. The money was held for a payment, and that payment is proven while the money is still there. The entry then settles it, as ACC-13 and UNF-03 say.
+5. The money was held for a payment, and that payment is proven before a payout has been sent. The entry then settles it, as ACC-13 and UNF-03 say.
 
 A mistake in the entry is corrected under [[Book-Controls]] and is no end of a debt. Nothing else ends it, neither time nor a small amount nor silence.
 
