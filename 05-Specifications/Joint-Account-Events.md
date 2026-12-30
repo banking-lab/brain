@@ -42,7 +42,7 @@ This table applies to an order that B gave alone on an account recorded as “ea
 
 On an account that needs all signatures, nothing new is sent without every other holder and A, or A's verified representative if A lost control. After a death this means all verified heirs together, or a document that gives one person that power. The Belgian advance is possible in all three states of the agreement.
 
-**Unproved agreement.** Nothing on record shows whether B could order alone. That is not proof that B could not.
+**Unproved agreement.** Nothing on record shows whether B could order alone. That is not proof that B could not. An instruction that is stored but proven not to have left the bank waits for the decision too. **Stored but not delivered** in [[Account-Holder-Events]] says what happens at its last window.
 
 - *New order from one holder.* Refuse it before acceptance until everyone who must sign on an “all together” account signs, or the agreement is found.
 - *Unsent order.* Send nothing, keep the hold and go to REVIEW with the original clocks.

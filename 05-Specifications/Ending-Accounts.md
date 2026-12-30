@@ -58,7 +58,7 @@ Otherwise an unused account ends only under [[Dormant-Accounts]]. A low balance,
 
 **Notice.** At least two months at BE and FR, at least 60 days at MA. BE also needs a contract that lets the bank end it. A shorter notice is possible only for reason 1, or at MA for a serious fault that S250 Article 525 describes. ACC-31 asks for the recorded decision.
 
-**Orders during the notice.** The holder pays and receives as before until the last day, unless a block or a legal restriction says otherwise. A running notice does not make the check in **Before sending** of [[Ordinary-Transfers]] fail, see ACC-19.
+**Orders during the notice.** The holder pays and receives as before until the last day, unless a block or a legal restriction says otherwise. A running notice does not make the check in **Before sending** of [[Ordinary-Transfers]] fail, see ACC-31.
 
 **Something happens during the notice.** The holder can die, lose control or be frozen. These are local choices.
 
