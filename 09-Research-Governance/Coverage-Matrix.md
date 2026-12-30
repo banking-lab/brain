@@ -343,4 +343,4 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-08 | [[Sole-Trader-Accounts]] | mixed | S334 S377 S337 S380 S604 S601 | TRD-06 ACC-08 | [[Sole-Trader-Cases]] |
 | TRD-09 | [[Sole-Trader-Accounts]] | mixed | S377 S371 S250 | TRD-05 TRD-06 ACC-15 ACC-18 | [[Sole-Trader-Cases]] |
 | TRD-10 | [[Sole-Trader-Accounts]] | mixed | S377 S590 | TRD-05 BUS-01 ACC-18 ACC-11 DRM-01 | [[Sole-Trader-Cases]] |
-| TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 TRD-05 | [[Sole-Trader-Cases]] |
+| TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
