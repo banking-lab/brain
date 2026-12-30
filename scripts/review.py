@@ -93,6 +93,12 @@ PROMPTS = {
         "Swap durable decisions and insert a crash at every cut. "
         "Test stale workers, lost replies, changed identity, missing capabilities "
         "and repeated recovery. Which proof excludes a competing effect?"),
+    "Absence review": (
+        (r"\b(?:no (?:\w+ ){0,3}(?:text|laws?|rules?|articles?|dut(?:y|ies)|provisions?|rulings?|source|case law)"
+         r"|(?:not|nothing)(?: \w+){0,2} found)\b",),
+        "For each claim that a text has no rule, name every text and part searched and the words "
+        "used. Include the decree part of a code, the general code and other paragraphs of each "
+        "article the vault already cites. Have the reviewer search again."),
 }
 PROMPT_PATTERNS = {name: [re.compile(p, re.I) for p in patterns]
                    for name, (patterns, _) in PROMPTS.items()}

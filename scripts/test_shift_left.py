@@ -49,6 +49,19 @@ class DraftTests(TemporaryCase):
                 ("The window closes during delivery", False)]:
             self.assertEqual("Lifecycle review [possible lines Draft.md:1]" in self.prompts(line), expected, line)
 
+    def test_claims_of_absence_are_listed(self):
+        # Each of the first five was written after reading too little. The rule existed.
+        for line, expected in [
+                ("No text read protects income from a trade in the same way.", True),
+                ("The French code has no article on who must prove it.", True),
+                ("No Moroccan law covers a lost login.", True),
+                ("At BE a duty to do this was not found.", True),
+                ("Nothing was found for the time after the liquidation.", True),
+                ("The bank has no doubt and refuses nobody.", False),
+                ("The judgment names the assets covered.", False)]:
+            self.assertEqual("Absence review [possible lines Draft.md:1]" in self.prompts(line), expected, line)
+        self.assertRegex(self.prompts("Hello"), r"Absence review \[no wording.*decree part.*already cites")
+
     def test_questions_do_not_depend_on_wording(self):
         # None of these contains a lifecycle trigger. The question must still be asked once.
         for line in ("The customer dies while a transfer is pending", "Garnishment follows reservation",

@@ -16,7 +16,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 |---|---|---|---|
 | A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | [[Held-Money-Options]] |
 | B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
-| C | May businesses hold accounts? | Yes. Rules for an ordinary company are drafted and not approved | [[Business-Account-Opening]], [[Account-Mandates]] |
+| C | May businesses hold accounts? | Yes. Rules for an ordinary company and for a sole trader are drafted and not approved | [[Business-Account-Opening]], [[Sole-Trader-Accounts]], [[Account-Mandates]] |
 
 Question A has three smaller parts that are still open:
 
@@ -87,6 +87,9 @@ Question A has three smaller parts that are still open:
 | 48 | How does a bank at FR and MA count an owner who holds a company through another one? | In two ways, by multiplying and by following control. Whoever passes 25% in one of them counts | Only by multiplying. Somebody who controls the chain can then be missed. At BE the law asks for both | [[Business-Account-Opening]] |
 | 49 | May BE end the account that the chamber asked it to open because it was not used for twelve months, or because the company has another one? | No | Yes, with two months' notice, as the law allows | [[Business-Account-Opening]] |
 | 50 | What happens to the unused money of a Belgian company? The law on the public fund does not reach it | The bank keeps owing it and writes once a year | The bank ends the account with notice and keeps the money as owed | [[Business-Account-Opening]] |
+| 56 | May a person who trades in their own name use a private account for the trade? | Yes. The bank asks about the trade and offers a business account | No. The bank asks the person to move the trade and otherwise ends the private account. A basic account cannot be ended for this | [[Sole-Trader-Accounts]] |
+| 57 | Can a private account be turned into a business account? | No. The person opens a second one | Yes, with a new title. At FR older private money then lies on an account for the trade | [[Sole-Trader-Accounts]] |
+| 58 | May the bank take what a sole trader owes it from their other account? | Never | At BE and MA with a clear clause and a notice. At FR the law keeps the two parts of the property apart | [[Sole-Trader-Accounts]] |
 
 ## Values
 
@@ -103,6 +106,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |
 | Opening | Ten business days to decide at MA and for an ordinary account at BE. For a basic account at BE that is law. Six months for an unfinished request, twice ten business days to prove an identity, see [[Account-Opening]] |
 | Companies | Six business days to decide at FR and ten at MA, an extract less than three months old, one look at the registers a year, ten business days for new papers, one business day to report a difference, warning on day 8 at BE, see [[Business-Account-Opening]] |
+| Sole traders | The same times to decide, the same age of an extract and the same yearly look as for companies. Three monthly questions before the bank stops asking, one year for “EI” to leave the title after the trade ended, five business days for REVIEW when the whole business passes to somebody else, see [[Sole-Trader-Accounts]] |
 | Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
