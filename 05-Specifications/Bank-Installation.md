@@ -71,7 +71,7 @@ A closed bank still owes what other rules demand. These steps go on, and all of 
 - receiving messages, orders to withdraw, reports, denials and complaints, by another route if the software cannot take them
 - blocks, freezes and suspensions, at once
 - refunds, restorations, hold releases, notices and answers to other banks on the day that their rule names. After a restore the limits in **Restored copy** apply
-- alerts and the work of operators on open cases
+- alerts, the work of operators on open cases, and the cuts with their checks under [[Operating-Day]]
 - steps on money that is already on its way: the credit of money that settled, the debit in place of a hold once a success is proven, a Return on its due day, and the questions about a missing result under SCT-21, INS-10 and REC-03. During an upgrade they wait in the outside record as step 5 of **Upgrade** says, and none may miss its due day for that reason. A Return whose last day ends before the opening goes out in time for the 16:00 window of that day, like a refund that is due, and stands in the outside record under that step
 
 A question of the service whether an instant transfer can be accepted gets a refusal at once, because a closed bank cannot promise to make the money usable in time. If the bank had already agreed before it closed, it credits the money as soon as it can.
@@ -83,7 +83,7 @@ Every closing is a case with an owner and an alert under OPS-03. If it lasts bey
 - Names, email addresses and telephone numbers never identify a person. The same identifier from another provider, or from another version of the link, is somebody else.
 - To change its provider the bank first adds the new link beside the old one. Two administrators and both reserve approvers are linked with fresh evidence and sign in through the new link. Only then does the bank end the old link with all its sessions. If fewer can sign in, the old link stays.
 - Each other employee and each holder is linked again with fresh evidence against the record that the bank already has. A holder gets a new login as LGN-06 in [[Lost-Logins]] says.
-- A customer, agent or director gets the first login after OPN-08 has opened the account or MND-01 has recorded the power. In one recorded step the bank links the identifier at the provider to the person whom it checked under OPN-02 or MND-01, never by a search for the name. Delivery and activation follow points 3 and 4 of **A new login** in [[Lost-Logins]]. Until then the person can order at a branch.
+- A customer, agent or signer gets the first login as [[First-Logins]] says. In the step of the activation the bank links the identifier at the provider to the person whom it checked, never by a search for the name.
 - If the provider fails, nobody can start a new session. Bookings, refunds, notices and deadlines that need no person go on. A session that is already open ends at its normal time and never later. A right that the bank itself has withdrawn ends at once. A step that needs an operator waits with an alert, and its period runs on. A block after a report never waits. The bank keeps a way to enter it that does not need the provider, and that way can only block.
 - If the provider is lost for good, or a restored copy knows only a link that has ended, nobody can sign in to add another. This counts as *None can act* in **Missing administrators**. The new proof then sets a new link, and the old one gives no access any more.
 - A failure of the provider is no failure of the bank. Other banks still get their answers.
