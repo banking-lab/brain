@@ -499,7 +499,7 @@ class VerifiedRuleTests(TestCase):
         for reader, note, words in (
                 *((r, "Business-Specifications", common) for r in (
                     "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
-                    "Ordinary-Transfers", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
+                    "Ordinary-Transfers", "Account-Contract", "Bank-Administrators", "Signing-Keys", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
                 ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),
                 ("Account-Change-Basics", "Joint-Account-Events", ("Objection",)), ("Customer-Accounts", "Account-Holder-Events", ("A sent order that settles",)),
