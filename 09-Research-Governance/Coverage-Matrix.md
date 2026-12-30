@@ -381,6 +381,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 KEY-08 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-02 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| PRD-01 | [[Withdrawn-Products]] | policy | S051 S356 S371 S335 | INF-02 CFG-02 SYS-02 OPN-09 | [[Withdrawn-Product-Cases]] |
+| PRD-02 | [[Withdrawn-Products]] | policy | S077 S371 S335 | PRD-01 INF-02 INF-09 SYS-09 MAD-04 MAD-13 MND-02 | [[Withdrawn-Product-Cases]] |
+| PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S335 S511 S690 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
+| PRD-04 | [[Withdrawn-Products]] | policy | S077 S371 | PRD-02 PRD-03 INF-06 CFG-04 SCT-02 MND-02 DRM-04 | [[Withdrawn-Product-Cases]] |
+| PRD-05 | [[Withdrawn-Products]] | policy | S250 | PRD-04 CFG-02 CLR-04 COR-01 UNF-05 ACC-26 END-01 SYS-02 | [[Withdrawn-Product-Cases]] |
+| PRD-06 | [[Withdrawn-Products]] | policy | S077 S371 S335 | SYS-02 CFG-04 INF-06 INF-10 UNF-02 UNF-03 | [[Withdrawn-Product-Cases]] |
+| PRD-07 | [[Withdrawn-Products]] | policy | S051 S077 | INF-02 CFG-01 ENT-03 ENT-05 | [[Withdrawn-Product-Cases]] |
+| PRD-08 | [[Withdrawn-Products]] | policy | S084 | INF-01 BRO-06 END-01 OPS-05 CPL-01 | [[Withdrawn-Product-Cases]] |
+| PRD-09 | [[Withdrawn-Products]] | policy | S051 S335 | PRD-01 INF-02 LGN-07 MND-01 KEY-07 | [[Withdrawn-Product-Cases]] |
 | AUQ-01 | [[Authority-Questions]] | policy | S643 S639 S635 | SUS-03 OPS-05 WAP-03 SUS-12 EXC-04 | [[Authority-Question-Cases]] |
 | AUQ-02 | [[Authority-Questions]] | policy | S635 S636 S637 S639 S401 S577 S600 S640 S641 S642 S084 S644 S402 S645 S649 S334 S335 S253 S520 S643 | AUQ-01 | [[Authority-Question-Cases]] |
 | AUQ-03 | [[Authority-Questions]] | policy | S635 S636 S638 S639 S401 S600 S640 S641 S643 S334 S335 S253 S520 S644 | AUQ-02 SUS-09 | [[Authority-Question-Cases]] |

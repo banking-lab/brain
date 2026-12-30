@@ -51,6 +51,8 @@ The law also lists rights for cards with two brands and refunds of direct debits
 
 At MA the law asks for the notice before the change applies. The two months are a local choice there.
 
+If the change takes a product away, lowers a limit of the bank or closes a branch, [[Withdrawn-Products]] adds how it is carried out.
+
 ## Before an order
 
 | Item | Content |
