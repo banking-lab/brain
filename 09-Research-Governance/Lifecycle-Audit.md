@@ -421,6 +421,30 @@ Most of them share one cause. The rules were written for a customer who has a lo
 
 **Limits of the fourth audit.** The reader read the text and no legal source. The lives were chosen by the reader and cover no payment in detail.
 
+## Customers without a login
+
+One reader followed 18 made-up customers on 30 December 2026 who had no login, could not read or sign, or could not come to a branch. Twelve lives worked. The others led to 15 findings, all corrected as drafts.
+
+| No. | Area | What did not fit | Where it is corrected |
+|---|---|---|---|
+| N1 | MA | Somebody who opened at a distance and cannot travel could never use the money | [[Account-Opening]] OPN-09 |
+| N2 | Cannot come | Somebody who can neither sign nor come could not order or give a power | [[Branch-Orders]] BRO-06 |
+| N3 | Identity | A doubt ended the account of somebody who could not bring a document in time | [[Account-Opening]] OPN-11 |
+| N4 | Former holder | Money of somebody who kept asking could go to the fund | [[Former-Holder-Money]] FHM-04 |
+| N5 | Unused account | One returned letter was enough to lose up to €250 at BE | [[Dormant-Accounts]] DRM-03 |
+| N6 | Cannot read | Silence counted against a person who could not read the text | [[Customer-Information]] INF-09 |
+| N7 | Denial | The check of a denial could stay open without an end | [[Payment-Exceptions]] EXC-09 |
+| N8 | Power | Nobody checked who signed a power that came by post | [[Account-Mandates]] MND-01 |
+| N9 | Address | A new address needed a login or a visit | [[Lost-Logins]] LGN-07 |
+| N10 | Login | A lost telephone left a housebound person without access | [[Lost-Logins]] LGN-06 |
+| N11 | Illness | Periods ran against somebody who was unable to answer | [[Counting-Periods]] PER-03 |
+| N12 | Company | A company was stuck if its only director could not sign or come | [[Account-Mandates]] MND-05 |
+| N13 | Withdrawal | The right to withdraw a late order ended before the branch opened | [[Branch-Orders]] BRO-04 |
+| N14 | Quote | An order through a notary could not meet the 60 seconds of a quote | [[Branch-Orders]] BRO-03 |
+| N15 | Other answers | The spoken form did not cover every agreement | [[Branch-Orders]] BRO-03, [[Payment-Exceptions]] EXC-12 |
+
+The fourth audit had opened the counter to people without a login. Nobody had asked what happens if they cannot reach it. The reader read the text and no legal source.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
