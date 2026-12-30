@@ -189,6 +189,9 @@ class ApprovalTests(TestCase):
                 (text,) = self.found()
                 self.assertIn("does not count as an independent review", text)
         # A line that claims neither must not be turned into an approval.
+        # A pass in other words with a short revision is one of them.
+        self.commit((approvals.LOG, log + "- The third reviewer passed ZZ-02 at 558e477a.\n"))
+        self.assertIn("does not count as a review or an approval", self.found()[0])
         for line in ("- Independent review of ZZ-02 passed ", "- Owner aproved ZZ-02 ", "- The owner has not approved ZZ-02 "):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + self.old + "\n"))
@@ -196,7 +199,8 @@ class ApprovalTests(TestCase):
                 self.assertIn("does not count as a review or an approval", text)
                 self.assertNotIn("Write", text)
         for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan.",
-                     "- Owner approved the added facade at 12345678 euros."):
+                     "- Owner approved the added facade at 12345678 euros.", "- Owner approved PR 65 at 558e477.",
+                     "- Owner approved pull request 65 at 558e477."):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + "\n"))
                 self.assertEqual(self.found(), [])
@@ -206,8 +210,8 @@ class ApprovalTests(TestCase):
         other, plain, apart = (f"05-Specifications/{n}.md" for n in ("Other", "Plain", "Apart"))
         rows = "| ZZ-03 | One | Two |\n\n| ZZ-04 | Three | Four |\n\n| ZZ-05 | Five | Six |\n"
         for note, change, expected in (
-                ("See ZZ-03.", (other, "Two", "2"), "Other.md (ZZ-03), from Example"),
-                ("See ZZ-03 to ZZ-05.", (other, "Four", "4"), "Other.md (ZZ-04), from Example"),
+                ("See ZZ-03.", (other, "Two", "2"), "Other.md (changes ZZ-03), from Example"),
+                ("See ZZ-03 to ZZ-05.", (other, "Four", "4"), "Other.md (changes ZZ-04), from Example"),
                 ("See [[Plain|the note]].", (plain, "text", "words"), "Plain.md, from Example"),
                 ("See [the note](Plain.md#part).", (plain, "text", "words"), "Plain.md, from Example"),
                 ("See [[Plain]] and ZZ-03.", (apart, "text", "words"), None)):
@@ -226,9 +230,10 @@ class ApprovalTests(TestCase):
                 self.assertEqual(approvals.load(self.root, "HEAD").attested("ZZ-02"), revision)
                 if expected:
                     (text,) = self.found()
-                    self.assertIn("The notes of ZZ-02 send readers to text", text)
+                    named = "changes" in expected
+                    self.assertIn("The notes of ZZ-02 send readers to text" if named else "Lower priority: this change", text)
                     self.assertIn(expected + ".", text)
-                    self.assertIn("does not undo", text)
+                    self.assertEqual("does not undo" in text, named)
                 else:
                     self.assertEqual(self.found(), [])
         # The examples count as notes too. A note that the revision covers already has its own warning.
@@ -241,7 +246,104 @@ class ApprovalTests(TestCase):
                 self.commit((target, (self.root / target).read_text() + "\nMore.\n"))
                 (text,) = self.found()
                 self.assertIn(expected or "does not cover the current text", text)
-                self.assertEqual("send readers" in text, bool(expected))
+                self.assertEqual("Lower priority" in text, bool(expected))
+
+    def prepare(self, note, *files):
+        """Add this note to the example and start a task from it."""
+        self.git("checkout", "-q", "main")
+        self.commit((NOTE, "| ZZ-01 | Input | Outcome |\n| ZZ-02 | Other | Effect |\n\n" + note + "\n"), *files)
+        self.git("checkout", "-qB", "task")
+
+    def test_rows_that_the_approved_notes_name(self):
+        """A shared table is covered row by row, so a named row outside the approval needs its own notice."""
+        source = "09-Research-Governance/Source-Registry.md"
+        gaps = "09-Research-Governance/Knowledge-Gaps.md"
+        registry = (self.root / source).read_text()
+        gap = (self.root / gaps).read_text() if (self.root / gaps).exists() else "# Gaps\n"
+        row = "| S777 | [Law, 2020](https://example.org/law) | 2026-01-01 | 90 | verified | [[Example]] |"
+        rule = "| ZZ-03 | [[Other]] | external | - | - | [[Other-Cases]] |"
+        self.prepare("See ZZ-03, S001, S777 and G077.", (source, registry + "\n" + row + "\n"), (MATRIX, self.matrix + "\n" + rule + "\n"),
+                     (gaps, gap + "\n| G077 | ZZ-03 | Open point | Proof |\n"))
+        for path, old, new, expected in (
+                (MATRIX, rule, rule.replace("external", "policy"), "Coverage-Matrix.md (row ZZ-03)"),
+                (MATRIX, rule, rule.replace("| - | - |", "| - | ZZ-01 |"), "Coverage-Matrix.md (row ZZ-03)"),
+                (source, row, row.replace("2020", "2021"), "Source-Registry.md (row S777)"),
+                (source, row, row.replace("verified", "unverified"), "Source-Registry.md (row S777)"),
+                (source, row, "", "Source-Registry.md (row S777)"),
+                (gaps, "Open point", "Closed point", "Knowledge-Gaps.md (row G077)"),
+                (gaps, "| G077", "| G078 | ZZ-01 | New point | Proof |\n| G077", "Knowledge-Gaps.md (row G078)"),
+                (gaps, "| G077", "| G079 | ZZ-09 | New point | Proof |\n| G077", None),
+                (source, row, row.replace("2026-01-01", "2026-02-02").replace("[[Example]]", "[[Example]] [[Other]]"), None),
+                (source, row, row + "\n" + row.replace("S777", "S778"), None),
+                # A row that the approval covers has its own warning.
+                (source, "Section 1", "Section 2", None)):
+            with self.subTest(new=new):
+                self.edit(path, old, new)
+                found = self.notices()
+                self.assertEqual(len(found), bool(expected), found)
+                if expected:
+                    self.assertIn(expected + ".", found[0])
+                self.git("reset", "-q", "--hard", "main")
+
+    def notices(self, rule="ZZ-02"):
+        logs = [approvals.read_log(self.root, t) for t in ("main", "HEAD")]
+        return list(approvals.outside(self.root, "main", "HEAD", self.audit(), [rule], logs))
+
+    def audit(self):
+        """The approved rule set as it stands. Rows outside it are only compared, never judged."""
+        return approvals.research.Audit(self.root, date.today())
+
+    def test_decisions_that_the_approved_notes_rely_on(self):
+        self.prepare("[[Decision-Log]] fixes the banks.")
+        log = (self.root / approvals.LOG).read_text()
+        decision, record = "\n## Two banks\n\nBE and FR.\n", f"\n## Review\n\nPassed.\n\n- Owner approved ZZ-02 {'a' * 64}\n"
+        self.git("checkout", "-q", "main")
+        self.commit((approvals.LOG, log + decision + record))
+        for text, expected in ((log + decision.replace("FR", "MA") + record, "Two banks"), (log + record, "Two banks"),
+                               (log + decision + record + "\n## Three banks\n\nAll.\n", "Three banks"),
+                               (log + decision + record.replace("Passed", "Passed in part"), "Review"),
+                               (log + decision + record + record.replace("Review", "Again").replace("a" * 64, "b" * 64), None),
+                               (log + decision + record.replace("- Owner", "- Withdrawn 2026-01-01. Owner"), None),
+                               (log + decision.replace("BE and FR", "BE  and\nFR") + record, None)):
+            with self.subTest(text=text):
+                self.git("checkout", "-qB", "task", "main")
+                self.commit((approvals.LOG, text))
+                found = self.notices()
+                self.assertEqual(len(found), bool(expected), found)
+                if expected:
+                    self.assertIn(f"Decision-Log.md ({expected}), from Example.", found[0])
+        self.edit(approvals.LOG, "BE", "MA")
+        self.assertTrue(self.notices())
+        self.edit(NOTE, "[[Decision-Log]] fixes", "This fixes")
+        self.assertEqual(self.notices(), [])
+
+    def test_which_edits_deserve_attention(self):
+        other = "05-Specifications/Plain.md"
+        text = "# Plain\n\nThe bank waits as ZZ-01 says,\nfor S777\nfive days.\n\nNothing else.\n"
+        self.prepare("See [[Plain]] and S777.", (other, text))
+        for new, expected in ((text.replace("five", "six"), "Plain.md (mentions S777), from Example"),
+                              (text.replace("for S777", "for"), "Plain.md (mentions S777), from Example"),
+                              (text.replace("The bank waits as ZZ-01 says", "It waits"), "Plain.md (mentions S777), from Example"),
+                              (text.replace("else", "more"), "Lower priority"), (text + "\n\n", None),
+                              (text.replace("The bank", "The  bank"), None)):
+            with self.subTest(new=new):
+                self.git("checkout", "-qB", "task", "main")
+                self.commit((other, new))
+                found = self.notices()
+                self.assertEqual(len(found), bool(expected), found)
+                if expected:
+                    self.assertIn(expected, found[0])
+
+    def test_notes_of_the_rules_that_it_builds_on_count(self):
+        """ZZ-02 depends on ZZ-01, so a note that only ZZ-01 sends readers to matters as well."""
+        base, plain = "05-Specifications/Base.md", "05-Specifications/Plain.md"
+        self.prepare("", (plain, "Some text.\n"))
+        self.git("checkout", "-q", "main")
+        self.commit((NOTE, "| ZZ-02 | Other | Effect |\n"), (base, "| ZZ-01 | Input | Outcome |\n\nSee [[Plain]].\n"),
+                    (MATRIX, self.matrix.replace("| ZZ-01 | [[Example]]", "| ZZ-01 | [[Base]]")))
+        self.git("checkout", "-qB", "task")
+        self.commit((plain, "Other text.\n"))
+        self.assertIn("Plain.md, from Base", self.notices()[0])
 
     def test_review_that_waits_for_an_answer(self):
         self.git("checkout", "-q", "main")
@@ -332,3 +434,11 @@ class VerifiedRuleTests(TestCase):
                 (text,) = approvals.warnings(root, "base", "tree")
                 self.assertEqual("Only the recorded state of other checks moved it (Books)" in text, covered)
                 self.assertEqual("but the owner approval no longer counts" in text, covered)
+        # A change to the checks may be what moved the revision, so an old stale state is not asserted.
+        for code in ("", "scripts/spec_checks.py"):
+            with self.subTest(code=code), patch.object(approvals, "load", side_effect=[new, old]), \
+                    patch.object(approvals, "git", side_effect=lambda *a: code if a[-1] == "scripts" else ""), \
+                    patch.object(approvals, "read_log", return_value="- Owner approved MSG-09 " + "a" * 64 + "\n"):
+                (text,) = approvals.warnings(root, "base", "tree")
+                self.assertEqual("alters how revisions are computed" in text, bool(code))
+                self.assertEqual("It was already stale" in text, not code)

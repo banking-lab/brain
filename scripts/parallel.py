@@ -18,6 +18,7 @@ RENEWED = {CHALLENGES: (4, (5, 6)), ATTEMPTS: (9, (5, 6)), GOV + "/Opinion-Chall
 FINDINGS = GOV + "/Harness-Findings.md"
 IDS = re.compile(r"\b(?:" + research.RULE + r"|[A-Z]{1,2}\d{3,})\b")
 SPANS = re.compile(r"\b([A-Z]{1,8}-?)(\d+)(?:[ \t]*(?:[-–—…]|\.\.+)[ \t]*|\s+(?:to|through|until|up to)\s+)(?:\1)?(\d+)\b")
+ARTICLE = re.compile(r"[LR]\d{3,}")
 ROW = re.compile(r"^\| ([A-Z]{1,8}-?\d+) \|.*$", re.M)
 
 
@@ -271,6 +272,9 @@ def named_ids(text):
     ids = set(IDS.findall(text))
     for prefix, first, last in SPANS.findall(text):
         end = int(first[:-len(last)] + last) if len(last) < len(first) else int(last)
+        # L133-8 is one French article, and no record starts with these letters and three digits.
+        if ARTICLE.fullmatch(prefix + first):
+            continue
         # A far larger second number is a year or an amount, not the end of a range.
         if int(first) < end < int(first) + 1000:
             ids |= {f"{prefix}{n:0{len(first)}d}" for n in range(int(first), end + 1)}
@@ -368,8 +372,11 @@ def report_update(root, reviewed):
             for name in unchanged[key]:
                 named[name].add(key)
         print(f"{label}:", "; ".join(f"{n}: {', '.join(sorted(k))}" for n, k in sorted(named.items())) or "none")
-    print("This list helps a reviewer. It does not replace the full review of the new head, and it can miss a conflict in "
-          "meaning. The hosted check still runs on the new head.")
+    if all(FINDINGS in git(root, "diff", "--name-only", base, tip).splitlines() for tip in (reviewed, main)):
+        print("Both sides added to Harness-Findings.md. Read those entries side by side, because Git keeps both.")
+    print("Not compared: names in code, links on unchanged lines and the findings log. This list helps a reviewer. It does "
+          "not replace the full review of the new head, and it can miss a conflict in meaning. The hosted check still runs "
+          "on the new head.")
     return True
 
 
