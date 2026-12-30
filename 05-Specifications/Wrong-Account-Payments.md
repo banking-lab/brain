@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note covers a payment that the payer ordered and that reached somebody the payer did not mean. It says when a bank must refund, how the banks try to get the money back and what the payer learns. Sources and limits are in [[Wrong-Account-Evidence]]. Public cases are in [[Wrong-Account-Cases]].
 
-**Which rule comes first.** If the payer denies the order, or somebody other than a bank in the payment changed the account number after the payer wrote the order, EXC-07 to EXC-11 apply. A bank that used another number for an order that the payer gave follows WAP-05 and not EXC-09. A payment sent twice or for a wrong amount follows SCT-15, SCT-16, EXC-04 or EXC-05. A restricted or closed account follows [[Account-Lifecycle]], and a dead holder or one who lost control [[Account-Holder-Events]]. Money that fits no payment follows EXC-01. A suspicion of crime follows [[Stopped-Payments]] in addition to this note.
+**Which rule comes first.** If the payer denies the order, or somebody other than a bank in the payment changed the account number after the payer wrote the order, EXC-07 to EXC-12 apply. A bank that used another number for an order that the payer gave follows WAP-05 and not EXC-09. A payment sent twice or for a wrong amount follows SCT-15, SCT-16, EXC-04 or EXC-05. A restricted or closed account follows [[Account-Lifecycle]], and a dead holder or one who lost control [[Account-Holder-Events]]. Money that fits no payment follows EXC-01. A suspicion of crime follows [[Stopped-Payments]] in addition to this note.
 
 **Words.** The *ordered number* is the account number that the payer confirmed. The *payee check* compares it with the name that the payer entered, see VOP-01 to VOP-04. The *wrong payee* is the holder who received the money.
 
@@ -28,7 +28,7 @@ This note covers a payment that the payer ordered and that reached somebody the 
 
    | What the records show | Result |
    |---|---|
-   | The payer did not give this order, or somebody other than a bank in the payment changed the number after the payer wrote it | EXC-07 to EXC-11 |
+   | The payer did not give this order, or somebody other than a bank in the payment changed the number after the payer wrote it | EXC-07 to EXC-12 |
    | A bank used another number or credited another account | WAP-05 |
    | The check had to be done, failed and caused the wrong payment under **Did the payee check fail?** | WAP-02 |
    | None of these | The payer made the mistake or was given a wrong number. No refund. WAP-03 applies |
