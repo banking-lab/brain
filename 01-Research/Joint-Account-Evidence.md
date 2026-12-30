@@ -1,6 +1,6 @@
 # Joint account evidence
 
-Checked 29 December 2026. Question: what happens to an outstanding payment, a new order and a later credit on a joint account when one holder dies, loses capacity or becomes insolvent? Belgium, France and Morocco were read separately. An independent reader worked out counterexamples from the texts before review of the draft. See [[Joint-Account-Events]] for the proposals and [[Joint-Account-Cases]] for the public cases. [[Holder-Event-Evidence]] holds the sources on sole accounts. Many French texts below were read in unofficial copies. [[Official-Law-Check]] confirms the wording of the French articles, and that no later EU act changes the articles used.
+Checked 29 December 2026. Question: what happens to an outstanding payment, a new order and a later credit on a joint account when one holder dies, loses capacity or becomes insolvent? Belgium, France and Morocco were read separately. An independent reader worked out counterexamples from the texts before review of the draft. See [[Joint-Account-Events]] for the proposals and [[Joint-Account-Cases]] for the public cases. [[Holder-Event-Evidence]] holds the sources on sole accounts.
 
 No ruling read here decides a transfer that was sent from a joint account but not yet debited when one holder was affected. The French sources are the clearest about who may give orders. The Belgian ones conflict between banks and add a tax rule. The Moroccan ones allow several readings.
 

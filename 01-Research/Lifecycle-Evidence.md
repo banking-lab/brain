@@ -1,6 +1,6 @@
 # Lifecycle evidence
 
-Checked 29 December 2026. Question: what happens to a hold, dispatched order, booked debit, incoming credit or correction when the account is restricted or closed, or when a person loses authority over it? An independent reader worked from primary texts before opening the drafts. The findings below were then reopened for this note. See [[Account-Lifecycle]] for the resulting proposals and [[Lifecycle-Audit]] for the comparison. Many French texts below were read in unofficial copies. [[Official-Law-Check]] confirms the wording of the French articles, and that no later EU act changes the articles used.
+Checked 29 December 2026. Question: what happens to a hold, dispatched order, booked debit, incoming credit or correction when the account is restricted or closed, or when a person loses authority over it? An independent reader worked from primary texts before opening the drafts. The findings below were then reopened for this note. See [[Account-Lifecycle]] for the resulting proposals and [[Lifecycle-Audit]] for the comparison.
 
 | Source and locator | Finding | Limit |
 |---|---|---|
