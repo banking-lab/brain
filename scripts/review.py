@@ -97,8 +97,8 @@ PROMPTS = {
         "Test stale workers, lost replies, changed identity, missing capabilities "
         "and repeated recovery. Which proof excludes a competing effect?"),
     "Absence review": (
-        (r"\b(?:no (?:\w+ ){0,3}(?:text|laws?|rules?|articles?|dut(?:y|ies)|provisions?|rulings?|source|case law|decrees?|circulars?)"
-         r"|(?:not|nothing)(?: \w+){0,2} found"
+        (r"\b(?:no (?:(?!by )\w+ ){0,3}(?:text|laws?|rules?|articles?|dut(?:y|ies)|provisions?|rulings?|source|case law|decrees?|circulars?)"
+         r"|(?:not|nothing)(?: \w+){0,2} found|could not find"
          rf"|{LEGAL_TEXT}(?: [\w§./()-]+){{0,3}} (?:silent|says? nothing|do(?:es)? not (?:{CONTAINS}))"
          rf"|{LEGAL_TEXT}(?: [\w§./()-]+){{0,3}} (?:{CONTAINS})s?(?: [\w-]+){{0,4}} (?:no|none|nothing)"
          rf"|(?:neither|none)(?: [\w-]+){{0,4}} {LEGAL_TEXT}(?: \w+){{0,2}} (?:{CONTAINS})s?)\b",),
