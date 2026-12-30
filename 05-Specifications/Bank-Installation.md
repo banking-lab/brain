@@ -49,11 +49,12 @@ These rules follow one bank from an empty copy of the vendor software to its fir
 
 The bank opens only if all of these are recorded:
 
-- one configuration version in force, with the bank's own name, country, currency and time zone
+- one configuration version in force, with the bank's own name, country, currency and time zone. It also holds every value without which an order goes to REVIEW: the limit of the bank for one order, or the statement that there is none, the calendar of open days, and for each product that is on the entry in the directory and the flags for sending and receiving
 - the link to its identity provider, tested with one accepted and one refused sign-in
 - two administrators, and two reserve approvers whose identifiers the last decision maker has confirmed
 - an auditor, who receives the alerts that this note names and gets no other right by this
 - for each kind of case that the bank declared, one operator to work on it and another to confirm findings, and the recipients of its alerts
+- the people whom daily work needs: somebody for compliance, a close operator and another person to review the cuts, and the last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]]
 - for each product that it offers to another bank, the confirmation under SYS-09 and what KEY-07 asks for
 - its own internal accounts in [[Bank-Own-Accounts]], except those that wait for another bank or a service under SYS-09, with a zero balance or, where OWN-03 allows one, an opening amount under SYS-09
 - the outside record, with a proven complete copy of all events so far
@@ -77,7 +78,7 @@ A closed bank still owes what other rules demand. These steps go on, and all of 
 
 A question of the service whether an instant transfer can be accepted gets a refusal at once, because a closed bank cannot promise to make the money usable in time. If the bank had already agreed before it closed, it credits the money as soon as it can.
 
-Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. No period of a customer or of another bank stops because the bank is closed. If the bank never comes back, [[Failed-Banks]] says what the others do.
+Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. If the main place of the bank is lost, [[Site-Loss]] sets this limit and the steps. No period of a customer or of another bank stops because the bank is closed. If the bank never comes back, [[Failed-Banks]] says what the others do.
 
 ## Identity provider
 
@@ -146,7 +147,7 @@ The approved answers in [[Clearing-Settlement]] cover one item at a time. A bank
 
 ### First money
 
-All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. A second amount for the same account is refused. The accounts of BE and MA at FR can get more later, but only through a request under [[Settlement-Money]].
+All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. One of them enters it. The other did not and is the independent person whom BKS-06 asks for. A customer reads “First money” with the day and the amount, and gets no notice of its own for it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. A second amount for the same account is refused. The accounts of BE and MA at FR can get more later, but only through a request under [[Settlement-Money]].
 
 Money at a clearing service follows the opening position and the funding events in [[Clearing-Settlement]], also later ones. The opening position is the first amount of the bank's own account for that service, and no second one is entered for it. The bank's own books follow each such event automatically. Nobody enters it by hand.
 

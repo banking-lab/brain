@@ -77,7 +77,7 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 
 1. After five wrong attempts in a row the login is blocked for one hour, with a notice to the owner by a safe way. A right login sets the count back to zero. The law at BE and FR allows at most five. The hour is a proposed value.
 2. The notice says that the next five wrong attempts block it until the owner gets a new one or it is opened again under **A new login**. That second block has no end of its own.
-3. The message on the screen never says which part was wrong.
+3. The message on the screen never says which part was wrong. A login that this bank does not know, for example one of another bank, gets the same message. It is counted for no customer, and the bank does not say whether it knows the person.
 4. Wrong attempts alone are no sign that an order was given by somebody else. Orders already given go on.
 
 ## A new login
