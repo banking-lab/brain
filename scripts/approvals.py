@@ -88,10 +88,11 @@ def unclear(log):
         rest = re.sub(r"\W+", " ", line).strip()[len(kind or ""):]
         short = re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)
         # A pull request is not a rule set, so its commit is no revision unless a recorded one starts that way.
-        about = (not re.match(r" (?:PR|pull request) ?\d", rest, re.I) or re.search(r"\b" + research.RULE + r"\b", line)
+        request = re.match(r"\s*(?:PR|pull request) ?\d", rest, re.I)
+        about = (not request or re.search(r"\b" + research.RULE + r"\b", line)
                  or short and any(revision.startswith(short[0].lower()) for *_, revision in RECORDED.findall(log)))
         if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and about and (
-                re.match(r" [A-Z]{1,8} ?\d", rest) or short) or not kind and short and line.lstrip().startswith(("-", "*")) and re.search(
+                re.match(r" [A-Z]{1,8} ?\d", rest) or short) or not kind and not request and short and line.lstrip().startswith(("-", "*")) and re.search(
                 r"\b(?:pass|approv)", line, re.I) and re.search(r"\b" + research.RULE + r"\b", line):
             result[line] = kind
     return result
@@ -127,12 +128,13 @@ def moved_rows(root, base, tree):
             # The last cell lists citing notes, which come and go. The words between them can limit the source.
             for rows in (old, new):
                 for cells in rows.values():
-                    cells[-1] = " ".join(re.sub(r"\[\[[^\]]*\]\]", " ", cells[-1]).split())
+                    cells[-1] = " ".join(re.findall(r"\b(?!and\b)\w+", re.sub(r"\[\[[^\]]*\]\]", " ", cells[-1])))
         for key in old.keys() | new.keys():
             pair = old.get(key, []), new.get(key, [])
             if pair[0] != pair[1]:
-                gap = table == "Knowledge-Gaps"
-                found[table][key] = named_ids(" ".join(row[1] for row in pair if len(row) > 1)) if gap else set()
+                affected = " ".join(row[1] for row in pair if len(row) > 1) if table == "Knowledge-Gaps" else ""
+                # A gap that names * affects every rule.
+                found[table][key] = named_ids(affected) | ({"*"} if "*" in affected.split() else set())
     return found
 
 
@@ -189,7 +191,7 @@ def outside(root, base, tree, now, rules, logs):
                                                + f", from {', '.join(readers)}")
         known = {why[4:] for _, why, _ in inputs if why.startswith("row ")}
         for table, keys in sorted(rows.items()):
-            hit = sorted(k for k, affected in keys.items() if k not in known and (k in ids or affected & scope))
+            hit = sorted(k for k, affected in keys.items() if k not in known and (k in ids or affected & {*scope, "*"}))
             if hit:
                 found.append(f"{table}.md (row {', '.join(hit)})")
         readers = sorted(note for note in own if Path(LOG).stem in links[note])

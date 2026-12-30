@@ -268,7 +268,7 @@ def report_changes(root, gap):
 
 def named_ids(text):
     """Return every record or rule ID in a text. A range such as MSG-01 to MSG-09 or A424–40 names each one in it."""
-    text = re.sub("[*`]", "", research.URL.sub("]", text))
+    text = re.sub(r"[*`]|\b_|_\b", "", research.URL.sub("]", text))
     ids = set(IDS.findall(text))
     for prefix, first, last in SPANS.findall(text):
         end = int(first[:-len(last)] + last) if len(last) < len(first) else int(last)

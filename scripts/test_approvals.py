@@ -211,7 +211,7 @@ class ApprovalTests(TestCase):
         for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan.",
                      "- Owner approved the added facade at 12345678 euros.", "- Owner approved PR 65 at 558e477.",
                      "- Owner approved pull request 65 at 558e477.", "PR 65 (558e477) passed its checks. It lists ZZ-02.",
-                     "- The third reviewer passed the plan at 558e477."):
+                     "- PR 65 at 558e477 passed its checks. It lists ZZ-02.", "- The third reviewer passed the plan at 558e477."):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + "\n"))
                 self.assertEqual(self.found(), [])
@@ -283,10 +283,11 @@ class ApprovalTests(TestCase):
                 (source, row, "", "Source-Registry.md (row S777)"),
                 (gaps, "Open point", "Closed point", "Knowledge-Gaps.md (row G077)"),
                 (gaps, "| G077", "| G078 | ZZ-01 | New point | Proof |\n| G077", "Knowledge-Gaps.md (row G078)"),
+                (gaps, "| G077", "| G080 | * | New point | Proof |\n| G077", "Knowledge-Gaps.md (row G080)"),
                 (gaps, "| G077", "| G079 | ZZ-09 | New point | Proof |\n| G077", None),
                 (source, row, row.replace("[[Example]]", "[[Example]] Quashed on this point"), "Source-Registry.md (row S777)"),
                 (MATRIX, rule, rule.replace("| ZZ-03 | ", "|ZZ-03|").replace("external", "policy"), "Coverage-Matrix.md (row ZZ-03)"),
-                (source, row, row.replace("| 90 |", "| 30 |").replace("2026-01-01", "2026-02-02").replace("[[Example]]", "[[Example]] [[Other]]"), None),
+                (source, row, row.replace("| 90 |", "| 30 |").replace("2026-01-01", "2026-02-02").replace("[[Example]]", "[[Example]], [[Other]] and [[Cases]]"), None),
                 (source, row, row + "\n" + row.replace("S777", "S778"), None),
                 # A row that the approval covers has its own warning.
                 (source, "[Sample", "[Revised", None)):
