@@ -263,6 +263,17 @@ An eleventh agent, new to the notes, traced the proof of protection and the one-
 
 The release by time was the cause of the ninth objection as well. It helped only when the rules left a doubt about income and nobody decided for three days, so removing it costs less than another exception. One older case and one sentence in [[Joint-Account-Events]] relied on it and were corrected. One Belgian case was added. An independent reviewer then found that a returned payment had two results and that one older amount did not fit Article 1411ter. Both were corrected, and the amounts were worked out by hand.
 
+Other readers without access to these notes then read the rules on older commits. Four of their points were still open and are corrected here.
+
+| Objection | Source | Change |
+|---|---|---|
+| With two protected one-off sums the subsistence sum could be deducted twice | S334 R. 162‑7 | It is deducted once in total, and so is each debit |
+| A request can be late for one creditor and in time for another | S334 R. 162‑6 | It is tested for each creditor |
+| A part kept later could be released before the creditor heard of it | S334 R. 162‑5 | The 15 days for an added part start when the creditor is told |
+| The SEPA return days applied to a Moroccan payment, and the bank could end a frozen French account that the holder could not | S253 and S340 | **Closed under a restriction** excludes MA from the three days and extends the limit of ACC-13 to the bank |
+
+Two points on closing are not about attached money and remain to be corrected: whether an unsent order is stopped when the holder's own closing takes effect, and how a correspondent payment booked in France before the closing ends.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
