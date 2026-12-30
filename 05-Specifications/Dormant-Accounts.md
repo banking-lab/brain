@@ -110,7 +110,7 @@ The Belgian rules changed in 2026. The limit rose from €60 to €250 on 1 Sept
 
 ## Not covered
 
-Money that the bank already owes to a former holder after another kind of closing, for example under ACC-11 or ACC-13, stays where those rules put it. The texts read here speak of accounts, and it is open whether they reach such money. Compliance decides before any of it goes to a fund. A Belgian account whose holder cannot be identified also goes to REVIEW. The law would send its money on without data and end all rights, whatever the amount.
+Money that the bank already owes to a former holder after another kind of closing, for example under ACC-11 or ACC-13, stays where those rules put it. The texts read here speak of accounts, and it is open whether they reach such money. Compliance decides before any of it goes to a fund, see [[Former-Holder-Money]]. A Belgian account whose holder cannot be identified also goes to REVIEW. The law would send its money on without data and end all rights, whatever the amount.
 
 ## Choices for the owner
 
