@@ -126,16 +126,22 @@ COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
 # The deadline B and the calendar that says which days are open.
 DEADLINE = ("Research draft", "Use a unique posting role")
 READS = {
+    "Account-Change-Basics": {**COMMON, "Account-Holder-Events": ("## A sent order that settles", "**Orders without valid consent.**"),
+                              "Account-Lifecycle": ("**Returned payments.**",), "Stopped-Payments": ("## How a stop ends",)},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
+    "Customer-Accounts": {**COMMON, "Account-Lifecycle": ("**Restricted amount.**",), "Account-Mandates": ("## Recording a power",),
+                          "Correspondent-Operations": ("| Direction |",), "Instant-Transfers": ("### Investigation and accounting",)},
     "Delayed-Confirmation": {**COMMON, **dict.fromkeys(("Instant-Transfers", "Payment-Recovery", "Payment-Rules"), ("# ",))},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
     "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
     "Operational-Evidence": {"Ordinary-Transfers": DEADLINE},
     "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": DEADLINE},
+    "Ordinary-Transfers": {**COMMON, "Stopped-Payments": ("## Before sending", "## How a stop ends")},
     "Payment-Entry": {**COMMON, "Payment-Rules": ("## Which route", "## Which amount")},
     "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
+    "Payment-Recovery": {**COMMON, "Foreign-Exchange": ("| Direction |",)},
 }
 
 

@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the ordinary payment rules
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 28 rules for an ordinary euro payment from the hold to its end. The last readings found nothing that must be fixed first. They also found that no word of the message rules, the clearing rules and EXC-01 changed, although a correction of the script moved their revisions. [[Ordinary-Payment-Review]] owns the scope, the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed SCT-21 ad349ff63e945e94d0c36e1f8717c94b4080fa60dfe8102cb43c1e36cea4d521
+- Independent review passed SCT-06 72541112935c52118cb2b7ad084cfbb6b717d106fc59493a8475035bcfcaa0a9
+- Independent review passed MSG-09 b76832b75ef9531332d8e1b2c79be2807ef1fb15e1a95d2af86892b08a2fc9dc
+- Independent review passed CLR-08 8caed64aa0ced4f3e1991a2432eb594bc4081307c018750367966f89b735a006
+- Independent review passed EXC-01 1a354522e8f41ac319fc4cff19e13890477ef207c566843de9faa4f42cdfa90e
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 28 rules or renewed the three approvals when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Entry rules approved and three approvals renewed
 
 The owner approved the 16 rules for the start of a euro payment by choosing “Approve the 16 and renew the three”. They are R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP-01 to VOP-04 and ACC-01 in [[Payment-Entry]] and CFG-01 and CFG-03 in [[Bank-Configuration]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.

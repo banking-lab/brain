@@ -497,8 +497,15 @@ class VerifiedRuleTests(TestCase):
         # What each reader needs, in the words of the text, so that nobody can drop an entry unnoticed.
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
-                *((r, "Business-Specifications", common) for r in ("Bank-Configuration", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases", "Payment-Exception-Basics")),
+                *((r, "Business-Specifications", common) for r in (
+                    "Account-Change-Basics", "Bank-Configuration", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
+                    "Ordinary-Transfers", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
+                ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),
+                *((r, "Stopped-Payments", ("How a stop ends",)) for r in ("Account-Change-Basics", "Ordinary-Transfers")), ("Ordinary-Transfers", "Stopped-Payments", ("Before sending",)),
+                ("Customer-Accounts", "Account-Lifecycle", ("protected by law",)), ("Customer-Accounts", "Account-Mandates", ("Recording a power",)),
+                ("Customer-Accounts", "Correspondent-Operations", ("| BE → MA |",)), ("Customer-Accounts", "Instant-Transfers", ("Investigation and accounting",)),
+                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)),
                 ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
                 ("Corridor-Cases", "Correspondent-Operations", ("| BE → MA |",)), ("Corridor-Cases", "Foreign-Exchange", ("| Into MA |",)),
                 ("Corridor-Cases", "Moroccan-Exchange-Controls", ("MAD-07", "Independent checks", "restricted EUR suspense")),

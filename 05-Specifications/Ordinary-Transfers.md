@@ -134,7 +134,7 @@ The service answers with its record of the item and the bank's position. The net
 | Cancelled before settlement | SCT-04, also if the bank did not expect the answer. If the payer was never debited for this item, nothing is credited. [[Transfer-Recovery]] says when a bank asks for a cancellation |
 | Still waiting in the queue | Record it and go on with step 4 |
 | Received but isolated, so that it has no result yet | Record it and alert operations at once. It is neither waiting in the queue nor rejected. Go on with step 4 |
-| No such item | Alert operations at once. Deliver the stored instruction if it is proven that it has not left the bank, no restriction holds the delivery and its last window has not passed. It is no proof of a failure. Go on with step 4 |
+| No such item | Alert operations at once. Deliver the stored instruction if it is proven that it has not left the bank, nothing holds the delivery under ACC-25 and its last window has not passed. It is no proof of a failure. Go on with step 4 |
 | The answer does not agree with that entry or with an earlier proven result | REC-07. Post nothing from either of them alone |
 | None | Record it. Go on with step 3 or, if the question is proven to have arrived, with step 4 |
 

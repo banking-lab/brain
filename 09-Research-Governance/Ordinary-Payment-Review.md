@@ -1,0 +1,67 @@
+# Ordinary payment review
+
+30 December 2026. Scope is ENT-10, SCT-01 to SCT-14, SCT-18 and SCT-21 in [[Ordinary-Transfers]] with their cases in [[Ordinary-Payment-Cases]], [[Ordinary-Cases]] and [[First-Payment-Cases]]. It also includes the rules that they need: ACC-02, ACC-03 and ACC-05 in [[Customer-Accounts]], ACC-25 to ACC-27 in [[Account-Change-Basics]], and REC-01 and REC-05 to REC-08. These are 28 rules. This is a documentary review by agents. Nothing was executed. It gives no owner approval, legal conclusion or builder release.
+
+## Why this set
+
+These rules continue the payment that [[First-Payment]] follows, from the hold at the payer's bank to the credit for the payee, a rejection, a return or a missing result. None of the 28 reaches an open gap. Rules that wait for a legal answer stand in [[Transfer-Recovery]] and are not part of the set.
+
+## Method
+
+One agent followed 15 payments through the earlier text and found eight points and three missing endings. The rules were then rewritten. A reader who had seen no earlier version followed orders through the new text and recomputed the cases. A second reviewer compared each claim about the outside world with its source. A third read the full difference and tried to break the changed check. All worked without editing. The text was corrected and read again until nobody found anything that must be fixed. Some corrections use wording that a reviewer suggested.
+
+## Main findings
+
+| Subject | Problem | Correction |
+|---|---|---|
+| Time of sending | Nobody said when a waiting order ends | It ends after 16:00 on the next open day, and the bank reviews what it owes |
+| Change before sending | A death, a loss of the right or a block after the order was not tested | **Before sending** lists the checks, and ENT-10 tests recorded blocks first |
+| Crash | It was open whether a stored instruction is sent again | Only if it is proven that it never left the bank |
+| Missing result | No times for questions, and nobody had to decide | Times for questions and alerts, and a person decides |
+| Return | No codes, no value date and no end of the questions about it | **Return** has all three |
+| Position at the service | A net change could be taken as proof | Only the entry for the item counts |
+| Overlooked block | No result for an order that was sent in spite of a recorded block or closing | ACC-25 opens an incident and says what follows |
+| Sources | Some choices looked like law | They are listed as choices of this lab |
+
+## Result
+
+All three passed the 28 rules. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
+
+```text
+SCT-21 ad349ff63e945e94d0c36e1f8717c94b4080fa60dfe8102cb43c1e36cea4d521
+SCT-06 72541112935c52118cb2b7ad084cfbb6b717d106fc59493a8475035bcfcaa0a9
+```
+
+`python3 -B scripts/research.py --ready SCT-21` prints the current revision, and the same works for SCT-06. If one differs, this result no longer applies to it.
+
+## Three renewals
+
+The approvals of the message rules, the clearing rules and EXC-01 need a renewal, although no word of their rules, cases, sources or table rows changed. A revision used to cover the whole file with the recorded reviews of models. A change for one rule therefore undid the approval of others. The script now counts only the recorded reviews that belong to the rule. That correction itself changes the three revisions once.
+
+```text
+MSG-09 b76832b75ef9531332d8e1b2c79be2807ef1fb15e1a95d2af86892b08a2fc9dc
+CLR-08 8caed64aa0ced4f3e1991a2432eb594bc4081307c018750367966f89b735a006
+EXC-01 1a354522e8f41ac319fc4cff19e13890477ef207c566843de9faa4f42cdfa90e
+```
+
+A reviewer compared what the old and the new state cover with the same script and found it identical. Work on the checks of other rules no longer reaches these approvals. R1, R2, R6, OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
+
+## What the owner should know
+
+- **Sent at once.** Every order is sent as soon as its checks pass, not in batches. The payer can then hardly withdraw it.
+- **Closed route.** The money stays held until 16:00 on the next open day. Then the order ends, the money is free again and the bank reviews what it owes.
+- **No result.** The bank asks at fixed times. If nothing is proven at the deadline, a person decides whether the payer gets the money back.
+- **Settled after a refund.** The payer keeps the money, and the bank carries the loss until it is cleared.
+- **Return.** The payer gets the money back with the value date of the original debit.
+- **What the payer sees last.** The bank of the payee has the money. The payer does not learn whether the payee was credited.
+- **Overlooked block.** If the bank sends a valid order in spite of its own block, the debit stays and the bank reviews what it owes.
+- **Not enough to build.** The checks on crime signs and names, and the rules on deaths, legal restrictions and disputes, are still drafts. The set takes their result as given.
+
+**Sources and choices** in [[Ordinary-Transfers]] lists all local choices.
+
+## Known limits
+
+- The clearing service is fictional. The set does not claim to follow the rules of a real one.
+- Two questions stay open in the sources: when a missing proof alone requires a refund, and whether the payer can withdraw between the order and its day.
+- The notes keep the heading of a draft, because an edit would change the revision.
+- Approving this set approves no rule in [[Transfer-Recovery]], no instant payment and no rule for MA.
