@@ -4,7 +4,7 @@ Research draft · 2026-12-30. This note follows one ordinary payment from start 
 
 ## The example
 
-A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in the drafts [[Bank-Administrators]] and [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in the draft [[First-Logins]].
+A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in the drafts [[Bank-Administrators]] and [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in the draft [[First-Customers]].
 
 ## Step by step
 
@@ -13,13 +13,13 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 | 1. The payer signs in at BE and opens the account | The bank, the account, €200 booked and €200 available. A login of FR opens nothing here | CFG-05 | No |
 | 2. The payer enters name, account number and €50 | The right to the account, the amount and the number are tested before anything is held or sent | R1, ACC-01, ENT-08, ENT-09 | No |
 | 3. BE asks FR whether name and number belong together | A match, a close name, no match or no answer, each with its own text | ENT-07, VOP-01 to VOP-04 | No |
-| 4. BE shows the order | Both parties, €50, no charge, the latest day of arrival, until when the order can be withdrawn and the result of the check | INF-03 | No |
+| 4. BE shows the order | Both parties, €50, no charge, the latest day of arrival, until when the order can be withdrawn and the result of the check | NTC-01 | No |
 | 5. The payer authorizes with strong authentication tied to amount and payee | One authorization for this one order | The part **Shared authority for direct orders** in [[Bank-Configuration]] | No |
-| 6. BE accepts | €200 booked, €150 available, one hold, a reference and the time of receipt | SCT-01, SCT-08, ACC-02, INF-04 | No |
-| 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | CHK-01, SCT-03, SCT-09, MSG-03, INF-04 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
+| 6. BE accepts | €200 booked, €150 available, one hold, a reference and the time of receipt | SCT-01, SCT-08, ACC-02, NTC-02 | No |
+| 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | CHK-01, SCT-03, SCT-09, MSG-03, NTC-02 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
 | 8. The service settles | €50 moves once from BE to FR, with one settlement number | CLR-01, CLR-02, CLR-04, CLR-07 | Only if a restriction takes effect after the sending. Whether BE must then ask the service to cancel the item is open (G015) |
-| 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | CHK-10, CHK-11, CHK-12, SCT-05, SCT-10, INF-05 | Only if the payee's account is restricted (G015) |
-| 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. [[Account-View]] drafts the words | SCT-05, CLR-06, REC-05, VEW-04 | Only if nothing proves the result by the end of the next business day (G014) |
+| 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | CHK-10, CHK-11, CHK-12, SCT-05, SCT-10, NTC-04 | Only if the payee's account is restricted (G015) |
+| 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. [[Payment-View]] drafts the words | SCT-05, CLR-06, REC-05, SEE-04 | Only if nothing proves the result by the end of the next business day (G014) |
 
 ## Testing the two open questions
 

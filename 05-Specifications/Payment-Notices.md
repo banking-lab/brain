@@ -1,0 +1,139 @@
+# Notices on an ordinary payment
+
+Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+These rules say what a bank at BE or FR tells its customer about an ordinary euro payment between the two: before the order, after it, on a refusal and when money arrives. They cover an account with one holder, who is a private person and uses the own login. Public cases are in [[Customer-Side-Cases]], sources and their limits in [[Customer-Information-Evidence]]. What the account shows between two notices is in [[Payment-View]].
+
+**Words.** The bank *provides* a text if it sends it or actively says where it is. A *notice* is a text that the bank must provide. The *mailbox* is the place in online banking where the notices of one customer lie. *Placed*, *D*, *last window*, *B*, *held*, *sent* and *suspense* mean what [[Ordinary-Transfers]] says. The *latest day* is D+1, by the end of which the payee's bank must have the money.
+
+**Which rule comes first.** These rules decide what a text contains and how it reaches the customer. They never decide what happens to the money. **What the customer is told** in [[Payment-Checks]] owns every text about an order or an amount that a check has stopped, and nothing here adds to it.
+
+**What this set leaves to others.** These points are drafts in other notes and not part of an approval of this set:
+
+- every other product, a joint account, an agent, a business and an account of the bank MA, in [[Customer-Information]]
+- the monthly statement, the yearly overview and a change of the contract, in [[Customer-Information]]
+- what the bank owes for a wrong, late or missing text, in **Missing or wrong information** there, and a complaint, in [[Customer-Complaints]]
+- a person who cannot read the texts, in **How it reaches the customer** there
+- the texts after a death, a loss of control or a legal restriction, and for a former holder, in the notes that own them
+- the texts on a Recall and on a payment that the payer denies or sent to a wrong account, in [[Payment-Exceptions]], [[Transfer-Recovery]] and [[Wrong-Account-Payments]].
+
+If such a point occurs and its draft is not approved, the case goes to REVIEW. An assigned person decides and records the text and the reasons, and every time limit goes on running.
+
+| Rule | Condition | Decision |
+|---|---|---|
+| NTC-01 | A payer has filled in an order and not yet authorised it | Show every item of **Before the order** without being asked. A changed item starts a new display. The record keeps what was shown and when. |
+| NTC-02 | An order was accepted, or something in **After the order** happens to it | Tell the payer what that table says, at the time that it names. |
+| NTC-03 | The payer's bank refuses an order or closes it as not executed | Tell the payer under **Refusal**. |
+| NTC-04 | A payment from the other bank is credited to a customer | Tell the payee on the same day, at once after the credit, what **To the payee** lists. |
+| NTC-05 | The bank provides a notice under these rules | Follow **How a notice reaches the customer**. |
+| NTC-06 | A notice was wrong, or it is missing | Follow **Wrong or missing**. |
+
+## Before the order
+
+| Item | Content |
+|---|---|
+| Parties | The account that pays, the name of the payee as entered, the number of the payee's account, and the result of the name check with the text of VOP-01 to VOP-04 |
+| Amount | The amount in EUR and the charges, also because they are zero |
+| Time | The day on which the order counts as received and the latest day, for an order placed before 16:00 and for one placed later. On a closed day only the second applies |
+| Withdrawal | An order placed on an open day before 16:00 can no longer be withdrawn by the payer alone. For a later one the payer can ask until 09:00 of the next open day, and the bank then decides whether the request counts |
+
+The days are named as dates. If one of them is no longer right when the payer wants to authorise, for example after midnight, the screen shows the new ones first. If an authorised order is recorded later than the screen assumed, SCT-01 and SCT-02 still set D, and the first notice names the real days.
+
+## After the order
+
+| What happens | The payer learns | When |
+|---|---|---|
+| The order is accepted | Reference, the payee as entered, account number, amount, charges, the time at which it was placed, D, the latest day, and that the amount is held | At once |
+| It is sent | The same reference and payee, the amount debited, charges, value date, and that the result is not known yet | At once |
+| It has settled | That the bank of the payee has the money, and when. Never that the payee was credited | [[Payment-View]] shows it at once. A notice goes out only if an earlier one said that the result is still open after the latest day |
+| It ends before the sending, and the bank has not refused it, because a withdrawal counts | That it will not be sent, and that the amount is free again | At once |
+| The service rejected or cancelled it | That the payment did not take place, the reason under **Reasons from outside**, and the amount credited with its value date | At once after the credit, on the day on which the bank learns it |
+| The money comes back and is credited | The reference of the payment, amount, value date and the reason under **Reasons from outside** | At once after the credit |
+| The money comes back, and the bank had already given it back | The same reference, that the money came back, and that it settles what the customer already got | On the day on which the bank learns it |
+| B has come without a proven result | That the payment was sent, that its result is not known, that the bank is asking, and that the payer can ask for a free trace | At once when SCT-07 opens its case |
+| The bank gives the money back while the result is unknown | Reference, amount, value date and that the result is still not known | At once after the credit |
+
+If a credit goes to an account whose money cannot be used, the notice adds the words of **What the customer is told** in [[Payment-Checks]]. An alert, a question or an investigation inside the bank is no reason for a notice.
+
+- **Who was paid.** The reference alone is not enough. Each notice names the payee as the payer entered the name, with the account number. If the name check found a difference, the notice says so. A name that VOP-02 returned is shown only as far as that rule allows.
+- **Honest words.** A notice says what the record proves. “Sent” does not mean “arrived”.
+- **Two reasons at once.** If two rows apply to the same event, one notice names both facts.
+
+### Reasons from outside
+
+| Code that the bank received | Text |
+|---|---|
+| AC01 | The bank of the payee holds no account with this number |
+| AC04 | The account of the payee is closed |
+| Any other code from the bank of the payee, also MS03 and AC06, and none | The bank of the payee could not credit the payment |
+| Any code of the service in a rejection or cancellation, and none | The payment could not be carried out between the banks |
+
+The bank never passes on another code or free text that it received. It could reveal something about the other customer. If the payer asks for more, the assigned operator decides what may be told.
+
+## Refusal
+
+This covers an order that reached the bank. If an entry stops in a preview, the screen says why, and no notice follows.
+
+1. *Content.* The order as entered, that it was not executed, the reason with the text below, how to correct it if the payer can, and that no money left the account. If a hold existed, the notice says whether the amount is free again.
+2. *Time.* At once after the decision, at the latest by the end of D+1. On a screen that is still open the payer sees the same words at once.
+3. *Effect.* A corrected order is a new order with a new check of the name and a new authorisation.
+4. *Charge.* None.
+
+| Result | Text for the payer |
+|---|---|
+| FORBIDDEN | You cannot order from this account. It is the same whether or not the account exists. Only the screen shows it, and no notice follows |
+| ACCOUNT_CLOSED | The account is closed. A person without a right gets the text of FORBIDDEN |
+| ACCOUNT_BLOCKED | The first text of **What the customer is told** in [[Payment-Checks]], whatever the ground is |
+| NAME_MISSING, INVALID_ACCOUNT, INVALID_AMOUNT, FIELD_RANGE | Which field is wrong and what the bank accepts there |
+| UNSUPPORTED | The bank does not offer this payment, and which one it does offer to this account, if there is one |
+| ROUTE_UNAVAILABLE | This payment is not possible at the moment. Name another service only if it is open |
+| PAYEE_CHECK_MISSING | The name has not been checked yet. The payer can start the check again |
+| NOT_AUTHORISED | The order was not confirmed as the agreement asks |
+| CONFLICT | An order with other terms was already given under this key, with its reference and state. This order did nothing |
+| BANK_LIMIT | The amount is above the limit for one order, with the limit |
+| INSUFFICIENT_FUNDS | The available amount is not enough. If an amount on the account is stopped by a check, the first text of **What the customer is told** in [[Payment-Checks]] takes its place |
+| REVIEW before acceptance | The bank cannot carry out this order now, and what the payer can do. If the bank has to settle something, it says when that is done. A ground that may not be told is never hinted at |
+| An accepted order that could not be sent by its last window | The bank did not carry out the order in time, and it is checking what it owes the payer. If a check was not finished, only the first text of **What the customer is told** in [[Payment-Checks]] is used |
+
+If the key history cannot be read, or it is still being decided whether the order was accepted, the bank refuses nothing yet. It says that the order may still pay, as [[Message-Contracts]] asks, and gives the final answer when it is known.
+
+## To the payee
+
+Reference, the name of the payer as received, the text sent along, the amount credited, charges, also because they are zero, and the value date. If the money cannot be used, the words of **What the customer is told** in [[Payment-Checks]] follow. Money in suspense is not credited, so the payee gets no notice of it.
+
+## How a notice reaches the customer
+
+1. *A text that stays.* The notice lies in the mailbox. The customer can keep and copy it, and nobody can change it afterwards, the bank included. It stays there for five years. If the login ends earlier, the bank first offers a copy.
+2. *An active message.* At the same moment the bank sends an e-mail to the address that the contract names and that the customer uses with others too. It says that something new is there and names no amount, no other person and no account. Without it the notice only lies there and is not provided. A customer who prefers it gets the full text by letter instead.
+3. *Who.* The holder, and nobody else.
+4. *Language.* Plain words in the language of the contract.
+5. *Cost.* Free.
+6. *It does not arrive.* If the e-mail comes back, the notice is not recorded as provided. The bank sends the full text by letter to the address in the contract on the next open day and asks for a new e-mail address. If the letter comes back too, the text stays in the mailbox, operations are alerted, and an assigned person looks for another way.
+7. *No login that works.* Before the first activation, and while a login is blocked, the full text goes by letter. CUS-05 and CUS-06 in [[First-Customers]] say when a login works.
+8. *Proof.* The record keeps the text, its number, the event, the times at which it was put into the mailbox and at which the message left, and a failure. Logs and traces name the number and never the text or the address.
+
+**One event, one notice.** The step that decides the event also records the duty to send the notice. After a crash the bank sends the missing one. If it may have left already, it is sent again with the same number and marked as a repeat. A repeated order under the same key gets the recorded answer and no second notice.
+
+## Wrong or missing
+
+1. The books and the proven messages decide, not the notice.
+2. If a notice was wrong, the bank sends a new one at once that names the wrong one and says what is right. The wrong one stays in the mailbox.
+3. If a notice is missing, the bank sends it as soon as it notices this, with the real date and the word that it is late.
+4. The bank looks for the same mistake at other customers. If a text reached somebody else, nothing more is sent to that address, and the case goes to REVIEW.
+5. No payment is undone and no money is credited because of a notice alone. Whether the bank owes something for the mistake goes to REVIEW.
+
+## Sources and choices
+
+*The law* at BE and FR asks for the reference, the payee, the amount, the charges and the value date after a debit and for the matching facts after a credit, without undue delay (S077 Articles 57 and 58, S371 VII.27 and VII.28, S335 L. 314‑14). It asks for the notice of a refusal at the earliest opportunity and within the execution time, with the reason and the way to correct a mistake if possible, unless other law forbids it (S077 Article 79, S371 VII.49, S335 L. 133‑10). The information is free (S077 Article 40). The payer's bank must say who was paid, and a bare code is not enough (S510, about cards). A text in the mailbox is provided only if the bank actively says that it is there, and only if nobody can change it (S509, about changes of a contract).
+
+*Choices of this lab* are above all these points:
+
+- to show time and charges before every order. The law asks for them only if the payer wants them
+- to send a notice when the order is accepted. The law asks for it only for a single payment without a contract
+- to send no notice when the payment has settled, because the view shows it. The payer is never told that the payee was credited, because no message says so
+- the general words for every reason of another bank except a wrong number and a closed account
+- that a name as entered and the account number are enough to say who was paid
+- five years for the mailbox, because the court says only “an adequate time”
+- one text for every blocked account. The payer then does not learn from the words whether a check, an order of an authority or the bank itself is behind it.
+
+The French ministerial orders on this information could not be read. The list of items after a debit and a credit therefore rests on the directive and is not proven complete for FR.
