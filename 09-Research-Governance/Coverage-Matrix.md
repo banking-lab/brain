@@ -226,7 +226,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-01 | [[Wrong-Account-Payments]] | external | S077 S335 S371 S499 S500 S501 S051 | - | [[Wrong-Account-Cases]] |
 | WAP-02 | [[Wrong-Account-Payments]] | external | S051 S069 | - | [[Wrong-Account-Cases]] |
 | WAP-03 | [[Wrong-Account-Payments]] | external | S077 S335 S371 | - | [[Wrong-Account-Cases]] |
-| WAP-04 | [[Wrong-Account-Payments]] | policy | S051 S069 S077 S503 S505 S506 | WAP-01 WAP-02 WAP-03 WAP-05 WAP-06 VOP-01 VOP-02 VOP-03 VOP-04 EXC-07 EXC-09 EXC-11 ACC-11 | [[Wrong-Account-Cases]] |
-| WAP-05 | [[Wrong-Account-Payments]] | policy | S077 S502 | ACC-11 ACC-12 SCT-15 EXC-04 | [[Wrong-Account-Cases]] |
+| WAP-04 | [[Wrong-Account-Payments]] | policy | S051 S069 S077 S503 S505 S506 | WAP-01 WAP-02 WAP-03 WAP-05 WAP-06 VOP-01 VOP-02 VOP-03 VOP-04 EXC-07 EXC-09 EXC-11 ACC-11 SCT-07 SCT-18 INS-07 | [[Wrong-Account-Cases]] |
+| WAP-05 | [[Wrong-Account-Payments]] | policy | S077 S502 | ACC-11 ACC-12 SCT-15 EXC-04 EXC-10 | [[Wrong-Account-Cases]] |
 | WAP-06 | [[Wrong-Account-Payments]] | policy | S077 S502 S504 | WAP-03 SCT-01 SCT-02 SCT-16 EXC-05 EXC-06 SUS-05 | [[Wrong-Account-Cases]] |
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 | [[Wrong-Account-Cases]] |
