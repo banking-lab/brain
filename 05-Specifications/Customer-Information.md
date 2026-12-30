@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says what a bank tells its customer about a payment and an account: in the contract, before an order, after it, on a refusal and in regular statements. Sources and limits are in [[Customer-Information-Evidence]]. Public cases are in [[Customer-Information-Cases]]. Opening an account, yearly tax documents and advertising are outside this note.
 
-**Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-06, INS-07 and INS-11 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-12 decide about a payment that was not ordered.
+**Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-06, INS-07 and INS-11 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-12 decide about a payment that was not ordered. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. That note also says what the contract of the Moroccan bank states on months and years.
 
 **Provided and made available.** The bank *provides* information if it sends it or actively says where it is. It only *makes it available* if the customer has to look for it.
 
