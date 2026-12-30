@@ -29,9 +29,9 @@ S051 is Regulation 2024/886, read again on 30 December in the copy of the EU Pub
 | No match | The bank notifies the payer and says that the money may go to an account that the payee does not hold | S051, Article 5c(1)(a) |
 | Almost a match | The bank indicates the name. The law clearly asks for the warning after no match. Whether it also does so here is open | S051, Article 5c(1)(a) |
 | Payer's choice | The payer can continue after any result | S051, Article 5c(5) |
-| Consequences | The bank explains what ignoring a notification means for liability and a refund. The text speaks of a notification, not of a check that failed | S051, Article 5c(7) |
+| Consequences | The bank explains what ignoring a notification means for liability and a refund. The text speaks of a notification, not of a check that failed. Whether it also covers an almost matching name is open | S051, Article 5c(7) |
 | Failed check | Who is liable depends on where the fault arose. A fault in the service of the payer's own bank is for that bank | S069, questions 142 and 146 |
 | Closed account | The payer should learn that the check was not provided for this reason | S069, question 124 |
-| Several holders, trade names | One holder is enough. A trade name can be used | S069, questions 100 and 102 |
+| Several holders, trade names | After almost a match only the name of the holder that was asked about is returned. A trade name can be used | S069, questions 100 and 102 |
 
 **Limits.** The specification of the interface between the banks, with its reason codes, was not read. The rulebook names an account that the bank “does not maintain”. That a closed account is answered in the same words as an unknown number is a choice of this lab. S069 suggests naming the reason, and the words “no open account with this number” cover both. The recommendations on when names almost match were not read either.

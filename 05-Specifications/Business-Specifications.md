@@ -19,7 +19,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Payment-Entry]] | R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP, ACC-01 | Route, gates, check of the payee and right to the account for euro payments between BE and FR |
 | [[Payment-Rules]] | R3 to R5, ENT-03 to ENT-05, ENT-10, LIM | Other routes, limits and what follows the gates |
 | [[Operational-Evidence]] | OPS | Logging, monitoring, tracing, audit, privacy and independent proof |
-| [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]] |
+| [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]]. [[First-Payment]] follows one payment through all rules, with [[First-Payment-Cases]] |
 | [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
 | [[Correspondent-Operations]] | COR | Funding, direct and serial messages and missing advice |
 | [[Foreign-Exchange]] | FX | Rate source, duration, rounding and two-currency journals |

@@ -153,6 +153,7 @@ READS = {
     "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
     "Operational-Evidence": {"Ordinary-Transfers": ("Research draft",)},
     "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": ("Research draft",)},
+    "Payment-Entry": {**COMMON},
     "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
 }
 

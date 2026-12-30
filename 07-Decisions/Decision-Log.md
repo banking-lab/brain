@@ -1,5 +1,18 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the entry rules
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 16 rules for the start of a euro payment in [[Payment-Entry]] and [[Bank-Configuration]]. The last readings found nothing that must be fixed first. They also found that the message rules, the clearing rules and EXC-01 kept every word when the entry rules moved out of [[Payment-Rules]], although their revisions changed. [[Entry-Rules-Review]] owns the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed R1 f8fff2b827cf7b6cd7e6c7d95d4586bbff1467fbd1f2c5b76a578af74e2c2701
+- Independent review passed R2 b5fd919f72235c5b76d3efd3c5d4d0721a38e9c1d5c8839bd0062a1434bb7b96
+- Independent review passed R6 f43061718f3e47925cc7a1fdd84882f98651ddecebde1b6889e4ad34240440dd
+- Independent review passed MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
+- Independent review passed CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
+- Independent review passed EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
+
+Each line covers the rule and its prerequisites at that revision only. This entry gives no owner approval. No builder release follows.
+
 ## 2026-12-30 — Clearing rules approved
 
 The owner approved CLR-01 to CLR-08 in [[Clearing-Settlement]] and CFG-02 in [[Bank-Configuration]] by choosing “Approve the nine rules”. The rules had passed the independent review recorded below. The owner was told of three effects first. If the ordinary service is down past midnight, payments on their last day are rejected even if the money was there. Payments of BE go first, so one can fail for money that arrives seconds later. A bank short of money can miss the limit of three days for a Return. The owner was also told that the windows and the order are inventions of this lab, and was pointed to [[Clearing-Rules-Review]] for all effects and limits.
