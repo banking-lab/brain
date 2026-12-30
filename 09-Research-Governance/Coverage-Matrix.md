@@ -255,7 +255,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
-| DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-11 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 | [[Dormant-Account-Cases]] |
+| DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-11 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 FHM-03 | [[Dormant-Account-Cases]] |
 | DRM-05 | [[Dormant-Accounts]] | mixed | S527 S528 S529 S335 S258 S531 | DRM-04 | [[Dormant-Account-Cases]] |
 | DRM-06 | [[Dormant-Accounts]] | mixed | S527 | DRM-04 ACC-11 | [[Dormant-Account-Cases]] |
 | UNF-01 | [[Unfinished-Payments]] | policy | S077 S371 S335 S540 S447 S450 S541 | REC-03 | [[Unfinished-Payment-Cases]] |
@@ -265,9 +265,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-12 COR-06 EXC-01 MAD-04 MAD-05 MAD-06 MAD-08 MAD-09 OPN-09 | [[Unfinished-Payment-Cases]] |
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-08 INS-11 SCT-18 UNF-03 ACC-11 CFG-05 | [[Unfinished-Payment-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-11 ACC-13 ACC-20 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
-| END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-19 OPN-09 OPN-11 DRM-01 | [[Ending-Account-Cases]] |
+| END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-19 OPN-09 OPN-11 DRM-01 ACC-20 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-19 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
-| END-04 | [[Ending-Accounts]] | mixed | S371 S335 S442 S524 S526 | END-01 END-02 END-03 SUS-09 INF-09 MND-08 | [[Ending-Account-Cases]] |
+| END-04 | [[Ending-Accounts]] | mixed | S371 S335 S442 S524 S526 | END-01 END-02 END-03 SUS-09 INF-09 MND-08 ACC-15 ACC-17 ACC-18 | [[Ending-Account-Cases]] |
 | END-05 | [[Ending-Accounts]] | mixed | S371 | END-03 ACC-11 CPL-02 CPL-07 OPN-07 OPN-08 INF-10 | [[Ending-Account-Cases]] |
 | BRO-01 | [[Branch-Orders]] | policy | S077 S250 S258 | CFG-05 OPN-11 LGN-02 MND-02 MND-04 MND-07 | [[Branch-Order-Cases]] |
 | BRO-02 | [[Branch-Orders]] | mixed | S051 S069 | BRO-01 VOP-01 VOP-02 VOP-03 VOP-04 ENT-03 ENT-05 ENT-07 INF-03 WAP-07 LGN-07 FX-01 MAD-01 MAD-02 MND-01 MND-02 | [[Branch-Order-Cases]] |
@@ -287,7 +287,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CPL-01 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | EXC-11 | [[Customer-Complaint-Cases]] |
 | CPL-02 | [[Customer-Complaints]] | policy | S077 S335 S491 | EXC-07 EXC-11 ACC-15 INF-10 LGN-01 | [[Customer-Complaint-Cases]] |
 | CPL-03 | [[Customer-Complaints]] | policy | S491 S512 S517 | CPL-01 INF-09 | [[Customer-Complaint-Cases]] |
-| CPL-04 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | CPL-01 EXC-11 | [[Customer-Complaint-Cases]] |
+| CPL-04 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | CPL-01 EXC-11 ACC-15 ACC-18 | [[Customer-Complaint-Cases]] |
 | CPL-05 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S518 | CPL-04 EXC-11 | [[Customer-Complaint-Cases]] |
 | CPL-06 | [[Customer-Complaints]] | policy | S077 S371 S335 S442 S484 S514 S515 S516 | INF-09 SUS-09 | [[Customer-Complaint-Cases]] |
 | CPL-07 | [[Customer-Complaints]] | policy | S371 S514 S442 S516 S378 | CPL-01 CPL-04 SUS-09 | [[Customer-Complaint-Cases]] |
@@ -303,6 +303,6 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FHM-01 | [[Former-Holder-Money]] | policy | S197 S384 S385 | ACC-13 ACC-19 END-01 | [[Former-Holder-Cases]] |
 | FHM-02 | [[Former-Holder-Money]] | policy | S342 S378 S372 S377 S472 S250 | ACC-11 ACC-13 BKS-05 UNF-03 | [[Former-Holder-Cases]] |
 | FHM-03 | [[Former-Holder-Money]] | policy | S527 S335 | FHM-02 INF-09 ACC-18 | [[Former-Holder-Cases]] |
-| FHM-04 | [[Former-Holder-Money]] | policy | S384 S385 S197 S378 S442 | FHM-01 FHM-02 MND-01 ACC-08 ACC-11 ACC-18 OPN-11 OPN-12 END-01 LGN-08 | [[Former-Holder-Cases]] |
-| FHM-05 | [[Former-Holder-Money]] | mixed | S548 S378 S472 S529 S527 S335 S258 | FHM-02 FHM-03 DRM-04 | [[Former-Holder-Cases]] |
+| FHM-04 | [[Former-Holder-Money]] | policy | S384 S385 S197 S378 S442 | FHM-01 FHM-02 MND-01 ACC-08 ACC-11 ACC-18 OPN-11 OPN-12 END-01 LGN-08 ACC-13 UNF-03 | [[Former-Holder-Cases]] |
+| FHM-05 | [[Former-Holder-Money]] | mixed | S548 S378 S472 S529 S527 S335 S258 | FHM-02 FHM-03 DRM-04 OPN-11 | [[Former-Holder-Cases]] |
 | FHM-06 | [[Former-Holder-Money]] | mixed | S529 S335 | FHM-05 DRM-06 | [[Former-Holder-Cases]] |
