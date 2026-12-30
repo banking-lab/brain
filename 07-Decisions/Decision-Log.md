@@ -16,7 +16,7 @@ This adopts a direction and a way of working. The milestones, inventory and test
 
 ## 2026-12-30 — Vendor software and independent installations
 
-The owner clarified the three-bank decision of 2026-12-28. The provider ships a common product. For a given release, each bank receives the same backend binaries, CLI, SDK packages and UI distributions. A bank configures and deploys its copy without a bank-specific build of the vendor core. It operates its own backend processes, databases, identity integration, sessions and branding. No bank relies on another bank's application runtime or direct database access. The simulated networks and correspondent accounts remain separate interbank arrangements.
+The owner clarified the three-bank decision of 2026-12-28. The provider ships a common product. For a given release, each bank receives the same backend binaries, CLI, SDK packages and UI distributions. A bank configures and deploys its copy without a bank-specific build of the vendor core. It operates its own backend processes, databases, identity integration, sessions and branding. No bank relies on another bank's application runtime or direct database access. The simulated networks and correspondent accounts remain separate interbank arrangements. This entry came in with pull request 121. The owner's own words for it are not on record here. The owner later made its product vision standing guidance, see the entry above.
 
 This decision establishes the deployment boundary. Supported release combinations, upgrade windows, extension mechanisms and particular banking policies remain open. See [[Product-Coverage]] for proposed tests.
 
