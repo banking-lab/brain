@@ -10,7 +10,7 @@ Read the vendor decision in [[Decision-Log]] first. This is an initial review ma
 | What is documented? | [[Business-Specifications]] has a public scenario for each of the six directed bank pairs. The denominator is three senders times two other banks. This measures route examples only. |
 | What blocks the first transfer? | For the ordinary BE to FR example, the combined dependencies of R1, SCT-01, CLR-04 and SCT-05 reach G014 and G015 at revision eca9ab7. R1 and CLR-04 reach neither gap. Trace each path in [[Coverage-Matrix]] against [[Knowledge-Gaps]] before treating it as a necessary blocker. |
 | What can proceed? | Test the installation assumptions and trace a repeat payment from a blank customer profile. Follow the [queue](../09-Research-Governance/Work-Queue.json) for current work. |
-| What needs a decision? | Which interfaces ship first, which release combinations must interoperate and whether saved payees are in scope. **What exists in the lab** in [[Owner-Choices]] lists more scope questions that are open, such as children's accounts, overdrafts, direct debits, cards, cash and the deposit guarantee. The same note holds the bank policy questions. |
+| What needs a decision? | Which interfaces ship first, which release combinations must interoperate and whether saved payees are in scope. These are questions 60 to 62 under **What exists in the lab** in [[Owner-Choices]]. That part lists more scope questions that are open, such as children's accounts, overdrafts, direct debits, cards, cash and the deposit guarantee. The same note holds the bank policy questions. |
 | Are we ready? | The prototype has no end-to-end handoff. Apply [[Roadmap]] and [[Definition-Of-Ready]] to the selected scope. |
 
 ## Capability inventory

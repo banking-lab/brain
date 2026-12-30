@@ -10,7 +10,7 @@ The line covers CLR-08 and its prerequisites at that revision only, which includ
 
 ## 2026-12-30 — Product direction and coverage method as standing guidance
 
-The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md).
+The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md). The deciding words were “Treat its product vision, completeness methodology and durable directive workflow as standing guidance from now on.”
 
 This adopts a direction and a way of working. The milestones, inventory and tests in [[Product-Coverage]] and [[Roadmap]] remain proposals. This entry approves no banking rule, no feature, no run and no handoff to builders.
 
