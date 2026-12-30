@@ -35,6 +35,7 @@ S253, S254, S277, S335, S371, S377, S520 and S523 were already in the registry a
 | Are identity data at BE closed to the person, because the bank collects them for its checks? | No. The bank also needs them for the contract, and that use stays open. What only the checks need is closed |
 | Does S254 leave out the control file at MA? | Yes, as a reading. The person hears the same sentences and can turn to the CNDP |
 | Does a law close the results of comparisons with freeze lists? | None was read. Holding them back is a local choice with a risk |
+| May a bank leave out of a copy what it keeps only for a question of an authority? | No general law was read. It is a local choice with a risk, and compliance decides each time |
 | May MA put the information for payers and payees without an account on its site only? | Compliance decides before the first payment. The article that was read has no exception for the effort |
 | How long may a bank keep the papers of somebody whom it refused? | Five years as a proposal. The laws that were read fix it only from 10 July 2027 |
 | Does the answer to everybody that names no single case meet the duty to give reasons? | Yes for data that a law closes. For all other data the bank names the true reason |
