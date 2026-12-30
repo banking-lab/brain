@@ -273,6 +273,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAT-05 | [[Customer-Data]] | mixed | S371 S335 S066 S258 S521 | LGN-07 DAT-06 DAT-07 END-03 MAD-11 R5 | [[Customer-Data-Cases]] |
 | DAT-06 | [[Customer-Data]] | mixed | S335 S371 S622 S401 S624 S625 S626 | PER-01 | [[Customer-Data-Cases]] |
 | DAT-07 | [[Customer-Data]] | mixed | S520 S335 S253 S258 | OPN-11 INF-09 ACC-08 ACC-09 ACC-19 END-02 END-03 | [[Customer-Data-Cases]] |
+| PDA-01 | [[Personal-Data]] | mixed | S660 S254 S520 S652 S657 | INF-01 OPN-01 | [[Personal-Data-Cases]] |
+| PDA-02 | [[Personal-Data]] | mixed | S660 S648 S656 | LGN-01 LGN-07 BRO-01 CPL-01 | [[Personal-Data-Cases]] |
+| PDA-03 | [[Personal-Data]] | mixed | S660 S661 S662 S650 S651 S648 S254 | PDA-02 VEW-01 VEW-04 INF-07 | [[Personal-Data-Cases]] |
+| PDA-04 | [[Personal-Data]] | mixed | S520 S335 S253 S254 | SUS-09 AUQ-03 AUQ-05 | [[Personal-Data-Cases]] |
+| PDA-05 | [[Personal-Data]] | mixed | S660 S254 S656 S371 | PDA-02 DAT-04 DAT-05 BKS-05 WAP-01 | [[Personal-Data-Cases]] |
+| PDA-06 | [[Personal-Data]] | mixed | S660 S520 S335 S253 S254 S377 S371 S523 S655 S659 | PDA-02 END-01 FHM-01 CPL-04 | [[Personal-Data-Cases]] |
+| PDA-07 | [[Personal-Data]] | mixed | S660 S254 S520 | PDA-02 | [[Personal-Data-Cases]] |
+| PDA-08 | [[Personal-Data]] | mixed | S652 S653 S655 S660 S648 S254 S657 | PDA-02 ACC-18 MND-01 OPN-05 | [[Personal-Data-Cases]] |
+| PDA-09 | [[Personal-Data]] | mixed | S660 S648 S662 S254 S656 S658 S657 | PDA-02 PER-01 CPL-04 | [[Personal-Data-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
@@ -372,6 +381,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 KEY-08 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-02 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| AUQ-01 | [[Authority-Questions]] | policy | S643 S639 S635 | SUS-03 OPS-05 WAP-03 SUS-12 EXC-04 | [[Authority-Question-Cases]] |
+| AUQ-02 | [[Authority-Questions]] | policy | S635 S636 S637 S639 S401 S577 S600 S640 S641 S642 S084 S644 S402 S645 S649 S334 S335 S253 S520 S643 | AUQ-01 | [[Authority-Question-Cases]] |
+| AUQ-03 | [[Authority-Questions]] | policy | S635 S636 S638 S639 S401 S600 S640 S641 S643 S334 S335 S253 S520 S644 | AUQ-02 SUS-09 | [[Authority-Question-Cases]] |
+| AUQ-04 | [[Authority-Questions]] | policy | S635 S636 S637 S638 S639 S577 S600 S640 S644 S402 S645 S646 S253 S335 S520 S643 | AUQ-02 PER-01 PER-02 | [[Authority-Question-Cases]] |
+| AUQ-05 | [[Authority-Questions]] | policy | S635 S636 S639 S600 S646 S648 S253 S335 S520 | SUS-09 CPL-01 VEW-05 OPS-05 DAY-03 DAY-04 | [[Authority-Question-Cases]] |
+| AUQ-06 | [[Authority-Questions]] | policy | S647 S254 S084 S644 S636 | AUQ-02 | [[Authority-Question-Cases]] |
+| AUQ-07 | [[Authority-Questions]] | policy | S635 S335 S643 | AUQ-02 ACC-08 ACC-09 SUS-10 | [[Authority-Question-Cases]] |
+| AUQ-08 | [[Authority-Questions]] | policy | S277 S643 S644 | AUQ-03 AUQ-05 OPS-04 | [[Authority-Question-Cases]] |
 | KEY-01 | [[Bank-Keys]] | policy | S614 S632 | SYS-01 SYS-02 OPS-01 OPS-05 | [[Bank-Keys-Cases]] |
 | KEY-02 | [[Bank-Keys]] | policy | S631 | KEY-01 SYS-05 OPS-03 | [[Bank-Keys-Cases]] |
 | KEY-03 | [[Bank-Keys]] | policy | S632 | KEY-01 KEY-02 MSG-01 MSG-04 MSG-09 OPS-06 SCT-21 | [[Bank-Keys-Cases]] |
@@ -407,10 +424,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ASC-07 | [[Association-Accounts]] | policy | S605 | ASC-03 ASC-06 MND-05 MND-07 | [[Association-Cases]] |
 | ASC-08 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 | ASC-03 ASC-07 BUS-10 BUS-12 ACC-26 ACC-15 FHM-03 | [[Association-Cases]] |
 | ASC-09 | [[Association-Accounts]] | mixed | S605 S606 S608 | ASC-01 OPN-02 | [[Association-Cases]] |
-| TAX-01 | [[Business-Tax-Residence]] | mixed | S335 S624 S625 S626 S681 | BUS-01 BUS-02 ASC-02 | [[Business-Tax-Cases]] |
-| TAX-02 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S681 S682 S520 | TAX-01 BUS-09 | [[Business-Tax-Cases]] |
-| TAX-03 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S681 S683 S520 | TAX-02 BUS-03 ASC-04 | [[Business-Tax-Cases]] |
-| TAX-04 | [[Business-Tax-Residence]] | mixed | S335 S624 S626 S590 S681 S684 S685 | TAX-01 TAX-03 BUS-05 BUS-06 BUS-07 | [[Business-Tax-Cases]] |
-| TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S681 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 PER-02 | [[Business-Tax-Cases]] |
-| TAX-06 | [[Business-Tax-Residence]] | mixed | S681 S682 | TAX-02 TAX-05 BUS-09 PER-02 | [[Business-Tax-Cases]] |
+| TAX-01 | [[Business-Tax-Residence]] | mixed | S335 S624 S625 S626 S711 | BUS-01 BUS-02 ASC-02 | [[Business-Tax-Cases]] |
+| TAX-02 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S711 S712 S520 | TAX-01 BUS-09 | [[Business-Tax-Cases]] |
+| TAX-03 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S711 S713 S520 | TAX-02 BUS-03 ASC-04 | [[Business-Tax-Cases]] |
+| TAX-04 | [[Business-Tax-Residence]] | mixed | S335 S624 S626 S590 S711 S714 S715 | TAX-01 TAX-03 BUS-05 BUS-06 BUS-07 | [[Business-Tax-Cases]] |
+| TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S711 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 PER-02 | [[Business-Tax-Cases]] |
+| TAX-06 | [[Business-Tax-Residence]] | mixed | S711 S712 | TAX-02 TAX-05 BUS-09 PER-02 | [[Business-Tax-Cases]] |
 | TAX-07 | [[Business-Tax-Residence]] | mixed | S625 S335 | DAT-06 TRD-02 TRD-03 TRD-04 | [[Business-Tax-Cases]] |
