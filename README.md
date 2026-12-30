@@ -33,6 +33,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |
 | What is left for the owner to choose? | [Owner choices](07-Decisions/Owner-Choices.md) |
 | Which legal questions are open? | [Open legal questions](07-Decisions/Open-Legal-Questions.md) |
+| What does the first release need? | [First release](08-Roadmap/First-Release.md) |
 | What comes next? | [Roadmap](08-Roadmap/Roadmap.md) |
 
 ## Research workflow
