@@ -44,6 +44,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
 | [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
 | [[Bank-Installation]] | SYS | First administrator, opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
+| [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 

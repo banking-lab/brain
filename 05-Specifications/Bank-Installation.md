@@ -75,7 +75,7 @@ A closed bank still owes what other rules demand. These steps go on, and all of 
 
 A question of the service whether an instant transfer can be accepted gets a refusal at once, because a closed bank cannot promise to make the money usable in time. If the bank had already agreed before it closed, it credits the money as soon as it can.
 
-Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. No period of a customer or of another bank stops because the bank is closed.
+Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. No period of a customer or of another bank stops because the bank is closed. If the bank never comes back, [[Failed-Banks]] says what the others do.
 
 ## Identity provider
 

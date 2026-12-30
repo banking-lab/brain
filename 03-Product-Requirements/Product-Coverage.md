@@ -56,7 +56,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 | Extended | Answer a question or an order from a court, the tax office or the police | Partly | [[Account-Lifecycle]] for attachments, [[Stopped-Payments]] for freezes and suspicions | A question that touches no money has no rule. Who may ask, who answers, what is given and what does the customer learn? Task `authority-questions` |
 | Not decided | Close a bank by plan | Missing | [[Bank-Installation]] names the gap | Question 75 in [[Owner-Choices]] asks whether a bank can leave the lab |
 | Not decided | Leave one service or the account at FR while the bank stays | Partly | MA ends its relationship with a correspondent that cannot comply, in [[Moroccan-Exchange-Controls]]. Question 75 also asks about this | No rule says what then happens to open payments, a later return and the balance. Because of that rule at MA the case can arise even if the owner leaves it out of the first version |
-| Not decided | A bank stops for good without notice | Missing | **While a bank is closed** in [[Bank-Installation]] is about a bank that comes back | What do the other banks and the services do with open payments, returns and the money of that bank at FR? Task `sudden-stop`. Protected deposits belong to question 2 |
+| Not decided | A bank stops for good without notice | Partly | FBK-01 to FBK-09 in [[Failed-Banks]] for the other banks and the clearing services | Whether an authority is simulated is question 90. The money of the failed bank at a service and its own customers have no rule. Protected deposits belong to question 2 |
 
 **Excluded in a rule note.** Found by a search for exclusions on 30 December 2026. Other notes may hold more.
 
@@ -119,7 +119,7 @@ Step 1 of [[Product-Coverage-Review]] asks for the steps of each walk. Add a lin
 |---|---|
 | An ordinary customer day, an operator's shift, a new installation | Walked before 30 December 2026 without a record of the steps |
 | The first payment from BE to FR | Its steps stand in [[First-Payment]] |
-| A bank that leaves a service, closes or fails | Not made. Task `sudden-stop` covers a part |
+| A bank that leaves a service, closes or fails | Not made. [[Failed-Banks]] covers a failure without notice for the others. A planned exit is question 75 |
 | What is due once a month or a year | Not made. Task `operator-day` |
 | What comes without notice | Not made. Tasks `authority-questions`, `personal-data`, `product-end` and `account-move` cover parts |
 

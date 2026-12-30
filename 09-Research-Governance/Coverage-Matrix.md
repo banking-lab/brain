@@ -372,6 +372,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 REC-07 EXC-07 EXC-11 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| FBK-01 | [[Failed-Banks]] | policy | S650 S651 S652 S653 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
+| FBK-02 | [[Failed-Banks]] | policy | S650 S335 S077 S160 | FBK-01 SCT-04 SCT-13 INS-06 UNF-02 CLR-05 SUS-04 | [[Failed-Bank-Cases]] |
+| FBK-03 | [[Failed-Banks]] | policy | S077 S652 S653 S377 S250 | FBK-01 SCT-14 UNF-04 UNF-06 EXC-13 EXC-07 | [[Failed-Bank-Cases]] |
+| FBK-04 | [[Failed-Banks]] | policy | S160 S371 S377 S250 | FBK-01 SCT-06 SCT-12 EXC-03 EXC-06 UNF-05 SUS-09 | [[Failed-Bank-Cases]] |
+| FBK-05 | [[Failed-Banks]] | policy | S652 S371 S377 S250 S084 | FBK-01 COR-01 COR-03 OWN-02 OWN-03 ACC-08 | [[Failed-Bank-Cases]] |
+| FBK-06 | [[Failed-Banks]] | policy | S077 S652 S377 | FBK-01 FBK-04 UNF-03 COR-06 OWN-05 CFG-03 | [[Failed-Bank-Cases]] |
+| FBK-07 | [[Failed-Banks]] | policy | S650 S383 S335 S084 | FBK-01 CFG-02 CLR-04 CLR-05 | [[Failed-Bank-Cases]] |
+| FBK-08 | [[Failed-Banks]] | policy | S653 S652 S084 | FBK-01 SUS-12 BKS-02 EXC-13 OPS-05 SYS-08 | [[Failed-Bank-Cases]] |
+| FBK-09 | [[Failed-Banks]] | policy | S653 S160 | FBK-01 SYS-09 SYS-08 SCT-18 UNF-06 | [[Failed-Bank-Cases]] |
 | FLG-01 | [[First-Logins]] | policy | S077 S371 S335 S442 | OPN-02 OPN-09 OPN-11 MND-01 LGN-07 ENT-05 | [[First-Login-Cases]] |
 | FLG-02 | [[First-Logins]] | policy | S077 S078 S225 S630 S628 S629 | FLG-01 BRO-06 | [[First-Login-Cases]] |
 | FLG-03 | [[First-Logins]] | policy | S078 S630 | FLG-01 FLG-02 LGN-02 CFG-05 | [[First-Login-Cases]] |
