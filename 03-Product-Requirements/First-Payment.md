@@ -25,7 +25,7 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 
 **Method.** Keep all facts of the example. Give the open question each answer that is still possible. Compare what customers, both books and the service show. If nothing differs, the question cannot change this payment. Then change one fact at a time until something differs.
 
-**Which rules count.** When this test was made, G014 was recorded for SCT-02, SCT-07 and SCT-18, and G015 for ACC-10, ACC-11, ACC-12 and ACC-14. Since then SCT-22 holds the open part of G014. From the rules in the ten steps, all dependencies in [[Coverage-Matrix]] at this revision were followed to their ends. They reach six of these seven rules. Many paths lead to each, so the test looks at the rule at the end of the path and asks whether it ever speaks in the example.
+**Which rules count.** When this test was made, G014 was recorded for SCT-02, SCT-07 and SCT-18, and G015 for ACC-10, ACC-11, ACC-12 and ACC-14. Since then SCT-22 holds the open part of G014. From the rules in the ten steps, all dependencies in [[Coverage-Matrix]] at the revision of that test were followed to their ends. They reached six of these seven rules. Many paths lead to each, so the test looks at the rule at the end of the path and asks whether it ever speaks in the example.
 
 | Rule at the end | Reached for example from | When it speaks | In the example |
 |---|---|---|---|
