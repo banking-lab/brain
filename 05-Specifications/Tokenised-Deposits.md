@@ -43,7 +43,7 @@ This study treats a unit as the same claim on the same bank as ordinary money. T
 **Back to ordinary money**
 
 1. The bank locks the units and retires them once under DEP-05. The ground is recorded, for example the end of the account or a decision to pay a creditor.
-2. Only then does the rule for that event pay, from ordinary money. Nobody receives units from an estate, an attachment or a closing.
+2. Only then does the rule for that event pay this part, from ordinary money. As a local choice ordinary money that is free is paid on its own day and does not wait for the units. Units that are not retired are not free. Each part is paid once. Nobody receives units from an estate, an attachment or a closing.
 3. An account closes only when it has no units, no staged issue and no open request. If the account must end earlier, for example at the end of a notice, all units are locked and the bank owes the whole amount under ACC-11. Ordinary money moves to that obligation at once, and each unit only when it is retired, so the total never changes. The retirement then goes on.
 4. If the network stands still, the case gets an owner and is reviewed on every business day. The last day of another rule does not move, and a payout after it is recorded as late. *Compensation* in [[Customer-Information]] decides about harm to the customer.
 5. A freeze or another restriction comes first, as DEP-10 says.
@@ -51,7 +51,7 @@ This study treats a unit as the same claim on the same bank as ordinary money. T
 **A transfer that went wrong**
 
 - *Denied or without authority.* EXC-07 to EXC-13 in [[Payment-Exception-Basics]] and [[Payment-Exceptions]] apply as for a payment inside one bank. That the law on refunds covers units is a reading. The authors of S582 support it, and no ruling was found. The bank gives the amount back in ordinary money by the same day as for any other payment. It does not wait for the network or for the payee. A transfer that the core has not booked is ended and not refunded. Its units stay locked until DEP-07 proves that no request can still run.
-- *Only the form changed.* If somebody without authority turned ordinary money into units or back, nothing is refunded, because the holder still has the money. The change is turned back once if the holder wants that.
+- *Only the form changed.* If somebody without authority turned ordinary money into units or back, nothing is refunded, because the holder still has the money. The change is turned back once if the holder wants that. A change that is still running is first finished or cancelled under DEP-07 and DEP-08.
 - *Wrong account or amount.* [[Wrong-Account-Payments]] applies in the same way.
 - *The payee.* The bank asks before it takes anything. Units and ordinary money of the payee both count as money for an answer of yes. A report alone locks nothing of the payee.
 - *Mistake in the network only.* If the books of the core are right, nothing is refunded. DEP-06 and DEP-08 repair the units.
