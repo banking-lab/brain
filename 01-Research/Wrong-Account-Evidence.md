@@ -54,6 +54,6 @@ S199 Article 78 keeps the rule on wrong numbers and asks that a fee for recovery
 - Within how many days a refund counts as “without delay”.
 - Who proves that a failed check caused the wrong payment.
 - Whether the 13 months of Article 71 limit a refund for a failed payee check.
-- Whether a payee's bank may correct its own booking on a wrong account without the customer's agreement. The rules ask for agreement.
+- Whether a payee's bank may correct its own booking on a wrong account without the customer's agreement. The rules ask for agreement. [[Own-Bank-Recovery-Evidence]] gives terms of Belgian banks and a Moroccan model clause (S442, model Article 45) that allow a bank to correct its mistakes.
 - Whether a bank may give the payee's name to a payer against data protection objections. The laws ask for all relevant information and name no list.
 - Any Moroccan duty towards a payer who gave a wrong number.
