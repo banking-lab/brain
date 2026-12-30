@@ -374,9 +374,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
 | AUQ-01 | [[Authority-Questions]] | policy | S643 S639 S635 | SUS-03 OPS-05 WAP-03 SUS-12 EXC-04 | [[Authority-Question-Cases]] |
 | AUQ-02 | [[Authority-Questions]] | policy | S635 S636 S637 S639 S401 S577 S600 S640 S641 S642 S084 S644 S402 S645 S649 S334 S335 S253 S520 S643 | AUQ-01 | [[Authority-Question-Cases]] |
-| AUQ-03 | [[Authority-Questions]] | policy | S635 S636 S638 S639 S401 S600 S640 S641 S643 S334 S335 S253 S520 | AUQ-02 SUS-09 | [[Authority-Question-Cases]] |
+| AUQ-03 | [[Authority-Questions]] | policy | S635 S636 S638 S639 S401 S600 S640 S641 S643 S334 S335 S253 S520 S644 | AUQ-02 SUS-09 | [[Authority-Question-Cases]] |
 | AUQ-04 | [[Authority-Questions]] | policy | S635 S636 S637 S638 S639 S577 S600 S640 S644 S402 S645 S646 S253 S335 S520 S643 | AUQ-02 PER-01 PER-02 | [[Authority-Question-Cases]] |
-| AUQ-05 | [[Authority-Questions]] | policy | S635 S636 S639 S600 S646 S648 S253 S335 S520 | SUS-09 CPL-01 VEW-05 OPS-05 | [[Authority-Question-Cases]] |
+| AUQ-05 | [[Authority-Questions]] | policy | S635 S636 S639 S600 S646 S648 S253 S335 S520 | SUS-09 CPL-01 VEW-05 OPS-05 DAY-03 DAY-04 | [[Authority-Question-Cases]] |
 | AUQ-06 | [[Authority-Questions]] | policy | S647 S254 S084 S644 S636 | AUQ-02 | [[Authority-Question-Cases]] |
 | AUQ-07 | [[Authority-Questions]] | policy | S635 S335 S643 | AUQ-02 ACC-08 ACC-09 SUS-10 | [[Authority-Question-Cases]] |
 | AUQ-08 | [[Authority-Questions]] | policy | S277 S643 S644 | AUQ-03 AUQ-05 OPS-04 | [[Authority-Question-Cases]] |

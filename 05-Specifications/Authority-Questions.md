@@ -100,7 +100,7 @@ Five and ten business days are proposed values.
 2. *One text for all.* If a customer asks whether an authority asked, the bank always gives the same text, whether or not there is a request: “The law can oblige us to give data to authorities. We do not say in a single case whether we were asked.” It never says that there was none. The same text stands in every copy of a person's data and in the information at the opening.
 3. *The customer already knows.* If the customer shows a paper of the tax office, customs, a social security body, a civil court or a bailiff about this request, the bank checks it as in **Who may ask** and can then confirm that request only. It never does so for a criminal inquiry or the unit.
 4. *Others.* A joint holder, an agent, an heir or a company gets the same text.
-5. *No trace.* The view of the account, a statement, support staff and ordinary logs show nothing of a request. Only the desk, compliance, the auditor and those whom this note calls in, such as counsel, see it. OPS-05 applies to the record.
+5. *No trace.* The view of the account, a statement, support staff and ordinary logs show nothing of a request. Only the desk, compliance, the auditor and those whom this note calls in, such as counsel, see it. OPS-05 applies to the record. A request, its dates and its later reports are a secret item in every list and at every handover, as point 6 of **Handover** in [[Operating-Day]] says. The common list shows only that an item of compliance exists, its next date and who can be reached. Only the desk and compliance hand it over to each other.
 6. *Complaint.* A customer who complains gets an answer in the times of [[Customer-Complaints]], with the same text.
 
 ## From another country
