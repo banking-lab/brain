@@ -328,6 +328,6 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
 | BUS-08 | [[Business-Account-Opening]] | mixed | S258 S520 S335 S524 S526 | BUS-02 BUS-05 OPN-08 OPN-09 OPN-12 MND-01 MND-08 MAD-02 MAD-05 | [[Business-Account-Cases]] |
 | BUS-09 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 | BUS-03 BUS-04 OPN-11 MND-05 ACC-08 | [[Business-Account-Cases]] |
-| BUS-10 | [[Business-Account-Opening]] | mixed | S592 S377 S543 | MND-05 BUS-09 ACC-11 ACC-15 FHM-03 | [[Business-Account-Cases]] |
+| BUS-10 | [[Business-Account-Opening]] | mixed | S592 S377 S378 S543 S596 | MND-05 BUS-09 ACC-11 ACC-15 FHM-03 | [[Business-Account-Cases]] |
 | BUS-11 | [[Business-Account-Opening]] | mixed | S590 S335 | BUS-07 END-02 END-03 END-04 ACC-19 | [[Business-Account-Cases]] |
 | BUS-12 | [[Business-Account-Opening]] | mixed | S527 S335 S258 | BUS-10 DRM-01 DRM-02 DRM-03 DRM-04 FHM-03 | [[Business-Account-Cases]] |
