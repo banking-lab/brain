@@ -335,8 +335,8 @@ The order is a judgement. Money or access that a customer loses without an end c
 | 3 | No rule | The bank confirms a freeze by mistake. Nothing says how the person gets out, and nothing says what a frozen holder is told | Queued, `mistaken-freeze` |
 | 4 | Disagree | An authority stops an international payment for days. One rule then lets two people send it, another never sends after the agreed time | Corrected in SUS-10 and UNF-02 |
 | 5 | Disagree with an approved rule | MSG-02 asks for a quote on every international order. INF-03 said that a payer at BE or FR sees no rate | Corrected in INF-03 |
-| 6 | Disagree | A payee under suspicion is asked to give an instant payment back, which could warn them. Inside one bank the rule already forbids that | Corrected in EXC-06 and WAP-06 |
-| 7 | Disagree with an approved rule | CFG-05 refuses operators the collection of money and the booking of a loss. Four drafts gave both to two operators | Corrected in **After the refund**, EXC-12, UNF-04, UNF-06 and WAP-04 |
+| 6 | Disagree | A payee under suspicion is asked to give an instant payment back, which could warn them. Inside one bank the rule already forbids that | Corrected in EXC-06 and WAP-06. SCT-16 has the same gap for other ordinary requests. Queued, `payment-decisions` |
+| 7 | Disagree with an approved rule | CFG-05 refuses operators the collection of money and the booking of a loss. Several drafts gave one or both to operators | Corrected in **After the refund**, EXC-12, UNF-04, UNF-06, WAP-04 and *Compensation* in [[Customer-Information]] |
 | 8 | Disagree with an approved rule | MSG-02 closes an order without its permission or document. Two drafts let it wait | Corrected in [[Moroccan-Exchange-Controls]] and SUS-02. The sentence in [[Payment-Rules]] stays, because an edit there would undo an approval |
 | 9 | No rule | The agent of a sole holder can go on ordering after the holder has come under guardianship or gone bankrupt | Corrected in MND-03 |
 | 10 | No rule | The holder dies, or the agent who asked loses the power, between the request to close and the closing | Corrected in END-01 |
