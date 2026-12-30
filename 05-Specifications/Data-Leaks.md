@@ -63,14 +63,14 @@ The privacy officer decides within 24 hours after the bank noticed the leak, for
 |---|---|---|---|
 | None likely | Nobody can use the data, or the receiver is bound by secrecy and has confirmed that the data are gone | An encrypted computer is stolen, the key is safe and a complete copy exists. A letter comes back unopened. A tax adviser got the paper of another client of the bank and has destroyed it | Record |
 | Some | Few and ordinary data reached strangers whom the bank knows and who have no link to the person. They have returned or deleted the data, or have confirmed that they will, and nothing speaks against that | A customer opened the letter with one statement of another and returned it. An e-mail showed the addresses of 50 customers to each other | Record, and tell the data authority |
-| High | The data help somebody to take money or to pass as the person, or they went to somebody who may use them against the person, or they cannot be found again, or the harm cannot be undone | Login data, a copy of an identity document, telephone number with birthday and account. Any account data in the hands of a thief or of a person close to the customer, such as a former partner. The address of a person who hides from somebody. A payment that went wrong because data were changed | Record, tell the data authority and tell the person |
+| High | The data help somebody to take money or to pass as the person, or they went to somebody who may use them against the person, or they cannot be found again, or the harm cannot be undone | Login data, a copy of an identity document, telephone number with birthday and account. Any account data in the hands of a thief or of a person close to the customer, such as a former partner. The address of a person who hides from somebody. A signed statement on tax residence with its tax number. A paper that shows a belief, an opinion or an illness, such as the list of members of an association. A payment that went wrong because data were changed | Record, tell the data authority and tell the person |
 
 1. *One person is enough.* A leak about one customer can be a high danger. A large number raises the danger and a small one does not lower it.
 2. *Data add up.* A name or an account number alone is little. With a birthday, a telephone number or a payment they serve for a false call from “the bank”.
 3. *Everybody whose data left counts*, not only those whose account was entered. That is the example of the guidance for a bank (S689, case 7).
 4. *It can change.* If a new fact comes, the bank decides again within 24 hours. A step that was lowered later stays in the record with its reason.
-5. *Who is not a customer* counts in the same way: a payee, an agent, an owner of a company, a former customer.
-6. *Dead people and companies.* The EU law on personal data does not cover them. As a local choice BE, FR and MA tell the heirs whom they know, or the company, if the leak can cost them money.
+5. *Who is not a customer* counts in the same way: a payee, an agent, an owner or director of a company, a board member of an association, a person checked for the money of a group, a former customer.
+6. *Dead people, companies and associations.* The EU law on personal data does not cover them. As a local choice BE, FR and MA tell the heirs whom they know, or the company or association, if the leak can cost them money.
 
 ## Telling the data authority
 
@@ -79,7 +79,7 @@ The privacy officer decides within 24 hours after the bank noticed the leak, for
 3. *Not complete.* The bank sends what it knows, says what is missing and sends the rest later without being asked. If it comes after 72 hours, it gives the true reason.
 4. *No names.* The notice holds no names and no account numbers. The authority can ask for them.
 5. *It turns out to be nothing.* The bank tells the authority so. A notice too many does no harm.
-6. *MA.* The law on personal data asks for security (S254 Art 23) and names no duty to tell the CNDP. A practice guide says the same and recommends the notice (S697). As a local choice MA tells the CNDP in the same cases and times, see question 100 in [[Owner-Choices]].
+6. *MA.* The law on personal data asks for security (S254 Art 23) and names no duty to tell the CNDP. A practice guide says the same and recommends the notice (S697). As a local choice MA tells the CNDP in the same cases and times, see question 110 in [[Owner-Choices]].
 
 ## Telling the person
 
@@ -157,7 +157,7 @@ This is a second and separate notice. It depends on the size of the failure and 
 4. *MA before May 2028.* The directive of Bank Al-Maghrib (S690) applies from 5 May 2028. MA follows it from the start, as a local choice. It asks the bank to set its own criteria and gives a list of what they must cover, without numbers (S690 Art 35). MA uses the lines of point 2 without the one on EU countries. It adds the effect on staff and on firms that it depends on, on the stability of the banks as a whole, on the trail of the data and on national security.
 5. *MA and the cyber authority.* A body that the state has named as vital declares an incident in its systems to the DGSSI as soon as it learns of it (S691 Art 8 and 14). Banking is one of the sectors (S692). The list of the bodies is secret. MA therefore acts as if it were on it. It sends what it knows at once and completes it later (S693).
 6. *Late.* The bank tells the supervisor before the time ends that it will be late, and why (S686 Art 5). At MA this is a local choice.
-7. *Clients.* If a major incident touches the money interests of clients, BE and FR tell them as soon as they know of it, with what the bank has done (S613 Art 19). That holds for companies too, and for a leak that is no danger to a person. MA does the same as a local choice. If the same person also has to be told under DLK-06, one message can serve both if it holds everything.
+7. *Clients.* If a major incident touches the money interests of clients, BE and FR tell them as soon as they know of it, with what the bank has done (S613 Art 19). That holds for companies and associations too, and for a leak that is no danger to a person. MA does the same as a local choice. If the same person also has to be told under DLK-06, one message can serve both if it holds everything.
 8. *Secret papers* stay out of this report as they stay out of the notice to the data authority.
 
 ## Others
