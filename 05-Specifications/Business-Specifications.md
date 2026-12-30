@@ -10,6 +10,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
 | [[Customer-Data]] | DAT | When a bank looks again at the data of a private person, an expired document, a new name, a move, tax residence and questions without an answer, with [[Customer-Data-Cases]] |
+| [[Data-Leaks]] | DLK | What a bank does when data about a person reach a stranger, are changed or are lost: the first hour, the danger, whom it tells by when, and secret data, with [[Data-Leak-Cases]] |
 | [[Personal-Data]] | PDA | What a person can ask about their own data, what the bank does not show, corrections, how long data are kept and when they are erased, with [[Personal-Data-Cases]] |
 | [[Business-Account-Opening]] | BUS | How a company opens an account, who owns it and who signs, refusal, later changes, its end and an unused account, with [[Business-Account-Cases]] |
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
@@ -18,6 +19,9 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |
 | [[Former-Holder-Money]] | FHM | Money that a bank still owes after an account has closed, the search for the person and the end of the debt, with [[Former-Holder-Cases]] |
 | [[Account-Change-Basics]] | ACC | What holds when an account is restricted or closed during a payment, whatever the answer to the open legal question, with [[Account-Change-Cases]] |
+| [[Holder-Change-Basics]] | ACC | What holds after a death, a loss of control, an objection or the end of an account, whatever the answer to the open legal questions, with [[Holder-Change-Cases]] |
+| [[Instant-Result-Basics]] | INS | What the payer's bank does with the result of an instant payment, whatever its use of a limit means, with [[Instant-Result-Cases]] |
+| [[Corridor-Basics]] | MAD COR BKS | What holds for payments with Morocco and for the comparison of books, whatever the answer to the open questions, with [[Corridor-Basic-Cases]] |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with the parts that wait for that answer and [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |
@@ -38,6 +42,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Branch-Orders]] | BRO | Orders that a holder gives at a branch, with [[Branch-Order-Cases]] |
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
 | [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
+| [[Payment-Checks]] | CHK, SUS-01, SUS-03, SUS-08 | Checks for frozen names and crime money on an ordinary payment between BE and FR, with [[Payment-Check-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
 | [[Authority-Questions]] | AUQ | Who may ask a bank for data about a customer, what it gives, by when and what the customer learns, with [[Authority-Question-Cases]] |
 | [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account and payments of a wrong amount, with [[Wrong-Account-Cases]] |

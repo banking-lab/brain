@@ -2,6 +2,7 @@
 import argparse
 from datetime import date
 import re
+import subprocess
 import sys
 
 try:
@@ -25,9 +26,15 @@ def parts(text):
         raise ValueError("the line under the header must separate three columns")
     # A row that slipped out of the table would silently change the share.
     end = next((i for i in range(start, len(lines)) if not lines[i].startswith("|")), len(lines))
-    nearest = next((line for line in lines[end:] if line.strip()), "")
-    if nearest.lstrip().startswith("|"):
-        raise ValueError(f"a row stands outside the table: {nearest.strip()}")
+    if end < len(lines) and lines[end].strip():
+        raise ValueError(f"a blank line must follow the table, not: {lines[end].strip()}")
+    heading = next((i for i in range(end, len(lines)) if re.match(r"#{1,6} ", lines[i])), len(lines))
+    for line in lines[end:heading]:
+        if re.search(r"\b[A-Z]+(-\d{2,}|\d)\b", line) or line.lstrip().startswith("|"):
+            raise ValueError(f"a row stands outside the table, or a rule is named before the next heading: {line.strip()}")
+    before = "\n".join(lines[:start])
+    if before.rfind("<!--") > before.rfind("-->"):
+        raise ValueError("the table stands in a comment")
     for line in lines[start + 1:end]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) != 3:
@@ -69,6 +76,25 @@ def summary(name, rules, state):
             f"Open for review {count['open for review']}, held up {count['held up']}.")
 
 
+def builds_on(rules, listed, audit, state):
+    """Rules outside the list that an approval of the open ones would cover too."""
+    waiting = [r for r in rules if state[r][0] != "approved"]
+    return {r for r in research.closure(waiting, audit.dependencies) if state[r][0] != "approved"} - set(listed)
+
+
+def size(found):
+    return f"{sum(len(f) for _, f, _ in found)} and {sum(len(s) for _, _, s in found)} rules in {len(found)} parts"
+
+
+def on_main(root):
+    """The size of the list on main, because a shorter list raises the share."""
+    try:
+        text = subprocess.run(["git", "-C", str(root), "show", f"origin/main:{NOTE}"], capture_output=True, check=True)
+        return size(parts(text.stdout.decode("utf-8")))
+    except (OSError, UnicodeError, ValueError, subprocess.CalledProcessError):
+        return "unknown here"
+
+
 def main(argv=None, root=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rules", action="store_true", help="print the state of every rule in the list")
@@ -89,7 +115,11 @@ def main(argv=None, root=None):
              for rule in audit.defs}
     full = [r for _, rules, _ in found for r in rules]
     print(summary("First release, rules needed in full", full, state))
-    print(summary("Rules that it only has to recognise", [r for _, _, rules in found for r in rules], state))
+    recognised = [r for _, _, rules in found for r in rules]
+    print(summary("Rules that it only has to recognise", recognised, state))
+    print(f"An approval of what is still open in full also covers {len(builds_on(full, full + recognised, audit, state))}"
+          " rules that are not in the list and not approved.")
+    print(f"The list holds {size(found)}. On main: {on_main(root)}.")
     if args.rules:
         for name, rules, seen in found:
             print(name)

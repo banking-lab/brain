@@ -15,7 +15,7 @@ Result = namedtuple("Result", "gap question rules result careful overturned auth
 KEY = r"LR[0-9]{3,}"
 REASON = "careful result, not legally confirmed"
 MARK = re.compile(r"Not legally confirmed \((" + KEY + r"(?: " + KEY + r")*)\)")
-PICK = re.compile(r"^- Owner picked (" + KEY + r") ([0-9a-f]{64})$", re.M)
+PICK = re.compile(r"^- Owner picked (" + KEY + r") for ([A-Z][A-Z0-9-]*(?: [A-Z][A-Z0-9-]*)*) ([0-9a-f]{64})$", re.M)
 # A written position that rests on read law and leaves the question open.
 UNSETTLED = {"reasoned", "qualified-review", "contract-dependent"}
 
@@ -43,7 +43,17 @@ class Careful:
                 audit.errors.append(f"{key} gives a rule a second careful result for {row.question}")
                 continue
             self.rows[key] = row
-        picks = [key for key, _ in PICK.findall(audit.log)]
+        lines = PICK.findall(audit.log)
+        picks = [key for key, _, _ in lines]
+        # Taking the row and the mark out must not make an unanswered question look answered.
+        for key in sorted(set(picks) - self.rows.keys()):
+            audit.errors.append(f"{key} was picked and has no valid row. Put the row and the mark back, or start the pick line "
+                                "with '- Withdrawn' and name the law or ruling that answers the question")
+        for key, rules, _ in lines:
+            left = sorted(set(rules.split()) - set(self.rows[key].rules.split())) if key in self.rows else []
+            if left:
+                audit.errors.append(f"{key} was picked for {' '.join(left)}, which its row no longer names. Put the rule and its mark "
+                                    "back, or withdraw the pick, name what answers the question for that rule and ask for a new pick")
         for key in sorted({k for k in picks if picks.count(k) > 1}):
             audit.errors.append(f"{key} has more than one pick. Start each older line with '- Withdrawn' and give the reason")
         for rid, marks in self.marks.items():
@@ -69,8 +79,14 @@ class Careful:
         data = [key, row, question, findings, blockers.interpretation.rows[row.gap].get(row.question)]
         return sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
+    def shown(self, key):
+        """The entry with the pick must quote the result, so that the owner saw these words."""
+        words = "“" + " ".join(self.rows[key].result.split()) + "”"
+        return any(words in " ".join(entry.split()) for entry in re.split(r"^(?=## )", self.audit.log, flags=re.M)
+                   if key in {k for k, _, _ in PICK.findall(entry)})
+
     def picked(self, key):
-        return dict(PICK.findall(self.audit.log)).get(key) == self.revision(key)
+        return (key, self.rows[key].rules, self.revision(key)) in PICK.findall(self.audit.log)
 
     def unfinished(self, gap, question):
         """Say why this question may not have a careful result. Only finished research without an answer may."""
@@ -119,13 +135,17 @@ class Careful:
         return list(dict.fromkeys(flags))
 
     def open_questions(self, gap):
-        """List what a rule of this gap needs. A question that is not legal can have no careful result."""
+        """List what a rule of this gap needs. A question that is not legal can have no careful result.
+
+        A conditional answer on behavior or money holds under its stated condition. A conditional policy
+        or scheme question still waits for somebody's choice or proof.
+        """
         b = self.audit.blockers
         needed = []
         for qid, q in sorted(b.investigations.questions[gap].items()):
             if q.kind in {"legal", "regulation"}:
                 needed += [k for k in b.interpretation.expected(gap) if k.startswith(qid + "/")] or [qid]
-            elif q.state in {"investigate", "qualified"}:
+            elif q.state in {"investigate", "qualified"} or q.state != "supported" and q.kind in {"policy", "scheme"}:
                 needed.append(qid)
         return needed
 
@@ -145,8 +165,16 @@ class Careful:
                 continue
             results.append(key)
             missing += [f"{key} {question} {flag}" for flag in self.unfinished(gap, question)]
+            row, b = self.rows[key], self.audit.blockers
+            review = b.interpretation.challenges[gap].get(b.interpretation.revision(gap))
+            challengers = {b.reviews[gap][0]} if gap in b.reviews else set()
+            challengers |= {review.reviewer} if review else set()
+            missing += [f"{key} was prepared by {name}, who challenged this gap" for name in sorted(challengers)
+                        if same_name(row.author, name)]
             if not self.picked(key):
                 missing.append(f"{key} not picked by the owner in its present text")
+            elif not self.shown(key):
+                missing.append(f"{key} was picked in an entry that does not quote its result word for word between “ and ”")
         if not results and not missing:
             missing.append("no careful result")
         return results, missing
@@ -176,7 +204,7 @@ class Careful:
         for key in sorted(set().union(*(self.marks[r] for r in scope)) | set(used)):
             row = self.rows[key]
             print(f"NOT LEGALLY CONFIRMED: {key} for {row.question} ({row.gap}), used by {row.rules}. {row.result}")
-            print("  Pick revision:", self.revision(key), "| picked" if self.picked(key) else "| not picked")
+            print(f"  Pick line: - Owner picked {key} for {row.rules} {self.revision(key)}", "| picked" if self.picked(key) else "| not picked")
             print("  Overturned by:", row.overturned)
         if reasons:
             print("DESIGN BLOCKED\n" + "\n".join(reasons))

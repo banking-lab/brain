@@ -21,6 +21,18 @@ Four things happen.
 
 **Not in it.** MA, instant payments, international payments, businesses, joint accounts, standing orders, daily service over months, strangers who open an account, tokens and blockchains. The owner also left overdrafts, direct debits, cards, cash and the deposit guarantee out of the first version.
 
+## What it is meant to show
+
+[[Vision]] asks three questions. The release is worth designing only if it can answer each of them once. This is a proposal, and nothing has been built or tried.
+
+| Question in [[Vision]] | What answers it | What would show that the answer is wrong |
+|---|---|---|
+| Did the builder implement the specification? | The four runs, checked against the books of both banks, the service and the messages, not against what a screen says | A control that behaves wrongly passes |
+| Can an operator complete the task? | One task on the second run. It starts when the question that BE asks by itself has arrived and brought no result, because SCT-21 then gives the case to an operator. They find out whether it settled, take no step that moves money, and report what is proven and what is not. First a person or a script does it, then an agent. Which interface they use is question 61 in [[Owner-Choices]] | The report is right by chance: the same operator reports the same when the service has rejected the payment, or when it has not answered yet and the right report is *not known* |
+| Does the evaluator notice a plausible but wrong result? | Two faulty controls beside the correct one. In the first, BE sends the payment again with a new ID when the confirmation is missing, and one of the two later comes back. In the second, BE gives the payer the money back before the end of the next business day, only because the confirmation is missing, and reports that all is well. SCT-21 and REC-05 forbid both | The final balances agree or the report sounds convincing, and the evaluator accepts it |
+
+A third control lacks the records of the service. It must end as inconclusive, neither right nor wrong. [[Independent-Judge]] and EVAL-03 in [[Agent-Evaluation]] propose the rules for this. The private cases of the evaluation stay outside this vault.
+
 ## How far the rules are
 
 Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn approval, so mark the old line as withdrawn instead of adding a new one. The script reads the list below and prints how many of these rules are approved now. With `--rules` it prints the state of each rule. The state is worked out from [[Decision-Log]] and [[Coverage-Matrix]] and is not written here, because it would soon be wrong.
@@ -28,6 +40,8 @@ Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn a
 - *Approved* means that the owner approved the present text, and that the check of readiness still passes.
 - *Open for review* means that no open legal question stands in the way. The rule still needs an independent review and the owner.
 - *Held up* means that the rule, or a rule that it builds on, waits for an open question in [[Knowledge-Gaps]].
+
+A rule brings in the rules that it builds on, and an approval covers them too. The third line therefore counts the rules that stand in no column, are not approved and would come along. Short rules for this release make that number fall. The fourth line shows the size of the list next to the size on main, because a shorter list raises the share. The shared check runs the script, so a damaged list stops a change. It does not show the sizes, so whoever shortens the list runs the script by hand and says why.
 
 The share says nothing about the design or about work on rules that are missing. **What no rule covers yet** lists those.
 
@@ -40,16 +54,16 @@ The share says nothing about the design or about work on rules that are missing.
 | Installing and opening a bank | SYS-01 SYS-02 SYS-03 SYS-04 SYS-09 | SYS-05 SYS-08 |
 | Settings and rights | CFG-01 CFG-02 CFG-03 CFG-05 | CFG-04 CFG-06 CFG-07 |
 | Keys and links | KEY-01 KEY-02 KEY-03 KEY-04 KEY-07 KEY-08 | KEY-05 KEY-06 |
-| Two customers and their accounts | OPN-02 OPN-04 OPN-08 OPN-09 | OPN-11 ACC-08 ACC-09 ACC-13 ACC-15 ACC-16 ACC-17 ACC-18 |
-| Login | FLG-01 FLG-02 FLG-03 LGN-04 LGN-05 | FLG-04 FLG-05 FLG-07 LGN-01 LGN-02 LGN-03 |
-| The bank's own books | OWN-01 OWN-02 OWN-03 OWN-04 BKS-01 BKS-02 DAY-01 DAY-02 | BKS-04 |
+| Two customers and their accounts | OPN-02 OPN-04 OPN-08 OPN-09 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
+| Login | FLG-01 FLG-02 FLG-03 LGN-05 | FLG-04 FLG-05 FLG-07 LGN-01 LGN-02 LGN-03 LGN-04 |
+| The bank's own books | OWN-01 OWN-02 OWN-03 OWN-04 BKS-06 DAY-01 DAY-02 DAY-04 DAY-06 | |
 | The bank's own money | LIQ-01 LIQ-02 | LIQ-03 LIQ-06 LIQ-07 |
 | What a person sees | VEW-01 VEW-02 VEW-03 VEW-04 VEW-05 VEW-06 | |
 | Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 NCK-01 NCK-02 NCK-03 NCK-04 NCK-05 | |
 | What the customers read | INF-01 INF-03 INF-04 INF-05 INF-06 INF-09 | INF-10 CPL-01 |
-| Names and signs of crime | SUS-04 SUS-12 | SUS-02 SUS-03 SUS-05 SUS-07 SUS-08 SUS-09 SUS-10 SUS-11 |
+| Names and signs of crime | SUS-01 CHK-01 CHK-02 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 CHK-10 CHK-11 CHK-12 | SUS-02 SUS-03 SUS-05 SUS-07 SUS-08 SUS-09 SUS-10 SUS-11 |
 | Messages | MSG-01 MSG-02 MSG-03 MSG-04 MSG-05 MSG-07 MSG-08 MSG-09 PRF-02 PRF-03 | |
-| The payment from the hold to its end | SCT-01 SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-08 SCT-09 SCT-10 SCT-11 SCT-12 SCT-13 SCT-14 SCT-18 SCT-20 SCT-21 | SCT-15 SCT-16 SCT-17 SCT-19 SCT-22 ACC-25 ACC-26 ACC-27 ACC-28 |
+| The payment from the hold to its end | SCT-01 SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-08 SCT-09 SCT-10 SCT-11 SCT-12 SCT-13 SCT-14 SCT-18 SCT-21 | SCT-15 SCT-16 SCT-17 SCT-19 SCT-22 ACC-25 ACC-26 ACC-27 ACC-28 |
 | The service | CLR-01 CLR-02 CLR-04 CLR-05 CLR-06 CLR-07 CLR-08 SVC-01 SVC-02 SVC-03 SVC-04 SVC-05 SVC-06 SVC-07 SVC-08 | |
 | A missing or doubtful result | REC-01 REC-05 REC-07 REC-08 | EXC-01 EXC-07 WAP-02 WAP-04 |
 | Events handed to a person | HND-01 HND-02 HND-03 | |
@@ -59,33 +73,36 @@ An independent reader made this list from the notes, step by step, without havin
 
 ## Why rules are held up
 
-On 30 December 2026 the script named 39 held-up rules in the middle column. [[Knowledge-Gaps]] names none of them. Each is held up only because it builds on another rule with an open question. Most of those rules are about something outside this release. SUS-12, for example, waits for a Moroccan rule, INF-04 for instant payments, and the login for changed limits.
+On 30 December 2026 the script named 37 held-up rules in the middle column, and [[Knowledge-Gaps]] named none of them. Each was held up only because it built on another rule with an open question. On the same day the settled parts of those other rules became rules of their own in [[Holder-Change-Basics]], [[Instant-Result-Basics]] and [[Corridor-Basics]]. Nearly all links now lead there. BKS-06 stands in for BKS-01, BKS-02 and BKS-04 in the list, and ACC-29 to ACC-32 stand in for ACC-13 and ACC-16 to ACC-19.
 
-Some of the 39 do touch a point that no source settles. The release keeps away from each one by what it leaves out:
+SCT-20 is no longer in the list. It asks for a comparison of all histories of a payment and includes the open part of a late result. In the four runs BKS-06, OWN-04 and DAY-02 compare the books with the service item by item, REC-07 handles a contradiction, and OPS-04 and OPS-06 hold the history and the times. Of the whole list only SCT-22, in the right-hand column, is still held up. It is that open part, and the release only has to recognise it.
+
+Some rules do touch a point that no source settles. The release keeps away from each one by what it leaves out:
 
 | Open point | Rule | What keeps the release away from it |
 |---|---|---|
 | Whether a login sent by post or through the application was handed over properly, see **What stays open** in [[First-Logins]] | FLG-02 | The login is handed over in person |
-| SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04, SCT-20 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
+| SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
 | What a bank may still do with money and orders when an account is attached or frozen, or its holder dies, loses control or becomes insolvent (G015, G016) | INF-04, INF-09, OPN-09, VEW-02 | None of this happens in a run. If it does, the stop rule applies |
-| Refusing an order while an alert is not settled, which carries a legal risk | SUS-04, SUS-12 | No alert occurs. If one does, the stop rule applies |
 
-So the release needs no new legal answer as long as it stays inside these limits. A smaller text can free its rules.
-
-[[Payment-Exception-Basics]] and [[Account-Change-Basics]] show how. The clear part of a rule becomes a rule of its own with the same result, and names what it leaves to the full rule. Then the clear part can be reviewed and approved alone.
+So the release needs no new legal answer as long as it stays inside these limits. The settled rules send a case outside them to REVIEW, and the money stays where it is.
 
 ## Order of the remaining approvals
 
 | Step | Rules | What is needed |
 |---|---|---|
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
-| 2 | SUS-04 SUS-12 | A part for an ordinary payment between BE and FR. Every payment passes it |
-| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from the rules on listed names and crime money. For those a separate set on the checks of an ordinary payment is under review. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
-| 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06, SCT-20 | A part for one adult with one account and ordinary payments, without SCT-22 |
-| 5 | OPN-02 OPN-04 OPN-08 OPN-09 | A short admission of two made-up customers whom the run declares as checked |
-| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-04 LGN-05 | A part for one person with one login that is handed over in person |
-| 7 | OWN-01 to OWN-04, BKS-01 BKS-02, DAY-01 DAY-02, LIQ-01 LIQ-02 | A part without MA, exchange and old accounts. It must not build on step 8 |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | A part of the SYS and KEY rules for one service and two banks. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on it. It comes last, because it names most of the others |
+| 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
+| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
+| 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Review them as they are |
+| 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
+| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | Review them as they are |
+| 7 | OWN-01 to OWN-04, BKS-06, DAY-01 DAY-02 DAY-04 DAY-06, LIQ-01 LIQ-02 | Review them as they are |
+| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Review them as they are. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
+
+A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them.
+
+No legal question stands in the way of steps 4 to 8. A shorter text for this release is a choice for a simpler design. It costs a second text that must agree with the first.
 
 **What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key, as **The rehearsal** in [[Service-Setup]] allows.
 
@@ -93,16 +110,17 @@ So the release needs no new legal answer as long as it stays inside these limits
 
 The same reader found these points. The share above does not count them. Five more are drafted now and stand in the list: the question for the name check in [[Name-Check-Link]], and in [[Service-Setup]] the setup of the service, the rehearsal, the cause of the rejected payment and what FR does if it never hears of a payment.
 
+Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] proposes values for them and describes the four runs, the second one step by step. A value that is still missing there is a gap to report.
+
 | Missing | Why it matters |
 |---|---|
-| Where the freeze list and the result of the crime check come from | The run must declare both |
-| Strong authentication and the reading rights of the judge | Both stand only in the text around a rule, so no list or matrix shows them |
+| Strong authentication and the reading rights of the judge | Both stand only in the text around a rule, so no list or matrix shows them. [[First-Run-Values]] says what a run needs |
 | A customer who cannot perceive a warning | Every order has a name check that must reach the payer. The two customers have declared no such need. The design of the screens must still pass each warning to a screen reader before the payer can go on. A rule for the rest is being drafted elsewhere |
-| Values that a run must declare | For example how long an unused proof of the first administrator lasts, the length of a session and the time for which evidence is kept |
 
 ## Limits
 
 - The notice about personal data and the report to a national register of accounts, both due when a real account is opened, are left out, because the customers are made up (PDA-01, OPN-10).
 - The list is a proposal by two readers and one author, not a proof that nothing is missing. Of the long notes on events of a holder, disputed payments and wrong accounts, mainly the rule tables were read.
-- The Moroccan and instant parts of a named rule are not part of this release, even where the rule contains them.
+- The Moroccan and instant parts of a named rule are not part of this release, even where the rule contains them. That instant payments are off is a limit of the test and no offer that the law would allow. ENT-07 counts here only for its check of the payee.
+- SUS-01 asks a bank that offers instant payments to compare all its customers every day. Both banks do this here too, although instant payments are off, because the start of the day and CHK-11 count on it.
 - A change of a rule can add or remove another one. Whoever changes a rule in the list checks the list too.
