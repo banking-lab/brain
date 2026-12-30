@@ -23,6 +23,7 @@ S335, S371, S442 and S521 were already in the registry and were read further. S7
 | Does BE owe the help for a move to Morocco? | Yes, by the words of S701. The directive behind it speaks only of member states |
 | Can the person end the account sooner than after six days? | Yes, with END-01 alone |
 | Does the French summary exist without a request to close? | The text starts from such a request. The bank gives it anyway |
+| Can the person ask for the transfer on a day and keep the account? | Yes. S701 lists the steps one by one. S335 starts from a request to close, so at FR this is a choice |
 | Does an account end if the person names no new account? | Yes, on the named day. The money stays owed |
 | Which obligations prevent a closing? | Payments without a result, a debt on the account and legal restrictions. An unsent order does not |
 | May one holder of a joint account get the list alone? | Yes, if this holder may see the account |
@@ -33,4 +34,4 @@ No gap was opened in [[Knowledge-Gaps]], because no payment rule waits for these
 
 Before the draft was shown, a reader without the proposal listed 14 situations from the texts and the notes of this vault. They cover a wish to close today, a payment without a result, a move from Belgium to Morocco and the other way round, a wish to keep the account, a missing or wrong new account, limits and the check of the name, a joint account, an empty list, the start of the 13 months, a wage after the end, events during the six days, the Moroccan directive and a person who trades. The draft takes up all of them.
 
-A second reader then compared the draft at commit `3c290ab` with the texts and the other notes. Five serious faults are corrected. The draft kept an account open against the wish of its holder, gave two results for a name that does not fit, delayed the effect of a request on a joint account, forgot that a closing at MA waits for no payment, and gave a wrong source for the free service.
+A second reader then compared the draft at commit `3c290ab` with the texts and the other notes. Five serious faults are corrected. The draft kept an account open against the wish of its holder, gave two results for a name that does not fit, delayed the effect of a request on a joint account, forgot that a closing at MA waits for no payment, and gave a wrong source for the free service. A second look at `af30708` found that a transfer on a named day without the end had been lost, and that a low limit had no result. Both are now covered.
