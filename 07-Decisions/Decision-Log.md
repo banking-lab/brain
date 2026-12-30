@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the clearing rules
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined CLR-01 to CLR-08 in [[Clearing-Settlement]] and CFG-02 in [[Bank-Configuration]]. Two of them followed payments through the rewritten text without having seen an earlier version. One compared the external claims with the sources. The last readings found nothing that must be fixed first. [[Clearing-Rules-Review]] owns the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
+
+The line covers CLR-08 and its prerequisites at that revision only, which include CLR-01 to CLR-07 and CFG-02. The owner has not approved these nine rules. No builder release follows.
+
 ## 2026-12-30 — Held money, payments without a result and businesses
 
 The owner answered three questions that the drafts had left open, by choosing one option on each.
