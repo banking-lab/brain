@@ -17,6 +17,8 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 | A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | [[Held-Money-Options]] |
 | B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
 | C | May businesses hold accounts? | Yes. Rules for an ordinary company and for a sole trader are drafted and not approved | [[Business-Account-Opening]], [[Sole-Trader-Accounts]], [[Account-Mandates]] |
+| 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | Yes, in the first version. Later versions are open | [[First-Release]] |
+| D | How does the lab treat cases where no law or ruling gives a clear answer? | With a careful lab result that the owner picks from suggestions, marked as not legally confirmed. The method for it is not ready | [[Decision-Log]] |
 
 Question A has three smaller parts that are still open:
 
@@ -29,7 +31,6 @@ Question A has three smaller parts that are still open:
 | No. | Question | Suggestion | If the answer is different | Where |
 |---|---|---|---|---|
 | 1 | May children hold accounts? | None yet. A request for a child is out of scope until this is answered | After a yes, rules on parents and consent must be written | [[Account-Opening]] |
-| 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | None yet. The drafts leave them out | Each of them needs new rules | [Handoff](../START.md) |
 | 3 | Do payments with a separate cover payment and instant payments with one bank outside the SEPA area come in a second phase? | None yet | They are added or dropped | [[Payment-Mesh]] |
 | 113 | May a customer look at the account through the app of another provider? | Not in the first version. The law at BE and FR gives this right for an online account, so the lab then says openly that it leaves it out | Rules are needed for the consent, the access and its end. MA has to be researched | [[Product-Coverage]] |
 | 59 | Can a payer keep a list of payees, or copy an earlier payment? | Neither in the first version. The payer enters name and number again | Yes. The list or the copy only fills in the data, and the bank shows the payee before the payer agrees. The check of the name and the authorization stay due for each payment | [[First-Payment]] |
@@ -161,6 +162,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Open losses | Facts in five business days, decision in ten more, a question to another bank closed after 15, monthly review, management after a year, see [[Payment-Exceptions]] |
 | International payments | Cut-off at 16:00, return in three business days, decision at MA on day 3 and at the latest on day 10, last decision maker after 15, 14 days for the payer to answer. The question repeated every five days follows a guideline. See [[Unfinished-Payments]] |
 | Wrong account or amount | Refund by the next business day, escalation of an international payment after 15, information in five, see [[Wrong-Account-Payments]] |
+| Checks on an ordinary payment | Decision 30 minutes before the last window, sending one minute before it if the authority is silent, next business day for the link to a listed person and for a sign on credited money, a question to the authority every five business days and a review every ten, see [[Payment-Checks]] |
 | Stopped payments | 1,000 ms for the check of an instant order, end of the business day inside one bank, one, five and ten business days for a freeze on the wrong person, Saturday as no working day at FR and MA, see [[Stopped-Payments]] |
 | Logins | One hour of block after five wrong attempts, two business days for the check of a block, seven days for changed contact data. The five attempts are the most that the law allows at BE and FR. See [[Lost-Logins]] |
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |

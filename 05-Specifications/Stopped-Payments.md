@@ -21,16 +21,15 @@ Each ground stops a payment or money separately. When one ends, the stop stays u
 
 ## Rules
 
+SUS-01, SUS-03 and SUS-08 only state the law. They stand in [[Payment-Checks]] and hold for everything here.
+
 | Rule | Condition | Decision |
 |---|---|---|
-| SUS-01 | A bank in BE or FR offers instant transfers | It checks its own customers against the asset freeze measures of the EU immediately after a new or changed measure takes effect, and at least once every calendar day. The check includes settling the alerts, also on a closed day. While executing an instant transfer inside the Union it does not check payer or payee against those lists again. |
 | SUS-02 | The check of a customer has raised an alert that is not settled | Stop the payments of this customer as the table **While a name is checked** says. Settle the alert on the same calendar day. A confirmed match is an asset freeze under ACC-08. A disproved one ends this ground at once. |
-| SUS-03 | The bank knows, suspects or has reasonable grounds to suspect that the money of a payment comes from a crime that the law names, or finances terrorism | It reports to the financial intelligence unit of its country before it executes the payment and names the time limit. At MA doubt about the identity of the person who ordered or receives the payment is enough for a report. An attempt and a refused order are reported too. If the payment cannot be delayed by its nature, or, at BE and FR, if a delay would hinder the investigation, it may execute first and must report at once afterwards. A suspicion found after execution is reported at once too. |
 | SUS-04 | An alert or a suspicion concerns a payment that has not been sent | Follow **Before sending**. The stop covers this one order. |
 | SUS-05 | An alert or a suspicion concerns money that arrives for a customer | Follow **Money that arrives**. |
 | SUS-06 | A bank in BE or FR fears that a payer is being deceived, and the order meets every condition of the contract | This fear alone does not allow the bank to refuse the order. It may block a payment instrument only if the contract allows it, for an objective reason about the security of this instrument or a suspicion that it is used without authority or by fraud. The bank then tells the payer before the block or at once after it, unless security or law forbids that, and ends the block when the reason has gone. A third ground of the law, a payer who may not repay a credit line, does not occur in the lab. |
 | SUS-07 | A bank fears that a payer is being deceived, or doubts who gave the order | Follow **Warning the payer**. |
-| SUS-08 | The bank refuses an order, or has reported or may report a suspicion | At BE and FR it gives notice of a refusal at the earliest opportunity and within the execution time, with the reason and the way to correct a mistake if possible, unless other law forbids it. It never tells the customer or others outside the exceptions in the law what the law of its country keeps secret. The table **What stays secret** names it. |
 | SUS-09 | SUS-08 or the table **What stays secret** keeps the true reason back | Follow **What people are told**. |
 | SUS-10 | The unit opposes a payment, or a stop under this note has lasted to its next review | Follow **How a stop ends**. |
 | SUS-11 | A freeze has been recorded, and somebody says or the bank sees that the holder is not the person on the list | Follow **A freeze on the wrong person**. The money stays frozen until that part ends the freeze. *Holder* here also means a former holder, an heir, an agent, a director, a representative or an owner of the holder whose own name was matched. |
@@ -39,6 +38,8 @@ Each ground stops a payment or money separately. When one ends, the stop stays u
 **How a stop is recorded.** A stop under SUS-02, SUS-05 or SUS-10 is the kind “Bank's own debit block” in ACC-08 with its legal ground, limited to the orders or the amount that this note names. ACC-02 therefore leaves the amount out of the money available for new orders. A new order that needs it is refused under ACC-03 with the text in **What people are told**. No new hold is made for it. It is not an attachment or a freeze, and nobody but the customer gains a claim to the money.
 
 ## While a name is checked
+
+For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
 
 | Payment of the customer | Until the alert is settled |
 |---|---|
@@ -63,6 +64,8 @@ If the match is disproved and no other ground is open, credited money is free at
 
 ## A listed name on the other side
 
+For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
+
 [[Freeze-Lists]] says which lists each bank uses and from when a new name counts. SUS-02 is about a bank's own customer. This part is about the payee of an order or the payer of money that arrives, if another bank holds that person's account.
 
 1. *Which payments.* Every bank compares both names of an ordinary payment to or from another country and of every international payment, before it sends, credits or passes on the money. For an instant transfer inside the Union neither name is compared with the EU lists meanwhile, as SUS-01 says. FR still compares a cross-border one with the French list within `INSTANT_CHECK_MS`. If the names resemble each other, or the comparison is not finished then, FR refuses the order or answers that the payment cannot be executed.
@@ -78,6 +81,8 @@ If the match is disproved and no other ground is open, credited money is free at
 That BE and MA compare both names in this way, and points 2 to 9, are local choices built on S340 and S584. Both ask the bank to suspend the payment during the check, and to freeze and report after a confirmed match. S584 speaks of freezing “the corresponding funds” and does not say whether that includes the account of a payer who is not listed. Point 5 reads that it does not.
 
 ## Before sending
+
+For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
 
 1. *Check.* The bank checks every order for signs of crime money before it sends it. How much it checks depends on the risk. For an instant order the check ends at most `INSTANT_CHECK_MS` after receipt. The proposed value is 1,000 ms. A check that has not finished then counts as not cleared.
 2. *Cleared.* The order goes on. If the check used up time, the original receipt time still counts.
@@ -95,6 +100,8 @@ At FR these steps also apply to a payment that FR only passes on between BE and 
 **A payment that FR passes on.** FR holds no money of the customer, so a check or an opposition at FR stops only FR's own booking. It does not reach the hold at BE or MA, because the notice of the unit goes to FR. While the stop lasts, FR books nothing and the sending bank learns only that the payment has not been executed yet. If the stop ends before the limit in step 1 of **No proof of the booking** in [[Unfinished-Payments]], FR books or refuses. After a confirmed match FR refuses at once. At the limit it refuses in any case, because it can no longer book in time. The sending bank then lifts its hold once under REC-04, or under UNF-03 if no answer has come. If the opposition or a freeze names the sending bank's deposit at FR, FR blocks that amount there. That is an asset of the sending bank, and the customer's hold still ends as above. The sending bank keeps its own duties. If FR may tell it nothing, it decides on what it knows itself. That a refusal at the limit fits an opposition is a reading of this lab, because the opposition only forbids the execution.
 
 ## Money that arrives
+
+For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
 
 1. *Instant, before the positive answer.* If a suspicion is recorded, or the check cannot be finished in time, answer that the payment cannot be executed, within the time in INS-04. The money never arrives and nothing is credited. A suspicion is then reported.
 2. *Instant, after the positive answer.* The payment is completed under INS-12 and INS-13. An alert alone leaves the money usable while the bank checks. Point 4 applies from the moment a suspicion is recorded.
@@ -120,11 +127,13 @@ A contract can promise the bank wider rights. This note does not rely on such a 
 
 ## What people are told
 
+For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
+
 **What stays secret**
 
 | Ground | What the bank may not or does not say | Why |
 |---|---|---|
-| Suspicion, report or opposition | At BE, that a report was, is being or will be made, or that an analysis is under way or possible. At FR, the report, what happened to it and the opposition. At MA, the report and the decisions about it | Law of each country |
+| Suspicion, report or opposition | At BE and FR, what the table **What stays secret** in [[Payment-Checks]] says. At MA, the report and the decisions about it | Law of each country |
 | Question of the unit or in a criminal inquiry | That it was asked, answered or refused | [[Authority-Questions]] gives the law and the text |
 | Alert about crime money that is not settled | That the bank is checking for crime money | Law at BE. Local choice at FR and MA, because the refusal could reveal a later report |
 | Possible listed name | That the name is being compared | Local choice. No law on this was read |
@@ -144,6 +153,8 @@ The strictest rule of the three countries applies at every bank as a local choic
 A freeze has its own notice rules in **Timing** in [[Account-Lifecycle]] and in **A freeze on the wrong person** below. The bank charges nothing for a refusal under this note.
 
 ## How a stop ends
+
+For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
 
 Count working days of the country of the unit. The day after the event that starts the period is day 1. The stop ends when the last day has ended. At BE Saturdays, Sundays and legal holidays do not count. At FR and MA no text read says whether Saturday counts. As a local choice it does not count there, so the bank waits longer. If Saturday does count, the bank waits too long, which is a legal risk. Record both possible end dates.
 

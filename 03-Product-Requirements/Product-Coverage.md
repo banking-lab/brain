@@ -26,7 +26,7 @@ Each row names evidence to inspect and a remaining question. A draft covers only
 | Daily service | Individual and business onboarding, mandates, closure and dormant funds | [[Account-Opening]], [[Business-Account-Opening]], [[Ending-Accounts]], [[Dormant-Accounts]] | Check a company representative whose mandate has changed. Test a holder without a working login. |
 | Daily service | Beneficiaries, limits and local transfers | [[Payment-Mesh]], [[Payment-Rules]], [[Payment-Exception-Basics]] | Is a saved payee supported? Determine who can change it and what happens to a pending order. |
 | Daily service | Statements, notices, complaints and recovery | [[Customer-Information]], [[Customer-Complaints]], [[Lost-Logins]] | Trace delivery failure and access after credentials change. |
-| Daily service | Fraud, restrictions, screening and disputes | [[Stopped-Payments]], [[Payment-Exceptions]], [[Wrong-Account-Payments]] | Identify missing compliance controls. Pull any prerequisite for the prototype into its review before release. |
+| Daily service | Fraud, restrictions, screening and disputes | [[Payment-Checks]], [[Stopped-Payments]], [[Payment-Exceptions]], [[Wrong-Account-Payments]] | Identify missing compliance controls. Pull any prerequisite for the prototype into its review before release. |
 | Extended | Instant transfers, recalls, reconciliation and returns | [[Instant-Transfers]], [[Payment-Exception-Basics]], [[Payment-Recovery]], [[Book-Cases]] | Separate delayed success from failure and test double recovery. |
 | Extended | SWIFT messaging, correspondent accounts, FX and exchange controls | [[Message-Contracts]], [[Correspondent-Operations]], [[Foreign-Exchange]], [[Moroccan-Exchange-Controls]] | Trace each direction through FR with lost advice, mismatched references and insufficient funding. |
 | Operations | Releases, configuration validation, migration, extensions and recovery | [[Bank-Configuration]] covers configuration versions and [[Message-Contracts]] covers message versions and unknown messages. [[Bank-Installation]] drafts upgrades, going back, restored copies and vendor access. [[Bank-Adapter-Contract]] covers only the optional ledger adapter | Which version pairs are supported? A bank cannot yet ask for a list of its items in an interval, so many restored copies stay inconclusive. |
@@ -60,7 +60,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 | Not decided | Close a bank by plan | Missing | [[Bank-Installation]] names the gap | Question 75 in [[Owner-Choices]] asks whether a bank can leave the lab |
 | Not decided | Leave a payment service while the bank stays | Partly | When a service is switched off for good, CFG-04 in [[Bank-Configuration]] cancels an order that was not sent. For a stop in an emergency PRD-06 in [[Withdrawn-Products]] decides. In [[Clearing-Settlement]] an item that the service has accepted goes on. **Accepting money going back** there covers returns while the link exists | These rules were written for switching off and not for leaving for good. What happens to the position at the service, and to a return once the link itself has ended, has no rule. Question 75 in [[Owner-Choices]] |
 | Not decided | End the account of BE or MA at FR while the bank stays | Partly | MA ends its relationship with a correspondent that cannot comply, in [[Moroccan-Exchange-Controls]] | Nothing says what then happens to open payments, a later return and the balance, or what follows if FR ends the account. Because of that rule at MA the case can arise even if the owner leaves it out of the first version. Question 75 names it, and task `account-at-fr-ends` stays open whatever the answer is |
-| Not decided | A bank stops for good without notice | Partly | FBK-01 to FBK-09 in [[Failed-Banks]] for the other banks and the clearing services | Whether an authority is simulated is question 96. The money of the failed bank at a service and its own customers have no rule. A bank that a service or an authority stops for a time, and that comes back, is task `bank-stopped-for-a-time`. Protected deposits belong to question 2 |
+| Not decided | A bank stops for good without notice | Partly | FBK-01 to FBK-09 in [[Failed-Banks]] for the other banks and the clearing services | Whether an authority is simulated is question 96. The money of the failed bank at a service and its own customers have no rule. A bank that a service or an authority stops for a time, and that comes back, is task `bank-stopped-for-a-time`. Protected deposits are outside the first version |
 
 **Found by the walk from outside.** [[Outside-Events-Walk]] followed what others start or change on 30 December 2026. Evals had not listed these two journeys.
 
@@ -72,7 +72,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 **Excluded in a rule note.** Found by a search for exclusions on 30 December 2026. Other notes may hold more.
 
 - Payment initiation services in [[Payment-Exception-Basics]] and [[Payment-Rules]].
-- Cards in [[Payment-Exception-Basics]] and [[Lost-Logins]], cash in [[Branch-Orders]]. Question 2 in [[Owner-Choices]] asks about both, and about overdrafts, direct debits and the deposit guarantee.
+- Cards in [[Payment-Exception-Basics]] and [[Lost-Logins]], cash in [[Branch-Orders]]. The owner left both out of the first version, and also overdrafts, direct debits and the deposit guarantee, see [[Decision-Log]].
 - Crimes against the bank's own systems in [[Lost-Logins]].
 - Orders by post, telephone, fax or e-mail in [[Branch-Orders]].
 - Advertising, credit and insurance, and the meetings and reports of the complaints unit, in [[Customer-Complaints]].
@@ -87,7 +87,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 
 The walk from outside also met events that are proposed as too remote for this lab: a lawsuit against the bank, the end of the vendor, the theft of all records at the identity provider, the press, a merger of two banks, a change of currency and claims for interest between banks.
 
-Most of these exclusions are choices of a draft. The words of EXC-07 on cards and payment initiation were approved with that rule. The owner has not answered question 2.
+Most of these exclusions are choices of a draft. The words of EXC-07 on cards and payment initiation were approved with that rule. The owner answered question 2 for the first version only.
 
 **Named only in part.** The same comparison named nine more topics. One of them, settlement money, has its own line above. On 30 December 2026 each was compared with the rule notes by a search for its words and by reading the nearest sections. Case notes were not searched.
 
