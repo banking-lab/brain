@@ -446,3 +446,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | STF-06 | [[Bank-People]] | mixed | S731 S442 S730 S520 | STF-01 STF-02 OPS-05 DAY-04 | [[Bank-People-Cases]] |
 | STF-07 | [[Bank-People]] | mixed | S731 S732 S377 S335 S442 S520 | STF-04 AUQ-02 | [[Bank-People-Cases]] |
 | STF-08 | [[Bank-People]] | mixed | S731 S335 S442 S253 S520 | STF-04 AUQ-01 AUQ-02 AUQ-05 SYS-02 | [[Bank-People-Cases]] |
+| ACS-01 | [[Accessible-Service]] | mixed | S585 S740 S442 S660 | INF-09 LGN-07 PDA-06 | [[Accessible-Service-Cases]] |
+| ACS-02 | [[Accessible-Service]] | mixed | S585 S442 S580 | ACS-01 BRO-01 BRO-03 OPN-11 | [[Accessible-Service-Cases]] |
+| ACS-03 | [[Accessible-Service]] | mixed | S585 S740 S484 | ACS-01 VOP-03 INF-10 BRO-04 | [[Accessible-Service-Cases]] |
+| ACS-04 | [[Accessible-Service]] | mixed | S585 | ACS-01 FX-03 INF-09 INF-10 PER-03 | [[Accessible-Service-Cases]] |
+| ACS-05 | [[Accessible-Service]] | mixed | S585 | LGN-01 LGN-06 FLG-02 MND-01 EXC-07 BRO-06 | [[Accessible-Service-Cases]] |
+| ACS-06 | [[Accessible-Service]] | mixed | S442 | ACS-01 OPN-02 OPN-04 BRO-02 | [[Accessible-Service-Cases]] |
+| ACS-07 | [[Accessible-Service]] | mixed | S585 | INF-09 INF-10 | [[Accessible-Service-Cases]] |
+| ACS-08 | [[Accessible-Service]] | mixed | S740 S484 S442 | ACS-02 CPL-01 BRO-06 | [[Accessible-Service-Cases]] |

@@ -129,6 +129,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Looks into a file, sign-ins and technical data | 18 months, as a proposal, because a payment can be denied for 13 months. Data that prove a payment stay with the payment | The same | The same |
 | Recorded calls and messages that belong to nothing above | Six months, as a proposal | The same | The same |
 | A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
+| The way in which the person wants texts and talks, without a reason | Until the person ends it. What proves how a text was given stays with that text, see [[Accessible-Service]] | The same | The same |
 | An objection to advertising | As long as the bank holds anything about the person | The same | The same |
 
 - If one piece of data belongs to two lines, the later day counts, and only for the purpose of that line.

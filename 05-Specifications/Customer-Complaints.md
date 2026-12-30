@@ -106,7 +106,7 @@ A complaint to the bank does not lengthen the period for reporting a payment. Th
 
 ## What the bank publishes
 
-In the contract, on its website without a login, in the application and in the branch: how to complain, the periods of **Receipt** and **Time**, and the bodies of **Where to go next** with address and website. The telephone number and e-mail address of the complaints team are there too. Its name does not contain a word such as “ombudsman” or “mediation”. At MA the bank also names Bank Al-Maghrib.
+In the contract, on its website without a login, in the application and in the branch: how to complain, the periods of **Receipt** and **Time**, and the bodies of **Where to go next** with address and website. The telephone number and e-mail address of the complaints team are there too, and how people who do not hear or cannot write reach it, see [[Accessible-Service]]. Its name does not contain a word such as “ombudsman” or “mediation”. At MA the bank also names Bank Al-Maghrib.
 
 ## Learning from complaints
 

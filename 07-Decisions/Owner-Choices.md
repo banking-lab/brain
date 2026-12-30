@@ -136,6 +136,8 @@ Question A has three smaller parts that are still open:
 | 89 | How long may a bank take if neither the request nor the law names a time? | Ten business days, and five for a criminal inquiry at FR | Another number. The law at FR asks for an answer as soon as possible in a criminal inquiry | [[Authority-Questions]] |
 | 120 | May a small bank of the lab join roles, for example an operator who also works in compliance? | No. Every bank fills the roles with 17 people, so the steps that need several people still find them if one is away | Yes, for named roles and never internal audit. Each such bank then needs a rule for a step that finds no second person, and a lawyer has to say what BE and FR allow | [[Bank-People]] |
 | 121 | May staff hold an account at the bank for which they work? | Yes, as ordinary customers. As staff they never see or touch it | No. A bank then checks on joining and asks new staff to move their account elsewhere, which nobody can force on a joint holder | [[Bank-People]] |
+| 125 | A rate lasts 60 seconds. May the bank keep it longer for a person who needs a text read out or interpreted? | Yes, up to ten minutes for this person at a branch. The bank bears a change of the rate in that time | No. The person then has to use an agent for every payment with a rate | [[Accessible-Service]] |
+| 126 | A helper typed a customer's code because the bank had given a device that the customer could not use. The helper sent money that the customer did not want. Who bears the loss? | The bank, because it knew of the need. It can claim the money from the helper | The customer may bear it if sharing the code was grossly careless. A court could still decide against the bank | [[Accessible-Service]] |
 
 ## Values
 
@@ -165,6 +167,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Information and branch | Statement by the fifth business day, five business days until a letter counts as delivered, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
 | Keys | Twelve months for a key, seven days in which the old and the new one both count, alerts 30 and seven days before the end, 30 minutes to call back after a report and ten minutes for the answer to a link check, see [[Bank-Keys]] |
 | People of a bank | A look through all rights every six months, ten business days of absence before a right is suspended, one year in which a former tie still counts, and 12 months before an auditor checks a former own area. The 12 months are a Moroccan rule and copied for BE and FR, see [[Bank-People]] |
+| Accessible service | Three offers and 30 days until a text counts as delivered, one minute of warning before a session ends, five business days for an interpreter, two business days for a visit after a helper learned the code, see [[Accessible-Service]] |
 | Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so. After a death the heirs get the full period again, see [[Counting-Periods]] |
 
 ## Not in this list
