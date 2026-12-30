@@ -46,7 +46,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ENT-04 | [[Payment-Rules]] | policy | S051 S042 S077 S082 S083 | CFG-04 ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 | [[Delayed-Confirmation]] |
 | ENT-05 | [[Payment-Rules]] | policy | S051 S069 | ENT-03 ACC-02 ACC-03 | [[Delayed-Confirmation]] |
 | ENT-06 | [[Payment-Entry]] | policy | - | CFG-05 ACC-01 MSG-02 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
-| ENT-07 | [[Payment-Entry]] | external | S051 S042 S043 S160 | - | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| ENT-07 | [[Payment-Entry]] | external | S051 S042 S043 S069 S160 | - | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | INS-12 | [[Instant-Transfers]] | external | S039 S050 S051 | - | [[Delayed-Confirmation]] |
 | INS-13 | [[Instant-Transfers]] | policy | S053 S050 | INS-02 INS-04 INS-12 CLR-03 CLR-04 CLR-05 CLR-06 | [[Delayed-Confirmation]] |
 | INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 ACC-12 | [[Delayed-Confirmation]] |
@@ -126,10 +126,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | R4 | [[Payment-Rules]] | policy | S066 S030 S027 | CFG-02 CFG-03 MAD-01 MAD-02 MAD-03 MAD-04 MAD-05 MAD-06 | [[Corridor-Cases]] |
 | R5 | [[Payment-Rules]] | policy | S066 | CFG-02 MAD-01 MAD-05 | [[Corridor-Cases]] |
 | R6 | [[Payment-Entry]] | policy | - | CFG-02 ENT-09 | [[Payment-Entry-Cases]] [[Business-Specifications]] |
-| VOP-01 | [[Payment-Entry]] | policy | S051 S042 S043 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
-| VOP-02 | [[Payment-Entry]] | policy | S051 S042 S043 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
-| VOP-03 | [[Payment-Entry]] | policy | S051 S042 S043 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
-| VOP-04 | [[Payment-Entry]] | policy | S051 S042 S043 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| VOP-01 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| VOP-02 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| VOP-03 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| VOP-04 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | DEP-01 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
 | DEP-02 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
 | DEP-03 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
@@ -145,7 +145,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DEP-13 | [[Tokenised-Deposits]] | policy | S581 S582 S077 | DEP-06 DEP-07 DEP-08 EXC-07 EXC-08 EXC-09 EXC-10 EXC-12 EXC-13 WAP-04 WAP-08 | [[Ledger-Cases]] |
 | DEP-14 | [[Tokenised-Deposits]] | policy | - | DEP-01 | [[Ledger-Cases]] |
 | ENT-08 | [[Payment-Entry]] | external | S067 | - | [[Payment-Entry-Cases]] [[Ordinary-Cases]] |
-| ENT-09 | [[Payment-Entry]] | policy | S067 S068 | CFG-05 MSG-02 ACC-01 CFG-01 CFG-02 CFG-03 ENT-02 ENT-08 ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 OPS-09 | [[Payment-Entry-Cases]] [[Ordinary-Cases]] |
+| ENT-09 | [[Payment-Entry]] | policy | S067 S068 S078 | CFG-05 MSG-02 ACC-01 CFG-01 CFG-02 CFG-03 ENT-02 ENT-08 ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 OPS-09 | [[Payment-Entry-Cases]] [[Ordinary-Cases]] |
 | ENT-10 | [[Payment-Rules]] | policy | S160 S097 S174 | R1 ENT-07 CFG-01 CFG-04 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 SCT-09 SCT-13 | [[Ordinary-Cases]] |
 | CLR-07 | [[Clearing-Settlement]] | policy | S045 S161 | CLR-01 | [[Clearing-Cases]] [[Ordinary-Cases]] |
 | CLR-08 | [[Clearing-Settlement]] | policy | S160 | CLR-01 CLR-02 CLR-03 CLR-04 CLR-05 CLR-06 CLR-07 CFG-02 MSG-07 MSG-09 OPS-09 | [[Clearing-Cases]] [[Ordinary-Cases]] |

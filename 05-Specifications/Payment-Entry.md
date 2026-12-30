@@ -2,11 +2,11 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-These rules say what happens from the moment a customer of BE or FR starts to fill in a single euro payment until the bank has checked the order. They cover the route, the amount, the check of the payee's name and the right to use the account. [[Payment-Entry-Cases]] has public cases and [[Payment-Entry-Evidence]] the sources. Nothing here has been executed.
+These rules say what happens from the moment a customer of BE or FR starts to fill in a single euro payment until the bank has checked the order. They cover the route, the amount, the check of the payee's name and the right to use the account. [[Payment-Entry-Cases]] has public cases. [[Payment-Entry-Evidence]] and [[Payment-Amount-Evidence]] have the sources. Nothing here has been executed.
 
-The set ends just before the money is set aside. The limits that a customer sets, the funds, the hold and the last check before sending are drafts in [[Payment-Rules]], [[Customer-Accounts]] and [[Bank-Configuration]]. Payments of MA customers and payments inside one bank use [[Payment-Rules]] for their route and their own checks. There are no fees, scheduled orders or bulk files.
+The set ends just before the money is set aside. The limits that a customer sets, the funds, the hold and the last check before sending are drafts in [[Payment-Rules]], [[Customer-Accounts]] and [[Bank-Configuration]]. Payments of MA customers and payments inside one bank use [[Payment-Rules]] for their route and their own checks. There are no fees, scheduled orders or bulk files. Also outside are paper orders, orders through another payment service, a code in place of the payee's name, and accounts that a bank holds for several payees.
 
-**Words.** An *entry* is what the payer has filled in so far. An *order* is an entry that the payer authorised and that reached the bank with a retry key. A *flag* is a setting of a bank that lets it send or receive one service.
+**Words.** An *entry* is what the payer has filled in so far. An *order* is an entry that the payer authorised and that reached the bank with a retry key. If the account needs several signatures, it becomes an order with the last one. A *flag* is a setting of a bank that lets it send or receive one service.
 
 ## Routes
 
@@ -31,12 +31,12 @@ The set ends just before the money is set aside. The limits that a customer sets
 
 | Rule | When | Decision |
 |---|---|---|
-| ENT-09 | A payer enters or authorises an ordinary or instant payment in EUR | Go through **The eight gates** in their order. The first gate that does not pass gives the result, and later gates are not reported. |
+| ENT-09 | A payer enters or authorises an ordinary or instant payment | Go through **The eight gates** in their order. The first gate that does not pass gives the result, and later gates are not reported. |
 | ENT-08 | An ordinary payment in EUR | The amount is in EUR, from €0.01 to €999,999,999.99, both included, with at most two decimal places. |
 | ENT-02 | An instant payment in EUR | The same range as for an ordinary payment, from the message format of the instant service. |
 | ENT-01 | An instant payment in EUR | Apply ENT-09 with the range of ENT-02 and retries under ENT-06. |
 | ENT-06 | The same instant order arrives again | Apply MSG-02 first. A retry uses no new capacity of a limit and never moves the time of receipt. |
-| ACC-01 | The source account is closed, blocked for debits or in a currency that the product does not use, or the person has no right to order from it | Refuse before a hold with the result of the gate. Hide everything about the account from a person without a right. |
+| ACC-01 | The source account is closed, blocked for debits or in a currency that the product does not use, or the person has no right to order from it | Refuse before a hold with FORBIDDEN, ACCOUNT_CLOSED, ACCOUNT_BLOCKED or, for the currency, UNSUPPORTED. Hide everything about the account from a person without a right. |
 
 ### The eight gates
 
@@ -48,43 +48,45 @@ The set ends just before the money is set aside. The limits that a customer sets
 | 4. Payee | A name is given, and the account number has a valid form and valid check digits | NAME_MISSING, then INVALID_ACCOUNT |
 | 5. Route | The combination is offered and the route is open | See **What closes a route** |
 | 6. Amount | The amount is within the range of the service (ENT-08 or ENT-02) | INVALID_AMOUNT if it is missing, not a number, zero, negative or has more than two decimal places. Only after that FIELD_RANGE if it is above the range |
-| 7. Payee check | The check for this name and number has ended with a result of VOP-01 to VOP-04 that was shown, and the payer chose to continue | PAYEE_CHECK_MISSING. If the payer chose to stop, there is no order |
-| 8. Authorisation, for an order only | The payer's authorisation is bound to this account, payee, amount, currency and service and was not used for another order. See **Shared authority for direct orders** in [[Bank-Configuration]] | NOT_AUTHORISED. REVIEW if the bank cannot tell whether it was used |
+| 7. Payee check | The check of this entry for this name and number has ended with a result of VOP-01 to VOP-04 that was shown, and the payer chose to continue | PAYEE_CHECK_MISSING. If the payer chose to stop, there is no order |
+| 8. Authorisation, for an order only | Every authorisation that the recorded agreement of the account asks for is there. Each is bound to this account, payee, amount, currency and service and was not used for another order. See **Shared authority for direct orders** in [[Bank-Configuration]] | NOT_AUTHORISED. REVIEW if the bank cannot tell whether it was used |
 
 The result names are internal. What the customer reads follows [[Customer-Information]], and a reason that must stay secret is never shown.
 
-**What closes a route.** Gate 5 looks at these points in this order, with the version of the settings in force at that moment (CFG-01).
+**What closes a route.** Gate 5 looks at these points in this order. The directory of a run also shows each bank the flags of the others.
 
-1. The directory is missing or cannot be read. The result is REVIEW.
+1. No single version of the settings is in force (CFG-01), or the directory is missing or cannot be read. The result is REVIEW.
 2. The combination is not offered. The result is UNSUPPORTED under R6.
-3. A flag of one of the two banks is off, or the link is down. The result is ROUTE_UNAVAILABLE, also if another setting is missing.
-4. A flag, the state of the link or the version is missing, or two versions overlap. The result is REVIEW.
+3. A flag of one of the two banks is off, or the link is down. The result is ROUTE_UNAVAILABLE, also if another flag is missing.
+4. A flag or the state of the link is missing. The result is REVIEW.
 
 A flag says what a bank offers. It is no right of a person. A flag that is off therefore counts as a service that is down in CFG-03, never as FORBIDDEN. A mandate in CFG-03 is one between banks, and a euro payment between BE and FR needs none.
 
-**Entry and order.** While the payer fills in the entry, the gates only give a preview. The screen can ask for the fields in any order, but the name and the number of the payee come together. Gates that lack a field wait for it. A preview uses no key, creates no order and holds nothing, and the payer can correct every field as often as needed. It is no promise. The key is used for the first time when the authorised order reaches the bank. Then all eight gates run once more with what is recorded at that moment, except that gate 7 uses the finished check and does not ask again. Only then can a result be final under MSG-02. REVIEW in a preview tells the payer that the bank cannot offer the payment now, and it alerts operations.
+**Entry and order.** While the payer fills in the entry, the gates only give a preview. The screen can ask for the fields in any order, but the name and the number of the payee come together. Gates that lack a field wait for it. The payee check starts as soon as gates 1 to 5 have passed and does not wait for the amount. A preview uses no key, creates no order and holds nothing, and the payer can correct every field as often as needed. It is no promise. The key is used for the first time when the authorised order reaches the bank. Then all eight gates run once more, except that gate 7 uses the finished check and does not ask again. They use what was in force at the time of receipt, also if a crash delays them. Only then can a result be final under MSG-02. REVIEW in a preview tells the payer that the bank cannot offer the payment now, and it alerts operations.
+
+**Changes after the receipt.** What changes later does not change the result of a gate. A setting or a block that changed counts in the steps after the gates, before anything is held or sent. A freeze that is recorded meanwhile therefore stops the order there. A person who loses the right after the receipt has still given a valid order.
 
 **After the gates.** The limit of a person who acts for the holder, the limit of the payer, any limit of the bank and the funds follow in the drafts named above. An order that passed the eight gates is not yet accepted.
 
 **Blocked for debits.** A restriction can leave part of the money free. Then the account is not blocked for debits, and the test of the funds decides about the amount.
 
-**How an amount is written.** The bank receives digits with at most one point, for example 50, 50.0 or 50.00. These three are the same amount. 1.000 has three decimal places and is refused. It never means one thousand. A screen that lets the payer type a comma or spaces shows the amount in full before the authorisation. Nobody rounds or splits an amount.
+**How an amount is written.** The bank receives digits with at most one point, for example 50, 50.0 or 50.00. These three are the same amount. 1.000 has three decimal places and is refused. It never means one thousand. If a retry has more than two decimal places, its amount differs from every valid amount, so 1.000 after an order of 1.00 gives CONFLICT. A screen that lets the payer type a comma or spaces shows the amount in full before the authorisation. Nobody rounds or splits an amount.
 
 **Two orders.** Two orders with different keys are two orders, even if all terms are equal. Each passes the gates by itself.
 
-**Crash.** A preview that a crash cuts off leaves nothing behind, and the payer starts again. An order follows MSG-02 after a crash.
+**Crash.** Nothing goes on from a preview that a crash cuts off, and the payer starts again. What was recorded stays recorded. An order follows MSG-02 after a crash.
 
 ## Check of the payee
 
 | Rule | When | Decision |
 |---|---|---|
-| ENT-07 | A payer enters name and account number for a single electronic payment in EUR | Offer instant payments wherever the bank offers ordinary ones. Check name and number free of charge as soon as both are entered and before the payer can authorise. If they do not match, warn that the money may go to somebody else and explain what this means for liability and a refund. |
+| ENT-07 | A payer enters name and account number for a single electronic payment in EUR between accounts at BE and FR, or between two accounts at one of them | Offer instant payments wherever the bank offers ordinary ones. Check name and number free of charge as soon as both are entered and before the payer can authorise. If they do not match, warn that the money may go to somebody else and explain what continuing means for liability and a refund. |
 | VOP-01 | The bank of the payee answers that they match | Show the match. Record whether the payer continues or stops. |
-| VOP-02 | It answers that they almost match | Show the name that it returned and the warning of ENT-07. Record whether the payer corrects the entry, continues or stops. |
+| VOP-02 | It answers that they almost match | Show the name that it returned and warn that the money may go to somebody else. Record whether the payer corrects the entry, continues or stops. |
 | VOP-03 | It answers that they do not match | Show the warning of ENT-07 and no other name. Record whether the payer corrects the entry, continues or stops. |
-| VOP-04 | It gives no usable answer within five seconds, or answers that it cannot check | Say that the name is not verified and why, if the reason is known, and show the warning of ENT-07. Record whether the payer continues, stops or asks again. Never show it as a match or a mismatch. |
+| VOP-04 | It gives no usable answer within five seconds, or answers that it cannot check | Say that the name is not verified and why, if the reason is known, and warn that the money may go to somebody else. Do not say that continuing weakens the payer's rights. Record whether the payer continues, stops or asks again. Never show it as a match or a mismatch. |
 
-**Time.** The five seconds start when the payer's bank sends the question. An answer that arrives at exactly 5,000 ms counts. A later one is discarded, also if the payer has not authorised yet. The bank records only that it came late. The payer can ask for a new check.
+**Time.** The five seconds start when the payer's bank sends the question. An answer that arrives at exactly 5,000 ms counts. A later one is discarded, also if the payer has not authorised yet. The bank records only that it came late. The payer can ask for a new check. A check service that is down alerts operations and does not close the route.
 
 **What the payee's bank answers.** The run declares for each account which entered names give a match and which almost match. No method of comparing names is part of this lab.
 
@@ -93,9 +95,9 @@ A flag says what a bank offers. It is no right of a person. A flag that is off t
 - *No such account.* If the bank does not hold the number, or the account is closed, it answers that it cannot check, with the reason that it holds no open account with this number. The result is VOP-04.
 - *A blocked account.* The check compares only name and number and says nothing about a block.
 
-**How long a check counts.** It belongs to one entry with one name and one number. If either changes, the bank checks again. If the payer leaves the entry or signs out, the check ends with it. It does not have to be repeated because the amount changes. A payment to the same person later needs its own check.
+**How long a check counts.** It belongs to one entry with one name and one number. If either changes, the bank checks again. A changed amount needs no new check. The entry and its check end when the payer leaves it or signs out, or when its order is recorded under a key. A retry of that order needs no new check. Every other order does, also one that corrects a refused order or pays the same person again. If several people sign, each is shown the result before signing, and each chooses.
 
-**What a check does not do.** No result authorises, books or blocks a payment, and a match is no guarantee. The warning never says that a refund is excluded or promised. What follows from a missing or wrong check is in the drafts of [[Wrong-Account-Payments]].
+**What a check does not do.** For one entry, the law lets the payer continue after any result. No result authorises, books or blocks a payment, and a match is no guarantee. The warning never says that a refund is excluded or promised. What follows from a missing or wrong check is in the drafts of [[Wrong-Account-Payments]].
 
 If both accounts are at the same bank and in EUR, the bank asks itself and the same four results apply.
 
@@ -105,10 +107,10 @@ If both accounts are at the same bank and in EUR, the bank asks itself and the s
 - The payee's bank learns only the name and the number that it is asked about. It does not learn the amount or whether a payment follows.
 - The payee learns nothing about an entry, a check or a refused order.
 
-**Records.** OPS-01 to OPS-09 in [[Operational-Evidence]] apply. For each order, record the result of every gate that ran, the versions of the settings, the times of the question and the answer about the payee, what was shown and what the payer chose. Records for operations hold no name and no account number. If one of these records is missing, a judgment that needs it is inconclusive.
+**Records.** OPS-01 to OPS-09 in [[Operational-Evidence]] apply. For each order, and for each entry that the payer stopped after a check, record the result of every gate that ran, the versions of the settings, the times of the question and the answer about the payee, what was shown and what the payer chose. Records for operations hold no name and no account number. If one of these records is missing, a judgment that needs it is inconclusive.
 
 ## Sources and choices
 
-The sources settle the range of the amounts (S067 and S068), the duties around the payee check (S051 and S042), its limit of five seconds, that a late answer is discarded, that only a name that almost matches is returned, and how several holders are treated (S042). [[Payment-Entry-Evidence]] has the pages.
+The sources settle the range of the amounts (S067 and S068), the duty to offer instant payments wherever ordinary ones are offered and the free check before the authorisation of each payment (S051), the five seconds, that a late answer is discarded, that only a name that almost matches is returned, and how several holders are treated (S042). A run can switch instant payments off while ordinary ones stay on. This tests a failure and is no offer that the law would allow.
 
-These points are choices of this lab: the order of the gates, the names of the results, the preview, that a closed route wins over a missing setting, the way an amount is written, that a closed account is answered like an unknown one, and how long a check counts.
+These points are choices of this lab: the order of the gates, the names of the results, the preview, that a flag that is off wins over a missing one, the way an amount is written, that an answer at exactly 5,000 ms counts, that a match is always shown, the warning after an almost matching name, that a closed account is answered in the same words as an unknown one, and that a changed amount needs no new check.

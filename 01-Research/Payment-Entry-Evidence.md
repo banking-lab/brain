@@ -1,12 +1,6 @@
 # Payment entry evidence
 
-Checked 2026-12-30. This note holds the sources behind [[Payment-Entry]]. It gives no legal advice and decides nothing.
-
-## Amounts
-
-Checked on 28 December 2026 against the original interbank settlement amount AT-T002 in pacs.008. S067 is [EPC115-06 SCT 2025 v1.0 p. 22](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-10/EPC115-06%20SCT%20Inter-PSP%20IG%202025%20V1.0.pdf) and S068 is [EPC122-16 SCT Inst 2025 v1.0 p. 18](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-10/EPC122-16%20SCT%20Inst%20Inter-PSP%20IG%202025%20V1.0.pdf). Both ask for EUR, at most two decimal places and an amount from €0.01 to €999,999,999.99, both included. S041, the overview of the EPC, says that the instant scheme has no maximum of its own any more. The range of the field still applies.
-
-These are rules for messages between banks. They do not say what a bank tells a customer, or in which order it checks.
+Checked 2026-12-30. This note holds the sources behind the payee check in [[Payment-Entry]]. [[Payment-Amount-Evidence]] has those for the amounts. It gives no legal advice and decides nothing.
 
 ## Check of the payee
 
@@ -23,6 +17,21 @@ S042 is the [rulebook of the payee check, EPC218-23 v1.1](https://www.europeanpa
 | Several holders | The first and last name of one holder should be given. For a close match the bank returns only that person's name and no name of another holder | §1.4, p. 13 |
 | Name | First name and surname of a person, legal or commercial name of a company | AT-E001, p. 32 |
 
-The rulebook asks for no warning of misdirection after a close match. [[Payment-Entry]] shows it there too, because Article 5c of S051 asks for information about the consequences when the payer is told of a difference. [[European-Credit-Transfers]] and [[Wrong-Account-Evidence]] own the reading of that article.
+The rulebook asks for no warning of misdirection after a close match. The version has applied since 20 September 2026 (S043).
 
-**Limits.** The specification of the interface between the banks, with its reason codes, was not read. The rulebook names an account that the bank “does not maintain”. That a closed account is answered in the same way is a choice of this lab. The recommendations on when names almost match were not read either.
+S051 is Regulation 2024/886, read again on 30 December in the copy of the EU Publications Office. S069 holds the answers of the Commission's services, which are guidance and not law. [[European-Credit-Transfers]] and [[Wrong-Account-Evidence]] have more on both.
+
+| Point | What it says | Place |
+|---|---|---|
+| Instant payments | A bank that offers ordinary euro transfers to its customers offers instant ones too, for sending and receiving | S051, Article 5a(1) |
+| Free, before authorisation | The check is free and comes at once after the payer has given the data, before the payer can authorise | S051, Articles 5b(2) and 5c(1) |
+| Each payment | The check is due for each payment, also to a payee whom the payer has paid before | S069, questions 93 and 94 |
+| No match | The bank notifies the payer and says that the money may go to an account that the payee does not hold | S051, Article 5c(1)(a) |
+| Almost a match | The bank indicates the name. The law clearly asks for the warning after no match. Whether it also does so here is open | S051, Article 5c(1)(a) |
+| Payer's choice | The payer can continue after any result | S051, Article 5c(5) |
+| Consequences | The bank explains what ignoring a notification means for liability and a refund. The text speaks of a notification, not of a check that failed | S051, Article 5c(7) |
+| Failed check | Who is liable depends on where the fault arose. A fault in the service of the payer's own bank is for that bank | S069, questions 142 and 146 |
+| Closed account | The payer should learn that the check was not provided for this reason | S069, question 124 |
+| Several holders, trade names | One holder is enough. A trade name can be used | S069, questions 100 and 102 |
+
+**Limits.** The specification of the interface between the banks, with its reason codes, was not read. The rulebook names an account that the bank “does not maintain”. That a closed account is answered in the same words as an unknown number is a choice of this lab. S069 suggests naming the reason, and the words “no open account with this number” cover both. The recommendations on when names almost match were not read either.
