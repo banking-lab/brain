@@ -23,6 +23,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
 | [[Payment-Exceptions]] | EXC | Unmatched money, recall of an instant transfer and payments the customer did not order, with [[Exception-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
+| [[Customer-Information]] | INF | What a customer is told in the contract, before and after an order, on a refusal and in statements, with [[Customer-Information-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.

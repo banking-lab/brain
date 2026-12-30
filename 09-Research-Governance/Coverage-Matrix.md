@@ -223,3 +223,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SUS-08 | [[Stopped-Payments]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
 | SUS-09 | [[Stopped-Payments]] | policy | S077 S493 S494 S335 S253 S491 | SUS-08 OPS-09 EXC-11 | [[Stopped-Payment-Cases]] |
 | SUS-10 | [[Stopped-Payments]] | policy | S494 S495 S498 S335 S253 S497 | SUS-03 ACC-08 ACC-19 | [[Stopped-Payment-Cases]] |
+| INF-01 | [[Customer-Information]] | external | S077 S371 S335 S442 | - | [[Customer-Information-Cases]] |
+| INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 | [[Customer-Information-Cases]] |
+| INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 | [[Customer-Information-Cases]] |
+| INF-04 | [[Customer-Information]] | policy | S077 S371 S335 S442 S510 | INS-06 INS-07 INS-11 SCT-11 SCT-12 INF-09 VOP-01 VOP-02 VOP-03 VOP-04 | [[Customer-Information-Cases]] |
+| INF-05 | [[Customer-Information]] | policy | S077 S371 S335 S442 | ACC-12 INF-09 | [[Customer-Information-Cases]] |
+| INF-06 | [[Customer-Information]] | policy | S077 S371 S335 | SUS-08 SUS-09 SCT-13 ACC-03 INF-09 | [[Customer-Information-Cases]] |
+| INF-07 | [[Customer-Information]] | policy | S077 S371 S335 S250 S442 S342 | INF-09 EXC-07 EXC-11 ACC-13 | [[Customer-Information-Cases]] |
+| INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
+| INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-15 ACC-19 ACC-20 | [[Customer-Information-Cases]] |
+| INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 | INF-04 INF-07 INF-09 EXC-07 EXC-11 | [[Customer-Information-Cases]] |
