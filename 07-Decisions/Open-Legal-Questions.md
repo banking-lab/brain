@@ -1,6 +1,6 @@
 # Open legal questions
 
-30 December 2026. This list has two readers. The project owner picks careful results for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach, not a single result. [[Decision-Log]] records that decision.
+30 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach, not a single result. [[Decision-Log]] records that decision.
 
 A careful result is a choice for a lab with made-up customers and no legal advice. A lawyer checks it before any real use. Where the law is clear, the rules are meant to follow it.
 
@@ -8,11 +8,11 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 
 - 18 legal questions are open, most of them in more than one country. Many have the same careful answer, so there are eight choices, L1 to L8.
 - 27 rules hold such a question themselves. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts need answers to all of L1 to L5.
-- In most cases the drafts already contain a careful result. A yes then accepts it for the lab. **New** marks a result that would change a draft.
+- In most cases the drafts already contain a careful result. A yes then keeps that direction. **New** marks a result that would change a draft.
 - The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
 - A yes alone frees no rule. The method does not yet let a rule move on with a careful result. The research on the whole gap must also be recorded as finished and checked again, and the rules still need approval.
 
-**How to answer.** “L1 to L8 as suggested” or “as suggested, L2 the other way” is enough. You can answer each one by itself.
+**How to answer.** Nothing has to be chosen now. An answer such as “as suggested, L2 the other way” shows which direction you want, and the exact texts are then prepared that way. It is not the final pick for any of the eight. A pick needs the exact words for each question and country, and finished research on it. You will be asked again with those words.
 
 | Choice | About | Gaps | Rules that hold a question of these gaps |
 |---|---|---|---|
