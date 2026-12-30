@@ -10,6 +10,8 @@ Proposed public controls, 29 December 2026. Apply to the existing fictional paym
 | BKS-04 | Close, restart, reassignment and correction | Preserve each outstanding item until independently resolved. Require an independent reviewer and an immutable reconciliation revision. A zero net balance cannot close a case. |
 | BKS-05 | Restricted, contested, closing and closed accounts | At each cut derive spendable money from booked balance, holds, contested and restricted amounts by identity. List every named obligation to a former holder and every contested outflow with its age. Closing the account cannot remove an item from the roster. Compare the restriction history with an independent source. |
 
+Money that ACC-28 keeps in quarantine is not spendable either. It counts with the contested amounts in BKS-05 and is listed with the wrong posting that it belongs to.
+
 ## From order to posting
 
 Freeze the run, bank, account, currency, order, leg, role, original commitment and expected participants. Keep delivery attempts, service position IDs, journal IDs and case IDs distinct. A correction adds a new linked role, amount, reason, approving actor and effective date. Reject conflicting content under the same identity. Reconstruct the original and corrected views without overwriting either. An authorised economic return and correcting an erroneous local entry are different operations.
