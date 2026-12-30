@@ -33,10 +33,10 @@ This note covers a payment that the payer ordered and that reached somebody the 
    | The check had to be done, failed and caused the wrong payment under **Did the payee check fail?** | WAP-02 |
    | None of these | The payer made the mistake or was given a wrong number. No refund. WAP-03 applies |
 
-4. *Decide and refund* by the end of the next business day after the report or after the bank found the case itself, whichever is first. The law says “without delay” and gives no number, so this value is a proposal. A refund uses the original debit date as its value date. Nothing is refunded while the order is only held or not yet settled. The period then runs from proven settlement, if that is later. A rejection or a return gives the money back under the rule of its product, and only what is still missing is refunded. If the result of a sent payment stays unknown, the rule of its product decides, such as SCT-07 and SCT-18 or INS-07.
+4. *Decide and refund* by the end of the next business day after the report or after the bank found the case itself, whichever is first. The law says “without delay” and gives no number, so this value is a proposal. A refund uses the original debit date as its value date. Nothing is refunded while the order is only held or not yet settled. The period then runs from proven settlement, if that is later. This start is a local choice too. A rejection or a return gives the money back under the rule of its product, and only what is still missing is refunded. If the result of a sent payment stays unknown, the rule of its product decides, such as SCT-07 and SCT-18 or INS-07.
 5. *Tell the payer* the result with its reason, what is done to recover the money, and that there is no guarantee.
 
-**Late reports.** A refund under WAP-02 or WAP-05 needs a report without undue delay and within 13 months after the debit (S077 Article 71). For WAP-02 this is a reading of this lab. The period does not run if the bank did not give the payer the required information about the payment. As a local choice a case is never late if the bank finds it itself, or if its own records show that it made the mistake. The help in WAP-03 has no such limit in the law, but the schemes set their own periods.
+**Late reports.** A refund under WAP-02 or WAP-05 needs a report without undue delay and within 13 months after the debit (S077 Article 71). For WAP-02 this is a reading of this lab. The period does not run if the bank did not give the payer the required information about the payment. As a local choice a case is never late if the bank finds it itself, or, for WAP-05, if its own records show that it used another number or credited another account. A report of a failed payee check after 13 months is late unless the bank had already found the case itself. The help in WAP-03 has no such limit in the law, but the schemes set their own periods.
 
 ## Did the payee check fail?
 
@@ -79,7 +79,7 @@ The payer's bank uses the way that fits the state of the payment.
 
 If the payer's bank or a bank between made the mistake, SCT-15 or EXC-04 with the reason technical error replaces the request in this table. When its period has ended, no request by the payer replaces it, as EXC-10 says. The operator can then only ask the other bank over the agreed channel. If such a request had already been sent before the mistake was found, a Recall can still follow within its period. Both share one recovery balance under **Crossed requests** in [[Payment-Exceptions]].
 
-If the payee's bank credited another account than the ordered one, the payer's bank sends no Recall and no request. It tells that bank at once and asks for the correct credit. Otherwise the payer could get back money that the right payee also keeps. A payer who was deceived gave the order, so the reason fraud is not used here. This is a reading of this lab.
+If the payee's bank credited another account than the ordered one, the payer's bank sends no Recall and no request. It tells that bank at once and asks for the correct credit. Otherwise the payer could get back money that the right payee also keeps. That this bank owes the right payee follows from S077 Article 89(1). Sending no Recall is a local choice. A payer who was deceived gave the order, so the reason fraud is not used here. This is a reading of this lab.
 
 **The wrong payee.**
 
@@ -93,6 +93,8 @@ If the payee's bank credited another account than the ordered one, the payer's b
 The lab charges nothing for the recovery. That is a local choice.
 
 ## When a bank made the mistake
+
+**One bank for both.** If payer and payee have their accounts at the same bank, that bank follows **The payee's bank** below, because it holds the ordered number and the money. It sends no Recall. This is a local choice.
 
 **The payer's bank or a bank between.** The payment did not go to the ordered number. The payer's bank refunds the amount without undue delay and restores the account, by the time in **After a report**, point 4. It does not send the order again by itself. The payer can give a new one. The banks settle among themselves who bears the loss. Postings follow **After a refund**.
 

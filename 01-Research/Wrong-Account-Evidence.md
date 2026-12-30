@@ -12,7 +12,7 @@ Sources that were already in the registry were read further for this note: S051,
 | S335 L133-21 and S371 VII.55/2 | France and Belgium say the same. Belgium adds that the bank tests by machine, where technically possible, whether the number is coherent, refuses the order if it is not, and is protected only if it did this test | Unofficial copies |
 | S499, C-245/18, points 25 to 30 | The protection covers every bank in the payment, also that of the payee, even if the name in the order is another one | Decided on the older directive. S500 applies it to the present one |
 | S500, points 8 to 11 | The French Court of Cassation quashed a ruling that treated transfers to a false number as not authorised because the payer meant somebody else. A payment to the number that the payer gave follows the rule on wrong numbers | Transfers of 2023, before the payee check became a duty |
-| S501, points 7 to 10 | The same court quashed a ruling that made a bank pay for a visible oddity in the number. The rule on wrong numbers excludes the general contractual liability | Transfers of 2019, before the check became a duty |
+| S501, points 7 to 10 | The same court quashed a ruling that made a bank pay for a visible oddity in the number. The rule on wrong numbers excludes the general contractual liability for such a payment | Transfers of 2019, before the check became a duty |
 | S503, points 8 to 11 | If a third party changes the number after the payer wrote the order, without the payer's knowledge, the payment is not authorised | Text in force before 2018 |
 
 ## The payee check since 9 October 2025
