@@ -66,7 +66,7 @@ A look that nobody began in time, or that is overdue, opens a case for the bank.
 4. *Tax.* A new country makes the statement on tax residence doubtful. DAT-06 applies.
 5. *MA, the holder leaves.* **When a holder leaves Morocco** applies from the moment at which the bank knows of the move. The bank asks at once where the holder is now resident for tax.
 6. *MA, the holder comes to live there.* REVIEW records the new status in the same way. Nothing stops meanwhile that was allowed before.
-7. *Help with a move.* What BE and FR owe a consumer who opens an account in the other country is not covered here, see [[Product-Coverage]].
+7. *Help with a move.* What a bank gives a person who wants an account in another country is in [[Moving-Abroad]].
 
 ## When a holder leaves Morocco
 

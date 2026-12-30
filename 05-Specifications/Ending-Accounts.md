@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 ACC-13 and ACC-19 say what happens to open payments and to the balance when an account ends. This note says who may end it, for which reason, with how much notice and in which form. Sources and limits are in [[Ending-Account-Evidence]]. Public cases are in [[Ending-Account-Cases]].
 
-**Which rule comes first.** The death, incapacity or insolvency of a holder follows [[Account-Holder-Events]] and [[Joint-Account-Events]]. A restriction and open payments follow [[Account-Lifecycle]], the money of an account without a sign of life [[Dormant-Accounts]], and a doubt about who the holder is OPN-11 in [[Account-Opening]].
+**Which rule comes first.** The death, incapacity or insolvency of a holder follows [[Account-Holder-Events]] and [[Joint-Account-Events]]. A restriction and open payments follow [[Account-Lifecycle]], the money of an account without a sign of life [[Dormant-Accounts]], and a doubt about who the holder is OPN-11 in [[Account-Opening]]. If a private person wants an account in another country, [[Moving-Abroad]] adds a list, a day and a check of the new account to END-01.
 
 **Words.** A *basic account* at BE is one opened as a basic banking service. At FR it is one opened because the Banque de France named the bank. MA has no such account, so the rules for other accounts apply there. The *body for complaints* is the one that S371 names for basic accounts. For this lab that is Ombudsfin. Months are counted as [[Dormant-Accounts]] says under **Counting**. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. For a step that the bank at MA must take within a month, *Months at MA* there applies too.
 

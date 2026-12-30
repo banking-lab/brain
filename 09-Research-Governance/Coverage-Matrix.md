@@ -414,3 +414,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S681 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 PER-02 | [[Business-Tax-Cases]] |
 | TAX-06 | [[Business-Tax-Residence]] | mixed | S681 S682 | TAX-02 TAX-05 BUS-09 PER-02 | [[Business-Tax-Cases]] |
 | TAX-07 | [[Business-Tax-Residence]] | mixed | S625 S335 | DAT-06 TRD-02 TRD-03 TRD-04 | [[Business-Tax-Cases]] |
+| MOV-01 | [[Moving-Abroad]] | mixed | S701 S702 S335 S521 | END-01 DAT-05 | [[Moving-Cases]] |
+| MOV-02 | [[Moving-Abroad]] | mixed | S701 S335 S521 | MOV-01 INF-09 VEW-01 VEW-05 | [[Moving-Cases]] |
+| MOV-03 | [[Moving-Abroad]] | mixed | S701 S335 S521 | MOV-01 END-01 | [[Moving-Cases]] |
+| MOV-04 | [[Moving-Abroad]] | mixed | S701 S335 S521 | MOV-03 END-01 ACC-26 VOP-01 VOP-03 | [[Moving-Cases]] |
+| MOV-05 | [[Moving-Abroad]] | mixed | S701 S521 | MOV-03 END-01 ACC-13 | [[Moving-Cases]] |
+| MOV-06 | [[Moving-Abroad]] | mixed | S701 S335 S442 S066 | MOV-01 DAT-05 MAD-11 OPN-12 END-01 | [[Moving-Cases]] |
+| MOV-07 | [[Moving-Abroad]] | mixed | S335 S702 | MOV-02 MOV-04 | [[Moving-Cases]] |
