@@ -339,3 +339,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BUS-10 | [[Business-Account-Opening]] | mixed | S592 S377 S378 S543 S596 | MND-05 BUS-09 ACC-11 ACC-15 FHM-03 | [[Business-Account-Cases]] |
 | BUS-11 | [[Business-Account-Opening]] | mixed | S590 S335 | BUS-07 END-02 END-03 END-04 ACC-19 | [[Business-Account-Cases]] |
 | BUS-12 | [[Business-Account-Opening]] | mixed | S527 S335 S258 | BUS-10 DRM-01 DRM-02 DRM-03 DRM-04 FHM-03 | [[Business-Account-Cases]] |
+| TRD-01 | [[Sole-Trader-Accounts]] | mixed | S590 S258 S335 S377 | OPN-01 OPN-02 BUS-01 | [[Sole-Trader-Cases]] |
+| TRD-02 | [[Sole-Trader-Accounts]] | mixed | S371 S603 S258 S601 S335 S377 S590 | TRD-01 OPN-02 | [[Sole-Trader-Cases]] |
+| TRD-03 | [[Sole-Trader-Accounts]] | mixed | S590 S371 S335 S258 | TRD-02 OPN-04 OPN-05 OPN-06 BUS-05 BUS-06 | [[Sole-Trader-Cases]] |
+| TRD-04 | [[Sole-Trader-Accounts]] | mixed | S590 S591 S335 S258 | TRD-02 TRD-03 OPN-07 BUS-07 BUS-11 | [[Sole-Trader-Cases]] |
+| TRD-05 | [[Sole-Trader-Accounts]] | mixed | S377 S258 S335 | TRD-02 TRD-03 TRD-04 OPN-08 OPN-09 OPN-10 VOP-01 | [[Sole-Trader-Cases]] |
+| TRD-06 | [[Sole-Trader-Accounts]] | mixed | S377 S371 S250 S380 S600 S602 | TRD-05 MND-01 FHM-03 ACC-24 | [[Sole-Trader-Cases]] |
+| TRD-07 | [[Sole-Trader-Accounts]] | mixed | S371 S335 S377 | TRD-05 TRD-06 END-02 | [[Sole-Trader-Cases]] |
+| TRD-08 | [[Sole-Trader-Accounts]] | mixed | S334 S377 S337 S380 S604 S601 | TRD-06 ACC-08 | [[Sole-Trader-Cases]] |
+| TRD-09 | [[Sole-Trader-Accounts]] | mixed | S377 S371 S250 | TRD-05 TRD-06 ACC-15 ACC-18 | [[Sole-Trader-Cases]] |
+| TRD-10 | [[Sole-Trader-Accounts]] | mixed | S377 S590 | TRD-05 BUS-01 ACC-18 ACC-11 DRM-01 | [[Sole-Trader-Cases]] |
+| TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
