@@ -32,9 +32,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-08 | [[Delayed-Confirmation]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-04 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Book-Cases]] |
-| ACC-05 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-11 | [[Delayed-Confirmation]] |
+| ACC-05 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-26 | [[Delayed-Confirmation]] |
 | ACC-06 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-10 | [[Delayed-Confirmation]] |
-| ACC-07 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-12 | [[Delayed-Confirmation]] |
+| ACC-07 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-27 | [[Delayed-Confirmation]] |
 | FX-01 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
 | FX-02 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
 | FX-03 | [[Foreign-Exchange]] | policy | - | FX-01 FX-02 | [[Corridor-Cases]] |
