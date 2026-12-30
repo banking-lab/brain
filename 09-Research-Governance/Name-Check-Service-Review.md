@@ -1,10 +1,10 @@
 # Name check and service review
 
-30 December 2026. Scope is NCK-01 to NCK-05 in [[Name-Check-Link]] with [[Name-Check-Cases]] and SVC-01 to SVC-08 in [[Service-Setup]] with [[Service-Setup-Cases]]. They build on approved rules, on LAU-01 to LAU-06 in [[Bank-Start]] and on HND-02 in [[Handed-Over-Cases]]. This is a documentary review by agents. Nothing was executed. The review gives no owner approval, legal conclusion or builder release.
+30 December 2026. Scope is NCK-01 to NCK-05 in [[Name-Check-Link]] with [[Name-Check-Cases]] and SVC-01 to SVC-08 in [[Service-Setup]] with [[Service-Setup-Cases]]. They build on approved rules and on LAU-01 to LAU-06 in [[Bank-Start]]. NCK-03 and SVC-07 also build on HND-01 and HND-02 in [[Handed-Over-Cases]]. This is a documentary review by agents. Nothing was executed. The review gives no owner approval, legal conclusion or builder release.
 
 ## Why this set
 
-The first release needs to know how one bank asks the other whether a name fits an account number, and how the simulated clearing service is set up, opened, restarted and closed. No rule said this. The sets for opening a bank and for the service name each other, so they were read together. They reach only approved rules, each other and INF-01, and no open gap.
+The first release needs to know how one bank asks the other whether a name fits an account number, and how the simulated clearing service is set up, opened, restarted and closed. No rule said this. The sets for opening a bank and for the service name each other, so they were read together. They reach only approved rules, each other, INF-01, HND-01 and HND-02, and no open gap. INF-01, HND-01 and HND-02 are decided first or together with this set.
 
 ## Method
 
@@ -43,8 +43,9 @@ SVC-08 878ff16d344f9e4eb58e607e3af0d0aead31ae739e70cc401a41a54d5e78a0d0
 
 ## What the owner should know
 
-- **No answer about a name.** Until the link for the check has started, a bank cannot send a payment to the other bank. If it fails later, payments go on, and the payer reads that the name is not verified.
+- **No answer about a name.** Until the link for the check has started, a bank cannot send a payment to the other bank. If it fails later, payments go on, and the payer reads that the name is not verified. A closed bank gives no answer either.
 - **Stolen key of the check.** One report ends the checks for the rest of the run, and orders go on. The law wants a check before each order, so this is a legal risk.
+- **Refund after a false check.** If a stolen key led to a wrong payee, an operator has until the end of the next business day to decide, and the refund may take one business day more. The law wants it without delay, so this is a legal risk.
 - **Names.** Only spellings that the run declares count as a match. Capitals alone can cause a warning. The law wants the payer to see the name of the holder when the entry almost matches, so this is a legal risk.
 - **Too many checks.** After ten names without an order there is an alert, and nobody is stopped until a person decides. The bank that answers counts too and may read the names. This goes further than the rulebook of the scheme allows, and the law on personal data was not read. This is a legal risk.
 - **Loss of the service.** If the service loses its records, the run is over. Payments under way have no proven result, and both banks refuse new orders to each other. This is a legal risk.
@@ -55,7 +56,7 @@ SVC-08 878ff16d344f9e4eb58e607e3af0d0aead31ae739e70cc401a41a54d5e78a0d0
 
 ## Limits
 
-- That no reason code fits a flag that is off for a time was read in S176 on pp. 6, 8, 9, 14, 15 and 19. The entry of S176 in [[Source-Registry]] names fewer pages.
+- That no reason code fits a flag that is off for a time follows from S176. Two readers named, between them, pp. 3, 6, 8, 9, 14, 15 and 19 for it. The guidance does not say so in words. The entry of S176 in [[Source-Registry]] names fewer pages.
 - The law for payment systems, for example on recovery and access, was not searched.
 - The specification of the interface between banks, the recommendations on names and Annex II of the rulebook were not read.
 - Instant payments, payments with MA, a new key and a restored store are outside this set.

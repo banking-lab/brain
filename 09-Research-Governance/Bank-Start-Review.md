@@ -4,7 +4,7 @@
 
 ## Why this set
 
-The first release needs to know when a bank may open, how the two banks and the service agree on one start, and what a bank does when it is closed or starts again. The longer drafts for this, SYS-03, SYS-09, KEY-04, KEY-07 and KEY-08, build on up to 111 rules outside the release. These six reach only approved rules, INF-01 and no open gap. The new text of INF-01 belongs to [[Customer-Side-Review]] and needs the owner's approval first.
+The first release needs to know when a bank may open, how the two banks and the service agree on one start, and what a bank does when it is closed or starts again. The longer drafts for this, SYS-03, SYS-09, KEY-04, KEY-07 and KEY-08, build on up to 111 rules outside the release. These six reach only approved rules, INF-01 and no open gap. The new text of INF-01 belongs to [[Customer-Side-Review]] and is decided first or together with this set.
 
 ## Method
 
@@ -27,7 +27,7 @@ One agent cut the rules for this payment out of the longer drafts. Three others,
 
 ## Result
 
-All readers found nothing that must be fixed at commit 4525eaa. This revision covers all six rules, and it is the same at commit fa20265, which changed only the name check and the service.
+The three readers passed the text at commit 433a41e. One of them read the same text again at commit 4525eaa, beside the new customer rules, and found nothing that must be fixed. This revision covers all six rules, and it is the same at commit fa20265, which changed only the name check and the service.
 
 ```text
 LAU-01 4f9961c5c42f0ef302972660264638e9e978b3b0825348ff75bb7581be8447d6
@@ -40,7 +40,7 @@ One small suggestion stayed open. The case with the €80 could also forbid an a
 ## What the owner should know
 
 - **Damaged records.** If a bank loses its newest records, it stays closed for the rest of the run. Its customers cannot use their money, and refunds and credits come late. This is a legal risk, because the law asks a bank to recover its data and to pay in time. The release shows only that the bank notices the loss.
-- **Stopping a bank.** One administrator can stop a bank at once. New orders are then refused, and an order that waits can end unpaid. While it is closed, the other bank refuses new orders to it too. Both carry a legal risk, because a bank may refuse a valid order only if a law forbids the payment.
+- **Stopping a bank.** One administrator can stop a bank at once. New orders are then refused, and an order that waits can end unpaid. The payer's bank answers for that. While it is closed, the other bank refuses new orders to it too. Both carry a legal risk, because a bank may refuse a valid order only if a law forbids the payment.
 - **The opening list.** A bank opens only when nine points are met and two administrators confirm it. The law asks for tests and approval before the first use of a system. The nine points, the rehearsal with the other bank and the test with a wrong key are choices of the lab.
 - **All three must agree.** Payments start only when both banks and the service have confirmed the same facts. One silent side holds up all of them.
 - **No new keys.** Each key lasts for the whole run. A change of a key is not shown.

@@ -142,7 +142,7 @@ READS = {
     "Bank-Day": {**COMMON},
     "Handed-Over-Cases": {**COMMON},
     "Bank-Start": {**COMMON, "Data-Leaks": ("## Telling the supervisor", "## Telling the person")},
-    "Name-Check-Link": {**COMMON},
+    "Name-Check-Link": {**COMMON, "Data-Leaks": ("## Telling the person",)},
     "Service-Setup": {**COMMON},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},

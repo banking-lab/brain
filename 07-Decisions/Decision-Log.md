@@ -14,7 +14,7 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 - Independent review passed SVC-07 9f387667beb4a2f0dec585a9875ec8c93dd860247db1887d4950577d2c5f3017
 - Independent review passed SVC-08 878ff16d344f9e4eb58e607e3af0d0aead31ae739e70cc401a41a54d5e78a0d0
 
-Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. The owner had not approved these 19 rules, or the completed INF-01 that they build on, when this was recorded. No builder release follows.
+Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. They build on INF-01, and NCK-03 and SVC-07 also on HND-01 and HND-02. The owner had not approved these three or the 19 rules when this was recorded. No builder release follows.
 
 ## 2026-12-30 — Independent review of the rules for events handed to a person
 
