@@ -432,9 +432,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CHG-05 | [[Outside-Changes]] | policy | S160 S704 S705 | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 | [[Outside-Change-Cases]] |
 | CHG-06 | [[Outside-Changes]] | policy | - | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 SCT-21 EXC-01 | [[Outside-Change-Cases]] |
 | CHG-07 | [[Outside-Changes]] | policy | S703 | CHG-04 SYS-08 OPS-05 SCT-15 EXC-04 DAY-04 | [[Outside-Change-Cases]] |
-| FIX-01 | [[System-Faults]] | policy | S716 S717 S688 | OPS-03 OPS-05 SYS-06 SYS-10 DLK-01 | [[System-Fault-Cases]] |
+| FIX-01 | [[System-Faults]] | policy | S722 S723 S688 | OPS-03 OPS-05 SYS-06 SYS-10 DLK-01 | [[System-Fault-Cases]] |
 | FIX-02 | [[System-Faults]] | policy | - | FIX-01 SYS-02 SYS-06 CFG-05 CFG-06 SCT-06 SCT-21 KEY-02 INF-10 | [[System-Fault-Cases]] |
 | FIX-03 | [[System-Faults]] | policy | S688 | FIX-01 FIX-02 SYS-10 OPS-04 DAY-02 | [[System-Fault-Cases]] |
 | FIX-04 | [[System-Faults]] | policy | S077 S502 S384 S342 S385 S535 S442 | FIX-03 EXC-07 EXC-11 EXC-12 EXC-13 ACC-26 ACC-27 ACC-28 WAP-05 REC-07 INF-07 INF-10 OWN-02 OWN-05 BKS-04 DAY-02 CLR-08 CFG-05 | [[System-Fault-Cases]] |
 | FIX-05 | [[System-Faults]] | policy | S613 | FIX-02 FIX-03 SYS-02 SYS-06 SYS-07 | [[System-Fault-Cases]] |
-| FIX-06 | [[System-Faults]] | policy | S717 S688 | FIX-03 FIX-04 INF-10 AUQ-08 SUS-08 DLK-01 DLK-02 DLK-08 BKS-04 | [[System-Fault-Cases]] |
+| FIX-06 | [[System-Faults]] | policy | S723 S688 | FIX-03 FIX-04 INF-10 AUQ-08 SUS-08 DLK-01 DLK-02 DLK-08 BKS-04 | [[System-Fault-Cases]] |

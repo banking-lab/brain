@@ -65,7 +65,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 | Proposed milestone | Journey | State | What the notes hold | What is missing or undecided |
 |---|---|---|---|---|
 | Operations | Take over a change that somebody outside dates, such as a new version of the scheme rules, new hours of a service, new terms of FR or a new law | Drafted | CHG-01 to CHG-07 in [[Outside-Changes]], with **Across releases** in [[Message-Contracts]], INF-02 for the notice, SYS-06 for a release and KEY-07 for the rehearsal | A new message version, a changed window or another answer period needs new approved text first. How a late Return looks when the old payment lacks data that is now required, a real bank must ask its scheme |
-| Operations | React to a fault or a security hole in the running release | Drafted | FIX-01 to FIX-06 in [[System-Faults]], with SYS-02, SYS-06 and SYS-07 in [[Bank-Installation]] and [[Data-Leaks]] for data that somebody could see | Whether the bank may take a wrong credit back without asking is question 79 in [[Owner-Choices]]. How long a bank may run a release without support is open |
+| Operations | React to a fault or a security hole in the running release | Drafted | FIX-01 to FIX-06 in [[System-Faults]], with SYS-02, SYS-06 and SYS-07 in [[Bank-Installation]] and [[Data-Leaks]] for data that somebody could see | Whether the bank may take a wrong credit back without asking is question 79 in [[Owner-Choices]]. |
 
 **Excluded in a rule note.** Found by a search for exclusions on 30 December 2026. Other notes may hold more.
 

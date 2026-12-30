@@ -79,7 +79,8 @@ The vendor writes that the release in use has booked some Returns wrongly for th
 2. *Proof.* Before the function opens, the new release books the known wrong cases in a copy with invented data. For a hole it must refuse the described way and its variants. All must come out right, and so must the cases of the same function that were right before. A test of the vendor alone is not enough.
 3. One administrator proposes to open the function and another approves it. For the first five business days, a proposed value, one operator compares each booking of a function that books with an original source on the same day.
 4. *The new release is bad too.* The function stays off. SYS-07 decides whether an older release can run. An older release with a known hole runs only with the function of the hole switched off. If both are bad, people do the due steps as in **Stopping**, and the daily decision on the stop also says whether the bank refuses the product to new orders.
-5. A stop on a report that proves false ends as soon as the test in the copy shows that the described way does not work, and the vendor or a second person confirms it. Administrators then end it under SYS-02. If the test shows nothing either way, the daily decision applies. The report, the test and the stop stay in the record.
+5. A stop on a report that proves false ends as soon as the test in the copy shows that the described way does not work, and the vendor or a second person confirms it. Administrators then end it under SYS-02. If the test shows nothing either way, the daily decision applies.
+6. *End of support.* The bank enters the last day on which the vendor repairs a release as a dated step under DAY-04, on the day on which it learns of it, and plans an upgrade that ends before it. If the release still runs after that day, the last decision maker looks at it at once and then every month, a proposed value: which faults are known, what is switched off for them, and when the upgrade comes. A new fault that can touch money, data or rights and that nobody repairs keeps its function off. The report, the test and the stop stay in the record.
 
 ## Telling and closing
 
@@ -96,5 +97,4 @@ The vendor writes that the release in use has booked some Returns wrongly for th
 - Question 79 in [[Owner-Choices]] on taking back a wrong credit.
 - Question 77 there decides whether the reports on the failure of a whole system stay in the lab.
 - *Payment law.* Whether a Return booked wrongly inside the bank counts as a payment carried out badly was not settled. The bank credits on the day of the proof, so the answer changes no day here. It can change who bears a harm.
-- *An old release without support.* No rule says how long a bank may run a release that the vendor no longer repairs. A known fault in it is treated as here.
 - *The stranger at FR and MA.* No text on the protection of a person who reports a hole was read for these two countries.
