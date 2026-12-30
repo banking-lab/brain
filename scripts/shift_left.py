@@ -193,6 +193,7 @@ def check_diff(base, staged=False, root=ROOT):
     # First, so that a missing record below cannot hide it.
     import approvals
     approvals.warn(root, base, staged)
+    approvals.keep(root, base, staged)
     import reviewed
     reviewed.check(root, upstream, staged)
     listing = ["ls-files", "-z"] if staged else ["ls-tree", "-r", "-z", "--name-only", "HEAD"]

@@ -28,7 +28,21 @@ In the dated [[Decision-Log]] entry identify the reviewer, owner decision, ratio
 - Owner approved RULE_ID REVISION
 ```
 
-The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Remove an active attestation on withdrawal by marking the historical line withdrawn and record the reason. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
+The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
+
+## End an approval
+
+The delivery check refuses a change that undoes an approval which counts on main. If it stops yours, take the first of these that fits:
+
+1. Undo that part. A remark in the row of a mapped source counts, and so does another link to that source in any note outside the decision and governance folders. To say who read a source or where else it is used, write its number, without the link, in the note that uses it.
+2. If the content must change, get a new review of the new text and the owner's own answer to it. Add both as new lines and keep the old ones.
+3. If the approval must end before that, keep its line, put the date and the reason before it as shown here, and tell the owner in the pull request and in the same turn:
+
+```text
+- Withdrawn YYYY-MM-DD, REASON. Owner approved RULE_ID REVISION
+```
+
+Mark a review line that no longer holds in the same way. A script cannot tell a harmless remark from a new limit of a source, so the whole row counts towards the revision.
 
 ## Separate assessments
 

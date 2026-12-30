@@ -1,10 +1,13 @@
-"""Warn when a change moves the revision that an owner approved or a reviewer passed. Never blocks and changes no file."""
+"""Warn when a change moves a reviewed revision, and refuse one that silently undoes an owner approval. Changes no file."""
 from collections import defaultdict
 from datetime import date
 import io
 import os
 from pathlib import Path
+import json
 import re
+import subprocess
+import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
@@ -283,6 +286,58 @@ def warnings(root, base, tree):
         # The warnings above stand on their own and must not be lost.
         result.append(f"Text outside the recorded reviews and approvals was not checked: {error}")
     return result
+
+
+def on_main(root, base, rules):
+    """Return the revisions that the checks of the base give for its own files. The checks of this change may count differently."""
+    if not git(root, "ls-tree", base, "--", "scripts/research.py"):
+        audit = load(root, base)
+        return {rule: audit.attested(rule) for rule in rules if rule in audit.matrix and rule in audit.defs}
+    code = ("import datetime, json, pathlib, sys; sys.path.insert(0, 'scripts'); import research\n"
+            "audit = research.Audit(pathlib.Path('.').resolve(), datetime.date.today())\n"
+            "assert not audit.errors, audit.errors[0]\n"
+            "print(json.dumps({r: audit.attested(r) for r in sys.argv[1:] if r in audit.matrix and r in audit.defs}))")
+    with TemporaryDirectory() as folder:
+        with tarfile.open(fileobj=io.BytesIO(git(root, "archive", base, text=False))) as archive:
+            archive.extractall(folder)
+        run = subprocess.run([sys.executable, "-B", "-c", code, *rules], cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if run.returncode:
+        raise ValueError(run.stderr.decode("utf-8", "replace").strip().splitlines()[-1])
+    return json.loads(run.stdout)
+
+
+def keep(root, base, staged):
+    """Refuse a change that ends an approval which counts on main, unless the log says so or holds the owner's new answer."""
+    tree = git(root, "write-tree").strip() if staged else "HEAD"
+    kind, log = "Owner approved", read_log(root, tree)
+    given = {rule: kinds[kind] for rule, kinds in recorded(read_log(root, base)).items() if kinds.get(kind)}
+    if not given:
+        return
+    try:
+        now = load(root, tree)
+    except (ValueError, KeyError, OSError) as error:
+        raise ValueError(f"The owner approvals cannot be checked, because this change has an error: {error}") from error
+    after = recorded(log)
+    moved = {rule: now.attested(rule) if rule in now.matrix and rule in now.defs else None for rule in given}
+    moved = {rule: revision for rule, revision in moved.items() if revision not in after[rule][kind]}
+    if not moved:
+        return
+    main = on_main(root, base, sorted(moved))
+    withdrawn = set(re.findall(rf"^- Withdrawn [0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}, \S.* {kind} (\S+) ([0-9a-f]{{64}})\r?$", log, re.M))
+    lost = sorted(rule for rule in moved if main.get(rule) in given[rule] and (rule, main[rule]) not in withdrawn)
+    if not lost:
+        return
+    why = {}
+    try:
+        old = load(root, base)
+        why = {rule: "; ".join(causes(old, now, rule)) for rule in lost if moved[rule]}
+    except (ValueError, KeyError, OSError):
+        pass  # The cause only helps the reader.
+    names = ". ".join(f"{rule} ({why.get(rule) or 'the rule or the way its revision is counted'})" for rule in lost)
+    raise ValueError(
+        f"This change undoes owner approvals that count on main: {names}. Undo that part. To name a source elsewhere, write its number and leave "
+        "its row alone. If the approval must end, put '- Withdrawn DATE, REASON.' before its line in Decision-Log and tell the owner. A new "
+        "approval line needs the owner's own answer to the new text.")
 
 
 def warn(root, base, staged):
