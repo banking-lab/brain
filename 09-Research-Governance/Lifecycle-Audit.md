@@ -358,6 +358,40 @@ The order is a judgement. Money or access that a customer loses without an end c
 
 Findings 5, 7 and 8 share a cause. The drafts were compared with each other, but nobody asked which approved rule already speaks about the same person or step. The approved text stays as it is and the drafts follow it.
 
+**Recheck of the third audit.** Two readers who had seen none of the changes followed 42 made-up lives through the corrected rules on 30 December 2026. They read the text only and found 27 points where the corrections did not fit each other. Each point was checked against the text before a change. All are corrected as drafts.
+
+| No. | Area | What did not fit | Where it is corrected |
+|---|---|---|---|
+| R1 | Joint account | The survivor alone could take money owed after a closing | [[Joint-Account-Events]] |
+| R2 | Joint account | A freeze on one heir left the free part open | [[Joint-Account-Events]] |
+| R3 | Joint account | Equal parts were paid at MA although a former holder had died | [[Former-Holder-Money]] FHM-04 |
+| R4 | Joint account | The death of the last holder led to a rule for sole accounts | [[Dormant-Accounts]], [[Ending-Accounts]] |
+| R5 | Freeze | A freeze by mistake restarted the years for money owed | [[Former-Holder-Money]] |
+| R6 | Freeze | A freeze by mistake let the last day of a notice pass | [[Ending-Accounts]] END-04 |
+| R7 | Freeze | A freeze by mistake ended the power of an agent for good | [[Account-Mandates]] MND-03 |
+| R8 | Freeze | Only a holder could contest a freeze, not an heir, agent or director | [[Stopped-Payments]] SUS-11 |
+| R9 | Freeze | Another holder who asked for damages got no answer | [[Stopped-Payments]] SUS-11 |
+| R10 | Unused account | A death learned late at BE could end a period already running | [[Dormant-Accounts]] |
+| R11 | Blocked login | A text that starts a period stayed in a mailbox that only a thief could open | [[Lost-Logins]] LGN-03 |
+| R12 | Blocked login | A payout that reached another former holder counted as not received | [[Lost-Logins]] LGN-08 |
+| R13 | Complaint | Heirs could learn what the dead holder had done | [[Customer-Complaints]] |
+| R14 | International order | The payer at MA was told to wait and not that a withdrawal was still possible | [[Wrong-Account-Payments]], WAP-07 |
+| R15 | International order | The right to withdraw at MA had no end if no debit followed | [[Unfinished-Payments]] UNF-07 |
+| R16 | Open loss | A denial after the money was given back could not be taken back | [[Unfinished-Payments]] UNF-06 |
+| R17 | Company | A company's acceptance had no effect on an order not yet sent | [[Payment-Exceptions]] EXC-09, [[Lost-Logins]] |
+| R18 | Wrong amount | The payee was asked for the whole and told of a wrong account | [[Wrong-Account-Payments]] |
+| R19 | Wrong amount | Nobody decided about the ordered amount if the recovery failed | [[Wrong-Account-Payments]] WAP-08 |
+| R20 | Wrong amount | The bank between could pass on the rest after the refund | [[Wrong-Account-Payments]] WAP-08 |
+| R21 | Wrong amount | Nobody asked the payee for an excess already credited | [[Wrong-Account-Payments]] WAP-08 |
+| R22 | Several signatures | A last signature after a block left unclear whether money is held | [[Lost-Logins]] LGN-03 |
+| R23 | Several signatures | An order with a rate could never be signed in time | [[Account-Mandates]] MND-02 |
+| R24 | Freeze | The time to ask a payee ran out during a freeze by mistake | [[Payment-Exceptions]] EXC-12 |
+| R25 | Stop | An ended order whose hold stays had no text for the payer | [[Stopped-Payments]] |
+| R26 | Blocked login | A question to a payee or payer went to the closed mailbox | [[Lost-Logins]] LGN-03 |
+| R27 | Joint account | Two notes asked for different agreements before a debit of the ordered amount | [[Joint-Account-Claims]] |
+
+The shared cause is that each correction was reviewed against the finding that it answers. Nobody asked which other correction meets the same person on the same day.
+
 **Limits of the third audit.** The order is a judgement about harm and no legal assessment. The corrections are drafts. LGN-08 takes over the time limits for denied orders by choice, because the law on a denied agreement to a debit was not researched.
 
 ## Limits
