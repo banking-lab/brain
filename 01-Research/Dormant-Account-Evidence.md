@@ -28,6 +28,7 @@ Only payment accounts of private persons were considered. No ruling and no bank 
 | Does the act of one joint holder count for the other? | Yes. This is a reading |
 | May the bank hand over money while a payment is open? | No. No text allows or forbids it. Otherwise a failed payment would come back to an account that no longer exists |
 | Which French period applies if the holder dies late in the ten years? | The one after a death, because the law names it for a dead holder. This is a reading |
+| Does Article 152 at MA reach money of a dead holder whose account ACC-18 has closed? | Open. The article names those who claim under the holder. Compliance decides |
 | May the fund receive money that ACC-18 keeps for all heirs? | Yes, because it keeps the money for them. This is a reading |
 | Does Article 503 of the Moroccan Commercial Code (S250) end the account earlier? | No. It counts one year from the last debit balance, and these accounts have none. This is a reading |
 | Does an ordinary request interrupt the Belgian five years? | Not shown. The bank tells the holder so |

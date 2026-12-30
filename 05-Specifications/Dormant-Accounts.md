@@ -14,8 +14,8 @@ This note covers a private person's payment account that nobody uses, from the l
 | DRM-02 | A period in the table **When an account is dormant** ends without a sign | Mark the account dormant from that day. The mark changes no balance and no permission. Remove it at the next sign. |
 | DRM-03 | An account is dormant at BE or FR, or gets close to the end of ten years at FR or MA | Look for the holder with the table **Finding the holder**. Keep the text, address, way and date of every message. A missing or late message opens a case and stops DRM-04 for this account until compliance decides. |
 | DRM-04 | The time for the transfer in the table **When the money goes** has come | Follow the four steps under **Handing over the money**. |
-| DRM-05 | The money is with the fund | The bank pays nobody. It tells a person who asks where the money is, until when it can be claimed and how, and gives proof of the transfer. It keeps the records until the claim period ends. |
-| DRM-06 | The bank finds that it handed over money although a sign, an open item or a missing message should have stopped it | On the same day record a named obligation to the holder for the full amount from the bank's own money, and ask the fund what it still holds and whether it paid anyone. Pay the holder once the fund answers or the holder declares in writing what they received, whichever comes first. Take off what the holder already received from the fund. What the fund later pays to the bank clears the bank's exposure and never goes to the holder again. No closed account is reopened (ACC-11). |
+| DRM-05 | The money is with the fund | The bank pays nobody. It tells a person who asks where the money is, whether and until when it can still be claimed and how, and gives proof of the transfer. It keeps the records until the claim period ends. |
+| DRM-06 | The bank finds that it handed over money although a sign, an open item or a missing message should have stopped it | On the same day record a named obligation to the holder for the full amount from the bank's own money, and ask the fund what it still holds and whether it paid anyone. Pay the holder once the fund answers, or once the holder declares in writing what they received and passes any claim against the fund to the bank, whichever comes first. Take off what the holder already received from the fund. What the fund later pays to the bank clears the bank's exposure and never goes to the holder again. No closed account is reopened (ACC-11). |
 
 ## What counts as a sign of use
 
@@ -38,16 +38,16 @@ On a joint account a sign from one holder counts for the account. This is a read
 |---|---|
 | BE | Five years after the last sign |
 | FR, living holder | Twelve months after the last sign |
-| FR, after the death of the only holder | Twelve months from the death if no heir told the bank that they claim the money. Only such a claim ends this period. Money from someone else does not |
+| FR, after the death of the only or last living holder | Twelve months from the death if no heir told the bank that they claim the money. Only such a claim ends this period. Money from someone else does not |
 | MA | The law has no such state before the end of ten years. The bank uses the mark from the day on which the notice in DRM-03 is due |
 
-**Death.** At BE and MA the periods run on from the last sign of the holder or an heir. At FR the period after a death replaces the ten years, also if they would have ended earlier. That is a reading. On a joint account with a living holder there is no period after a death, and the signs of the living holder count.
+**Death.** At BE the periods run on from the last sign of the holder or an heir. At MA death closes the account under ACC-18, so its money falls under **Not covered** below. The law also names those who claim under the holder, so compliance must decide before the ten years end. At FR the period after a death replaces the ten years, also if they would have ended earlier. That is a reading. On a joint account with a living holder there is no period after a death, and the signs of the living holder count.
 
-**Money that cannot be used.** An account that law, a court or a contract makes unavailable, for example because of an attachment, an asset freeze or an insolvency, does not become dormant for that reason. At BE the whole procedure stops while this lasts. The draft applies the same at FR and MA. When it ends:
+**Money that cannot be used.** An account that law, a court or a contract makes unavailable, for example because of an attachment, an asset freeze or an insolvency, does not become dormant for that reason. At BE the whole procedure stops while this lasts. The draft applies the same at FR and MA. If a period would have ended by the time the money becomes available again:
 
 - BE looks for the holder again from the first letter, also if the sixth year has ended. REVIEW explains the delay.
-- FR counts ten new years from the day on which the money became available. The law says this for money that was blocked by law, by contract or as security. Using it for a payment account after an attachment or a freeze is a reading that protects the holder.
-- MA sends the notice again and waits six months from it.
+- FR counts ten new years from the day on which the money became available, if the holder lives. The law says this for money that was blocked by law, by contract or as security. Using it for a payment account after an attachment or a freeze is a reading that protects the holder. For a dead holder the law names no such day, so the bank tells the known heirs at once and REVIEW sets the date.
+- MA also counts from the last sign, but sends the notice again and waits six months from it.
 
 ## Finding the holder
 
@@ -74,26 +74,26 @@ Each message says which account it concerns, what will happen, by when and how t
 | BE, more than €250 | The search failed | The end of the sixth year after the last sign. The suggestion is one month after the search failed | The holder's claim against the bank. The claim against the fund begins |
 | BE, €250 or less | One month after the suggested letter | The end of the sixth year after the last sign | Every right of the holder, at once |
 | FR, living holder | Ten years after the last sign, or after the money became available if that is later | Three months later | The account closes by law |
-| FR, after a death | Three years after the death | Three months later. If the bank learned of the death after that, three months after it learned of it and REVIEW explains the delay | The account closes by law |
-| MA | Ten years after the last sign, when the bank must close the account | No time was found. The suggestion is one month | The account closes |
+| FR, after a death | Three years after the death | Three months later. If the bank learned of the death less than six months before that day, or after it, REVIEW sets the day and records why | The account closes by law |
+| MA | Ten years after the last sign. Step 1 runs then, because the bank must close the account | No time was found for step 2. The suggestion is one month | The account closes |
 
 ### The four steps
 
-1. **Close.** In one recorded step check that no sign has arrived, that every message was sent on time and that nothing in the list below is open. Then debit the whole balance, credit a named obligation called money for the fund and close the account. If a check fails, nothing changes.
-2. **Send.** Send the whole obligation once. FR, MA and BE above €250 give the identity of the holder, the account and the amount. BE at €250 or less gives nothing about the holder. Sending posts nothing.
+1. **Close.** In one recorded step repeat the tests of the Belgian and Moroccan limits, and check that no sign has arrived, that every message was sent on time and that nothing in the list below is open. Then debit the whole balance, credit a named obligation called money for the fund and close the account. If a check fails, nothing changes.
+2. **Send.** In one recorded step check again for a sign and for every open item in the list below, store the reference of the transfer and release it for sending. If something is found, send nothing. The obligation then stays at the bank under ACC-11 with any restriction that reaches it. Otherwise send the whole obligation once. A restart repeats the stored transfer and never creates another. The same check comes before every new attempt. FR, MA and BE above €250 give the identity of the holder, the account and the amount. BE at €250 or less gives nothing about the holder. Sending posts nothing.
 3. **Receipt.** When the fund proves that it has the money, debit the obligation and credit the bank's settlement asset once.
 4. **No receipt.** If the fund rejects the money, the obligation stays and the bank corrects the reason before it sends again. If the result is unknown, follow [[Payment-Recovery]] and send nothing until the first attempt has a proven result.
 
-A payment to the account after step 1 is refused or returned as one to a closed account under ACC-07. If the holder or an heir comes forward between step 1 and step 2, the bank does not send the money. It pays the obligation under ACC-11, and to heirs only under ACC-18. If they come after step 2, they are told how to claim from the fund. If the fund then rejects the money, they are paid by the bank in the same way.
+A payment to the account after step 1 is refused or returned as one to a closed account under ACC-07. If the holder or an heir comes forward between step 1 and step 2, the bank does not send the money. It pays the obligation under ACC-11, and to heirs only under ACC-18. If they come after step 2, they are told how to claim from the fund. At BE at €250 or less they are told that no claim is left once the fund has the money. If the fund then rejects the money, they are paid by the bank in the same way.
 
-**Open items.** Each of these stops step 1, but not the search.
+**Open items.** Each of these stops steps 1 and 2, but not the search.
 
 - An outstanding payment, hold, contested amount or return that is still expected.
 - An attachment, asset freeze, insolvency, other restriction or recorded suspicion.
 - A claim by an heir, a representative or a creditor, or a dispute between joint holders.
 - A sign that waits for REVIEW, or a case about a missing or late message.
 
-If an open item lasts beyond the last day in the table, the account stays open, the bank keeps the money and compliance decides. A deadline never overrides an open item.
+If an open item lasts beyond the last day in the table, the bank keeps the money and compliance decides. An account that has not passed step 1 stays open. A deadline never overrides an open item.
 
 ## Until when the money can be claimed
 
