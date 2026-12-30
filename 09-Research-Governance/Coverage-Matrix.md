@@ -385,10 +385,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PRD-02 | [[Withdrawn-Products]] | policy | S077 S371 S335 | PRD-01 INF-02 INF-09 SYS-09 MAD-04 MAD-13 MND-02 | [[Withdrawn-Product-Cases]] |
 | PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S335 S511 S690 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
 | PRD-04 | [[Withdrawn-Products]] | policy | S077 S371 | PRD-02 PRD-03 INF-06 CFG-04 SCT-02 MND-02 DRM-04 | [[Withdrawn-Product-Cases]] |
-| PRD-05 | [[Withdrawn-Products]] | policy | S250 | PRD-04 CFG-02 CLR-04 COR-01 UNF-05 ACC-26 END-01 SYS-02 | [[Withdrawn-Product-Cases]] |
-| PRD-06 | [[Withdrawn-Products]] | policy | S077 S371 S335 | SYS-02 CFG-04 INF-06 INF-10 UNF-02 UNF-03 | [[Withdrawn-Product-Cases]] |
+| PRD-05 | [[Withdrawn-Products]] | policy | S250 | PRD-04 CFG-02 EXC-07 COR-01 UNF-05 ACC-26 END-01 SYS-02 | [[Withdrawn-Product-Cases]] |
+| PRD-06 | [[Withdrawn-Products]] | policy | S051 S077 S371 S335 | SYS-02 CFG-04 INF-06 INF-10 UNF-02 UNF-03 SCT-21 BRO-02 | [[Withdrawn-Product-Cases]] |
 | PRD-07 | [[Withdrawn-Products]] | policy | S051 S077 | INF-02 CFG-01 ENT-03 ENT-05 | [[Withdrawn-Product-Cases]] |
-| PRD-08 | [[Withdrawn-Products]] | policy | S084 | INF-01 BRO-06 END-01 OPS-05 CPL-01 | [[Withdrawn-Product-Cases]] |
+| PRD-08 | [[Withdrawn-Products]] | policy | S084 | INF-01 BRO-06 END-01 OPS-05 CPL-01 MND-03 | [[Withdrawn-Product-Cases]] |
 | PRD-09 | [[Withdrawn-Products]] | policy | S051 S335 | PRD-01 INF-02 LGN-07 MND-01 KEY-07 | [[Withdrawn-Product-Cases]] |
 | AUQ-01 | [[Authority-Questions]] | policy | S643 S639 S635 | SUS-03 OPS-05 WAP-03 SUS-12 EXC-04 | [[Authority-Question-Cases]] |
 | AUQ-02 | [[Authority-Questions]] | policy | S635 S636 S637 S639 S401 S577 S600 S640 S641 S642 S084 S644 S402 S645 S649 S334 S335 S253 S520 S643 | AUQ-01 | [[Authority-Question-Cases]] |
