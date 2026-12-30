@@ -72,9 +72,9 @@ def look(rows, trusted, repo, api):
         if row["state"] != "open" and (not row["pull_request"].get("merged_at") or {x["name"] for x in row["labels"]} & KINDS):
             continue
         try:
-            name = f"refs/sorted/{row['number']}"
-            git("fetch", "-q", "--no-write-fetch-head", f"https://github.com/{repo}", f"+refs/pull/{row['number']}/head:{name}")
-            found.append((row, facts(api(f"pulls/{row['number']}")["base"]["sha"], name)))
+            git("fetch", "-q", "--no-write-fetch-head", f"https://github.com/{repo}", f"refs/pull/{row['number']}/head")
+            pull = api(f"pulls/{row['number']}")
+            found.append((row, facts(pull["base"]["sha"], pull["head"]["sha"])))
         except subprocess.CalledProcessError:
             print(f"#{row['number']} could not be read, so it keeps its place and labels.")
     return found

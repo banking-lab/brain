@@ -51,7 +51,7 @@ class SortTests(unittest.TestCase):
                    {k: v for k, v in pull().items() if k != "pull_request"}]
         with unittest.mock.patch.object(pulls, "git"), unittest.mock.patch.object(pulls, "facts", return_value="facts"):
             wanted = [pull(), pull(pulls.RULES), pull(state="closed", pull_request=merged)]
-            self.assertEqual(pulls.look(skipped + wanted, {"MEMBER"}, "a/b", lambda p: {"base": {"sha": "x"}}),
+            self.assertEqual(pulls.look(skipped + wanted, {"MEMBER"}, "a/b", lambda p: {"base": {"sha": "x"}, "head": {"sha": "y"}}),
                              [(w, "facts") for w in wanted])
         with unittest.mock.patch.object(pulls, "git", side_effect=subprocess.CalledProcessError(1, "git")), \
                 redirect_stdout(StringIO()) as out:

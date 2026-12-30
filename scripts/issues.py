@@ -113,12 +113,10 @@ def label_names(issue):
     return {n.casefold() if n.casefold() in MANAGED else n for n in names}
 
 
-def plan(tasks, issues, moving=()):
-    """List the changes as (issue number or None, fields). Issues of strangers and other issues are left alone."""
-    check(tasks)
-    known = {t["id"] for t in tasks}
+def match(tasks, issues):
+    """The issue of each task, further copies, and labelled issues without a task. Nothing else is an issue of the queue."""
     titles = {name(t): t["id"] for t in tasks}
-    found, extra, bare = {}, [], []
+    found, extra, bare, lost = {}, [], [], []
     for issue in sorted(issues, key=lambda i: i["number"]):
         labelled = OWN in label_names(issue)
         if "pull_request" in issue or not (labelled or issue.get("author_association") in TRUSTED):
@@ -137,7 +135,18 @@ def plan(tasks, issues, moving=()):
         key = titles.get(issue["title"])
         if key and key not in found:
             found[key] = issue
-        elif issue["state"] == "open":
+        else:
+            lost.append(issue)
+    return found, extra, lost
+
+
+def plan(tasks, issues, moving=()):
+    """List the changes as (issue number or None, fields). Issues of strangers and other issues are left alone."""
+    check(tasks)
+    known = {t["id"] for t in tasks}
+    found, extra, lost = match(tasks, issues)
+    for issue in lost:
+        if issue["state"] == "open":
             print(f"#{issue['number']} has the label {OWN} and no task. Close it by hand or remove the label.")
     extra += [i for key, i in found.items() if key not in known]
     steps = [(i["number"], {"state": "closed", "state_reason": "not_planned"}) for i in extra if i["state"] == "open"]
@@ -171,7 +180,7 @@ def sort(tasks, rows, looked):
     # A change to the list of its rules belongs to the first release, also if it finishes no task.
     stages = {release.NOTE: MILESTONES[0], **{t["id"]: t["milestone"] for t in tasks if t.get("milestone")}}
     now = {r["number"]: r for r in rows}
-    numbers = {signed(r["body"])[0]: r["number"] for r in rows if "pull_request" not in r and r["state"] == "open"}
+    numbers = {key: i["number"] for key, i in match(tasks, rows)[0].items() if i["state"] == "open"}
     return [(p["number"], c) for p, f in looked if (c := pulls.change(now[p["number"]], f, stages, numbers))]
 
 
@@ -222,7 +231,8 @@ def main(argv=None):
     parser.add_argument("--apply", action="store_true", help="change the issues. Without it only print the differences")
     parser.add_argument("--pull", type=int, metavar="N", help="sort only this pull request and leave the issues alone")
     args = parser.parse_args(argv)
-    answers, looked = {}, None
+    # The list may not show a new pull request yet.
+    answers, looked = {args.pull: api(f"issues/{args.pull}")} if args.pull else {}, None
     for _ in range(6):
         # Never the working tree or a fork, so that unmerged work is not published.
         subprocess.run(["git", "fetch", "-q", f"https://github.com/{REPO}", "main"], check=True)
@@ -259,7 +269,8 @@ def main(argv=None):
                 api(f"milestones/{first['number']}", {"description": text}, "PATCH")
         if not steps or not args.apply:
             for row in pulls.homeless(rows):
-                print(f"#{row['number']} shows no place: {row['title']}")
+                # An agent reads this, so it does not repeat what a stranger wrote.
+                print(f"#{row['number']} shows no place" + (f": {row['title']}" if row.get("author_association") in TRUSTED else ""))
             print(f"{len(steps)} to change. The queue on main has "
                   f"{sum(t['state'] != 'done' for t in tasks)} unfinished tasks.")
             return
