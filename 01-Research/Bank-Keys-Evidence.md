@@ -35,3 +35,5 @@ Morocco: no text on this subject was searched for in this task. [[Installation-E
 ## Independent challenge
 
 A reader who had seen no proposal followed one payment of €50 from BE to FR through the keys on 30 December 2026, at commit `ef8ef56`. The reader named 14 situations and seven gaps in the older text. The most harmful were a false rejection signed with the key of a service, a restored copy that revives a stolen key, a thief who reports the theft and offers a new key, and a repeat that is held as isolated because its first copy came too late. The rules and cases answer each of them, except the loss between the banks, which is question 83, and the approved clearing rules, which do not mention a stolen key.
+
+A second reader then walked the first draft, commit `466c4d4`, through its cases and 14 situations of its own. It confirmed the sources. It found three serious faults, which are corrected. A restored copy could make a stolen key valid again. The end of one side's key stopped the messages of the other side as well. A forged message could keep the message ID of a genuine one.

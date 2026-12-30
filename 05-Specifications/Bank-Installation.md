@@ -67,7 +67,7 @@ A product that another bank or a service cannot confirm yet stays off. It does n
 
 A closed bank still owes what other rules demand. These steps go on, and all of them reach the outside record:
 
-- making a signing key known, and the link check in [[Bank-Keys]], which moves no money
+- the steps on signing keys in [[Bank-Keys]]: creating one, making it known, pausing it, ending a pause and the link check. None of them moves money
 - receiving messages, orders to withdraw, reports, denials and complaints, by another route if the software cannot take them
 - blocks, freezes and suspensions, at once
 - refunds, restorations, hold releases, notices and answers to other banks on the day that their rule names. After a restore the limits in **Restored copy** apply
@@ -102,7 +102,7 @@ Each use of this part alerts all administrators, the reserve approvers and the a
 1. **Before.** The change is proposed and approved under SYS-02. The bank checks that the release is the one that the vendor published. It checks that the release can read the bank's store and still speaks a message version that each other bank and service has agreed, see **Across releases** in [[Message-Contracts]]. If one check fails, the new release does not start, and the old one goes on.
 2. **Cut.** The bank closes. The old release finishes or records what it began. The bank takes a backup and a list of all balances, holds, suspense items, restrictions, limits used, orders and messages with their state and keys, open cases, alerts and losses, rights and the next numbers.
 3. **One generation acts.** From the cut until the end only the newest generation can book or send. Every exit for money or messages refuses an older one, also if an old process wakes up later.
-4. **After.** The new release makes the same list before it books or enters anything else. The bank opens only if both lists agree and every difference that the release announced is explained. A missing value is never read as zero, none or unlimited.
+4. **After.** The new release makes the same list before it books or enters anything else. The link checks of KEY-07 follow and count as a step of the upgrade. The bank opens only if both lists agree and every difference that the release announced is explained. A missing value is never read as zero, none or unlimited.
 5. **What happened meanwhile.** Everything taken or done during the upgrade stands in the outside record, such as messages, reports, denials, blocks, withdrawals and refunds that were due. Each is entered once in whichever release will open, after the lists and before it opens. The receipt of a message is confirmed to another bank or service only when the outside record holds it.
 6. **Open orders.** Message IDs, stored messages, order keys, terms and last days stay as they were. A repeated request is compared in the way that applied when the first one was stored. A last day never moves later because of an upgrade. SCT-03 decides whether a stored message may be sent again.
 

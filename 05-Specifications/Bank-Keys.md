@@ -37,7 +37,7 @@ Everything here is simulated. No real certificate, key or network is used, and n
 ## Making a key known
 
 1. The owner sends the public part. Until it is confirmed it is *announced*. Nothing signed with it counts.
-2. Over the second path both sides compare the owner, the link, the fingerprint, the start and the end. On each side one person compares and another confirms the entry. The person who created the key is neither of the two on the owner's side, if the owner has enough people. Otherwise a reserve approver takes one part.
+2. Over the second path both sides compare the owner, the link, the fingerprint, the start and the end. On each side one person compares and another confirms the entry. The person who proposed the key is neither of the two on the owner's side. If no second administrator is left, a reserve approver takes that part.
 3. If one fact differs, or the contact cannot be reached, the key stays announced, and both sides raise an alert. An earlier key goes on until its own end.
 4. A start or end is one instant in UTC. Both sides name it also in their local time when they confirm. The start belongs to the period and the end does not.
 5. The first two keys of a link are made known in the same way. The written agreement to join names the contacts of the second path.
@@ -49,7 +49,7 @@ Everything here is simulated. No real certificate, key or network is used, and n
 3. **Once.** A message that passed keeps this result. An item that waits in a queue is not checked again when its key ends. Only a theft changes this, see below.
 4. **Failure.** A message with an unknown, announced, paused or ended key, or with the key of somebody else, is isolated. It has not passed the first step of validation in [[Message-Contracts]]. Its message ID is therefore not taken, and a forged message cannot block the genuine one with the same ID. Nobody answers it over the link.
 5. **Repeat.** A stored message that is sent after a change of keys carries the signature of the current key. Its ID, content and creation time stay. A new signature is no other content. If an earlier copy was isolated for its key, the repeat is the first one that counts, with its own receipt time. The isolated copy is then closed as a repeat.
-6. **Late, but genuine.** The sender can also confirm an isolated message by the second path. Whichever comes first counts, the confirmation or the repeat. The other changes nothing. If the fault was the receiver's, for example because it had not entered a confirmed key, the message is processed once with its original receipt time, as [[Message-Contracts]] says.
+6. **Late, but genuine.** The sender can also confirm an isolated message by the second path. Whichever comes first counts, the confirmation or the repeat. The other changes nothing. If the fault was the receiver's, for example because it had lost the entry of a confirmed key, the message is processed once with its original receipt time, as [[Message-Contracts]] says.
 7. **Relayed messages.** Each side checks the signature of the side from which it gets the message. FR therefore checks the ordinary service and not BE. The service names the bank whose key it checked. Who may give a result remains with MSG-04.
 
 The bank that sent an isolated message sees no result. It follows SCT-21 in [[Ordinary-Transfers]] and neither pays again nor gives the money back for that reason alone.
@@ -61,7 +61,7 @@ The bank that sent an isolated message sees no result. It follows SCT-21 in [[Or
 3. The sender does a link check with the new key. Only after a correct answer does it sign other messages with it. An entry in its own list does not prove that the other side is ready.
 4. If the link check fails, the sender goes on with the old key until its end. It repeats the check after the fault is found.
 5. At the end the receiver accepts the old key no more. The sender destroys the secret part. Both keep the public part and the list, so that old messages can still be checked for as long as they are kept under OPS-05.
-6. If no new key is ready at the end, the link is not operational under CFG-02. The bank refuses new orders for it before a hold. For an order that it has already accepted, **Asking for a missing result** in [[Ordinary-Transfers]] says what happens if it cannot leave before its last window. No period stops. Messages of the other side with its own valid key still count.
+6. If no new key is ready at the end, the bank *cannot sign*. This stops only its own sending. The link stays on in CFG-02, so messages of the other side with its own valid key still count, and the service rejects nothing that is on its way to this bank. It is no lost route under CFG-04 either. The bank refuses new orders for this link before a hold. An order that it has already accepted waits. If an ordinary one cannot leave before its last window, step 7 of **Asking for a missing result** in [[Ordinary-Transfers]] applies. An international one follows its agreed time under UNF-02 or UNF-03, and an instant one the clock of [[Instant-Transfers]]. No period stops.
 
 A bank never switches a link off to change a key. The service would reject each item that arrives in that time.
 
@@ -69,31 +69,34 @@ A bank never switches a link off to change a key. The service would reject each 
 
 1. **Who can report.** Anybody can, also the other side if it sees a message that cannot be genuine. No proof is asked first.
 2. **Pause.** The side that takes the report pauses the key at once. One person is enough. New messages signed with it are isolated and not rejected. So are those that have moved no money yet, such as an item that waits in the queue of a service. The person records who reported, when and how, and calls the owner by the second path within 30 minutes. A call back to a number that the reporter gave does not count.
-3. **The owner denies it.** Two people end the pause. The isolated messages are processed once with their original receipt time, and a waiting item gets its place back. If a last window has passed, the rules of the product decide.
-4. **The owner confirms it.** The key ended at the time of the first report. The owner names the time from which it may have been in other hands. If it does not know, that is the time of the key's first use. A key that has ended this way never comes back, also if the report turns out to be wrong later.
-5. **The owner cannot be reached.** The pause stays. The case goes to the last decision maker of the side that paused. Nobody lifts it without the owner.
-6. **Everybody who accepts the key.** The owner tells them itself by the second path, at once and one by one, and records each confirmation. A service whose key is stolen tells both banks.
-7. **No new key by a report.** Whoever reports a theft may offer a new key in the same call. It is only announced. KEY-02 and the link check of KEY-07 come first, so a thief cannot replace a key by reporting it.
-8. **Inside the bank.** If the suspicion is against an administrator, the suspension under SYS-02 comes first. Every key whose creation or confirmation that person took part in is reported under this part.
+3. **A window at the same time.** A report that the service recorded up to the time of a window pauses the key for that pass. One that it recorded later takes effect after the pass. What settled in the pass is settled.
+4. **The owner denies it.** Two people end the pause. If only one can act, a key stays paused and the case goes to the last decision maker of that side. The isolated messages are processed once with their original receipt time, and a waiting item gets its place back. If a last window has passed, the rules of the product decide.
+5. **The owner confirms it.** The key ended at the time of the report that began this pause. The owner names the time from which it may have been in other hands. If it does not know, that is the time of the key's first use. A key that has ended this way never comes back, also if the report turns out to be wrong later.
+6. **The owner cannot be reached.** The pause stays. The case goes to the last decision maker of the side that paused. Nobody lifts it without the owner.
+7. **Everybody who accepts the key.** The owner tells them itself by the second path, at once and one by one, and records each confirmation. A service whose key is stolen tells both banks.
+8. **No new key by a report.** Whoever reports a theft may offer a new key in the same call. It is only announced. KEY-02 and the link check of KEY-07 come first, so a thief cannot replace a key by reporting it.
+9. **Inside the bank.** If the suspicion is against an administrator, the suspension under SYS-02 comes first. Every key whose creation or confirmation that person took part in is reported under this part.
 
-The owner itself stops signing with the key when it learns of the suspicion. Its link is not operational for new orders until the next key works.
+The owner itself stops signing with the key when it learns of the suspicion. Until the next key works it cannot sign, as step 6 of **Renewing a key** says.
 
 ## Messages under a stolen key
 
 These steps begin when the owner has confirmed the theft. Until then the pause isolates everything that was signed with the key and has moved no money.
 
 1. **Which messages.** All that were received with the key from the time that the owner named. A message that was received earlier counts, because nobody else had the key then. If the pause isolated it, it gets its place back.
-2. **No money moved yet.** Each is isolated until the owner has compared it with what it really sent. The owner hands over a list of the message IDs and contents by the second path. Two operators of the owner confirm it. A repeat with the same ID and content under a new key that KEY-02 has confirmed is an equal proof. At a service two of its own operators then record the finding, as **Messages that a service has isolated** in [[Clearing-Settlement]] says.
+2. **No money moved yet.** Each is isolated until the owner has compared it with what it really sent. The owner hands over a list of the message IDs and contents by the second path. Two operators of the owner confirm it. A repeat with the same ID and content under a new key that KEY-02 has confirmed is an equal proof. A forged message that passed the check has taken its message ID. Once it is found forged, it gives the ID up. The genuine message with the same ID counts from its own receipt and is no conflict. At a service two of its own operators then record the finding, as **Messages that a service has isolated** in [[Clearing-Settlement]] says.
 3. **Order.** Messages whose last window comes first are compared first. A confirmed item keeps its place in the queue. If its last window has passed, the service rejects it and SCT-04 applies. If a Return misses its window, the rule for a late Return in [[Clearing-Settlement]] applies, and the money is still owed to the payer's bank.
-4. **A window at the same time.** A confirmed report that the service recorded up to the time of the window counts for that pass. One that it recorded later is handled after the pass. What settled in the pass is settled.
-5. **Already booked or settled.** It stays. Both sides list these payments and open a discrepancy under REC-07 for each that the owner did not send. A customer who was debited follows EXC-07 or EXC-11. No side reverses an entry alone.
-6. **Passed on.** Whoever has already passed such a payment on tells the next bank at once. That bank decides under its own rules whether money that is not credited yet can wait.
-7. **A key of a service.** The banks isolate results and items that they received with it from the named time and have not acted on. For each one on which they did act, they compare with the record of the service by the second path. The position that a stolen key signed proves nothing.
+4. **Already booked or settled.** It stays. Both sides list these payments and open a discrepancy under REC-07 for each that the owner did not send. A customer who was debited follows EXC-07 or EXC-11. No side reverses an entry alone.
+5. **Passed on.** Whoever has already passed such a payment on tells the next bank at once. That bank decides under its own rules whether money that is not credited yet can wait.
+6. **Cancellations.** An item that a forged request cancelled stays cancelled, and the payer gets the money back as after any cancellation. The bank tells the payer that the order was not carried out. A genuine request that was isolated is carried out once it is confirmed. If the item has settled in the meantime, the answer says so.
+7. **A key of a service, or of FR as the bank between.** The banks isolate results, bookings and items that they received with it from the named time and have not acted on. For each one on which they did act, they compare with the owner's own record by the second path. The position that a stolen key signed proves nothing.
    - *A false rejection.* The payer has the money back under SCT-04, and the item may still wait at the service. The bank asks the service at once to cancel it, as **Cancelling** in [[Clearing-Settlement]] allows. If it is cancelled, nothing more is owed. If it settles, the settlement stands. The bank then debits its exposure and credits its settlement asset, as if it had given the money back under SCT-18. Once the credit of the payee is proven, **Success after the money was given back** in [[Unfinished-Payments]] applies, also after a false rejection. The payer is debited only with a new agreement.
-   - *A false settlement.* The bank has credited a payee without money. It records the difference to its real position under REC-07. The rules for a wrong credit apply to the payee, and nothing is taken automatically.
+   - *A false result of FR for an international payment.* A proven booking at FR stands. If the payer already has the money back, UNF-03 and UNF-06 say what follows. If FR never booked, the payment goes on as one without a result under UNF-01.
+   - *A false settlement at the payer's bank.* The bank has cleared its payable although the item still waits or has ended. It opens the payable again against its settlement asset. The questions under SCT-21 start again, and the true result then applies.
+   - *A false settlement at the payee's bank.* The bank has credited a payee without money. It records the difference to its real position under REC-07. The rules for a wrong credit apply to the payee, and nothing is taken automatically.
 8. **The loss.** Who bears it between the banks is question 83 in [[Owner-Choices]]. Until then the amount is an open case under EXC-13.
 
-[[Clearing-Settlement]] is approved and says that an accepted item goes on when a flag changes later. A stolen key is no flag, and that note does not mention one. The pause and steps 2 and 4 therefore add to what is approved. They need a review together with that note before they count.
+[[Clearing-Settlement]] is approved and says that an accepted item goes on when a flag changes later. A stolen key is no flag, and that note does not mention one. The pause, its effect at a window and step 2 therefore add to what is approved. They need a review together with that note before they count.
 
 ## Showing that a link works
 
@@ -119,10 +122,10 @@ A rehearsal of one product, direction or message version says nothing about anot
 
 | Change | What is needed |
 |---|---|
-| New key or new address | Link check, before the first other message |
+| New key or new address | Link check, before the first other message. The old key or address goes on until then. If it no longer works, the bank cannot sign or send and refuses new orders before a hold |
 | Upgrade or restore of either side | Link check in both directions |
 | New product, direction or message version | Rehearsal of that part and a link check |
-| Link closed after a theft | New key under KEY-02 and a link check. The messages of the time in question are compared, but a link can open before all of them are explained |
+| Key ended after a theft | New key under KEY-02 and a link check. The messages of the time in question are compared, but other messages can go on before all of them are explained |
 
 A real payment of one cent is no test. It is final, needs a real payer and leaves a second payment behind when it is sent back.
 
@@ -130,8 +133,8 @@ A real payment of one cent is no test. It is final, needs a real payer and leave
 
 SYS-08 decides when a restored bank opens. For keys this comes in addition:
 
-1. A copy can show a stolen key as valid and lack the newest one. The restored side signs nothing, and acts on no message, until its list of keys agrees with the outside record.
-2. It asks each other side by the second path which keys of both are valid, and since when. If the answers differ, the later end counts as true, and the key does not come back.
+1. A copy can show a stolen key as valid and lack the newest one. The restored side signs nothing, and acts on no message, until its list of keys agrees with the outside record or, if that is lost, with the answers under step 2.
+2. It asks each other side by the second path which keys of both are valid, and since when. If the answers differ, the earlier end counts. An end or a report that any side has recorded is never undone.
 3. If the current secret part is not there, the owner creates a new key. The old one ends when the new one passes its link check, or at once if nobody can say where the secret part is.
 4. A message that arrives before step 2 is complete is kept with its receipt time and isolated. The check then uses the period of the key at that receipt time.
 5. A simulated service that is restored follows the same steps with each bank. What a restored service must do about its items is not covered here.
