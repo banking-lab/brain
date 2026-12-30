@@ -55,6 +55,7 @@ Question A has three smaller parts that were not asked yet:
 | 22 | May money that a bank still owes after a closing go to a public fund? | Yes, after five years at BE and ten at FR and MA, with a decision each time | It stays at the bank without an end | [[Former-Holder-Money]] |
 | 23 | Does a bank ever refuse to pay a former holder because the claim is too old? | No | Yes, once counsel has confirmed the time limits | [[Former-Holder-Money]] |
 | 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part, with exceptions in the note. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
+| 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
 | 25 | Does a notice that ends a mandate count at once and in any form? | Yes | Only in writing or after one to three days. The former agent can then still pay | [[Account-Mandates]] |
 | 26 | Can one joint holder end the mandate of an agent of all? | Yes, in every country | At MA all must sign, and the agent stays until then | [[Account-Mandates]] |
 | 27 | Can a holder be added to or taken off an open account? | No, a new account is opened | Yes if all agree. Many rules then need a date for each holder | [[Account-Mandates]] |
@@ -76,7 +77,7 @@ Question A has three smaller parts that were not asked yet:
 | 38 | Is an order accepted with an expired document? | Only with a second valid document or, at BE and FR, with a check by a second employee | It is refused until there is a valid one | [[Branch-Orders]] |
 | 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
 | 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
-| 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
+| 42 | The last day for an answer of a customer is a Saturday, a Sunday or a holiday. May the customer still answer on the next business day? | Yes, at all three banks. The law says so at BE, and at MA for legal holidays | At MA only after a legal holiday, and at FR only if a court asks for it. A customer whose bank is closed then has less time | [[Counting-Periods]] |
 
 ## Values
 
@@ -96,6 +97,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
 | Information and branch | Statement by the fifth business day, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
+| Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so, see [[Counting-Periods]] |
 
 ## Not in this list
 

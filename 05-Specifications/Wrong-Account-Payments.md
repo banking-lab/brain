@@ -6,7 +6,7 @@ This note covers a payment that the payer ordered and that reached somebody the 
 
 **Which rule comes first.** If the payer denies the order, or somebody other than a bank in the payment changed the account number after the payer wrote the order, EXC-07 to EXC-12 apply. A bank that used another number for an order that the payer gave follows WAP-05 and not EXC-09. A payment sent twice follows EXC-09. A payment for a wrong amount follows WAP-08. A restricted or closed account follows [[Account-Lifecycle]], and a dead holder or one who lost control [[Account-Holder-Events]]. Money that fits no payment follows EXC-01. A suspicion of crime follows [[Stopped-Payments]] in addition to this note.
 
-**Words.** The *ordered number* is the account number that the payer confirmed. The *payee check* compares it with the name that the payer entered, see VOP-01 to VOP-04. The *wrong payee* is the holder who received the money.
+**Words.** The *ordered number* is the account number that the payer confirmed. The *payee check* compares it with the name that the payer entered, see VOP-01 to VOP-04. The *wrong payee* is the holder who received the money. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
 
 ## Rules
 
