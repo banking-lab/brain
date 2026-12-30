@@ -279,7 +279,9 @@ class RunTests(unittest.TestCase):
     def test_sorts_a_pull_request_after_the_issues(self):
         pull = {"number": 50, "state": "open", "milestone": None, "labels": [], "body": "Text.", "title": "P",
                 "pull_request": {"merged_at": None}, "author_association": "MEMBER", "updated_at": "0"}
-        fact = {"files": ["05-Specifications/A.md"], "finished": ["one"], "approval": False}
+        fact = {"files": ["05-Specifications/A.md", release.NOTE], "finished": ["one"], "approval": False}
+        listed = issues.sort([task()], [pull], [(pull, {**fact, "finished": []})])
+        self.assertEqual(listed, [(50, {"milestone": issues.MILESTONES[0], "labels": ["banking rules"]})])
         with patch.object(issues.pulls, "look", return_value=[(pull, fact)]):
             out = self.run_main([task(milestone=issues.MILESTONES[1])], "--apply", store={50: pull})
         self.assertIn("0 to change", out)

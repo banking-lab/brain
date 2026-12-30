@@ -8,9 +8,10 @@ import sys
 import tempfile
 
 try:
-    from . import pulls
+    from . import pulls, release
 except ImportError:
     import pulls
+    import release
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "banking-lab/brain"
@@ -167,7 +168,8 @@ def plan(tasks, issues, moving=()):
 
 def sort(tasks, rows, looked):
     """What the pull requests lack, once the issues are right."""
-    stages = {t["id"]: t["milestone"] for t in tasks if t.get("milestone")}
+    # A change to the list of its rules belongs to the first release, also if it finishes no task.
+    stages = {release.NOTE: MILESTONES[0], **{t["id"]: t["milestone"] for t in tasks if t.get("milestone")}}
     now = {r["number"]: r for r in rows}
     numbers = {signed(r["body"])[0]: r["number"] for r in rows if "pull_request" not in r and r["state"] == "open"}
     return [(p["number"], c) for p, f in looked if (c := pulls.change(now[p["number"]], f, stages, numbers))]

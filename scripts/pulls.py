@@ -40,13 +40,13 @@ def kind(fact):
 
 
 def change(pull, fact, milestones, issues):
-    """What the pull request lacks. milestones and issues map a task to its milestone and its open issue."""
+    """What the pull request lacks. milestones maps a task or a file to a milestone, issues a task to its open issue."""
     labels = {x["name"] for x in pull["labels"]}
     result, new = {}, set(labels)
     if not labels & KINDS:
         new.add(kind(fact))
     if not pull["milestone"] and not new & {LATER, METHOD}:
-        stage = next((milestones[t] for t in fact["finished"] if milestones.get(t)), None)
+        stage = next((milestones[t] for t in [*fact["finished"], *fact["files"]] if milestones.get(t)), None)
         if stage:
             result["milestone"] = stage
         elif pull["state"] == "open":
