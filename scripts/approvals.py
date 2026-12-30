@@ -50,27 +50,6 @@ def causes(old, new, rule):
     return [f"{name}: {', '.join(why)}" for name, why in found.items()]
 
 
-def unrelated(old, new, rule):
-    """Name the models behind a moved revision when none of them checks the rule set. Otherwise return nothing."""
-    def rest(audit):
-        return [part for part in audit.inputs(rule) + audit.verified_inputs(rule) if part[0] != "Reviewed-Scope.json"]
-
-    if not (old.verification and new.verification) or rest(old) != rest(new):
-        return []
-    before, after = old.verification.baseline, new.verification.baseline
-    names = set()
-    for key in before.keys() | after.keys():
-        a, b = before.get(key), after.get(key)
-        if a == b:
-            continue
-        if key not in ("bindings", "coverage"):
-            return []
-        a, b = a or {}, b or {}
-        names |= {g for g in a.keys() | b.keys() if a.get(g) != b.get(g)}
-    groups = old.verified_groups(rule) | new.verified_groups(rule)
-    return sorted(research.spec_checks.LABEL.get(g, g) for g in names) if groups and not names & groups else []
-
-
 def read_log(root, tree):
     if not git(root, "ls-tree", tree, "--", LOG):
         return ""
@@ -147,16 +126,22 @@ COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
 # The deadline B and the calendar that says which days are open.
 DEADLINE = ("Research draft", "Use a unique posting role")
 READS = {
+    "Account-Change-Basics": {**COMMON, "Account-Holder-Events": ("## A sent order that settles", "**Orders without valid consent.**"),
+                              "Account-Lifecycle": ("**Returned payments.**",), "Joint-Account-Events": ("## Objection",), "Stopped-Payments": ("## How a stop ends",)},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
+    "Customer-Accounts": {**COMMON, "Account-Holder-Events": ("## A sent order that settles",), "Account-Lifecycle": ("**Restricted amount.**",), "Account-Mandates": ("## Recording a power",),
+                          "Correspondent-Operations": ("| Direction |",), "Instant-Transfers": ("### Investigation and accounting",)},
     "Delayed-Confirmation": {**COMMON, **dict.fromkeys(("Instant-Transfers", "Payment-Recovery", "Payment-Rules"), ("# ",))},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
     "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
     "Operational-Evidence": {"Ordinary-Transfers": DEADLINE},
     "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": DEADLINE},
+    "Ordinary-Transfers": {**COMMON, "Stopped-Payments": ("## Before sending", "## How a stop ends")},
     "Payment-Entry": {**COMMON, "Payment-Rules": ("## Which route", "## Which amount")},
     "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
+    "Payment-Recovery": {**COMMON, "Foreign-Exchange": ("| Direction |",)},
 }
 
 
@@ -287,10 +272,6 @@ def warnings(root, base, tree):
                 advice = f" {again[0].upper()}{again[1:]}, or mark the line withdrawn."
             if was and was != current:
                 text += " Changed here: " + "; ".join(causes(old, now, rule)) + "."
-                # Measured from the text that the line covers, never from one that was already stale.
-                if was in revisions and not code and (others := unrelated(old, now, rule)):
-                    text += (f" Only the recorded state of other checks moved it ({', '.join(others)}). The rules and "
-                             f"checks of {rule} are unchanged, but the {name} no longer counts.")
         except (ValueError, KeyError, OSError) as error:
             text += f" The cause is unknown because the earlier files cannot be read ({error})."
         result.append(text + advice)

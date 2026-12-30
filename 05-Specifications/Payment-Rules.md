@@ -44,13 +44,7 @@ Count successful amounts, active reservations and any retained unresolved amount
 
 ## Ordinary entry in both directions
 
-Use [[Ordinary-Evidence]] and [[Ordinary-Cases]]. This rule follows the eight gates of [[Payment-Entry]]. An inquiry cannot authorize payment.
-
-| Rule | Condition | Decision |
-|---|---|---|
-| ENT-10 | An ordinary order has passed the eight gates | Check the policy in force, then any agreed bank ceiling, then available funds. Reserve once. Recheck at dispatch. Definitive loss cancels unsent hold, changed terms need a separate new consent. |
-
-For R1 the product ceiling is explicitly absent or a positive EUR per-order value with a bank, version and effective interval. Equality passes. Above it use BANK_LIMIT before INSUFFICIENT_FUNDS. Missing or ambiguous setting yields REVIEW. No instant daily counter. Use the policy at placement and verify continuing eligibility before send. A change cannot silently rewrite an accepted instruction. Route unresolved contractual effects to immediate review while retaining the deadline. Apply the refusal notice duty in [[Ordinary-Transfers]] to actual PSP refusals, respecting confidentiality and agreed conditions.
+After the eight gates of [[Payment-Entry]], ENT-10 in [[Ordinary-Transfers]] tests the limit of the bank and the available money and accepts the order.
 
 ## Direct instant entry
 

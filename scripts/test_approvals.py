@@ -497,8 +497,16 @@ class VerifiedRuleTests(TestCase):
         # What each reader needs, in the words of the text, so that nobody can drop an entry unnoticed.
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
-                *((r, "Business-Specifications", common) for r in ("Bank-Configuration", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases", "Payment-Exception-Basics")),
+                *((r, "Business-Specifications", common) for r in (
+                    "Account-Change-Basics", "Bank-Configuration", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
+                    "Ordinary-Transfers", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
+                ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),
+                ("Account-Change-Basics", "Joint-Account-Events", ("Objection",)), ("Customer-Accounts", "Account-Holder-Events", ("A sent order that settles",)),
+                *((r, "Stopped-Payments", ("How a stop ends",)) for r in ("Account-Change-Basics", "Ordinary-Transfers")), ("Ordinary-Transfers", "Stopped-Payments", ("Before sending",)),
+                ("Customer-Accounts", "Account-Lifecycle", ("protected by law",)), ("Customer-Accounts", "Account-Mandates", ("Recording a power",)),
+                ("Customer-Accounts", "Correspondent-Operations", ("| BE → MA |",)), ("Customer-Accounts", "Instant-Transfers", ("Investigation and accounting",)),
+                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)),
                 ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
                 ("Corridor-Cases", "Correspondent-Operations", ("| BE → MA |",)), ("Corridor-Cases", "Foreign-Exchange", ("| Into MA |",)),
                 ("Corridor-Cases", "Moroccan-Exchange-Controls", ("MAD-07", "Independent checks", "restricted EUR suspense")),
@@ -539,34 +547,73 @@ class VerifiedRuleTests(TestCase):
             if re.search(r"\b(?:appl(?:y|ies|ied|ying)|follows?|(?:re-?)?us(?:e|es|ing)|comply|observe|governs?)\b|\b(?:under|per) \[\[", sentence, re.I):
                 yield from ((note, sentence) for note in sorted(approvals.linked(sentence)))
 
-    def test_state_of_other_checks_is_called_unrelated(self):
-        """Books pins rows that MSG-09 never uses, yet one shared file holds the state of every check."""
+    def test_only_its_own_checks_move_a_revision(self):
+        """Books and Ordinary pin rows that MSG-09 never uses. Their state must not undo its approval, and its own state must."""
         root = Path(__file__).resolve().parents[1]
         old, new = (approvals.research.Audit(root, date.today()) for _ in range(2))
-        self.assertEqual(approvals.unrelated(old, new, "MSG-09"), [])
-        for table, keys, expected in (
-                ("bindings", "B", ["Books"]), ("coverage", "BX", ["Books", "Expanded corridor"]),
-                ("bindings", "M", []), ("coverage", "BP", []), ("sources", "B", [])):
-            baseline = {k: dict(v) if isinstance(v, dict) else v for k, v in old.verification.baseline.items()}
-            baseline[table].update(dict.fromkeys(keys, "changed"))
-            with self.subTest(table=table, keys=keys), patch.object(new.verification, "baseline", baseline):
-                self.assertNotEqual(old.attested("MSG-09"), new.attested("MSG-09"))
-                self.assertEqual(approvals.unrelated(old, new, "MSG-09"), expected)
-                with patch.dict(new.verification.pins, P="changed"):
-                    self.assertEqual(approvals.unrelated(old, new, "MSG-09"), [])
-        approved = f"- Owner approved MSG-09 {old.attested('MSG-09')}\n"
-        bindings = dict(old.verification.baseline["bindings"], B="changed")
-        # A line that was stale before, or names a wrong revision, covers another text.
-        # Nor may the checks themselves have changed, because both versions run the ones in this clone.
-        for line, code, covered in ((approved, "", True), (approved, "scripts/spec_checks.py", False),
-                                    ("- Owner approved MSG-09 " + "a" * 64 + "\n", "", False)):
-            with self.subTest(covered=covered, code=code), patch.object(approvals, "load", side_effect=[new, old]), \
-                    patch.object(approvals, "git", side_effect=lambda *a: code if a[-1] == "scripts" else ""), \
-                    patch.object(approvals, "read_log", return_value=line), \
-                    patch.dict(new.verification.baseline, bindings=bindings):
-                (text,) = approvals.warnings(root, "base", "tree")
-                self.assertEqual("Only the recorded state of other checks moved it (Books)" in text, covered)
-                self.assertEqual("but the owner approval no longer counts" in text, covered)
+        checks = new.verification
+        for table, key, moves in (("bindings", "O", False), ("coverage", "B", False), ("sources", "S321", False), ("bindings", "M", True),
+                                  ("coverage", "P", True), ("sources", "S067", True)):
+            self.assertIn(key, checks.baseline[table])
+            with self.subTest(table=table, key=key), patch.dict(checks.baseline[table], {key: "changed"}):
+                self.assertEqual(old.attested("MSG-09") != new.attested("MSG-09"), moves)
+        model = checks.notes["Verification-Model"]
+        for row, moves in (("| reject | O | SCT-04 |", False), ("| rejection | O | SCT-11 |", False), ("| item-identity | M | PRF-02 |", True),
+                           ("Match a unique trigger", True)):
+            self.assertEqual(model.count(row), 1)
+            with self.subTest(row=row), patch.dict(checks.notes, {"Verification-Model": model.replace(row, row + " changed")}):
+                self.assertEqual(old.attested("MSG-09") != new.attested("MSG-09"), moves)
+        with patch.dict(checks.pins, O="changed"):
+            self.assertEqual(old.attested("MSG-09"), new.attested("MSG-09"))
+        with patch.dict(checks.pins, M="changed"):
+            self.assertNotEqual(old.attested("MSG-09"), new.attested("MSG-09"))
+
+    def test_every_check_of_a_covered_rule_moves_the_revision(self):
+        """If this fails, somebody could weaken or delete a check of an approved rule while the approval stays valid."""
+        root = Path(__file__).resolve().parents[1]
+        audit = approvals.research.Audit(root, date.today())
+        checks, model = audit.verification, audit.verification.notes["Verification-Model"]
+        lines = model.splitlines()
+        word, paths = re.compile(r"\b[A-Z]{1,4}-?\d+\b"), {}
+        # Find each example in the raw note, so that this test does not share a mistake with the code that it checks.
+        for key, (_, rule, note, trigger, _) in checks.data["Path"].items():
+            (example,) = (line for line in checks.notes[note].splitlines() if line.startswith("|") and trigger in line and rule in word.findall(line))
+            paths[key] = {rule, *word.findall(example)}
+
+        def unnoticed(rule):
+            """Yield each row that can change or go away without moving the revision, with every rule that it names in any way."""
+            groups, scope = audit.verified_groups(rule), approvals.research.closure([rule], audit.dependencies)
+            before = checks.fingerprint(groups, scope)
+            for n, line in enumerate(lines):
+                for other in ([line + " weaker"], []):
+                    with patch.dict(checks.notes, {"Verification-Model": "\n".join(lines[:n] + other + lines[n + 1:])}):
+                        if line and checks.fingerprint(groups, scope) == before:
+                            cells = {cell.strip() for cell in line.split("|")}
+                            yield line, set(word.findall(line)).union(*(paths[c] for c in cells & paths.keys())) & scope
+
+        quiet = {rule: list(unnoticed(rule)) for rule in ("MSG-09", "CLR-08", "EXC-01", "SCT-06", "SCT-21")}
+        for rule, rows in quiet.items():
+            with self.subTest(rule=rule):
+                self.assertEqual([line for line, named in rows if named], [])
+        # The rows that an outside reviewer found, each with the sets that hold its rule, and rows of rules outside every set.
+        for row, moves in (("| unsent | O | SCT-03 |", {"SCT-06", "SCT-21"}), ("| reject | O | SCT-04 |", {"SCT-06", "SCT-21"}),
+                           ("| reject-send | O | SCT-11 |", {"SCT-06", "SCT-21"}), ("| cut | O | clearing | reject |", {"SCT-06", "SCT-21"}),
+                           ("| original-reference | D | MSG-02 |", quiet.keys()), ("| service-replay | I | CLR-06 |", {"CLR-08", "SCT-06", "SCT-21"}),
+                           ("| hold | X | ACC-02 |", {"SCT-06", "SCT-21"}), ("| repair-advice | X | COR-04 |", quiet.keys()),
+                           ("| absent-credit | I | payee | unapplied |", {"SCT-06", "SCT-21"}), ("| serial-reject | C | funding |", {"SCT-06", "SCT-21"}), ("| double | O | SCT-20 |", set()), ("| export | X | MAD-04 |", set())):
+            self.assertEqual(model.count(row), 1)
+            with self.subTest(row=row):
+                self.assertEqual({rule for rule, rows in quiet.items() if not any(line.startswith(row) for line, _ in rows)}, set(moves))
+        # A check in another group also rests on its example and on its claim about a source.
+        scope = approvals.research.closure(["SCT-21"], audit.dependencies)
+        before = checks.fingerprint(audit.verified_groups("SCT-21"), scope)
+        for table, key in ((checks.observed, "reject"), (checks.baseline["sources"], "S160")):
+            with self.subTest(key=key), patch.dict(table, {key: "changed"}):
+                self.assertNotEqual(checks.fingerprint(audit.verified_groups("SCT-21"), scope), before)
+
+    def test_changed_checks_are_named_as_a_possible_cause(self):
+        root = Path(__file__).resolve().parents[1]
+        old, new = (approvals.research.Audit(root, date.today()) for _ in range(2))
         # A change to the checks may be what moved the revision, so an old stale state is not asserted.
         for code in ("", "scripts/spec_checks.py"):
             with self.subTest(code=code), patch.object(approvals, "load", side_effect=[new, old]), \
