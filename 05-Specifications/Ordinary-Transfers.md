@@ -10,11 +10,13 @@ These rules follow one ordinary payment from the moment it has passed the gates 
 
 - the checks for signs of crime money and for listed names, and how a stop ends, in [[Stopped-Payments]]
 - what a death, a loss of control, an insolvency or the end of an account by the bank does to a payment, in [[Account-Holder-Events]]
-- how much money a legal restriction leaves free, in [[Account-Lifecycle]]
+- how much money a legal restriction leaves free, whether a freeze ends an unsent order, and what happens to money for a closed account that is restricted, in [[Account-Lifecycle]]
+- an objection of one holder of a joint account, in [[Joint-Account-Events]]
+- a bank that comes back from an older copy of its records, in [[Bank-Installation]]
 - who decides whether a withdrawal counts, whether the bank must pay back although nothing is proven, and whether it may ask for money back, in [[Transfer-Recovery]]
 - a payment that the payer denies or that went to the wrong account, in [[Payment-Exceptions]] and [[Wrong-Account-Payments]].
 
-Where one of them is needed and not yet approved, the case goes to REVIEW. An assigned person decides and records the reasons, and no time limit stops.
+If such a fact occurs and its draft is not approved, the case goes to REVIEW. Examples are an open alert, a death or a disputed withdrawal. An assigned person decides and records the reasons, and every time limit goes on running. The two checks of the first point are needed for every order. This set takes their result as given and says only that nothing is sent before they have passed.
 
 ## External constraints
 
@@ -32,7 +34,7 @@ Where one of them is needed and not yet approved, the case goes to REVIEW. An as
 
 | Rule | Condition | Action and result |
 |---|---|---|
-| ENT-10 | An ordinary order has passed the eight gates | Test the limit of the bank for one order first and the available money second. The first test that fails gives the result, REVIEW, BANK_LIMIT or INSUFFICIENT_FUNDS, and nothing is held. If a block of debits, a restriction, a closing or a holder event was recorded since the receipt, the result is REVIEW too. If both pass, accept the order. One durable step records the acceptance, the time of placing, D and one hold for the full amount. |
+| ENT-10 | An ordinary order has passed the eight gates | First, if a block of debits, a restriction, the end of the account or a holder event was recorded since the receipt, the result is REVIEW. Then test the limit of the bank for one order, and then the available money. The first test that fails gives the result, REVIEW, BANK_LIMIT or INSUFFICIENT_FUNDS, and nothing is held. If all pass, accept the order. One durable step records the acceptance, the time of placing, D and one hold for the full amount. |
 | SCT-01 | The order was placed on an open day before 16:00 | It counts as received when it was placed. D is that day. From then on the payer has no right to withdraw it alone. |
 | SCT-02 | The order was placed at 16:00 or later, or on a closed day | It counts as received on the next open day at 09:00, and D is that day. Hold the money at once, show the payer the later day, and debit nothing before D. If the payer asks to withdraw, follow **Withdrawal**. |
 | SCT-03 | The order counts as received | Send it as soon as every check in **Before sending** passes. In one durable step end the hold, debit the deposit, credit the payable, and store one instruction with its last window, then release one durable pacs.008 for delivery. That step is the sending, and it happens at most once for an order. While a check does not pass, nothing is sent and the hold stays. Once the last window has passed, follow **When an order can no longer be sent**. |
@@ -50,11 +52,11 @@ Where one of them is needed and not yet approved, the case goes to REVIEW. An as
 | Stops | No alert or stop that must be settled before sending is open. **Checks that stand in another note** lists them | [[Stopped-Payments]] says what follows and what the payer may be told |
 | Right to order | Nothing puts in doubt that the person had the right when the order was placed | REVIEW. Somebody who loses the right later has still given a valid order, and the loss is no withdrawal |
 | Withdrawal | The payer has not asked to withdraw, or it is decided that the request does not count | **Withdrawal** |
-| Account | It is open. No bank block of debits, legal restriction, death, loss of control, insolvency or ending of the account by the bank is recorded or reported for it, its holder or the money. A legal restriction does not matter if it was decided and recorded that the order uses only money that it leaves free | REVIEW. The order goes on by itself when the block or the restriction ends |
+| Account | It is open. No bank block of debits, legal restriction, death, loss of control, insolvency or ending of the account by the bank is recorded or reported for it, its holder or the money. A legal restriction does not matter if it was decided and recorded that the order uses only money that it leaves free | REVIEW. The order goes on by itself when the block or the restriction ends. After a death, a loss of control or an insolvency it needs a decision |
 | Route | CFG-02 still passes for this direction | The order waits and is sent as soon as the route is open again. A missing flag also alerts operations |
 | Record | The order, its hold and its history can be read | REVIEW |
 
-A request of the holder to close the account does not stop an accepted order.
+A request of a sole holder to close the account does not stop an accepted order. On a joint account it can be an objection, and then the order waits in REVIEW.
 
 All checks are read in the step of the sending itself, so that nothing can change in between. If a restriction and the sending meet, the one that the bank recorded first counts. The bank does not test its limit, the money or the name of the payee again. The hold has reserved the money, and the order keeps the terms that the payer authorised. A waiting order moves neither D nor the last window nor B. CFG-04 in [[Bank-Configuration]], which is not part of this set, ends an order when its route is lost. For an accepted ordinary order that is a route that is still closed when the last window has passed.
 
@@ -86,7 +88,7 @@ If the bank decides earlier that it refuses the order, it ends it and tells the 
 | Rule | Condition | Action and result |
 |---|---|---|
 | SCT-05 | The service has settled the item | *Payer's bank.* On the verified advice debit the payable and credit the settlement asset. The payer sees that the bank of the payee has the money. *Payee's bank.* On the item with its settlement ID debit the settlement asset and credit the payee's account at once, with the day of the settlement as value date. The payee can use the money at once. A restricted account follows ACC-27. If the account cannot be credited, the money goes to suspense, see **Which money goes back**. |
-| SCT-04 | The service proves that it rejected or cancelled the item before the settlement | Apply PRF-03. Check issuer, path, item, amount, reason and that nothing has settled. Then at once debit the payable and recredit deposit once, with the value date of the original debit. Tell the payer once, and close any open question. A restricted or closed account follows ACC-26. If the bank had already given the money back, or two results contradict each other, SCT-18 applies. |
+| SCT-04 | The service proves that it rejected or cancelled the item before the settlement | Apply PRF-03. Check issuer, path, item, amount, reason and that nothing has settled. Then at once debit the payable and recredit deposit once, with the value date of the original debit. Tell the payer once, and close any open question. If the payment can no longer be carried out in time, the bank also reviews at once what it owes the payer. A restricted or closed account follows ACC-26. If the bank had already given the money back, or two results contradict each other, SCT-18 applies. |
 | SCT-06 | The item has settled, and the payee's bank cannot credit it, because it does not hold the account number, the account was closed before the settlement, or ACC-27 sends the money on the return path | Credit suspense instead of the account. Send one Return of the full amount as soon as this is known. When it has settled, debit suspense and credit the settlement asset. The payer's bank debits its settlement asset and credits the payer at once with the value date of the original debit, or follows ACC-26 if the account is restricted or closed. Money that the payer already has back clears the exposure under SCT-18 instead. |
 | SCT-21 | A question is due under **Asking for a missing result** | Ask the service for this item by its original references, compare the answer with the entry for it in the bank's position at the service and follow the table there. Never send the payment again and move no money because an answer is missing. SCT-07 still applies at B. |
 | SCT-07 | B has come, the payment was sent, and neither the settlement nor a failure is proven | Open one overdue case. Ask the service for the item, alert operations and start to assess at once what the bank owes the payer, without waiting for an answer. Record a complaint, a dispute and a request to trace each by itself. Escalate at once what nobody has decided. Silence and answers without a result leave the case open. If it is still open 24 elapsed hours later, send one more alert. An alert moves no money. |
@@ -96,7 +98,7 @@ If the bank decides earlier that it refuses the order, it ends it and tells the 
 
 **Which money goes back.** An account that was still open at the settlement was entitled to the money. If it was closed before the bank booked the credit, the money belongs to the former holder and does not go back. The bank records it once as a named debt to that person, as ACC-26 does for a payer. If a legal restriction covers or could cover the money in suspense, nothing goes back, and the case goes to REVIEW. [[Account-Lifecycle]] has a draft for it.
 
-**Return.** Its last window is 16:00 on the third open day after the settlement. The reason must be true. For a number that the bank does not hold it is AC01, for a closed account AC04, or MS03 if AC04 may not be disclosed, and for an account blocked for any transaction AC06 (S176). Suspense is debited only when the Return has settled. If it is rejected for lack of cover or because the link is off, the money stays in suspense, an overdue case opens, and the bank sends a new Return as soon as it can. If the result of a Return is missing, the payee's bank asks for it at the times of SCT-21. If nothing is proven when its last window has passed, an overdue case opens with one alert, and no second Return is sent before the result of the first is proven. The payer's bank matches a Return to its original. If the settlement of the original is not proven yet, it keeps the money in suspense, asks under SCT-21, and then books SCT-05 and the Return one after the other. A Return first clears an exposure of the bank for this payment. The bank never credits more than the payer was debited and has not yet got back. For an ordinary payment ACC-26 needs no more than this. “Payer-side suspense” in [[Ordinary-Cases]] means the named debt of ACC-26 to a former holder. Anything else goes to suspense and to REC-07.
+**Return.** Its last window is 16:00 on the third open day after the settlement. The reason must be true. For a number that the bank does not hold it is AC01, for a closed account AC04, or MS03 if AC04 may not be disclosed, and for an account blocked for any transaction AC06 (S176). Suspense is debited only when the Return has settled. If it is rejected for lack of cover or because the link is off, the money stays in suspense, an overdue case opens, and the bank sends a new Return as soon as it can. If the result of a Return is missing, the payee's bank asks for it at the times of SCT-21 with the windows of the Return. B of the original does not matter for this. After the last window it asks every hour until a result is proven or a question is proven to have arrived. Then step 4 of the questions applies. If the first question after the last window brings no result, an overdue case opens with one alert. No second Return is sent before the result of the first is proven. The payer's bank matches a Return to its original. If the settlement of the original is not proven yet, it keeps the money in suspense, asks under SCT-21, and then books SCT-05 and the Return one after the other. A Return first clears an exposure of the bank for this payment. The bank never credits more than the payer was debited and has not yet got back. For an ordinary payment ACC-26 needs no more than this. “Payer-side suspense” in [[Ordinary-Cases]] means the named debt of ACC-26 to a former holder. Anything else goes to suspense and to REC-07.
 
 ### After the money was given back
 
@@ -147,7 +149,7 @@ Use a unique posting role for each application, payable clearance, customer reme
 
 **What is known at B.** A failure that the bank knows by B needs no case under SCT-07. A proof that arrives before B or exactly at B prevents the alarm. The credit at the payee's bank must have happened before B to be in time. A later report of an earlier credit or of a rejection does not erase the alarm. The real time of the credit then answers whether the payment was late.
 
-**Refusals.** Under SCT-13 tell the payer on the agreed channel as soon as the refusal is decided, at the latest by the end of D+1, with the first reason that may be told and how to correct it.
+**Refusals.** Under SCT-13 tell the payer on the agreed channel as soon as the refusal is decided, at the latest by the end of D+1, with the first reason that may be told, any other reason that the bank already knows and may tell, and how to correct it.
 
 **Records.** OPS-01 to OPS-09 in [[Operational-Evidence]] apply to every rule here, above all from placing to sending and to SCT-07 and SCT-18 with their assessments, alerts and postings.
 
@@ -171,10 +173,11 @@ The sources support the seven rules under **External constraints**. They do not 
 - to end an order that was not sent by the last window
 - the settlement as the last state that the payer sees
 - the 30 minutes, the hour and the 24 hours for questions and alerts
-- to hold the money from the placing, also if D is later. The law forbids only an early debit
+- to hold the money from the placing, also if D is later. S077 Article 78(1) forbids an early debit and does not mention a hold
 - to send nothing while a request to withdraw is undecided, although the time goes on
 - a person and not a program decides what a missing proof means
 - the value date of the original debit for money that a Return brings back
 - to let the payer keep the money if the payment turns out to have settled after a refund
-- to name only the first reason of a refusal
+- to stop the tests at the first reason for a refusal
+- that only a person who can order at that time may ask to withdraw
 - the exposure account and the way it is cleared.
