@@ -172,7 +172,7 @@ EXC-01 to EXC-11 each give one safe result. One choice of the owner is open in [
 - The choices for Morocco go further than the official model agreement requires.
 - The new EU regulation will require a review of EXC-07 to EXC-10.
 
-Two places give one result only when two sentences are read together, and one of them read alone gives a wrong amount. They should be made clearer before the owner is asked to approve the rules concerned:
+Two places give one result only when two sentences are read together, and one of them read alone gives a wrong amount. They should be made clearer before the owner is asked to approve the rules concerned. Both were clarified on 30 December 2026 with public cases, and a recheck of the new text is still due:
 
 - An unsent order is opposed by the unit that receives reports of suspicion. It also lacks a required signature or was given with a dead holder's login. **Orders without valid consent** in [[Account-Holder-Events]] says to release the hold. [[Stopped-Payments]] keeps every stop until each ground has ended, but its express priority names only a withdrawal or a denial.
 - One director's login was used, and another director who may bind the company alone denies the order. The table **Who can deny** in [[Payment-Exceptions]] says that another director cannot. The paragraph below it says that a company denies through whoever may bind it alone or together. No public case covers this.
