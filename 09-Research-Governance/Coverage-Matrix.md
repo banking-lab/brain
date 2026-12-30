@@ -493,7 +493,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LAU-03 | [[Bank-Start]] | policy | S613 S614 S633 S634 S753 | LAU-06 KEY-01 KEY-02 KEY-03 CFG-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-21 MSG-05 BOK-06 | [[Bank-Start-Cases]] |
 | LAU-04 | [[Bank-Start]] | policy | - | KEY-01 KEY-02 KEY-03 MSG-01 | [[Bank-Start-Cases]] |
 | LAU-05 | [[Bank-Start]] | policy | S077 | LAU-04 SYS-02 CFG-02 SCT-03 SCT-05 SCT-06 SCT-21 EXC-07 BOK-06 OPS-03 | [[Bank-Start-Cases]] |
-| LAU-06 | [[Bank-Start]] | policy | S613 | LAU-05 SYS-01 KEY-02 OPS-01 OPS-03 OPS-04 | [[Bank-Start-Cases]] |
+| LAU-06 | [[Bank-Start]] | policy | S077 S613 | LAU-05 SYS-01 KEY-02 OPS-01 OPS-03 OPS-04 | [[Bank-Start-Cases]] |
 | ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
 | ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 S672 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
 | ASC-03 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 S609 | ASC-02 MND-01 MND-05 | [[Association-Cases]] |
