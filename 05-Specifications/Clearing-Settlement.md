@@ -1,25 +1,91 @@
 # Clearing and settlement
 
-Draft for owner review · 2026-12-28 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-Proposed EUR services for R1 and R2 inspired by [[European-Credit-Transfers]]. Model separate prefunded positions per bank and service. No pooling or credit lines. FR correspondent balances belong to [[Correspondent-Operations]].
+These rules describe two fictional euro services that move money between BE and FR. One carries ordinary transfers and the other instant transfers. MA uses neither. Its euros at FR belong to [[Correspondent-Operations]]. Public cases are in [[Clearing-Cases]].
+
+**What these rules leave to others.** They say what a service does with an item that a bank sends to it. They do not say when a bank may or must send an item, and they never permit it to send one. They also do not say what a bank books or tells its customer. [[Ordinary-Transfers]], [[Instant-Transfers]], [[Payment-Exceptions]] and the approved rules in [[Message-Contracts]] and [[Payment-Exception-Basics]] own that. If those rules do not settle whether a bank may send money back, the bank does not send it.
+
+**Words used here.**
+
+- An *item* is one instruction to move one amount from the sending to the receiving bank. An *original* is a new transfer. *Money going back* is a Return of an ordinary transfer or a positive answer to a recall or customer request.
+- A *position* is the money that a bank has at one service. BE and FR each have one position at each service. Money at one service never covers an item at the other. No position can be negative, and there is no credit.
+- *Cover* is the position less every reservation that is still open.
+- A *window* is one of three times on an open day, 09:00, 12:00 and 16:00, at which the ordinary service settles. The run of all queued items at a window is its *pass*.
+- An *open day* is a day on which T2 is open in the calendar that the run records. Dates and times are those of Brussels, which are the same as those of Paris. A day ends at midnight. The instant service works at every hour of every day.
+- *Receipt* is the time at which the service durably recorded an item. If two items have the same time, the order in which the service recorded them counts. A time given for a window includes that millisecond.
+
+**Opening money and funding.** A run declares the opening position of each bank at each service and every later funding event with its own ID, bank, service, amount and time. The service adds each event once at its time. Nothing else adds money to a service, takes money from it or moves money from one service to the other. No person books such an event by hand.
+
+**Which items are accepted.** The service first validates an item under [[Message-Contracts]] and then tests CFG-02 once, with the version of the configuration in force at receipt. If a flag or the link is off, it rejects the item at once. If a flag or a version is missing or two versions overlap, it isolates the item and alerts operations. An accepted item goes on under the rules below, also when a flag changes later. Money going back is accepted even if a flag for that direction is off, because it belongs to an original that the service has already settled. The service accepts money going back only if it settled the original, and only on the reverse path.
+
+## Ordinary service
 
 | Rule | Condition | Service result |
 |---|---|---|
-| CLR-01 | New eligible ordinary item | Assign first eligible 09:00, 12:00 or 16:00 window under [[Ordinary-Transfers]]. Process eligible same-time arrivals before the window. |
-| CLR-02 | Ordinary sender lacks available liquidity | Queue in acceptance order by sender. Do not bypass the head. Retry at each window through 16:00 on the business day following deemed receipt. On that final attempt reject an unfunded due head individually, then test the next head with remaining cover. A non-due blocked head prevents bypass. Expire any due items still blocked at close. |
-| CLR-03 | Instant sender lacks liquidity | Reject immediately without queueing. Otherwise reserve once pending the decision in [[Instant-Transfers]]. |
-| CLR-04 | Service receives the product’s eligible funded commitment | In one indivisible journal decrease sending position and increase receiving position equally, consume any reservation and assign one final settlement ID. |
-| CLR-05 | Rejected or expired uncommitted item | Release liquidity once. Preserve rejection evidence. Never issue both rejection and final settlement for one leg. |
+| CLR-01 | The ordinary service accepts an item | Queue it behind the earlier items of the same sending bank, in the order of receipt. Its first window is the first one at or after its receipt. An item received after 16:00 or on a closed day waits for 09:00 on the next open day. Each item names its *last window*, see below. If no window is left up to that one, reject the item at once. |
+| CLR-07 | A window arrives | Run one pass. Visit the queue of BE first and then that of FR, each once, under **How a pass runs**. |
+| CLR-02 | An item in a pass is larger than the cover of its sender | If this is not the last window of the item, it stays in its place. If it is, reject the item in this pass. No item is settled in part. |
+| CLR-08 | A bank sends money back through the ordinary service | Treat it as any other item, with its own ID and a link to the original. It uses the queue of the bank that sends it. If its last window passes without enough cover, it is rejected like any other item. That rejection ends only this attempt. It is no result for the original, which stays settled, and the money stays with the bank that wanted to send it. |
+
+**Last window.** The sending bank writes the date of the last window in the envelope record that MSG-01 describes, because the service cannot know when the customer's bank counts an order as received. The last window is always at 16:00 on an open day. For an original it is on the open day after the day on which the order counts as received. For a Return it is on the third open day after the day on which the original settled. For a positive answer to a recall or customer request it is on the last day for that answer. If the bank sends money back only after that day, it names the next 16:00 window. An item without a last window, or with one on a closed day, is isolated.
+
+**How a pass runs.**
+
+1. The pass covers every item and every funding event that the service recorded up to the time of the window. The service first records all of them and then starts. An item that a bank sends because something settled in this pass waits for the next window, even if it has the same time.
+2. Go through the queue of BE in order. Settle each item that has cover. At the first item that lacks cover and may still wait for a later window, stop settling items that may wait. From there on try only the items for which this is the last window, in order.
+3. Do the same for FR. Money that FR received from BE in this pass counts as its cover. The queue of BE is not visited again, even if FR has paid BE in the meantime.
+4. After the pass every item is settled, rejected or still in its old place.
+
+So an item on its last window can pass an earlier one that may still wait. Nothing else passes an earlier item without cover. No item is rejected for lack of cover without having been tried on its last window.
+
+**A window that the service missed.** After a restart the service runs each missed window in order. It uses only the items, cancellations and funding events that it had recorded up to the time of that window, and it records the real time of each settlement. If midnight has passed since the last window of an item, the service rejects that item and does not settle it, even if it had cover. The other items keep their place.
+
+**Items that were isolated.** If the finding under [[Message-Contracts]] is that an isolated item is valid, it takes the place in the queue that its receipt gives it. It takes part from the next window on. An earlier pass is not repeated. If its last window has passed, it is rejected.
+
+## Instant service
+
+| Rule | Condition | Service result |
+|---|---|---|
+| CLR-03 | The instant service accepts an original before its deadline | If the cover of the sending bank is smaller than the amount, reject at once. Otherwise reserve the amount once and ask the receiving bank whether it accepts. An item received at or after its deadline is rejected at once. Nothing is queued. |
+
+**Deadline.** It is 7,000 ms after the time at which the payer's bank received the order. The item carries that time. The answer of the receiving bank is in time if the service receives it at 7,000 ms or earlier. If none has been received by then, the service rejects the item.
+
+- *Acceptance in time.* The service records the acceptance and settles in the same durable step. If it crashes before that step, the answer counts as not received. The receiving bank sends it again, and the time of the new receipt counts.
+- *Refusal in time.* The service rejects the item at once with the reason that it was given.
+- *Both at the same millisecond.* Neither counts. The service alerts operations and rejects the item at the deadline.
+- *Restart.* An open reservation survives a restart. If the deadline has passed in the meantime, the service rejects the item at once.
+
+**Money going back.** A positive answer to a recall or customer request for an instant transfer uses the instant service. It settles at once if the bank that sends it has cover and is rejected at once if not. It reserves nothing, has no deadline at the service and needs no acceptance by the other bank. After a rejection the bank can send a new item with its own ID.
+
+## Both services
+
+| Rule | Condition | Service result |
+|---|---|---|
+| CLR-04 | An item with cover is due for settlement in a pass, on a timely acceptance or as money going back | In one durable step take the amount from the position of the sending bank, add it to that of the receiving bank, end any reservation for it and record one settlement ID with the time. This is final. Nothing cancels or reverses it. |
+| CLR-05 | An item ends without settlement, because it was rejected or cancelled | In one durable step record this result with its reason, take the item out of the queue and end any reservation for it. No position changes. |
 | CLR-06 | Settlement committed before notification loss | Replay advice only. Any return is a new related settlement with its own identity. |
 
-The ordinary caller supplies window eligibility and funding under CLR-01 and CLR-02. The instant caller supplies the reservation under CLR-03 and timely acceptance under INS-13 in [[Instant-Transfers]]. Neither path inherits the other’s timing. For ordinary transfers the origin clears its outgoing payable against the settlement asset under [[Ordinary-Transfers]]. For instant settlement debit the deposit and credit the settlement asset subject to the late-success exception. The recipient debits its settlement asset and credits customer deposits or incoming suspense. Apply the late-success exception in [[Instant-Transfers]]. The service's aggregate positions remain constant absent explicit funding events. Record before/after balances, holds, timestamps, queue position and settlement ID. A reservation is never finality.
+**One result.** An item has one result, and the first one recorded stands. A message that says something else is isolated and operations are alerted.
 
-**Examples.** From BE €100 and FR €30, settlement of €100 leaves €0 and €130. A further cent cannot settle in the same direction without funding. An instant balance of €200 cannot rescue an ordinary queue. A queued €100 with €99.99 available at the final window rejects. An extra cent credited exactly at that window before processing permits settlement. Record overdue or unexecuted items separately from financial reconciliation.
+**Notices.** The service stores every notice of a settlement, a rejection or a cancellation in the same step as the result. It sends the notice until the delivery is proven. A repeat has the same content and the same ID and never settles anything again.
 
-| Rule | Condition | Service result |
-|---|---|---|
-| CLR-07 | Ordinary window with competing items | Apply recorded funding first. Visit sender queues in stable bank ID order once, using current positions including earlier credits. Use durable acceptance order within each sender. Do not revisit a completed pass. |
-| CLR-08 | Ordinary automatic Return | Use reverse direction with original settlement date plus three open days as final window date. At expiry escalate an unfunded Return, retain suspense and evidence of breach. No fictitious settlement or credit. |
+**What the banks are told.** After an ordinary item has settled, the receiving bank gets the item with the settlement ID, and the sending bank gets an advice of the change of its position under MSG-08. Before the settlement the receiving bank gets nothing, so that it never credits money that has not come. For an instant original both banks get the confirmation or the rejection. A rejection gives the true reason. ED05 is used only for a lack of cover. If the profile has no true code, the service tells the bank outside the profile that the item was not executed. When a bank asks for the state of its own item, the service answers with what it has recorded. The receiving bank is told of an ordinary item that ended without settlement only if it had received something about it.
 
-The single pass keeps results reproducible under replay. Immediate funding by an earlier item can affect later decisions. Order bias is intentional in this draft. Reverse legs share the sending service queue. Deadline expiry of a return never turns the original into a rejection.
+**Cancelling.** The sending bank can ask the ordinary service to cancel its own original while it is queued. The service records the request like an item. If the item is not settled or rejected yet, it is cancelled under CLR-05. A request recorded at the time of a window or earlier counts before that pass. After the settlement the service answers that the item has settled and changes nothing. A recall is then a matter between the banks. An instant item and money going back cannot be cancelled. The request is a record between the bank and the service, not a message to the other bank. Whether the bank may ask is not decided here.
+
+**Conservation.** At every moment the two positions at one service add up to the opening positions and the funding so far. A reservation changes cover and no position, and it is no settlement.
+
+**Records.** OPS-01 to OPS-09 in [[Operational-Evidence]] apply to both services. Record each receipt with its order, the positions and open reservations before and after each change, each pass with the items it tried, and each result and notice. A missed window, a notice without proven delivery and an isolated item without a finding are overdue items under OPS-03. A rejected Return is one at the bank that wanted to send it. When a run ends, the service goes on with accepted items until the declared end of follow-up. An item still queued then is reported as open and gets no result. If the receipts, their order, the positions or the settlement record cannot be read, the check that needs them is inconclusive.
+
+**Examples.** BE has €100 and FR €30 at the ordinary service. A settlement of €100 from BE to FR leaves €0 and €130. BE cannot send another cent without funding, even if it has €200 at the instant service.
+
+FR has €99.99. Its queue holds a Return of €100 that may wait until Thursday and behind it an original of €1 whose last window is today. At noon nothing settles, because the Return comes first and €1 may still wait. At 16:00 the €1 passes the Return and settles. The Return waits with €98.99 of cover.
+
+## Sources and choices
+
+The sources describe real services in general terms. None of them sets the design above.
+
+- STEP2 settles ordinary transfers in central bank money on days on which T2 is open. Payment orders wait for liquidity, and failed ones can be submitted again (S045, S161). Three windows, a queue in the order of receipt, the two visits in a fixed order and the exception on the last window are choices of this lab.
+- TIPS reserves the money, asks the other bank and then settles or releases the reservation (S053). The limit of 7,000 ms follows the instant scheme (S050), see [[Instant-Transfers]]. Rejecting an item whose acceptance was lost in a crash is a choice of this lab.
+- The ordinary scheme lets a transfer be rejected before settlement and asks for a Return within three banking business days after it (S160). The rejection of an item after a missed last window and the treatment of a Return without cover are choices of this lab.
