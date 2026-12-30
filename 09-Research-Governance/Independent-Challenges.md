@@ -96,7 +96,7 @@ Those three results, now superseded, were at the revisions of commit `023db5d`: 
 
 Two more readers new to the notes challenged the same gaps at commit `1093005`. They concentrated on what had changed since `023db5d`, including ACC-24 on claims of the bank itself. They saw only main and the cited sources, though the last objections were visible to them. V042 to V044 in [[Opinion-Challenges]] belong to the same commit, and no opinion needs to be revised. These findings still need checking at the sources. For G015 the Moroccan texts, the rulings, S332, S347, S349, S404, S465, insolvency codes, commentaries and bank terms were not opened. For G016 and G017 the Moroccan and French codes, S077, S334, S343, S346, S349, S442, S463 to S469 and bank terms were not opened, and matrimonial property, foreign estates and usufructs were not tested.
 
-At commit `1093005` G015 had one blocking conflict between express rules. ACC-10 repeats its test on proof that money was already protected, and an order that is then uncovered allowed one debit without a decision. **One-off sum** kept the same money until the 15 working days end and the creditor has had the chance to object. A holder had €900 from one protected one-off payment, with a subsistence sum of €650, a sent payment of €900 and an attachment for €300. ACC-10 debited €900 on day two, although €250 should stay held. The same sentence conflicted with the rule on a late request, which frees nothing at the bank, and with the rule that the bank frees no protected income under a European order.
+At commit `1093005` G015 had one blocking conflict between express rules. ACC-10 repeated its test on proof that money was already protected, and an order that was then uncovered allowed one debit without a decision. **One-off sum** kept the same money until the 15 working days end and the creditor has had the chance to object. A holder had €900 from one protected one-off payment, with a subsistence sum of €650, a sent payment of €900 and an attachment for €300. ACC-10 debited €900 on day two, although €250 should stay held. The same sentence conflicted with the rule on a late request, which frees nothing at the bank, and with the rule that the bank frees no protected income under a European order.
 
 [[Held-Money-Options]] needed four corrections at that commit. It said that no limit had a source, but the eight days in Belgium and the 15 working days in France come from the law. Its list of cases that still wait was incomplete. Its reason for releasing nothing on time in Morocco also fitted the other two countries. Its statement that every legal waiting period stays in place was true of the fallback, but not of the rules as a whole until ACC-10 was settled.
 
@@ -110,7 +110,7 @@ The legal questions of G015 are now open in [[Lifecycle-Evidence]] and those of 
 
 Those three results, now superseded, were at the revisions of commit `1093005`: G015 `3a67b98abe6562fabe7b53fd49732b5b70ae7e6518f2d0ecbeef183762d5e9b9` objected, G016 `21292fd65f458dde9c7b8a381095688a609950aeaa9fe434c9648c835c51cf15` objected and G017 `bd8b6a7e814d21c6db4e6e8fff8ceb9451b8f603672aa8689f86f4f53d4c8b5b` passed. PR 73 and PR 72 answered the first two in that order.
 
-One more reader new to the notes challenged the three gaps. This reader first checked those two answers and [[Held-Money-Options]] at commit `70319e8`, and then PR 70 and PR 74 at commit `b548ed4`, where G017 received a full challenge. The reader saw only main and the cited sources, though the last objections were visible. The results in the table and V045 to V047 in [[Opinion-Challenges]] belong to `b548ed4`. No opinion needs to be revised. These findings still need checking at the sources. The reader opened S491 in full and parts of S334, S337, S371 and S486, these four in unofficial copies. S077, S190, S332, S335, S346, S350, S378, S401, S442, S465, S466, S473 to S478, S480 to S485, S487 to S490 and S492 were not opened. Neither were any rulings, bank terms or Moroccan texts other than S491. Usufructs, foreign estates, matrimonial property beyond a spouse's wages, insolvency beyond a liquidator's report and accounts closed by the bank were not tested.
+One more reader new to the notes challenged the three gaps. This reader first checked those two answers and [[Held-Money-Options]] at commit `70319e8`, and then PR 70 and PR 74 at commit `b548ed4`, where G017 received a full challenge. The reader saw only main and the cited sources, though the last objections were visible. The results in the table and V045 to V047 in [[Opinion-Challenges]] belong to `b548ed4`. No opinion needs to be revised. These findings still need checking at the sources. The reader opened S491 in full and parts of S334, S337, S371 and S486, these four in unofficial copies. The reader also opened Article 1171 of the French Civil Code in an unofficial copy, which no source here lists. S077, S190, S332, S335, S346, S350, S378, S401, S442, S465, S466, S473 to S478, S480 to S485, S487 to S490 and S492 were not opened. For S378 this means the articles that it lists. Neither were any rulings, bank terms or Moroccan texts other than S491. Usufructs, foreign estates, matrimonial property beyond a spouse's wages, insolvency beyond a liquidator's report and accounts closed by the bank were not tested. Several exception cases were not read in detail, and the general Belgian and Moroccan rules on unfair clauses with traders were not checked.
 
 At `b548ed4` G015 has one blocking defect, in the proposed end of the fallback. S337 Article 1411ter protects income on an account for 30 days from the credit, or longer if it covers more than a month, and the protected part falls with the days left. A person in Belgium has €200. €80 of it is a family benefit for one month without a code, credited 20 days before the attachment. The holder shows the kind and the amount, and nobody computes the protected part. After the third working day the release can be €80, or €26.66 for the 10 days left, or nothing because no computed amount is documented. No rule says which. If the benefit was credited 40 days before, €80 can be released although nothing is protected. **Proof of protection** lets the same release complete a payment that was already sent.
 
@@ -129,20 +129,26 @@ G017 has one blocking conflict between express rules. A and B hold €200 jointl
 
 The same reader read EXC-01 to EXC-11 as a set. The five choices of the owner match [[Decision-Log]]. The set is not ready for approval while EXC-07 and EXC-09 conflict.
 
-In these cases the rules leave a doubt, and the fallback gives one safe result:
+In these cases, among others, the rules leave a doubt, and the fallback gives one safe result:
 
 - A recall asks for money from a payee account that is partly restricted or closed.
 - One joint holder asks for the recall of the other's valid payment.
 - After a refund to a joint account the bank proves that one holder did order the payment.
 - One heir denies an order and another confirms it.
+- The owner of a login says only that they do not recognise the payment.
 - A liquidator speaks for a director who does not answer.
 - A payment that is not yet settled is held but not contested when the 15 working days end.
+- An ordinary debit from a one-off protected sum is rejected after the attachment.
+- A national attachment turns out not to cover a payment that a European order also reaches.
+- One restriction is released, and later proof uncovers the payment from another.
 - An attachment without a limit meets a later credit to an estate.
+- A creditor of an heir was paid only in part, and the release comes before the return.
+- A creditor of an heir was paid before the bank learned of an earlier freeze.
 
-The fallback does not reach a wait for which a rule names a day but no consequence. An unproved agreement and the ten business days in Morocco are such waits.
+The fallback does not reach a wait for which a rule names a day but no end. An unproved agreement and the ten business days in Morocco are such waits.
 
 These legal questions were not found recorded as open. They stay here until the notes that own the evidence take them over:
 
 - **G015** — Do the creditor's 15 days to contest start before the bank has told the creditor of the kept part? What follows if the bank frees periodic income or wages without telling the creditor (S334 R. 162-4 and R. 162-9)? Does the holder's duty to return an excess relieve the bank?
 - **G016** — Does a second creditor's attachment reach money that was away with the first creditor and comes back?
-- **G017** — Can a holder deny an order given with an agent's login? When the refund deadline then starts is already the task `disputed-consent-rulings` in the work queue, but no question of the gap owns it. Can a set-off clause agreed with a trader be void? French Civil Code Article 1171 is not limited to consumers and is not yet a source here.
+- **G017** — Can a holder deny an order given with an agent's login? When the refund deadline then starts is already the task `disputed-consent-rulings` in the work queue, but no question of the gap owns it. [[Payment-Exception-Evidence]] discusses both. Can a set-off clause agreed with a trader be void? French Civil Code Article 1171 is not limited to consumers and is not yet a source here.
