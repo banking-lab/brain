@@ -79,17 +79,17 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
 | 3 | The rest of the right-hand column | One new stop rule for this release: record the event, take no new order and allow no use of the money that the event can touch, keep the deadlines and texts of the approved rules, and give the case to a person. A payment that was already sent, and money that arrives, is still booked by its own rule |
-| 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Review them as they are |
+| 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Write a short text first for those that build on many rules outside the release |
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
-| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | Review them as they are |
+| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | The same |
 | 7 | BOK-01 to BOK-10 | Review [[Bank-Day]]. It is a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
 | 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08 | Write a short text first. SYS-03 and SYS-09 still name the earlier rules on the bank's books, which BOK-01 to BOK-10 replace here. They come last, because they name most of the others |
 
 A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
 
-A review of a rule covers everything that it builds on. For steps 4 to 6 that reaches up to 80 rules outside the release, so they too need a short text and not a review as they are. A shortage of the bank's own money is no event for the stop rule of step 3, because BOK-10 says that orders go on.
+A review of a rule covers everything that it builds on. For most rules of steps 4 to 6 that reaches far outside the release, for VEW-06 to more than 100 rules, so a short text is the better way there too. A shortage of the bank's own money is no event for the stop rule of step 3, because BOK-10 says that orders go on.
 
-No legal question stands in the way of steps 4 to 8. A shorter text for this release is a choice for a simpler design. It costs a second text that must agree with the first.
+No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
 
 **What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key.
 
@@ -102,7 +102,7 @@ The same reader found these points. The share above does not count them.
 | The way in which BE asks FR for the name check | [[Bank-Keys]] and [[Message-Contracts]] define no link and no message for it. A design of the third step of the order cannot start without them |
 | How the service itself is set up, and who may take part in it | No rule covers its store, its start or its people |
 | A rehearsal before the opening | KEY-07 asks for payments before customers can use the link, and only an open bank takes payments. A sentence must allow the rehearsal in a separate run |
-| Why the payment of the third run is rejected | Several causes are possible. Too little cover brings rules on the bank's own money with it |
+| Why the payment of the third run is rejected | Several causes are possible. For too little cover BOK-10 says what the run declares and what follows |
 | Where the freeze list and the result of the crime check come from | The run must declare both |
 | Strong authentication and the reading rights of the judge | Both stand only in the text around a rule, so no list or matrix shows them |
 | A customer who cannot perceive a warning | Every order has a name check that must reach the payer. The two customers have declared no such need. The design of the screens must still pass each warning to a screen reader before the payer can go on. A rule for the rest is being drafted elsewhere |

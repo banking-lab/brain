@@ -21,7 +21,7 @@ If such a point occurs and its draft is not approved, the case goes to REVIEW. A
 - A *day of the books* is every calendar day in the time of the bank, from midnight up to the next midnight, also a closed day. The first one is the day of the first booking.
 - A *cut* is the state of the books at the end of such a day. It holds every booking with a time before midnight and none from midnight on.
 - An *item* is one amount that is still open in an account of the bank, with its payment or case, its age and its owner.
-- The *close operator* prepares the check of a cut. The *reviewer* accepts it or sends it back. The *last decision maker* is the person whom the bank has named in writing, with a deputy, for decisions that nobody else could take.
+- The *close operator* prepares the check of a cut. The *reviewer* accepts it or sends it back. The *last decision maker* is the person whom the bank has named in writing, with a deputy, for decisions that nobody else could take. At most one of the two takes part in the check of a cut.
 
 **People.** Before the bank opens it declares by name who may start a day, who may be close operator and who may be reviewer, with at least two people for each task. One person can stand on several lists, but the close operator and the reviewer of one cut are two different people. The reviewer has also proposed no correction and confirmed no first money that is part of this cut. None of them is an administrator. The last decision maker has neither prepared nor reviewed the cut on which they decide. Otherwise the deputy decides. These people may read balances, items, dated steps and the statements of the service for their task. That gives no right to book, to decide about a payment or to see why an item is restricted. For such an item they see its amount and age and a case number that explains nothing.
 
@@ -55,6 +55,8 @@ Each bank has these accounts, in EUR. Debits and credits stand as [[Customer-Acc
 | A Return settles, at the bank that sent it (SCT-06) | Suspense | Settlement account |
 | A Return settles, at the payer's bank (SCT-06) | Settlement account | Exposure for this payment first, then customer or owed to former holders. What no rule can apply goes to suspense |
 | A rejection was false and the item settled (SCT-18) | Exposure | Settlement account |
+| A credit is due and its item is stopped (**A doubtful item**) | Exposure | Customer or owed to former holders |
+| That case is settled (**A doubtful item**) | Payable or suspense | Exposure |
 
 A hold books nothing. It only lowers what the customer can use (ACC-02).
 
@@ -63,14 +65,14 @@ A hold books nothing. It only lowers what the customer can use (ACC-02).
 | Rule | Condition | Action and result |
 |---|---|---|
 | BOK-01 | A step books money | Every line names one account from **The accounts** at this bank and the payment, event or case to which it belongs. Debits equal credits. If any of this is not so, the whole step does not happen, so nothing is booked, sent or shown as done. Open a case and alert operations at once. A duty behind the step keeps its time limit. |
-| BOK-02 | A line touches the payable, suspense, money owed to a former holder or an exposure | Name the one item that it opens, raises or lowers. No item falls below zero. Two items never cancel each other, also not with equal amounts, unless an approved rule names both. SCT-18 does so for the payable and the exposure of one payment. Follow **Items and corrections**. |
+| BOK-02 | A line touches the payable, suspense, money owed to a former holder or an exposure | Name the one item that it opens, raises or lowers. No item falls below zero. Two items never cancel each other, also not with equal amounts, unless an approved rule or **A doubtful item** names both. SCT-18 does so for the payable and the exposure of one payment. Follow **Items and corrections**. |
 | BOK-03 | Money enters the lab | Only an opening position, a funding event or the first money of a customer brings money in. Follow **First money**. |
 | BOK-04 | A cut is compared | Make every comparison in **What must agree**. Never book a line only to make two numbers equal. |
 | BOK-05 | An open day begins | One of the declared people goes through **Start of the day** and records each answer by 10:00. Nothing waits for it. |
 | BOK-06 | A day of the books ends | Freeze the cut without a person and follow **Check of a cut**. |
 | BOK-07 | The check of a cut finds a difference, lacks a statement or is late | Follow **If a check does not succeed**. |
 | BOK-08 | An approved rule gives a step of the bank a last time | Enter the step in the list of dated steps when the rule starts to run. Follow **Dated steps**. |
-| BOK-09 | A booking changes the settlement account, the payable or suspense, a hold for an ordinary order begins or ends, or an order with a hold can no longer be sent | Work out the *free money* anew in the same step. It is the settlement account, less all open payables, less all of suspense, less the holds of accepted orders that can still be sent. Money that is only expected never counts. As long as a cut shows the settlement account higher than the service can explain, that difference is taken off too. The result can be below zero. |
+| BOK-09 | A booking changes the settlement account, the payable or suspense, a hold for an ordinary order begins or ends, or an order with a hold can no longer be sent | Work out the *free money* anew in the same step. It is the settlement account, less all open payables, less all of suspense, less the holds of accepted orders that can still be sent. Money that is only expected never counts. The result can be below zero. It follows the books, so a wrong entry makes it wrong until the correction is booked. |
 | BOK-10 | The free money is below the low mark, or a bank has no low mark | Alert operations. Follow **Enough money**. No order is refused, held back or stopped for this reason, and no product is closed. |
 
 ## Items and corrections
@@ -102,7 +104,7 @@ A hold books nothing. It only lowers what the customer can use (ACC-02).
 
 A line or an entry that an earlier cut has named as open stays in the comparison until it has its partner. A wrong entry and the correction that names it are partners of each other.
 
-**A doubtful item.** If it is known which item may be wrong, nothing is booked on it until the case is settled. All other items go on. If it is not known, nothing is stopped, because each booking still names its own item and none can fall below zero. A credit that a rule demands for a customer never waits. If its item is stopped, debit exposure in place of the item and credit the customer on time. When the case is settled, the item ends once against that exposure.
+**A doubtful item.** If it is known which item may be wrong, nothing is booked on it until the case is settled. All other items go on. If it is not known, nothing is stopped, because each booking still names its own item and none can fall below zero. A credit that a rule demands for a customer or a former holder never waits. If its item in the payable or in suspense is stopped, debit exposure in place of the item and make the credit on time. If the stopped item is an exposure and a Return settles, the money goes to suspense until the case is settled. When the case is settled, the item ends once against that exposure.
 
 ## Start of the day
 
@@ -111,7 +113,7 @@ A line or an entry that an earlier cut has named as open stays in the comparison
 3. *Links.* Do the service and the identity provider of the bank answer?
 4. *Cuts.* Which cuts have no accepted result yet, and which are not proven?
 5. *Items.* Which dated steps are overdue, which end today, and which item has no owner?
-6. *Names.* Was every customer compared with the freeze lists as SUS-01 asks, and does an alert miss its time? Compliance answers yes or no and names nobody.
+6. *Names.* Was every customer compared with the freeze lists as SUS-01 asks, and is every alert still within its time? Compliance answers yes or no and names nobody.
 7. *People.* Can a second operator, a close operator, a reviewer, the last decision maker or the deputy, and somebody from compliance be reached until the next start, and does each alert have a recipient?
 8. *Money.* Is the free money at or above the low mark?
 
@@ -135,8 +137,9 @@ A bad answer, or a question that nobody can answer, becomes an item with an owne
 
 ## If a check does not succeed
 
-- *A line for a payment or Return that the bank sent.* The line alone books nothing. A question is due at once under SCT-21, or for a Return under SCT-06. If an earlier question is proven to have arrived, the assigned operator gets the task at once.
-- *A line for money that arrived.* The line proves that the bank has the money. If the item has not come one minute after the statement, book the line once in suspense under its settlement ID with an owner, and ask the service to repeat its notice under CLR-06. When the item is there, move the money from suspense as its own rule says, SCT-05 or SCT-06, after the check of CHK-10 and with the value date of that rule. The settlement account is not debited again. If the service says that it cannot deliver the item, or the item is not there by the end of the next open day, EXC-01 applies too. If the item had come and is isolated, nobody asks for it again, and its finding under MSG-09 goes on. So money that the bank never heard of is found at the latest after the first midnight, and it always stands in an account.
+- *A line for a payment or Return that the bank sent.* The line alone books nothing. A question is due at once, in addition to the times of SCT-21, or for a Return of SCT-06. If an earlier question is proven to have arrived, the assigned operator gets the task at once.
+- *A line for a payment that arrived.* The line proves that the bank has the money. If the payment is not booked one minute after the statement, for whatever reason, book the line once in suspense under its settlement ID with an owner. If the item has not come, ask the service to repeat its notice under CLR-06. If it had come and is isolated, nobody asks for it again, and its finding under MSG-09 goes on. When the item can be used, move the money from suspense as its own rule says, SCT-05 or SCT-06, after the check of CHK-10 and with the value date of that rule. The settlement account is not debited again. If the service says that it cannot deliver the item, or the item has not come by the end of the next open day after the arrival of the statement, EXC-01 applies from then on. In the second case the inquiry is due on the following open day. So money that the bank never heard of is found at the latest after the first midnight, and it always stands in an account.
+- *A line for a Return that arrived.* The line names the original. If the full amount and the references match a payment of this bank whose settlement is booked, SCT-06 applies at once from the line, first to an exposure and then to the payer or former holder, with the value date of the original debit. The bank still asks for the notice, and when it comes it books nothing more. If something does not match, the Return goes to suspense like a payment, and SCT-06 says what follows if the original is not proven yet.
 - *An entry without a line of the service.* It is a discrepancy under REC-07 with an owner on the same day. Ask the service. Nothing is reversed automatically.
 - *Any other difference.* It becomes a case with an owner on the same day. No amount is too small.
 - *No statement.* Make the comparisons that do not need it. On its due day the cut gets the result *not proven*. The bank assigns it again on each open day until it ends.
@@ -184,8 +187,11 @@ These rules are a design of this lab. No law on the accounts, the closing of boo
 - a check of every calendar day, by two people, by the end of the next open day
 - to go on with payments while a check is late or finds a difference, and to stop only an item that is known to be doubtful. A customer's credit is then booked against an exposure and does not wait
 - a statement of the service after every midnight and a notice of the opening position and of each funding event. [[Clearing-Settlement]] has neither
-- to book money that is proven only by a line of the statement in suspense until the item is there. This has a legal risk, because S077 Article 87(2) makes the money available to the payee at once after it has reached the bank. The bank does not know the payee yet
+- to book a payment that is proven only by a line of the statement in suspense until the item is there. This has a legal risk, because S077 Article 87(2) makes the money available to the payee at once after it has reached the bank. The bank does not know the payee yet
+- to use a line of the statement for a Return whose original is known
+- to ask about a payment as soon as a line of the statement names it, in addition to the times of SCT-21
 - corrections by two people, and none that takes money from a customer
+- to tell a payer that the bank had too little money at the service, because that is the true reason
 - the times 10:00, 00:15 and 00:30, the 30 minutes, the one minute, and the three open days until the last decision maker looks at it
 - first money once for each customer, confirmed by two people
 - to accept orders although the bank lacks money at the service. This has a legal risk, because S077 Article 83(1) asks for the money at the payee's bank by the end of the next business day, and Article 89 makes the payer's bank answer for a failure, with charges and interest. To refuse such an order would also have a risk, because Article 79(2) forbids to refuse a valid order unless other law forbids it
