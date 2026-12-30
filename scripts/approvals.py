@@ -8,6 +8,7 @@ import re
 import tarfile
 from tempfile import TemporaryDirectory
 
+from careful import PICK
 from parallel import GOV, ROW, edited, git, linked, named_ids, show
 import research
 from review import example_notes
@@ -63,7 +64,7 @@ def unclear(log):
     kinds_of_rule = set(re.findall(r"\b([A-Z]{2,8})-\d", log))
     for line in log.splitlines():
         words = " ".join(re.findall(r"\w+", line)).casefold()
-        if RECORDED.fullmatch(line) or words.startswith("withdrawn"):
+        if RECORDED.fullmatch(line) or PICK.fullmatch(line) or words.startswith("withdrawn"):
             continue
         kind = next((k for k in KINDS if words.startswith(k.casefold())), None)
         # Prose such as "Owner approved the plan" is fine. A rule or a revision after those words is not.
@@ -89,6 +90,10 @@ def log_warnings(before, after):
         # Never suggest an approval for a line that does not itself claim one.
         yield (f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else." if kind
                else f"'{line}' names a revision but does not count as a review or an approval. Check what it should record.")
+    for key, rules, revision in sorted(set(PICK.findall(before)) - set(PICK.findall(after))):
+        if f"Owner picked {key} for {rules} {revision}" not in "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn")):
+            yield (f"This change drops the owner's pick of {key} at {revision}. Restore the line, or start it with "
+                   "'- Withdrawn' and give the reason.")
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
     for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
         if f"{kind} {rule} {revision}" not in withdrawn:

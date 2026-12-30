@@ -55,7 +55,7 @@ def validate():
             if path.is_file() and SECRET.search(path.read_bytes()):
                 sys.exit(f"Possible credential in {path.relative_to(directory)}")
         for args in (["scripts/check_vault.py"], ["scripts/research.py"],
-                     ["scripts/shift_left.py", "handoff"],
+                     ["scripts/shift_left.py", "handoff"], ["scripts/release.py"],
                      ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]):
             result = subprocess.run([sys.executable, "-B", *args], cwd=directory,
                                     env={k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "GITHUB_"))},
