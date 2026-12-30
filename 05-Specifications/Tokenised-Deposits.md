@@ -23,7 +23,7 @@ Only fictional BE and FR EUR accounts are enabled for issue, same-bank transfers
 | DEP-09 | End of value day or recovery | Compare opening, issue, retirement, transfers, closing, locks and uncompleted work per issuer, holder and currency. Carry unresolved items forward unchanged. |
 | DEP-10 | A restriction, a stop, an alert or a block of the bank covers the account or its holder | It covers both forms of the money. Follow **One balance in two forms**. |
 | DEP-11 | A death, a loss of control or an insolvency of the holder is recorded or reported | Lock all units in the step that stops the ordinary money. The rules for that event decide about both forms together. Units that somebody else sends still arrive once and are locked too. If the ordinary money stays usable, for example because the holder keeps control, the units do too. |
-| DEP-12 | The account ends, or money must be paid out by a rule or a decision | Turn units back into ordinary money first. Follow **Back to ordinary money**. |
+| DEP-12 | The account ends, or money must be paid out by a rule or a decision | Turn units back before their part is paid. Follow **Back to ordinary money**. |
 | DEP-13 | A holder denies a transfer of units, reports a wrong account, or the bank made the mistake | Follow **A transfer that went wrong**. |
 | DEP-14 | The account is a joint account or belongs to a child or a company, or an agent asks | Refuse tokens in this study. The rules for several people who act on one account have not been checked against units. |
 
