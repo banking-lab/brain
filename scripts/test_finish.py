@@ -97,6 +97,13 @@ class DeliveryTests(unittest.TestCase):
         self.deliver(self.head)
         self.assertIn("sha=" + self.head, self.api.call_args.args)
 
+    def test_only_a_merge_updates_the_issues(self):
+        update = [finish.sys.executable, "-B", "scripts/issues.py", "--apply"]
+        for revision, times in ((None, 0), (self.head, 1)):
+            with self.subTest(revision=revision):
+                self.deliver(revision)
+                self.assertEqual([c.args[0] for c in self.run_command.call_args_list].count(update), times)
+
     def test_missing_hook(self):
         with patch.object(finish.os, "access", return_value=False), self.assertRaises(SystemExit):
             self.deliver()
@@ -110,6 +117,19 @@ class DeliveryTests(unittest.TestCase):
 
     def test_credential_pattern(self):
         self.assertTrue(validate.SECRET.search(b"ghp_" + b"x" * 32))
+        # Built from parts, so that this file does not look like a leak itself.
+        prefix, plain, mixed = b"sk" + b"-", b"x" * 32, b"abcdefgh1" * 4
+        # A key that somebody chose can consist of words.
+        words = b"my-local-development-key"
+        for before in (b"", b"\n", b'"', b"'", b"=", b": ", b"_", b"7", b"/", b"\\n", b"\\r", b"\\t"):
+            for key in (plain, mixed, mixed.upper(), words):
+                self.assertTrue(validate.SECRET.search(before + prefix + key), before)
+        # A letter in front hides no random key, and neither does a chosen one without hyphens or with very many words.
+        for key in (plain, mixed, b"ant-api03-" + b"x" * 24, b"proj-" + b"x" * 24 + b"Q", b"x" * 25, b"a-" * 40 + b"a"):
+            self.assertTrue(validate.SECRET.search(b"x" + prefix + key), key)
+        for text in (b"https://www.ecb.europa.eu/task-force-on-the-instant-payments-regulation.en.pdf",
+                     b"risk-management-of-ordinary-payments", b"a desk-based-review-of-the-sources"):
+            self.assertIsNone(validate.SECRET.search(text), text)
 
 
 class RepeatTests(unittest.TestCase):
@@ -128,13 +148,19 @@ class RepeatTests(unittest.TestCase):
         for name in [k for k in os.environ if k == "CI" or k.startswith("GIT_")]:
             del os.environ[name]
         self.git("init", "-q")
-        for name in ("check_vault", "research", "shift_left"):
+        for name in ("check_vault", "research", "shift_left", "release"):
             Path(f"scripts/{name}.py").write_text("")
         self.checks("")
         self.git("add", "-A")
 
     def git(self, *args):
         subprocess.run(["git", *args], check=True)
+
+    def test_a_failing_count_of_the_first_release_stops_the_check(self):
+        Path("scripts/release.py").write_text("raise SystemExit(1)")
+        self.git("add", "-A")
+        with self.assertRaises(SystemExit):
+            validate.validate()
 
     def checks(self, extra):
         Path("scripts/test_sample.py").write_text(

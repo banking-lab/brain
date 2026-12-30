@@ -1,6 +1,6 @@
 # Joint account claims
 
-Draft rules for money that the bank itself is owed when one of the accounts is a joint account. No bank test was run. [[Joint-Account-Events]] covers creditors other than the bank and events that affect a holder. [[Joint-Account-Evidence]] holds the sources.
+Draft rules for money that the bank itself is owed when one of the accounts is a joint account. No bank test was run. [[Joint-Account-Events]] covers creditors other than the bank and events that affect a holder. [[Joint-Account-Evidence]] holds the sources. ACC-34 in [[Holder-Change-Basics]] holds the part that needs no answer to an open legal question.
 
 Here A is a holder who owes the bank and B is another holder of the joint account. A **personal debt** is owed by A alone, such as A's own loan. A **shared debt** is owed by every holder for the whole, such as a loan all signed or a debit balance on their joint account. A debt that at least one holder of the account does not owe for the whole follows the row for a personal debt. The normal rules create no debit balance on an account, because ACC-02 allows no overdraft. A debit balance here comes from a cost or correction posted under another rule. If the record does not show who owes the debt, take nothing.
 

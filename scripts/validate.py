@@ -8,9 +8,11 @@ import sys
 import tempfile
 from datetime import date
 
+# After a letter, sk- followed only by small words with hyphens is a name such as "task-force-on-payments".
+# The letter of an escaped line break or tab does not count, because a key may stand behind it.
 SECRET = re.compile(
     rb"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|(?:AKIA|ASIA)[A-Z0-9]{16}|"
-    rb"(?:gh[pousr]_|github_pat_|sk-)[a-zA-Z0-9_-]{24,}|"
+    rb"(?:gh[pousr]_|github_pat_|(?<![a-zA-Z])sk-|(?<=\\[nrt])sk-|sk-(?![a-z]{1,30}(?:-[a-z]{1,30}){1,30}(?![a-zA-Z0-9_-])))[a-zA-Z0-9_-]{24,}|"
     rb"(?i:(?:password|api_key|access_token)\s*[:=]\s*['\"][^'\"\n]{8,}['\"])"
 )
 
@@ -53,7 +55,7 @@ def validate():
             if path.is_file() and SECRET.search(path.read_bytes()):
                 sys.exit(f"Possible credential in {path.relative_to(directory)}")
         for args in (["scripts/check_vault.py"], ["scripts/research.py"],
-                     ["scripts/shift_left.py", "handoff"],
+                     ["scripts/shift_left.py", "handoff"], ["scripts/release.py"],
                      ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]):
             result = subprocess.run([sys.executable, "-B", *args], cwd=directory,
                                     env={k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "GITHUB_"))},

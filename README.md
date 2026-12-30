@@ -32,7 +32,9 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | How can we verify a result? | [Independent judge](06-Evaluation-Strategy/Independent-Judge.md) |
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |
 | What is left for the owner to choose? | [Owner choices](07-Decisions/Owner-Choices.md) |
+| What does the first release need? | [First release](08-Roadmap/First-Release.md) and [first run values](08-Roadmap/First-Run-Values.md) |
 | What comes next? | [Roadmap](08-Roadmap/Roadmap.md) |
+| What is done, moving or waiting? | [Milestones](https://github.com/banking-lab/brain/milestones), [open issues](https://github.com/banking-lab/brain/issues) and [pull requests](https://github.com/banking-lab/brain/pulls) on GitHub |
 
 ## Research workflow
 

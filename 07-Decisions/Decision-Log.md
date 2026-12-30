@@ -1,5 +1,107 @@
 # Decision log
 
+## 2026-12-30 — Bank's books, day and money approved
+
+The owner approved the ten rules on the bank's books, day and money for an ordinary euro payment between BE and FR by choosing “Approve the 10 rules”. They are BOK-01 to BOK-10 in [[Bank-Day]]. They had passed the independent review recorded below.
+
+The owner was told of these effects, and that the first two carry a legal risk. The bank takes and sends orders although it has too little money at the service, so a payment can fail at 16:00 on the next open day, and the payer then gets the money back with the true reason. Money that arrives without its message waits until the message comes. Two people check the books of each day, and no check stops a payment. If a record is in doubt, the customer still gets a credit on time and the bank carries the amount. If too much was credited, nothing is taken back until a person decides. The service sends a daily statement and a notice of new money. The owner was also told that no law on bookkeeping or on how much money a bank must hold was searched. That search is the task `books-money-law` in the [work queue](../09-Research-Governance/Work-Queue.json).
+
+- Owner approved BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The entry approves no other rule, among them the earlier drafts in [[Bank-Own-Accounts]], [[Operating-Day]] and [[Settlement-Money]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the bank's books, day and money
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined BOK-01 to BOK-10 in [[Bank-Day]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Day-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The owner had not approved the ten rules when this was recorded. No builder release follows.
+
+## 2026-12-30 — Rules for setting up a bank approved
+
+The owner approved eight rules by choosing “Approve the 8 rules” on the question “Approve the 8 rules for setting up a bank, its keys and the contract?”. They are SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. They had passed the independent review recorded below.
+
+The owner was told of these effects first. One person can set up an empty bank alone, and others confirm most steps before it opens, which carries a legal risk. One administrator can stop a bank at once, and restarting needs two people. A message signed with a wrong key is set aside and not rejected, so the payer's money stays bound until people settle it. The present French order on the content of the contract could not be read, so the list may be incomplete for FR. The rules also contain the suggestions of questions 70 and 71 in [[Owner-Choices]], so the approval accepts them. The message to the owner named the first one. It did not name the second one, two people chosen in advance who step in when administrators are missing.
+
+- Owner approved KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
+- Owner approved INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
+
+Each line covers the rule and its prerequisites at that revision only. The entry approves no other rule, among them the drafts in [[Bank-Installation]] and [[Bank-Keys]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the rules for setting up a bank
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Bank-Setup-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
+- Independent review passed INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the eight rules when this was recorded. No builder release follows.
+
+## 2026-12-30 — Payment checks approved
+
+The owner approved the 15 rules for the checks of names and signs of crime money on an ordinary euro payment between BE and FR by choosing “Approve the 15 rules”. They are CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]]. They had passed the independent review recorded below.
+
+The owner was told of these effects first, and that no law settles them and the first three carry a legal risk. An order that is not cleared by 16:00 on the next open day ends unpaid. If the authority stays silent after a report, BE normally refuses and FR normally sends, and two people decide. A possible name match is hidden from the customer, who reads only that the order was not executed. Received money stays usable until a suspicion is reported.
+
+- Owner approved CHK-01 b76c03777a2ec0044227e2170b6aed5697d06c1150a66973ae971dadfa4cd116
+- Owner approved CHK-11 39993ec6770fdcdf2e45e89c69d8de5dc7bc6207bbb2adfcabc8fadfb21ec24c
+- Owner approved CHK-12 ce24af75af6468d97844b25d13d275abafb2ff870f68b4947f700c443cdd11c9
+
+Each line covers the rule and its prerequisites at that revision only. The entry approves no other rule, among them the rules for instant payments and for payments with MA in [[Stopped-Payments]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the payment checks
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 15 rules for the checks of names and signs of crime money on an ordinary euro payment. They are CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]]. The last readings found nothing that must be fixed first. [[Payment-Checks-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed CHK-01 b76c03777a2ec0044227e2170b6aed5697d06c1150a66973ae971dadfa4cd116
+- Independent review passed CHK-11 39993ec6770fdcdf2e45e89c69d8de5dc7bc6207bbb2adfcabc8fadfb21ec24c
+- Independent review passed CHK-12 ce24af75af6468d97844b25d13d275abafb2ff870f68b4947f700c443cdd11c9
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 15 rules when this was recorded. No builder release follows.
+
+## 2026-12-30 — A careful lab result where no law or ruling gives a clear answer
+
+The question was “How should the lab treat cases where no law or ruling gives a clear answer?” The owner picked “Choose a careful lab result” on a card. The option said: “You pick from prepared suggestions. Rules move on, marked as not legally confirmed. A lawyer checks them before any real use.” The other options were to get a lawyer's answer first and to leave those cases out.
+
+The owner was told that this applies only where research found no clear answer, that the rules follow the law in every option where it is clear, and that each rule set still needs the owner's approval.
+
+This settles the approach. It picks no result, closes no question in [[Knowledge-Gaps]], confirms nothing legally and approves no rule, no run and no handoff to builders. The method does not allow such a rule to move on yet. Until a reviewed change of the method says how the pick is recorded and how the mark stays visible, every present check applies as before.
+
+## 2026-12-30 — The first release is designed first, without five products
+
+The question was “Do you agree with designing the first release first, and with leaving those five products out?” The owner answered “yes ok” and went on to ask how far the work is in percent. The five products are overdrafts, direct debits, cards, cash and the deposit guarantee.
+
+The owner was told that each of the five needs new rules, that the first release is two banks and an ordinary euro payment from BE to FR, and that rules on crime and name checks, customer notices, the account view, basic login and installing a bank still have to be approved. The message to the owner also said that this part could then be designed while work on the other rules continues.
+
+This answers question 2 in [[Owner-Choices]] for the first version. Whether one of the five comes later is open. [[First-Release]] proposes which rules the release needs. The owner has not seen that list, so it is not part of the answer. The entry approves no text of a rule, no design, no run and no handoff to builders.
+
+## 2026-12-30 — Ordinary payment rules approved and three approvals renewed
+
+The owner approved the 28 rules for an ordinary euro payment from the hold to its end by choosing “Approve the 28 and renew the three”. They are ENT-10, SCT-01 to SCT-14, SCT-18 and SCT-21 in [[Ordinary-Transfers]], ACC-02, ACC-03 and ACC-05 in [[Customer-Accounts]], ACC-25 to ACC-27 in [[Account-Change-Basics]], and REC-01 and REC-05 to REC-08 in [[Payment-Recovery]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.
+
+The owner was told of these effects first and that they are choices which the sources leave open. An order is sent at once when all checks pass, so the payer can hardly withdraw it. An order that is not sent in time ends after 16:00 on the open day after it counts as received, and the bank reviews what it owes. If nothing is proven by the deadline, a person decides about a refund. If the payment turns out to have settled after a refund, the payer keeps the money and the bank carries the loss. The last thing that the payer sees is that the bank of the payee has the money. The owner was also told that nothing can be built from this set alone, that approvals now cover only the rule set itself and the checks that test its rules, that this change moved the three older revisions without a change of words, and was pointed to [[Ordinary-Payment-Review]] for all effects.
+
+- Owner approved SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+- Owner approved SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
+- Owner approved MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
+- Owner approved CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
+- Owner approved EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
+
+Each line covers the rule and its prerequisites at that revision only. SCT-06 includes the 28 rules, MSG-09 the 13 message rules, and CLR-08 also CLR-01 to CLR-07 and CFG-02. The entry approves no other rule, among them all rules in [[Transfer-Recovery]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the ordinary payment rules
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 28 rules for an ordinary euro payment from the hold to its end. The last readings found nothing that must be fixed first. They also found that no word of the message rules, the clearing rules and EXC-01 changed, although a correction of the script moved their revisions. [[Ordinary-Payment-Review]] owns the scope, the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+- Independent review passed SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
+- Independent review passed MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
+- Independent review passed CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
+- Independent review passed EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 28 rules or renewed the three approvals when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Entry rules approved and three approvals renewed
 
 The owner approved the 16 rules for the start of a euro payment by choosing “Approve the 16 and renew the three”. They are R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP-01 to VOP-04 and ACC-01 in [[Payment-Entry]] and CFG-01 and CFG-03 in [[Bank-Configuration]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.
