@@ -233,3 +233,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
 | INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-11 ACC-13 ACC-15 ACC-19 ACC-20 | [[Customer-Information-Cases]] |
 | INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 | INF-04 INF-07 INF-09 EXC-07 EXC-11 | [[Customer-Information-Cases]] |
+| CPL-01 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | EXC-11 | [[Customer-Complaint-Cases]] |
+| CPL-02 | [[Customer-Complaints]] | policy | S077 S335 S491 | EXC-07 EXC-11 ACC-15 | [[Customer-Complaint-Cases]] |
+| CPL-03 | [[Customer-Complaints]] | policy | S491 S512 S517 | CPL-01 INF-09 | [[Customer-Complaint-Cases]] |
+| CPL-04 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | CPL-01 EXC-11 | [[Customer-Complaint-Cases]] |
+| CPL-05 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S518 | CPL-04 EXC-11 | [[Customer-Complaint-Cases]] |
+| CPL-06 | [[Customer-Complaints]] | policy | S077 S371 S335 S442 S484 S514 S515 S516 | INF-09 SUS-09 | [[Customer-Complaint-Cases]] |
+| CPL-07 | [[Customer-Complaints]] | policy | S371 S514 S442 S516 S378 | CPL-01 CPL-04 SUS-09 | [[Customer-Complaint-Cases]] |
+| CPL-08 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | INF-01 | [[Customer-Complaint-Cases]] |
