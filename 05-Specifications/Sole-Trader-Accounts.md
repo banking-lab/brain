@@ -45,7 +45,7 @@ The owner decided on 30 December 2026 that businesses may hold accounts, see [[D
 
 MA also records the origin of the money, the reason for a new account and other accounts at the bank, and holds the interview of OPN-02 (S258 Art 13 and 23). It records whether the person is resident for exchange control. The rules for payments from and to abroad in [[Moroccan-Exchange-Controls]] were written for companies. MAD-05 sends such a payment of a trader to REVIEW.
 
-An address at home, a young business or low income is no reason to doubt the trade.
+An address at home, a young business or low income is no reason to doubt the trade. The tax residence is that of the person. TAX-07 in [[Business-Tax-Residence]] says when the statement on record is enough.
 
 ## Deciding on a trader
 
@@ -162,7 +162,7 @@ The law of FR divides what a trader owns. Money on an account that is dedicated 
 | Refusal because the person already has another account | Never | Use it where the law allows. A trader with only a private account may then find no bank at FR, because the Banque de France names none |
 | Time to decide on a trader | BE 10, FR 6 and MA 10 business days | Another period. At BE not above 10 |
 
-Associations come after this.
+Ordinary associations have their own rules in [[Association-Accounts]].
 
 ## When to look again
 
