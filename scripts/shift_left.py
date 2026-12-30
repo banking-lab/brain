@@ -320,6 +320,10 @@ def main():
         from parallel import check_findings
         check_findings(ROOT)
         print("Queue is valid and START.md agrees with it.")
+        import issues
+        hint = issues.hint(json.loads((ROOT / QUEUE).read_text(encoding="utf-8")))
+        if hint:
+            print(hint)
         return
     if args.command == "next":
         tasks = json.loads((ROOT / QUEUE).read_text())
