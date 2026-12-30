@@ -13,6 +13,7 @@ else:
 NOTE = "Careful-Results"
 Result = namedtuple("Result", "gap question rules result careful overturned author")
 KEY = r"LR[0-9]{3,}"
+REASON = "careful result, not legally confirmed"
 MARK = re.compile(r"Not legally confirmed \((" + KEY + r"(?: " + KEY + r")*)\)")
 PICK = re.compile(r"^- Owner picked (" + KEY + r") ([0-9a-f]{64})$", re.M)
 # A written position that rests on read law and leaves the question open.
@@ -34,6 +35,10 @@ class Careful:
                     or len(set(rules)) != len(rules) or not set(rules) <= audit.defs.keys()):
                 audit.errors.append(f"{key} invalid careful result, open gap, legal question or rule")
                 continue
+            affected = set(audit.gaps[row.gap][0].split())
+            if "*" not in affected and not set(rules) <= affected:
+                audit.errors.append(f"{key} names a rule that {row.gap} does not affect")
+                continue
             if any(o.question == row.question and set(o.rules.split()) & set(rules) for o in self.rows.values()):
                 audit.errors.append(f"{key} gives a rule a second careful result for {row.question}")
                 continue
@@ -48,7 +53,7 @@ class Careful:
 
     @staticmethod
     def reason(key):
-        return f"{key} careful result, not legally confirmed"
+        return f"{key} {REASON}"
 
     def revision(self, key):
         """Cover the picked text, its question and the law that was read for it."""
@@ -62,7 +67,8 @@ class Careful:
         return sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
     def picked(self, key):
-        return (key, self.revision(key)) in PICK.findall(self.audit.log)
+        """Only the first line for a result counts, because the log starts with the newest entry."""
+        return dict(reversed(PICK.findall(self.audit.log))).get(key) == self.revision(key)
 
     def unfinished(self, gap, question):
         """Say why this question may not have a careful result. Only finished research without an answer may."""
@@ -70,8 +76,10 @@ class Careful:
         qid, area = question.split("/")
         q = b.investigations.questions[gap].get(qid)
         kind, _, _, state, *_ = b.register.get(gap, ["-"] * 4)
-        if not q or q.kind not in {"legal", "regulation"} or kind not in {"legal", "regulation"}:
+        if not q or q.kind not in {"legal", "regulation"}:
             return ["is no open legal question"]
+        if kind not in {"legal", "regulation"}:
+            return [f"belongs to a gap of the class {kind}, so give the legal question a gap of its own"]
         flags = []
         if q.state == "supported" or state in {"binding", "explicit"} or a.decisions.assessments.get(gap, ["-"])[0] == "requirement":
             flags.append("the law gives an answer, so apply it")
@@ -81,8 +89,9 @@ class Careful:
             flags.append(f"the search of documents is {state}")
         findings = {k: v for k, v in b.legal.findings[gap].items()
                     if k.startswith(qid + "/") and k.endswith("/" + area)}
-        if findings and all(f.state == "supported" for f in findings.values()):
-            flags.append(f"the law of {area} gives an answer, so apply it")
+        # One answered issue is enough, or the result could contradict clear law without anybody noticing.
+        flags += [f"the law answers {k}, so apply it and split the question" for k, f in sorted(findings.items())
+                  if f.state == "supported"]
         records = a.decisions.records[gap]
         for key, finding in sorted(findings.items()):
             if finding.state != "supported" and any(records[r][2] in {"binding", "discretion"} for r in finding.refs.split()):
@@ -92,12 +101,8 @@ class Careful:
             flags.append("no written legal position")
         elif opinion.state not in UNSETTLED:
             flags.append(f"the legal position is {opinion.state}")
-        used = {ref for f in findings.values() for ref in f.refs.split()}
-        for task in b.legal.tasks(gap):
-            head = task.split()[0]
-            parts = head.split("/")
-            if head in used or parts[0] == qid and (len(parts) == 1 or parts[-1] == area):
-                flags.append(task)
+        # A gap in the search can hide the answer, whichever question or country it is filed under.
+        flags.extend(b.documentary(gap))
         attempt = b.attempts[gap].get(qid)
         if not attempt or attempt[1] != "limited":
             flags.append("no recorded end of the search")
@@ -109,7 +114,7 @@ class Careful:
             flags.append("no current independent challenge of the legal position")
         elif opinion and same_name(opinion.author, review.reviewer):
             flags.append("author cannot challenge own interpretation")
-        return flags
+        return list(dict.fromkeys(flags))
 
     def open_questions(self, gap):
         """List what a rule of this gap needs. A question that is not legal can have no careful result."""

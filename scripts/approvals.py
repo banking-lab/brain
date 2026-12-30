@@ -90,6 +90,10 @@ def log_warnings(before, after):
         # Never suggest an approval for a line that does not itself claim one.
         yield (f"'{line}' does not count as an {KINDS[kind]}. Write '- {kind} RULE REVISION' and nothing else." if kind
                else f"'{line}' names a revision but does not count as a review or an approval. Check what it should record.")
+    for key, revision in sorted(set(PICK.findall(before)) - set(PICK.findall(after))):
+        if f"Owner picked {key} {revision}" not in "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn")):
+            yield (f"This change drops the owner's pick of {key} at {revision}. Restore the line, or start it with "
+                   "'- Withdrawn' and give the reason.")
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
     for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
         if f"{kind} {rule} {revision}" not in withdrawn:

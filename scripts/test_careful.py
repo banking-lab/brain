@@ -4,6 +4,8 @@ from io import StringIO
 from unittest import TestCase
 
 import approvals
+import careful
+import release
 import test_research
 import test_reviewed
 
@@ -101,6 +103,34 @@ class CarefulTests(TestCase):
             self.assertIn("LR001 not picked by the owner in its present text", self.missing())
             self.gov("Careful-Results", ROW)
 
+    def test_an_older_pick_does_not_come_back(self):
+        first = self.audit().careful.revision("LR001")
+        self.write("07-Decisions/Decision-Log.md", f"- Owner picked LR001 {'0' * 64}\n- Owner picked LR001 {first}\n")
+        self.renew()
+        self.assertIn("LR001 not picked by the owner in its present text", self.missing())
+
+    def test_the_mark_is_shown_and_is_no_defect(self):
+        with redirect_stdout(StringIO()) as out:
+            audit = self.audit()
+            audit.dimensions.report("ZZ-02", {"ZZ-01", "ZZ-02"})
+        self.assertIn("NOT LEGALLY CONFIRMED: ZZ-01 follows LR001", out.getvalue())
+        self.assertNotIn(careful.REASON, out.getvalue())
+        self.write(release.NOTE, f"{release.HEADER}\n|---|---|---|\n| One | ZZ-02 | |\n")
+        with redirect_stdout(StringIO()) as out:
+            self.assertEqual(release.main(["--rules"], self.root), 0)
+        self.assertIn("ZZ-02 held up by G001 NOT LEGALLY CONFIRMED LR001", out.getvalue())
+        self.assertIn("0 of 1 rules approved", out.getvalue())
+
+    def test_the_recording_steps_end_with_a_pass(self):
+        """Mark and row, then pick, review and approval, then the renewals. Nothing is renewed in between."""
+        self.write("07-Decisions/Decision-Log.md", "# Decisions")
+        audit = self.audit()
+        self.write("07-Decisions/Decision-Log.md", f"- Owner picked LR001 {audit.careful.revision('LR001')}\n" + "".join(
+            f"- {kind} ZZ-01 {audit.attested('ZZ-01')}\n" for kind in approvals.KINDS))
+        self.assertTrue(self.design())
+        self.renew()
+        self.assertEqual(self.design(), [])
+
     def test_new_law_for_the_question_undoes_the_pick(self):
         self.gov("Legal-Findings", self.finding.replace("Timing open", "A new ruling narrows it"))
         self.renew()
@@ -118,10 +148,31 @@ class CarefulTests(TestCase):
                 self.refused(f"the legal position is {state}")
         self.gov("Legal-Opinions", self.opinion)
         self.gov("Legal-Findings", self.finding.replace("qualified", "supported"))
-        self.refused("the law of XX gives an answer")
+        self.refused("the law answers Q001/timing/XX")
         self.gov("Legal-Findings", self.finding)
         self.register("legal", "binding")
         self.refused("the law gives an answer")
+
+    def test_no_result_if_the_law_answers_one_issue_of_the_question(self):
+        self.gov("Legal-Scope", "| G001 | XX | - | Q001/timing Q001/refund | 2026-01-01 |")
+        self.gov("Legal-Opinions", self.opinion.replace("| timing |", "| timing refund |"))
+        self.gov("Legal-Findings", self.finding + "\n" + self.finding.replace("timing", "refund").replace("qualified", "supported"))
+        self.refused("the law answers Q001/refund/XX")
+
+    def test_no_result_while_any_evidence_is_open(self):
+        law = next(line for line in self.search.splitlines() if line.startswith("| E001")).replace("discretion", "context")
+        kept = self.search.replace("discretion", "context")
+        for state in ("pending", "unavailable", "binding"):
+            with self.subTest(state):
+                cells = law.replace("E001", "E008").split("|")
+                cells[4] = f" {state} "
+                self.gov("Evidence-Search", kept + "\n" + "|".join(cells))
+                self.gov("Legal-Authorities", self.authority + "\n" + self.authority.replace("E001", "E008"))
+                self.refused("reconcile the binding answer" if state == "binding" else f"E008 law {state}")
+        self.gov("Evidence-Search", kept)
+        self.gov("Legal-Authorities", self.authority)
+        self.gov("Decision-Research", "| G001 | conflict | - | - | - | - | - |")
+        self.refused("resolve conflicting evidence")
 
     def test_no_result_while_research_is_unfinished(self):
         for note, text, old, new, reason in (
@@ -169,10 +220,14 @@ class CarefulTests(TestCase):
             self.gov("Careful-Results", row)
             self.assertTrue(any("must carry the mark" in e for e in self.audit().errors))
         self.write("05-Specifications/Example.md", RULE)
-        for old, new in (("G001", "G009"), ("Q001/XX", "Q002/XX"), ("ZZ-01", "ZZ-09"), ("LR001", "L001"),
+        for old, new in (("G001", "G009"), ("Q001/XX", "Q002/XX"), ("ZZ-01", "ZZ-09"), ("| ZZ-01 |", "| ZZ-01 ZZ-01 |"), ("LR001", "L001"),
                          ("A ruling that allows a delay", "-")):
             self.gov("Careful-Results", ROW.replace(old, new))
             self.assertTrue(any("invalid careful result" in e for e in self.audit().errors), new)
+        self.write("05-Specifications/Example.md", RULE.replace("Effect", "Effect. Not legally confirmed (LR001)"))
+        self.gov("Careful-Results", ROW.replace("| ZZ-01 |", "| ZZ-01 ZZ-02 |"))
+        self.assertIn("LR001 names a rule that G001 does not affect", self.audit().errors)
+        self.write("05-Specifications/Example.md", RULE)
         self.gov("Careful-Results", ROW + "\n" + ROW.replace("LR001", "LR002"))
         self.assertTrue(any("second careful result" in e for e in self.audit().errors))
 
@@ -187,6 +242,8 @@ class CarefulTests(TestCase):
     def test_a_pick_line_is_no_damaged_approval(self):
         self.assertEqual(approvals.unclear(self.log), {})
         self.assertTrue(approvals.unclear(self.log.replace("picked", "approved")))
+        self.assertIn("drops the owner's pick", "".join(approvals.log_warnings(self.log, "# Decisions")))
+        self.assertEqual(list(approvals.log_warnings(self.log, self.log.replace("- Owner", "- Withdrawn. Owner"))), [])
 
 
 class PickRecordTests(TestCase):
