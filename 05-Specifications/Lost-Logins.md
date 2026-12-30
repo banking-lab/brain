@@ -93,9 +93,9 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 
 ## Changes that a thief would make
 
-1. *Strong authentication.* A higher limit, a new device and new contact data need the same strong authentication as an order. At a branch, the proof of identity and the signature that BRO-01 and BRO-03 in [[Branch-Orders]] ask for take its place for a limit.
+1. *Strong authentication.* A higher limit, a new device and new contact data need the same strong authentication as an order. At a branch, the proof of identity and the signature that BRO-01 and BRO-03 in [[Branch-Orders]] ask for take its place for a limit, an address, a telephone number and an e-mail address. An agent can change the limit or contact data of a holder only if the power names that.
 2. *Limit.* The payer can change the limit at any time before an order. The new one applies at once and in the bank's durable order, see ENT-03 and ENT-05. A lower limit can also be set by telephone, or at a branch as point 1 says. The bank does not add a waiting time, because the law on instant payments lets the payer change the limit before each order.
-3. *Notice.* Tell the owner of each such change at once, by a safe way. After a change of a telephone number or address the notice goes to the old one as well.
+3. *Notice.* Tell the owner of each such change at once, by a safe way. At a branch, or if an agent made the change, tell the holder whose limit or contact data changed. After a change of a telephone number or address the notice goes to the old one as well.
 4. *After a report.* Every change made with the login in the risky time that the owner does not confirm is undone, in the same step as the block if the start is known. If it is not known, they are undone as soon as the owner has answered, and at the latest before a new login works. The limit goes back to the last one that the owner had set or confirmed. Payments made meanwhile are not undone by this.
 5. *Counted amounts.* Whether a payment that the owner did not order still counts against the daily limit follows the counter rules of [[Payment-Rules]]. The owner can set another limit for the rest of the day.
 

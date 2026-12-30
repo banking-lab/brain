@@ -394,6 +394,33 @@ The shared cause is that each correction was reviewed against the finding that i
 
 **Limits of the third audit.** The order is a judgement about harm and no legal assessment. The corrections are drafts. LGN-08 takes over the time limits for denied orders by choice, because the law on a denied agreement to a debit was not researched.
 
+## Fourth audit, daily service
+
+One reader followed 24 new made-up lives through information, complaints, branch orders, opening, periods, logins and endings on 30 December 2026. The reader had read earlier account rules, but wrote none of them. Twelve lives met no problem. The others led to 16 findings. All are corrected as drafts, each with a public case.
+
+| No. | Area | What did not fit | Where it is corrected |
+|---|---|---|---|
+| F1 | Death | Heirs could not make the visit that an account opened at a distance at MA asks for | [[Account-Opening]] OPN-12 |
+| F2 | Blocked login | An account that ended on a letter only a thief had read had no way back | [[Ending-Accounts]] END-05 |
+| F3 | Branch | A stranger with a false document could get the holder's account blocked | [[Branch-Orders]] BRO-01, [[Account-Opening]] OPN-11 |
+| F4 | Paper only | A customer without a login could not give a new address, and undelivered texts had no end | [[Lost-Logins]] LGN-07, [[Customer-Information]] INF-09 |
+| F5 | Statement | The statement at MA did not say that a late report is still examined | [[Customer-Information]] INF-07 |
+| F6 | Branch | Somebody who cannot sign or read could order nothing | [[Branch-Orders]] BRO-03 |
+| F7 | Periods | No rule named the day on which a text counts as delivered | [[Customer-Information]] INF-09 |
+| F8 | Opening | A bank told by another body to open had no last day at BE and MA | [[Account-Opening]] OPN-07 |
+| F9 | Complaint | The bank could not send a customer good news while Ombudsfin had the case | [[Customer-Complaints]] CPL-05 |
+| F10 | Complaint | A decision against an ending led to no step at FR, MA and for an ordinary account at BE | [[Ending-Accounts]] END-05 |
+| F11 | Joint account | One holder rejected a change and the other agreed | [[Customer-Information]] INF-02 |
+| F12 | Ending | Two notes disagreed on silence about new terms | [[Ending-Accounts]] END-02 |
+| F13 | Branch | The holder was not told when an agent raised the limit | [[Lost-Logins]] LGN-07 |
+| F14 | Opening | An account was opened for a person who had already died | [[Account-Opening]] OPN-01 |
+| F15 | Opening | A refused first credit at MA was not told to the holder | [[Account-Opening]] OPN-09 |
+| F16 | Complaint | A complaint could close while money was still undecided | [[Customer-Complaints]] CPL-04 |
+
+Most of them share one cause. The rules were written for a customer who has a login, reads letters and is alive. Whoever drafts a rule should also follow a person who has none of these.
+
+**Limits of the fourth audit.** The reader read the text and no legal source. The lives were chosen by the reader and cover no payment in detail.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.

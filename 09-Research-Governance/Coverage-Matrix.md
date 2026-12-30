@@ -279,7 +279,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | END-05 | [[Ending-Accounts]] | mixed | S371 | END-03 ACC-11 CPL-02 CPL-07 OPN-07 OPN-08 INF-10 | [[Ending-Account-Cases]] |
 | BRO-01 | [[Branch-Orders]] | policy | S077 S250 S258 | CFG-05 OPN-11 LGN-02 MND-02 MND-04 MND-07 | [[Branch-Order-Cases]] |
 | BRO-02 | [[Branch-Orders]] | mixed | S051 S069 | BRO-01 VOP-01 VOP-02 VOP-03 VOP-04 ENT-03 ENT-05 ENT-07 INF-03 WAP-07 LGN-07 FX-01 MAD-01 MAD-02 MND-01 MND-02 | [[Branch-Order-Cases]] |
-| BRO-03 | [[Branch-Orders]] | mixed | S077 S335 S371 S250 | BRO-02 ENT-10 | [[Branch-Order-Cases]] |
+| BRO-03 | [[Branch-Orders]] | mixed | S077 S335 S371 S250 S580 | BRO-02 ENT-10 | [[Branch-Order-Cases]] |
 | BRO-04 | [[Branch-Orders]] | mixed | S051 S077 | BRO-03 SCT-01 SCT-02 UNF-01 INF-04 | [[Branch-Order-Cases]] |
 | BRO-05 | [[Branch-Orders]] | policy | S051 S077 | BRO-04 INF-04 INF-06 MSG-02 EXC-07 EXC-09 EXC-11 | [[Branch-Order-Cases]] |
 | PER-01 | [[Counting-Periods]] | mixed | S576 S577 S580 | INF-09 | [[Counting-Period-Cases]] |
