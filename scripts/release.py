@@ -85,6 +85,8 @@ def main(argv=None, root=None):
         print("\n".join(errors), file=sys.stderr)
         return 1
     state = states(audit, log)
+    marks = {rule: sorted(set().union(*(audit.careful.marks[r] for r in research.closure([rule], audit.dependencies))))
+             for rule in audit.defs}
     full = [r for _, rules, _ in found for r in rules]
     print(summary("First release, rules needed in full", full, state))
     print(summary("Rules that it only has to recognise", [r for _, _, rules in found for r in rules], state))
@@ -93,7 +95,8 @@ def main(argv=None, root=None):
             print(name)
             for rule in rules + seen:
                 kind, gaps = state[rule]
-                print(f"  {rule} {kind}{' by ' + ' '.join(gaps) if gaps else ''}{' (recognised)' if rule in seen else ''}")
+                print(f"  {rule} {kind}{' by ' + ' '.join(gaps) if gaps else ''}{' (recognised)' if rule in seen else ''}"
+                      + (f" NOT LEGALLY CONFIRMED {' '.join(marks[rule])}" if marks[rule] else ""))
     print("This counts approved rules only. It does not measure missing rules, design or tests.")
     return 0
 
