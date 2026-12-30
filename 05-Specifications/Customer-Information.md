@@ -51,6 +51,8 @@ The law also lists rights for cards with two brands and refunds of direct debits
 
 At MA the law asks for the notice before the change applies. The two months are a local choice there.
 
+If the change takes a product away or lowers a limit of the bank, [[Withdrawn-Products]] adds how it is carried out. The closing of a branch is no change under this part, and PRD-08 there decides.
+
 ## Before an order
 
 | Item | Content |
@@ -85,7 +87,7 @@ If the money is credited to a restricted account and cannot be used, the notice 
 
 - **Who was paid.** The reference alone is not enough. The notice names the payee in a way that the payer recognises. It shows the name that the payer entered and the account number, and says if the name check found a difference. That this is enough to identify the payee of a transfer is a reading of the lab. A name that the name check returned is shown as VOP-01 to VOP-04 allow, never more than that.
 - **Honest words.** A notice says what the record proves. “Sent” does not mean “arrived”. “Arrived at the payee's bank” needs the settlement or the confirmation that the rule of the service requires. Without a result the notice says that it is not yet known.
-- **Reasons from another bank.** Give the reason in plain words, unless it would reveal a death, a loss of control, a restriction or a suspicion. Then say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment.
+- **Reasons from another bank.** Give the reason in plain words, unless it would reveal a death, a loss of control, a restriction or a suspicion. Then say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment. If the payment failed because this bank had too little money at the service or at FR, LIQ-07 in [[Settlement-Money]] gives the words.
 - **One event, one notice.** The step that decides the event also records the duty to send the notice. After a crash the bank sends the missing one. If it may have been sent already, it is sent again with the same number, marked as a repeat.
 
 ## To the payee
