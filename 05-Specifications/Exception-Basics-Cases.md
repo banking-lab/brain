@@ -1,6 +1,6 @@
 # Exception basics cases
 
-Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, every date is an open day, the payer has €200 and the payee €20, and a payment is €50. See [[Payment-Exception-Basics]] for the rules and [[Payment-Exception-Evidence]] for the sources. Cases that also need one of the other six rules are in [[Exception-Cases]].
+Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, every date is an open day, the payer has €200 and the payee €20, and a payment is €50. See [[Payment-Exception-Basics]] for the rules and [[Payment-Exception-Evidence]] for the sources. Cases that also need one of the other exception rules are in [[Exception-Cases]].
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|
