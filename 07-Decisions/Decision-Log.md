@@ -1,5 +1,19 @@
 # Decision log
 
+## 2026-12-30 — Ordinary payment rules approved and three approvals renewed
+
+The owner approved the 28 rules for an ordinary euro payment from the hold to its end by choosing “Approve the 28 and renew the three”. They are ENT-10, SCT-01 to SCT-14, SCT-18 and SCT-21 in [[Ordinary-Transfers]], ACC-02, ACC-03 and ACC-05 in [[Customer-Accounts]], ACC-25 to ACC-27 in [[Account-Change-Basics]], and REC-01 and REC-05 to REC-08 in [[Payment-Recovery]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.
+
+The owner was told of these effects first and that they are choices which the sources leave open. An order is sent at once when all checks pass, so the payer can hardly withdraw it. An order that is not sent in time ends after 16:00 on the open day after it counts as received, and the bank reviews what it owes. If nothing is proven by the deadline, a person decides about a refund. If the payment turns out to have settled after a refund, the payer keeps the money and the bank carries the loss. The last thing that the payer sees is that the bank of the payee has the money. The owner was also told that nothing can be built from this set alone, that approvals now cover only the rule set itself and the checks that test its rules, that this change moved the three older revisions without a change of words, and was pointed to [[Ordinary-Payment-Review]] for all effects.
+
+- Owner approved SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+- Owner approved SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
+- Owner approved MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
+- Owner approved CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
+- Owner approved EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
+
+Each line covers the rule and its prerequisites at that revision only. SCT-06 includes the 28 rules, MSG-09 the 13 message rules, and CLR-08 also CLR-01 to CLR-07 and CFG-02. The entry approves no other rule, among them all rules in [[Transfer-Recovery]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
 ## 2026-12-30 — Independent review of the ordinary payment rules
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 28 rules for an ordinary euro payment from the hold to its end. The last readings found nothing that must be fixed first. They also found that no word of the message rules, the clearing rules and EXC-01 changed, although a correction of the script moved their revisions. [[Ordinary-Payment-Review]] owns the scope, the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.

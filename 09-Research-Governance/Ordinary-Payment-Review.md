@@ -1,6 +1,6 @@
 # Ordinary payment review
 
-30 December 2026. Scope is ENT-10, SCT-01 to SCT-14, SCT-18 and SCT-21 in [[Ordinary-Transfers]] with their cases in [[Ordinary-Payment-Cases]], [[Ordinary-Cases]] and [[First-Payment-Cases]]. It also includes the rules that they need: ACC-02, ACC-03 and ACC-05 in [[Customer-Accounts]], ACC-25 to ACC-27 in [[Account-Change-Basics]], and REC-01 and REC-05 to REC-08. These are 28 rules. This is a documentary review by agents. Nothing was executed. It gives no owner approval, legal conclusion or builder release.
+30 December 2026. Scope is ENT-10, SCT-01 to SCT-14, SCT-18 and SCT-21 in [[Ordinary-Transfers]] with their cases in [[Ordinary-Payment-Cases]], [[Ordinary-Cases]] and [[First-Payment-Cases]]. It also includes the rules that they need: ACC-02, ACC-03 and ACC-05 in [[Customer-Accounts]], ACC-25 to ACC-27 in [[Account-Change-Basics]], and REC-01 and REC-05 to REC-08. These are 28 rules. This is a documentary review by agents. Nothing was executed. The review itself gives no owner approval, legal conclusion or builder release. [[Decision-Log]] records the approval that the owner gave afterwards.
 
 ## Why this set
 
@@ -36,7 +36,7 @@ SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
 
 ## Three renewals
 
-The approvals of the message rules, the clearing rules and EXC-01 need a renewal, although no word of their rules, cases, sources or table rows changed. A revision used to cover the whole file with the recorded reviews of models. A change for one rule therefore undid the approval of others. The script now counts the checks that belong to the rule set and every other check that tests one of its rules. That correction itself changes the three revisions once.
+The approvals of the message rules, the clearing rules and EXC-01 needed a renewal, although no word of their rules, cases, sources or table rows changed. A revision used to cover the whole file with the recorded reviews of models. A change for one rule therefore undid the approval of others. The script now counts the checks that belong to the rule set and every other check that tests one of its rules. That correction itself changes the three revisions once.
 
 ```text
 MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
