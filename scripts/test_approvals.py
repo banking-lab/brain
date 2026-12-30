@@ -400,7 +400,8 @@ class ApprovalTests(TestCase):
         other = "05-Specifications/Plain.md"
         self.prepare("See [[Plain]] and S777.", (other, "# Plain\n\nFive days.\n\nNothing else.\n"),
                      ("05-Specifications/Other.md", "| ZZ-03 | In | Out |\n\nApply [[Plain]].\n"), ("05-Specifications/Early-Cases.md", "See [[Plain]].\n"),
-                     (MATRIX, self.matrix + "\n| ZZ-03 | [[Other]] | policy | - | - | [[Early-Cases]] |\n"))
+                     ("05-Specifications/Zero-Cases.md", "See [[Plain]].\n"),
+                     (MATRIX, self.matrix + "\n| ZZ-03 | [[Other]] | policy | - | - | [[Early-Cases]] [[Zero-Cases]] |\n"))
         with patch.dict(approvals.READS, {"Other": {"Plain": ("# ",)}}):
             for new, expected in (("else", "Lower priority: this change edits notes that the notes of ZZ-02 link"), ("for S777", "The notes of ZZ-02 send")):
                 with self.subTest(new=new):
