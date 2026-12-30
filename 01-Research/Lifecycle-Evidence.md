@@ -89,7 +89,10 @@ The same €80 credit has different outcomes. A sanctions freeze can accept the 
 - Whether a European order and a later national attachment for one claim restrict it once or twice. S346 Article 27(1)(b) covers only an order that came second. Also whether converting the attachment meets Article 20(c).
 - Whether a French bank may complete a payment sent before the attachment from a one-off protected sum before the wait of S334 R. 162‑5 ends.
 - Whether one creditor's request for payment makes the holder's request late toward other creditors who attached the same account (S334 R. 162‑6), and whether the subsistence sum left to the debtor lowers a one-off sum of the other joint holder (R. 162‑7).
-- Who computes Belgian coded income for several months that was credited more than 30 days before the attachment (S337 Articles 1411ter and 1411quater), and whether a Belgian bank may itself free proved income without a code.
+- Who computes Belgian coded income for several months that was credited more than 30 days before the attachment (S337 Articles 1411ter and 1411quater), and whether a Belgian bank may itself free proved income without a code. Whether the days left under Article 1411ter are counted on the day of the attachment, and whether earlier debits lower the protected part.
+- Whether the creditor's 15 days in S334 R. 162‑5 start with a request made before the kept part exists, or before the bank tells the creditor about it.
+- What follows if a French bank frees periodic income or a spouse's wages and does not tell the creditor (S334 R. 162‑4 and R. 162‑9), and whether money already available goes back if the creditor contests.
+- Whether the holder's duty to return an excess to the creditor (S334 R. 162‑8) relieves the bank, or lets the bank recover it.
 - When a one-off protected sum credited after a French attachment becomes available, and what ends the wait if the creditor never asks for payment (S334 R. 162‑5).
 - Whether Article 24(7) of S346 counts money that another attachment already holds, and on which account the French subsistence sum sits when an order names only one.
 - Whether S346 Article 27(1)(b) covers an earlier enforcement attachment, and whether the release of an excess also narrows a Belgian block of the whole balance.

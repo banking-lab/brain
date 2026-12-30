@@ -250,6 +250,19 @@ A tenth agent, new to the notes, confirmed the steps for a one-off sum, the Belg
 
 Before this correction every older rule and public case on attached accounts was compared with the new steps. ACC-09 had the same gap for an unsent order, and **Paying the creditor** did not name the kept part. Both now follow the steps. An independent reviewer then found that the first draft let proof free Belgian income under a European order, let a later credit change the test and kept too much after a payment came back. All were corrected. The amounts in the two new cases were worked out by hand.
 
+## Eleventh independent challenge of G015
+
+An eleventh agent, new to the notes, traced the proof of protection and the one-off sum in ten cases and found one result in each. It objected to the end of the fallback and to the note for the owner. The objection held.
+
+| Objection | Source | Change |
+|---|---|---|
+| The release after the third working day had no safe amount in Belgium, where the protected part falls each day | S337 Article 1411ter | The release by time is removed from [[Account-Lifecycle]]. **Belgian computation** says which amount counts, who finds it and as of which day |
+| The note for the owner described its own option too well and left out the variant without a release by time | S334 R. 162‑4 and R. 162‑8, S337, S401 | [[Held-Money-Options]] is rewritten. It shows that variant and now recommends it, and refunds on time are a separate choice |
+| The creditor's 15 days to contest periodic income were missing | S334 R. 162‑4 and R. 162‑9 | **Protected income** says when the creditor is told and what the holder must return |
+| Step 2 of a one-off sum named only contested payments | None found | It also covers held money and a payment that fails |
+
+The release by time was the cause of the ninth objection as well. It helped only when the rules left a doubt about income and nobody decided for three days, so removing it costs less than another exception. One older case relied on it and was corrected, and one Belgian case was added. Its amounts were worked out by hand.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
