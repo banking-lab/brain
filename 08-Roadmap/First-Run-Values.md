@@ -30,7 +30,7 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 
 | Setting | Value | Asked for by |
 |---|---|---|
-| Position at the service | €1,000 for BE with the ID F-BE and €1,000 for FR with the ID F-FR. The service adds both and sends the notices on Monday 1 March at 08:00, when it opens. No later funding | CLR-04, BOK-03 |
+| Position at the service | €1,000 for BE with the ID F-BE and €1,000 for FR with the ID F-FR. The service adds both and sends the notices on Monday 1 March at 08:00, when it opens. An alert about too little money before the notice is booked is expected and ends with the booking. No later funding | CLR-04, BOK-03, BOK-10 |
 | Customers | €200 for Anna with the ID M-Anna and €20 for Marc with the ID M-Marc, each booked once against simulated funding on Monday 1 March at 09:00. Nothing is booked before Monday, so the first cut is that of Monday | BOK-03 |
 | Who confirms the first money of a customer | The last decision maker and the deputy of the bank, one after the other. The reviewer of the first cut compares it with this sheet | BOK-03 |
 | Low mark | €100 at each bank, proposed by the last decision maker and confirmed by the deputy before the opening. No run takes the free money below it | BOK-10 |
