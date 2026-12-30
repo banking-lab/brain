@@ -125,6 +125,11 @@ class ApprovalTests(TestCase):
             found = self.found()
         self.assertIn("The owner approval of ZZ-02 does not cover", found[0])
         self.assertIn("was not checked: odd", found[1])
+        real = approvals.load
+        with patch.object(approvals, "load", side_effect=lambda root, tree: real(root, tree) if tree == "HEAD" else {}["odd"]):
+            found = self.found()
+        self.assertIn("The owner approval of ZZ-02 does not cover", found[0])
+        self.assertIn("The cause is unknown because the earlier files cannot be read", found[0])
 
     def test_output_cannot_start_a_command(self):
         with patch.object(approvals, "warnings", return_value=["Caf\u00e9\r\n::error::50% off"]), \
@@ -202,6 +207,9 @@ class ApprovalTests(TestCase):
         self.assertIn("does not count as a review or an approval", self.found()[0])
         self.commit((approvals.LOG, log + f"- Owner approved PR 65 at {self.old[:12]}.\n"))
         self.assertIn("does not count as an owner approval", self.found()[0])
+        for line in ("- Owner approved PR 65 at 558e477 for zz-02.", "- Owner approved PR 01 at 558e477."):
+            self.commit((approvals.LOG, log + line + "\n"))
+            self.assertIn("does not count as an owner approval", self.found()[0])
         for line in ("- Independent review of ZZ-02 passed ", "- Owner aproved ZZ-02 ", "- The owner has not approved ZZ-02 "):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + self.old + "\n"))
@@ -210,7 +218,7 @@ class ApprovalTests(TestCase):
                 self.assertNotIn("Write", text)
         for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan.",
                      "- Owner approved the added facade at 12345678 euros.", "- Owner approved PR 65 at 558e477.",
-                     "- Owner approved pull request 65 at 558e477.", "PR 65 (558e477) passed its checks. It lists ZZ-02.",
+                     "- Owner approved pull request 65 at 558e477.", "- Independent review passed pull-request 77 at 51b49cd.", "PR 65 (558e477) passed its checks. It lists ZZ-02.",
                      "- PR 65 at 558e477 passed its checks. It lists ZZ-02.", "- The third reviewer passed the plan at 558e477."):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + "\n"))
@@ -355,6 +363,23 @@ class ApprovalTests(TestCase):
                 if expected:
                     self.assertIn(expected, found[0])
 
+    def test_shared_rules_without_an_id(self):
+        """Approved notes also send readers to text that has no ID. Its change must not look unimportant."""
+        other = "05-Specifications/Plain.md"
+        text = "# Plain\n\n## Common\n\n1. Missing proof decides nothing.\n\n### Detail\n\nStop.\n\n## Rest\n\nNothing else.\n\n| Side | Debit |\n|---|---|\n| In | A |\n\nEnd.\n"
+        self.prepare("See [[Plain]].", (other, text))
+        with patch.dict(approvals.SHARED, {"Plain": ("## Common", "| Side |")}):
+            for old, new, expected in (
+                    ("nothing.", "nothing. Never do this.", "'Common'"), ("1. Missing proof decides nothing.\n", "", "'Common'"),
+                    ("Stop.", "Go.", "'Common'"), ("## Common", "## Usual", "'Common'"), ("| A |", "| B |", "'Side'"),
+                    ("| In | A |\n", "", "'Side'"), ("Nothing else", "Nothing more", None), ("End.", "Close.", None)):
+                with self.subTest(new=new):
+                    self.git("checkout", "-qB", "task", "main")
+                    self.edit(other, old, new)
+                    (found,) = self.notices()
+                    self.assertIn(f"Plain.md (changes shared text under {expected}), from Example" if expected else
+                                  "names no rule, source or gap that they use by its ID: Plain.md, from Example", found)
+
     def test_notes_of_the_rules_that_it_builds_on_count(self):
         """ZZ-02 depends on ZZ-01, so a note that only ZZ-01 sends readers to matters as well."""
         base, plain = "05-Specifications/Base.md", "05-Specifications/Plain.md"
@@ -426,6 +451,15 @@ class VerifiedRuleTests(TestCase):
             with self.subTest(name), patch.object(new.verification, "parts", return_value=other):
                 self.assertNotEqual(old.attested(rule), new.attested(rule))
                 self.assertEqual(approvals.causes(old, new, rule), [f"{name}: {why}"])
+
+    def test_shared_text_is_still_where_the_notice_looks(self):
+        """If this fails, a note was reorganised. Point SHARED at the text that the approved notes mean."""
+        audit = approvals.research.Audit(Path(__file__).resolve().parents[1], date.today())
+        for note, starts in approvals.SHARED.items():
+            for start in starts:
+                with self.subTest(note=note, start=start):
+                    self.assertEqual(sum(line.startswith(start) for line in audit.notes[note].splitlines()), 1)
+                    self.assertGreater(len(approvals.passage(audit.notes[note], start)), 20)
 
     def test_state_of_other_checks_is_called_unrelated(self):
         """Books pins rows that MSG-09 never uses, yet one shared file holds the state of every check."""

@@ -88,8 +88,8 @@ def unclear(log):
         rest = re.sub(r"\W+", " ", line).strip()[len(kind or ""):]
         short = re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)
         # A pull request is not a rule set, so its commit is no revision unless a recorded one starts that way.
-        request = re.match(r"\s*(?:PR|pull request) ?\d", rest, re.I)
-        about = (not request or re.search(r"\b" + research.RULE + r"\b", line)
+        request = re.match(r"\s*(?:PR|pull request) ?[1-9]", rest, re.I)
+        about = (not request or re.search(r"\b" + research.RULE + r"\b", line, re.I)
                  or short and any(revision.startswith(short[0].lower()) for *_, revision in RECORDED.findall(log)))
         if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and about and (
                 re.match(r" [A-Z]{1,8} ?\d", rest) or short) or not kind and not request and short and line.lstrip().startswith(("-", "*")) and re.search(
@@ -136,6 +136,24 @@ def moved_rows(root, base, tree):
                 # A gap that names * affects every rule.
                 found[table][key] = named_ids(affected) | ({"*"} if "*" in affected.split() else set())
     return found
+
+
+# Text without an ID that approved notes tell their readers to use, by note and the start of a line in it.
+# A heading stands for its section, any other line for its paragraph or table.
+SHARED = {"Business-Specifications": ("## Common behavior for every rule",), "Correspondent-Operations": ("| Direction |",),
+          "Foreign-Exchange": ("| Direction |",), "Ledger-Trials": ("| Direction |",),
+          "Ordinary-Transfers": ("Research draft", "Use a unique posting role")}
+
+
+def passage(text, start):
+    """Return the words of the section, paragraph or table that starts with this line."""
+    lines = text.splitlines()
+    first = next((n for n, line in enumerate(lines) if line.startswith(start)), None)
+    if first is None:
+        return []
+    ends = re.compile("#{1,%d} " % len(start.split()[0]) if start.startswith("#") else r"\s*$")
+    last = next((n for n in range(first + 1, len(lines)) if ends.match(lines[n])), len(lines))
+    return " ".join(lines[first:last]).split()
 
 
 def decisions(before, after):
@@ -185,7 +203,10 @@ def outside(root, base, tree, now, rules, logs):
             exact, near, _ = edited(root, base, tree, path)
             defined = {m[1] for m in ROW.finditer(exact)} & ids
             nearby = named_ids(near) & ids - defined
-            words = [w for w in (defined and "changes " + ", ".join(sorted(defined)),
+            old, new = (show(root, r, path) for r in (base, tree))
+            shared = [start.strip("#| ") for start in SHARED.get(Path(path).stem, ()) if passage(old, start) != passage(new, start)]
+            words = [w for w in (shared and "changes shared text under " + ", ".join(f"'{s}'" for s in shared),
+                                 defined and "changes " + ", ".join(sorted(defined)),
                                  nearby and "mentions " + ", ".join(sorted(nearby))) if w]
             (found if words else plain).append(Path(path).name + (f" ({'; '.join(words)})" if words else "")
                                                + f", from {', '.join(readers)}")
@@ -203,7 +224,7 @@ def outside(root, base, tree, now, rules, logs):
                    "hold with the new text, and tell the owner if they do not.")
         if plain:
             yield (f"Lower priority: this change edits notes that the notes of {rule} link to, but the edited text names no rule, source "
-                   f"or gap that they use: {'; '.join(plain)}.")
+                   f"or gap that they use by its ID: {'; '.join(plain)}. A rule without an ID may still have changed.")
 
 
 def warnings(root, base, tree):
