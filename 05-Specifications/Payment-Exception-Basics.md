@@ -8,15 +8,15 @@ These five rules are the part of the exception rules that touches no open gap. T
 
 - When money that cannot be matched is applied or sent back.
 - How each bank prepares, answers and books a Recall or customer request.
-- Whether a payment lacked consent if somebody other than the payer reports it, see **Who reports it** below.
+- Whether a payment lacked consent if somebody other than the payer reports it or the payer blames an agent with authority, see **Who reports it** below.
 - When the customer may be debited after a refund, and how money that comes back is shared.
-- An order that is not yet sent, the block of a login after a report, and a payment reported to the bank in Morocco.
+- An order that is not yet sent, or sent and not yet debited, the block of a login after a report, and a payment reported to the bank in Morocco.
 
-The drafts on a restricted or closed account, a dead holder or one who lost control, and a joint account after such an event or without a proved agreement come first where they apply. They are not approved either, so a case that they govern also goes to REVIEW.
+The drafts on a restricted or closed account, a dead holder or one who lost control, and a joint account after such an event or without a proved agreement come first where they apply. They are not approved either, so a case that they govern also goes to REVIEW, with any possible refund deadline recorded.
 
 **Counting.** The first open day after the event is day 1, the last day is included, and a month count that has no matching date ends on the last day of that month. A step due on a day may be taken until that day ends. For a recall an open day is a T2 day, because S092 defines its banking business day that way. For everything else it is a business day of the bank that must act. Apart from the T2 day this way of counting is a local choice.
 
-**Records.** OPS-01 to OPS-09 in [[Operational-Evidence]] apply to every step here. That covers each report, inquiry, Recall, customer request, answer and refund, and each refusal of one. A refund that was due and not made, an EXC-01 inquiry that was not sent on its day, a missed check of a refund that is held back, and a Recall or customer request without an answer when its period has ended are overdue items under OPS-03. The last one ends when a valid answer arrives or two operators close the case, and the others when the step is done. The time comes from the protected record of the bank and never from a trace. Account data, names and reasons for a suspicion stay out of telemetry.
+**Records.** OPS-01 to OPS-09 in [[Operational-Evidence]] apply to every step here. That covers each report, inquiry, Recall, customer request, answer and refund, and each refusal of one. A refund that was due and not made, an EXC-01 inquiry that was not sent on its day, a missed check of a refund that is held back, and a Recall or customer request without an answer when its period has ended are overdue items under OPS-03. So is an unfinished check of who reported a payment. An unanswered request ends when a valid answer arrives or two operators record why nothing more can come of it. The others end when the step is done or a recorded decision shows that it is no longer due. This list is a local choice. The time comes from the protected record of the bank and never from a trace. Account data, names and reasons for a suspicion stay out of telemetry.
 
 ## Money that cannot be matched
 
@@ -40,29 +40,43 @@ Both rows state the scheme rules in S092. As a local choice the payer bank decli
 | Rule | Condition | Decision |
 |---|---|---|
 | EXC-07 | The payer bank is in BE or FR, and it notices or is told that a debited payment was not authorised by the payer | The law requires an immediate refund, at the latest by the end of the next business day, that puts the account in the state it would have had, with a value date no later than the debit. The payer must report without undue delay after learning of the payment and within 13 months after the debit. Both time limits fall away if the bank did not give the required payment information. The bank may hold back the immediate refund only for reasonable grounds to suspect fraud, reported in writing to the national authority. Gross negligence is no such ground. To dispute the claim the bank must prove that the payment was authenticated, correctly recorded and booked, and not affected by a technical fault. A recorded login is not necessarily proof that the payer agreed. |
-| EXC-08 | A bank in BE or FR wants the payer to bear a loss after the refund | The table **Who bears the loss at BE and FR** below states the most that the law lets the payer bear. The bank must prove fraud, intent or gross negligence. This rule alone allows no debit. |
+| EXC-08 | A bank in BE or FR wants the payer to bear a loss after the refund | The table **Who bears the loss at BE and FR** below states the most that the payer can bear, under the law and the readings given there. The bank must prove fraud, intent or gross negligence. This rule alone allows no debit. |
 
 **Scope.** The refund duty in EXC-07 also covers the part of a payment to Morocco that is carried out in the Union. Cards and payment initiation services are outside this lab, and other periods can apply to cards. A business customer can agree a different reporting period and give up the rules on proof and loss, but not the refund. As a local choice this lab treats every customer like a consumer.
 
-**Who reports it.** EXC-07 applies when the verified payer says that they did not authorise the payment, or when the bank itself finds that. The payer here is the holder whose own login or signature the order used, or the holder of the account if no order at all stands behind the payment. The refund is then due by the deadline, even if the bank has evidence that the payer did agree. The owner chose that on 29 December 2026, see [[Decision-Log]]. No source says what follows when consent itself is disputed. The evidence counts afterwards. If somebody else reports the payment, such as another holder of a joint account or an agent, or if the order used the login of an agent or director, the report alone does not start the refund under these five rules. It goes to REVIEW on the same day, with the possible deadline recorded.
+**Who reports it.** EXC-07 applies when the payer says that they did not authorise the payment or do not recognise it, or when the bank itself finds that nobody with authority ordered it. This lab reads the payer as
 
-**A refund that is held back.** The bank must prove that the written grounds reached the FPS Economy in Belgium or the Banque de France in France before the refund deadline. Otherwise the refund is due. While it is held back the case has a named owner and a recorded date for the next check. The bank refunds at once when the grounds no longer hold. The owner and the check are local choices.
+- the holder whose own login or signature the order used,
+- each holder for whom an agent or director gave the order, because an agent acts for the holder,
+- the holder of the account, if no order at all stands behind the payment.
+
+A company speaks through whoever may bind it under the recorded signing rules. No ruling on this reading was found. The refund is due by the deadline, even if the bank has evidence that the payer did agree or the agent confirms the order. The owner chose on 29 December 2026 that such evidence does not stop the refund, see [[Decision-Log]]. No source says what follows when consent itself is disputed. The evidence counts afterwards.
+
+As a local choice a report by anybody else, such as another holder of a joint account or an agent who speaks about somebody else's login, does not start the refund by itself. The same holds if the payer says that an agent with authority acted against instructions. Under these five rules such a report goes to REVIEW on the same day, with an owner and the possible deadline recorded.
+
+**A payer who is not yet verified.** The deadline runs from the first statement. As a local choice nothing is refunded before the bank has verified who made it and that they may speak for the payer. That check has an owner and is due by the refund deadline. If it ends later, the refund is made on that day and recorded as late.
+
+**A refund that is held back.** The bank must prove that the written grounds reached the FPS Economy in Belgium or the Banque de France in France before the refund deadline. Otherwise the refund is due. While it is held back the case has a named owner and a recorded date for the next check. The bank refunds at once when the grounds no longer hold. The laws ask only for written grounds to be sent. The proof of receipt by the deadline and the refund as soon as the grounds fall away are readings of this lab. The owner and the check are local choices.
 
 **Slow report.** The payer must report without undue delay. S191 interprets the older directive. It lets a payer lose the claim for a slow report even within the 13 months. If a means of payment was lost, stolen or misused, that happens only after a delay on purpose or by gross negligence, only for the payments that the payer delayed to report, and the bank is then freed from the refund. In Belgium the law gives two examples of gross negligence. One is not reporting a loss or theft as soon as the payer knows of it, the other is keeping a code in recognisable form on or with the means of payment. The judge weighs all circumstances (S371, VII.44 §4). As a local choice this lab still refunds first and examines a slow report afterwards. Also as a local choice, only a delay on purpose or by gross negligence then counts as a broken duty in the table below, for every kind of payment. Any other delay adds nothing to what the table puts on the payer.
 
 **Whose fraud.** The French text names fraud by the user. The Belgian text and Article 73(1) of the directive say only fraud. S190 points to a recital that speaks of fraud by the user. This lab therefore accepts only suspected fraud by the customer in both countries. For Belgium that is a reading, not a settled rule.
 
-**Who bears the loss at BE and FR.** Look at each payment separately, except for the total in the last row. The first row that fits decides. If none fits, the bank bears the loss.
+**Who bears the loss at BE and FR.** Look at each payment separately, except for the total in the last row. The first row that fits decides. If none fits, the bank bears the loss, because it had to refund.
 
 | Case | Payer bears |
 |---|---|
 | Fraud by the payer | Every loss that results from it |
 | Use after the report, no strong authentication required by the bank, or no suitable way to report. The last one comes from the directive and was not found in the Belgian article | Nothing |
-| A duty of the payer broken on purpose or by gross negligence | Every loss that results from it. After a slow report these are the payments that the payer delayed to report and those that a report in time would have stopped. The rows below decide the other payments |
+| A duty of the payer broken on purpose or by gross negligence | Every loss that results from it. After a slow report these are the payments that a report in time would have stopped. The rows below decide the other payments |
 | The payer could not have noticed the loss, theft or misuse before the payment, or the bank, its staff or its agents caused it | Nothing |
 | Only FR. No personal security data were used, or the means of payment or its data were misused without the payer's knowledge, or it was counterfeited while the payer still had it | Nothing |
 | Lost or stolen means of payment, at BE also other misuse | At most €50 in total for one loss, theft or misuse, however many payments and cases follow from it until the report |
 
-The total is this lab's reading. The directive and both national texts speak of the losses from the use of the means of payment and set one ceiling. No ruling or answer of the EBA on that total was found. S191 decides only which of several payments a slow report affects. The order of the rows is also a reading. S508 says that gross negligence removes the limit of €50, and no source was found on the order against the French row.
+The total is this lab's reading. The directive and both national texts speak of the losses from the use of the means of payment and set one ceiling. No ruling or answer of the EBA on that total was found.
+
+**Payments before a report was possible.** A payment that was made before the payer could have reported anything does not result from a slow report. As a local choice this lab therefore does not put it on the payer under the third row, even if the payer knew of it and stayed silent. S077 Article 74(1) and S371 VII.44 §1 speak of losses that result from the broken duty, and paragraphs 83 and 87 of S191 of a link between the conduct and the loss. Point 3 of that ruling can be read more strictly, because it takes away the refund for each payment that was reported late.
+
+The order of the rows is also a reading. S508 says that gross negligence removes the limit of €50, and no source was found on the order against the French row.
 
 The new EU regulation will change the reporting period and the refund rules when it applies. Review EXC-07 and EXC-08 before that date.
