@@ -41,7 +41,7 @@ If the last day for an answer, an objection or a report of a person is a closed 
 
 - *A change of the contract.* Under INF-02 a rejection on that next business day counts from the start of the change.
 - *Never shorter.* This rule only gives a person more time. It moves no step that the bank must take, and no scheme period between banks.
-- *The bank's own step.* If the bank must act at the latest on a closed day, it acts on the last business day before it. If the bank may act only after a period has passed, it waits until the whole period has ended and until the time of the person under this part has ended too. It then acts on the next business day.
+- *The bank's own step.* If the bank must act at the latest on a closed day, it acts on the last business day before it. If the bank may act only after a period has passed, it waits until the whole period has ended and until the time of the person under this part has ended too. It can then act from the next business day on, unless its own rule names another day.
 - *The 13 months.* This is about EXC-07, and about WAP-02, WAP-05 and LGN-08, which use the same period. EXC-07 does not say what a closed last day changes. A report on the next business day goes to REVIEW on that day, with this question and the possible refund deadline recorded, and REVIEW decides before that deadline. It treats it as in time at BE, and at FR as a cautious reading. No ruling on this period was found.
 
 ## Something happens during the period
@@ -54,7 +54,7 @@ The rule that sets the period comes first. If it says nothing, this holds.
 | The bank freezes or stops the money by mistake | The days of the freeze or stop do not count. On the day on which it ends the bank says how many days are left and names the new last day. The days that are left run from the delivery of this message |
 | A freeze or a stop that is no mistake | The period runs on. The rule of the restriction decides whether an answer can be carried out |
 | The login is blocked | Point 6 of **The block** in [[Lost-Logins]] |
-| The text of the bank was wrong or left something out that matters for the answer | The full period starts again with the corrected text. An answer given before it does not count unless the person repeats it. Money already debited on that answer follows the rule for that debit |
+| The text of the bank was wrong or left something out that matters for the answer | The full period starts again with the corrected text. An answer given before it does not count unless the person repeats it. If money was already debited on that answer and the person repeats it, the first debit stands and nothing more is debited. Otherwise the bank restores the account once, and the case goes on as if there had been no agreement |
 | The person complains | The period runs on. If the bank finds that the complaint is right, the text was wrong and the line above applies |
 
 A period that a law or a scheme sets for the bank never stops because of these events.

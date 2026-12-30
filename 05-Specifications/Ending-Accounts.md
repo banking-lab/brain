@@ -6,7 +6,7 @@ ACC-13 and ACC-19 say what happens to open payments and to the balance when an a
 
 **Which rule comes first.** The death, incapacity or insolvency of a holder follows [[Account-Holder-Events]] and [[Joint-Account-Events]]. A restriction and open payments follow [[Account-Lifecycle]], the money of an account without a sign of life [[Dormant-Accounts]], and a doubt about who the holder is OPN-11 in [[Account-Opening]].
 
-**Words.** A *basic account* at BE is one opened as a basic banking service. At FR it is one opened because the Banque de France named the bank. MA has no such account, so the rules for other accounts apply there. The *body for complaints* is the one that S371 names for basic accounts. For this lab that is Ombudsfin. Months are counted as [[Dormant-Accounts]] says under **Counting**. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
+**Words.** A *basic account* at BE is one opened as a basic banking service. At FR it is one opened because the Banque de France named the bank. MA has no such account, so the rules for other accounts apply there. The *body for complaints* is the one that S371 names for basic accounts. For this lab that is Ombudsfin. Months are counted as [[Dormant-Accounts]] says under **Counting**. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. For a step that the bank at MA must take within a month, *Months at MA* there applies too.
 
 | Rule | Condition | Decision |
 |---|---|---|

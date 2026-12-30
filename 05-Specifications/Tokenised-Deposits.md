@@ -21,6 +21,49 @@ Only fictional BE and FR EUR accounts are enabled for issue, same-bank transfers
 | DEP-07 | Confirmed failure before any irreversible effect | Cancel the pending allocation or remove the lock only after establishing that no executable request remains. Release the original hold once. |
 | DEP-08 | Post-commit activation or posting is missing | Resume the missing step on the same identity. Never undo the earlier confirmed effect merely because its partner is delayed. |
 | DEP-09 | End of value day or recovery | Compare opening, issue, retirement, transfers, closing, locks and uncompleted work per issuer, holder and currency. Carry unresolved items forward unchanged. |
+| DEP-10 | A restriction, a stop, an alert or a block of the bank covers the account or its holder | It covers both forms of the money. Follow **One balance in two forms**. |
+| DEP-11 | A death, a loss of control or an insolvency of the holder is recorded or reported | Lock all units in the step that stops the ordinary money. The rules for that event decide about both forms together. Units that somebody else sends still arrive once and are locked too. If the ordinary money stays usable, for example because the holder keeps control, the units do too. |
+| DEP-12 | The account ends, or money must be paid out by a rule or a decision | Turn units back before their part is paid. Follow **Back to ordinary money**. |
+| DEP-13 | A holder denies a transfer of units, reports a wrong account, or the bank made the mistake | Follow **A transfer that went wrong**. |
+| DEP-14 | The account is a joint account or belongs to a child or a company, or an agent asks | Refuse tokens in this study. The rules for several people who act on one account have not been checked against units. |
+
+## What reaches the units
+
+This study treats a unit as the same claim on the same bank as ordinary money. That is a reading, see [[Tokenised-Deposit-Evidence]]. As a local choice every rule about the money on an account therefore reaches it. No text or ruling on these events was found for tokens.
+
+**One balance in two forms**
+
+- *Balance.* Ordinary money and units count together, locked units included, wherever a rule asks for the balance, a restricted amount, a protected part or the use of an account. A transfer of units is a payment of the holder.
+- *What is locked.* If a rule stops the whole balance, all units are locked. If it stops an amount, ordinary money covers it first and units only for the rest. What the rule leaves free stays usable in its form.
+- *Same step.* The core records the stop and the lock in one step. The core decides which came first, the stop or a transfer. A transfer that comes second is not booked, also if the network already shows it. DEP-06 then repairs the network.
+- *A freeze.* Frozen units stay in their form until the freeze ends or an authority allows a step. The holder is told the same as for ordinary money.
+- *A blocked login.* It gives no order for units either. Units still arrive.
+- *Without the holder.* The bank must be able to lock and retire units without a key of the holder, with two operators and a recorded ground. If it cannot, it does not offer the product.
+
+**Back to ordinary money**
+
+1. The bank locks the units and retires them once under DEP-05. The ground is recorded, for example the end of the account or a decision to pay a creditor.
+2. Only then does the rule for that event pay this part, from ordinary money. As a local choice ordinary money that is free is paid on its own day and does not wait for the units. Units that are not retired are not free. Each part is paid once. Nobody receives units from an estate, an attachment or a closing.
+3. An account closes only when it has no units, no staged issue and no open request. If the account must end earlier, for example at the end of a notice, all units are locked and the bank owes the whole amount under ACC-11. Ordinary money moves to that obligation at once, and each unit only when it is retired, so the total never changes. The retirement then goes on.
+4. If the network stands still, the case gets an owner and is reviewed on every business day. The last day of another rule does not move, and a payout after it is recorded as late. *Compensation* in [[Customer-Information]] decides about harm to the customer.
+5. A freeze or another restriction comes first, as DEP-10 says.
+
+**A transfer that went wrong**
+
+- *Denied or without authority.* EXC-07 to EXC-13 in [[Payment-Exception-Basics]] and [[Payment-Exceptions]] apply as for a payment inside one bank. That the law on refunds covers units is a reading. The authors of S582 support it, and no ruling was found. The bank gives the amount back in ordinary money by the same day as for any other payment. It does not wait for the network or for the payee. A transfer that the core has not booked is ended and not refunded. Its units stay locked until DEP-07 proves that no request can still run.
+- *Only the form changed.* If somebody without authority turned ordinary money into units or back, nothing is refunded, because the holder still has the money. The change is turned back once if the holder wants that. A change that is still running is first finished or cancelled under DEP-07 and DEP-08.
+- *Wrong account or amount.* [[Wrong-Account-Payments]] applies in the same way.
+- *The payee.* The bank asks before it takes anything. Units and ordinary money of the payee both count as money for an answer of yes. A report alone locks nothing of the payee.
+- *Mistake in the network only.* If the books of the core are right, nothing is refunded. DEP-06 and DEP-08 repair the units.
+
+**Choices for the owner**
+
+| Choice | Suggestion | Alternative |
+|---|---|---|
+| Rules for the account and units | They reach units as they reach ordinary money | Turn all units back at every event. Simpler, but a freeze may forbid it |
+| What covers a restricted amount first | Ordinary money | Units. The holder keeps ordinary money for bills |
+| Refund of a transfer that nobody ordered | Ordinary money | New units. The holder then waits for the network |
+| Who may hold units | One adult with an account alone | Everybody, after the rules for several people have been checked |
 
 ## Bookkeeping and race conditions
 
