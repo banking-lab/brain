@@ -129,7 +129,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Looks into a file, sign-ins and technical data | 18 months, as a proposal, because a payment can be denied for 13 months. Data that prove a payment stay with the payment | The same | The same |
 | Recorded calls and messages that belong to nothing above | Six months, as a proposal | The same | The same |
 | The record of a leak under [[Data-Leaks]] | Five years after the case ends, as a proposal | The same | The same |
-| A tip under [[Outside-Requests]] from which nothing followed, also about somebody who is no customer | One year after the decision, as a proposal | The same | The same |
+| A tip under [[Outside-Requests]] that led to no check of a customer or payment, also about somebody who is no customer. After a check the first line of this table applies | One year after the decision, as a proposal | The same | The same |
 | A confirmation and its number under [[Outside-Requests]] | Five years after its issue, as a proposal | The same | The same |
 | A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
 | An objection to advertising | As long as the bank holds anything about the person | The same | The same |
@@ -160,7 +160,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Heir at MA | As at BE. The law gives rights to the person themselves. The model of the CNDP counts heirs among the people concerned and the possible receivers (S657), so giving them this is possible |
 | Sole trader | They are a person. All data of the business account are own data too |
 | Company | No right under this note, because its data are not personal data. The contract and [[Customer-Information]] say what it gets. Its director, agent and owner each get own data and nothing about the others |
-| Payer or payee without an account here | The data of the payment that concern them, if they name day, amount and account number. If that leaves a doubt, they show who they are. Nothing about the account or person of the customer beyond what the payment itself showed them |
+| Payer or payee without an account here | The data of the payment that concern them, if they name day, amount and account number. If that leaves a doubt, they show who they are. Nothing about the account or person of the customer beyond what the payment itself showed them. *Own data* under **Where is my money** in [[Outside-Requests]] adds a sentence on orders and sets the day of the answer |
 | Person whose request for an account was refused | Own data, and the reason as OPN-05 allows. The sentences of **What the bank does not show** are the same as for all |
 | Somebody in whose name another person opened an account | **Somebody else activated it** in [[First-Logins]] comes first. Once it is established that the identity was false and the person has proved who they are: the data in their own name, that an account was opened in it and when, and who was told, except a receiver that a law keeps secret. Nothing else about the account or the other person. REVIEW decides a doubt |
 | Former customer | Own data. That is so as long as the bank holds them, also after the periods, for example for an open request, a claim or money that is still owed or lies at a public fund. Point 5 of **Erasure** says what is left out. If nothing else is left: “Apart from what these sentences speak of, we hold nothing about you”, with the sentences. The words are the same for everybody |
@@ -179,6 +179,7 @@ A wish of a customer at FR for the time after death can be left with the bank in
 
 - If the bank asks who the person is or what they mean, the period stops with its question and goes on with the answer. It asks within two business days. Later questions stop nothing.
 - A period that ends without a complete answer opens a case. The person gets what is ready, the true reason and the way to complain. Nothing counts as refused by silence.
+- An answer on a payment that no own account of the person shows leaves on business day 5, see [[Outside-Requests]].
 - A request that arrives at the wrong bank gets the answer that it has to go to the other bank. BE, FR and MA do not pass it on, because each keeps its own data.
 
 ## Refusing
