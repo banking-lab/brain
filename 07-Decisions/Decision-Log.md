@@ -1,5 +1,33 @@
 # Decision log
 
+## 2026-12-30 — Entry rules approved and three approvals renewed
+
+The owner approved the 16 rules for the start of a euro payment by choosing “Approve the 16 and renew the three”. They are R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP-01 to VOP-04 and ACC-01 in [[Payment-Entry]] and CFG-01 and CFG-03 in [[Bank-Configuration]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.
+
+The owner was told of three effects first. The payer can continue after any warning about the payee's name, and then normally gets no refund for a wrong payee. If the name check is down, payments go on with a warning. Payments to real banks outside the lab are refused. The owner was also told that no word of the renewed rules had changed, and was pointed to [[Entry-Rules-Review]] for all effects.
+
+- Owner approved R1 411c5497b529f6c88a30d44be8c4257fd1fd7869d9d86bfb6a6777e860608d81
+- Owner approved R2 4ebe958def737ec0d595292db442cc1b6695c01ccc162afdafb7ff2d84749b49
+- Owner approved R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
+- Owner approved MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
+- Owner approved CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
+- Owner approved EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
+
+Each line covers the rule and its prerequisites at that revision only. R1, R2 and R6 together include the 16 rules, MSG-09 the 13 message rules, and CLR-08 also CLR-01 to CLR-07 and CFG-02. The entry approves no other rule, among them CFG-04, ENT-03 to ENT-05 and ENT-10, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the entry rules
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 16 rules for the start of a euro payment in [[Payment-Entry]] and [[Bank-Configuration]]. The last readings found nothing that must be fixed first. They also found that the message rules, the clearing rules and EXC-01 kept every word when the entry rules moved out of [[Payment-Rules]], although their revisions changed. [[Entry-Rules-Review]] owns the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed R1 411c5497b529f6c88a30d44be8c4257fd1fd7869d9d86bfb6a6777e860608d81
+- Independent review passed R2 4ebe958def737ec0d595292db442cc1b6695c01ccc162afdafb7ff2d84749b49
+- Independent review passed R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
+- Independent review passed MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
+- Independent review passed CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
+- Independent review passed EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 16 rules or renewed the three approvals when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Clearing rules approved
 
 The owner approved CLR-01 to CLR-08 in [[Clearing-Settlement]] and CFG-02 in [[Bank-Configuration]] by choosing “Approve the nine rules”. The rules had passed the independent review recorded below. The owner was told of three effects first. If the ordinary service is down past midnight, payments on their last day are rejected even if the money was there. Payments of BE go first, so one can fail for money that arrives seconds later. A bank short of money can miss the limit of three days for a Return. The owner was also told that the windows and the order are inventions of this lab, and was pointed to [[Clearing-Rules-Review]] for all effects and limits.
@@ -10,13 +38,13 @@ The line covers CLR-08 and its prerequisites at that revision only, which includ
 
 ## 2026-12-30 — Product direction and coverage method as standing guidance
 
-The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md).
+The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md). The request was an instruction, and no question is on record. The deciding words were “Treat its product vision, completeness methodology and durable directive workflow as standing guidance from now on.”
 
 This adopts a direction and a way of working. The milestones, inventory and tests in [[Product-Coverage]] and [[Roadmap]] remain proposals. This entry approves no banking rule, no feature, no run and no handoff to builders.
 
 ## 2026-12-30 — Vendor software and independent installations
 
-The owner clarified the three-bank decision of 2026-12-28. The provider ships a common product. For a given release, each bank receives the same backend binaries, CLI, SDK packages and UI distributions. A bank configures and deploys its copy without a bank-specific build of the vendor core. It operates its own backend processes, databases, identity integration, sessions and branding. No bank relies on another bank's application runtime or direct database access. The simulated networks and correspondent accounts remain separate interbank arrangements.
+The owner clarified the three-bank decision of 2026-12-28. The provider ships a common product. For a given release, each bank receives the same backend binaries, CLI, SDK packages and UI distributions. A bank configures and deploys its copy without a bank-specific build of the vendor core. It operates its own backend processes, databases, identity integration, sessions and branding. No bank relies on another bank's application runtime or direct database access. The simulated networks and correspondent accounts remain separate interbank arrangements. This entry came in with pull request 121. The owner's own words for it are not on record here. The owner later made its product vision standing guidance, see the entry above.
 
 This decision establishes the deployment boundary. Supported release combinations, upgrade windows, extension mechanisms and particular banking policies remain open. See [[Product-Coverage]] for proposed tests.
 
