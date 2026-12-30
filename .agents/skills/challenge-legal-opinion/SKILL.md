@@ -9,4 +9,4 @@ Read [shared instructions](../../../AGENTS.md) and [legal interpretation](../../
 
 Use an independent reviewer. Reconstruct the issue from scope, facts and authorities before reading the proposed answer. Check jurisdiction, language, hierarchy, applicability and omitted issues. Argue the strongest opposing case from the customer and bank perspectives. Test the effects on litigation, access, postings and controls. Explain what evidence would reverse the result.
 
-Run --interpret. Return the exact opinion revision, specific objection and response or outstanding defect. Record only actual reviews in [[Opinion-Challenges]]. A changed input requires a fresh challenge. Never attest to your own work or grant qualified legal approval.
+Run --interpret. Return the commit read, the exact opinion revision, specific objection and response or outstanding defect. Record only actual reviews in [[Opinion-Challenges]]. A changed input requires a fresh challenge. Never attest to your own work or grant qualified legal approval.
