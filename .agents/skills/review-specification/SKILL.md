@@ -21,7 +21,7 @@ Where amounts depend on the order of events, list every event that moves, restri
 
 After a change to a rule on amounts, put every public case of that rule in the reviewer's scope, including cases that the change does not mention. Ask which cases the final text contradicts and how many the reviewer worked out.
 
-For every rule of the draft, name the person or bank that acts and the step. Then search the rules that the owner has already approved, listed in [[Decision-Log]], for that same actor or step, including the tables and prose that they own. Report every place where the draft and the approved rule lead to a different result, also when each is correct alone. The approved rule stands, so the draft changes or the owner decides.
+For every rule of the draft, name the person or bank that acts and the step. Then search the rules that already passed a review or that the owner has approved, both recorded in [[Decision-Log]], for that same actor or step, including the tables and prose that they own. Report every place where the draft and that rule lead to a different result, also when each is correct alone. An approved rule stands, so the draft changes or the owner decides.
 
 Before narrowing scope, search by business effect across products, rails and ledger models. Compare actors, authority, commitment, evidence and clocks. Test a failed analogy and record the transferable invariant and exclusions under [[Draft-Review]]. Keep comparison evidence separate from authority.
 

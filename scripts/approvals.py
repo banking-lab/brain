@@ -79,8 +79,8 @@ def read_log(root, tree):
 def unclear(log):
     """Find lines that look like a review or approval but do not count as one, with the kind that their first words name."""
     result = {}
-    # A rule typed in lower case counts only if the log records rules of that kind, unlike "dec-29" or "pull request-77".
-    kinds_of_rule = {name for match in RECORDED.finditer(log) for name in re.findall(r"\b([A-Z]{2,8})-\d", match[0])}
+    # A rule typed in lower case counts only if the log names rules of that kind, unlike "dec-29" or "pull request-77".
+    kinds_of_rule = set(re.findall(r"\b([A-Z]{2,8})-\d", log))
     for line in log.splitlines():
         words = " ".join(re.findall(r"\w+", line)).casefold()
         if RECORDED.fullmatch(line) or words.startswith("withdrawn"):
@@ -140,14 +140,19 @@ def moved_rows(root, base, tree):
     return found
 
 
-# Text without an ID that approved notes tell their readers to use, by note and the start of a line in it.
-# A heading stands for its section, any other line for its paragraph or table.
-SHARED = {"Business-Specifications": ("## Common behavior for every rule",), "Correspondent-Operations": ("| Direction |",),
-          "Foreign-Exchange": ("| Direction |",), "Ledger-Trials": ("| Direction |", "The rate is"), "Message-Contracts": ("**Unmatched money",),
-          "Ordinary-Transfers": ("Research draft", "Use a unique posting role")}
-# Notes that a recorded note tells its readers to use without saying which part. Any change to them counts for that reader.
-WHOLE = {"Corridor-Cases": {"Moroccan-Exchange-Controls"}, "Delayed-Confirmation": {"Instant-Transfers", "Payment-Recovery"},
-         "Message-Contracts": {"Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"}}
+# Text without an ID that a recorded note tells its readers to use: by that note, by the note with the text, then the start of a line.
+# A heading stands for its section, any other line for its paragraph or table, and "# " for the whole note if no part is named.
+COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
+READS = {
+    "Bank-Configuration": {**COMMON, "Ordinary-Transfers": ("Research draft", "Use a unique posting role")},
+    "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
+    "Delayed-Confirmation": {**COMMON, "Instant-Transfers": ("# ",), "Payment-Recovery": ("# ",)},
+    "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
+    "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
+    "Operational-Evidence": {"Ordinary-Transfers": ("Research draft",)},
+    "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": ("Research draft",)},
+    "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
+}
 
 
 def passage(text, start):
@@ -211,8 +216,8 @@ def outside(root, base, tree, now, rules, logs):
             defined = {m[1] for m in ROW.finditer(exact)} & ids
             nearby = named_ids(near) & ids - defined
             old, new = (show(root, r, path) for r in (base, tree))
-            starts = SHARED.get(Path(path).stem, ())
-            shared = ["anywhere in it"] if any(Path(path).stem in WHOLE.get(note, ()) for note in readers) else [
+            starts = dict.fromkeys(start for note in readers for start in READS.get(note, {}).get(Path(path).stem, ()))
+            shared = ["anywhere in it"] if "# " in starts else [
                 f"under '{start.strip('#| ')}'" for start in starts if passage(old, start) != passage(new, start)]
             words = [w for w in (shared and "changes shared text " + ", ".join(shared),
                                  defined and "changes " + ", ".join(sorted(defined)),
