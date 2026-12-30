@@ -116,6 +116,6 @@ The worst result is not a closed bank but two that both send. A main place that 
 - The 30 minutes, 45 minutes, two hours, four hours, 24 hours, three months and ten business days are proposals. The law asks each bank to set its own. For the most important functions of a systemically important bank the Belgian supervisor names two hours as an aim (S760).
 - Whether the second store follows the first one all the time or starts from a copy is question 133 in [[Owner-Choices]]. The rules above hold for both. A store that follows makes the copy newer and the move faster, and it can also copy a mistake within seconds.
 - How long a bank may be out is question 132.
-- What a simulated service does when it loses its own place is not covered. No rule of the services names a second place.
+- If the ordinary service loses its store, it stays closed, as SVC-03 in [[Service-Setup]] drafts. How a service could go on from another place, and what the instant service does, is not covered.
 - If neither the last decision maker nor a proof for the deputy is there, the bank stays closed for up to 24 hours. A third person with the same power would shorten that and make two releases possible again.
 - What the bank owes a customer who had a loss because the bank was out was not researched.

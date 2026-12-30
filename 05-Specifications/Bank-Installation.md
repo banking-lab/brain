@@ -37,7 +37,7 @@ The bank opens only if all of these are recorded:
 - for each product that it offers to another bank, the confirmation under SYS-09 and what KEY-07 asks for
 - its own internal accounts in [[Bank-Own-Accounts]], except those that wait for another bank or a service under SYS-09, with a zero balance or, where OWN-03 allows one, an opening amount under SYS-09
 - the outside record, with a proven complete copy of all events so far
-- one successful test of a restore from its own backup, with SYS-08
+- one successful test of a restore from its own backup, with SYS-08, and at a bank with two places the test of SIT-09 in [[Site-Loss]]
 
 Two administrators confirm the opening. Accounts for the first customers can be opened under OPN-08 before it. These customers cannot order until the bank is open.
 
