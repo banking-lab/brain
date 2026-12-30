@@ -356,13 +356,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
 | SYS-01 | [[Bank-Installation]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Installation-Cases]] |
 | SYS-02 | [[Bank-Installation]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-07 | [[Installation-Cases]] |
-| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 OWN-03 | [[Installation-Cases]] |
-| SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 | [[Installation-Cases]] |
+| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 | [[Installation-Cases]] |
+| SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Installation]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Installation-Cases]] |
 | SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
 | SYS-07 | [[Bank-Installation]] | policy | S614 S619 | SYS-08 OPS-01 | [[Installation-Cases]] |
-| SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 | [[Installation-Cases]] |
-| SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 | [[Installation-Cases]] |
+| SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
+| SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 REC-07 EXC-07 EXC-11 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
 | OWN-01 | [[Bank-Own-Accounts]] | policy | - | BKS-01 CFG-05 ACC-04 FX-05 OPS-03 | [[Bank-Own-Account-Cases]] |
 | OWN-02 | [[Bank-Own-Accounts]] | policy | - | OWN-01 MSG-07 SCT-04 SCT-05 SCT-18 INS-08 ACC-26 ACC-27 MAD-06 EXC-01 DRM-06 SYS-08 ACC-18 ACC-28 REC-07 BKS-04 FX-05 | [[Bank-Own-Account-Cases]] |

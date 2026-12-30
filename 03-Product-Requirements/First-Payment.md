@@ -4,7 +4,7 @@ Research draft · 2026-12-30. This note follows one ordinary payment from start 
 
 ## The example
 
-A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator and its logins belongs to the task `vendor-installation`.
+A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator and its logins stands in the draft [[Bank-Installation]], SYS-01 to SYS-05.
 
 ## Step by step
 
@@ -84,7 +84,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 | The checks of names and crime signs in the rules for sending and crediting | SCT-03 and SCT-05 do not name them, so a builder who reads only these leaves them out | Name them in both rules when SCT-03 is next reviewed, and find a way to show them in the readiness report |
 | The clear and the open parts of SCT-02 and SCT-07 in one rule | They block the example, although no answer changes it | Split them as [[Account-Change-Basics]] did for G015 |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
-| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Task `vendor-installation` |
+| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]], not approved |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
 
 What a customer sees between two statements, and what the payer reads once a payment has settled, was missing in the first version of this note. [[Account-View]] now drafts it.
