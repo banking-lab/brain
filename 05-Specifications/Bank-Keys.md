@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-Banks and simulated services exchange messages that move money. The receiver has to know who sent a message before it acts. These rules say who creates the key that proves this, who may use it, when it changes, what happens after a theft and what shows that a new link works. They start with what an ordinary transfer from BE to FR needs. Joining a service stays with SYS-09 in [[Bank-Installation]]. Sources and limits are in [[Bank-Keys-Evidence]]. Public cases are in [[Bank-Keys-Cases]].
+Banks and simulated services exchange messages that move money. The receiver has to know who sent a message before it acts. These rules say who creates the key that proves this, who may use it, when it changes, what happens after a theft and what shows that a new link works. They start with what an ordinary transfer from BE to FR needs. Joining a service stays with SYS-09 in [[Bank-Installation]]. Sources and limits are in [[Bank-Keys-Evidence]]. Public cases are in [[Bank-Keys-Cases]]. For the first release LAU-03 and LAU-04 in [[Bank-Start]] say how a link is rehearsed and checked. No key is renewed there.
 
 Everything here is simulated. No real certificate, key or network is used, and no technique is selected. All rules are lab proposals at BE, FR and MA. None is approved.
 

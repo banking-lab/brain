@@ -2,7 +2,15 @@
 
 Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-[[Clearing-Settlement]] says what the ordinary service does with a payment. It does not say who runs the service, how it starts, who may join and what happens if its store is lost. It also leaves open how a bank notices a payment that it never heard of, and how two banks can rehearse before they open. These rules propose an answer for the first release only: one ordinary service, BE and FR. Nothing here is approved. Nothing here changes a sentence of an approved rule, but the statement adds a message to what the approved [[Clearing-Settlement]] lets the service send. BOK-06 in [[Bank-Day]] already has the statement of midnight. Whoever approves this note approves the one after each pass. Public cases are in [[Service-Setup-Cases]].
+[[Clearing-Settlement]] says what the ordinary service does with a payment. It does not say who runs the service, how it starts, who may take part and what happens if its store is lost. It also leaves open how a bank notices during the day that a payment settled of which it never heard. These rules answer this for the first release only: one ordinary service, BE and FR. They add one message to those that the service sends, a statement after each pass. BOK-06 in [[Bank-Day]] already has the one of midnight. [[Bank-Start]] says how a bank opens, joins the service and rehearses. Public cases are in [[Service-Setup-Cases]].
+
+**What this set leaves to others.** These points are drafts in other notes and not part of an approval of this set:
+
+- the instant service and payments with MA, in [[Instant-Transfers]] and [[Corridor-Basics]]
+- a stolen or renewed key, in [[Bank-Keys]]. Until then [[Handed-Over-Cases]] says what a bank does after a report
+- a service that recovers from a lost store, a price for its work and a dispute between the banks. No note has a draft for these.
+
+If such a point occurs and its draft is not approved, the case goes to REVIEW, and every time limit goes on running.
 
 **Words.** The *service* is the ordinary service. A *run* is one use of the lab from its start to the end of its follow-up. The *statement* is a list that the service sends to a bank about its own position.
 
@@ -15,12 +23,12 @@ Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [
 | SVC-05 | Somebody wants to change the release of the service, or the run ends | Do not change it within a run. End it as **The end** says. |
 | SVC-06 | A pass has ended, or a calendar day has ended | Send each bank its statement, also if nothing has changed. Follow **The statement**. |
 | SVC-07 | A bank gets a statement, or one does not come | Compare each line at once and ask for what is missing. Follow **What a bank does with it**. |
-| SVC-08 | Banks and service want to show that payments work before they open | Rehearse in a run of its own. Follow **The rehearsal**. |
+| SVC-08 | The banks rehearse under LAU-03, or a run needs a payment that is rejected | Take part like in a real run, and cause the rejection as declared. Follow **The service in a rehearsal**. |
 
 ## The people
 
 1. The run names at least three people for the service. They work for no bank and hold no right at one. In a run by software alone each of them is a declared role with a login of its own.
-2. Two of them do together what [[Clearing-Settlement]] and [[Bank-Keys]] leave to two people. Nobody confirms their own proposal.
+2. Two of them do together what [[Clearing-Settlement]], [[Signing-Keys]] and [[Bank-Start]] leave to two people of the service. The third is the substitute for either. Nobody confirms their own proposal.
 3. When a message is isolated, they are alerted at once. If no finding is confirmed one hour before the last window of the item, the third person is called. If less than an hour is left when it is isolated, or it names no window, the third person is called at once.
 4. If the last window comes without a finding, [[Clearing-Settlement]] decides what becomes of the item. The record says that the finding was late, and why. Nobody guesses a finding to meet the time.
 
@@ -28,21 +36,21 @@ Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [
 
 The service opens only if all of these are recorded:
 
-- its people, and the contact at each bank for the second path of [[Bank-Keys]]
+- its people, and the contact at each bank for the second path of [[Signing-Keys]]
 - one release and one version of its settings, with the calendar of open days and the three windows
-- the list of the banks that take part
+- the list of the banks that take part, with the facts that all three sides have confirmed under LAU-02
 - a store that is empty, with a new number for this run that every record carries
 - for each bank the opening position, which that bank has confirmed with the same amount, currency and time. This confirms the declaration. The bank books the money only from the notice of BOK-03
 - its key for each bank, and that of each bank, confirmed under KEY-02
-- the link check of KEY-07 with each bank, and the rehearsal under SVC-08
+- the link check of LAU-04 with each bank, and the rehearsal of LAU-03
 
-Two people of the service confirm the opening. Before it the service gives no receipt for an item, and no pass runs. The first pass is that of the first window after the opening.
+Two people of the service confirm the opening. It comes before that of the banks, as **The order of the steps** in [[Bank-Start]] says, because a bank opens only with its opening position booked. The service therefore sends the notices of the opening positions in the step in which it opens. Before the opening it gives no receipt for an item, and no pass runs. The first pass is that of the first window after it. Until a bank has said that it is open, LAU-05 says that both of its flags count as off.
 
 ## Who takes part
 
-1. The service keeps the list. An entry names the bank, the direction, the message version and the time from which it counts. Both banks and the service confirm the same time under SYS-09. As long as one of them names another time, the entry does not count.
+1. The service keeps the list. An entry names the bank, the direction, the message version and the time from which it counts. Both banks and the service confirm the same time under LAU-02. As long as one of them names another time, the entry does not count.
 2. The list is where the service finds what CFG-02 asks about a bank. A bank without an entry has no flag there, and **Which items are accepted** in [[Clearing-Settlement]] says what happens to an item with a missing flag. A genuine key does not make a bank a member.
-3. MA has no entry. To stop new originals of a bank, two people switch its flag off and leave the entry. The service then rejects them at once. Money that goes back is still accepted as long as the link is on, as the same part says.
+3. MA has no entry. When a bank tells the service that it closes, opens or switches one of its own flags off, LAU-05 and LAU-02 say what counts from then on. An operator of the service enters it at once, unless its software does. To stop new originals of a bank without such a word, two people of the service switch its flag off and leave the entry. The service then rejects them at once. Money that goes back is still accepted as long as the link is on, as the same part says.
 
 ## The store
 
@@ -82,21 +90,24 @@ If a bank sends a question again with the same ID, the service answers with what
 4. *A payment that arrived and that the bank never heard of.* A statement can overtake its item, so the bank waits one minute. Then it asks the service to deliver the stored item with this settlement ID again and books the money once to suspense under this ID, as **Unmatched money** in [[Message-Contracts]] and BOK-07 say. When the item arrives, it debits suspense and credits the payee under SCT-05 after the check of CHK-10, or goes on with SCT-06, with the day of the settlement as value date. It never debits its settlement asset a second time for this ID. EXC-01 does not start yet, because the item is on its way and names the payee. A Return follows BOK-07. If its amount and references match a payment whose settlement this bank has booked, SCT-06 applies at once from the line. If not, it waits in suspense. [[Bank-Day-Cases]] show a Return that matches and a payment whose item never comes.
 5. *The item had arrived but was not used,* for example because it was isolated or the bank stopped before it stored it. The money stands in suspense meanwhile, as in point 4. If the item is isolated, the bank does not ask for it again. It finishes that case with its two people under MSG-09. A bank confirms the receipt of a notice only when it is stored for good, so that a confirmed notice is never lost with the memory of a machine.
 6. If the item is not there 30 minutes after the question, a person gets the case. If the service says that it cannot deliver the item, or the item has not come by the end of the next open day after the statement, EXC-01 begins, as BOK-07 says. The case counts as overdue at the end of the day of settlement. What the bank owes the payee is SCT-10 and SCT-14.
-7. As long as such a change is open, the bank tells the other bank, which quotes the references, that the money has settled and is not yet credited. It does not know the payee yet. A customer who asks for a missing payment therefore hears that a payment has arrived that is not assigned yet and that the bank is checking it, without a name or an amount. It never answers that nothing arrived.
+7. As long as such a change is open, the bank tells the other bank, which quotes the references, that the money has settled and is not yet credited. It does not know the payee yet. A customer who asks for a missing payment therefore hears that the bank is looking for it and will answer, and nothing about a payment that may belong to somebody else. The bank does not say that nothing has arrived, as long as such a change is open.
 8. The bank that sent a payment or a Return uses the same steps if it had no advice of the settlement. It asks for the stored advice and books SCT-05 or SCT-06 when advice and statement agree. If they do not agree, REC-07 applies.
 
-## The rehearsal
+## The service in a rehearsal
 
-1. A rehearsal is a run of its own. BE, FR and the service are set up in it with made-up customers, and in that run the banks open and take payments. Inside a rehearsal one condition falls away wherever a rule names it, namely that a rehearsal has passed. This concerns SYS-03, SYS-09, KEY-07, NCK-04 and **The start**. Link checks, confirmations and every other condition stay. Otherwise each rehearsal would need another one first.
-2. It has its own installations, stores, addresses, keys, numbers and money. No key of a rehearsal is ever confirmed for real use, so a message that strays is isolated under KEY-03.
-3. Nothing from it is carried over. The store of a rehearsal is never cleaned and used for the real run, which starts empty.
-4. It uses the same release, message version and settings as the real run. If one of them changes after the rehearsal, the parts that it touches are rehearsed again before the opening.
-5. It shows the steps in the table of KEY-07, the steps of **The link** in [[Name-Check-Link]], a login of the other bank that is refused, and a statement that does not arrive. The line on a change of keys in that table can be left out only if every key lasts until after the end of the follow-up. The report then says so, and nobody renews a key in that run.
-6. Every try is recorded. A failed step can be tried again after its cause is written down. The report shows all tries and never only the last one.
-7. The run declares its clock. A clock that runs faster is allowed if all parties use the same one and every due time and window is still passed through. If one is jumped over, the step that needs it is inconclusive.
+LAU-03 in [[Bank-Start]] owns the rehearsal, its steps and what falls away in it. For the service this means:
 
-**A payment that is rejected.** The rehearsal and one run in [[First-Payment]] need one. The simplest cause that the approved rules offer is this: BE has checked the way and sent the order, and the service then finds the flag of FR for receiving ordinary transfers off when the item arrives. It rejects the item at once. The run declares the times at which the flag goes off and on again. No bank needs too little money for it. The reason code is CNOR. S176, pp. 8 and 9, uses it in a rejection when the bank of the payee does not or no longer take part at the clearing service. That a flag that is off counts as no longer taking part is a reading of this lab.
+1. It is set up in that run like in a real one, with a store, a number, keys and people of its own. Of **The start** only the passed rehearsal is missing, because it is shown there.
+2. It holds a result back, delivers an item twice to itself or leaves out a statement only at the times that the run declares. It records that it did so on purpose.
+3. It uses the release and the settings of the real run. If one of them changes afterwards, LAU-03 says what is rehearsed again before the service opens.
+4. The store of a rehearsal is never cleaned and used for the real run.
+
+**A payment that is rejected.** The rehearsal and one run need one. The cause is this. BE has checked the way and sent the order. FR then switches off its own flag for receiving ordinary transfers, as LAU-02 allows, and tells the service. When the item arrives, the service finds the flag off and rejects the item at once. The run declares the time of the sending, the time from which the flag is off and the time at which the item arrives. To switch the flag on again, all three sides confirm it. No bank needs too little money for it. The reason code is CNOR. S176, pp. 8 and 9, uses it in a rejection when the bank of the payee does not or no longer take part at the clearing service. That a flag that is off counts as no longer taking part is a reading of this lab.
 
 ## Limits and choices
 
-Apart from the reason code, no outside source was used for these rules. They are choices of this lab, above all the three people, no recovery of the store, no change of release within a run, the second place for the numbers, a statement after each pass, the minute, the 30 minutes and the hour. The statement answers one part of what task `interval-list` in the [work queue](../09-Research-Governance/Work-Queue.json) asks for. A bank with a restored copy can use it, but this note does not say when a list is complete for a time in which the service itself was closed, and it does not change what [[Bank-Installation]] says on **Restored copy**. The instant service, a member that joins during a run, a price and a dispute between the banks are not covered.
+Apart from the reason code, no outside source was used for these rules. They are choices of this lab, above all the three people, no recovery of the store, no change of release within a run, the second place for the numbers, a statement after each pass, the minute, the 30 minutes and the hour. These have a legal risk for a real bank or service:
+
+- A service that lost its store stays closed, and the run takes no more payments. The payments under way have no proven result. The payer's bank then owes what SCT-07 and SCT-14 say.
+- A payee waits for the money while the bank has only the statement and not the item. S077 Article 87(2) wants it available at once when the payee's bank has it. BOK-07 has the same risk and is approved.
+- FR switches a flag off to cause a rejection. In a run this is declared. A real bank would have to tell its customers and may refuse a valid order only if the law forbids it, S077 Article 79(2).

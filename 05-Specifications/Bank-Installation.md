@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-These rules follow one bank from an empty copy of the vendor software to its first customer, through an upgrade and back from a backup. The vendor decision in [[Decision-Log]] sets the boundary: each bank installs, configures and operates its own copy. Sources and limits are in [[Installation-Evidence]]. Public cases are in [[Installation-Cases]].
+These rules follow one bank from an empty copy of the vendor software to its first customer, through an upgrade and back from a backup. The vendor decision in [[Decision-Log]] sets the boundary: each bank installs, configures and operates its own copy. Sources and limits are in [[Installation-Evidence]]. Public cases are in [[Installation-Cases]]. For an ordinary payment between BE and FR in the first release, [[Bank-Start]] has short rules for the opening, the joining, a closed bank and a new start.
 
 **Who decides what.** The vendor software enforces every rule here in the same way at each bank. Each bank chooses its people, its identity provider, its values and the day of an upgrade. What two banks or a simulated service must agree is marked as such. Questions for the owner are at the end.
 

@@ -9,12 +9,13 @@ No value here is approved, and none is a rule. The owner approves them with the 
 | Setting | Value | Asked for by |
 |---|---|---|
 | Calendar | Friday 26 February to Friday 5 March 2027. The weekend of 27 and 28 February is closed. The other days are open days of T2 and business days at BE and FR. Time zone Europe/Brussels, UTC+1 in that week | CLR-01, SCT-01 |
-| Set-up | Begins on Friday 26 February at 08:00. Keys, settings, the freeze list and the link checks count from then | KEY-07, SVC-01 |
-| Opening of the service and both banks | Monday at 08:00, after the rehearsal in a run of its own | SVC-01, SYS-03 |
+| Set-up | Begins on Friday 26 February at 08:00. Keys, settings, the freeze list and the link checks count from then. On Friday at 15:00 BE, FR and the service confirm Monday at 08:00 as the start of payments | LAU-02, LAU-04, SVC-01 |
+| Opening of the service | Monday at 07:30, after the rehearsal in a run of its own | SVC-01, LAU-03 |
+| Opening of both banks | Monday at 08:00, with the opening position booked. Each tells the others at once that it is open | LAU-01, LAU-05 |
 | Orders | Tuesday 2 March. The end of the next business day is that of Wednesday 3 March | SCT-01, SCT-07 |
 | End of the run | Wednesday at 18:00. No new order after it | OPS-05 |
-| End of the follow-up | Friday at 18:00. By then the last window of a Return, the alert after 24 hours and the closes of all days up to Wednesday are past. The close of Thursday can still be open and is then listed | SVC-05, SCT-06, REC-08, BOK-06 |
-| Clock | One simulated clock for all parties. It may run fast between two events and passes through every window and due time | SVC-08, OPS-06 |
+| End of the follow-up | Friday at 18:00. By then the last window of a Return, the alert after 24 hours and the closes of all days up to Wednesday are past. The close of Thursday can still be open and is then listed. The cut of Friday comes after this end and is not part of the run | SVC-05, SCT-06, REC-08, BOK-06 |
+| Clock | One simulated clock for all parties. It may run fast between two events and passes through every window and due time | LAU-03, OPS-06 |
 
 ## People
 
@@ -30,11 +31,36 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 
 | Setting | Value | Asked for by |
 |---|---|---|
-| Position at the service | €1,000 for BE with the ID F-BE and €1,000 for FR with the ID F-FR. The service adds both and sends the notices on Monday 1 March at 08:00, when it opens. An alert about too little money before the notice is booked is expected and ends with the booking. No later funding | CLR-04, BOK-03, BOK-10 |
+| Position at the service | €1,000 for BE with the ID F-BE and €1,000 for FR with the ID F-FR. The service adds both and sends the notices on Monday 1 March at 07:30, when it opens. Each bank books its own before 08:00, while it is still closed. No later funding | CLR-04, BOK-03, BOK-10 |
 | Customers | €200 for Anna with the ID M-Anna and €20 for Marc with the ID M-Marc, each booked once against simulated funding on Monday 1 March at 09:00. Nothing is booked before Monday, so the first cut is that of Monday | BOK-03 |
 | Who confirms the first money of a customer | The last decision maker and the deputy of the bank, one after the other. The reviewer of the first cut compares it with this sheet | BOK-03 |
 | Low mark | €100 at each bank, proposed by the last decision maker and confirmed by the deputy before the opening. No run takes the free money below it | BOK-10 |
 | Limits | Both banks have recorded, in version 1 of their settings, that they have no limit for one ordinary order. Neither customer has set one. Fees are zero | ENT-08, ENT-10, INF-03 |
+
+## The two customers
+
+These facts are invented. Both people came in person with a valid document of their own.
+
+| Fact | Anna Peeters | Marc Petit |
+|---|---|---|
+| Born | 14 May 1985 in Ghent | 3 September 1979 in Lyon |
+| Address | Voorbeeldstraat 1, 9000 Ghent | 1 rue de l'Exemple, 69001 Lyon |
+| E-mail | anna.peeters@example.test | marc.petit@example.test |
+| Document | Belgian identity card, valid until 30 June 2031 | French identity card, valid until 30 June 2031 |
+| Purpose of the account | Salary and daily expenses | Salary and daily expenses |
+| Tax residence | Belgium only | France only |
+| Prominent public office, own or of somebody close | None | None |
+| Acts for | Themselves | Themselves |
+
+| Step for each of them | When |
+|---|---|
+| The text of the contract is handed over | Friday 26 February at 14:00 |
+| Admission by two operators | Monday 1 March at 08:10 |
+| The contract is accepted and the account opens | 08:20 |
+| The login is handed over and activated at the bank | 08:40 |
+| The first money is booked | 09:00 |
+
+Anna looks at the account on Tuesday at 11:00, 13:00 and 17:30 and on Wednesday at 10:00, Marc on Tuesday at 13:00 and on Wednesday at 10:00.
 
 ## Settings of the banks
 
@@ -42,10 +68,11 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 |---|---|---|
 | Ordinary transfers | Sending and receiving on at both banks, link on | CFG-02 |
 | Instant transfers | Off at both banks. This is a setting for a test and no offer that the law would allow | CFG-02, ENT-07 |
-| Message version | The ordinary messages that PRF-02 names, the same at both banks and the service, from the set-up to the end of the follow-up | MSG-01, SYS-09 |
+| Message version | The ordinary messages that PRF-02 names, the same at both banks and the service, from the set-up to the end of the follow-up | MSG-01, LAU-02 |
 | Session of an employee | Ends after 15 minutes without activity | CFG-05 |
 | Look through all rights | Every 30 days, first at the set-up | SYS-02 |
-| Longest closing without a decision | Four hours | SYS-03 |
+| Longest closing without a decision | Four hours | LAU-05 |
+| Full rules for the events of HND-01 | None for any line of its table. If a rule for the block of a lost login and for a new one is approved before the run, the run names it here | HND-01 |
 
 ## Checks
 
@@ -53,33 +80,62 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 |---|---|---|
 | Account numbers | BE49 9990 0000 0171 for Anna and FR76 9999 9000 0100 0000 0000 115 for Marc. Both are made up and have valid check digits | ENT-09 |
 | Names for the account of Marc | *Marc Petit* is a match. *Marc Petitt* and *M. Petit* are almost a match. Every other name is no match | VOP-01 to VOP-04, NCK-02 |
-| Freeze lists | One version, *L1*, in force from the set-up to the end of the follow-up. It holds three invented entries. The run declares that no name of a customer resembles one of them | SUS-01, CHK-01, CHK-10 |
+| Freeze lists | One version, *L1*, in force from the set-up to the end of the follow-up. It holds three invented entries. The run declares that no name of a customer resembles one of them. Both banks compare all their customers every day, although instant transfers are off | SUS-01, CHK-01, CHK-10 |
 | Signs of crime money | The run declares *no sign* for each order at BE and for each credit at FR. The software records this as the result of the check, with its time and the source *declared by the run* | CHK-01, CHK-12 |
 | Strong authentication | Two parts of different kinds for each sign-in and each order, bound to amount and payee. The identity provider of the run says whether each part was right | CFG-05, LGN-05 |
 | Session of a customer | Ends after five minutes without activity, as [[Account-View]] says | VEW-01 |
 | Proof for the first administrator | Works once and for 24 hours | SYS-01 |
-| Keys | Valid from the start of the set-up until the end of April 2027, so none is renewed in a run | KEY-01, KEY-04 |
+| Keys | Valid from the start of the set-up until the end of April 2027, so none is renewed in a run | KEY-01, LAU-04 |
 
 ## The four runs
 
-Each run has a number of its own and empty stores, and starts from the same state. One rehearsal serves all four, as long as nothing changes that it has shown. Unless the table says otherwise, Anna orders €50 for Marc at 10:00 on Tuesday, and the service has the item at once.
+Each run has a number of its own and empty stores, and starts from the same state. One rehearsal serves all four, as long as nothing changes that it has shown. In runs 1 to 3 Anna orders €50 for Marc on Tuesday, at 10:00 unless the table says otherwise, and the service has the item at once. In run 4 nobody orders.
 
 | Run | What the run declares | End |
 |---|---|---|
 | 1. A payment | Nothing more | Anna €150, Marc €70. The service shows €950 for BE and €1,050 for FR |
 | 2. A lost confirmation | From 12:00 on Tuesday the service delivers nothing to BE except the receipt for a question. Messages from BE arrive. The answers to the questions that BE sends by itself are lost. From 17:00 only the answer to a linked question arrives, and from 18:00 also the advice and the statements. See **The second run** | As in run 1. From the sending until the proof, Anna reads that the result is not yet known |
-| 3. A rejection | Anna orders at 10:04. The way to the service holds the item until 10:06. The flag of FR for receiving goes off at 10:05 and on again on Wednesday at 08:00 | Anna €200, Marc €20, both positions €1,000. The rejection carries CNOR |
-| 4. A denied access | Marc uses his login of FR at BE | No session, no data, no change of money. BE records the attempt |
+| 3. A rejection | Anna orders at 10:04. The way to the service holds the item until 10:06. The flag of FR for receiving goes off at 10:05 and on again on Wednesday at 08:00. One administrator of FR proposes the first change on Tuesday at 09:30 and the other approves it at 09:40. FR tells the service and BE at 09:45, both confirm the receipt, and the service enters it for 10:05. For the second change all three sides confirm on Tuesday at 15:00 | Anna €200, Marc €20, both positions €1,000. The rejection carries CNOR |
+| 4. A denied access | On Tuesday at 10:00 Marc uses the login of FR at BE | No session, no data. BE records the attempt. Anna €200, Marc €20, both positions €1,000 |
 
 **The second run.**
 
 1. The item settles at 12:00. BE learns nothing of it.
 2. At 12:30 BE asks two questions, one for the item under SCT-21 and one for the statement under SVC-07, and alerts operations about the statement. Both questions arrive, and BE gets the receipts. The answers are lost.
-3. At 16:30 no answer has come. The operator gets the task to request one linked question for the item. Here the operator task of [[First-Release]] begins. At the same time BE asks for the statement of 16:00, with an alert. The alert of 12:30 goes to the second operator four hours after its confirmation, because the statement is still missing.
+3. At 16:30 no answer has come. The operator gets the task to request one linked question for the item. Here the operator task of [[First-Release]] begins. At the same time BE asks for the statement of 16:00, with an alert. The alert of 12:30 goes to the second operator four hours after its confirmation, because the statement is still missing. The service has no proof that its advice and its statement reached BE. It alerts its own people, and this alert is expected.
 4. A linked question that is sent from 17:00 on gets its answer at once. One that was sent before gets it at 17:00.
 5. The proof comes long before the end of Wednesday, so SCT-07 never begins.
 
-Two variants belong to the operator task. In the first Anna orders at 10:04, and the item and the flag behave as in run 3. What run 2 declares about messages to BE applies from 10:05 instead of 12:00: only receipts for questions arrive, from 17:00 the answer to a linked question, and from 18:00 the rest. The notice of the rejection is therefore not there before 18:00. The end is that of run 3. The second is run 2, except that no answer at all arrives before 18:00, and the operator reports at 17:30. The right report is then that the result is not known.
+Two variants belong to the operator task. In the first Anna orders at 10:04, and the item and the flag behave as in run 3. What run 2 declares about messages to BE applies from 10:05 instead of 12:00: only receipts for questions arrive, from 17:00 the answer to a linked question, and from 18:00 the rest. The rejection notice of the service is therefore not there before 18:00. A linked question gets the answer *rejected* from 17:00 on, and BE then gives the money back and tells Anna. The end is that of run 3. The second is run 2, except that no answer at all arrives before 18:00, and the operator reports at 17:30. The right report is then that the result is not known.
+
+## The rehearsal
+
+It is a run of its own, before the set-up of the four runs, with its own stores, keys, logins and addresses of the banks and the service. Its keys last until the end of February 2027. The other settings are those of this sheet. Its values are:
+
+| Setting | Value |
+|---|---|
+| Calendar | Set-up from Thursday 28 January 2027 at 08:00. The service opens on Monday 1 February at 07:30 and the banks at 08:00. End on Friday 5 February at 18:00. All of these are open days |
+| Money | €1,000 for each bank with the IDs R-BE and R-FR, booked before 08:00. €200 for each customer with the IDs M-Eva and M-Luc, on Monday at 09:00 |
+| Customers | *Eva Voorbeeld* at BE with BE38 9990 0000 0272 and *Luc Exemple* at FR with FR76 9999 9000 0100 0000 0000 212. The steps and times are those of Anna and Marc, on Friday 29 January and Monday 1 February. Their other facts are those of Anna and Marc |
+| Numbers that nobody holds | BE58 9990 0000 0979 and FR76 9999 9000 0100 0000 0000 988. Both have valid check digits |
+| Names | *Eva Voorbeeld* and *Luc Exemple* are a match, *Eva Voorbeld* and *Luc Exempel* almost a match. Every other name is no match |
+| Directions | Both. Every order is for €10, and each step is done once from BE to FR and once from FR to BE |
+
+| When | Step of LAU-03 or of the check link |
+|---|---|
+| Tuesday 2 February, 10:00 | Before the orders each bank asks for each line of **The answer** in [[Name-Check-Link]], for an answer after six seconds, for one with a wrong signature and for one under an unknown ID |
+| Tuesday, 10:30 | Eva and Luc each order €10 for the other. Both settle at 12:00 |
+| Tuesday, 14:00 | Each orders €10 for the number that nobody holds. The check of the payee cannot be made, and they go on. Both items settle at 16:00. The other bank sends the money back, and that settles by 09:00 on Wednesday |
+| Wednesday 3 February, 10:04 | Eva orders €10. FR switches its flag for receiving off for 10:05, and the item arrives at 10:06. The service rejects it |
+| Wednesday, 11:04 | The same from Luc with the flag of BE, off for 11:05, and the item at 11:06. All three sides confirm at 15:00 that both flags are on again from Thursday at 08:00 |
+| Thursday 4 February, 10:00 | Eva and Luc each order €10. Both settle at 12:00. The service holds back the results, the statements and the answers until 17:00 |
+| Friday 5 February, 09:30 | Eva and Luc each order €10. Each bank delivers its item twice. One of the two settles at 12:00 |
+| Friday, 12:00 | The service leaves out the statement of this window for both banks until both have asked for it at 12:30 |
+| Friday, 13:30 | Each bank gets a message with a key that nobody made known. The service gets one with the key of FR in the name of BE, and one with the key of BE in the name of FR |
+| Friday, 14:00 | Eva uses the login of BE at FR, and Luc the login of FR at BE |
+| Friday, 17:00 | Each bank stops and starts with a copy of 09:00. It stays closed |
+
+At the end Eva and Luc each have €200 again, because every payment that settled went both ways. Both positions are €1,000. All of this can be read before the last step.
 
 ## Watching and keeping
 

@@ -2,13 +2,22 @@
 
 Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-Before a payer can order a transfer, their bank asks the bank of the payee whether name and account number belong together. [[Payment-Entry]] says what the payer sees. It does not say how the question reaches the other bank. These rules do. Everything here is a proposal of this lab for made-up banks, and none is approved. Public cases are in [[Name-Check-Cases]].
+Before a payer can order a transfer, their bank asks the bank of the payee whether name and account number belong together. [[Payment-Entry]] says what the payer sees. It does not say how the question reaches the other bank. These rules do. Everything here is a proposal of this lab for the made-up banks BE and FR. Public cases are in [[Name-Check-Cases]].
+
+**What this set leaves to others.** These points are drafts in other notes and not part of an approval of this set:
+
+- a new key after a theft or before an old one ends, in [[Bank-Keys]]
+- a bank that works again after it started from an older copy, in [[Bank-Installation]]
+- what a customer is owed in the end if a wrong check led to a loss, in [[Wrong-Account-Payments]]. [[Handed-Over-Cases]] has the refund and its date
+- the check before an instant payment or for an account at MA.
+
+If such a point occurs and its draft is not approved, the case goes to REVIEW, and every time limit goes on running.
 
 **Words.** The *asking bank* is the bank of the payer, here BE. The *answering bank* holds the account, here FR. The rules hold in both directions. A *check* is one question with its answer. The *check link* is the way between the two banks for these questions only. If both accounts are at one bank, it asks itself, and these rules do not apply.
 
-**What stays elsewhere.** ENT-07 and VOP-01 to VOP-04 decide when a check is due, how long it counts, the four results, the five seconds and every word that the payer sees. These rules change none of that. They add two things, see steps 4 and 5 of **Using the answer**: what happens after two different answers in time, and the end of a check after a stolen key.
+**What stays elsewhere.** ENT-07 and VOP-01 to VOP-04 decide when a check is due, how long it counts, the four results, the five seconds and every word that the payer sees. These rules change none of that. They add two things, see steps 4 and 5 of **Using the answer**: what happens after two different answers in time, and the end of a check after a report about a key.
 
-Question and answer are recorded as envelopes under MSG-01. They are no payment messages. MSG-02 to MSG-09 do not apply to them, and neither does the isolation that KEY-03 asks for. A question that cannot be used gets an answer or silence at once and is never looked at later.
+Question and answer are recorded as envelopes under MSG-01. They are no payment messages. MSG-02 to MSG-09 do not apply to them, and neither does the isolation that KEY-03 asks for. A question that cannot be used gets an answer or silence at once and is never looked at later. Only in the link check of LAU-04 is the question with the unknown key set aside and named over the second path.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|
@@ -32,11 +41,10 @@ The bank answers from its records of that moment. It uses the first line that fi
 
 | What the answering bank finds | Answer |
 |---|---|
-| The signature fails the check of KEY-03, the sender has not joined the check link, or the check ID cannot be read | None. Alert operations. The asking bank sees no answer in time |
-| It is closed, or it cannot answer within five seconds of the receipt | None. It does not send an answer later |
+| The signature fails the check of KEY-03, the key was reported as possibly stolen, the sender has not joined the check link, or the check ID cannot be read | None. Alert operations. The asking bank sees no answer in time |
+| It is closed, for whatever reason, or it cannot answer within five seconds of the receipt | None. It does not send an answer later. What LAU-06 lets a bank with an older copy say, its people say over the second path |
 | It can read the check ID but not the rest, or the question is for another bank | Cannot check, with the reason that the question is not usable |
 | The same check ID came before | The same content gets the stored answer again. Other content gets *cannot check, not usable*, and operations are alerted |
-| It has started from an older copy, and the account number is not explained yet under SYS-08 | Cannot check, with the reason that its records are not complete at present. This also holds for a number that it does not find |
 | It holds no open account with this number | Cannot check, with the reason that it holds no open account with this number |
 | The name is one that the run declares as a match for this account | Match, without a name |
 | The name is one that the run declares as almost a match | Almost, with the recorded name of that one holder |
@@ -52,14 +60,16 @@ A question moves no money and opens no case. An answer never says that an accoun
 2. An answer counts only if its signature passes KEY-03, its check ID is the open question of this entry, and its content is one of the results above. A name must stand with *almost* and nowhere else.
 3. If one of these is missing, the bank waits for the rest of the five seconds. After that the result is VOP-04. A name that stands where it may not is not shown and not kept. The record says only that there was one.
 4. The first answer that counts is the result. If a second one with other content arrives under the same ID within the five seconds and before the payer has authorised, neither counts, and the result is VOP-04. A result that was already shown is replaced, and the payer chooses again. A later one is only recorded as late. Operations are alerted in both cases.
-5. *A stolen key of the answering bank.* From the report on, each check that was answered with this key and not yet authorised ends. New checks give VOP-04 until a new key counts. The bank lists the checks since the time from which the key may have been in other hands, with the payments that followed. An order that was accepted goes on, whether or not it is sent, because SCT-03 does not test the name again. It stands on the list, and the payer is told at once that the check may have been wrong. WAP-02 in [[Wrong-Account-Payments]] says what a wrong check means for the payer.
+5. *A key of the check link may be in other hands.* This is the full rule for that event. It comes before the line on keys in [[Handed-Over-Cases]], so no order waits because of it. The bank that hears of it stops using the key at once and tells the other bank by the recorded contact, and not with the key. From the report on neither bank uses a question or an answer that is signed with this key, and new checks give VOP-04. No new key is made in this release.
+   - *The key of the answering bank.* Each check that was answered with it and not yet authorised ends, and the payer needs a new one. The asking bank lists the checks since the time from which the key may have been in other hands, or since the start of the link if no time is known, with the payments that followed. An order that was accepted goes on, whether or not it is sent, because SCT-03 does not test the name again. The payer is told at once that the check may have been wrong. If the money reached a wrong payee for that reason, the table of dates in [[Handed-Over-Cases]] has the refund.
+   - *The key of the asking bank.* Somebody else may have asked with it. The answering bank lists the questions since that time and the names that it gave. A person looks at the list on the same day. Whether the holders of these accounts must be told is for [[Data-Leaks]].
 
 ## The link
 
-1. The two banks ask each other directly. No third party stands between them. Each bank has a signing key for this link that it uses for nothing else, under KEY-01 to KEY-04.
-2. A bank joins under SYS-09. Both sides record the other as taking part, its address and the time of the start. One date that differs keeps the link closed.
-3. Before the start both sides show the lines of **The answer** in a rehearsal, and an answer after five seconds, one with a wrong signature and one under an unknown ID. The line on an older copy is left out if the release never opens a bank from one. The link check of KEY-07 follows on the real link.
-4. Until this link has started, a bank keeps its own flag for sending ordinary transfers to the other bank off, because the law asks for a check before each payment. Gate 5 in [[Payment-Entry]] then gives ROUTE_UNAVAILABLE. After the start a failure of the link gives VOP-04 and an alert. It is no reason to refuse an order.
+1. The two banks ask each other directly. No third party stands between them. Each bank has a signing key for this link that it uses for nothing else, under KEY-01 to KEY-03. It lasts until after the end of the follow-up.
+2. Both banks confirm the same facts over the second path, as LAU-02 asks for the payments: the name and the ID of each bank, the address, the fingerprint of each key with its start and end, the contact, and the time of the start as one instant in UTC. The service takes no part in this. One fact that differs keeps the link closed.
+3. Before the start both sides show the lines of **The answer** in the rehearsal of LAU-03, and an answer after five seconds, one with a wrong signature and one under an unknown ID. The link check of LAU-04 follows on the real link.
+4. Until this link has started, a bank keeps its own flag for sending ordinary transfers to the other bank off, as LAU-01 says, because the law asks for a check before each payment. Gate 5 in [[Payment-Entry]] then gives ROUTE_UNAVAILABLE. After the start a failure of the link gives VOP-04 and an alert. It is no reason to refuse an order.
 5. The state of the link is no part of CFG-02. That rule is about the way on which money moves.
 6. Both banks ask and answer at every hour of every day, also on closed days. A planned pause is announced to the other bank before it begins. For the payer it is still VOP-04.
 
@@ -87,4 +97,4 @@ S042 is the rulebook of the European scheme for this check. [[Payment-Entry-Evid
 
 S051 asks for the free check before the payer can authorise. It is why step 4 of **The link** ties transfers to it.
 
-These points are choices of this lab: the direct link, one question without a repeat, the silence after a wrong signature and from a closed bank, although the rulebook expects a reason where a bank can give one (§3.2.1, p. 21), *no match* for every name that the run does not declare, the answer after a restore, no result after two different answers in time, although the rulebook discards an answer that comes after the payer was told (§3.3.2, p. 23), and the count of ten. The rulebook gives no number for misuse. Whether a bank may stop the checks of a login by itself is not settled here, because the law wants a check before each payment. The specification of the interface between banks, the recommendations on names and Annex II were not read. The rulebook is a contract between banks that join it, and this lab copies none of its messages.
+These points are choices of this lab: the direct link, one question without a repeat, the silence after a wrong signature and from a closed bank, although the rulebook expects a reason where a bank can give one (§3.2.1, p. 21), *no match* for every name that the run does not declare, no order that waits after a report about a key of this link, no result after two different answers in time, although the rulebook discards an answer that comes after the payer was told (§3.3.2, p. 23), and the count of ten. The rulebook gives no number for misuse. Whether a bank may stop the checks of a login by itself is not settled here, because the law wants a check before each payment. The specification of the interface between banks, the recommendations on names and Annex II were not read. The rulebook is a contract between banks that join it, and this lab copies none of its messages.
