@@ -112,12 +112,14 @@ class DeliveryTests(unittest.TestCase):
         self.assertTrue(validate.SECRET.search(b"ghp_" + b"x" * 32))
         # Built from parts, so that this file does not look like a leak itself.
         prefix, plain, mixed = b"sk" + b"-", b"x" * 32, b"abcdefgh1" * 4
-        for before in (b"", b"\n", b'"', b"'", b"=", b": ", b"_", b"7", b"/"):
-            for key in (plain, mixed, mixed.upper()):
+        # A key that somebody chose can consist of words.
+        words = b"my-local-development-key"
+        for before in (b"", b"\n", b'"', b"'", b"=", b": ", b"_", b"7", b"/", b"\\n", b"\\r", b"\\t"):
+            for key in (plain, mixed, mixed.upper(), words):
                 self.assertTrue(validate.SECRET.search(before + prefix + key), before)
-        # A letter in front, such as the n of an escaped line break, hides no key.
-        for key in (plain, mixed, b"ant-api03-" + b"x" * 24, b"proj-" + b"x" * 24 + b"Q"):
-            self.assertTrue(validate.SECRET.search(b"\\n" + prefix + key), key)
+        # A letter in front hides no random key, and neither does a chosen one without hyphens or with very many words.
+        for key in (plain, mixed, b"ant-api03-" + b"x" * 24, b"proj-" + b"x" * 24 + b"Q", b"x" * 25, b"a-" * 40 + b"a"):
+            self.assertTrue(validate.SECRET.search(b"x" + prefix + key), key)
         for text in (b"https://www.ecb.europa.eu/task-force-on-the-instant-payments-regulation.en.pdf",
                      b"risk-management-of-ordinary-payments", b"a desk-based-review-of-the-sources"):
             self.assertIsNone(validate.SECRET.search(text), text)

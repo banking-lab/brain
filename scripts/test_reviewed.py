@@ -170,6 +170,9 @@ class ReviewedTests(TestCase):
         self.record("challenge")
         self.commit()
         self.refused("challenge")
+        self.write(approvals.LOG, text[:-5] + ("aaaa" if text[-5:-1] != "aaaa" else "bbbb") + "\n")
+        self.commit()
+        self.refused("challenge")
 
     def test_a_long_branch_is_inconclusive(self):
         self.change("Changed")
