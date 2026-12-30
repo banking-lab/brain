@@ -15,7 +15,7 @@ Some protected income never reaches these limits. Under a national attachment, F
 | Option | Customer | Creditor or authority | Bank |
 |---|---|---|---|
 | A. Hold until someone decides | May wait without end, also for possible wages or benefits, and nobody has to say when | The money stays available. Payment can come late | No limit forces a decision, so late payments and complaints are likely |
-| B. Decide in stages, never release because of time | Possible protected income is decided within three working days and the rest within ten. After that the question goes to a court, an authority or legal counsel. The money stays held until an answer, which may never come | The money stays available. Payment can still come late if nobody decides | Must decide on time and needs one named last decision maker. Does not pay twice because of a time limit |
+| B. Decide in stages, never release because of time | Possible protected income is decided within three working days and the rest within ten. After that the question goes to a court, an authority or legal counsel. The money stays held until an answer, which may never come | The money stays available. Payment can still come late if nobody decides | Must decide on time and needs one named last decision maker. Does not pay twice because of a time limit. Can owe the holder damages if it held money wrongly |
 | C. As B, but release documented income after three working days | Gets that income sooner if the bank fails to decide. Little changes in Belgium, where the amount is known only after a computation, and that already frees it | Can lose money that turns out to be attached, and must claim it back | Can pay twice for what it released. More rules on which income and which amount count |
 | D. Release everything at the limit | Quick access to all of it | Can lose money and the right to object that the law gives | Can have to pay again. Releasing frozen money, or releasing before a legal waiting period ends, can break the law |
 | E. Send every doubt outside at once | Waits for the answer, also for small amounts | The money stays available. Payment waits for the answer | Little risk of paying the wrong person. More cost and many referrals |
@@ -30,9 +30,9 @@ An earlier version of this note recommended C. That was reconsidered from the st
 
 - C helps only when the holder has shown the income, the rules still leave a doubt, and the last decision maker misses the third day. Where the rules already free the income, C adds nothing. Where the law puts a step first, C did not apply either.
 - Independent checks twice found that C released an amount that was not safe. In France it paid out before a legal waiting period ended. In Belgium the protected part falls each day, so the amount shown on the statement was too high.
-- B needs fewer rules. A mistake in B leaves money held, which a decision can correct. A mistake in C has already paid it out.
+- B needs fewer rules. A mistake in B leaves money held, which a decision can usually correct. A mistake in C has already paid it out.
 
-The price of B is that the holder can wait longer for income if the bank does not decide. Three things limit that. The bank must decide by the third working day, the question then leaves the bank, and the holder is told on the first day how to ask the court directly.
+The price of B is that the holder can wait longer for income if the bank does not decide. A later decision does not repair every harm. Somebody who gets their wages too late to pay the rent can lose the home. The holder may then have a claim against the bank. No text or ruling on such a claim was read, so this is a risk and not a finding. Three things limit that. The bank must decide by the third working day, the question then leaves the bank, and the holder is told on the first day how to ask the court directly.
 
 Example: €150 may be part of the sum that a French bank must leave to the holder.
 
