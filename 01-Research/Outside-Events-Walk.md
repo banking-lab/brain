@@ -20,10 +20,10 @@ Walk for [[Product-Coverage]] · 2026-12-30. A reader who had not written the ru
 | Vendor | Ends the support of a release | **Vendor** in [[Bank-Installation]] | No last day for a release without support | `fault-notice` |
 | Another bank | Asks for money back because of fraud | EXC-06, SUS-03 | Whether the request itself has to be judged as a sign of crime | `partly-named-journeys` |
 | Victim or stranger | Says that a customer holds stolen money | CPL-01, SUS-03, SUS-05 | Who takes a tip that is no complaint, and what the writer is told | `partly-named-journeys` |
-| Payee | Wants to give back money unasked | SCT-12 | The payee can order a new payment. Nothing says what the payer's bank tells the payer about it, or how the payee learns the number to pay to | `partly-named-journeys` |
+| Payee | Wants to give back money unasked | SCT-12, INF-05 | The payee can order a new payment, and the first payer is told of it as of any other. Nothing links it to the old payment or says how the payee learns the number to pay to | `partly-named-journeys` |
 | Payee who is no customer | Asks where the money is | CPL-01, INF-09 | Who answers. The rules only say what may not be told | `partly-named-journeys` |
-| Customer or former customer | Asks for an old statement or a confirmation of the balance | INF-01, INF-09, VEW-01 | No time for the answer and no form for a third party | `partly-named-journeys` |
-| Somebody else | Returns a statement that they have opened | INF-09 | It covers a letter that comes back and not one that was read | `partly-named-journeys` |
+| Customer or former customer | Asks for an old statement or a confirmation of the balance | INF-01, INF-09, VEW-01 | No time for the answer and no form for a third party. [[Personal-Data]], which came to main after the walk, now gives a person their own statements | `partly-named-journeys` |
+| Somebody else | Returns a statement that they have opened | INF-09 | It covers a letter that comes back and not one that was read | `data-leak` |
 | Customer | Pledges or assigns the balance | [[Joint-Account-Claims]] | Only joint accounts name it | Named as excluded on the map |
 | The bank | Withdraws a product, closes a branch or must lower a limit soon | INF-02, CFG-04 | What follows for customers without a login, and any way faster than two months | `product-end` |
 
@@ -31,7 +31,7 @@ Questions from an authority, a customer's own data and the keys of a bank had op
 
 ## Set aside as too remote
 
-The reader also met a lawsuit against the bank, the end of the vendor, the theft of all records at the identity provider, the press, a merger of two banks, a change of currency and claims for interest between banks. No rule was looked for in detail. A teaching lab gains little from them, and each would need actors that the lab does not have.
+The reader also met a lawsuit against the bank, the end of the vendor, the theft of all records at the identity provider, the press, a merger of two banks, a change of currency and claims for interest between banks. No rule was looked for in detail. The reader judged that a teaching lab gains little from them.
 
 A planned inspection by an authority was not walked. The Evals project named it. It goes to `partly-named-journeys` with the access for an auditor.
 
