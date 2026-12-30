@@ -21,7 +21,7 @@ Many rules give a person or a bank a number of days or months. This note says on
 - *First day.* The day of the event or the delivery does not count. Day 1 is the next day of the kind that counts. A period for an answer starts only when the question was delivered as INF-09 in [[Customer-Information]] says.
 - *Last day.* It is included until it ends in the time zone of the bank.
 - *Months and years.* They end on the day with the same number as the day of the event. If the last month has no such day, they end on its last day.
-- *Months at MA.* The law there takes a month as 30 days and a year as 365 days if the agreement says nothing. The contract of the Moroccan bank therefore says that months and years end on the same number, and every letter names the last day as a date. If neither does, a right of the person ends on the later of the two days, and the bank acts by the earlier one.
+- *Months at MA.* The law there takes a month as 30 days and a year as 365 days if the agreement says nothing. The contract of the Moroccan bank therefore says that months and years end on the same number, and every letter names the last day as a date. If neither does, a right of the person and a waiting time end on the later of the two days. A step that the bank must take by a last day is due on the earlier one.
 - *A date in the letter.* Every question or notice of the bank with a period names the last day as a date. If that date is later than the period, the date counts. If it is earlier, the period counts.
 
 These are the main periods in which a person must answer.
@@ -39,9 +39,10 @@ These are the main periods in which a person must answer.
 
 If the last day for an answer, an objection or a report of a person is a closed day in the country of the bank, the person has until the end of the next business day. The law at BE says so for every period without another rule. At FR the text on court periods says the same, and the highest court applied it to a period that protects a buyer. At MA the law says so for legal holidays. That it also holds there for Saturday and Sunday is a local choice.
 
+- *A change of the contract.* Under INF-02 a rejection on that next business day counts from the start of the change.
 - *Never shorter.* This rule only gives a person more time. It moves no step that the bank must take, and no scheme period between banks.
-- *The bank's own step.* If a calendar period ends for the bank on a closed day, the bank acts on the last business day before it, unless a law forbids it to act so early.
-- *The 13 months for a payment that was not ordered.* EXC-07 does not say what a closed last day changes. A report on the next business day goes to REVIEW on that day, with this question and the possible refund deadline recorded. REVIEW treats it as in time at BE, and at FR as a cautious reading. No ruling on this period was found.
+- *The bank's own step.* If the bank must act at the latest on a closed day, it acts on the last business day before it. If the bank may act only after a period has passed, it waits until the whole period has ended and until the time of the person under this part has ended too. It then acts on the next business day.
+- *The 13 months.* This is about EXC-07, and about WAP-02, WAP-05 and LGN-08, which use the same period. EXC-07 does not say what a closed last day changes. A report on the next business day goes to REVIEW on that day, with this question and the possible refund deadline recorded, and REVIEW decides before that deadline. It treats it as in time at BE, and at FR as a cautious reading. No ruling on this period was found.
 
 ## Something happens during the period
 
@@ -50,10 +51,10 @@ The rule that sets the period comes first. If it says nothing, this holds.
 | What happens | What follows |
 |---|---|
 | The person dies, loses control or becomes insolvent | The period ends for this person without a no. The bank asks the verified representative, office holder or heirs, who get the full period again. It does not wait without limit. If nobody was asked by the old last day, the next step of the bank follows, and a later answer counts as long as it can still be carried out |
-| The bank freezes or stops the money by mistake | The days of the freeze or stop do not count. On the day on which it ends the bank says how many days are left and names the new last day |
+| The bank freezes or stops the money by mistake | The days of the freeze or stop do not count. On the day on which it ends the bank says how many days are left and names the new last day. The days that are left run from the delivery of this message |
 | A freeze or a stop that is no mistake | The period runs on. The rule of the restriction decides whether an answer can be carried out |
 | The login is blocked | Point 6 of **The block** in [[Lost-Logins]] |
-| The text of the bank was wrong or left something out that matters for the answer | The full period starts again with the corrected text |
+| The text of the bank was wrong or left something out that matters for the answer | The full period starts again with the corrected text. An answer given before it does not count unless the person repeats it. Money already debited on that answer follows the rule for that debit |
 | The person complains | The period runs on. If the bank finds that the complaint is right, the text was wrong and the line above applies |
 
 A period that a law or a scheme sets for the bank never stops because of these events.

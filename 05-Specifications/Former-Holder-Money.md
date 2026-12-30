@@ -8,7 +8,7 @@ An account can close while the bank still owes its holder money. The holder may 
 
 **Which rule comes first.** [[Account-Lifecycle]] decides whether money is owed, whether it is restricted and whether a payment must go back instead. If a former holder has died, lost control or become insolvent, [[Account-Holder-Events]] and [[Joint-Account-Events]] decide who can receive the money. The laws on unused accounts speak of accounts, so [[Dormant-Accounts]] does not send this money to a fund. That matters most at BE, where a holder of €250 or less would lose every right by that way. If an account closed there but step 2 may no longer send the money, because its last day has passed or the money had become unavailable, the money follows this note from then on. After a death at MA the decision that **Death** in [[Dormant-Accounts]] asks for comes first.
 
-Periods are counted as in **Counting** in [[Dormant-Accounts]]. [[Counting-Periods]] says what that leaves open, for example a last day on which the bank is closed.
+Periods are counted as in **Counting** in [[Dormant-Accounts]]. [[Counting-Periods]] says what that leaves open, for example a last day on which the bank is closed. For an answer of a person and a waiting time at MA, *Months at MA* there comes first.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|

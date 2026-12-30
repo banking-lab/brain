@@ -77,7 +77,7 @@ Question A has three smaller parts that were not asked yet:
 | 38 | Is an order accepted with an expired document? | Only with a second valid document or, at BE and FR, with a check by a second employee | It is refused until there is a valid one | [[Branch-Orders]] |
 | 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
 | 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
-| 42 | The last day for an answer of a customer is a Saturday, a Sunday or a holiday. May the customer still answer on the next business day? | Yes, at all three banks. The law says so at BE, and at MA for legal holidays | At MA only after a legal holiday, and at FR only if a court asks for it. A customer whose bank is closed then has less time | [[Counting-Periods]] |
+| 42 | The last day for an answer of a customer is a Saturday, a Sunday or a holiday. May the customer still answer on the next business day? | Yes, at all three banks. The law says so at BE, and at MA for legal holidays. At FR it is a reading of a rule on court periods | At MA only after a legal holiday, and at FR only if a court asks for it. A customer whose bank is closed then has less time | [[Counting-Periods]] |
 
 ## Values
 
@@ -97,7 +97,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
 | Information and branch | Statement by the fifth business day, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
-| Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so, see [[Counting-Periods]] |
+| Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so. After a death the heirs get the full period again, see [[Counting-Periods]] |
 
 ## Not in this list
 

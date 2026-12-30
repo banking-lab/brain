@@ -277,9 +277,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BRO-03 | [[Branch-Orders]] | mixed | S077 S335 S371 S250 | BRO-02 ENT-10 | [[Branch-Order-Cases]] |
 | BRO-04 | [[Branch-Orders]] | mixed | S051 S077 | BRO-03 SCT-01 SCT-02 UNF-01 INF-04 | [[Branch-Order-Cases]] |
 | BRO-05 | [[Branch-Orders]] | policy | S051 S077 | BRO-04 INF-04 INF-06 MSG-02 EXC-07 EXC-09 EXC-11 | [[Branch-Order-Cases]] |
-| PER-01 | [[Counting-Periods]] | policy | S576 S577 S580 | INF-09 | [[Counting-Period-Cases]] |
+| PER-01 | [[Counting-Periods]] | mixed | S576 S577 S580 | INF-09 | [[Counting-Period-Cases]] |
 | PER-02 | [[Counting-Periods]] | mixed | S576 S577 S578 S579 S580 S371 S335 | PER-01 EXC-07 | [[Counting-Period-Cases]] |
-| PER-03 | [[Counting-Periods]] | policy | S576 | PER-01 LGN-01 UNF-06 MND-03 | [[Counting-Period-Cases]] |
+| PER-03 | [[Counting-Periods]] | policy | - | PER-01 LGN-01 UNF-06 MND-03 SUS-11 INF-09 | [[Counting-Period-Cases]] |
 | PER-04 | [[Counting-Periods]] | policy | S491 | PER-01 EXC-13 CPL-04 | [[Counting-Period-Cases]] |
 | INF-01 | [[Customer-Information]] | external | S077 S371 S335 S442 | - | [[Customer-Information-Cases]] |
 | INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-19 | [[Customer-Information-Cases]] |
