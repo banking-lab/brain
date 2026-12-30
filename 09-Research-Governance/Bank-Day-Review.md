@@ -36,10 +36,11 @@ Five small suggestions stayed open. They change no result of a case. One asks to
 
 ## What the owner should know
 
-- **Orders without enough money.** The bank takes and sends an order although it has too little money at the service. The payment can then fail on the evening of the next open day. The payer gets the money back and hears the true reason. The law makes the bank answer for this, so it is a legal risk. To refuse the order instead would be one too.
+- **Orders without enough money.** The bank takes and sends an order although it has too little money at the service. The payment can then fail at 16:00 on the next open day. The payer gets the money back and hears the true reason. The law makes the bank answer for this, so it is a legal risk. To refuse the order instead would be one too.
 - **Money without its message.** If the service has settled a payment and its message is lost, the payee waits until the message is there. The law wants the money to be available at once, so this is a legal risk.
-- **Two people each day.** One person prepares the check of each day and another accepts it by the end of the next open day. Payments go on if they are late.
-- **Mistakes against a customer.** If the bank credited too much, nothing is taken back under these rules. A person decides.
+- **Two people each day.** One person prepares the check of each day and another accepts it by the end of the next open day. Payments go on if the check is late, finds a difference or cannot be made. After three more open days a named person must deal with it.
+- **Doubtful record.** If the bank's own record of a payment is in doubt, a customer still gets a credit that is due on time. The bank carries the amount until the case is settled.
+- **Too much credited.** If the bank credited too much, nothing is taken back under these rules. A person decides.
 - **Two new messages of the service.** They are a statement after every midnight and a notice of new money. The approved rules for the service do not have them.
 
 ## Limits
