@@ -255,4 +255,4 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INF-07 | [[Customer-Information]] | policy | S077 S371 S335 S250 S442 S342 | INF-09 EXC-07 EXC-11 ACC-13 | [[Customer-Information-Cases]] |
 | INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
 | INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-11 ACC-13 ACC-15 ACC-19 ACC-20 WAP-03 | [[Customer-Information-Cases]] |
-| INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-11 WAP-02 WAP-05 | [[Customer-Information-Cases]] |
+| INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 S471 S378 S472 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-11 WAP-02 WAP-05 | [[Customer-Information-Cases]] |

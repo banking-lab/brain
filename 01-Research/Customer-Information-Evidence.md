@@ -60,6 +60,18 @@ A payer owes a charge for using a payment instrument only if its full amount was
 
 The notice within eight days in the same collection belongs to securities accounts and is not used here.
 
+## Compensation
+
+S077 Article 91 leaves compensation beyond a refund to the law that applies to the contract. These articles were read on 30 December 2026.
+
+| Bank | What a liable bank owes | Source |
+|---|---|---|
+| BE | Full repair of the harm. Harm that is not financial gets a fair and adequate amount | S471, Civil Code Articles 5.86, 5.237, 6.30 and 6.31 |
+| FR | The loss and the missed gain, as far as they could be foreseen when the contract was made. This limit falls away for a gross or intentional fault | S378, Civil Code Articles 1231‑1 to 1231‑3 |
+| MA | The actual loss and the missed gain that follow directly from the breach | S472, Article 264 |
+
+No text sets a fixed sum for missing or wrong information. Whether the bank is liable depends on the case.
+
 ## Practice
 
 One Belgian bank makes statements available free of charge at least once a month, charges for sending them by post, may send them after 30 entries at a charge and sends the mail of a joint account to the first name on file unless told otherwise (S342 clauses 10.5 and 10.6). This is one contract and no proof of what the law requires.
