@@ -41,6 +41,8 @@ Use [[Harness-Findings]] for reusable lessons. For any change covered by the del
 
 [Work queue](Work-Queue.json) holds durable tasks in priority order. Run `python3 -B scripts/shift_left.py next`. An explicit user task takes precedence. Claim work by changing its state to active in a reviewed branch and checking for competing open PRs. A blocked task needs a reopening condition. Record evidence for done tasks. Select only queued work whose prerequisites are done. When none qualifies, report why. The daily GitHub workflow only recommends work. It does not launch a model, assign an issue or authorize a change.
 
+A done task stays done, and a removed one stays away. Further work gets a task with a new ID. The delivery check refuses a branch that brings such a task back, which happens when an older branch merges main and keeps its own row. It compares IDs only, so check by hand that the merge kept the titles, milestones, prerequisites and text of main.
+
 The queue owns task order. The Next task line in START.md must start with an active or the next eligible queue ID and name no other, and local and hosted validation compare them.
 
 ### Issues on GitHub
