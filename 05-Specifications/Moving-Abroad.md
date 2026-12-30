@@ -76,7 +76,7 @@ A person may want an account in another country, because of a move, a job or a p
 ## To and from Morocco
 
 1. *From BE to MA.* The Belgian text speaks of a bank “in another country” and not of another member state (S701 §1). By its words BE owes the full help here too. The balance goes as an international payment, and the bank says before the day what the route costs in time and that Morocco decides under its own rules how the money can be used.
-2. *From FR to MA.* The French text names only another member state. The suggestion is the same help as at BE. Question 102 in [[Owner-Choices]] asks.
+2. *From FR to MA.* The French text names only another member state. The suggestion is the same help as at BE. Question 108 in [[Owner-Choices]] asks.
 3. *From MA.* No Moroccan text asks for help with a move abroad. The directive on moving accounts begins with a request at the new bank and names no bank abroad. That it covers only banks under Moroccan supervision is a reading (S442 directive 5/W/2019). The suggestion is that MA also gives the list for 13 months within six business days. The six months and 30 business days of the directive are not used, because they are made for two Moroccan banks. The request to end the account follows END-01 with its times for MA.
 4. *Money from MA.* The move usually changes the status for exchange control, and **When a holder leaves Morocco** in [[Customer-Data]] applies from the moment at which the bank knows of it. Before the bank confirms an end, it says that the balance can go abroad only with a basis under MAD-11, and that without one it stays owed after the end. It suggests ending the account only after REVIEW has named the basis or found none. The person can still end it at once. An account that was opened at a distance also needs OPN-12 first.
 5. *To MA as the new bank.* It opens the account under [[Account-Opening]]. Opened at a distance, it takes only credits until the visit. The bank tells the person this before the old account ends, if it knows of the move.
@@ -93,7 +93,7 @@ BE or FR as the new bank gives the person the number and the exact name of the a
 
 ## Choices for the owner
 
-[[Owner-Choices]] holds question 102 with a suggestion. It asks whether FR and MA give the same help where no law asks for it.
+[[Owner-Choices]] holds question 108 with a suggestion. It asks whether FR and MA give the same help where no law asks for it. That includes a transfer on a named day without the end of the account, which goes beyond the French text also for a move from FR to BE.
 
 ## When to look again
 
