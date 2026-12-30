@@ -10,7 +10,7 @@ Read the vendor decision in [[Decision-Log]] first. This is an initial review ma
 | What is documented? | [[Business-Specifications]] has a public scenario for each of the six directed bank pairs. The denominator is three senders times two other banks. This measures route examples only. |
 | What blocks the first transfer? | For the ordinary BE to FR example, the combined dependencies of R1, SCT-01, CLR-04 and SCT-05 reach G014 and G015 at revision eca9ab7. R1 and CLR-04 reach neither gap. Trace each path in [[Coverage-Matrix]] against [[Knowledge-Gaps]] before treating it as a necessary blocker. |
 | What can proceed? | Test the installation assumptions and trace a repeat payment from a blank customer profile. Follow the [queue](../09-Research-Governance/Work-Queue.json) for current work. |
-| What needs a decision? | Which interfaces ship first, which release combinations must interoperate and whether saved payees are in scope. See [[Owner-Choices]] for bank policy questions. |
+| What needs a decision? | Which interfaces ship first, which release combinations must interoperate and whether saved payees are in scope. **What exists in the lab** in [[Owner-Choices]] lists more scope questions that are open, such as children's accounts, overdrafts, direct debits, cards, cash and the deposit guarantee. The same note holds the bank policy questions. |
 | Are we ready? | The prototype has no end-to-end handoff. Apply [[Roadmap]] and [[Definition-Of-Ready]] to the selected scope. |
 
 ## Capability inventory
@@ -20,19 +20,19 @@ Each row names evidence to inspect and a remaining question. A draft covers only
 | Proposed milestone | Capability | Starting evidence | Test or unresolved choice |
 |---|---|---|---|
 | Prototype | Distribution, configuration, installation and branding | [[System-Boundaries]], [[Bank-Configuration]] | Can a bank initialize an empty database, bind its own identity provider and appoint its first administrator with only the release and documented inputs? |
-| Prototype | Sign-in, authorization and account selection | [[Product-Scope]], [[Account-Mandates]] | Can the user identify the bank, account, currency and authority before acting? Try a session from a different bank. |
+| Prototype | Sign-in, authorization and account selection | [[Product-Scope]], [[Bank-Configuration]], [[Account-Mandates]] | Can the user identify the bank, account, currency and authority before acting? Try a session from a different bank. |
 | Prototype | Balance, holds, ordinary SEPA transfer and settlement | [[Customer-Accounts]], [[Ordinary-Transfers]], [[Clearing-Settlement]] | Show available and booked amounts across a retry. Identify one settlement and the two postings. |
 | Prototype | History, investigation and audit | [[Delayed-Confirmation]], [[Operational-Evidence]] | Reconstruct a missing confirmation from each permitted view. What can a support agent disclose? |
 | Daily service | Individual and business onboarding, mandates, closure and dormant funds | [[Account-Opening]], [[Business-Account-Opening]], [[Ending-Accounts]], [[Dormant-Accounts]] | Check a company representative whose mandate has changed. Test a holder without a working login. |
 | Daily service | Beneficiaries, limits and local transfers | [[Payment-Mesh]], [[Payment-Rules]], [[Payment-Exception-Basics]] | Is a saved payee supported? Determine who can change it and what happens to a pending order. |
 | Daily service | Statements, notices, complaints and recovery | [[Customer-Information]], [[Customer-Complaints]], [[Lost-Logins]] | Trace delivery failure and access after credentials change. |
 | Daily service | Fraud, restrictions, screening and disputes | [[Stopped-Payments]], [[Payment-Exceptions]], [[Wrong-Account-Payments]] | Identify missing compliance controls. Pull any prerequisite for the prototype into its review before release. |
-| Extended | Instant transfers, recalls, reconciliation and returns | [[Instant-Transfers]], [[Payment-Recovery]], [[Book-Cases]] | Separate delayed success from failure and test double recovery. |
+| Extended | Instant transfers, recalls, reconciliation and returns | [[Instant-Transfers]], [[Payment-Exception-Basics]], [[Payment-Recovery]], [[Book-Cases]] | Separate delayed success from failure and test double recovery. |
 | Extended | SWIFT messaging, correspondent accounts, FX and exchange controls | [[Message-Contracts]], [[Correspondent-Operations]], [[Foreign-Exchange]], [[Moroccan-Exchange-Controls]] | Trace each direction through FR with lost advice, mismatched references and insufficient funding. |
-| Operations | Releases, configuration validation, migration, extensions and recovery | [[System-Boundaries]], [[Bank-Adapter-Contract]] | Define supported version pairs, backup restoration, rollback limits and safe handling of unknown messages. |
+| Operations | Releases, configuration validation, migration, extensions and recovery | None drafted for the core. [[System-Boundaries]] names the parts and [[Bank-Adapter-Contract]] covers only the optional ledger adapter | Define supported version pairs, backup restoration, rollback limits and safe handling of unknown messages. |
 | Optional | Tokenised deposits and blockchain adapters | [[Ledger-Integration]], [[Tokenised-Deposits]] | Check conventional behavior with the adapter absent or unavailable. |
 | Excluded from the first slice | Fees, scheduled orders and bulk files | [[Payment-Rules]], [[Payment-Mesh]] | Show a zero fee on the proposed single immediate order. Do not calculate or post a fee. |
-| Outside the simulation | Live network participation and real customer data | [[Payment-Mesh]], [[Decision-Log]] | Keep test identities, messages and balances fictional. |
+| Outside the simulation | Live network participation and real customer data | [[Payment-Mesh]], [shared rules](../AGENTS.md) | Keep test identities, messages and balances fictional. |
 
 ## Installations to compare
 
@@ -41,7 +41,7 @@ Use [[Bank-Configuration]] for the proposed products, currencies, limits and ser
 | Installation | Distinguishing test | Forbidden result |
 |---|---|---|
 | BE | Change its branding, locale and authentication binding. Keep FR and MA running. | A BE session opens a foreign account or a foreign screen inherits BE settings. |
-| FR | Observe its retail customer and the two correspondent accounts separately. | A bank sees another bank's statement or one role confers the other role's rights. |
+| FR | Observe its retail customer and the two correspondent accounts separately. | BE or MA sees the other's correspondent statement. FR's correspondent role gives access to its retail customers' data, or its retail role to the correspondent accounts. |
 | MA | Disable a service locally and request it through every offered channel. | A different channel silently enables the service or routes around a restriction. |
 
 ## Actors and proposed channels
