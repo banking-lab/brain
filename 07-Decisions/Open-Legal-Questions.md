@@ -169,11 +169,11 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Example.** The customer has a limit of €1,000 a day and has used €900. An instant payment of €50 gets no answer, so the money is usable again. Then the customer orders €50.01 on the same day.
 
-**Suggestion. New.** The open €50 counts toward the limit of that day until its result is known, and the bank says so. The €50.01 is refused, and €50 would pass. No money is held for the first payment. The contract names this.
+**Suggestion.** The open €50 counts toward the limit of that day until its result is known, and the bank says so. The €50.01 is refused, and €50 would pass. The draft in [[Instant-Result-Basics]] already refuses such an order, but only until a person has decided. **New** is that nobody has to decide each case. No money is held for the first payment. The contract names this.
 
 **Who can lose.** The customer, who can be stopped by a payment that never happened. The bank, if the law does not accept this reason for a refusal.
 
-**Another way.** Do not count it. The customer can then pay more than €1,000 on one day if the first payment did arrive. Today LIM-01 only compares both ways.
+**Another way.** Do not count it. The customer can then pay more than €1,000 on one day if the first payment did arrive. LIM-01 compares both ways in a test.
 
 **What the sources show, at BE and FR.** The money must be usable again at once, so a new hold in its place is doubtful. A bank may refuse an order that meets all agreed conditions only if the law forbids the payment. No source says whether the limit may count a payment without a result. MA has no instant payments.
 
