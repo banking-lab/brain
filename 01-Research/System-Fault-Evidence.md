@@ -15,14 +15,14 @@ Checked 30 December 2026. Question: what do law and guidance ask of a bank and a
 | Source and locator | Finding | Limit |
 |---|---|---|
 | S077, Article 72(1), as EXC-07 uses it | If a payer denies a payment, the bank must prove that no technical failure affected it | The rule is approved in [[Payment-Exception-Basics]]. That a known hole weakens this proof for each order of the time is a reading of this lab |
-| S502, S384, S342, S385, S535 and S442, as [[Own-Bank-Recovery-Evidence]] reports them | Terms of several banks at BE and FR let the bank correct its own mistakes without asking, and so does the Moroccan model agreement for sight accounts. A French ruling refused such a debit without the payee's consent or a term in the contract | The ruling concerned a transfer from another bank. No ruling on a second booking by the bank's own software was found. Whether such terms are fair to a consumer was not checked |
+| S502, S384, S342, S385, S535 and S442, as [[Own-Bank-Recovery-Evidence]] reports them | Terms of several banks at BE and FR let the bank correct its own mistakes without asking, and so does the Moroccan model agreement for sight accounts. A French ruling refused such a debit without the payee's consent or a term in the contract | The ruling concerned a transfer from another bank. No ruling on a second booking by the bank's own software was found. One bank at FR has a term that also allows a block for up to five business days. Whether such terms are fair to a consumer was not checked |
 | S613, Article 9(4)(e), as [[Installation-Evidence]] reports it | A bank tests and approves changes to its systems | It names no proof on the known wrong cases. That step is a proposal |
 
 ## What follows for the rules
 
 - The law on holes gives the maker 24 hours for the authorities and names no hour for the users. A bank cannot count on hearing in time from the vendor. FIX-01 therefore takes a report from anybody.
 - The guidance in S688 separates the hole from its use. FIX-03 therefore marks a line as *could be seen* and leaves the judgement to [[Data-Leaks]].
-- The sources on terms differ from the ruling. FIX-04 asks the customer first and leaves the choice to the owner as question 79.
+- The sources on terms differ from the ruling. FIX-04 asks the customer first, blocks nothing without a term, and leaves the choice to the owner as question 79.
 - No source read says how fast a bank must find all wrong bookings, or in which order it corrects them. These times are proposals.
 
 ## Independent challenge
