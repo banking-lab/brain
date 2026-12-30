@@ -261,7 +261,7 @@ An eleventh agent, new to the notes, traced the proof of protection and the one-
 | The creditor's 15 days to contest periodic income were missing | S334 R. 162‑4 and R. 162‑9 | **Protected income** says when the creditor is told and what the holder must return |
 | Step 2 of a one-off sum named only contested payments | None found | It also covers held money and a payment that fails |
 
-The release by time was the cause of the ninth objection as well. It helped only when the rules left a doubt about income and nobody decided for three days, so removing it costs less than another exception. One older case relied on it and was corrected, and one Belgian case was added. Its amounts were worked out by hand.
+The release by time was the cause of the ninth objection as well. It helped only when the rules left a doubt about income and nobody decided for three days, so removing it costs less than another exception. One older case and one sentence in [[Joint-Account-Events]] relied on it and were corrected. One Belgian case was added. An independent reviewer then found that a returned payment had two results and that one older amount did not fit Article 1411ter. Both were corrected, and the amounts were worked out by hand.
 
 ## Limits
 

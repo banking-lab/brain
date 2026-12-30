@@ -8,7 +8,7 @@ An account is attached, frozen or under another legal restriction. The rules in 
 
 The limits would also apply when a rule asks for a recorded decision about held or contested money and names no time. An example is a dead holder's account whose heirs do not agree. No attachment is needed for that.
 
-This is about doubt only. Income that the law clearly protects does not wait for these limits. In France periodic income is free as soon as the holder proves it. In Belgium it is free once the protected part has been computed.
+Some protected income never reaches these limits. Under a national attachment, French periodic income such as wages is free as soon as the holder proves it, if the holder asks in time. Belgian income is free once its protected part has been computed. Other income can wait for a legal step or a decision, see **Limits**.
 
 ## Options
 
@@ -28,7 +28,7 @@ Choose B, and pay refunds on time from the bank's own money.
 
 An earlier version of this note recommended C. That was reconsidered from the start and is withdrawn, for three reasons:
 
-- C helps only when the holder has shown the income, the rules still leave a doubt, and the last decision maker misses the third day. Income without a doubt is already free under the rules.
+- C helps only when the holder has shown the income, the rules still leave a doubt, and the last decision maker misses the third day. Where the rules already free the income, C adds nothing. Where the law puts a step first, C did not apply either.
 - Independent checks twice found that C released an amount that was not safe. In France it paid out before a legal waiting period ended. In Belgium the protected part falls each day, so the amount shown on the statement was too high.
 - B needs fewer rules. A mistake in B leaves money held, which a decision can correct. A mistake in C has already paid it out.
 
@@ -39,7 +39,7 @@ Example: €150 may be part of the sum that a French bank must leave to the hold
 | Option | What happens |
 |---|---|
 | A | It can stay held for months |
-| B | Someone must decide by the third working day. If nobody does, the enforcement judge is asked the next working day |
+| B | Someone must decide by the third working day. If nobody does, the enforcement judge is asked the next working day, and it stays held until the answer |
 | C | It is released after the third working day at the bank's risk |
 | D | It is released with any other disputed money |
 | E | The holder waits for the court from the first day |

@@ -111,6 +111,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E407 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
 | E386 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
 | E560 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | None found that says otherwise |
+| E573 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | None found that says otherwise |
 | E383 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S355 quotes L211-2 |
 | E422 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
 | E460 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
