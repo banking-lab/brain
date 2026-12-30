@@ -2,6 +2,8 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
+The made-up customers of the first release are admitted under CUS-01 and CUS-02 in [[First-Customers]]. This note holds the rules for a real request.
+
 The other rules start from an account that exists. This note covers the time before that, from a person's request until the first payment may run. It covers payment accounts for private persons at BE, FR and MA. Businesses may hold accounts too, as the owner decided on 30 December 2026, see [[Decision-Log]]. How an ordinary company opens one is in [[Business-Account-Opening]], which uses OPN-08, OPN-09, OPN-11 and OPN-12 and takes the place of the others. How a person who trades in their own name opens one is in [[Sole-Trader-Accounts]], which uses OPN-01, OPN-02 and OPN-08 to OPN-12 and takes the place of OPN-03 to OPN-07. How an ordinary association opens one is in [[Association-Accounts]], which extends the rules for companies. For any other business no rule exists yet. The owner has not decided whether children may hold accounts. Sources and limits are in [[Account-Opening-Evidence]]. Public cases are in [[Account-Opening-Cases]].
 
 **Words used here.** A *basic account* is the account that BE must offer under S371 VII.57, or that FR opens after the Banque de France has named it. An *ordinary account* is any other payment account. A person is *checked* when the bank has established who they are, has verified it against evidence, and knows what the account is for. For a person with a prominent public office it also needs the steps under **Prominent public office**.
