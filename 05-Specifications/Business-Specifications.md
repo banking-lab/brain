@@ -13,6 +13,8 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Personal-Data]] | PDA | What a person can ask about their own data, what the bank does not show, corrections, how long data are kept and when they are erased, with [[Personal-Data-Cases]] |
 | [[Business-Account-Opening]] | BUS | How a company opens an account, who owns it and who signs, refusal, later changes, its end and an unused account, with [[Business-Account-Cases]] |
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
+| [[Association-Accounts]] | ASC | How an association opens an account, who counts as its owner and who signs, a new board, two boards, its end and money of a group without legal existence, with [[Association-Cases]] |
+| [[Business-Tax-Residence]] | TAX | Where a company or an association and its owners are resident for tax, at the opening and after a change, and what a sole trader adds, with [[Business-Tax-Cases]] |
 | [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |
 | [[Former-Holder-Money]] | FHM | Money that a bank still owes after an account has closed, the search for the person and the end of the debt, with [[Former-Holder-Cases]] |
 | [[Account-Change-Basics]] | ACC | What holds when an account is restricted or closed during a payment, whatever the answer to the open legal question, with [[Account-Change-Cases]] |
@@ -46,9 +48,11 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
 | [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
 | [[Bank-Installation]] | SYS | First administrator, opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
+| [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
 | [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
 | [[Bank-Keys]] | KEY | Signing keys of banks and services: creation, confirmation, change, theft and restore, and what shows that a new link works, with [[Bank-Keys-Cases]] |
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
+| [[Settlement-Money]] | LIQ | How a bank keeps enough money at the services and at FR, and what customers hear when it has too little, with [[Settlement-Money-Cases]] |
 | [[Operating-Day]] | DAY | Start and close of a day, handover between shifts, dated steps, month and year, with [[Operating-Day-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 

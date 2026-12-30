@@ -21,7 +21,7 @@ For discretionary choices inspect the dated comparison required by [[Decision-Re
 
 ## Record an actual decision
 
-In the dated [[Decision-Log]] entry identify the reviewer, owner decision, rationale, evidence and exact scope. After independent review or approval respectively, record the applicable line with the placeholders replaced. These lines illustrate the format only.
+In the dated [[Decision-Log]] entry identify the reviewer, owner decision, rationale, evidence and exact scope. After independent review or approval respectively, record the applicable line with the placeholders replaced. For a review follow **Record a review** in [[Blocker-Resolution]]. These lines illustrate the format only.
 
 ```text
 - Independent review passed RULE_ID REVISION

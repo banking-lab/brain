@@ -9,4 +9,4 @@ Read [shared instructions](../../../AGENTS.md) and [legal interpretation](../../
 
 Run --questions and --legal. For every question and jurisdiction read the referenced findings. State the exact facts known at decision time. Link text, purpose, exceptions and chronology to a bounded conclusion. Construct the strongest rival reading and identify the observation or ruling that separates them. Move one material fact across the boundary.
 
-Record the application, counterargument, test, contractual fit, adverse impact and specific referral in [[Legal-Opinions]]. Use review-contracts where applicable. Run --interpret and request a separate challenge at the printed revision. Never promote a research view into permission.
+Record the application, counterargument, test, contractual fit, adverse impact and specific referral in [[Legal-Opinions]]. Use review-contracts where applicable. Run --interpret and commit the text and request a separate challenge of that commit. Never promote a research view into permission.
