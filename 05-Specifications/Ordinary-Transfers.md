@@ -27,7 +27,7 @@ Research draft · 2026-12-29. Both R1 directions, direct single electronic EUR, 
 | SCT-04 | Correlated final clearing rejection before settlement | Apply PRF-03. Validate issuer, path, item, amount, reason and noncommitment. Immediately debit payable and recredit deposit with original value once, notify once and resolve any open trace. Preserve alarm history. A restricted or closed payer account follows ACC-11. Apply SCT-18 for prior remedy or conflict. |
 | SCT-05 | Service settles | Use settlement as payee bank credit in this model. On verified booking debit outgoing payable and credit settlement asset at origin. Destination debits settlement asset and credits eligible deposit immediately with same-day value. A restricted payee account follows ACC-12. Show funded pending until actual availability evidenced. Complete once on matched proof. |
 | SCT-06 | Settled to a closed recipient | If a legal restriction covers or could cover the money, follow **Closed under a restriction** in [[Account-Lifecycle]]. Otherwise credit incoming suspense instead of deposit. At next window send linked full pacs.004 with reverse settlement, debit suspense and credit settlement asset. Origin debits asset and credits payer immediately, or follows ACC-11 if the payer account is restricted or closed or the payment has an open bank exposure. Apply SCT-18 before any repeat credit. |
-| SCT-21 | A question is due under **Asking for a missing result** | Ask the service for this item by its original references, compare the answer with the bank's position that the service states and follow the table there. Never send the payment again and move no money because an answer is missing. These questions do not take the place of SCT-07 at B. |
+| SCT-21 | A question is due under **Asking for a missing result** | Ask the service for this item by its original references, compare the answer with the bank's position that the service states and follow the table there. Never send the payment again and move no money because an answer is missing. SCT-07 still applies at B. |
 | SCT-07 | At B after arrivals, dispatched with neither proven bank credit nor definitive failure | Open one overdue case, query service by original item and alert operations immediately. Start liability assessment without waiting for reply. Record notice, disputed execution and trace request separately. Keep silence and nonfinal replies open. Escalate an undecided remedy immediately. An alert cannot decide the posting. At 24 elapsed hours still open send one follow-up alert. |
 | SCT-18 | Remedy due while original unresolved or already compensated | On established duty restore immediately once against bank exposure. Allow access, subject to ACC-11 on a restricted or closed account, and back-value to original debit. If the account cannot accept credit, preserve the liability and escalate immediate alternative restitution. Later rejection clears payable against exposure. Later settlement clears payable against asset and leaves exposure for review. Reverse funds received after compensation reduce exposure instead of paying twice. Quarantine inconsistent results immediately. No automatic collection. Record separately whether the credit was mistaken, what remains due and which collection method, if any, is permitted. Refer unresolved claims for review without restricting access. |
 | SCT-19 | Recovery request or inquiry | Apply the purpose and dates below. Log each request, authority, receipt and answer. Escalate missing answers at expiry. Use separate reverse settlement for a positive recovery and close a negative without money. |
@@ -35,25 +35,28 @@ Research draft · 2026-12-29. Both R1 directions, direct single electronic EUR, 
 
 ## Asking for a missing result
 
-This proposal is for SCT-21. It covers a dispatched item for which the bank has no proof that it settled, was rejected or was cancelled.
+This proposal is for SCT-21. It covers a dispatched original for which the bank has no proof that it settled, was rejected or was cancelled. A Return follows SCT-06. Each question follows the **Outgoing inquiry sequence** in [[Message-Contracts]].
 
-1. *First question.* 30 minutes after the first window at or after the dispatch. If no window is left for the item, 30 minutes after the dispatch.
-2. *Next questions.* 30 minutes after each later window of the item. After its last window, or if none was left, one every hour until B. The service can run a missed window late on the same day, so an answer can still appear in the evening.
-3. *After a restart of the bank.* One question at once for all those that were missed.
-4. *End.* With proof of a result, or at B, when SCT-07 opens its case and asks. The earlier questions and answers are added to that case. An item that is sent only at or after B still gets its first question 30 minutes after the dispatch, and its case under SCT-07 goes on from there.
+1. *Times.* The first question is due 30 minutes after the first window at or after the dispatch. If no window is left for the item, it is due 30 minutes after the dispatch. The next ones are due 30 minutes after each later window of the item. After its last window, or if none was left, one is due every hour until B. The service can run a missed window late on the same day, so an answer can still appear in the evening.
+2. *Case.* When the first question is due, the bank opens one case for the item and stores the question with its ID there before it sends it. The case raises no alarm by itself.
+3. *Question not shown to have arrived.* At the next due time the bank sends the same question again with the same ID. This assumes that the service removes duplicates and answers a repeat with what it knows then. If it does not, the assigned operator acts as the sequence says. An answer proves that the question arrived.
+4. *Question answered, but no result yet.* The bank asks nothing more by itself. At the next due time it gives the assigned operator the task to request one further linked question. If the operator has not done so by the due time after that, the task escalates.
+5. *After a restart of the bank.* One question or one task at once for all due times that were missed.
+6. *End.* Proof of a result ends the questions. At B the same case becomes the overdue case of SCT-07. Its question to the service follows steps 3 and 4, and the operator requests a linked one at once if it is needed.
+7. *Sent at or after B.* The review of the missing dispatch is open already. The first question is still due 30 minutes after the dispatch and belongs to that review.
 
-The service answers with its record of the item and the bank's position. The bank's own books cannot confirm a settlement that it has not booked yet. The question is a record between the bank and the service, not a message under PRF-02. The 30 minutes and the hour are proposed values. Until there is proof, the payer sees that the payment was sent and that its result is not yet known.
+The service answers with its record of the item and the bank's position. The bank's own books cannot confirm a settlement that it has not booked yet. The question is an inquiry record under MSG-05 between the bank and the service, not a message under PRF-02. The 30 minutes and the hour are proposed values. Until there is proof, the payer sees that the payment was sent and that its result is not yet known.
 
 | Answer | What the bank does |
 |---|---|
 | Settled, and the change of the bank's position at the service agrees | SCT-05 |
 | Rejected before settlement | SCT-04 |
 | Cancelled before settlement | The rule for a cancelled item under SCT-19 |
-| Still waiting in the queue | Record it and ask again as above |
-| Received but isolated, so that it has no result yet | Record it and alert operations at once. It is neither waiting in the queue nor rejected. Ask again as above |
-| No such item | Alert operations at once and let SCT-03 decide about the delivery. It is no proof of a failure. Ask again as above |
+| Still waiting in the queue | Record it and go on with step 4 |
+| Received but isolated, so that it has no result yet | Record it and alert operations at once. It is neither waiting in the queue nor rejected. Go on with step 4 |
+| No such item | Alert operations at once and let SCT-03 decide about the delivery. It is no proof of a failure. Go on with step 4 |
 | The answer does not agree with the bank's position at the service or with an earlier proven result | REC-07. Post nothing from either of them alone |
-| None | Record it and ask again as above |
+| None | Record it and go on with step 3 |
 
 The envelope record of an instruction under SCT-03 names 16:00 on D+1 as the last window for [[Clearing-Settlement]]. A Return under SCT-06 is sent as soon as the bank knows that it cannot credit the money, so that it can settle at the next window. It names 16:00 on the third open day after the settlement. The debit of suspense waits until the Return has settled. If the Return is rejected for lack of cover, the money stays in suspense, an overdue case opens, and the bank sends a new Return once it has cover.
 

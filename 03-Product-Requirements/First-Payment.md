@@ -55,7 +55,7 @@ SCT-18 already speaks only of an established duty. Whether G014 must name it at 
 
 ## A lost confirmation
 
-The service has settled, but its message to BE is lost. The money of the payee is not touched by this. What BE knows decides the rest.
+The service has settled, but its message to BE is lost. The money of the payee is not touched by this. What BE knows decides the rest. Only the fourth run differs, because there the service rejected the item.
 
 | Run | What is seen | Open question |
 |---|---|---|
