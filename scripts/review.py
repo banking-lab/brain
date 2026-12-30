@@ -73,7 +73,7 @@ def incomplete(cells):
 
 # Shared by drafts and indexed review. Matches locate leads. They never settle relevance.
 # For claims that a text has no rule on a point.
-LEGAL_TEXT = r"(?:texts?|laws?|codes?|articles?|decrees?|circulars?|dahir|statutes|directives?|guidelines?|sources?|S\d{3})"
+LEGAL_TEXT = r"(?:texts?|laws?|codes?|articles?|decrees?|circulars?|dahir|statutes|directives?|guidelines?|regulations?|sources?|S\d{3})"
 CONTAINS = "say|name|mention|state|cover|set|speak|define|give|fix|contain|answer|address|regulate|order"
 PROMPTS = {
     "Lifecycle review": (
@@ -99,6 +99,8 @@ PROMPTS = {
     "Absence review": (
         (r"\b(?:no (?:(?!by )\w+ ){0,3}(?:text|laws?|rules?|articles?|dut(?:y|ies)|provisions?|rulings?|source|case law|decrees?|circulars?)"
          r"|(?:not|nothing)(?: \w+){0,2} found|could not find"
+         r"|(?:is|are|was|were) not (?:\w+ )?(?:mentioned|named|addressed|defined|stated|said|regulated)"
+         r"|(?:it|they) (?:says? nothing|do(?:es)? not (?:\w+ )?(?:say|name|mention|state|define|address|regulate|speak))"
          rf"|{LEGAL_TEXT}(?: [\w§./()-]+){{0,3}} (?:silent|says? nothing|do(?:es)? not (?:{CONTAINS}))"
          rf"|{LEGAL_TEXT}(?: [\w§./()-]+){{0,3}} (?:{CONTAINS})s?(?: [\w-]+){{0,4}} (?:no|none|nothing)"
          rf"|(?:neither|none)(?: [\w-]+){{0,4}} {LEGAL_TEXT}(?: \w+){{0,2}} (?:{CONTAINS})s?)\b",),
