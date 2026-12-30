@@ -30,6 +30,10 @@ In the dated [[Decision-Log]] entry identify the reviewer, owner decision, ratio
 
 The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Remove an active attestation on withdrawal by marking the historical line withdrawn and record the reason. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
 
+## Move on with a careful result
+
+Where finished research found no clear legal answer, the owner may pick a careful lab result. [[Careful-Results]] holds the method, the table and the conditions. Run `python3 -B scripts/research.py --design RULE` with the actual ID. Exit 0 means that the set is reviewed, approved and complete apart from legal questions that such a result covers. It is good for design only. --ready still names the open question and the mark, and stays blocked. A design must show the mark wherever it uses the rule.
+
 ## Separate assessments
 
 Run `python3 -B scripts/research.py --status RULE` for the dependency set before --ready. Follow [[Readiness-Dimensions]] to distinguish incomplete behavior, a conditional specification, a comparison design and unresolved legal application. Record controlled inputs, protected outcomes and evidence gaps separately. Keep release attestations independent.
