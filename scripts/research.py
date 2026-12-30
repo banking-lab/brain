@@ -12,13 +12,13 @@ if __package__:
     from .blockers import Blockers, COMMANDS
     from .decision_research import DecisionResearch
     from .dimensions import Dimensions
-    from .review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, incomplete, print_prompts
+    from .review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 else:
     import spec_checks, spec_mutations
     from blockers import Blockers, COMMANDS
     from decision_research import DecisionResearch
     from dimensions import Dimensions
-    from review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, incomplete, print_prompts
+    from review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
@@ -224,10 +224,11 @@ class Audit:
                 self.reverse[dep].add(rid)
             if example == "-":
                 self.blocks[rid].add("no indexed public example")
-            elif not (example.startswith("[[") and example.endswith("]]") and
+            elif not (example_notes(example) and all(
                       any(re.search(r"\b" + re.escape(rid) + r"\b", line)
-                          for line in self.notes.get(example[2:-2], "").splitlines()
-                          if not re.match(r"^\|\s*" + re.escape(rid) + r"\s*\|", line))):
+                          for line in self.notes.get(note, "").splitlines()
+                          if not re.match(r"^\|\s*" + re.escape(rid) + r"\s*\|", line))
+                      for note in example_notes(example))):
                 self.errors.append(f"{rid} invalid example reference {example}")
 
     def check_cases(self):
@@ -243,7 +244,7 @@ class Audit:
                     continue
                 for rid in ids:
                     self.shared[rid] |= ids - {rid}
-                    if self.matrix[rid][-1] != f"[[{name}]]":
+                    if name not in example_notes(self.matrix[rid][-1]):
                         self.errors.append(f"{name}:{n} {rid} case outside indexed example")
                     if "comparison" in checks:
                         refs = set(re.findall(r"\bS[0-9]{3,}\b", cells[3]))
@@ -357,7 +358,7 @@ class Audit:
                 "prerequisites": sorted(needed),
                 "unlinked_same_case": sorted(cased - known),
                 "unlinked_same_note": sorted(siblings - cased - known),
-                "examples": sorted({self.matrix[r][-1][2:-2] for r in rules if self.matrix[r][-1] != "-"}),
+                "examples": sorted({note for r in rules for note in example_notes(self.matrix[r][-1])}),
                 "named_or_cited_in": sorted(named),
                 "governance_notes": sorted(self.governance[key]),
                 "open_gaps": {"direct": sorted(near), "only_via_prerequisites": dict(sorted(via.items())),
@@ -381,8 +382,8 @@ class Audit:
             row = self.matrix[key]
             parts.append(("Coverage-Matrix.md", "row " + key, [key, *row]))
             parts.append((self.defs[key] + ".md", "defines " + key, [self.notes[self.defs[key]]]))
-            if row[-1] != "-":
-                parts.append((row[-1][2:-2] + ".md", "examples for " + key, [self.notes[row[-1][2:-2]]]))
+            for note in example_notes(row[-1]):
+                parts.append((note + ".md", "examples for " + key, [self.notes[note]]))
             for src in sorted(self.evidence[key]):
                 parts.append(("Source-Registry.md", "row " + src, [src, *self.sources[src]]))
                 url = URL.search(self.sources[src][0])[1].split("#")[0]
