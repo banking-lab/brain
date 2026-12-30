@@ -18,7 +18,7 @@ class ReleaseTests(TestCase):
         self.listing("| One | ZZ-01 | ZZ-02 |")
 
     def listing(self, *rows):
-        self.write(release.NOTE, "\n".join(["# List", "", release.HEADER, "|---|---|---|", *rows, "", "ZZ-01 in prose"]))
+        self.write(release.NOTE, "\n".join(["# List", "", release.HEADER, "|---|---|---|", *rows, "", "## Next", "", "ZZ-01 in prose"]))
 
     def run_release(self, *args, reasons=()):
         out, err = StringIO(), StringIO()
@@ -84,9 +84,12 @@ class ReleaseTests(TestCase):
 
     def test_a_row_outside_the_table_gives_no_number(self):
         good = "\n".join([release.HEADER, "|---|---|---|", "| One | ZZ-01 | |", "| Two | ZZ-02 | |"])
-        self.assertEqual(len(release.parts(good + "\n\nProse\n\n| Other | table |\n")), 2)
+        self.assertEqual(len(release.parts(good + "\n\nProse\n\n## Next\n\n| Other | ZZ-01 |\n")), 2)
         for text in (good.replace("|---|---|---|\n", ""), good.replace("\n| Two", "\n\n| Two"),
-                     good.replace("\n| Two", "\n  | Two"), release.HEADER):
+                     good.replace("\n| Two", "\n  | Two"), release.HEADER,
+                     good.replace("\n| Two", "\nTwo"), good.replace("\n| Two", "\n\nTwo"),
+                     good.replace("\n| Two", "\n<!-- | Two") + " -->", good.replace("\n| Two", "\n\n<!--\n\n| Two") + "\n-->",
+                     good.replace("\n| Two", "\n\nProse\n\n| Two"), good + "\nProse", "<!--\n" + good + "\n-->"):
             with self.subTest(text), self.assertRaises(ValueError):
                 release.parts(text)
 
@@ -95,3 +98,22 @@ class ReleaseTests(TestCase):
         self.assertEqual(self.run_release()[0], 1)
         (Path(self.root) / release.NOTE).unlink()
         self.assertEqual(self.run_release()[0], 1)
+
+    def test_prose_with_a_named_link_may_follow_the_table(self):
+        text = "\n".join(["<!-- a note -->", release.HEADER, "|---|---|---|", "| One | ZZ-01 | |", "", "See [[A|b]] and [[C|d]].", "", "<!-- harmless -->"])
+        self.assertEqual(len(release.parts(text)), 1)
+
+    def test_it_counts_what_an_approval_covers_beyond_the_list(self):
+        self.listing("| One | ZZ-02 | |")
+        self.assertIn("also covers 1 rules that are not in the list", self.run_release()[1])
+        self.approve("ZZ-01")
+        self.assertIn("also covers 0 rules", self.run_release()[1])
+        self.listing("| One | ZZ-02 | ZZ-01 |")
+        self.write(release.LOG, "# Decisions\n")
+        self.assertIn("also covers 0 rules", self.run_release()[1])
+
+    def test_a_shorter_list_shows_next_to_main(self):
+        self.assertIn("The list holds 1 and 1 rules in 1 parts. On main: unknown here.", self.run_release()[1])
+        longer = "\n".join([release.HEADER, "|---|---|---|", "| One | ZZ-01 ZZ-02 | |", "| Two | | ZZ-03 |"]).encode()
+        with patch.object(release.subprocess, "run", return_value=release.subprocess.CompletedProcess([], 0, longer)):
+            self.assertIn("On main: 2 and 1 rules in 2 parts.", self.run_release()[1])
