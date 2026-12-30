@@ -4,15 +4,15 @@
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined LAU-01 to LAU-06 in [[Bank-Start]], NCK-01 to NCK-05 in [[Name-Check-Link]] and SVC-01 to SVC-08 in [[Service-Setup]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] own the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed LAU-01 4f9961c5c42f0ef302972660264638e9e978b3b0825348ff75bb7581be8447d6
-- Independent review passed NCK-03 e7fca82eb6bcba78ac496a18edb290510817930c14f54bc9c36436ffc5de700e
-- Independent review passed NCK-04 e240e80ecd394b41c4db12c8c324cb3a3d79a1c3bf6d8fac4afb3766ff616849
-- Independent review passed NCK-05 3649f23961538b77c14b2bc09468a7fb8aeda28676b946d5798f6f598ae3257d
-- Independent review passed SVC-01 523d4b6bf7ebdca826dd4a7bf792efd5e16b7ff42f4f5e394b4d21b4ff79da60
+- Independent review passed LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
+- Independent review passed NCK-03 f462668cd9a620d24f3343164d323309c16ad3e3c5a6bcfdc2791a13d5e2ce3c
+- Independent review passed NCK-04 fb9ac116e4cb7e4fb33893c99321fb1c6a7761a3abc2411784318b467372f8ee
+- Independent review passed NCK-05 41572b4cb03f9d8685f56c4322c323d509c13e8391cae2966cfa9d7804bc9355
+- Independent review passed SVC-01 02e7f3e38d1f622c010b72ae8cb14e0105ca281364b0c83e6c407c632a0d3b9c
 - Independent review passed SVC-03 11ecad1b873a113dfd53f2c970675cc442533466dd38898aee0ffab9a18d475d
-- Independent review passed SVC-05 29c78a81624d71cfff5f59c1c231dc6131819c372ef139a4eebd7e55e16ca708
+- Independent review passed SVC-05 4df7b5f0088604c9510c0d1a0403499ab51562253dec3b38eab43dee084cca54
 - Independent review passed SVC-07 9f387667beb4a2f0dec585a9875ec8c93dd860247db1887d4950577d2c5f3017
-- Independent review passed SVC-08 878ff16d344f9e4eb58e607e3af0d0aead31ae739e70cc401a41a54d5e78a0d0
+- Independent review passed SVC-08 90d5c77765f22a2b8aebee418964eb1c7d2a6d9194747f3016038c1ad326458f
 
 Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. They build on INF-01, and NCK-03 and SVC-07 also on HND-01 and HND-02. The owner had not approved these three or the 19 rules when this was recorded. No builder release follows.
 

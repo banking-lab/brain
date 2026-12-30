@@ -26,17 +26,17 @@ Readers who did not write the text read it without editing. One followed the reh
 
 ## Result
 
-All readers found nothing that must be fixed at commit fa20265. Together these revisions cover all 13 rules.
+All readers found nothing that must be fixed at commit fa20265. The text of these 13 rules has not changed since. A later correction in [[Bank-Start]] moved six of the revisions, because these rules build on it. One reader found at commit 6879b95 that it agrees with them and with the four runs. Together these revisions cover all 13 rules.
 
 ```text
-NCK-03 e7fca82eb6bcba78ac496a18edb290510817930c14f54bc9c36436ffc5de700e
-NCK-04 e240e80ecd394b41c4db12c8c324cb3a3d79a1c3bf6d8fac4afb3766ff616849
-NCK-05 3649f23961538b77c14b2bc09468a7fb8aeda28676b946d5798f6f598ae3257d
-SVC-01 523d4b6bf7ebdca826dd4a7bf792efd5e16b7ff42f4f5e394b4d21b4ff79da60
+NCK-03 f462668cd9a620d24f3343164d323309c16ad3e3c5a6bcfdc2791a13d5e2ce3c
+NCK-04 fb9ac116e4cb7e4fb33893c99321fb1c6a7761a3abc2411784318b467372f8ee
+NCK-05 41572b4cb03f9d8685f56c4322c323d509c13e8391cae2966cfa9d7804bc9355
+SVC-01 02e7f3e38d1f622c010b72ae8cb14e0105ca281364b0c83e6c407c632a0d3b9c
 SVC-03 11ecad1b873a113dfd53f2c970675cc442533466dd38898aee0ffab9a18d475d
-SVC-05 29c78a81624d71cfff5f59c1c231dc6131819c372ef139a4eebd7e55e16ca708
+SVC-05 4df7b5f0088604c9510c0d1a0403499ab51562253dec3b38eab43dee084cca54
 SVC-07 9f387667beb4a2f0dec585a9875ec8c93dd860247db1887d4950577d2c5f3017
-SVC-08 878ff16d344f9e4eb58e607e3af0d0aead31ae739e70cc401a41a54d5e78a0d0
+SVC-08 90d5c77765f22a2b8aebee418964eb1c7d2a6d9194747f3016038c1ad326458f
 ```
 
 `python3 -B scripts/research.py --ready NCK-03` prints the current revision of that rule. If a revision differs, this result no longer applies to it.
