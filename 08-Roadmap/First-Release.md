@@ -100,6 +100,23 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 7 | OWN-01 to OWN-04, BKS-06, DAY-01 DAY-02 DAY-04 DAY-06, LIQ-01 LIQ-02 | Review them as they are |
 | 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Review them as they are. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
 
+These drafts would handle the events of [[Handed-Over-Cases]] to their end. The note itself does not name them, so that a later change of a draft does not undo an approval.
+
+| Event | Full draft |
+|---|---|
+| Death, loss of control, insolvency or a doubt about the identity | ACC-15, ACC-29, ACC-30, OPN-11 |
+| End of an account | ACC-31, ACC-32 |
+| Lost or stolen login, or none that works | LGN-01 to LGN-04, FLG-04, FLG-05, FLG-07 |
+| Request or question of another bank or the customer | SCT-15 to SCT-17, SCT-19 |
+| Wrong payee | WAP-02, WAP-04 |
+| Fear that the payer is deceived, freeze on the wrong person | SUS-07, SUS-11 |
+| Complaint, missing or wrong text | CPL-01, INF-10 |
+| Wrong entry on a restricted or closing account | ACC-28 |
+| What the bank owes while no result is proven | SCT-22 |
+| Key in other hands | KEY-05, KEY-06 |
+
+A start from an older copy (SYS-08) and a lack of money at the service (LIQ-03, LIQ-06, LIQ-07) have no line there. They belong to the rules of steps 7 and 8.
+
 A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them.
 
 No legal question stands in the way of steps 4 to 8. A shorter text for this release is a choice for a simpler design. It costs a second text that must agree with the first.
