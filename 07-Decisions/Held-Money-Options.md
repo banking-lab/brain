@@ -15,10 +15,12 @@ Some protected income never reaches these limits. Under a national attachment, F
 | Option | Customer | Creditor or authority | Bank |
 |---|---|---|---|
 | A. Hold until someone decides | May wait without end, also for possible wages or benefits, and nobody has to say when | The money stays available. Payment can come late | No limit forces a decision, so late payments and complaints are likely |
-| B. Decide in stages, never release because of time | Possible protected income is decided within three working days and the rest within ten. After that the question goes to a court, an authority or legal counsel. The money stays held until an answer, which may never come | The money stays available. Payment can still come late if nobody decides | Must decide on time and needs one named last decision maker. Does not pay twice because of a time limit. Can owe the holder damages if it held money wrongly |
+| B. Decide in stages, never release because of time | Possible protected income is decided within three working days and the rest within ten. After that the question goes to a court, an authority or legal counsel. The money stays held until an answer, which may never come | The money stays available. Payment can still come late if nobody decides | Must decide on time and needs one named last decision maker. Does not pay twice because of a time limit. |
 | C. As B, but release documented income after three working days | Gets that income sooner if the bank fails to decide. Little changes in Belgium, where the amount is known only after a computation, and that already frees it | Can lose money that turns out to be attached, and must claim it back | Can pay twice for what it released. More rules on which income and which amount count |
 | D. Release everything at the limit | Quick access to all of it | Can lose money and the right to object that the law gives | Can have to pay again. Releasing frozen money, or releasing before a legal waiting period ends, can break the law |
 | E. Send every doubt outside at once | Waits for the answer, also for small amounts | The money stays available. Payment waits for the answer | Little risk of paying the wrong person. More cost and many referrals |
+
+A, B and E keep money held. If that was wrong, the holder can be harmed for good and may have a claim against the bank, see below.
 
 Refunds are a separate choice. If the law sets a day for a refund, the bank could pay it from its own money under any of these options. It is therefore no advantage of B or C.
 
