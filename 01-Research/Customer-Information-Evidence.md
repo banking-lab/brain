@@ -58,7 +58,7 @@ A payer owes a charge for using a payment instrument only if its full amount was
 
 | Article | What it asks for | In [[Account-Contract]] |
 |---|---|---|
-| 2, points 1 to 6 and 8, in force since 17 March 2019 | Mostly the items of S077 Article 52. Beyond them: powers of attorney and their end (2 g), the account after a death (2 h), secrecy (2 i), use of personal data (4 e), a free mediator (8 b) | Items 1 to 10, with **More at FR** |
+| 2, points 1 to 6 and 8, in force since 17 March 2019 | Mostly the items of S077 Article 52. Beyond them: powers of attorney and their end (2 g), the account after a death (2 h), secrecy (2 i), how a change of a rate is applied, without the words “if agreed” (3 c), use of personal data (4 e), the court in every case (8 a), a free mediator (8 b) | Items 1 to 10, with **More at FR** |
 | 2, point 2 j | Rights for cards with two brands, only if there are such cards | Not held. The lab has no cards |
 | 2, point 5 h | Refund of payments that the payee started | **More at FR**, item 8 |
 | 2, point 7 | How a joint account works, is closed and is ended by one holder. The text has no words such as “if there is one” | **More at FR**, item 2 |
@@ -66,6 +66,8 @@ A payer owes a charge for using a payment instrument only if its full amount was
 | 3 b | Falling below zero without an agreement, and an agreed overdraft if one is granted | **More at FR**, item 5 |
 | 3 c and 4 | The way to the Banque de France, and the free basic services of a named bank | **More at FR**, item 10 |
 | 5 | A new service needs a change of the contract or a new one | A draft in [[Customer-Information]] owns changes |
+| 6 and 8‑4 | A single payment without a contract, and a service that starts payments at another bank | Not part of the contract list |
+| 8 | How a change of a rate is made, also at once if the contract says so | **More at FR**, item 5 |
 | 7, since 13 January 2018 | After a payment: reference, facts on the other party, amount, charges, rate, date of receipt or value date | [[Payment-Notices]] |
 | 8‑1 to 8‑3 | A free brochure on the rights of consumers, on the website and on paper, in an accessible form | No rule yet |
 | 9, since 1 April 2022 | More information if the other provider is outside the European Economic Area | Not compared. A payment to MA is no part of [[First-Release]] |

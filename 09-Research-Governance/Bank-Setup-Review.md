@@ -28,6 +28,8 @@ A reader followed an empty bank to its second administrator, a changed setting a
 
 All readers passed the text. The reader and the reviewer of the full difference each read these revisions at commit b58d886. The reviewer of sources passed them at 151a915. After that no claim about a source changed, except for one line of the evidence note that this reviewer had suggested. KEY-03 covers seven of the rules and INF-01 itself.
 
+**Later on 30 December 2026** the owner supplied the French order in force. INF-01 was completed with it, so the result for INF-01 below no longer applies. It needs a new review and approval. The result for KEY-03 stands.
+
 ```text
 KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
 INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05

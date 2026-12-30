@@ -183,7 +183,7 @@ No law that was read sets these values, except where the row says so. Some follo
 ## Not in this list
 
 - Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
-- Approvals. The eight rules on administrators, signing keys and the contract are waiting, see [[Bank-Setup-Review]].
+- Approvals, see [[Decision-Log]]. INF-01 in [[Account-Contract]] has changed since its approval and needs a new one.
 - The settings of a run in [[Operational-Evidence]]. They are chosen when a run is planned.
 - Legal questions. They stay with the researcher or with counsel, see [[Knowledge-Gaps]].
 - Local choices that the text marks as cautious and that no note offers as a question. A reader who wants another result can ask for it at any time.

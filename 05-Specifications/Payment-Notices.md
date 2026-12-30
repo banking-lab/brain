@@ -47,13 +47,14 @@ The days are named as dates. If one of them is no longer right when the payer wa
 | The order is accepted | Reference, the payee as entered, account number, amount, charges, the time at which it was placed, D, the latest day, and that the amount is held | At once |
 | It is sent | The same reference and payee, the amount debited, charges, value date, and that the result is not known yet | At once |
 | It has settled | That the bank of the payee has the money, and when. Never that the payee was credited | [[Payment-View]] shows it at once. A notice goes out only if an earlier one said that the result is still open after the latest day |
-| The payer asks to withdraw it, and nobody has decided yet | That the bank has the request, and that the order is not sent until the bank has decided | At once |
-| The request to withdraw does not count | That the order goes on, and why | At once after the decision |
-| It ends before the sending, and the bank has not refused it, because a withdrawal counts | That it will not be sent, and that the amount is free again. If a check still keeps the amount, the third text of **What the customer is told** in [[Payment-Checks]] takes the place of both | At once |
-| It was debited, and it is then proven that it never left the bank and can no longer leave | That the payment was not sent and did not take place, and the amount credited with its value date | At once after the credit |
-| The service rejected or cancelled it | That the payment did not take place, the reason under **Reasons from outside**, and the amount credited with its value date | At once after the credit, on the day on which the bank learns it |
-| The money comes back and is credited | The reference of the payment, amount, value date and the reason under **Reasons from outside** | At once after the credit |
-| The service rejected or cancelled it, and the bank had already given the money back | That the payment did not take place, and that the earlier credit settles this. Nothing more is credited | On the day on which the bank learns it |
+| The payer asks to withdraw an order under SCT-02 that is not sent, and nobody has decided yet | That the bank has the request, and that the order is not sent until the bank has decided | At once |
+| That request does not count | That the order goes on, and why | At once after the decision |
+| Any other request to withdraw, for example after the sending | That it does not stop the order, and that the bank reviews it | At once |
+| It ends before the sending, and the bank has not refused it, because a withdrawal counts | That it will not be sent, and that the amount is free again. If [[Payment-Checks]] still keeps the amount, for example during an opposition, the third text of **What the customer is told** in [[Payment-Checks]] takes the place of both | At once |
+| Not given back yet: it was debited, and it is then proven that it never left the bank and can no longer leave | That the payment was not sent and did not take place, and the amount credited with its value date | At once after the credit |
+| Not given back yet: the service rejected or cancelled it | That the payment did not take place, the reason under **Reasons from outside**, and the amount credited with its value date | At once after the credit, on the day on which the bank learns it |
+| Not given back yet: the money comes back and is credited | The reference of the payment, amount, value date and the reason under **Reasons from outside** | At once after the credit |
+| The service rejected or cancelled it, or it is proven that it never left, and the bank had already given the money back | That the payment did not take place, and that the earlier credit settles this. Nothing more is credited | On the day on which the bank learns it |
 | It has settled, and the bank had already given the money back | That the bank of the payee has the money, and since when, that the earlier credit stays, and that the bank takes nothing back by itself | On the day on which the bank learns it |
 | The money comes back, and the bank had already given it back | The same reference, that the money came back, and that it settles what the customer already got | On the day on which the bank learns it |
 | B has come without a proven result | That the payment was sent, that its result is not known, that the bank is asking, and that the payer can ask for a free trace | At once when SCT-07 opens its case |
@@ -63,7 +64,7 @@ If a credit goes to an account whose money cannot be used, the notice adds the w
 
 - **Who was paid.** The reference alone is not enough. Each notice names the payee as the payer entered the name, with the account number. If the name check found a difference, the notice says so. A name that VOP-02 returned is shown only as far as that rule allows.
 - **Honest words.** A notice says what the record proves. “Sent” does not mean “arrived”.
-- **Two reasons at once.** If two rows apply to the same event, one notice names both facts.
+- **Two reasons at once.** If two rows apply to the same event, one notice names both facts. If the bank learns on one day that a payment settled and came back, the row on the money that came back stands alone.
 
 ### Reasons from outside
 
@@ -80,7 +81,7 @@ The bank never passes on another code or free text that it received. It could re
 
 This covers an order that reached the bank, also one that did not come through the screen. If an entry stops in a preview, the screen says why, and no notice follows.
 
-1. *Content.* The reference if there is one, the order as entered, that it was not executed, the reason with the text below, how to correct it if the payer can, and that no money left the account. If a hold existed, the notice says whether the amount is free again.
+1. *Content.* The reference if there is one, the order as entered, that it was not executed, the reason with the text below, any other reason that the bank already knows and may tell, how to correct it if the payer can, and that no money left the account. If a hold existed, the notice says whether the amount is free again.
 2. *Time.* At once after the decision, at the latest by the end of D+1. On a screen that is still open the payer sees the same words at once.
 3. *Effect.* A corrected order is a new order with a new check of the name and a new authorisation.
 4. *Charge.* None.
@@ -100,7 +101,7 @@ This covers an order that reached the bank, also one that did not come through t
 | BANK_LIMIT | The amount is above the limit for one order, with the limit |
 | INSUFFICIENT_FUNDS | The available amount is not enough. If money is missing because a check stops a part of it, the first text of **What the customer is told** in [[Payment-Checks]] takes its place |
 | REVIEW before acceptance | The bank cannot carry out this order now, and what the payer can do. If the bank has to settle something, it says when that is done. If a check, a block or a restriction is behind it, only the first text of **What the customer is told** in [[Payment-Checks]] is used |
-| An accepted order that could not be sent by its last window, or that the bank ends earlier | The bank did not carry out the order, why, if it knows the reason and may tell it, and that it is checking what it owes the payer. If a check, a block or a restriction is behind it, only the first text of **What the customer is told** in [[Payment-Checks]] is used |
+| An accepted order that could not be sent by its last window, or that the bank ends earlier | The bank did not carry out the order, and why, if it knows the reason and may tell it. If the bank reviews what it owes the payer, as [[Ordinary-Transfers]] asks after a missed last window, it says so. If a check, a block or a restriction is behind it, only the first text of **What the customer is told** in [[Payment-Checks]] is used |
 
 If the key history cannot be read, or it is still being decided whether the order was accepted, the bank refuses nothing yet. It says that the order may still pay, as [[Message-Contracts]] asks, and gives the final answer when it is known.
 
