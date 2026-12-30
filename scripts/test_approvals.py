@@ -139,14 +139,14 @@ class ApprovalTests(TestCase):
         self.assertEqual(out.getvalue(), "WARNING: Caf\\xe9 ::error::50% off\n"
                          "::warning title=Approval or review::Caf\\xe9 ::error::50%25 off\n")
 
-    def test_delivery_prints_it_and_goes_on(self):
+    def test_delivery_names_it_and_stops(self):
         path = self.root / NOTE
         path.write_text(path.read_text().replace("Other", "Changed"), encoding="utf-8")
         self.git("add", "-A")
         path.write_text(path.read_text().replace("Changed", "Unstaged"), encoding="utf-8")
         for actions in ("true", ""):
             with patch.dict(os.environ, GITHUB_ACTIONS=actions), redirect_stdout(StringIO()) as out, \
-                    self.assertRaisesRegex(ValueError, "Add a shift-left record"):
+                    self.assertRaisesRegex(ValueError, "undoes owner approvals .*ZZ-02"):
                 shift_left.check_diff("main", True, self.root)
             self.assertIn("WARNING: The owner approval of ZZ-02 does not cover", out.getvalue())
             self.assertEqual("::warning title=" in out.getvalue(), actions == "true")
@@ -155,9 +155,174 @@ class ApprovalTests(TestCase):
                       "Resume: d", "Undo an approval Disposition: Existing checks suffice. Evidence: [[Example]] "
                       "Resume: None"))
         self.git("add", shift_left.FINDINGS)
-        with redirect_stdout(StringIO()) as out:
+        # A finding does not replace the owner's answer.
+        with redirect_stdout(StringIO()) as out, self.assertRaisesRegex(ValueError, "undoes owner approvals .*ZZ-02"):
             shift_left.check_diff("main", True, self.root)
         self.assertIn("WARNING", out.getvalue())
+        self.log(self.withdrawn())
+        self.git("add", approvals.LOG)
+        with redirect_stdout(StringIO()):
+            shift_left.check_diff("main", True, self.root)
+
+    def log(self, *lines):
+        (self.root / approvals.LOG).write_text("# Decisions\n\n" + "".join(f"{x}\n" for x in lines), encoding="utf-8")
+
+    def withdrawn(self, revision="", start="- Withdrawn 2026-01-01, a new limit was needed."):
+        return f"{start} Owner approved ZZ-02 {revision or self.old}"
+
+    def kept(self, base="main", staged=False):
+        self.assertIsNone(approvals.keep(self.root, base, staged))
+
+    def undone(self, *names, base="main", staged=False):
+        with self.assertRaises(ValueError) as caught:
+            approvals.keep(self.root, base, staged)
+        for name in ("undoes owner approvals that count on main", "End an approval", "Undone: ZZ-02 (", *names):
+            self.assertIn(name, str(caught.exception))
+
+    def test_a_remark_about_a_reader_undoes_no_approval_in_silence(self):
+        registry = "09-Research-Governance/Source-Registry.md"
+        self.edit(registry, "Section 1", "Section 1. Read for [[Other]].")
+        self.undone("Source-Registry.md: row S001")
+        self.edit(registry, " Read for [[Other]].", "")
+        self.edit(registry, "Section 1.", "Section 1")
+        self.kept()
+        self.commit(("01-Research/Other.md", "S001 was read for this note."))
+        self.kept()
+
+    def test_an_approval_ends_only_in_the_open(self):
+        self.edit(NOTE, "Other", "Changed")
+        now, approved = approvals.load(self.root, "HEAD").attested("ZZ-02"), "- Owner approved ZZ-02 "
+        self.assertNotEqual(now, self.old)
+        for lines, passes in (
+                ([self.withdrawn()], True),
+                ([approved + now], True),
+                ([approved + self.old, approved + now], True),
+                ([], False),
+                ([approved + self.old], False),
+                ([approved + "a" * 64], False),
+                ([self.withdrawn("a" * 64)], False),
+                ([self.withdrawn().replace("ZZ-02", "ZZ-01")], False),
+                ([self.withdrawn().replace("Owner approved", "Independent review passed")], False),
+                ([self.withdrawn(start="- Withdrawn")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01.")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01,")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, .")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-13-01, a new limit was needed.")], False),
+                ([f"- Independent review passed ZZ-02 {now}"], False),
+                ([self.withdrawn(start="Withdrawn 2026-01-01, a new limit was needed.")], False)):
+            for end in ("\n", "\r\n"):
+                with self.subTest(lines=lines, end=end):
+                    self.log(*lines)
+                    path = self.root / approvals.LOG
+                    path.write_bytes(path.read_text(encoding="utf-8").replace("\n", end).encode())
+                    self.git("add", "-A")
+                    self.kept(staged=True) if passes else self.undone(staged=True)
+
+    def test_a_dropped_line_and_a_removed_rule_are_refused(self):
+        self.commit((approvals.LOG, "# Decisions\n"))
+        # The text is the approved one, so only the line is missing.
+        self.undone("the approval line of the present revision is missing or damaged")
+        with redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "undoes owner approvals"):
+            shift_left.check_diff("main", False, self.root)
+        self.git("reset", "-q", "--hard", "main")
+        for name in (MATRIX, NOTE, "05-Specifications/Cases.md"):
+            self.edit(name, "| ZZ-02 |", "| ZZ-03 |")
+        self.undone("removed or undefined")
+
+    def test_a_lost_review_line_undoes_the_approval_too(self):
+        review = "- Independent review passed ZZ-02 "
+        self.git("checkout", "-q", "main")
+        self.log(review + self.old, "- Owner approved ZZ-02 " + self.old)
+        self.git("commit", "-qam", "review")
+        self.git("checkout", "-q", "-B", "task")
+        for line in ("", review + "a" * 64, f"- Withdrawn 2026-01-01, a mistake. {review[2:]}{self.old}"):
+            self.log(line, "- Owner approved ZZ-02 " + self.old)
+            self.git("add", "-A")
+            self.undone("the review line of the present revision is missing", staged=True)
+        self.edit(NOTE, "Other", "Changed")
+        now = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        for lines, passes in (([f"- Owner approved ZZ-02 {now}"], False), ([review + now], False),
+                              ([review + now, f"- Owner approved ZZ-02 {now}"], True), ([self.withdrawn()], True)):
+            self.log(*lines)
+            self.git("add", "-A")
+            self.kept(staged=True) if passes else self.undone(staged=True)
+        # With only an outdated review on main, there is no line that a change could lose.
+        self.git("reset", "-q", "--hard", "main")
+        self.git("checkout", "-q", "main")
+        self.log(review + "a" * 64, "- Owner approved ZZ-02 " + self.old)
+        self.git("commit", "-qam", "outdated review")
+        self.git("checkout", "-q", "-B", "task")
+        self.commit(("README.md", "x"))
+        self.kept()
+
+    def test_an_older_withdrawal_excuses_nothing(self):
+        self.git("checkout", "-q", "main")
+        self.log(self.withdrawn(), "- Owner approved ZZ-02 " + self.old)
+        self.git("commit", "-qam", "approved again")
+        self.git("checkout", "-q", "-B", "task")
+        self.edit(NOTE, "Other", "Changed")
+        self.undone("Example.md: defines ZZ-01")
+        old, live = self.withdrawn(), "- Owner approved ZZ-02 " + self.old
+        for lines, passes in (([old.replace("limit", " limit"), live], False), ([old.replace("new", "low"), live], False),
+                              ([old, old], True), ([old, self.withdrawn(start="- Withdrawn 2026-02-01, a second limit was needed.")], True)):
+            self.log(*lines)
+            self.git("add", "-A")
+            self.kept(staged=True) if passes else self.undone(staged=True)
+
+    def test_a_base_that_cannot_be_read_stops_the_change(self):
+        self.git("checkout", "-q", "main")
+        self.commit(("scripts/research.py", "raise SystemExit('broken')"))
+        self.git("checkout", "-q", "-B", "task")
+        self.kept()
+        self.edit(NOTE, "Other", "Changed")
+        with self.assertRaisesRegex(ValueError, "the scripts of the base fail on its own files: broken"):
+            approvals.keep(self.root, "main", False)
+        self.commit(("scripts/research.py", "print('{}')"))
+        self.git("checkout", "-q", "main")
+        self.commit(("scripts/research.py", "import os; os._exit(3)"))
+        self.git("checkout", "-q", "task")
+        with self.assertRaisesRegex(ValueError, "no message"):
+            approvals.keep(self.root, "main", False)
+
+    def test_every_undone_rule_is_named_once_with_its_cause(self):
+        self.git("checkout", "-q", "main")
+        first = approvals.load(self.root, "HEAD").attested("ZZ-01")
+        self.log(f"- Owner approved ZZ-01 {'0' * 64}", f"- Owner approved ZZ-01 {first}", f"- Owner approved ZZ-01 {'f' * 64}",
+                 f"- Owner approved ZZ-77 {'0' * 64}", f"- Owner approved ZZ-02 {self.old}")
+        self.git("commit", "-qam", "both")
+        self.git("checkout", "-q", "-B", "task")
+        self.edit("09-Research-Governance/Source-Registry.md", "Section 1", "Section 2")
+        with self.assertRaises(ValueError) as caught:
+            approvals.keep(self.root, "main", False)
+        self.assertIn("Undone: ZZ-01, ZZ-02 (Source-Registry.md: row S001).", str(caught.exception))
+
+    def test_only_what_counts_on_main_is_kept(self):
+        self.edit(NOTE, "Other", "Changed")
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.edit(NOTE, "Changed", "Again")
+        self.kept()
+        self.approve(approvals.load(self.root, "HEAD").attested("ZZ-02"))
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.edit(NOTE, "Again", "Other")
+        self.undone()
+
+    def test_a_change_to_the_count_itself_is_refused(self):
+        """The base's own scripts say what counts there. The scripts of this change would call every old approval stale."""
+        scripts = Path(approvals.__file__).parent
+        self.git("checkout", "-q", "main")
+        self.commit(*((f"scripts/{p.name}", p.read_text(encoding="utf-8")) for p in scripts.glob("*.py")))
+        self.git("checkout", "-q", "-B", "task")
+        self.commit(("README.md", "x"))
+        self.kept()
+        real = approvals.research.Audit.attested
+        with patch.object(approvals.research.Audit, "attested", lambda audit, rule: real(audit, rule)[::-1]):
+            self.undone("the way a revision is computed")
+
+    def test_an_unreadable_change_is_refused(self):
+        self.git("rm", "-q", MATRIX)
+        self.git("commit", "-qm", "broken")
+        with self.assertRaisesRegex(ValueError, "cannot be checked, because this change has an error"):
+            approvals.keep(self.root, "main", False)
 
     def test_committed_content_ignores_the_index(self):
         path = self.root / NOTE
@@ -498,8 +663,8 @@ class VerifiedRuleTests(TestCase):
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
                 *((r, "Business-Specifications", common) for r in (
-                    "Account-Change-Basics", "Bank-Configuration", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
-                    "Ordinary-Transfers", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
+                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
+                    "Ordinary-Transfers", "Account-Contract", "Bank-Administrators", "Signing-Keys", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
                 ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),
                 ("Account-Change-Basics", "Joint-Account-Events", ("Objection",)), ("Customer-Accounts", "Account-Holder-Events", ("A sent order that settles",)),

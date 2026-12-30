@@ -12,6 +12,7 @@ A first release does not handle every event that can happen. These rules say wha
 - an attachment, a freeze or another legal restriction, and money that comes back or arrives, under ACC-25 to ACC-27 with **Limit** in [[Account-Change-Basics]]
 - a restriction, a bank block or a lost right that the bank records before the sending. ENT-10 and SCT-03 then hold nothing or send nothing, and this case goes to a person under them
 - money that cannot be matched, under EXC-01
+- a difference in the books of the bank and too little money at the service, under BOK-07 and BOK-10 in [[Bank-Day]]. Payments go on, and no money of a customer is set apart
 - a missing result, under SCT-07, SCT-14, SCT-18 and SCT-21
 - a refusal, under SCT-13. An order that meets all agreed conditions may be refused only if the law forbids it, so an event stops new orders only where the table below says so.
 
@@ -41,9 +42,7 @@ Two or more events stop separately. What is stopped goes on only when none of th
 | A frozen holder says that the freeze hit the wrong person | SUS-11 | None, as long as the freeze is recorded | Waits | Stays frozen until the authority or an approved rule ends the freeze |
 | Somebody complains, or a text was missing or wrong | CPL-01, INF-10 | Go on | Goes on | Stays usable |
 | A wrong entry is found on an account that is restricted, closed or closing | ACC-28 | As the restriction or the closing allows | As the restriction or the closing allows | The amount in question is set apart. Nothing is corrected against the holder |
-| A difference in the books of the bank stays open at the close of the day | BKS-06 | Go on | Goes on | Stays usable. No money of a customer is set apart for it |
 | What the bank owes while no result is proven, or whether a withdrawal counts | SCT-22 | Go on | Waits only if the withdrawal is in question | Stays as SCT-07 and SCT-18 leave it |
-| The bank has too little money at the service | LIQ-03, LIQ-06, LIQ-07 | Go on. The bank does not refuse them for this | Is sent. The service keeps it in its queue under CLR-02 | Stays usable. The decision maker asks at once for more money at the service |
 | A key of the bank or the service may be in other hands | KEY-05, KEY-06 | Are taken and held. The payer sees that they are not sent yet | Waits. The bank tells every other side of the link at once by a contact that both recorded before, and not with the key. It signs nothing with this key from the report on, and it acts on no message signed with it that it receives after the report. It keeps such a message apart and does not reject it | Stays usable inside the bank |
 | The bank starts from a copy that may be older than its last record | SYS-08 | None. The bank stays closed to customers | Waits. To a question about an order that the copy does not know, the bank answers that it does not know it since the time of the copy | Nothing is posted until the lost time is explained. Then each proven effect is booked once with its first value date |
 
@@ -94,7 +93,6 @@ The dates in the second table come from the articles named there and from S160, 
 
 - After a report of a death without proof nobody can order from the account. A false report therefore stops a customer until the bank has checked it. This has a legal risk, because S077 Article 79(2) allows a refusal of a valid order only if the law forbids the payment.
 - After a report of a lost login only that login is blocked, and not the account.
-- A bank that lacks money at the service still takes orders. The order can then fail at the last window.
 - An item that already waits at the service still settles after a key was reported as stolen.
 - A deputy is called one business day before a date.
 - A case about money that no approved rule releases can stay open until the full rule is approved.

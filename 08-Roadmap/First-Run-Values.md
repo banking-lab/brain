@@ -13,7 +13,7 @@ No value here is approved, and none is a rule. The owner approves them with the 
 | Opening of the service and both banks | Monday at 08:00, after the rehearsal in a run of its own | SVC-01, SYS-03 |
 | Orders | Tuesday 2 March. The end of the next business day is that of Wednesday 3 March | SCT-01, SCT-07 |
 | End of the run | Wednesday at 18:00. No new order after it | OPS-05 |
-| End of the follow-up | Friday at 18:00. By then the last window of a Return, the alert after 24 hours and the closes of all days up to Wednesday are past. The close of Thursday can still be open and is then listed | SVC-05, SCT-06, REC-08, DAY-02 |
+| End of the follow-up | Friday at 18:00. By then the last window of a Return, the alert after 24 hours and the closes of all days up to Wednesday are past. The close of Thursday can still be open and is then listed | SVC-05, SCT-06, REC-08, BOK-06 |
 | Clock | One simulated clock for all parties. It may run fast between two events and passes through every window and due time | SVC-08, OPS-06 |
 
 ## People
@@ -22,7 +22,7 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 
 | Party | People |
 |---|---|
-| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments and are also the close operator and the reviewer of a cut. Whoever worked on the item in run 2 does not review it. An agent that does the operator task uses the login of one operator |
+| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments, start the day and are also the close operator and the reviewer of a cut. Each of them can do either task. Whoever worked on the item in run 2 does not review it. An agent that does the operator task uses the login of one operator |
 | Service | Three people, see [[Service-Setup]] |
 | Customers | *Anna Peeters* at BE and *Marc Petit* at FR. Both are adults, live in the country of their bank, have one open sole account in EUR and one login that was handed over in person. The run declares their identity as checked |
 
@@ -30,10 +30,10 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 
 | Setting | Value | Asked for by |
 |---|---|---|
-| Position at the service | €1,000 for BE and €1,000 for FR, no later funding | CLR-04, OWN-03 |
-| Customers | €200 for Anna and €20 for Marc, each booked against simulated funding | OWN-03 |
-| Opening balances | Approved by the last decision maker of each bank, who has booked and confirmed none of them | BKS-06 |
-| Smallest value for the busiest day | €100 at each bank. The low mark is then €100 and the target €200, so no bank asks for money | LIQ-02 |
+| Position at the service | €1,000 for BE with the ID F-BE and €1,000 for FR with the ID F-FR. The service adds both and sends the notices on Monday 1 March at 08:00, when it opens. An alert about too little money before the notice is booked is expected and ends with the booking. No later funding | CLR-04, BOK-03, BOK-10 |
+| Customers | €200 for Anna with the ID M-Anna and €20 for Marc with the ID M-Marc, each booked once against simulated funding on Monday 1 March at 09:00. Nothing is booked before Monday, so the first cut is that of Monday | BOK-03 |
+| Who confirms the first money of a customer | The last decision maker and the deputy of the bank, one after the other. The reviewer of the first cut compares it with this sheet | BOK-03 |
+| Low mark | €100 at each bank, proposed by the last decision maker and confirmed by the deputy before the opening. No run takes the free money below it | BOK-10 |
 | Limits | Both banks have recorded, in version 1 of their settings, that they have no limit for one ordinary order. Neither customer has set one. Fees are zero | ENT-08, ENT-10, INF-03 |
 
 ## Settings of the banks
