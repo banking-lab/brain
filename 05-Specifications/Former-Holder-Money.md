@@ -21,7 +21,7 @@ Periods are counted as in **Counting** in [[Dormant-Accounts]].
 
 ## Before the closing
 
-1. *Ask.* With the request to close, or in the notice that the bank ends the account, ask for an account in the holder's own name and for an address that stays valid. Say that money can still arrive or come back later.
+1. *Ask.* With the request to close, or in the notice that the bank ends the account, ask for the account that later money should go to and for an address that stays valid. *Balance* in [[Ending-Accounts]] decides about the money that is there at the closing. Say that money can still arrive or come back later.
 2. *Record.* Keep the answer with its date and who gave it. On a joint account all holders answer together, also if each could order alone. The closing ends that agreement, so it no longer lets one holder take the whole. This is a local choice.
 3. *Use.* An instruction from the closing covers later amounts too, if it says so. It is checked again under **Paying** before each payment. After twelve months without a sign the bank asks once more before it uses it. Without an answer within one month the instruction no longer counts, and FHM-03 applies. Both periods are proposals.
 
@@ -52,7 +52,7 @@ Periods are counted as in **Counting** in [[Dormant-Accounts]].
 
 1. *Who.* The bank identifies the former holder again with a valid document and compares it with the record. An old login or password is not enough. For an instruction that the identified holder gave at the closing, that identification is enough. After a doubt under OPN-11 the identity is verified as that rule says. At MA OPN-12 comes first for an account that closed before the visit to the branch. A mandate from the time of the account ended with it. Somebody else needs a power that is verified under MND-01 for this payment, or must be a representative, office holder or heir under the other notes.
 2. *Several former holders.* All of them say together who gets what. A single answer is recorded and the others are told. If they do not agree, or one cannot be found, the money stays until they do, a court decides or it goes to the fund for all of them. At MA the model agreement gives equal parts when a joint account closes, so REVIEW may pay a former holder that part unless the holders had told the bank otherwise or somebody disputes it.
-3. *Where.* An account in the name of the person who is owed. The payee check of the product must give a match. If it does not, ask the person before anything is sent. Another account, or another way to pay, goes to REVIEW.
+3. *Where.* The account that the identified person names, their own or somebody else's, as [[Ending-Accounts]] allows at the closing. The payee check and the limits of the product apply. Without a match the bank asks the person and sends nothing before they have decided. Another way to pay goes to REVIEW.
 4. *Fresh check.* In one durable step with the payment check restrictions, opposition, suspicion and the lists of names. If something is found, nothing is sent and the money is no longer free.
 5. *Send.* Two operators approve. Send the whole free amount once, without a fee, by the end of the next business day after the last thing that was needed. The period is a proposal. Reserve the entry while the payment is out. Debit it once on proven settlement.
 6. *It fails.* A proven failure or a return makes the entry payable again once and brings the person back to step 3 of this list. If the result is unknown, follow [[Payment-Recovery]] and send nothing else.
