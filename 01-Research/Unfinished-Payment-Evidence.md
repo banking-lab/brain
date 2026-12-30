@@ -24,6 +24,7 @@ Checked 30 December 2026. Question: when must an international payment between B
 
 - Whether a court would let a bank debit a customer again without agreement after it gave the money back and the payment then arrived. No text on this was found. [[European-Credit-Transfers]] records that the instant scheme leaves it out.
 - Whether a Moroccan text outside the central bank's collection sets a time for a transfer abroad. The terms of Moroccan banks that were found speak of fees and not of times.
+- Whether a payer at MA can still withdraw an order given with a login. Article 521 of S250 allows it until the debit. Article 330 can make such an order final. [[Lost-Login-Evidence]] lists the question.
 - Whether four days on business days common to three countries is fair to a customer in a week with many holidays.
 
 **Contrary reading.** A bank could say that a payment that was sent is out of its hands, so that the payer must wait. The terms read here support that by naming no end. The draft takes the other side as a local choice, because the customer can neither ask the correspondent nor limit the doubt.
