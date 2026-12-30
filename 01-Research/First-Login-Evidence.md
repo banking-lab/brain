@@ -2,7 +2,7 @@
 
 Checked 30 December 2026 for [[First-Logins]]. The question was how a person gets a login for the first time at a bank in Belgium, France or Morocco, and what follows if a part of it reaches somebody else. These are readings of public texts, not legal advice.
 
-S077, S078, S199, S225, S335, S371, S442 and S532 were in the registry already. S622 to S624 are new.
+S077, S078, S199, S225, S335, S371, S442 and S532 were in the registry already. S628 to S630 are new.
 
 ## What the law fixes at BE and FR
 
@@ -17,9 +17,9 @@ S077, S078, S199, S225, S335, S371, S442 and S532 were in the registry already. 
 
 Three answers of the European Banking Authority explain Article 24. They are not law, and the authority does not review them after a change of law.
 
-- S624. The link can be made remotely with strong authentication. A telephone call, as seen in the market, does not provide it.
-- S622. A secret that a whole company knows is no valid element to link one person.
-- S623. Only one user at a time can be linked to one login. Several users may use the same device if each has a profile of their own.
+- S630. The link can be made remotely with strong authentication. A telephone call, as seen in the market, does not provide it.
+- S628. A secret that a whole company knows is no valid element to link one person.
+- S629. Only one user at a time can be linked to one login. Several users may use the same device if each has a profile of their own.
 
 ## Morocco
 
