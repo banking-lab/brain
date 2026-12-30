@@ -212,8 +212,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-01 | [[Payment-Exception-Basics]] | policy | S470 S179 S326 | MSG-07 MSG-09 | [[Exception-Basics-Cases]] |
 | EXC-02 | [[Payment-Exceptions]] | policy | S160 S179 S378 S471 S472 S470 | EXC-01 MAD-06 MAD-09 MAD-15 SCT-12 | [[Exception-Cases]] |
 | EXC-03 | [[Payment-Exceptions]] | policy | S160 S179 S378 | EXC-02 MSG-07 MAD-09 | [[Exception-Cases]] |
-| EXC-04 | [[Payment-Exception-Basics]] | external | S092 S160 | OPS-09 | [[Exception-Basics-Cases]] |
-| EXC-05 | [[Payment-Exception-Basics]] | external | S092 S160 | EXC-04 | [[Exception-Basics-Cases]] |
+| EXC-04 | [[Payment-Exception-Basics]] | external | S092 S160 S177 | OPS-09 | [[Exception-Basics-Cases]] |
+| EXC-05 | [[Payment-Exception-Basics]] | external | S092 S160 S177 | EXC-04 | [[Exception-Basics-Cases]] |
 | EXC-06 | [[Payment-Exceptions]] | policy | S092 S160 | EXC-04 EXC-05 INS-08 INS-10 MSG-06 MSG-07 PRF-01 SCT-19 ACC-11 ACC-18 | [[Exception-Cases]] |
 | EXC-07 | [[Payment-Exception-Basics]] | external | S077 S190 S191 S335 S371 | OPS-09 | [[Exception-Basics-Cases]] |
 | EXC-08 | [[Payment-Exception-Basics]] | external | S077 S190 S191 S335 S371 S508 | OPS-09 | [[Exception-Basics-Cases]] |
