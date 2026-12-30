@@ -432,7 +432,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TAX-06 | [[Business-Tax-Residence]] | mixed | S711 S712 | TAX-02 TAX-05 BUS-09 PER-02 | [[Business-Tax-Cases]] |
 | TAX-07 | [[Business-Tax-Residence]] | mixed | S625 S335 | DAT-06 TRD-02 TRD-03 TRD-04 | [[Business-Tax-Cases]] |
 | MOV-01 | [[Moving-Abroad]] | mixed | S701 S702 S335 S371 S521 | END-01 DAT-05 | [[Moving-Cases]] |
-| MOV-02 | [[Moving-Abroad]] | mixed | S701 S335 S371 S521 | MOV-01 INF-09 VEW-01 VEW-05 | [[Moving-Cases]] |
+| MOV-02 | [[Moving-Abroad]] | mixed | S701 S335 S371 S521 | MOV-01 INF-07 INF-09 VEW-01 VEW-05 PDA-02 | [[Moving-Cases]] |
 | MOV-03 | [[Moving-Abroad]] | mixed | S701 S335 S371 S521 | MOV-01 END-01 ACC-20 | [[Moving-Cases]] |
 | MOV-04 | [[Moving-Abroad]] | mixed | S701 S335 S371 S521 | MOV-03 END-01 ACC-26 FHM-01 VOP-01 VOP-03 | [[Moving-Cases]] |
 | MOV-05 | [[Moving-Abroad]] | mixed | S701 S521 | MOV-03 END-01 ACC-13 | [[Moving-Cases]] |
