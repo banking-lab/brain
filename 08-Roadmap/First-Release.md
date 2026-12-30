@@ -102,7 +102,7 @@ The same reader found these points. The share above does not count them.
 | A rehearsal before the opening | KEY-07 asks for payments before customers can use the link, and only an open bank takes payments. A sentence must allow the rehearsal in a separate run |
 | Why the payment of the third run is rejected | Several causes are possible. Too little cover brings rules on the bank's own money with it |
 | What FR does if it never hears of a payment that settled | The comparison at the close finds it at the end of the next business day at the latest (DAY-02), once the service states its position for the cut. SCT-21, which asks earlier, speaks only of the payer's bank |
-| Where the freeze list and the result of the crime check come from | The run must declare both |
+| Where the freeze list and the result of the crime check come from | The run must declare both. [[Freeze-Lists]] drafts how a list reaches a bank, but this release does not need it |
 | Strong authentication and the reading rights of the judge | Both stand only in the text around a rule, so no list or matrix shows them |
 | A customer who cannot perceive a warning | Every order has a name check that must reach the payer. The two customers have declared no such need. The design of the screens must still pass each warning to a screen reader before the payer can go on. A rule for the rest is being drafted elsewhere |
 | Values that a run must declare | For example how long an unused proof of the first administrator lasts, the length of a session and the time for which evidence is kept |
