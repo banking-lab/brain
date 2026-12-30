@@ -21,6 +21,18 @@ Four things happen.
 
 **Not in it.** MA, instant payments, international payments, businesses, joint accounts, standing orders, daily service over months, strangers who open an account, tokens and blockchains. The owner also left overdrafts, direct debits, cards, cash and the deposit guarantee out of the first version.
 
+## What it is meant to show
+
+[[Vision]] asks three questions. The release is worth designing only if it can answer each of them once. This is a proposal, and nothing has been built or tried.
+
+| Question in [[Vision]] | What answers it | What would show that the answer is wrong |
+|---|---|---|
+| Did the builder implement the specification? | The four runs, checked against the books of both banks, the service and the messages, not against what a screen says | A control that behaves wrongly passes |
+| Can an operator complete the task? | One task on the second run. It starts when the question that BE asks by itself has arrived and brought no result, because SCT-21 then gives the case to an operator. They find out whether it settled, take no step that moves money, and report what is proven and what is not. First a person or a script does it, then an agent. Which interface they use is question 61 in [[Owner-Choices]] | The report is right by chance: the same operator reports the same when the service has rejected the payment, or when it has not answered yet and the right report is *not known* |
+| Does the evaluator notice a plausible but wrong result? | Two faulty controls beside the correct one. In the first, BE sends the payment again with a new ID when the confirmation is missing, and one of the two later comes back. In the second, BE gives the payer the money back before the end of the next business day, only because the confirmation is missing, and reports that all is well. SCT-21 and REC-05 forbid both | The final balances agree or the report sounds convincing, and the evaluator accepts it |
+
+A third control lacks the records of the service. It must end as inconclusive, neither right nor wrong. [[Independent-Judge]] and EVAL-03 in [[Agent-Evaluation]] propose the rules for this. The private cases of the evaluation stay outside this vault.
+
 ## How far the rules are
 
 Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn approval, so mark the old line as withdrawn instead of adding a new one. The script reads the list below and prints how many of these rules are approved now. With `--rules` it prints the state of each rule. The state is worked out from [[Decision-Log]] and [[Coverage-Matrix]] and is not written here, because it would soon be wrong.
@@ -29,11 +41,13 @@ Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn a
 - *Open for review* means that no open legal question stands in the way. The rule still needs an independent review and the owner.
 - *Held up* means that the rule, or a rule that it builds on, waits for an open question in [[Knowledge-Gaps]].
 
+A rule brings in the rules that it builds on, and an approval covers them too. The third line therefore counts the rules that stand in no column, are not approved and would come along. Short rules for this release make that number fall. The fourth line shows the size of the list next to the size on main, because a shorter list raises the share. The shared check runs the script, so a damaged list stops a change. It does not show the sizes, so whoever shortens the list runs the script by hand and says why.
+
 The share says nothing about the design or about work on rules that are missing. **What no rule covers yet** lists those.
 
 ## The list
 
-*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software notices it, stops safely and gives it to a person.
+*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person.
 
 | Part | In full | Recognised |
 |---|---|---|
@@ -52,6 +66,7 @@ The share says nothing about the design or about work on rules that are missing.
 | The payment from the hold to its end | SCT-01 SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-08 SCT-09 SCT-10 SCT-11 SCT-12 SCT-13 SCT-14 SCT-18 SCT-21 | SCT-15 SCT-16 SCT-17 SCT-19 SCT-22 ACC-25 ACC-26 ACC-27 ACC-28 |
 | The service | CLR-01 CLR-02 CLR-04 CLR-05 CLR-06 CLR-07 CLR-08 | |
 | A missing or doubtful result | REC-01 REC-05 REC-07 REC-08 | EXC-01 EXC-07 WAP-04 |
+| Events handed to a person | HND-01 HND-02 HND-03 | |
 | Evidence for the judge | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 | OPS-07 |
 
 An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. Every rule that the steps in [[First-Payment]] name is in it.
@@ -78,7 +93,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 |---|---|---|
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
-| 3 | The rest of the right-hand column | One new stop rule for this release: record the event, take no new order and allow no use of the money that the event can touch, keep the deadlines and texts of the approved rules, and give the case to a person. A payment that was already sent, and money that arrives, is still booked by its own rule |
+| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Write a short text first for those that build on many rules outside the release |
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
 | 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | As in step 4 |
@@ -87,7 +102,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 
 A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
 
-A review of a rule covers everything that it builds on. For most rules of steps 4 to 6 that reaches far outside the release, for VEW-06 to more than 100 rules, so a short text is the better way there too. A shortage of the bank's own money is no event for the stop rule of step 3, because BOK-10 says that orders go on.
+A review of a rule covers everything that it builds on. For most rules of steps 4 to 6 that reaches far outside the release, for VEW-06 to more than 100 rules, so a short text is the better way there too. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
 
 No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
 
