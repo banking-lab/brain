@@ -16,12 +16,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CFG-03 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-04 | [[Bank-Configuration]] | policy | S037 | ACC-09 CFG-06 | [[Delayed-Confirmation]] |
 | CFG-05 | [[Bank-Configuration]] | policy | S037 S050 S053 S076 S077 S078 S079 S080 S081 S082 S083 S084 S085 | - | [[Delayed-Confirmation]] |
-| CLR-01 | [[Clearing-Settlement]] | policy | S161 | CFG-02 | [[Ordinary-Cases]] |
-| CLR-02 | [[Clearing-Settlement]] | policy | S161 | CLR-01 CLR-07 | [[Ordinary-Cases]] |
-| CLR-03 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
-| CLR-04 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
-| CLR-05 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
-| CLR-06 | [[Clearing-Settlement]] | policy | S045 S053 | CFG-02 | [[Delayed-Confirmation]] |
+| CLR-01 | [[Clearing-Settlement]] | policy | S045 S160 S161 | CFG-02 MSG-01 MSG-09 | [[Clearing-Cases]] [[Ordinary-Cases]] |
+| CLR-02 | [[Clearing-Settlement]] | policy | S045 S161 S176 | CLR-01 CLR-07 | [[Clearing-Cases]] [[Ordinary-Cases]] |
+| CLR-03 | [[Clearing-Settlement]] | policy | S050 S053 | CFG-02 MSG-09 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
+| CLR-04 | [[Clearing-Settlement]] | policy | S045 S053 | CLR-07 CLR-03 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
+| CLR-05 | [[Clearing-Settlement]] | policy | S053 S160 S161 | CLR-01 CLR-03 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
+| CLR-06 | [[Clearing-Settlement]] | policy | S045 S053 | CLR-04 CLR-05 MSG-08 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
 | COR-01 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | MAD-07 CFG-03 | [[Corridor-Cases]] |
 | COR-02 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | CFG-03 | [[Corridor-Cases]] |
 | COR-03 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-01 COR-02 | [[Corridor-Cases]] |
@@ -108,10 +108,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-01 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-02 | [[Ordinary-Transfers]] | policy | S077 S172 S173 S194 S197 S225 S226 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 MSG-03 PRF-02 CLR-01 CLR-02 ACC-09 CFG-06 | [[Ordinary-Cases]] |
-| SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 ACC-11 | [[Ordinary-Cases]] |
-| SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 ACC-12 | [[Ordinary-Cases]] |
+| SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 ACC-11 | [[Ordinary-Cases]] [[First-Payment-Cases]] |
+| SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 ACC-12 | [[Ordinary-Cases]] [[First-Payment-Cases]] |
 | SCT-06 | [[Ordinary-Transfers]] | policy | S160 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 ACC-11 | [[Ordinary-Cases]] |
-| SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] |
+| SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] [[First-Payment-Cases]] |
 | REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 OPS-09 | [[Delayed-Confirmation]] |
 | REC-03 | [[Payment-Recovery]] | policy | - | COR-05 | [[Corridor-Cases]] |
@@ -147,8 +147,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ENT-08 | [[Payment-Rules]] | external | S067 | - | [[Ordinary-Cases]] |
 | ENT-09 | [[Payment-Rules]] | policy | S067 | MSG-02 ACC-01 ENT-08 | [[Ordinary-Cases]] |
 | ENT-10 | [[Payment-Rules]] | policy | S160 S097 S174 | R1 ENT-07 CFG-01 CFG-04 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 SCT-09 SCT-13 | [[Ordinary-Cases]] |
-| CLR-07 | [[Clearing-Settlement]] | policy | S161 | CLR-01 | [[Ordinary-Cases]] |
-| CLR-08 | [[Clearing-Settlement]] | policy | S160 | CLR-02 CLR-04 SCT-12 | [[Ordinary-Cases]] |
+| CLR-07 | [[Clearing-Settlement]] | policy | S045 S161 | CLR-01 | [[Clearing-Cases]] [[Ordinary-Cases]] |
+| CLR-08 | [[Clearing-Settlement]] | policy | S160 | CLR-01 CLR-02 CLR-03 CLR-04 CLR-05 CLR-06 CLR-07 CFG-02 MSG-07 MSG-09 OPS-09 | [[Clearing-Cases]] [[Ordinary-Cases]] |
 | PRF-02 | [[Message-Contracts]] | external | S067 S068 | - | [[Ordinary-Cases]] |
 | PRF-03 | [[Message-Contracts]] | external | S175 S176 | PRF-02 | [[Ordinary-Cases]] |
 | SCT-08 | [[Ordinary-Transfers]] | external | S077 S160 S204 S186 S194 S195 S197 S225 | OPS-09 | [[Ordinary-Cases]] |
@@ -164,6 +164,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 S204 S186 S194 S197 S227 S228 S230 | SCT-14 REC-07 OPS-09 ACC-11 | [[Ordinary-Cases]] |
 | SCT-19 | [[Ordinary-Transfers]] | policy | S160 | SCT-15 SCT-16 SCT-17 SCT-18 MSG-05 MSG-06 MSG-07 PRF-03 CLR-04 | [[Ordinary-Cases]] |
 | SCT-20 | [[Ordinary-Transfers]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-19 | [[Ordinary-Cases]] |
+| SCT-21 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-04 SCT-05 SCT-07 SCT-19 CLR-01 CLR-06 MSG-05 REC-05 REC-07 REC-08 | [[First-Payment-Cases]] |
 | OPS-01 | [[Operational-Evidence]] | policy | S079 S203 | - | [[Operational-Evidence]] |
 | OPS-02 | [[Operational-Evidence]] | policy | S202 S203 | - | [[Operational-Evidence]] |
 | OPS-03 | [[Operational-Evidence]] | policy | S079 S201 | OPS-01 | [[Operational-Evidence]] |

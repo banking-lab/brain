@@ -19,6 +19,10 @@ FINDINGS = GOV + "/Harness-Findings.md"
 # Everything needs a record unless listed, so a new folder is covered from its first commit.
 EXEMPT = {"README.md", "LICENSE", "START.md", FINDINGS}
 RECORD = re.compile(r"^- Task: (.+) Counterexample: (.+) Disposition: (.+) Evidence: (.+) Resume: (.+)$", re.M)
+# Files that tell authors and reviewers what to do, or that check it.
+METHOD = ("AGENTS.md", "scripts/", ".agents/", ".github/", ".githooks/", *(f"{GOV}/{n}.md" for n in (
+    "Blocker-Resolution", "Decision-Research", "Definition-Of-Ready", "Draft-Review", "Harness-Improvement", "Legal-Scope",
+    "Product-Coverage-Review", "Research-Methodology", "Specification-Standard", "Specification-Verification")))
 FIELDS = ("Task", "Counterexample", "Disposition", "Evidence", "Resume")
 DISPOSITIONS = ("reusable method weakness", "isolated draft error", "missing source or authority",
                 "owner trade-off", "existing checks suffice")
@@ -227,6 +231,13 @@ def check_diff(base, staged=False, root=ROOT):
         problems = record_problems(record, files, ids, exists)
         if problems:
             raise ValueError(f"Shift-left record '{record[0][:60]}': " + ". ".join(problems))
+    # A new queue task hands the improvement on. Closing one, which most changes do, does not.
+    before, after = (set(re.findall(r'"id":\s*"([^"]+)"', read(revision, [QUEUE]))) for revision in (base, now))
+    if not any(name.startswith(METHOD) for name in changed) and not after - before:
+        approvals.show_warnings([
+            f"The record '{record[0][:60]}' names a reusable method weakness, but this change improves no check or instruction. "
+            "Improve the one that missed it, or add a task to the work queue. If neither is worth it, say why in the record."
+            for record in new if record[2].casefold().startswith(DISPOSITIONS[0])], "Weakness without a better check")
 
 
 def known_rules(root):

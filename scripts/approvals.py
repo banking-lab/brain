@@ -144,14 +144,17 @@ def moved_rows(root, base, tree):
 # Text without an ID that a recorded note tells its readers to use: by that note, by the note with the text, then the start of a line.
 # A heading stands for its section, any other line for its paragraph or table, and "# " for the whole note if no part is named.
 COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
+# The deadline B and the calendar that says which days are open.
+DEADLINE = ("Research draft", "Use a unique posting role")
 READS = {
-    "Bank-Configuration": {**COMMON, "Ordinary-Transfers": ("Research draft", "Use a unique posting role")},
+    "Bank-Configuration": {**COMMON, "Ordinary-Transfers": DEADLINE},
+    "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
     "Delayed-Confirmation": {**COMMON, "Instant-Transfers": ("# ",), "Payment-Recovery": ("# ",)},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
     "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
-    "Operational-Evidence": {"Ordinary-Transfers": ("Research draft",)},
-    "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": ("Research draft",)},
+    "Operational-Evidence": {"Ordinary-Transfers": DEADLINE},
+    "Ordinary-Cases": {**COMMON, "Ordinary-Transfers": DEADLINE},
     "Payment-Exception-Basics": {**COMMON, "Message-Contracts": ("**Unmatched money",)},
 }
 
@@ -305,9 +308,13 @@ def warn(root, base, staged):
         found = warnings(root, base, git(root, "write-tree").strip() if staged else "HEAD")
     except Exception as error:
         found = [f"Approvals and reviews were not checked: {error}"]
+    show_warnings(found, "Approval or review")
+
+
+def show_warnings(found, title):
     for text in found:
         # One plain line each. File names and rule text could otherwise start a workflow command.
         text = " ".join(text.replace("\u2014", "-").split()).encode("ascii", "backslashreplace").decode()
         print("WARNING:", text)
         if os.environ.get("GITHUB_ACTIONS") == "true":
-            print("::warning title=Approval or review::" + text.replace("%", "%25"))
+            print(f"::warning title={title}::" + text.replace("%", "%25"))

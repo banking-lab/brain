@@ -10,6 +10,11 @@ Read [README.md](README.md), the [current handoff](START.md), the [decision log]
 - For each proposed behavior, specify observable outcomes, forbidden side effects and an inconclusive outcome when evidence is missing.
 - Do not publish, contact third parties, change access or create additional repositories without owner authorization.
 
+## Durable product direction
+
+- For lasting owner decisions and corrections, follow [ingest-directive](.agents/skills/ingest-directive/SKILL.md). Carry the decision forward in the repository so a fresh checkout suffices. Keep temporary instructions and unapproved suggestions separate.
+- For product work start with [product coverage](03-Product-Requirements/Product-Coverage.md). Revisit the affected journeys and bank boundaries when scope changes. Follow the [coverage method](09-Research-Governance/Product-Coverage-Review.md) and continue eligible work within the assignment. Respect explicit review-only and PR-only requests.
+
 ## Portable workflow
 
 - This file owns all shared instructions. Vendor-specific files only point here. Keep reusable skills in .agents/skills/ as plain Markdown that any tool can follow.
