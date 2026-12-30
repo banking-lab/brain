@@ -88,6 +88,17 @@ Question A has three smaller parts that are still open:
 | 49 | May BE end the account that the chamber asked it to open because it was not used for twelve months, or because the company has another one? | No | Yes, with two months' notice, as the law allows | [[Business-Account-Opening]] |
 | 50 | What happens to the unused money of a Belgian company? The law on the public fund does not reach it | The bank keeps owing it and writes once a year | The bank ends the account with notice and keeps the money as owed | [[Business-Account-Opening]] |
 
+## Running the software
+
+| No. | Question | Suggestion | If the answer is different | Where |
+|---|---|---|---|---|
+| 70 | May one person set up an empty bank alone? | Yes, until it opens. A second person then confirms every step | Two people from the first step. Nobody can test an installation alone | [[Bank-Installation]] |
+| 71 | May the bank appoint a new administrator by an emergency way if all are lost? | Yes, by two people named in advance, with an alert. It gives no right to money or cases | No. The bank then runs on without anybody who can change it | [[Bank-Installation]] |
+| 72 | May an employee of the vendor see live data of a bank? | Only one case, for a limited time, after the bank allows it | Never. The bank then has to solve every case itself | [[Bank-Installation]] |
+| 73 | May a bank need a service of the vendor to run, such as a licence check? | No | Yes. One fault at the vendor can then stop all three banks | [[Bank-Installation]] |
+| 74 | Where does the first money in the lab come from? | A declared amount with an equal entry called simulated funding, only before the opening | Deposits after the opening, which need rules for a source outside the lab | [[Bank-Installation]] |
+| 75 | Can a bank leave the lab, with its money, customers and records handled by rules? | Not in the first version | Yes. Rules for its open payments, debts and evidence must be written first | [[Bank-Installation]] |
+
 ## Values
 
 No law that was read sets these values, except where the row says so. Some follow a guideline or copy a similar rule. The table names the main ones. The notes hold the rest and say which ones are proposals. They can wait until the rules are up for approval.
