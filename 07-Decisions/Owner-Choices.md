@@ -111,7 +111,7 @@ Question A has three smaller parts that are still open:
 | 102 | What does a bank do if it does not know after 24 hours whether data have left? | It acts as if they had, if one recorded fact speaks for it | It goes on checking for up to three days. The notice is then more often right and comes later | [[Data-Leaks]] |
 | 114 | May a tip of a stranger alone stop money? | No. Compliance reads it within two hours, and the rules on alerts and suspicions decide | It holds the money until compliance has read it. More stolen money is caught, and anybody can lock an account with a lie | [[Outside-Requests]] |
 | 115 | Does a payee who sends money back see the account number of the payer? | Yes, in the form that makes the payment | No. The payee waits for a request of the payer's bank | [[Outside-Requests]] |
-| 116 | May payments go on if no official source of a freeze list can be reached for a day? | Yes, with the last version, and international ones after a person has looked at both names | They stop. No new name is missed, and many customers wait | [[Freeze-Lists]] |
+| 116 | May payments go on if no official source of a freeze list can be reached for a day? | Yes, with the last version. Those to or from another country go on after a person has looked in another place for a new measure | They stop. No new name is missed, and many customers wait | [[Freeze-Lists]] |
 | 117 | Does MA also compare names with the lists of the European Union? | No. No Moroccan text read makes them law, and BE and FR compare their side | Yes. A match is found before money leaves MA, and people are stopped whom no Moroccan law freezes | [[Freeze-Lists]] |
 
 ## Running the software
