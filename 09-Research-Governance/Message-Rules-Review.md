@@ -35,7 +35,7 @@ The three life cycle reviewers each passed the whole set. Later points were then
 MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 ```
 
-`python3 -B scripts/research.py --ready MSG-09` prints the current revision. If it differs, this result no longer applies. The owner approved the set at this revision on the same day. [[Decision-Log]] holds that decision. On 30 December the owner renewed the approval at a new revision without a change of words, see [[Entry-Rules-Review]].
+`python3 -B scripts/research.py --ready MSG-09` prints the current revision. If it differs, this result no longer applies. The owner approved the set at this revision on the same day. [[Decision-Log]] holds that decision. On 30 December the owner renewed the approval at a new revision without a change of words, and later that day once more, see [[Entry-Rules-Review]] and [[Ordinary-Payment-Review]].
 
 ## Known limits
 
