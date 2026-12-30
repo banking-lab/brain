@@ -15,7 +15,7 @@ Report the evidence checked and any limits. For edits follow the vault checks an
 
 For legal questions follow [legal scope](../../../09-Research-Governance/Legal-Scope.md). Run `python3 -B scripts/research.py --legal GAP` with the actual ID. Check shared and local primary texts per issue, effective dates, conflicting readings, access alternatives and contractual fit. Challenge omissions independently. Keep qualified interpretation open.
 
-Before writing that a country has no rule or no period, read the contents of the regulator's official collection and search for the effect under other names, such as complaint, dispute, correction or statement. Name the collection, its date and the words searched in the note.
+Before writing that a country has no rule or no period, read the contents of the regulator's official collection and search for the effect under other names, such as complaint, dispute, correction or statement. Read the whole chapter of the law on that contract too. Name the collection, its date and the words searched in the note. If there is no collection or it cannot be opened, say so and keep the point open.
 
 When terms refer to another service, follow the reference to the channel terms and compare them with the public instructions. Record the accepted edition, actual communication and event time separately. Test a missing record against an explicit absence of permission. For recovery, distinguish a mistaken entry, a debt and the right to use a particular collection method. See [[Draft-Review]].
 
