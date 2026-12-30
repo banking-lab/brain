@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the payment checks
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 15 rules for the checks of names and signs of crime money on an ordinary euro payment. They are CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]]. The last readings found nothing that must be fixed first. [[Payment-Checks-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed CHK-01 b76c03777a2ec0044227e2170b6aed5697d06c1150a66973ae971dadfa4cd116
+- Independent review passed CHK-11 39993ec6770fdcdf2e45e89c69d8de5dc7bc6207bbb2adfcabc8fadfb21ec24c
+- Independent review passed CHK-12 ce24af75af6468d97844b25d13d275abafb2ff870f68b4947f700c443cdd11c9
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 15 rules when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Ordinary payment rules approved and three approvals renewed
 
 The owner approved the 28 rules for an ordinary euro payment from the hold to its end by choosing “Approve the 28 and renew the three”. They are ENT-10, SCT-01 to SCT-14, SCT-18 and SCT-21 in [[Ordinary-Transfers]], ACC-02, ACC-03 and ACC-05 in [[Customer-Accounts]], ACC-25 to ACC-27 in [[Account-Change-Basics]], and REC-01 and REC-05 to REC-08 in [[Payment-Recovery]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.
