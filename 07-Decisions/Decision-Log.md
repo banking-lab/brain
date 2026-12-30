@@ -1,5 +1,14 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the rules for setting up a bank
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Bank-Setup-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
+- Independent review passed INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the eight rules when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Payment checks approved
 
 The owner approved the 15 rules for the checks of names and signs of crime money on an ordinary euro payment between BE and FR by choosing “Approve the 15 rules”. They are CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]]. They had passed the independent review recorded below.
