@@ -145,10 +145,10 @@ def moved_rows(root, base, tree):
 # A heading stands for its section, any other line for its paragraph or table, and "# " for the whole note if no part is named.
 COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
 READS = {
-    "Bank-Configuration": {**COMMON, "Ordinary-Transfers": ("Research draft", "Use a unique posting role")},
+    "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": ("Research draft", "Use a unique posting role")},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
-    "Delayed-Confirmation": {**COMMON, "Instant-Transfers": ("# ",), "Payment-Recovery": ("# ",)},
+    "Delayed-Confirmation": {**COMMON, **dict.fromkeys(("Instant-Transfers", "Payment-Recovery", "Payment-Rules"), ("# ",))},
     "Message-Contracts": {**COMMON, **dict.fromkeys(("Correspondent-Operations", "Instant-Transfers", "Ordinary-Transfers", "Payment-Recovery"), ("# ",))},
     "Message-Trials": {"Bank-Adapter-Contract": ("# ",), "Ledger-Trials": ("| Direction |", "The rate is")},
     "Operational-Evidence": {"Ordinary-Transfers": ("Research draft",)},

@@ -17,7 +17,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | What should we investigate before building? | [Research plan](01-Research/Research-Plan.md) |
 | Where are the technical controls? | [[Observability-Research]], [[Operational-Evidence]] and [[Agent-Evaluation]] |
 | Where are the business specifications? | [Business specifications and review scenarios](05-Specifications/Business-Specifications.md) |
-| How are routes and thresholds evaluated? | [Payment rules and examples](05-Specifications/Payment-Rules.md) |
+| How are routes and thresholds evaluated? | [Payment entry](05-Specifications/Payment-Entry.md) and [payment rules](05-Specifications/Payment-Rules.md) |
 | How did banks reuse existing infrastructure? | [Research findings](01-Research/Bank-Infrastructure-Reuse.md) and [adapter contract](04-Architecture/Bank-Adapter-Contract.md) |
 | How would we test blockchain coordination? | [Coordination](05-Specifications/Ledger-Coordination.md), [tokenised deposits](05-Specifications/Tokenised-Deposits.md) and [public trials](05-Specifications/Ledger-Trials.md) |
 | Where do blockchains fit into bank payments? | [Published bank experiments](01-Research/Blockchain-Interoperability.md) and [proposed backend integration](04-Architecture/Ledger-Integration.md) |
