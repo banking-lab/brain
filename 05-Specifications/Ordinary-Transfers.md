@@ -40,7 +40,7 @@ This proposal is for SCT-21. It covers a dispatched item for which the bank has 
 1. *First question.* 30 minutes after the first window at or after the dispatch. If no window is left for the item, 30 minutes after the dispatch.
 2. *Next questions.* 30 minutes after each later window of the item. After its last window, or if none was left, one every hour until B. The service can run a missed window late on the same day, so an answer can still appear in the evening.
 3. *After a restart of the bank.* One question at once for all those that were missed.
-4. *End.* With proof of a result, or at B, when SCT-07 opens its case and asks. The earlier questions and answers are added to that case.
+4. *End.* With proof of a result, or at B, when SCT-07 opens its case and asks. The earlier questions and answers are added to that case. An item that is sent only at or after B still gets its first question 30 minutes after the dispatch, and its case under SCT-07 goes on from there.
 
 The service answers with its record of the item and the bank's position. The bank's own books cannot confirm a settlement that it has not booked yet. The question is a record between the bank and the service, not a message under PRF-02. The 30 minutes and the hour are proposed values. Until there is proof, the payer sees that the payment was sent and that its result is not yet known.
 
@@ -50,6 +50,7 @@ The service answers with its record of the item and the bank's position. The ban
 | Rejected before settlement | SCT-04 |
 | Cancelled before settlement | The rule for a cancelled item under SCT-19 |
 | Still waiting in the queue | Record it and ask again as above |
+| Received but isolated, so that it has no result yet | Record it and alert operations at once. It is neither waiting in the queue nor rejected. Ask again as above |
 | No such item | Alert operations at once and let SCT-03 decide about the delivery. It is no proof of a failure. Ask again as above |
 | The answer does not agree with the bank's position at the service or with an earlier proven result | REC-07. Post nothing from either of them alone |
 | None | Record it and ask again as above |
