@@ -51,9 +51,9 @@ The share says nothing about the design or about work on rules that are missing.
 
 | Part | In full | Recognised |
 |---|---|---|
-| Installing and opening a bank | SYS-01 SYS-02 SYS-03 SYS-04 SYS-09 | SYS-05 SYS-08 |
+| Installing and opening a bank | SYS-01 SYS-02 SYS-04 LAU-01 LAU-02 LAU-03 LAU-05 LAU-06 | SYS-05 SYS-08 |
 | Settings and rights | CFG-01 CFG-02 CFG-03 CFG-05 | CFG-04 CFG-06 CFG-07 |
-| Keys and links | KEY-01 KEY-02 KEY-03 KEY-04 KEY-07 KEY-08 | KEY-05 KEY-06 |
+| Keys and links | KEY-01 KEY-02 KEY-03 LAU-04 | KEY-05 KEY-06 |
 | Two customers and their accounts | OPN-02 OPN-04 OPN-08 OPN-09 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
 | Login | FLG-01 FLG-02 FLG-03 LGN-05 | FLG-04 FLG-05 FLG-07 LGN-01 LGN-02 LGN-03 LGN-04 |
 | The bank's own books and day | BOK-01 BOK-02 BOK-03 BOK-04 BOK-05 BOK-06 BOK-07 BOK-08 | |
@@ -98,7 +98,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
 | 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | As in step 4 |
 | 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Write a short text first for the SYS and KEY rules. SYS-03 and SYS-09 still name the earlier rules on the bank's books, which BOK-01 to BOK-10 replace here. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
+| 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | The first six are drafted in [[Bank-Start]] as short rules for this payment. They stand in for SYS-03, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone. They still name the longer drafts and need the LAU rules instead before their review |
 
 A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
 
@@ -106,7 +106,7 @@ A review of a rule covers everything that it builds on. For most rules of steps 
 
 No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
 
-**What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key, as **The rehearsal** in [[Service-Setup]] allows.
+**What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. [[Bank-Start]] therefore leaves KEY-04 and KEY-08 out. No key ends within a run, the rehearsal changes none, and a bank with an older copy notices it and stays closed (LAU-06).
 
 ## What no rule covers yet
 

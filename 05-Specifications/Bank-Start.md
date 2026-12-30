@@ -1,0 +1,141 @@
+# Opening a bank and its link
+
+Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+These rules say what BE and FR need before they serve a customer, how they join the ordinary service, how everybody shows beforehand that payments work, and what a bank does while it is closed or when it starts again. They are short rules for an ordinary payment in euros between two banks, and stand in for the longer drafts SYS-03 and SYS-09 in [[Bank-Installation]]. LAU-03 and LAU-04 are the part of KEY-07 for this payment that [[Signing-Keys]] asks for before a payment can leave. LAU-05 is the part of **While a bank is closed** that this payment needs. Public cases are in [[Bank-Start-Cases]], sources in [[Bank-Start-Evidence]]. Everything is simulated.
+
+**What this set leaves to others.** These points are drafts in other notes and not part of an approval of this set:
+
+- MA, instant payments, an account at FR for another bank, and a bank that joins while others already work, in [[Bank-Installation]]
+- a change of the identity provider, another release, the access of the vendor and work with a restored copy, in [[Bank-Installation]]
+- a new key before an old one ends, and a stolen key, in [[Bank-Keys]]
+- a bank that stays silent or leaves, in [[Failed-Banks]]
+- how the service itself is set up, and the link on which banks check names with each other. No approved rule covers either yet.
+
+If such a point occurs and its draft is not approved, the case goes to REVIEW, and every time limit goes on running.
+
+**Words used here.**
+
+- *Installation*, *administrator*, *reserve approver*, *last decision maker*, *auditor*, *two people* and *outside record* mean what [[Bank-Administrators]] says. *Link*, *second path*, *fingerprint* and *current key* mean what [[Signing-Keys]] says. The *service* is the ordinary service of [[Clearing-Settlement]].
+- A bank is *open* from the instant that two people have recorded under LAU-01. At every other time it is *closed*.
+- A *start* is every time that the software of a bank begins to run on its store. Each start gets the next number.
+- A *link check* is a signed question without money and its signed answer, recorded as an envelope under MSG-01. It is no payment message and names no order.
+- The *follow-up* is the time after the last order of a run in which open items still come to their end.
+
+| Rule | Condition | Action and result |
+|---|---|---|
+| LAU-01 | A bank wants to serve its first customer | Stay closed until every item in **What must be there** is recorded and two people have confirmed the opening. Name each missing item. |
+| LAU-02 | A bank wants to send or receive payments through the service | The three sides confirm the same facts first. Follow **Joining the service**. |
+| LAU-03 | The banks and the service want to show that payments work | Rehearse in a run of its own before the opening. Follow **Rehearsal**. |
+| LAU-04 | A link is new, or a key, an address or the release on one of its sides is new | Check the link in both directions before the first other message. Follow **Link check**. |
+| LAU-05 | A bank is not open yet, or was open and is closed again | Take no new order and send none. Duties and time limits go on. Follow **While a bank is closed**. |
+| LAU-06 | The software of a bank starts | Compare the store with the outside record before anything else. Never work with an older copy. Follow **Starting again**. |
+
+## What must be there
+
+The bank opens only if all of these are recorded:
+
+1. *Administration.* SYS-01 is complete. Two administrators and two reserve approvers can act, and the last decision maker has checked their identifiers. Each step that the first administrator did alone has its approval. An auditor is named.
+2. *Settings.* One version is in force under CFG-01. It holds the name of the bank, its country, EUR, its time zone, the calendar and the windows of the service, the flags for sending and receiving, the message version, the setting for a store failure, and the limit for one order or the statement that there is none. It also holds every other value without which an order would go to REVIEW.
+3. *Signing in.* The link to the identity provider was tested with one right sign-in, one wrong one and one with a login of the other bank. Only the first gave access.
+4. *People.* [[Bank-Day]] names the lists for the daily work. For each kind of case that the bank has declared there are one operator who works on it and another who confirms the finding. Somebody from compliance and a substitute are named. Each alert has a first and a next recipient, and one test alert has reached both.
+5. *Accounts.* The accounts of [[Bank-Day]] exist. All are at zero, apart from the settlement account and simulated funding, which hold the opening position of the service under BOK-03. A low mark is confirmed under BOK-10.
+6. *Customers.* The contract of INF-01 with its ten items is ready. The freeze lists that the bank uses are there in a version that is known, so that SUS-01 can begin with the first customer.
+7. *Outside record.* It holds every event so far. Its last number and count agree with the store.
+8. *Starting again.* The bank has shown with a store and an outside record of the rehearsal that it notices an older copy and stays closed with it (LAU-06).
+9. *Payments.* The bank has joined under LAU-02, the link check of LAU-04 has passed, and so has the rehearsal of LAU-03 for each direction that the bank wants to use.
+
+Two people confirm the opening for an instant that is not in the past. At that instant the software tests all nine points again. If one is missing, the bank stays closed, operations are alerted, and two people confirm a new instant once it is there. Customers are admitted, and their first money is booked, only after the opening.
+
+If only point 9 is missing, a bank can open without payments. Its flags for sending and receiving are then off, and an order to the other bank gets ROUTE_UNAVAILABLE. It joins later under LAU-02.
+
+If something in this list is lost after the opening, the bank stays open, and only what needs the lost item stops. SYS-05 replaces an administrator, and the last decision maker names a new person for a list of point 4 when nobody on it can act. A missing item is an open case with an owner. Points 7 and 8 have rules of their own, the setting for a store failure and LAU-06.
+
+## The order of the steps
+
+Several of these steps wait for one another across the three sides. This order has no circle:
+
+1. Each bank and the service set themselves up alone, up to point 7 above without the opening position.
+2. They make their keys known under KEY-02 and check each link under LAU-04. A side that is closed can do both.
+3. The three sides confirm the facts of LAU-02 with one time for the start.
+4. The service opens and tells each bank its opening position. The bank books it under BOK-03 while it is still closed.
+5. Each bank opens. Its flags count from its opening on, and never before the confirmed start.
+
+A payment can leave only when BE, FR and the service are all open and the start has come. In a rehearsal the same order holds.
+
+## Joining the service
+
+1. *The facts.* The name and the ID of each bank and of the service, the address of each, the fingerprint of each key with its start and end, the contact for the second path, the message version, the calendar with its windows, which bank sends and which receives, the opening position of each bank with its amount and currency, and the time of the start as one instant in UTC.
+2. *Who confirms.* Two people on each side compare them over the second path. Each bank sees its own opening position and not that of the other. The service tells each bank that the other has confirmed, and which facts it has confirmed that concern both.
+3. *When it counts.* Until all three sides have confirmed the same facts, the start does not count. A bank does not treat another one as reachable because it stands in its own list. The flags and the link in CFG-02 count for this payment only from the start on.
+4. *A difference.* If one fact differs, or a side does not answer, nothing starts. All three sides are told. Nobody changes an own entry only to make it match before it is known which one is right.
+5. *A later change.* If one of these facts changes, the three sides confirm it again for a later instant. The old fact counts until then. A new address or key also needs LAU-04.
+
+## Rehearsal
+
+1. *A run of its own.* BE, FR and the service are set up in it with invented customers, and the banks open in it and take payments. It has its own installations, stores, addresses, keys, numbers and money. No key of a rehearsal is ever made known for the real run, so a message that strays is isolated under KEY-03. Nothing is carried over, and the real run starts with empty stores.
+2. *One condition falls away.* Inside a rehearsal, no rule asks for a rehearsal that has already passed. This concerns point 9 of **What must be there** and every other rule that names the condition. Point 8 is shown in the rehearsal itself, with a copy made for it. All other conditions stay.
+3. *The same parts.* It uses the release, the message version and the settings of the real run. If one of them changes later, the steps that the change can touch are rehearsed again before it is used.
+4. *What must be shown.* The table lists the steps. Each side records what it sees from its own side. A step that only one side can show is not passed.
+5. *Each try counts.* Every try is recorded with its cause if it failed. The report names all tries. When every step has passed, two people on each side confirm for which direction, release and message version.
+6. *The clock.* All sides use the same declared clock. It can run faster, but passes through every window and every due time.
+
+| Step | What must be shown |
+|---|---|
+| A payment settles | One debit at the payer's bank, one settlement at the service, one credit at the payee's bank |
+| The service rejects a payment, because the flag of the payee's bank for receiving goes off after the sending and before the item arrives | The payer has the money back once. The other bank has booked nothing |
+| The payee's bank sends money back | One credit to the payer, linked to the original |
+| The same item reaches the service twice | One settlement. The second one gets the recorded state |
+| The result is held back | The questions of SCT-21 at their times, the answer, and no second payment |
+| A message with a key that nobody made known, and one with the key of the payee's bank in the name of the payer's bank | Both are isolated. No money moves, and the sender is asked over the second path |
+| A statement does not come | The question and the alert of BOK-06 |
+| A login of the other bank is used | No access, and a record of the attempt |
+| A bank starts with an older copy | LAU-06 keeps it closed. This step comes last, because the bank does not open again in this run |
+
+A direction that was not rehearsed stays off. The rehearsal says nothing about instant payments, another service or another message version.
+
+## Link check
+
+1. Each side sends one question over the real link, signed with its newest confirmed key. The other side checks it as KEY-03 says and answers with a signed message that names the question. The answer must come within ten minutes of the sending.
+2. Each side also sends one question that is signed with a key made for this purpose and never made known. The other side must isolate it and say so over the second path within the same ten minutes. It never answers it over the link.
+3. The check has passed when both sides have both results. Two people on each side record it with the keys, the addresses, the releases and the time.
+4. If one result is missing or wrong, the check has failed, and nothing else is sent over this link. Both sides look for the cause, record it and check again. If an earlier key or address still works, it goes on until its end.
+5. *The end of a key.* In this release no key is renewed. A key therefore runs until after the end of the follow-up, and a bank whose key would end earlier does not open for payments. If a side has no current key all the same, KEY-03 says what waits.
+
+A check moves no money and creates no order, so a closed bank can do it.
+
+## While a bank is closed
+
+A bank is closed before its opening, when an administrator has suspended the whole bank under SYS-02, and when LAU-06 keeps it closed.
+
+1. *What stops.* A new order gets ROUTE_UNAVAILABLE and no hold. An accepted order that is not sent waits under SCT-03 and ends at its last window. No customer is admitted. Administrators can take only the steps that SYS-02 names for a suspended bank.
+2. *What goes on.* The bank receives messages, withdrawals, reports, denials and complaints, by another way if the software cannot take them. It makes every block and freeze at once. It books what the service has settled, credits the payee, sends back money that is due, gives refunds and lifts holds on the day that their rule names. It sends notices, answers questions, keeps to the steps on keys and goes on with alerts, cuts and cases.
+3. *No time limit stops* because a bank is closed.
+4. *After an older copy* point 2 holds only for what does not need the lost records. **Starting again** says the rest.
+5. *How long.* Every closing after the opening is an open case with an owner and an alert at once. The bank declares beforehand how long it can last without a decision. After that time the last decision maker decides what happens next, tells the customers and looks at it again at least on every open day.
+6. *Opening again.* A bank that was suspended opens when two people have ended the suspension under SYS-02 and points 1 to 7 and the link check still hold. If the release or an address has changed, LAU-04 comes first.
+
+## Starting again
+
+1. *At every start* the software compares three things in the store and in the outside record: the ID of the installation, the number and content of the last event, and the number of the last start. Until this is done, nothing is booked, sent, answered or shown.
+2. *Both are the same.* The start gets the next number, which is entered in both places. The bank goes on. If it was open, it is open again. The approved rules on a restart apply.
+3. *The store holds more events, and all that the outside record holds are in it.* The bank stopped before it told anybody of the last events. It enters them in the outside record first and then goes on as in step 2.
+4. *Anything else.* The store lacks an event that the outside record holds, an event differs, the ID is another one, or one of the two cannot be read. The store then counts as an older copy or as damaged, although it may look healthy. The bank stays closed.
+5. *One copy acts.* Every exit for money and messages, and the outside record too, refuses a start whose number is not the highest. An older one that wakes up therefore does nothing.
+6. *After step 4* two people record the finding with the last time up to which the store is proven, and the last decision maker is told at once. The service and the other bank hear of it over the second path. If the undamaged newest store is found, the bank starts with it from step 1. Otherwise the bank does not open again in this run. It sends no payment, no Return and no question from the older copy, and it books nothing in it.
+7. *What it says then.* To any question the bank answers that its records are not complete since the last proven time. It never answers that a payment does not exist or was not received.
+8. *What is still owed.* Money of customers and amounts that are due stay owed. What the bank cannot do in time is recorded as missed, with its date. Other banks and the service go on under their own rules. Each check of the run that needs the lost records is inconclusive, and a missed time limit is still a missed one.
+
+## Sources and choices
+
+A regulation of the Union asks banks to keep test systems apart from the systems in real use, and to test their backup and their recovery at intervals (S614 Article 8(2), S613 Article 12(2)). One payment system lets a bank take part only after a series of test cases in a separate environment (S633, S634). No text that was read says what a new bank must have before it opens. These points are choices of this lab:
+
+- a bank opens only with a complete list, and two people decide it
+- the same facts are confirmed by three sides, with one instant for the start
+- a rehearsal in a run of its own, with a list of steps that all sides must show
+- a link check with a wrong key as well as a right one, and ten minutes for the answer
+- no renewal of a key in this release
+- a bank with an older copy stays closed and is not brought back. This has a legal risk for a real bank, because S613 Article 12 asks it to recover its data and to test this. The release only shows that the bank notices the older copy. [[Bank-Installation]] has the draft for a recovery
+- customers are admitted only after the opening.
+
+The bank declares how long a closing can last without a decision. No value is proposed for it here. A test that needs one is inconclusive until the bank declares it. What the Moroccan supervisor asks was not looked at, because MA takes no part.
