@@ -1,8 +1,8 @@
-# French law in the official data
+# French and EU law in the official data
 
-Research note · 30 December 2026. Many French articles behind G015, G016 and G017 had been read only in private copies, because Légifrance refuses automated reading. The French state also publishes the codes as open data for download. This note records what that official source says. It answers no open question and approves no rule.
+Research note · 30 December 2026. Many French articles behind G015, G016 and G017 had been read only in private copies, because Légifrance refuses automated reading. The French state also publishes the codes as open data for download. For EU law the notes used official consolidated texts, but nobody had looked for later changes. This note records both checks. It answers no open question and approves no rule.
 
-## What was checked
+## French codes
 
 S757 is the [LEGI collection](https://echanges.dila.gouv.fr/OPENDATA/LEGI/LEGI_20261230-225947.tar.gz) of the DILA, the body that runs Légifrance. The base file is `Freemium_legi_global_20261108-140000.tar.gz` with the SHA‑256 `90c9dc4a0a362943eef055881f00a727ac5d5f08fb9b4ec472e9da6da572bda2`, the same file that [[Ordinary-Liability]] used. All 56 updates from 8 November to `LEGI_20261230-225947.tar.gz` were applied in order, with their lists of deleted articles.
 
@@ -19,12 +19,25 @@ For each article the version in force was selected by its start and end dates. E
 
 The words of the first five codes were compared with the private copies by a program that ignores punctuation, accents and spacing. All 96 articles have the same words. The four articles of the consumer code were read in the official text instead. Neither of its two lists of unfair terms mentions set-off.
 
+## EU law
+
+The EU Publications Office publishes for each act which later acts change it and which consolidated texts exist. It was asked on 30 December 2026 through its [public query service](https://publications.europa.eu/webapi/rdf/sparql) (S760). The newest answer was an act of 17 December, so the data are recent.
+
+| Act | Text used | Later change | Effect on the articles used |
+|---|---|---|---|
+| PSD2, Directive 2015/2366 | S077, consolidated 17 January 2025 | None. The last amending act is of 13 March 2024 | None |
+| Account preservation order, Regulation 655/2014 | S346, consolidated 1 May 2025 | None. The last amending act is of 13 December 2023 | None |
+| Insolvency, Regulation 2015/848 | S398, as adopted | Five acts. The newest consolidation is of 6 November 2025 (S759) | Articles 2, 7 and 31 have the same words in both texts |
+| Asset freeze, Regulation 269/2014 | S332, consolidated 16 November 2026 | 2026/2784 of 14 December and 2026/2829 of 17 December change only the list of persons. 2026/2828 of 17 December (S758) changes Articles 3, 4, 6b, 6h, 11c and 14 and adds Article 6ga | Articles 1, 2, 5, 6 and 7 are not touched. In Article 6b only paragraph 5e gets three more entry numbers |
+
+The new payment regulation that was signed on 16 December 2026 is not in force and is a task of its own in the [work queue](../09-Research-Governance/Work-Queue.json).
+
 ## What follows
 
-- In [[Legal-Authorities]] 40 French entries now count as official and applicable on 29 December. The older reading of each article stands, because the words are the same.
+- In [[Legal-Authorities]] 40 French and 15 EU entries now count as official and applicable on 29 December. The older reading of each French article stands, because the words are the same.
 - French rulings are not in this source. Their entries stay as they were. So does E484, an order on the deposit guarantee.
-- This does not finish the search for French law. [[Resolution-Questions]] names what is still open, such as a ruling on a transfer that was already sent.
+- This does not finish the search. [[Resolution-Questions]] names what is still open, such as a ruling on a transfer that was already sent.
 
 ## How to repeat it
 
-Download the newest base file and every later update from the same folder. Record the SHA‑256 and apply the updates by date, because each one can replace or delete an article. Repeat the check when the source row falls due.
+For French law download the newest base file and every later update from the same folder. Record the SHA‑256 and apply the updates by date, because each one can replace or delete an article. For EU law ask the query service for every act that amends the regulation or directive, and read each act that is newer than the consolidated text. Repeat the check when the source row falls due.
