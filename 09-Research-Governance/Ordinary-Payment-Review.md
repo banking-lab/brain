@@ -25,7 +25,7 @@ One agent followed 15 payments through the earlier text and found eight points a
 
 ## Result
 
-The reader and the reviewer of the full difference passed the 28 rules, and the reviewer of sources passed what the text says about them. Three small wordings in ACC-25 and SCT-21 followed, which reviewers had suggested. The reader and the reviewer of the full difference read them again and passed. After that only the script changed, which gave the revisions below, and the reviewer of the full difference checked that no word of the rules had changed. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
+The reader and the reviewer of the full difference passed the 28 rules, and the reviewer of sources passed what the text says about them. Three small wordings in ACC-25 and SCT-21 followed, which reviewers had suggested. The reader and the reviewer of the full difference read them again and passed. After that the script changed, and SCT-21 was added to the prerequisites of SCT-06 in [[Coverage-Matrix]], because the return rule asks its questions under SCT-21. Both gave the revisions below. No word of the rules or their cases changed. The reviewer of the full difference then confirmed SCT-06 and SCT-21 at these revisions, at commit 60afce6 and again at ad9aeaa. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
 
 ```text
 SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
