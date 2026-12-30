@@ -4,3 +4,4 @@
 .env
 .env.*
 /.harness-cache/
+__pycache__/
