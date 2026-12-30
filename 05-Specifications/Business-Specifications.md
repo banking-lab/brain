@@ -49,6 +49,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Keys]] | KEY | Signing keys of banks and services: creation, confirmation, change, theft and restore, and what shows that a new link works, with [[Bank-Keys-Cases]] |
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
 | [[Operating-Day]] | DAY | Start and close of a day, handover between shifts, dated steps, month and year, with [[Operating-Day-Cases]] |
+| [[Outside-Changes]] | CHG | New scheme rules, hours of a service, terms of FR or a law with a fixed day: judging, preparing, which version counts and a moved day, with [[Outside-Change-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.
