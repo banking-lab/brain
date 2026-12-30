@@ -31,6 +31,7 @@ Question A has three smaller parts that are still open:
 | 1 | May children hold accounts? | None yet. A request for a child is out of scope until this is answered | After a yes, rules on parents and consent must be written | [[Account-Opening]] |
 | 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | None yet. The drafts leave them out | Each of them needs new rules | [Handoff](../START.md) |
 | 3 | Do payments with a separate cover payment and instant payments with one bank outside the SEPA area come in a second phase? | None yet | They are added or dropped | [[Payment-Mesh]] |
+| 59 | Can a payer keep a list of payees, or copy an earlier payment? | Neither in the first version. The payer enters name and number again | Yes. The list or the copy only fills in the data, and the bank shows the payee before the payer agrees. The check of the name and the authorization stay due for each payment | [[First-Payment]] |
 
 ## People and money
 

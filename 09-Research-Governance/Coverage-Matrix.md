@@ -108,10 +108,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-01 | [[Ordinary-Transfers]] | policy | S172 S173 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-02 | [[Ordinary-Transfers]] | policy | S077 S172 S173 S194 S197 S225 S226 | ENT-10 SCT-08 | [[Ordinary-Cases]] |
 | SCT-03 | [[Ordinary-Transfers]] | policy | S160 | SCT-01 SCT-02 SCT-09 MSG-03 PRF-02 CLR-01 CLR-02 ACC-09 CFG-06 | [[Ordinary-Cases]] |
-| SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 ACC-11 | [[Ordinary-Cases]] |
-| SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 ACC-27 | [[Ordinary-Cases]] |
+| SCT-04 | [[Ordinary-Transfers]] | policy | S160 S051 | SCT-03 SCT-11 SCT-18 PRF-03 MSG-04 CLR-05 ACC-11 | [[Ordinary-Cases]] [[First-Payment-Cases]] |
+| SCT-05 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-10 CLR-04 CLR-06 REC-05 REC-06 ACC-07 ACC-27 | [[Ordinary-Cases]] [[First-Payment-Cases]] |
 | SCT-06 | [[Ordinary-Transfers]] | policy | S160 S177 | SCT-05 SCT-12 MSG-07 PRF-03 CLR-08 SCT-18 ACC-26 | [[Ordinary-Cases]] |
-| SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] |
+| SCT-07 | [[Ordinary-Transfers]] | policy | S077 S204 S186 S189 | SCT-03 SCT-04 SCT-05 SCT-14 MSG-05 REC-01 REC-07 REC-08 OPS-09 | [[Ordinary-Cases]] [[First-Payment-Cases]] |
 | REC-01 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-02 | [[Payment-Recovery]] | policy | - | INS-03 INS-06 INS-07 INS-08 INS-09 INS-10 INS-11 LIM-01 REC-01 REC-04 REC-05 REC-06 REC-07 REC-08 OPS-09 | [[Delayed-Confirmation]] |
 | REC-03 | [[Payment-Recovery]] | policy | - | COR-05 | [[Corridor-Cases]] |
@@ -164,6 +164,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-18 | [[Ordinary-Transfers]] | policy | S077 S051 S204 S186 S194 S197 S227 S228 S230 | SCT-14 REC-07 OPS-09 ACC-11 | [[Ordinary-Cases]] |
 | SCT-19 | [[Ordinary-Transfers]] | policy | S160 | SCT-15 SCT-16 SCT-17 SCT-18 MSG-05 MSG-06 MSG-07 PRF-03 CLR-04 | [[Ordinary-Cases]] |
 | SCT-20 | [[Ordinary-Transfers]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-19 | [[Ordinary-Cases]] |
+| SCT-21 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-04 SCT-05 SCT-07 SCT-19 CLR-01 CLR-06 MSG-05 REC-05 REC-07 REC-08 | [[First-Payment-Cases]] |
 | OPS-01 | [[Operational-Evidence]] | policy | S079 S203 | - | [[Operational-Evidence]] |
 | OPS-02 | [[Operational-Evidence]] | policy | S202 S203 | - | [[Operational-Evidence]] |
 | OPS-03 | [[Operational-Evidence]] | policy | S079 S201 | OPS-01 | [[Operational-Evidence]] |
