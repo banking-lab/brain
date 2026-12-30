@@ -98,6 +98,9 @@ def finish(args):
                      "-f", "merge_method=squash")
         require(result["merged"], "Merge failed.")
         print("Merged", result["sha"])
+        # The merge stands even if this fails. The next merge or a run by hand repairs it.
+        if subprocess.run([sys.executable, "-B", "scripts/issues.py", "--apply"]).returncode:
+            print("WARNING: The issues do not match the queue. Run python3 -B scripts/issues.py --apply again.")
 
 
 if __name__ == "__main__":

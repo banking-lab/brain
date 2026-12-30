@@ -27,7 +27,7 @@ RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
-SKILLS = "ingest-directive shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+SKILLS = "ingest-directive manage-product shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
 
 # Shaped like rule IDs in these notes but naming something else.
 NON_RULES = {
@@ -437,6 +437,11 @@ class Audit:
                 reasons.append(f"missing {label.lower()} for this revision")
         return revision, reasons
 
+    def ready(self):
+        """Return the rules that pass. Without an approval line none can, and working out every other revision takes minutes."""
+        named = {line.split()[3] for line in self.log.splitlines() if re.match(r"- Owner approved \S+ ", line)}
+        return [rid for rid in self.defs if rid in named and not self.readiness(rid)[1]]
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -619,7 +624,7 @@ def main(argv=None):
           "Run --review for draft questions and prose locations.")
     print(f"{len(audit.source_issues)} sources need review, "
           f"{sum(row[-1] == '-' for row in audit.matrix.values())} rules lack indexed examples, "
-          f"{sum(not audit.readiness(r)[1] for r in audit.defs)} rule scopes pass recorded readiness checks.")
+          f"{len(audit.ready())} rule scopes pass recorded readiness checks.")
     return 0
 
 
