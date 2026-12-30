@@ -90,7 +90,7 @@ Use the first row that fits.
 |---|---|
 | Given under a power that the holder named in the record did not give | The person had no authority, although the record showed it. The holder's statement is a denial of every order that this person gave, and EXC-07 to EXC-12 decide. An order not sent is stopped at once and ends when the holder is verified |
 | Needs several signatures, and one signer loses the power before the last one signs | That signature no longer counts. The order was not yet given. It waits for another valid signature until its time limit. This is a local choice. If the power is given back after an unproved notice, the signature counts again |
-| Given in the risky time and before the block, under a power that was recorded with a login reported lost or misused | Point 8 of **Recording a power** decides |
+| Given before the block, under a power that was recorded in the risky time with a login reported lost or misused | Point 8 of **Recording a power** decides |
 | Given while the power was in force, not sent yet | It goes on (CFG-06). The holder is shown it with the confirmation of the end and can withdraw it as far as the product allows, or deny it. After an objection or a notice of leaving on a joint account, **Objection** in [[Joint-Account-Events]] decides instead |
 | Given while the power was in force, sent | It keeps its normal result. After an objection or a notice of leaving on a joint account, **Objection** in [[Joint-Account-Events]] decides instead, which at MA contests an order that is not finally debited |
 | Given after the bank received the notice | Refuse it as FORBIDDEN before any hold |
