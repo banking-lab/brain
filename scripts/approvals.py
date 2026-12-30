@@ -134,6 +134,9 @@ COMMON = {"Business-Specifications": ("## Common behavior for every rule",)}
 # The deadline B and the calendar that says which days are open.
 DEADLINE = ("Research draft", "Use a unique posting role")
 READS = {
+    "Account-Contract": {**COMMON},
+    "Bank-Administrators": {**COMMON},
+    "Signing-Keys": {**COMMON},
     "Account-Change-Basics": {**COMMON, "Account-Holder-Events": ("## A sent order that settles", "**Orders without valid consent.**"),
                               "Account-Lifecycle": ("**Returned payments.**",), "Joint-Account-Events": ("## Objection",), "Stopped-Payments": ("## How a stop ends",)},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
