@@ -16,11 +16,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | CFG-03 | [[Bank-Configuration]] | policy | S037 | - | [[Delayed-Confirmation]] |
 | CFG-04 | [[Bank-Configuration]] | policy | S037 | ACC-09 CFG-06 | [[Delayed-Confirmation]] |
 | CFG-05 | [[Bank-Configuration]] | policy | S037 S050 S053 S076 S077 S078 S079 S080 S081 S082 S083 S084 S085 | - | [[Delayed-Confirmation]] |
-| CLR-01 | [[Clearing-Settlement]] | policy | S045 S161 | CFG-02 MSG-01 MSG-09 | [[Clearing-Cases]] [[Ordinary-Cases]] |
-| CLR-02 | [[Clearing-Settlement]] | policy | S045 S161 | CLR-01 CLR-07 | [[Clearing-Cases]] [[Ordinary-Cases]] |
+| CLR-01 | [[Clearing-Settlement]] | policy | S045 S160 S161 | CFG-02 MSG-01 MSG-09 | [[Clearing-Cases]] [[Ordinary-Cases]] |
+| CLR-02 | [[Clearing-Settlement]] | policy | S045 S161 S176 | CLR-01 CLR-07 | [[Clearing-Cases]] [[Ordinary-Cases]] |
 | CLR-03 | [[Clearing-Settlement]] | policy | S050 S053 | CFG-02 MSG-09 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
 | CLR-04 | [[Clearing-Settlement]] | policy | S045 S053 | CLR-07 CLR-03 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
-| CLR-05 | [[Clearing-Settlement]] | policy | S045 S053 S160 | CLR-01 CLR-03 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
+| CLR-05 | [[Clearing-Settlement]] | policy | S053 S160 S161 | CLR-01 CLR-03 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
 | CLR-06 | [[Clearing-Settlement]] | policy | S045 S053 | CLR-04 CLR-05 MSG-08 | [[Clearing-Cases]] [[Delayed-Confirmation]] |
 | COR-01 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | MAD-07 CFG-03 | [[Corridor-Cases]] |
 | COR-02 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | CFG-03 | [[Corridor-Cases]] |
