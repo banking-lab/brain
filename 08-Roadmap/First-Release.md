@@ -45,17 +45,17 @@ The share says nothing about the design or about work on rules that are missing.
 | The bank's own books | OWN-01 OWN-02 OWN-03 OWN-04 BKS-01 BKS-02 DAY-01 DAY-02 | BKS-04 |
 | The bank's own money | LIQ-01 LIQ-02 | LIQ-03 LIQ-06 LIQ-07 |
 | What a person sees | VEW-01 VEW-02 VEW-03 VEW-04 VEW-05 VEW-06 | |
-| Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 | |
+| Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 NCK-01 NCK-02 NCK-03 NCK-04 NCK-05 | |
 | What the customers read | INF-01 INF-03 INF-04 INF-05 INF-06 INF-09 | INF-10 CPL-01 |
 | Names and signs of crime | SUS-04 SUS-12 | SUS-02 SUS-03 SUS-05 SUS-07 SUS-08 SUS-09 SUS-10 SUS-11 |
 | Messages | MSG-01 MSG-02 MSG-03 MSG-04 MSG-05 MSG-07 MSG-08 MSG-09 PRF-02 PRF-03 | |
 | The payment from the hold to its end | SCT-01 SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-08 SCT-09 SCT-10 SCT-11 SCT-12 SCT-13 SCT-14 SCT-18 SCT-20 SCT-21 | SCT-15 SCT-16 SCT-17 SCT-19 SCT-22 ACC-25 ACC-26 ACC-27 ACC-28 |
-| The service | CLR-01 CLR-02 CLR-04 CLR-05 CLR-06 CLR-07 CLR-08 | |
-| A missing or doubtful result | REC-01 REC-05 REC-07 REC-08 | EXC-01 EXC-07 WAP-04 |
+| The service | CLR-01 CLR-02 CLR-04 CLR-05 CLR-06 CLR-07 CLR-08 SVC-01 SVC-02 SVC-03 SVC-04 SVC-05 SVC-06 SVC-07 SVC-08 | |
+| A missing or doubtful result | REC-01 REC-05 REC-07 REC-08 | EXC-01 EXC-07 WAP-02 WAP-04 |
 | Events handed to a person | HND-01 HND-02 HND-03 | |
 | Evidence for the judge | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 | OPS-07 |
 
-An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. Every rule that the steps in [[First-Payment]] name is in it.
+An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. The rules of [[Handed-Over-Cases]], [[Name-Check-Link]] and [[Service-Setup]] came later and fill gaps that the first reader had found. Every rule that the steps in [[First-Payment]] name is in it.
 
 ## Why rules are held up
 
@@ -85,21 +85,16 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | A short admission of two made-up customers whom the run declares as checked |
 | 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-04 LGN-05 | A part for one person with one login that is handed over in person |
 | 7 | OWN-01 to OWN-04, BKS-01 BKS-02, DAY-01 DAY-02, LIQ-01 LIQ-02 | A part without MA, exchange and old accounts. It must not build on step 8 |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08 | A part for one service and two banks. It comes last, because it names most of the others |
+| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | A part of the SYS and KEY rules for one service and two banks. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on it. It comes last, because it names most of the others |
 
-**What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key.
+**What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key, as **The rehearsal** in [[Service-Setup]] allows.
 
 ## What no rule covers yet
 
-The same reader found these points. The share above does not count them.
+The same reader found these points. The share above does not count them. Five more are drafted now and stand in the list: the question for the name check in [[Name-Check-Link]], and in [[Service-Setup]] the setup of the service, the rehearsal, the cause of the rejected payment and what FR does if it never hears of a payment.
 
 | Missing | Why it matters |
 |---|---|
-| The way in which BE asks FR for the name check | [[Bank-Keys]] and [[Message-Contracts]] define no link and no message for it. A design of the third step of the order cannot start without them |
-| How the service itself is set up, and who may take part in it | No rule covers its store, its start or its people |
-| A rehearsal before the opening | KEY-07 asks for payments before customers can use the link, and only an open bank takes payments. A sentence must allow the rehearsal in a separate run |
-| Why the payment of the third run is rejected | Several causes are possible. Too little cover brings rules on the bank's own money with it |
-| What FR does if it never hears of a payment that settled | SCT-21 speaks only of the payer's bank |
 | Where the freeze list and the result of the crime check come from | The run must declare both |
 | Strong authentication and the reading rights of the judge | Both stand only in the text around a rule, so no list or matrix shows them |
 | A customer who cannot perceive a warning | Every order has a name check that must reach the payer. The two customers have declared no such need. The design of the screens must still pass each warning to a screen reader before the payer can go on. A rule for the rest is being drafted elsewhere |
