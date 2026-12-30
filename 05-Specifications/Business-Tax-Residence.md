@@ -27,6 +27,7 @@ The laws of all three countries ask a bank to find out where a business that ope
 3. *Is it plausible?* The bank compares it with the papers of the opening. If the two do not fit, it asks for an explanation or a new statement before it decides. A seat in one country and a management in another need an explanation. A branch, a customer or a supplier abroad alone does not.
 4. *Resident nowhere.* A company can say that it is resident for tax in no country, for example because only its partners pay tax. This is a complete statement if it also gives the address of its main office. The bank then records the country of that office.
 5. *Who is not asked.* A signer or a representative who is no owner states nothing about their own residence. The same holds for a board member at MA whom the bank identifies only by its local choice.
+6. *An owner statement that nobody needs.* An active company may hand one in unasked. The bank uses it for nothing and tells the company that it was not needed. It is a paper that no rule asked for, so the owner can have it erased under PDA-06 in [[Personal-Data]].
 
 ## Active or passive
 
@@ -55,7 +56,7 @@ A company is active if one of these grounds fits (S625 Annex I section VIII D, S
 3. *How many.* All of them. At BE every board member of an association is an owner. An association without profit that is active avoids this question.
 4. *A group of persons.* At BE the people for whom an association works can count as owners as a group. A group has no residence. The bank records the group and asks about the named persons.
 5. *An owner whom the bank already knows.* The owner may be a private customer of the same bank. The bank does not tell the company what it knows from that account. It may use the statement in that file only if the owner agrees. If that file contradicts the company, the bank asks the owner directly and tells the company only that a statement about an owner is not yet complete.
-6. *Which banks.* BE and FR ask this only for a passive company. The Moroccan law says that a customer hands in statements about the owners “where applicable” and leaves the rest to a regulation that was not found (S626 Art 214 V). The suggestion is the same line as at BE and FR. The published form of a Moroccan bank draws it there too (S713). Question 106 in [[Owner-Choices]] asks.
+6. *Which banks.* BE and FR ask this only for a passive company. The Moroccan law says that a customer hands in statements about the owners “where applicable” and leaves the rest to a regulation that was not found (S626 Art 214 V). The suggestion is the same line as at BE and FR. The published form of a Moroccan bank draws it there too (S713). Question 103 in [[Owner-Choices]] asks.
 
 ## No statement at the opening
 
@@ -64,7 +65,7 @@ A company is active if one of these grounds fits (S625 Annex I section VIII D, S
    - BE and MA. The laws order the statement at the opening and do not name the result of its absence (S624 Annex III part IV, S626 Art 214 V). That nothing opens is a reading.
 2. *What does not count as missing.* The answer on active or passive. A reason why there is no tax number, if it is plausible. A statement about an owner that the company gave and the owner did not sign.
 3. *BE, days that run.* The ten business days run from the request, also without the statement. On business day 8 at the latest the bank says that the statement is missing and offers to take the request back and hand it in again, so that no refusal is counted.
-4. *BE, late paper.* The directive speaks since 2026 of exceptional cases in which a bank cannot get the statement in time and then uses the steps for old accounts (S715 Annex I section VII Aa). A Belgian bill that is reported to be law since 2026 repeats it (S714 Art 43). Neither says which cases these are. The suggestion is not to open on this basis. Question 107 in [[Owner-Choices]] asks.
+4. *BE, late paper.* The directive speaks since 2026 of exceptional cases in which a bank cannot get the statement in time and then uses the steps for old accounts (S715 Annex I section VII Aa). A Belgian bill that is reported to be law since 2026 repeats it (S714 Art 43). Neither says which cases these are. The suggestion is not to open on this basis. Question 104 in [[Owner-Choices]] asks.
 5. *A bank that was named.*
    - BE. The grounds on which a bank named by the chamber can refuse do not include a missing statement (S590 VII.59/6), while S624 orders it. REVIEW decides before the last day, and until then nothing opens.
    - FR. The bank puts the statement on its list of documents by business day 3. If it does not come, nothing opens, and the bank tells the Banque de France that the statement is missing.
@@ -88,7 +89,7 @@ A company is active if one of these grounds fits (S625 Annex I section VIII D, S
 
 1. *Which facts.* The company sells its business and lives on rent or interest, an association loses its freedom from tax, or a winding up is taken back. The end of the 24 months of the ground “start” is such a fact by itself. So is the first yearly look for a company that stated what it expected.
 2. *The question.* The bank asks within 30 days which ground fits now. In the same letter it asks for the statements about the owners, in case none does.
-3. *The answer.* If a ground fits, nothing else changes and the owners need not be named. The bank deletes no statement that came anyway, and it asks for no more.
+3. *The answer.* If a ground fits, nothing else changes and the owners need not be named, and the bank asks for no more. A statement about an owner that came anyway is treated as point 6 of **What the company states** says.
 4. *No answer on the ground.* After 60 days the bank treats the company as passive from the day of the fact. French guidance says that a company counts as passive if no plausible statement comes, and that the procedure with a second question does not cover the ground (S711 paragraph 240). The 60 days and the effect from the day of the fact are local choices. A paper in the hands of the bank or a public register that clearly shows a ground is enough to leave it active.
 5. *The owners then.* Their statements were asked in the same letter, so the times of **A residence becomes doubtful** run for them from its receipt. A company that answers neither question gets the second question about the owners only. The texts read do not say when these times begin. This is a local choice.
 6. *Active later.* A passive company can prove a ground at any time. It is active from the day on which the bank has the proof, and open questions about its owners end.
@@ -105,7 +106,7 @@ A company is active if one of these grounds fits (S625 Annex I section VIII D, S
 
 ## Choices for the owner
 
-[[Owner-Choices]] holds them with a suggestion each. Question 106 asks for whom MA wants statements about owners, and question 107 whether BE may open before the statement is there.
+[[Owner-Choices]] holds them with a suggestion each. Question 103 asks for whom MA wants statements about owners, and question 104 whether BE may open before the statement is there.
 
 ## When to look again
 

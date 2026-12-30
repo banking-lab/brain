@@ -24,8 +24,8 @@ S335, S401, S624, S625 and S626 were already in the registry and were read furth
 
 | Doubt | Draft position |
 |---|---|
-| Does MA want statements about the owners of every company? | Only of a passive one. Question 106 |
-| May BE open without a statement in an exceptional case? | No. Question 107 |
+| Does MA want statements about the owners of every company? | Only of a passive one. Question 103 |
+| May BE open without a statement in an exceptional case? | No. Question 104 |
 | Must a named bank at BE open for a company without a statement? S590 lists no such ground | REVIEW decides before the last day, and nothing opens until then |
 | What does a company without a first year state? | What it expects, and the bank asks again at the first yearly look |
 | When do the times for the owners begin if the company becomes passive by silence? | With the letter that asked both questions |

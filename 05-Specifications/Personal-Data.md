@@ -107,7 +107,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 
 ## Erasure
 
-1. *What goes on request.* Data for advertising, data that were used only with a consent that is now taken back, contact data and names of use that no rule needs, copies that were made without need, and wrong data that no proof needs. They go within ten business days at BE and FR and within ten days at MA.
+1. *What goes on request.* Data for advertising, data that were used only with a consent that is now taken back, contact data and names of use that no rule needs, copies that were made without need, papers that no rule asked for, and wrong data that no proof needs. They go within ten business days at BE and FR and within ten days at MA.
 2. *What stays.* For each other kind of data the answer names the law or the claim that needs it and the period in **How long data stay**. A person with an open account learns that the contract needs them too. They can end the account under [[Ending-Accounts]], and the bank does not take the request as that.
 3. *After the end of the relationship.* Data that stay are taken out of daily use. The bank uses them only for a duty by law, a claim, money that it still owes, a request of the person and the proof of these. They are used for no advertising and for no new decision about an account.
 4. *The end of a period.* The bank erases within one month after the last day, without being asked. It also erases what the control file holds.
@@ -123,7 +123,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Identity, documents, purpose, checks and analyses | Ten years after the relationship ends (S520 Art 60) | Five years after the account closes (S335 L. 561‑12) | Ten years after the relationship ends (S253 Art 7) |
 | Payments with their order, messages and proofs | Ten years after the payment (S520 Art 60) | Ten years after the end of the year in which it was booked (S377) | Ten years after the payment (S253 Art 7) |
 | Books | The same. The law asks for seven years (S371 III.88) | The same (S377) | The same, as a proposal |
-| Contract, powers, consents, letters, complaints, recorded calls about them | Ten years after the relationship ends, as a proposal | Five years after it, as a proposal | Ten years after it, as a proposal |
+| Contract, powers, consents, statements on tax residence, letters, complaints, recorded calls about them | Ten years after the relationship ends, as a proposal | Five years after it, as a proposal | Ten years after it, as a proposal |
 | A request for an account that the bank refused | Five years after the refusal, as a proposal | The same | The same |
 | A request for an account that lapsed or was withdrawn | One year after that day, as a proposal | The same | The same |
 | Looks into a file, sign-ins and technical data | 18 months, as a proposal, because a payment can be denied for 13 months. Data that prove a payment stay with the payment | The same | The same |
@@ -132,6 +132,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | An objection to advertising | As long as the bank holds anything about the person | The same | The same |
 
 - If one piece of data belongs to two lines, the later day counts, and only for the purpose of that line.
+- For an owner, a director, a board member, an agent or a person whom the bank checked because of the money of a group (ASC-09), the relationship is that of the account for which the bank recorded them. Their data stay as long, also if they leave earlier. This is a proposal, because the texts name the customer relationship and not the part of one person.
 - With several accounts, the relationship ends with the last one. A payment has its own period from its own day.
 - Money that is owed to a former customer is no reason to keep everything. The bank keeps what it needs to recognise the person and to pay them, as long as it can still owe the money. The same holds for money that went to a public fund, until the claim period in [[Dormant-Accounts]] ends. The privacy officer looks every ten years whether less is enough.
 - From 10 July 2027 Regulation (EU) 2024/1624 asks BE and FR to keep the data of the first line for five years and then to erase them, also after a refusal (S523 Art 77). BE then changes ten years to five unless a law allows more. That is a task for a review before that day.
@@ -156,7 +157,8 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Heir at FR | What the settlement of the estate needs, with the proof of being an heir: accounts, balances and the entries that matter for it. A wish that the holder left with the bank comes first, and so does the person named in it. An heir can ask that the use of the data ends and that the death is recorded, and the bank proves without cost that it did so (S652 Art 85). A dispute between heirs goes to the court |
 | Heir at MA | As at BE. The law gives rights to the person themselves. The model of the CNDP counts heirs among the people concerned and the possible receivers (S657), so giving them this is possible |
 | Sole trader | They are a person. All data of the business account are own data too |
-| Company | No right under this note, because its data are not personal data. The contract and [[Customer-Information]] say what it gets. Its director, agent and owner each get own data and nothing about the others |
+| Company or association | No right under this note, because its data are not personal data. The contract and [[Customer-Information]] say what it gets. Its director, board member, agent and owner each get own data and nothing about the others |
+| Person behind the money of a group (ASC-09) | Own data that the bank holds because of the group. Nothing about the account or the other persons |
 | Payer or payee without an account here | The data of the payment that concern them, if they name day, amount and account number. If that leaves a doubt, they show who they are. Nothing about the account or person of the customer beyond what the payment itself showed them |
 | Person whose request for an account was refused | Own data, and the reason as OPN-05 allows. The sentences of **What the bank does not show** are the same as for all |
 | Somebody in whose name another person opened an account | **Somebody else activated it** in [[First-Logins]] comes first. After the proof of identity the data in their own name. Nothing about the account or the other person |
