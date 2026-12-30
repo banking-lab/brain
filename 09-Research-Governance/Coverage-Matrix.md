@@ -241,7 +241,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-05 | [[Wrong-Account-Payments]] | policy | S077 S502 | ACC-11 ACC-12 SCT-15 EXC-04 EXC-10 | [[Wrong-Account-Cases]] |
 | WAP-06 | [[Wrong-Account-Payments]] | policy | S077 S502 S504 | WAP-03 SCT-01 SCT-02 SCT-16 EXC-05 EXC-06 SUS-05 SUS-03 | [[Wrong-Account-Cases]] |
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 CPL-04 CPL-05 UNF-07 | [[Wrong-Account-Cases]] |
-| WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-14 | [[Wrong-Account-Cases]] |
+| WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-14 UNF-06 | [[Wrong-Account-Cases]] |
 | OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | - | [[Account-Opening-Cases]] |
 | OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
@@ -257,7 +257,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
-| DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-11 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 FHM-03 | [[Dormant-Account-Cases]] |
+| DRM-04 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 DRM-02 DRM-03 ACC-07 ACC-08 ACC-11 ACC-13 ACC-18 ACC-19 ACC-22 SUS-02 SUS-10 FHM-03 SUS-11 | [[Dormant-Account-Cases]] |
 | DRM-05 | [[Dormant-Accounts]] | mixed | S527 S528 S529 S335 S258 S531 | DRM-04 | [[Dormant-Account-Cases]] |
 | DRM-06 | [[Dormant-Accounts]] | mixed | S527 | DRM-04 ACC-11 | [[Dormant-Account-Cases]] |
 | UNF-01 | [[Unfinished-Payments]] | policy | S077 S371 S335 S540 S447 S450 S541 | REC-03 | [[Unfinished-Payment-Cases]] |

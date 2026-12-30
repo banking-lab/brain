@@ -372,13 +372,13 @@ Findings 5, 7 and 8 share a cause. The drafts were compared with each other, but
 | R8 | Freeze | Only a holder could contest a freeze, not an heir, agent or director | [[Stopped-Payments]] SUS-11 |
 | R9 | Freeze | Another holder who asked for damages got no answer | [[Stopped-Payments]] SUS-11 |
 | R10 | Unused account | A death learned late at BE could end a period already running | [[Dormant-Accounts]] |
-| R11 | Blocked login | A text that starts a period stayed in a mailbox that only a thief could open | [[Lost-Logins]] LGN-03 |
+| R11 | Blocked login | A text that starts a period stayed in a mailbox that only a thief could open | [[Lost-Logins]] LGN-01 |
 | R12 | Blocked login | A payout that reached another former holder counted as not received | [[Lost-Logins]] LGN-08 |
 | R13 | Complaint | Heirs could learn what the dead holder had done | [[Customer-Complaints]] |
 | R14 | International order | The payer at MA was told to wait and not that a withdrawal was still possible | [[Wrong-Account-Payments]], WAP-07 |
 | R15 | International order | The right to withdraw at MA had no end if no debit followed | [[Unfinished-Payments]] UNF-07 |
 | R16 | Open loss | A denial after the money was given back could not be taken back | [[Unfinished-Payments]] UNF-06 |
-| R17 | Company | A company's acceptance had no effect on an order not yet sent | [[Payment-Exceptions]] EXC-09, [[Lost-Logins]] |
+| R17 | Company | Two notes disagreed on whether a company can accept an order not yet sent. It cannot | [[Payment-Exceptions]] EXC-09, [[Lost-Logins]] |
 | R18 | Wrong amount | The payee was asked for the whole and told of a wrong account | [[Wrong-Account-Payments]] |
 | R19 | Wrong amount | Nobody decided about the ordered amount if the recovery failed | [[Wrong-Account-Payments]] WAP-08 |
 | R20 | Wrong amount | The bank between could pass on the rest after the refund | [[Wrong-Account-Payments]] WAP-08 |
@@ -387,8 +387,8 @@ Findings 5, 7 and 8 share a cause. The drafts were compared with each other, but
 | R23 | Several signatures | An order with a rate could never be signed in time | [[Account-Mandates]] MND-02 |
 | R24 | Freeze | The time to ask a payee ran out during a freeze by mistake | [[Payment-Exceptions]] EXC-12 |
 | R25 | Stop | An ended order whose hold stays had no text for the payer | [[Stopped-Payments]] |
-| R26 | Blocked login | A question to a payee or payer went to the closed mailbox | [[Lost-Logins]] LGN-03 |
-| R27 | Joint account | Two notes asked for different agreements before a debit of the ordered amount | [[Joint-Account-Claims]] |
+| R26 | Blocked login | A question to a payee or payer went to the closed mailbox | [[Lost-Logins]] LGN-01 |
+| R27 | Joint account | Two notes asked for different agreements before a debit of the ordered amount | [[Joint-Account-Claims]], [[Payment-Exceptions]] |
 
 The shared cause is that each correction was reviewed against the finding that it answers. Nobody asked which other correction meets the same person on the same day.
 
