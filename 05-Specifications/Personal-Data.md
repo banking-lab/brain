@@ -1,0 +1,185 @@
+# Personal data
+
+Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+A bank keeps data about its customers and about other people. This note says what a person can ask BE, FR or MA about their own data: a copy, a correction, an erasure and an end to some uses. It also says how long the bank keeps data and what it may not show. Sources and limits are in [[Personal-Data-Evidence]]. Public cases are in [[Personal-Data-Cases]].
+
+**Which rule comes first.** How a new name, address or telephone number is proved and made safe is in [[Customer-Data]] and LGN-07 of [[Lost-Logins]]. What may be said about a stopped payment is in [[Stopped-Payments]]. A wrong entry in the books is corrected under [[Book-Controls]]. The technical records of a test run follow OPS-05 in [[Operational-Evidence]]. Statements and contract texts that a holder may ask for at any time stay with [[Customer-Information]]. Nothing here lifts a block, ends an account or moves money.
+
+**Words**
+
+- *Own data* is what the bank holds about a living person, in any form. Letters, recorded calls and notes of the staff belong to it. Data about a company alone do not.
+- The *service file* holds what the bank needs for the account, the payments, the contract, complaints and advertising.
+- The *control file* holds what the bank keeps only because of the laws on crime money and listed names: alerts, results of comparisons, the risk level, analyses, reports and what follows from them. The desk that answers authorities keeps its record apart in the same way.
+- What the person gave the bank, such as a name or a document, is in the service file, also if the control file uses it.
+- The *privacy officer* is the person whom each bank names for these requests. No operator with an open case about the person takes this part.
+
+**Counting.** Periods count as in [[Counting-Periods]]. The last day of the bank for an answer at BE or FR that is a closed day moves to the next business day, because the EU rule says so (S647 point 161). At MA it never moves.
+
+| Rule | Condition | Decision |
+|---|---|---|
+| PDA-01 | A person is about to give the bank data, or a purpose changes | Tell them what **What the bank says first** lists. |
+| PDA-02 | Somebody asks the bank about personal data | Record it and find out who asks, as **A request arrives** says. |
+| PDA-03 | A person asks to see their own data | Give **The copy**. |
+| PDA-04 | Any answer under this note goes out | It carries the sentences of **What the bank does not show**, whatever the bank holds. |
+| PDA-05 | A person says that own data are wrong or incomplete | Follow **Correction**. |
+| PDA-06 | A person asks for an erasure, or a period in **How long data stay** ends | Follow **Erasure**. |
+| PDA-07 | A person does not want a use of their data | Follow **Ending a use**. |
+| PDA-08 | The person who asks is no holder of an account, or asks about somebody else | Follow **Other people**. |
+| PDA-09 | A request is open | Answer by the last day in **Time**. A refusal follows **Refusing**. |
+
+## What the bank says first
+
+Before a person hands over data for an account, the bank gives a short text, free of charge and in plain words. The same text can be read at any time.
+
+1. The bank, its address and how to reach the privacy officer.
+2. Each purpose with its reason: the contract, a named law, an own interest that is named, or the person's consent.
+3. Who receives data: the banks and services that a payment passes, tax offices and registers to which every account is reported, and firms that work for the bank.
+4. That a payment to another country takes data there. For MA and the EU countries the text names what permits it.
+5. The periods in **How long data stay**.
+6. What the person can ask, how, and to whom they can complain.
+7. Which data are needed for the account and what follows without them.
+8. Whether a machine alone decides anything that matters for the person, and how.
+9. The sentences of **What the bank does not show**. At BE this is also the warning about the law on crime money that every new customer must get (S520 Art 64).
+
+If the bank gets data about somebody from another source, it gives this text to that person within one month. It adds the source. It does not write to the payee or payer of a payment who is no customer, because their own bank told them and the bank often has no address. The text is then on the public site. That is a reading of the exception for an effort out of proportion.
+
+If a bank wants to use data for a new purpose, it says so first. Data collected only for checks on crime money get no other purpose.
+
+## A request arrives
+
+1. *Any way.* A letter, an e-mail, the mailbox, a call or a visit to any part of the bank is enough. No form and no legal word is needed, and nobody has to give a reason. Spoken words are written down, and the person gets that text.
+2. *Receipt.* The bank confirms the request within two business days, with the day on which it arrived and the last day for the answer.
+3. *A hold.* From the receipt until 90 days after the answer, nothing that the request could cover is erased, also if its period ends. If the person complains or sues, the hold lasts until that is over. The answer names the ordinary period and does not say that something is kept longer.
+4. *Who asks.* A sign-in with strong authentication is enough. So are the checks of **Who is at the counter** in [[Branch-Orders]]. For any other way the bank calls or writes back by a contact that it knew before. It asks for one more fact only if a real doubt is left, and says which. It asks nobody for a copy of an identity document as a routine. The law at MA lets a bank ask for one with a written request (S656 Art 35). As a local choice MA asks only if the person has no login and does not come to a branch. The bank erases that copy after the check.
+5. *Danger.* A thief with a login would like a full copy. The bank therefore sends a notice of each request to a contact that it knew before. For a request in the risky time of [[Lost-Logins]], or within seven days after a new login, device, address or number, the owner first confirms by that contact. Without a confirmation the copy waits, and the notice says why.
+6. *Too vague.* “All my data” is clear. If the bank cannot tell what a person means, it asks once and says what it will give without an answer.
+7. *With a complaint.* A message that also shows dissatisfaction is a complaint too. Both periods run apart, and neither answer waits for the other. A request is no reason to end an account, to raise a risk or to refuse a service.
+
+## The copy
+
+1. *At once.* A person with a login can download at any time: identity and contact data, accounts, entries, payments, statements, powers, consents and the texts in the mailbox. It is one file that people can read and one that a program can read. Without a login the bank prints it at a branch or sends it to the known address.
+2. *The rest.* The download says what else exists and how to ask for it: letters, notes of staff, complaints, recorded calls, sign-ins and technical data. Whoever asked for everything gets both parts without asking twice.
+3. *With it.* For each kind of data: the purpose, the source, the period and who received it. The bank names the actual receivers, such as the other bank of a payment. For receivers that the law keeps secret it uses the sentences of **What the bank does not show**. The answer also says what a machine decided and by which logic.
+4. *Data, not always papers.* The person gets the data complete and unchanged. They get the whole document if the data cannot be understood without it. A recorded call comes as sound or as a complete text.
+5. *Who looked at the file.* If asked, the bank gives the day and the purpose of each look into the service file. It gives no name of an employee. If the person needs the name to defend a right, the privacy officer weighs that. Everybody is told that looks for the checks of **What the bank does not show** are not listed.
+6. *Data about others.* A payment shows the other side as a statement does. A holder of a joint account sees the whole account and who gave each order. Papers, address, sign-ins, letters and other accounts of the other holder are left out. If something is left out for another person, the answer says that and gives the rest.
+7. *Notes about fraud.* They are in the service file. The bank leaves out only what would show another person or how the check works, and says so. A note that speaks of crime money, a report or a listed name belongs in the control file. If the person who prepares the copy finds one in the service file, compliance takes it out before the copy leaves.
+8. *Free.* The copy costs nothing, also a second one and also on paper. This is a local choice beyond the first copy.
+9. *On the way.* The file goes through the mailbox, over the counter or by registered letter, never by open e-mail.
+
+## What the bank does not show
+
+Every download, copy and answer under this note ends with the same sentences, for every person and whatever the bank holds.
+
+> “The laws on crime money and on listed people oblige us to make checks. We cannot show what we keep for these checks or say whether there is anything about you. The law can also oblige us to give data to authorities. We do not say in a single case whether we were asked. Everybody who asks gets these sentences.”
+
+| Bank | Then follows | Law |
+|---|---|---|
+| BE | “You can complain to the data protection authority. It will tell you only that it has checked.” | S520 Art 65 takes away the right to see, to correct and to object for data collected for these checks |
+| FR | “You can ask the CNIL to look at these data for you.” | S335 L. 561‑45 leads the request to the CNIL |
+| MA | “You can turn to the CNDP.” | S253 forbids to reveal a report. S254 Art 2 leaves out data collected under a special law. That this covers the control file is a reading |
+
+1. *Nothing else speaks.* The bank adds no hint: no “at present”, no extra delay, no longer list for one person, no gap that one could count. The list of looks, the receivers and the periods are the same for everybody in the same situation.
+2. *Time.* A reason to answer later is never the control file. If compliance has to take something out, it does so within the ordinary time.
+3. *A direct question.* “Did you report me?” gets the same sentences and no other word. That is so on the telephone too.
+4. *What the person knows already.* A block or a freeze that the bank has told them about is not hidden. The copy shows it in the words of that notice.
+5. *What they gave themselves* is always shown. The bank does not say that it has used it for a check.
+6. *Two people compare.* The sentences stay the same before and after an event and for two holders of one account.
+
+## Correction
+
+1. *A fact has changed or was never right.* The person says what is right and shows a proof where [[Customer-Data]] or [[Account-Opening]] asks for one. The bank corrects it without cost. The old value stays in the record with its days and is used no more.
+2. *The proof is missing.* The bank answers in time all the same: what it changes, what it needs and how to complain. At MA it also gives a dated receipt with the reason for the delay and asks the CNDP for more time at once (S656 Art 36).
+3. *A mistake in the books.* An entry is never overwritten. [[Book-Controls]] adds a linked one, and the copy shows both.
+4. *A payment that really happened* stays as it was ordered, with the name and the text that the payer entered. A wish to have the money back follows [[Wrong-Account-Payments]] or [[Payment-Exceptions]]. The person can have a note added.
+5. *A view of the bank*, such as a note of a call. A wrong fact in it is corrected. If the person and the bank do not agree, the statement of the person is added and goes wherever the note goes.
+6. *While it is open.* The bank marks the contested data. Until it has decided, it does not use them for a decision against the person, unless a law orders that. Duties on crime money, freezes and running payments go on.
+7. *Who received it.* Within five business days after the correction the bank tells everybody to whom it gave the wrong data, unless that is impossible. The person hears who they are if they ask. A report to a tax office or a register is corrected in the way that this office prescribes.
+8. *The control file.* If somebody says that the bank thinks wrongly of them, the privacy officer passes the statement on to compliance. The answer is the sentences of **What the bank does not show**. A corrected name or date is corrected there too.
+
+## Erasure
+
+1. *What goes on request.* Data for advertising, a consent that is taken back, contact data and names of use that no rule needs, copies that were made without need, and wrong data. They go within ten business days at BE and FR and within ten days at MA.
+2. *What stays.* For each other kind of data the answer names the law or the claim that needs it and the period in **How long data stay**. A person with an open account learns that the contract needs them too. They can end the account under [[Ending-Accounts]], and the bank does not take the request as that.
+3. *After the end of the relationship.* Data that stay are taken out of daily use. The bank uses them only for a duty by law, a claim, money that it still owes, a request of the person and the proof of these. They are used for no advertising and for no new decision about an account.
+4. *The end of a period.* The bank erases within one month after the last day, without being asked. It also erases what the control file holds.
+5. *A hold* stops this for the data that it needs: an open request, complaint, claim or court case, a question of an authority, money that is still owed or blocked, or an order by law to keep. When the last hold ends, the month starts.
+6. *Copies.* Erased data stay in an older backup until it is overwritten, at the latest 90 days later. Nobody uses them there. After a restore the bank repeats the erasures before it opens, from a list that holds only references.
+7. *Proof.* The bank records which kind of data was erased, for which period and when. The record holds no erased data.
+8. *Firms and receivers.* Firms that work for the bank erase too and confirm it.
+
+## How long data stay
+
+| Data | BE | FR | MA |
+|---|---|---|---|
+| Identity, documents, purpose, checks and analyses | Ten years after the relationship ends (S520 Art 60) | Five years after the account closes (S335 L. 561‑12) | Ten years after the relationship ends (S253 Art 7) |
+| Payments with their order, messages and proofs | Ten years after the payment (S520 Art 60) | Ten years after the end of the year in which it was booked (S377) | Ten years after the payment (S253 Art 7) |
+| Books | The same. The law asks for seven years (S371 III.88) | The same (S377) | The same, as a proposal |
+| Contract, powers, consents, letters, complaints, recorded calls about them | Ten years after the relationship ends, as a proposal | Five years after it, as a proposal | Ten years after it, as a proposal |
+| A request for an account that the bank refused | Five years after the refusal, as a proposal | The same | The same |
+| A request for an account that lapsed or was withdrawn | One year after that day, as a proposal | The same | The same |
+| Looks into a file, sign-ins and technical data | 18 months, as a proposal, because a payment can be denied for 13 months. Data that prove a payment stay with the payment | The same | The same |
+| Recorded calls and messages that belong to nothing above | Six months, as a proposal | The same | The same |
+| A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
+| An objection to advertising | As long as the bank holds anything about the person | The same | The same |
+
+- If one piece of data belongs to two lines, the later day counts, and only for the purpose of that line.
+- With several accounts, the relationship ends with the last one. A payment has its own period from its own day.
+- Money that is owed to a former customer is no reason to keep everything. The bank keeps what it needs to recognise the person and to pay them, as long as it can still owe the money. The privacy officer looks every ten years whether less is enough.
+- From 10 July 2027 Regulation (EU) 2024/1624 asks BE and FR to keep the data of the first line for five years and then to erase them, also after a refusal (S523 Art 77). BE then changes ten years to five unless a law allows more. That is a task for a review before that day.
+
+## Ending a use
+
+1. *Advertising.* The bank sends none without a consent that was given apart from the contract. This is a local choice for every way of sending it. Whoever says no, in any way and without a reason, gets none from the end of the next business day. That is so for profiles made for advertising too. The bank keeps the no and nothing else for this purpose. Messages that a rule requires are no advertising and go on.
+2. *Another use that rests on an interest of the bank.* The person names their situation. The bank stops the use until it has decided. It goes on only if it proves a strong reason or needs the data for a claim.
+3. *A use that a law or the contract needs* goes on. The answer names the law or the contract.
+4. *Keep it but do not use it.* A person at BE or FR can ask for this while data are contested, or if they need data for a claim that the bank would erase. MA does the same as a local choice, and its law also knows a lock (S254 Art 8).
+5. *A decision by a machine.* If a machine alone refused something that matters to the person, a member of the staff looks at it again, hears the person and explains the result. Point 3 of **What the bank does not show** still holds.
+6. *Take the data along.* The file for programs in **The copy** serves this. The bank does not send it to another bank itself, because no agreed way exists between the banks of the lab.
+
+## Other people
+
+| Who asks | What they get |
+|---|---|
+| Holder of a joint account | Own data and the whole account, as point 6 of **The copy** says. A correction of the other holder's data only with that holder |
+| Agent | Own data as an agent. Data of the holder only if the power names this right. A power to order payments is not enough |
+| Verified representative of a holder who lost control | What the appointment covers. The holder can still ask for their own data. If the appointment is unclear on this, REVIEW decides within the time |
+| Heir at BE | The law on personal data gives no right for a dead person as such (S655). [[Account-Holder-Events]] decides what an heir learns about the money. An heir gets data about themselves, such as a claim that has passed to them |
+| Heir at FR | What the settlement of the estate needs, with the proof of being an heir: accounts, balances and the entries that matter for it. A wish that the holder left with the bank comes first. An heir can ask that the use of the data ends and that the death is recorded, and the bank proves without cost that it did so (S652 Art 85). A dispute between heirs goes to the court |
+| Heir at MA | As at BE. The law that was read gives rights only to the person themselves |
+| Sole trader | They are a person. All data of the business account are own data too |
+| Company | No right under this note, because its data are not personal data. The contract and [[Customer-Information]] say what it gets. Its director, agent and owner each get own data and nothing about the others |
+| Payer or payee without an account here | The data of the payment that concern them, if they name day, amount and account number. If that leaves a doubt, they show who they are. Nothing about the account or person of the customer beyond what the payment itself showed them |
+| Person whose request for an account was refused | Own data, and the reason as OPN-05 allows. The sentences of **What the bank does not show** are the same as for all |
+| Former customer | Own data in the periods above. After that the bank says that it holds nothing any more, with the same sentences |
+| Somebody about whom the bank holds nothing | That answer, with the same sentences |
+| Anybody else, such as a wife, an employer or an authority | Nothing under this note |
+
+A wish of a customer at FR for the time after death can be left with the bank in writing or through the login, and can be changed at any time. The bank asks nobody for it.
+
+## Time
+
+| Bank | The download | The complete answer | More time |
+|---|---|---|---|
+| BE and FR | At once | As soon as possible, and at the latest one month after the receipt | Up to two more months if the request is complex or the person sent many. The bank gives the true reason within the first month |
+| MA, copy | At once | On the same business day if possible. If not, a dated receipt with the reason goes out by the next business day, and the bank asks the CNDP for a time at once | The time that the CNDP sets. Until it answers, the bank works towards ten business days, as a local choice |
+| MA, correction or erasure | – | Ten days after the receipt | As for the copy. The law gives ten clear days, which end one day later |
+
+- If the bank asks who the person is or what they mean, the period stops with its question and goes on with the answer. It asks within two business days. Later questions stop nothing.
+- A period that ends without a complete answer opens a case. The person gets what is ready, the true reason and the way to complain. Nothing counts as refused by silence.
+- A request that arrives at the wrong bank gets the answer that it has to go to the other bank. BE, FR and MA do not pass it on, because each keeps its own data.
+
+## Refusing
+
+1. The bank refuses a request only if it can prove that it is clearly without ground or excessive, for example the same complete copy every week. A long file, a dispute or a court case is no such reason. The privacy officer decides and records why.
+2. A right of another person or a law can take out a part. The rest is given.
+3. The answer says what is refused, which general ground applies, and that the person can complain to the authority or go to court: the data protection authority at BE, the CNIL at FR and the CNDP at MA. If the ground is one that must stay secret, the sentences of **What the bank does not show** take its place.
+4. A complaint about the answer follows [[Customer-Complaints]]. The bank does not ask for one before the person goes to the authority.
+
+## What this note leaves open
+
+- Choices for the owner are questions 67 to 69 in [[Owner-Choices]].
+- A mistake by which data reach a stranger is not covered here. The duty to tell the authority and the person needs its own rule.
+- Data of children wait for the question on children in [[Account-Opening]].
+- What permits data to go from BE or FR to MA is the subject of chapter V of the EU regulation (S277). **What the bank says first** names it, and compliance confirms it before the first payment.
