@@ -160,7 +160,7 @@ For G015 the reader had first named D120, which is not a reframing. Asked about 
 
 The reader traced one amount through each changed rule and through the neighbouring rules that do the opposite. For the €80 benefit in Belgium €26.66 is free after 20 days and nothing after 40 days, once the computation is recorded. Nothing is released by time. The day from which the days left count is a local choice, and [[Lifecycle-Evidence]] lists it as open. For the estate the second creditor gets €20, €30 waits and A has €50 at once, whether the release or the return comes first. A script with 720 orders of three measures found no payment above what either reading allows. It left out blocks of the whole balance, freezes and payments to the other creditors. A second script for PR 84 ran 852 orders of an attachment, a credit and a cost, and also found none. It left out several costs or credits, unequal shares, rounding, blocks of the whole balance and freezes together with attachments. At BE and FR the €50 paid with the agent's login is back by the end of the next business day, also when the agent is silent or confirms the order.
 
-[[Held-Money-Options]] is now a fair basis for the owner's choice. All six points above are corrected. It could still say that money held wrongly can harm the holder for good and that the holder may have a claim against the bank.
+[[Held-Money-Options]] is now a fair basis for the owner's choice. All six points above are corrected. The reader asked it to add that money held wrongly can harm the holder for good and that the holder may have a claim against the bank. It now says so.
 
 EXC-01 to EXC-11 each give one safe result. One choice of the owner is open in [[Payment-Exceptions]]: whether an order stands when only somebody who cannot deny it reports it. If it stands, a court could still count the refund deadline from that first report. The owner should also know these consequences before approving:
 
@@ -172,7 +172,7 @@ EXC-01 to EXC-11 each give one safe result. One choice of the owner is open in [
 - The choices for Morocco go further than the official model agreement requires.
 - The new EU regulation will require a review of EXC-07 to EXC-10.
 
-Two places give one result only when two sentences are read together, and one of them read alone gives a wrong amount. They should be made clearer before the owner is asked to approve the rules concerned:
+Two places give one result only when two sentences are read together, and one of them read alone gives a wrong amount. They should be made clearer before the owner is asked to approve the rules concerned. Both were clarified on 30 December 2026 with public cases, and a recheck of the new text is still due:
 
 - An unsent order is opposed by the unit that receives reports of suspicion. It also lacks a required signature or was given with a dead holder's login. **Orders without valid consent** in [[Account-Holder-Events]] says to release the hold. [[Stopped-Payments]] keeps every stop until each ground has ended, but its express priority names only a withdrawal or a denial.
 - One director's login was used, and another director who may bind the company alone denies the order. The table **Who can deny** in [[Payment-Exceptions]] says that another director cannot. The paragraph below it says that a company denies through whoever may bind it alone or together. No public case covers this.
@@ -189,8 +189,7 @@ Seven smaller points can wait:
 - For the debts of one heir, three combinations are not described: returned creditor money together with a cost paid after a credit, the upper limit of a stated debt after a cost, and a cost approved but not yet paid when a credit arrives. In the examples tried no money leaves wrongly.
 - After a refund the bank must prove that the customer gave the order. The text does not say that an agent's act counts as the customer's.
 
-These legal questions are new. They stay here until the notes that own the evidence take them over:
+These legal questions are new. The two of G015 are now open in [[Lifecycle-Evidence]]. The others stay here until the notes that own the evidence take them over:
 
-- **G015** — May an attaching creditor be paid from money that is under a suspicion or an opposition? May or must a bank return a suspicious payment that reached a closed account?
 - **G016 and G017** — May a bank keep the customer's money under an opposition after the order was withdrawn, denied or found invalid?
 - **G017** — If one person who may bind a company alone denies an order that another gave, does the refund deadline start?
