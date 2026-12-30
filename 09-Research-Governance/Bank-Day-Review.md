@@ -47,6 +47,6 @@ Five small suggestions stayed open. They change no result of a case. One asks to
 
 ## Limits
 
-- No law on the accounts, the closing of books or the liquidity of a bank was searched for the review. A later search found no conflict with the ten rules, see [[Bank-Books-Evidence]].
+- No law on the accounts, the closing of books or the liquidity of a bank was searched for the review. A later search found no plain conflict with the ten rules and two points in tension with the law, see [[Bank-Books-Evidence]].
 - The second reader used the HTML version of S077 from the EU Publications Office and not the PDF that [[Source-Registry]] names.
 - Who finally bears an amount that the bank gave back, a restored copy and a shift handover are drafts in other notes.
