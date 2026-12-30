@@ -1,6 +1,6 @@
 # Ledger coordination
 
-Draft for owner review · 2026-12-28 · Research scope approved in [[Decision-Log]]. These local choices are unapproved. Apply [[Business-Specifications]], [[Payment-Rules]] and [[Bank-Adapter-Contract]]. See [[Bank-Infrastructure-Reuse]] for rationale and [[Ledger-Trials]] for public checks.
+Draft for owner review · 2026-12-28 · Research scope approved in [[Decision-Log]]. These local choices are unapproved. Apply [[Business-Specifications]], [[Payment-Rules]] and [[Bank-Adapter-Contract]]. See [[Bank-Infrastructure-Reuse]] for rationale and [[Ledger-Trials]] and [[Ledger-Cases]] for public checks.
 
 ## Select one mode before authorization
 

@@ -72,11 +72,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LGN-07 | [[Lost-Logins]] | policy | S051 S077 S078 | ENT-03 ENT-05 LIM-01 LGN-03 INF-09 | [[Lost-Login-Cases]] |
 | LGN-08 | [[Lost-Logins]] | policy | S077 S371 S335 | LGN-01 LGN-03 EXC-06 EXC-07 EXC-10 EXC-11 EXC-12 WAP-06 UNF-06 END-01 END-05 FHM-02 ACC-11 ACC-20 MND-01 ACC-18 ACC-24 | [[Lost-Login-Cases]] |
 | LIM-01 | [[Payment-Rules]] | policy | S051 S069 S160 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
-| DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | - |
-| DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-04 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-03 R4 | - |
-| DLT-05 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
+| DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | [[Ledger-Cases]] |
+| DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
+| DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
+| DLT-04 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-03 R4 | [[Ledger-Cases]] |
+| DLT-05 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
 | DLT-06 | [[Ledger-Coordination]] | policy | S003 S007 S314 | ADP-02 ACC-02 FX-03 | [[Ledger-Trials]] |
 | DLT-07 | [[Ledger-Coordination]] | policy | S003 S007 S179 | ADP-06 DLT-06 MAD-07 | [[Ledger-Trials]] |
 | DLT-08 | [[Ledger-Coordination]] | policy | S003 S007 S308 S309 S311 | DLT-06 DLT-07 DLT-09 DLT-10 ADP-04 ADP-05 R4 | [[Ledger-Trials]] |
@@ -86,10 +86,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DLT-12 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 COR-05 | [[Ledger-Trials]] |
 | DLT-13 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-12 COR-06 | [[Ledger-Trials]] |
 | DLT-14 | [[Ledger-Coordination]] | policy | S003 S007 S202 | REC-03 REC-08 | [[Ledger-Trials]] |
-| DLT-15 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-16 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | - |
-| DLT-17 | [[Ledger-Coordination]] | mixed | S016 S017 | ADP-02 | - |
-| DLT-18 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 | - |
+| DLT-15 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
+| DLT-16 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
+| DLT-17 | [[Ledger-Coordination]] | mixed | S016 S017 | ADP-02 | [[Ledger-Cases]] |
+| DLT-18 | [[Ledger-Coordination]] | policy | S003 S007 | DLT-11 | [[Ledger-Cases]] |
 | PRF-01 | [[Message-Contracts]] | external | S061 S063 S068 S067 | - | [[Delayed-Confirmation]] |
 | MSG-01 | [[Message-Contracts]] | policy | S053 S062 S063 S078 S318 S317 | - | [[Delayed-Confirmation]] |
 | MSG-02 | [[Message-Contracts]] | policy | S060 S061 S069 S074 S075 S076 S077 S078 S082 S083 S084 | MSG-01 CFG-05 | [[Delayed-Confirmation]] |
@@ -130,15 +130,20 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | VOP-02 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
 | VOP-03 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
 | VOP-04 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
-| DEP-01 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
-| DEP-02 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
-| DEP-03 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
-| DEP-04 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
-| DEP-05 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
-| DEP-06 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
-| DEP-07 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-01 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
+| DEP-02 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
+| DEP-03 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
+| DEP-04 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
+| DEP-05 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
+| DEP-06 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
+| DEP-07 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
 | DEP-08 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | DEP-03 DEP-05 | [[Ledger-Trials]] |
-| DEP-09 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | - |
+| DEP-09 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
+| DEP-10 | [[Tokenised-Deposits]] | policy | S581 S582 S583 | DEP-06 ACC-08 ACC-09 SUS-02 LGN-01 | [[Ledger-Cases]] |
+| DEP-11 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-10 ACC-15 ACC-16 ACC-18 | [[Ledger-Cases]] |
+| DEP-12 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-05 DEP-10 ACC-11 ACC-13 END-04 | [[Ledger-Cases]] |
+| DEP-13 | [[Tokenised-Deposits]] | policy | S581 | DEP-06 DEP-08 EXC-07 EXC-09 EXC-10 EXC-12 WAP-04 WAP-08 | [[Ledger-Cases]] |
+| DEP-14 | [[Tokenised-Deposits]] | policy | - | DEP-01 | [[Ledger-Cases]] |
 | ENT-08 | [[Payment-Rules]] | external | S067 | - | [[Ordinary-Cases]] |
 | ENT-09 | [[Payment-Rules]] | policy | S067 | MSG-02 ACC-01 ENT-08 | [[Ordinary-Cases]] |
 | ENT-10 | [[Payment-Rules]] | policy | S160 S097 S174 | R1 ENT-07 CFG-01 CFG-04 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 SCT-09 SCT-13 | [[Ordinary-Cases]] |
@@ -278,7 +283,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BRO-04 | [[Branch-Orders]] | mixed | S051 S077 | BRO-03 SCT-01 SCT-02 UNF-01 INF-04 | [[Branch-Order-Cases]] |
 | BRO-05 | [[Branch-Orders]] | policy | S051 S077 | BRO-04 INF-04 INF-06 MSG-02 EXC-07 EXC-09 EXC-11 | [[Branch-Order-Cases]] |
 | PER-01 | [[Counting-Periods]] | mixed | S576 S577 S580 | INF-09 | [[Counting-Period-Cases]] |
-| PER-02 | [[Counting-Periods]] | mixed | S576 S577 S578 S579 S580 S371 S335 | PER-01 EXC-07 | [[Counting-Period-Cases]] |
+| PER-02 | [[Counting-Periods]] | mixed | S576 S577 S578 S579 S580 S371 S335 | PER-01 EXC-07 INF-02 WAP-02 WAP-05 LGN-08 MND-03 | [[Counting-Period-Cases]] |
 | PER-03 | [[Counting-Periods]] | policy | - | PER-01 LGN-01 UNF-06 MND-03 SUS-11 INF-09 | [[Counting-Period-Cases]] |
 | PER-04 | [[Counting-Periods]] | policy | S491 | PER-01 EXC-13 CPL-04 | [[Counting-Period-Cases]] |
 | INF-01 | [[Customer-Information]] | external | S077 S371 S335 S442 | - | [[Customer-Information-Cases]] |
