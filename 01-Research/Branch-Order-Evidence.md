@@ -11,6 +11,7 @@ Checked 30 December 2026. Question: what does a bank at BE, FR or MA have to do 
 | S077 PSD2 Articles 64, 72, 78 and 97, and recital 95 | Consent has the form that payer and bank agreed. The bank proves it. Receipt follows the bank's cut-off time. Strong authentication is asked for electronic payments. The recital says that paper orders need not have the same protection | Whether a signature on a screen at a branch makes the payment electronic is not said |
 | S335 L. 133‑6 and L. 133‑7, S371 VII.32 | The same rule on the agreed form of consent | Read in [[Holder-Event-Evidence]] and [[Payment-Exception-Evidence]] |
 | S250 Moroccan commercial code, Articles 519 to 521 | A transfer needs a written order of the account holder. It can be withdrawn until the debit | Edition 2019 |
+| S580 Moroccan code of obligations and contracts, Articles 426 and 427 | A private document must be signed by the person's own hand, and a stamp does not replace that. Documents that bind a person who cannot read or write count only if a notary or another authorised officer received them | Private reproduction. Whether the articles reach a payment order was not found, and the draft takes the careful reading. No Belgian or French text on a person who cannot sign was read |
 | S442 model agreement, Article 38 | The client answers for the bank details that the client gives. The bank may wait with an order by fax, e-mail or telephone until it is confirmed | An order at the counter is not described |
 
 ## What stays open

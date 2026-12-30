@@ -19,7 +19,7 @@ ACC-13 and ACC-19 say what happens to open payments and to the balance when an a
 ## The holder ends the account
 
 1. *Who.* A sole holder, or for a company whoever its recorded signing rule names. On a joint account every holder, also if each may order alone, unless the agreement lets one holder close it. An agent needs a recorded power in force that names the closing of the account. If only one holder of a joint account asks, the request already works as an objection under **Objection** in [[Joint-Account-Events]]. From its receipt nobody can order alone any more. At FR a holder who may still order alone after a death or a loss of capacity of another holder would lose that too. As a local choice this request alone is no objection there. The bank explains the effect and asks for a confirmation, and only the confirmed request counts as received. Until then the request has no effect. Without an answer within ten business days it lapses, and the bank says so. The ten days are a proposal. The bank tells the other holders on the same day. The account goes on until all have agreed. For MA see **Closing by one holder** there.
-2. *How.* In writing with a signature, at a branch or by the login with strong authentication. The bank confirms the identity and sends a receipt at once. A copy goes by a safe way as [[Lost-Logins]] defines it and names the account that the money goes to, because a thief could ask for the closing. If the login was lost or misused, LGN-08 decides about the request. S442 asks for a signed request and the receipt at MA. At BE and FR both are local choices. The holder gives back cards and cheques if there are any, which the lab does not offer yet. The bank shows every unsent order first, as **Unsent when the holder closes** in [[Account-Lifecycle]] asks.
+2. *How.* In writing with a signature, at a branch or by the login with strong authentication. Point 5 of **Who is at the counter** in [[Branch-Orders]] helps a person who cannot sign. The bank confirms the identity and sends a receipt at once. A copy goes by a safe way as [[Lost-Logins]] defines it and names the account that the money goes to, because a thief could ask for the closing. If the login was lost or misused, LGN-08 decides about the request. S442 asks for a signed request and the receipt at MA. At BE and FR both are local choices. The holder gives back cards and cheques if there are any, which the lab does not offer yet. The bank shows every unsent order first, as **Unsent when the holder closes** in [[Account-Lifecycle]] asks.
 3. *When it ends.*
 
    | Bank | The law allows | The draft |
@@ -42,8 +42,8 @@ The law of the three countries asks for notice but does not list reasons for an 
 2. The holder used the account on purpose for something illegal, as far as recorded facts show.
 3. The holder gave false information that mattered for the opening.
 4. The holder threatened or insulted staff again after a written warning.
-5. The holder rejected new terms, and the bank cannot keep the old ones.
-6. At MA only, no money has arrived for six months since the opening, see **First state** in [[Account-Opening]].
+5. The holder rejected new terms, and the bank cannot keep the old ones. Silence counts only if a second message said that the account can end for this reason and the holder did not answer it within two months.
+6. At MA only, no money has arrived for six months since the opening, and the bank refused no credit in that time, see **First state** in [[Account-Opening]].
 
 **A joint account.** No holder can be taken off it, so an ending always reaches everybody. As a local choice the reasons work as follows.
 
@@ -102,7 +102,9 @@ Every letter names the last day on which the account can be used. If a notice is
 1. A complaint is answered under [[Customer-Complaints]]. It does not stop the ending, as that note says. If the bank sees before the end that its ground was wrong, it withdraws the letter on the same day and the account goes on.
 2. At BE the body for complaints can cancel the ending of a basic account or name another bank, and its decision binds the bank. If the decision comes before the end, the account goes on. If it comes later, OPN-07 and OPN-08 apply. The bank asks for nothing that it already has. If no point of **When another body names the bank** stands against it, the bank offers the agreement by the end of the next business day. The account opens as soon as the holder accepts. With the offer the bank asks whether the balance that it still owes should go there, and pays it under ACC-11.
 3. If the bank finds after the end that its ground was wrong, it offers the holder an account of the same kind. If the holder accepts, OPN-08 applies in the same way. *Compensation* in [[Customer-Information]] covers proven harm.
-4. A second ending for the same facts is not allowed.
+4. If the bank finds after the end that the notice had not run, for example because only a thief could read the letter, the account stays closed. The bank offers an account of the same kind by the end of the next business day, and OPN-08 applies as in point 3. If the ground still stands, a new letter with the full notice can end that account. Point 6 does not forbid it, because the first ending never took effect in the right way. Compensation is as in point 3.
+5. If another outside body decides in a way that binds the bank, or the bank accepts its proposal, that the ending was wrong, the account goes on if it has not ended. If it has, the bank makes the offer of point 3 by the end of the next business day. Points 3 to 5 lead to no offer while reason 1 stands or OPN-04 would refuse the account. The bank then says so, as far as secrecy allows.
+6. A second ending for the same facts is not allowed.
 
 ## Choices for the owner
 
