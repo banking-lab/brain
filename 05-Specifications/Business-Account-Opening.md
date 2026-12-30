@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 The owner decided on 30 December 2026 that businesses may hold accounts, see [[Decision-Log]]. This note says how an ordinary company opens a payment account at BE, FR or MA, how the bank finds out who owns it and who may sign for it, and what happens when the company changes, ends or stops using the account. Nothing here is approved. Sources and limits are in [[Business-Account-Evidence]]. Public cases are in [[Business-Account-Cases]].
 
-**Which companies.** At BE a company with limited liability (SRL) or a public company (SA). At FR a SARL, a SAS or an SA. At MA a SARL or an SA. The company is entered in the company register of its bank's country, has its seat there and wants one account in EUR, or in MAD at MA. A sole trader follows [[Sole-Trader-Accounts]]. An association, a foundation, a trust, a listed company, a company with a foreign seat, a company in a Moroccan offshore zone and a company whose own business falls under the law against money laundering are not covered. A request from one of them is recorded, and a test that depends on it is inconclusive.
+**Which companies.** At BE a company with limited liability (SRL) or a public company (SA). At FR a SARL, a SAS or an SA. At MA a SARL or an SA. The company is entered in the company register of its bank's country, has its seat there and wants one account in EUR, or in MAD at MA. A sole trader follows [[Sole-Trader-Accounts]] and an ordinary association [[Association-Accounts]]. A foundation, a trust, a listed company, a company with a foreign seat, a company in a Moroccan offshore zone and a company whose own business falls under the law against money laundering are not covered. A request from one of them is recorded, and a test that depends on it is inconclusive.
 
 **Which rule comes first.** For such a company this note takes the place of OPN-01 to OPN-07 and OPN-10 in [[Account-Opening]]. OPN-08, OPN-09 and OPN-12 apply with the changes in BUS-08, and OPN-11 with those in BUS-09. Every other rule treats the company as the one holder of its account. Its directors are no joint holders. How a director's power is recorded, changed and ended stays in **Directors** of [[Account-Mandates]]. An insolvency follows [[Account-Holder-Events]].
 
@@ -199,7 +199,7 @@ If the search shows that the company has ended, **The company ends** applies and
 | BE ends a basic service after twelve unused months, or because of another account | No | Yes, with two months' notice |
 | Unused money of a company at BE | It stays at the bank, with one letter a year | End the account with notice and keep the money as owed |
 
-Sole traders have their own rules in [[Sole-Trader-Accounts]]. Associations come after this.
+Sole traders have their own rules in [[Sole-Trader-Accounts]], and ordinary associations in [[Association-Accounts]].
 
 ## When to look again
 

@@ -162,7 +162,7 @@ The law of FR divides what a trader owns. Money on an account that is dedicated 
 | Refusal because the person already has another account | Never | Use it where the law allows. A trader with only a private account may then find no bank at FR, because the Banque de France names none |
 | Time to decide on a trader | BE 10, FR 6 and MA 10 business days | Another period. At BE not above 10 |
 
-Associations come after this.
+Ordinary associations have their own rules in [[Association-Accounts]].
 
 ## When to look again
 

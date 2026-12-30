@@ -65,7 +65,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 - Crimes against the bank's own systems in [[Lost-Logins]].
 - Orders by post, telephone, fax or e-mail in [[Branch-Orders]].
 - Advertising, credit and insurance, and the meetings and reports of the complaints unit, in [[Customer-Complaints]].
-- The account on which founders pay in the capital of a new company, a foundation, a trust, a listed company, a company with a foreign seat or in a Moroccan offshore zone, and one whose own business falls under the law against money laundering, all in [[Business-Account-Opening]]. It leaves out associations too, but task `other-businesses` drafts rules for them.
+- The account on which founders pay in the capital of a new company, a foundation, a trust, a listed company, a company with a foreign seat or in a Moroccan offshore zone, and one whose own business falls under the law against money laundering, all in [[Business-Account-Opening]]. Ordinary associations have rules in [[Association-Accounts]]. Foundations, unions, parties, religious bodies and foreign associations stay outside.
 - A business that several people run together without a company, a person under a protection measure who trades, and a trade under the law against money laundering or in a special Moroccan zone, in [[Sole-Trader-Accounts]].
 - Accounts in EUR and convertible accounts for customers of MA in [[Payment-Mesh]].
 - Unused savings and securities accounts and safes in [[Dormant-Accounts]].

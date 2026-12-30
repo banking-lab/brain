@@ -398,3 +398,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAY-04 | [[Operating-Day]] | policy | - | PER-01 PER-02 OPS-03 | [[Operating-Day-Cases]] |
 | DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
 | DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-04 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
+| ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
+| ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 S672 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
+| ASC-03 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 S609 | ASC-02 MND-01 MND-05 | [[Association-Cases]] |
+| ASC-04 | [[Association-Accounts]] | mixed | S520 S335 S258 S593 S610 S671 S673 | ASC-02 OPN-02 BUS-03 BUS-04 | [[Association-Cases]] |
+| ASC-05 | [[Association-Accounts]] | mixed | S590 S258 S371 S335 S611 S520 S349 S584 | ASC-02 ASC-03 ASC-04 BUS-05 BUS-06 BUS-07 BUS-08 BUS-09 BUS-11 ACC-08 SUS-11 | [[Association-Cases]] |
+| ASC-06 | [[Association-Accounts]] | mixed | S605 S542 S606 S608 S671 | ASC-03 ASC-04 MND-05 BUS-09 | [[Association-Cases]] |
+| ASC-07 | [[Association-Accounts]] | policy | S605 | ASC-03 ASC-06 MND-05 MND-07 | [[Association-Cases]] |
+| ASC-08 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 | ASC-03 ASC-07 BUS-10 BUS-12 ACC-26 ACC-15 FHM-03 | [[Association-Cases]] |
+| ASC-09 | [[Association-Accounts]] | mixed | S605 S606 S608 | ASC-01 OPN-02 | [[Association-Cases]] |
