@@ -346,7 +346,7 @@ The order is a judgement. Money or access that a customer loses without an end c
 | 14 | Disagree | A joint account at MA ends because one holder could not be verified. One rule pays half, another waits | Corrected in FHM-04, which follows OPN-11 |
 | 15 | No rule | The Belgian limit of €250 on a joint account | Drafted in [[Dormant-Accounts]] |
 | 16 | No rule | A notice period or a complaint is running when the holder dies or loses control | Drafted in END-04 and CPL-04 |
-| 17 | Disagree | FR. After one heir was paid, two dates apply to the rest | Corrected in [[Dormant-Accounts]]. The law looks at whether any heir claimed, so the claim of one ends the period for the whole account |
+| 17 | Disagree | FR. After one heir was paid, two dates apply to the rest | Corrected in [[Dormant-Accounts]]. The law looks at whether any heir claimed, so the claim of one within twelve months of the death ends the period for the whole account |
 | 18 | Not written | Whether a request for wrongly sent money blocks money owed to a former holder, what happens if a payout for a former holder is proven to have failed, and the warning to a French survivor who asks to close | Drafted in [[Former-Holder-Money]] and END-01 |
 | 19 | No rule | Several exposures of a bank have no day on which somebody decides about them | Queued, `payment-decisions` |
 | 20 | No rule | Whether a payer at BE or FR can withdraw an international order, and until when | Queued, `payment-decisions` |
