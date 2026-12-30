@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 from datetime import date
 from io import StringIO
 import os
+import re
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
@@ -368,10 +369,10 @@ class ApprovalTests(TestCase):
         other = "05-Specifications/Plain.md"
         text = "# Plain\n\n## Common\n\n1. Missing proof decides nothing.\n\n### Detail\n\nStop.\n\n## Rest\n\nNothing else.\n\n| Side | Debit |\n|---|---|\n| In | A |\n\nEnd.\n"
         self.prepare("See [[Plain]].", (other, text))
-        with patch.dict(approvals.SHARED, {"Plain": ("# ",)}):
+        with patch.dict(approvals.READS, {"Example": {"Plain": ("# ",)}}):
             self.edit(other, "Nothing else", "Nothing more")
             self.assertIn("Plain.md (changes shared text anywhere in it), from Example", self.notices()[0])
-        with patch.dict(approvals.SHARED, {"Plain": ("## Common", "| Side |")}):
+        with patch.dict(approvals.READS, {"Example": {"Plain": ("## Common", "| Side |")}}):
             for old, new, expected in (
                     ("nothing.", "nothing. Never do this.", "'Common'"), ("1. Missing proof decides nothing.\n", "", "'Common'"),
                     ("Stop.", "Go.", "'Common'"), ("## Common", "## Usual", "'Common'"), ("| A |", "| B |", "'Side'"),
@@ -382,6 +383,17 @@ class ApprovalTests(TestCase):
                     (found,) = self.notices()
                     self.assertIn(f"Plain.md (changes shared text under {expected}), from Example" if expected else
                                   "names no rule, source or gap that they use by its ID: Plain.md, from Example", found)
+
+    def test_rule_sets_with_the_same_reason_share_one_notice(self):
+        """Repeating one reason for every rule set hides the notices that differ."""
+        other = "05-Specifications/Plain.md"
+        self.prepare("See [[Plain]] and S777.", (other, "# Plain\n\nFive days under S777.\n\nNothing else.\n"))
+        for old, new, start in (("Five", "Six", "The notes of ZZ-01, ZZ-02 send"), ("else", "more", "Lower priority: this change edits notes that the notes of ZZ-01, ZZ-02 link")):
+            with self.subTest(new=new):
+                self.git("checkout", "-qB", "task", "main")
+                self.edit(other, old, new)
+                (found,) = approvals.outside(self.root, "main", "HEAD", self.audit(), ["ZZ-01", "ZZ-02"], ("", ""))
+                self.assertTrue(found.startswith(start), found)
 
     def test_notes_of_the_rules_that_it_builds_on_count(self):
         """ZZ-02 depends on ZZ-01, so a note that only ZZ-01 sends readers to matters as well."""
@@ -456,13 +468,59 @@ class VerifiedRuleTests(TestCase):
                 self.assertEqual(approvals.causes(old, new, rule), [f"{name}: {why}"])
 
     def test_shared_text_is_still_where_the_notice_looks(self):
-        """If this fails, a note was reorganised. Point SHARED at the text that the approved notes mean."""
-        audit = approvals.research.Audit(Path(__file__).resolve().parents[1], date.today())
-        for note, starts in approvals.SHARED.items():
-            for start in starts:
-                with self.subTest(note=note, start=start):
-                    self.assertEqual(sum(line.startswith(start) for line in audit.notes[note].splitlines()), 1)
-                    self.assertGreater(len(approvals.passage(audit.notes[note], start)), 20)
+        """If this fails, a note was reorganised or an entry is gone. Point READS at the text that the recorded note means."""
+        notes = approvals.research.Audit(Path(__file__).resolve().parents[1], date.today()).notes
+        for reader, parts in approvals.READS.items():
+            for note, starts in parts.items():
+                self.assertIn(f"[[{note}]]", notes[reader])
+                for start in starts:
+                    with self.subTest(reader=reader, note=note, start=start):
+                        self.assertEqual(sum(line.startswith(start) for line in notes[note].splitlines()), 1)
+                        self.assertGreater(len(approvals.passage(notes[note], start)), 20)
+        # What each reader needs, in the words of the text, so that nobody can drop an entry unnoticed.
+        common = tuple(f"{n}. " for n in range(1, 6))
+        for reader, note, words in (
+                *((r, "Business-Specifications", common) for r in ("Bank-Configuration", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases", "Payment-Exception-Basics")),
+                *((r, "Ordinary-Transfers", ("B is the first instant",)) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
+                ("Bank-Configuration", "Ordinary-Transfers", ("calendar excluding",)), ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
+                ("Corridor-Cases", "Correspondent-Operations", ("| BE → MA |",)), ("Corridor-Cases", "Foreign-Exchange", ("| Into MA |",)),
+                ("Corridor-Cases", "Moroccan-Exchange-Controls", ("MAD-07", "Independent checks", "restricted EUR suspense")),
+                ("Delayed-Confirmation", "Instant-Transfers", ("seven seconds",)), ("Delayed-Confirmation", "Payment-Recovery", ("Reconciliation",)),
+                ("Message-Contracts", "Instant-Transfers", ("seven seconds",)), ("Message-Contracts", "Payment-Recovery", ("Ordinary recovery",)),
+                ("Message-Trials", "Ledger-Trials", ("| BE → MA, €100 |", "10.80 MAD")), ("Message-Trials", "Bank-Adapter-Contract", ("ADP-07",)),
+                ("Payment-Exception-Basics", "Message-Contracts", ("proves no money by itself",))):
+            listed = " ".join(" ".join(approvals.passage(notes[note], start)) for start in approvals.READS.get(reader, {}).get(note, ()))
+            for word in words:
+                with self.subTest(reader=reader, note=note, word=word):
+                    self.assertIn(word, listed)
+
+    def test_no_instruction_to_use_other_text_is_left_out(self):
+        """If this fails, a recorded note tells readers to use text without an ID. Add that text to READS for this note."""
+        root = Path(__file__).resolve().parents[1]
+        audit, named = approvals.research.Audit(root, date.today()), re.compile(approvals.research.RULE + r" in \[\[[^\]]*\]\]")
+        for rule in {"MSG-09", "OPS-09", *approvals.recorded((root / approvals.LOG).read_text())}:
+            scope = approvals.research.closure([rule], audit.dependencies)
+            covered = {Path(name).stem for name, *_ in audit.inputs(rule) + audit.verified_inputs(rule)} | {Path(approvals.LOG).stem}
+            for reader in {audit.defs[r] for r in scope} | {note for r in scope for note in approvals.example_notes(audit.matrix[r][-1])}:
+                for note, sentence in self.instructions(named.sub("", audit.notes[reader])):
+                    if note not in covered:
+                        with self.subTest(rule=rule, reader=reader, note=note):
+                            self.assertIn(note, approvals.READS.get(reader, {}), sentence)
+        line = "- Owner approved PR 65 at 558e477 for yy-01."
+        self.assertEqual([list(approvals.unclear(prose + line)) for prose in ("", "YY-01 is approved as well.\n")], [[], [line]])
+        # Other wording, such as "as in [[Other]]", needs a reader.
+        for text in ("Follow [[Other]].", "This follows [[Other]].", "Using [[Other]], count days.", "The clock in [[Other]] applies.",
+                     "Apply ZZ-01 and the clock in [[Other]].", "Fixtures under [[Other]]."):
+            self.assertEqual([n for n, _ in self.instructions(named.sub("", text))], ["Other"], text)
+        for text in ("See [[Other]].", "Use ZZ-01 in [[Other]]."):
+            self.assertEqual(list(self.instructions(named.sub("", text))), [], text)
+
+    @staticmethod
+    def instructions(text):
+        """Yield each note that a sentence tells readers to use, with the sentence."""
+        for sentence in re.split(r"(?<=[.!?])\s+|\n|\|", text):
+            if re.search(r"\b(?:appl(?:y|ies|ied)|follows?|(?:re-?)?us(?:e|es|ing)|comply|observe|governs?)\b|\b(?:under|per) \[\[", sentence, re.I):
+                yield from ((note, sentence) for note in sorted(approvals.linked(sentence)))
 
     def test_state_of_other_checks_is_called_unrelated(self):
         """Books pins rows that MSG-09 never uses, yet one shared file holds the state of every check."""
