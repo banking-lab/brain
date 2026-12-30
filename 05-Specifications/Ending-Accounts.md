@@ -32,6 +32,8 @@ ACC-13 and ACC-19 say what happens to open payments and to the balance when an a
 4. *Change of mind.* Until the account has ended the holder can take the request back in the same way. On a joint account the end of separate signing stays. It returns only under **End of an objection** in [[Joint-Account-Events]].
 5. *Balance.* The request says where the money goes. The holder can name an own account or somebody else's. The payout is an order of the holder. It needs the same payee check, limits and, at MA, the same exchange rules as any other payment, and it goes out before the account ends or as a payment of what is owed after it. If the check shows no match, the bank asks and pays nothing before the holder has decided. Without a valid answer the money stays owed under ACC-11. OPN-12 comes first for an account at MA opened at a distance.
 
+6. *Register.* Whoever ended the account, BE reports the end to its register by business day 5 and FR within one month, counted as **Reports to the registers** in [[Account-Mandates]] says. A late or failed report opens a case and does not delay the end.
+
 ## The bank ends another account
 
 The law of the three countries asks for notice but does not list reasons for an ordinary account. A bank could therefore end one without a reason. The draft does not allow that. A customer without an account cannot receive a wage or pay the rent, and the reason lets a customer correct a mistake. The bank may end the account only for one of these reasons.
