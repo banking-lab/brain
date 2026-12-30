@@ -40,6 +40,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
 | [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
 | [[Bank-Installation]] | SYS | First administrator, opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
+| [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.

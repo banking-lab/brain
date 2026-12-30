@@ -358,3 +358,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| OWN-01 | [[Bank-Own-Accounts]] | policy | - | BKS-01 CFG-05 ACC-04 FX-05 OPS-03 | [[Bank-Own-Account-Cases]] |
+| OWN-02 | [[Bank-Own-Accounts]] | policy | - | OWN-01 MSG-07 SCT-04 SCT-05 SCT-18 INS-08 ACC-26 ACC-27 MAD-06 EXC-01 | [[Bank-Own-Account-Cases]] |
+| OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 DRM-04 OWN-01 | [[Bank-Own-Account-Cases]] |
+| OWN-04 | [[Bank-Own-Accounts]] | policy | - | BKS-02 BKS-04 OWN-02 FX-05 | [[Bank-Own-Account-Cases]] |
+| OWN-05 | [[Bank-Own-Accounts]] | policy | - | EXC-13 CFG-05 UNF-06 OWN-02 INF-10 | [[Bank-Own-Account-Cases]] |

@@ -54,7 +54,7 @@ The bank opens only if all of these are recorded:
 - two administrators and two reserve approvers
 - for each kind of case that the bank declared, one operator to work on it and another to confirm findings, and the recipients of its alerts
 - for each product that it offers to another bank, the confirmation under SYS-09
-- its own internal accounts that the rules on bookings use, such as suspense, with a zero balance or an opening amount under SYS-09
+- its own internal accounts in [[Bank-Own-Accounts]], with a zero balance or, where OWN-03 allows one, an opening amount under SYS-09
 - the outside record, with a proven complete copy of all events so far
 - one successful test of a restore from its own backup, with SYS-08
 
