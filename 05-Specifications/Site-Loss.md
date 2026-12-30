@@ -105,7 +105,7 @@ The worst result is not a closed bank but two that both send. A main place that 
 
 ## Testing
 
-1. Before the first opening, at least once a year, and after a change of a place, of the way copies are made or of the people on the list, the bank tests the move. Like the rehearsal of KEY-07 the test has its own installation, accounts, money, keys and invented customers. It starts at the main place, moves and works at the second one for one business day, with a payment in each direction, a report of a stolen login and a close. The real bank does not move, so there are never two places that act for it.
+1. Before the first opening, at least once a year, and after a change of a place, of the way copies are made or of the people on the list, the bank tests the move. Like the rehearsal of KEY-07 the test has its own installation, accounts, money, keys and invented customers. It starts at the main place, moves and works at the second one for one business day, with a payment in each direction, a report of a stolen login and a close. The real bank does not move, so there are never two places that act for it. Inside this test and inside a rehearsal, no bank needs a passed test of SIT-09 to open.
 2. The test measures the time from the declared loss to the opening, the age of the copy, the events that were missing and the people who could not be reached.
 3. A second test, also once a year, uses only the paper list, at a time that was not announced to the people on it.
 4. The result goes to the management. If the four hours were missed, or something could not be explained, that is an open case with an owner, and the test is repeated within three months.
