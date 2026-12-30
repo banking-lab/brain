@@ -103,11 +103,14 @@ class CarefulTests(TestCase):
             self.assertIn("LR001 not picked by the owner in its present text", self.missing())
             self.gov("Careful-Results", ROW)
 
-    def test_an_older_pick_does_not_come_back(self):
+    def test_two_picks_for_one_result_are_an_error(self):
         first = self.audit().careful.revision("LR001")
-        self.write("07-Decisions/Decision-Log.md", f"- Owner picked LR001 {'0' * 64}\n- Owner picked LR001 {first}\n")
+        for older in ("0" * 64, first):
+            self.write("07-Decisions/Decision-Log.md", f"- Owner picked LR001 {older}\n- Owner picked LR001 {first}\n")
+            self.assertTrue(any("more than one pick" in e for e in self.audit().errors))
+        self.write("07-Decisions/Decision-Log.md", f"- Withdrawn, text changed. Owner picked LR001 {'0' * 64}\n- Owner picked LR001 {first}\n")
         self.renew()
-        self.assertIn("LR001 not picked by the owner in its present text", self.missing())
+        self.assertEqual(self.missing(), [])
 
     def test_the_mark_is_shown_and_is_no_defect(self):
         with redirect_stdout(StringIO()) as out:
@@ -169,6 +172,9 @@ class CarefulTests(TestCase):
                 self.gov("Evidence-Search", kept + "\n" + "|".join(cells))
                 self.gov("Legal-Authorities", self.authority + "\n" + self.authority.replace("E001", "E008"))
                 self.refused("reconcile the binding answer" if state == "binding" else f"E008 law {state}")
+        cells = law.replace("E001", "E008").split("|")
+        self.gov("Evidence-Search", kept + "\n" + "|".join(cells))
+        self.refused("E008 assess relevance")
         self.gov("Evidence-Search", kept)
         self.gov("Legal-Authorities", self.authority)
         self.gov("Decision-Research", "| G001 | conflict | - | - | - | - | - |")

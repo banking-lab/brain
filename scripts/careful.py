@@ -43,6 +43,9 @@ class Careful:
                 audit.errors.append(f"{key} gives a rule a second careful result for {row.question}")
                 continue
             self.rows[key] = row
+        picks = [key for key, _ in PICK.findall(audit.log)]
+        for key in sorted({k for k in picks if picks.count(k) > 1}):
+            audit.errors.append(f"{key} has more than one pick. Start each older line with '- Withdrawn' and give the reason")
         for rid, marks in self.marks.items():
             carried = {key for key, row in self.rows.items() if rid in row.rules.split()}
             for key in sorted(marks ^ carried):
@@ -67,8 +70,7 @@ class Careful:
         return sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
     def picked(self, key):
-        """Only the first line for a result counts, because the log starts with the newest entry."""
-        return dict(reversed(PICK.findall(self.audit.log))).get(key) == self.revision(key)
+        return dict(PICK.findall(self.audit.log)).get(key) == self.revision(key)
 
     def unfinished(self, gap, question):
         """Say why this question may not have a careful result. Only finished research without an answer may."""
@@ -102,7 +104,7 @@ class Careful:
         elif opinion.state not in UNSETTLED:
             flags.append(f"the legal position is {opinion.state}")
         # A gap in the search can hide the answer, whichever question or country it is filed under.
-        flags.extend(b.documentary(gap))
+        flags.extend(b.documentary(gap) + b.investigations.tasks(gap))
         attempt = b.attempts[gap].get(qid)
         if not attempt or attempt[1] != "limited":
             flags.append("no recorded end of the search")
