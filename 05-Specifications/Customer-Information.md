@@ -133,6 +133,7 @@ The lab charges nothing, so every amount is zero. It still provides the overview
 4. *Language.* Plain words. At BE the language of the region where the service is offered, at FR French, unless another was agreed. At MA the language of the contract.
 5. *Cost.* Free. The bank may charge only for more, more often or by another way than these rules, if the customer asked for it and the price was agreed.
 6. *Not delivered.* If the e-mail or the letter comes back, the bank uses another agreed channel on the next business day and asks the holder for a new address. The text stays in the mailbox. What was not delivered is not recorded as provided.
+7. *Login blocked.* **The block** in [[Lost-Logins]] says how a text reaches a person who cannot open the mailbox.
 
 ## Missing or wrong information
 
