@@ -24,7 +24,7 @@ Checked 30 December 2026. Question: when must an international payment between B
 
 - Whether a court would let a bank debit a customer again without agreement after it gave the money back and the payment then arrived. No text on this was found. [[European-Credit-Transfers]] records that the instant scheme leaves it out.
 - Whether a Moroccan text outside the central bank's collection sets a time for a transfer abroad. The terms of Moroccan banks that were found speak of fees and not of times.
-- Whether a bank at BE or FR may offer a withdrawal until the sending. The law allows an agreement after the receipt (S077, Article 80(5), and S335, L133-8 IV). This also holds if only one bank is in France, because L133-1 IV does not exclude L133-8. It is a choice for the owner.
+- Whether a bank at BE or FR may offer a withdrawal until the sending. The law allows an agreement after the receipt (S077, Article 80(5), S335, L133-8 IV, and S371, VII.50, unofficial French text read on 30 December 2026). This also holds if only one bank is in France, because L133-1 IV does not exclude L133-8. VII.2 §1 does the same for Belgium. It is a choice for the owner.
 - Whether a payer at MA can still withdraw an order given with a login. Article 521 of S250 allows it until the debit. Article 330 can make such an order final. [[Lost-Login-Evidence]] lists the question.
 - Whether four days on business days common to three countries is fair to a customer in a week with many holidays.
 

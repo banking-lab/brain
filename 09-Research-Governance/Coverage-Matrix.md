@@ -222,7 +222,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 S372 S378 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 ACC-24 CFG-05 | [[Exception-Cases]] |
 | EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S442 S472 S473 S487 S491 S492 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
 | EXC-12 | [[Payment-Exceptions]] | policy | S250 S342 S371 S378 S384 S385 S442 S471 S472 S502 S535 S536 | EXC-07 EXC-09 EXC-10 ACC-11 ACC-18 SUS-03 SUS-05 CFG-05 | [[Exception-Cases]] |
-| EXC-13 | [[Payment-Exceptions]] | policy | - | EXC-10 EXC-12 ACC-10 ACC-17 DRM-06 LGN-08 WAP-05 UNF-04 UNF-06 CFG-05 | [[Exception-Cases]] |
+| EXC-13 | [[Payment-Exceptions]] | policy | - | EXC-10 EXC-12 ACC-10 ACC-17 DRM-06 LGN-08 WAP-05 UNF-04 UNF-06 CFG-05 WAP-02 | [[Exception-Cases]] |
 | SUS-01 | [[Stopped-Payments]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] |
 | SUS-02 | [[Stopped-Payments]] | policy | S051 S069 S252 S259 | SUS-01 SUS-08 ACC-03 ACC-08 ACC-10 ACC-12 INS-04 INS-12 INS-13 MAD-06 MSG-02 | [[Stopped-Payment-Cases]] |
 | SUS-03 | [[Stopped-Payments]] | external | S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
@@ -241,7 +241,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-05 | [[Wrong-Account-Payments]] | policy | S077 S502 | ACC-11 ACC-12 SCT-15 EXC-04 EXC-10 | [[Wrong-Account-Cases]] |
 | WAP-06 | [[Wrong-Account-Payments]] | policy | S077 S502 S504 | WAP-03 SCT-01 SCT-02 SCT-16 EXC-05 EXC-06 SUS-05 SUS-03 | [[Wrong-Account-Cases]] |
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-06 MAD-09 EXC-11 CPL-04 CPL-05 | [[Wrong-Account-Cases]] |
-| WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-14 | [[Wrong-Account-Cases]] |
+| WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-14 | [[Wrong-Account-Cases]] |
 | OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | - | [[Account-Opening-Cases]] |
 | OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
@@ -266,7 +266,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-04 | [[Unfinished-Payments]] | policy | S250 S470 | UNF-01 UNF-05 REC-05 REC-06 COR-05 CFG-05 | [[Unfinished-Payment-Cases]] |
 | UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-12 COR-06 EXC-01 MAD-04 MAD-05 MAD-06 MAD-08 MAD-09 OPN-09 | [[Unfinished-Payment-Cases]] |
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-08 INS-11 SCT-18 UNF-03 ACC-11 CFG-05 ACC-24 | [[Unfinished-Payment-Cases]] |
-| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 | UNF-01 SCT-01 SCT-02 MAD-07 EXC-09 | [[Unfinished-Payment-Cases]] |
+| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-07 EXC-09 SUS-10 | [[Unfinished-Payment-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-11 ACC-13 ACC-20 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-19 OPN-09 OPN-11 DRM-01 ACC-20 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-19 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
