@@ -1,6 +1,6 @@
 # Exception public cases
 
-Unexecuted drafts · 2026-12-29. Reset each case. Unless varied, every date is an open day, the payer has €200 and the payee €20, a payment is €50, and ordinary payments are debited when sent. The holding period is ten business days. See [[Payment-Exceptions]] and [[Payment-Exception-Basics]] for the rules and [[Payment-Exception-Evidence]] for sources.
+Unexecuted drafts · 2026-12-29. Reset each case. Unless varied, every date is an open day, the payer has €200 and the payee €20, a payment is €50, and ordinary payments are debited when sent. The holding period is ten business days. See [[Payment-Exceptions]] for the rules, which also apply EXC-01, EXC-04, EXC-05, EXC-07 and EXC-08 in [[Payment-Exception-Basics]], and [[Payment-Exception-Evidence]] for sources.
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|
