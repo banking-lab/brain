@@ -118,6 +118,14 @@ class ApprovalTests(TestCase):
                 approvals.warn(self.root, "main", False)
             self.assertEqual(out.getvalue(), "WARNING: Approvals and reviews were not checked: odd\n")
 
+    def test_a_failure_in_one_part_keeps_the_other_warnings(self):
+        self.edit(NOTE, "Other", "Changed")
+        with patch.object(approvals, "moved_rows", side_effect=ValueError("odd")):
+            self.edit(MATRIX, "| external |", "| mixed |")
+            found = self.found()
+        self.assertIn("The owner approval of ZZ-02 does not cover", found[0])
+        self.assertIn("was not checked: odd", found[1])
+
     def test_output_cannot_start_a_command(self):
         with patch.object(approvals, "warnings", return_value=["Caf\u00e9\r\n::error::50% off"]), \
                 patch.dict(os.environ, GITHUB_ACTIONS="true"), redirect_stdout(StringIO()) as out:
@@ -192,6 +200,8 @@ class ApprovalTests(TestCase):
         # A pass in other words with a short revision is one of them.
         self.commit((approvals.LOG, log + "- The third reviewer passed ZZ-02 at 558e477a.\n"))
         self.assertIn("does not count as a review or an approval", self.found()[0])
+        self.commit((approvals.LOG, log + f"- Owner approved PR 65 at {self.old[:12]}.\n"))
+        self.assertIn("does not count as an owner approval", self.found()[0])
         for line in ("- Independent review of ZZ-02 passed ", "- Owner aproved ZZ-02 ", "- The owner has not approved ZZ-02 "):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + self.old + "\n"))
@@ -200,7 +210,8 @@ class ApprovalTests(TestCase):
                 self.assertNotIn("Write", text)
         for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan.",
                      "- Owner approved the added facade at 12345678 euros.", "- Owner approved PR 65 at 558e477.",
-                     "- Owner approved pull request 65 at 558e477."):
+                     "- Owner approved pull request 65 at 558e477.", "PR 65 (558e477) passed its checks. It lists ZZ-02.",
+                     "- The third reviewer passed the plan at 558e477."):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + "\n"))
                 self.assertEqual(self.found(), [])
@@ -273,7 +284,9 @@ class ApprovalTests(TestCase):
                 (gaps, "Open point", "Closed point", "Knowledge-Gaps.md (row G077)"),
                 (gaps, "| G077", "| G078 | ZZ-01 | New point | Proof |\n| G077", "Knowledge-Gaps.md (row G078)"),
                 (gaps, "| G077", "| G079 | ZZ-09 | New point | Proof |\n| G077", None),
-                (source, row, row.replace("2026-01-01", "2026-02-02").replace("[[Example]]", "[[Example]] [[Other]]"), None),
+                (source, row, row.replace("[[Example]]", "[[Example]] Quashed on this point"), "Source-Registry.md (row S777)"),
+                (MATRIX, rule, rule.replace("| ZZ-03 | ", "|ZZ-03|").replace("external", "policy"), "Coverage-Matrix.md (row ZZ-03)"),
+                (source, row, row.replace("| 90 |", "| 30 |").replace("2026-01-01", "2026-02-02").replace("[[Example]]", "[[Example]] [[Other]]"), None),
                 (source, row, row + "\n" + row.replace("S777", "S778"), None),
                 # A row that the approval covers has its own warning.
                 (source, "[Sample", "[Revised", None)):
@@ -304,6 +317,9 @@ class ApprovalTests(TestCase):
                                (log + decision + record.replace("Passed", "Passed in part"), "Review"),
                                (log + decision + record + record.replace("Review", "Again").replace("a" * 64, "b" * 64), None),
                                (log + decision + record.replace("- Owner", "- Withdrawn 2026-01-01. Owner"), None),
+                               ("# Decisions\n\nNew rule for all.\n" + log + decision + record, "text above the first decision"),
+                               (log + "\n## Two banks\n\nMA.\n" + decision + record, "Two banks"),
+                               (log + decision + "\n- Owner approved the use of a simulator.\n" + record, "Two banks"),
                                (log + decision.replace("BE and FR", "BE  and\nFR") + record, None)):
             with self.subTest(text=text):
                 self.git("checkout", "-qB", "task", "main")
@@ -320,10 +336,14 @@ class ApprovalTests(TestCase):
     def test_which_edits_deserve_attention(self):
         other = "05-Specifications/Plain.md"
         text = "# Plain\n\nThe bank waits as ZZ-01 says,\nfor S777\nfive days.\n\nNothing else.\n"
-        self.prepare("See [[Plain]] and S777.", (other, text))
-        for new, expected in ((text.replace("five", "six"), "Plain.md (mentions S777), from Example"),
-                              (text.replace("for S777", "for"), "Plain.md (mentions S777), from Example"),
-                              (text.replace("The bank waits as ZZ-01 says", "It waits"), "Plain.md (mentions S777), from Example"),
+        cases = "05-Specifications/Cases.md"
+        self.prepare("See [[Plain]] and S777.", (other, text), (cases, (self.root / cases).read_text() + "\nSee S001.\n"))
+        for new, expected in ((text.replace("five", "six"), "Plain.md (mentions S777, ZZ-01), from Example"),
+                              (text.replace("for S777", "for"), "Plain.md (mentions S777, ZZ-01), from Example"),
+                              (text.replace("The bank waits as ZZ-01 says", "It waits"), "Plain.md (mentions S777, ZZ-01), from Example"),
+                              # An approved rule, and one that only another approved note names, count as well.
+                              (text.replace("else", "for ZZ-02"), "Plain.md (mentions ZZ-02), from Example"),
+                              (text.replace("else", "for S001"), "Plain.md (mentions S001), from Example"),
                               (text.replace("else", "more"), "Lower priority"), (text + "\n\n", None),
                               (text.replace("The bank", "The  bank"), None)):
             with self.subTest(new=new):

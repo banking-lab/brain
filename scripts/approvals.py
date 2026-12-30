@@ -8,7 +8,7 @@ import re
 import tarfile
 from tempfile import TemporaryDirectory
 
-from parallel import ROW, edited, git, linked, named_ids, tables
+from parallel import GOV, ROW, edited, git, linked, named_ids, show
 import research
 
 LOG = "07-Decisions/Decision-Log.md"
@@ -87,10 +87,11 @@ def unclear(log):
         # Prose such as "Owner approved the plan" is fine. A rule or a revision after those words is not.
         rest = re.sub(r"\W+", " ", line).strip()[len(kind or ""):]
         short = re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)
-        # A pull request is not a rule set, so its commit is no revision.
-        about = not re.match(r" (?:PR|pull request) ?\d", rest, re.I) or re.search(r"\b" + research.RULE + r"\b", line)
+        # A pull request is not a rule set, so its commit is no revision unless a recorded one starts that way.
+        about = (not re.match(r" (?:PR|pull request) ?\d", rest, re.I) or re.search(r"\b" + research.RULE + r"\b", line)
+                 or short and any(revision.startswith(short[0].lower()) for *_, revision in RECORDED.findall(log)))
         if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and about and (
-                re.match(r" [A-Z]{1,8} ?\d", rest) or short) or not kind and short and re.search(
+                re.match(r" [A-Z]{1,8} ?\d", rest) or short) or not kind and short and line.lstrip().startswith(("-", "*")) and re.search(
                 r"\b(?:pass|approv)", line, re.I) and re.search(r"\b" + research.RULE + r"\b", line):
             result[line] = kind
     return result
@@ -112,34 +113,48 @@ def log_warnings(before, after):
                    "'- Withdrawn' and give the reason.")
 
 
-# Tables that say what an ID means, with the cells to leave out. A new checking date or citing note changes no meaning.
-MEANING = {"Coverage-Matrix": (), "Source-Registry": (2, 3, 5), "Knowledge-Gaps": ()}
+# Tables that say what an ID means, with the cells to leave out. A new checking date or interval changes no meaning.
+MEANING = {"Coverage-Matrix": (), "Source-Registry": (2, 3), "Knowledge-Gaps": ()}
 
 
 def moved_rows(root, base, tree):
     """Return the IDs whose row changed, appeared or went away, by table, with the rules that a gap row names."""
-    old, new = ({k: [c.strip() for c in v.strip().strip("|").split("|")] for k, v in tables(root, r).items() if k[0] in MEANING}
-                for r in (base, tree))
     found = defaultdict(dict)
-    for table, key in old.keys() | new.keys():
-        a, b = ([c for i, c in enumerate(rows.get((table, key), [])) if i not in MEANING[table]] for rows in (old, new))
-        if a != b:
-            found[table][key] = named_ids(" ".join(row[1] for row in (a, b) if len(row) > 1)) if table == "Knowledge-Gaps" else set()
+    for table, skip in MEANING.items():
+        old, new = ({cells[0]: [c for i, c in enumerate(cells) if i not in skip] for _, cells in research.rows(
+            show(root, r, f"{GOV}/{table}.md")) if cells and named_ids(cells[0])} for r in (base, tree))
+        if table == "Source-Registry":
+            # The last cell lists citing notes, which come and go. The words between them can limit the source.
+            for rows in (old, new):
+                for cells in rows.values():
+                    cells[-1] = " ".join(re.sub(r"\[\[[^\]]*\]\]", " ", cells[-1]).split())
+        for key in old.keys() | new.keys():
+            pair = old.get(key, []), new.get(key, [])
+            if pair[0] != pair[1]:
+                gap = table == "Knowledge-Gaps"
+                found[table][key] = named_ids(" ".join(row[1] for row in pair if len(row) > 1)) if gap else set()
     return found
 
 
 def decisions(before, after):
     """Name each decision that was edited, added or removed. The review and approval lines have their own warnings."""
-    mark = re.compile(r"^- (?:Withdrawn|" + "|".join(KINDS) + r")\b.*$", re.M)
-
     def sections(log):
-        parts = re.split(r"^## (.+)$", log, flags=re.M)
-        return dict(zip(parts[1::2], parts[2::2]))
+        found = defaultdict(str)
+        title = "text above the first decision"
+        for line in log.splitlines():
+            if line.startswith("## "):
+                title = line[3:].strip()
+            else:
+                found[title] += line + "\n"
+        return found
+
+    def plain(text):
+        return [line.split() for line in text.splitlines() if line.strip()
+                and not RECORDED.fullmatch(line) and not (line.startswith("- Withdrawn") and re.search(r"\b[0-9a-f]{64}\b", line))]
 
     old, new = sections(before), sections(after)
-    return sorted(t for t in old.keys() | new.keys()
-                  if mark.sub("", old.get(t, "")).split() != mark.sub("", new.get(t, "")).split()
-                  # A new entry that records a review or approval of a rule set decides nothing else.
+    return sorted(t for t in old.keys() | new.keys() if sum(plain(old.get(t, "")), []) != sum(plain(new.get(t, "")), [])
+                  # A new entry that records a review or approval of a rule set is taken to decide nothing else.
                   and not (t not in old and RECORDED.search(new[t])))
 
 
@@ -154,20 +169,20 @@ def outside(root, base, tree, now, rules, logs):
         scope = research.closure([rule], now.dependencies)
         own = {now.defs[r] for r in scope} | {now.matrix[r][-1][2:-2] for r in scope if now.matrix[r][-1] != "-"}
         inputs = now.inputs(rule) + now.verified_inputs(rule)
-        covered = {name for name, *_ in inputs} | {Path(LOG).name} | {t + ".md" for t in MEANING}
+        covered = {name for name, *_ in inputs} | {Path(LOG).name}
         named = {note: named_ids(now.notes[note]) - scope for note in own}
         links = {note: linked(now.notes[note]) | {now.defs[i] for i in named[note] if i in now.defs} for note in own}
-        ids = set().union(*named.values())
+        # The approved rules count as well. Text elsewhere that changes one of them matters most.
+        ids = scope.union(*named.values())
         found, plain = [], []
         for path in sorted(p for p in changed if Path(p).name not in covered):
             readers = sorted(note for note in own if Path(path).stem in links[note])
             if not readers:
                 continue
             # The rules whose own row changed come first, because their meaning is the likeliest to matter.
-            here = set().union(*(named[n] for n in readers))
             exact, near, _ = edited(root, base, tree, path)
-            defined = {m[1] for m in ROW.finditer(exact)} & here
-            nearby = named_ids(near) & here - defined
+            defined = {m[1] for m in ROW.finditer(exact)} & ids
+            nearby = named_ids(near) & ids - defined
             words = [w for w in (defined and "changes " + ", ".join(sorted(defined)),
                                  nearby and "mentions " + ", ".join(sorted(nearby))) if w]
             (found if words else plain).append(Path(path).name + (f" ({'; '.join(words)})" if words else "")
@@ -233,8 +248,13 @@ def warnings(root, base, tree):
         except (ValueError, KeyError, OSError) as error:
             text += f" The cause is unknown because the earlier files cannot be read ({error})."
         result.append(text + advice)
-    return result + list(outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs),
-                                 (logs[base], logs[tree])))
+    try:
+        result += outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs),
+                          (logs[base], logs[tree]))
+    except Exception as error:
+        # The warnings above stand on their own and must not be lost.
+        result.append(f"Text outside the recorded reviews and approvals was not checked: {error}")
+    return result
 
 
 def warn(root, base, staged):
@@ -245,7 +265,7 @@ def warn(root, base, staged):
         found = [f"Approvals and reviews were not checked: {error}"]
     for text in found:
         # One plain line each. File names and rule text could otherwise start a workflow command.
-        text = " ".join(text.split()).encode("ascii", "backslashreplace").decode()
+        text = " ".join(text.replace("\u2014", "-").split()).encode("ascii", "backslashreplace").decode()
         print("WARNING:", text)
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print("::warning title=Approval or review::" + text.replace("%", "%25"))
