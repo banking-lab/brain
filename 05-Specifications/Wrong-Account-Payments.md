@@ -104,7 +104,7 @@ The lab charges nothing for the recovery. That is a local choice.
 
 1. On the day on which it learns of the mistake, it credits the right payee once, against its exposure account, with the value date that a correct credit would have had. A restricted account follows ACC-12.
 2. It asks the customer who got the money by mistake. It debits that customer only with agreement, once, and clears the exposure. If that account is restricted or closed, or its holder has died or lost control, agreement alone is not enough and its own rule must also allow the debit. This follows a French ruling about a transfer credited to the payee (S502) and is a local choice for this case and for BE and MA.
-3. Without agreement the exposure stays open and the assigned operator decides about a claim.
+3. Without agreement the exposure stays open, and EXC-13 says who decides about a claim and by when.
 
 If the payee's bank cannot be shown to have received the amount in time, the payer's bank is liable to the payer (S077 Article 89(1)).
 
@@ -115,7 +115,7 @@ Use the first line that fits. The steps and times of **After a report** apply.
 | What the records show | Result |
 |---|---|
 | The payer ordered this amount by mistake | No refund. The payer can ask for the money back by the table in **Getting the money back** |
-| The payer's bank debited another amount, but the payee received exactly the ordered one | Nobody with authority ordered this debit. EXC-07 or EXC-11 gives back the whole of it. The bank sends no Recall and asks the payee for nothing, because it holds the proof of the order. It does not tell the payer to order again. It says that the payee has the ordered money and that the bank may ask for it. **After the refund** in [[Payment-Exceptions]] decides about the ordered amount. The bank corrects the difference in its own books |
+| The payer's bank debited another amount, but sent exactly the ordered one | Nobody with authority ordered this debit. EXC-07 or EXC-11 gives back the whole of it. The bank sends no Recall and asks the payee for nothing, because it holds the proof of the order. It does not tell the payer to order again. It says that the ordered amount was sent, whether its arrival is proven, and that the bank may ask the payer for it. If less or nothing arrived, the lines below and the rule of the product decide about that part. **After the refund** in [[Payment-Exceptions]] decides about the ordered amount. The bank corrects the difference in its own books |
 | The payer's bank debited another amount than the ordered one, or sent another amount to the next bank | Nobody with authority ordered this payment. EXC-07 or EXC-11 gives back the whole debit. The recovery uses SCT-15 or EXC-04 with the reason technical error, or EXC-12 inside one bank. The bank tells the payer that the ordered payment needs a new order and that the payee may still hold money. |
 | The payer's bank debited and sent the right amount, and a bank between passed on less | The payer's bank gives back the missing part, by the time in **After a report**, point 4, unless it proves that the payee's bank received the whole. The banks settle the rest among themselves. The payer never gets the part that arrived |
 | The same, and a bank between passed on more | No refund, because the payer paid what was ordered. The payee's bank treats the excess as unmatched money under EXC-01 |
