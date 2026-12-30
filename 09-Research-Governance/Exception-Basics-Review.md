@@ -8,7 +8,7 @@ These five rules need no other unapproved rule and touch no open gap. They build
 
 ## Method
 
-Four reviewers who proposed no wording took part. Three followed payments, reports, refunds and recalls with amounts and dates through the rules and recomputed the cases. One compared every claim about law, scheme rules and rulings with the source texts.
+Four reviewers who did not write or edit the rules took part. Some corrections use wording that a reviewer suggested. The last new reader and the source reviewer both read the final wording, so nobody was the only one to pass a suggestion of their own. Three followed payments, reports, refunds and recalls with amounts and dates through the rules and recomputed the cases. One compared every claim about law, scheme rules and rulings with the source texts.
 
 Two of the three readers began without having seen an earlier version, one after the other. Each found errors that earlier readers had missed. After every correction the changed text was read again.
 
@@ -35,7 +35,7 @@ EXC-07 f9ed6021c3abaf6db109086c4726d72dd8190f0c16627e1ebbaf78da63a5d603
 EXC-08 2815e9d02735eecd98319c05f47eb822ca286b3773d96bad4c232fa1ef2c8d8f
 ```
 
-`python3 -B scripts/research.py --ready EXC-07` prints the current revision, and the same works for the others. If one differs, this result no longer applies to that rule. A change to the note, its cases or its evidence changes all five.
+`python3 -B scripts/research.py --ready EXC-07` prints the current revision, and the same works for the others. If one differs, this result no longer applies to that rule. A change to the note or its cases changes all five. A change to an evidence note changes only some of them. For example, a change to [[Payment-Exception-Evidence]] changes EXC-01 and EXC-08 but not EXC-07. Compare such a change by hand before relying on the review or an approval.
 
 ## What the owner should know
 
@@ -46,6 +46,7 @@ EXC-08 2815e9d02735eecd98319c05f47eb822ca286b3773d96bad4c232fa1ef2c8d8f
 - **Deceived payers.** They get only a customer request, which needs the payee's agreement. Other banks may send a Recall for fraud.
 - **Stolen phone at FR.** The payer can bear up to €50. A court could say that the payer bears nothing.
 - **Readings without a ruling.** These are the holder as payer for an agent's order, one total of €50 for one event, the order of the rows in the loss table, only the customer's own fraud as a ground to wait at BE, and a refund of the whole debit for a payment to Morocco.
+- **Ordinary transfers.** Money that only the draft SCT-12 would send back stays in suspense, although the ordinary scheme asks for its return within three banking business days (S160).
 - **Not covered.** These are interest on a late French refund, other financial consequences at BE, and a refund at the bank in Morocco.
 - **Later.** The new EU payment regulation requires a new review of EXC-07 and EXC-08.
 
@@ -55,4 +56,5 @@ EXC-08 2815e9d02735eecd98319c05f47eb822ca286b3773d96bad4c232fa1ef2c8d8f
 - Two practice guides, S470 and S179, could be read only through a summary.
 - The review covers the sources of these five rules and not again those of their approved prerequisites.
 - One sentence under **After 13 months** speaks of “such a report by the payer” and means a late one. The heading and the sentence before it show that.
+- The cases on joint accounts assume that the agreement on who may order is proved. Without that proof they go to REVIEW.
 - Approving this set approves no other exception rule.
