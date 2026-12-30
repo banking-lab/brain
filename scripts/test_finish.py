@@ -6,6 +6,7 @@ from io import StringIO
 import os
 from pathlib import Path
 import subprocess
+import time
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -130,6 +131,54 @@ class DeliveryTests(unittest.TestCase):
         for text in (b"https://www.ecb.europa.eu/task-force-on-the-instant-payments-regulation.en.pdf",
                      b"risk-management-of-ordinary-payments", b"a desk-based-review-of-the-sources"):
             self.assertIsNone(validate.SECRET.search(text), text)
+
+    def found(self, text):
+        return bool(validate.SECRET.search(text))
+
+    def test_a_key_of_words_behind_an_escaped_sign(self):
+        key = b"sk" + b"-my-local-development-key"
+        for before in (rb"\f", rb"\b", rb"\v", rb"\x0a", rb"\u000a", b"%0A", b"%3D", rb"\u003d", rb"\x1b[0m", b"\x1b[31m"):
+            self.assertTrue(self.found(b"token" + before + key), before)
+
+    def test_marked_keys_of_other_services(self):
+        """Made-up values, each cut so that this file does not look like a leak itself."""
+        word = b"a1B2c3D4e5F6g7H8"
+        for mark, rest in ((b"sk_live", b"_" + word), (b"rk_live", b"_" + word), (b"sk_test", b"_" + word), (b"xoxb", b"-1234567890-" + word),
+                           (b"xapp", b"-1-" + word), (b"AIza", word * 2 + b"xyz"), (b"glpat", b"-" + word + b"_-ab"), (b"npm", b"_" + word * 2 + b"wxyz"),
+                           (b"pypi", b"-AgEI" + word * 3), (b"hf", b"_" + word * 2), (b"SG", b"." + word + b"." + word),
+                           (b"eyJ", b"hbGciOiJ9." + b"eyJ" + b"zdWIiOiIx.c2ln"), (b"-----BEGIN PGP PRIVATE", b" KEY BLOCK-----"),
+                           (b"-----BEGIN RSA PRIVATE", b" KEY-----"), (b"-----BEGIN PRIVATE", b" KEY-----")):
+            for before in (b"", b"x", b'"', b"=", rb"\n", b"%0A", b"/"):
+                self.assertTrue(self.found(before + mark + rest), mark)
+        for text in (b"the npm_config_registry_of_a_local_build_and_more", b"pypi-packages", b"glpat-", b"hf_model_name_with_many_words_in_it",
+                     b"-----BEGIN PUBLIC KEY-----", b"SG.example", b"sk_live_", b"eyJ is how a token starts"):
+            self.assertFalse(self.found(text), text)
+
+    def test_named_values_with_and_without_quotes(self):
+        value = b"Tr0ub4dor.3x"
+        for name in (b"pass" + b"word", b"PASS" + b"WORD", b"DB_PASS" + b"WORD", b"api" + b"_key", b"api" + b"Key", b"access" + b"_token",
+                     b"client" + b"_secret", b"clientS" + b"ecret", b"aws_secret_access" + b"_key"):
+            for text in (name + b"=" + value, name + b' = "' + value + b'"', name + b": '" + value + b"'", b'{"' + name + b'": "' + value + b'"}',
+                         b'{\\"' + name + b'\\":\\"' + value + b'\\"}', b"export " + name + b"=" + value + b"\n", name + b"=" + b"wJalrXUt/K7MDENG+bPx"):
+                self.assertTrue(self.found(text), text)
+        for text in (b"postgres" + b"://bank:" + value + b"@db.local/x", b"https" + b"://bank:" + value + b"@example.org"):
+            self.assertTrue(self.found(text), text)
+
+    def test_code_and_sentences_about_secrets_pass(self):
+        name = b"pass" + b"word"
+        for rest in (b"=os.environ[1]", b"=get_password()", b"=settings.password.value()", b"=${PASSWORD_FROM_VAULT}", b"=<your password>", b"=$PASSWORD_VALUE",
+                     b" = load_it_from_somewhere()", b": a word that only the customer knows", b"=", b"=short", b" resets need a second device"):
+            self.assertFalse(self.found(name + rest), rest)
+        for text in (b"https://example.org:8080/path@x", b"see http://example.org/a:b@c", b"postgres://user:${SECRET}@db", b"postgres://user:<secret>@db",
+                     b"mailto:person@example.org", b"the access key: keep it in the vault"):
+            self.assertFalse(self.found(text), text)
+
+    def test_long_lines_stay_quick(self):
+        start = time.perf_counter()
+        for text in (b"eyJ" * 100000, b"sk-" + b"a-" * 200000, b"://" * 100000, b"a://b" * 80000, b"SG." * 100000, b"-----BEGIN " * 40000,
+                     b"password" * 50000, b"password=" + b"a" * 400000, b"password=aaaaaaaa(" * 20000, b"x://" + b"a" * 400000):
+            self.found(text)
+        self.assertLess(time.perf_counter() - start, 10)
 
 
 class RepeatTests(unittest.TestCase):
