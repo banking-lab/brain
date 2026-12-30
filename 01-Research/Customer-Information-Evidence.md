@@ -49,6 +49,7 @@ A payer owes a charge for using a payment instrument only if its full amount was
 | Country | Finding | Limit |
 |---|---|---|
 | BE and FR | S077 Article 52. The bank and its supervisor, the service, the form and time of consent and withdrawal, receipt, cut-off and execution time, limits if they can be agreed, all charges and rates and whether a new rate applies at once, means and language and how often information comes, safe keeping and notice, liability of payer and bank also for late or wrong execution, changes with silence as consent if agreed, length and end, law and court if agreed, complaints | |
+| BE and FR | The information is free (S077 Article 40, S371 VII.7, S335 L314-7 for its own chapter). At FR a customer who is no consumer may agree to less only for the parts that S335 L314-5 names | |
 | BE | S371 VII.22 adds the company number, the address of the complaints body and how to reach the Economic Inspection | Unofficial French text |
 | FR | S335 L312-1-1 and L312-1-6 leave the content of the contract of a deposit account to an order. S748 says that the order of 29 July 2009 also asked for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account | The present order could not be opened. S748 is a study of 2009 |
 | MA | S442, model of the central bank. Also personal data, joint accounts, seizures, tax and the move to another bank | Model contract, not compared clause by clause |

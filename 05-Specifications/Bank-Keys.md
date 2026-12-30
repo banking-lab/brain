@@ -81,7 +81,7 @@ These steps begin when the owner has confirmed the theft. Until then the pause i
 
 A rehearsal of one product, direction or message version says nothing about another. A result that only one side can show is inconclusive, and the link stays closed for that product.
 
-**Link check.** On the real link each side sends one link check with its current key and gets the right answer. Each also sends one that is signed with a key made for this purpose and never announced. The other side must isolate it and tell this by the second path. If no answer comes within ten minutes, the check has failed. A link check moves no money and creates no order, so a bank that is still closed can do it.
+**Link check.** On the real link each side sends one link check with its newest confirmed key and gets the right answer. Each also sends one that is signed with a key made for this purpose and never announced. The other side must isolate it and tell this by the second path. If no answer comes within ten minutes, the check has failed. A link check moves no money and creates no order, so a bank that is still closed can do it.
 
 **Opening the link.** Two people on each side confirm by the second path what passed, for which product, direction and version, and the time of the start. SYS-09 needs this before a bank counts another one as reachable, and the link is operational in CFG-02 only from then on.
 
