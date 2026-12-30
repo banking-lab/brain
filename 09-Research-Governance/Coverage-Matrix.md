@@ -299,10 +299,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
 | INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-11 ACC-13 ACC-15 ACC-19 ACC-20 WAP-03 | [[Customer-Information-Cases]] |
 | INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 S471 S378 S472 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-11 WAP-02 WAP-05 CFG-05 | [[Customer-Information-Cases]] |
-| VEW-01 | [[Account-View]] | policy | S078 S442 S613 | CFG-05 CFG-06 MND-01 MND-03 ACC-15 ACC-22 | [[Account-View-Cases]] |
+| VEW-01 | [[Account-View]] | policy | S078 S442 S613 | CFG-05 CFG-06 MND-01 MND-03 MND-05 ACC-15 ACC-22 | [[Account-View-Cases]] |
 | VEW-02 | [[Account-View]] | policy | - | ACC-02 ACC-08 ACC-18 ACC-22 | [[Account-View-Cases]] |
 | VEW-03 | [[Account-View]] | policy | S442 | INF-07 INF-09 | [[Account-View-Cases]] |
-| VEW-04 | [[Account-View]] | policy | S077 | INF-04 INF-10 INS-07 INS-08 INS-11 SCT-05 SCT-07 SCT-19 SCT-20 SCT-21 MSG-04 REC-05 REC-06 REC-07 REC-08 SCT-18 UNF-03 UNF-04 UNF-06 UNF-07 | [[Account-View-Cases]] |
+| VEW-04 | [[Account-View]] | policy | S077 | INF-04 INF-10 INS-07 INS-08 INS-11 SCT-05 SCT-07 SCT-19 SCT-20 SCT-21 CLR-05 MSG-04 REC-05 REC-06 REC-07 REC-08 SCT-18 UNF-03 UNF-04 UNF-06 UNF-07 | [[Account-View-Cases]] |
 | VEW-05 | [[Account-View]] | policy | - | ACC-08 SUS-08 SUS-09 SUS-11 | [[Account-View-Cases]] |
 | VEW-06 | [[Account-View]] | policy | - | ACC-02 VEW-02 | [[Account-View-Cases]] |
 | CPL-01 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | EXC-11 | [[Customer-Complaint-Cases]] |

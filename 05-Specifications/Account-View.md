@@ -23,11 +23,11 @@ This note says what a person sees who opens an account online between two statem
 |---|---|
 | Holder | Everything under this note for the own account, as far back as **The lists** says |
 | Holder of a joint account | The same for the whole account, with the name of the person who gave each order |
-| Remaining holder of a joint account after an event of [[Joint-Account-Events]] | The same as before, also while nobody may order. This is a local choice, because that note decides only who may order and who is paid. The view says that orders are stopped. It names the event only as far as the bank has told this holder |
+| Remaining holder of a joint account after an event of [[Joint-Account-Events]] | The same as before, also while nobody may order. This is a local choice, because that note decides only who may order and who is paid. The view says that orders are stopped. It names the event only as far as the bank has told this holder. At MA a verified death closes the account. The view then ends as for every closed account, and this holder gets the last statement and the notices on what is still open |
 | A holder who lost control of the account | Nothing while CFG-06 or ACC-15 stops the access. The verified representative sees what the document of appointment covers |
 | Heirs | No online view. [[Account-Holder-Events]] says what they get and who decides |
 | Agent or person with a power | Only if the recorded power says that the person may see the account. What the power names, from its first day. Older entries only if the power names them. If the person may order but not see, only the own orders and their state, with the words of the notice |
-| A person whose power or authority ends | Nothing from the moment the bank receives the notice of the end, before any check, also in an open session. MND-03 and CFG-06 decide |
+| A person whose power or authority ends | Nothing from the moment at which MND-03, MND-05 or CFG-06 ends or stops the right, also in an open session. For an agent that is the receipt of the notice, before any check. For a director **Directors** in [[Account-Mandates]] says when |
 | Operator with an assigned case | The payment of the case, its state, its times and the case number. Of the balance only what the case needs. No secret ground, as **What people are told** in [[Stopped-Payments]] says |
 | Support staff without a case | Nothing. A question of a customer first opens a case, after the bank has made sure who asks |
 | Another bank, or a session from it | Nothing. FR as the bank between BE and MA sees its own books and no customer's view |
@@ -46,7 +46,7 @@ This note says what a person sees who opens an account online between two statem
 | Not available | Active holds, amounts that are contested or restricted under ACC-08, and money that a rule keeps apart or unusable after an event, such as ACC-18 or ACC-22. A wrong credit that is kept apart until it is corrected belongs here too. Each amount counts once. If the whole balance is unusable, or no order may leave the account, this is the whole balance |
 | Available | Booked balance less what is not available, never below zero. If more is unavailable than is booked, the view says so. An order for more is refused. An order for less can still be refused for another reason |
 
-The three figures come from one state of the books and add up. Each hold is listed with its order and amount. Money in suspense is no part of any figure, because it is not credited. Tokens of [[Tokenised-Deposits]] have their own line with the number of units and are not added to the booked balance. A new order is tested again when it is given. An older figure on a screen gives no right to it.
+The three figures come from one state of the books and add up. Each hold is listed with its order and amount, except the hold of an ended order. Money in suspense is no part of any figure, because it is not credited. Tokens of [[Tokenised-Deposits]] have their own line with the number of units and are not added to the booked balance. A new order is tested again when it is given. An older figure on a screen gives no right to it.
 
 ## The lists
 
@@ -69,19 +69,21 @@ The view shows two things apart: what is proven about the payment, and what happ
 | Withdrawn at MA after the sending, no result | “Withdrawn. We do not know yet whether the payment was stopped” |
 | Settled as an ordinary payment, or booked for the payee's bank as an international one | “The bank of the payee has the money”, with the time. For an international one also “We do not know yet whether the payee was credited” |
 | The credit of the payee is proven, or the payment was booked inside one bank | “The payee has been credited”, with the time |
+| Cancelled at the service after the sending and before the settlement | “Sent and then cancelled. The payment did not take place”, with the time |
 | Rejected after sending | “Did not arrive”, with the words of the notice |
 | Came back, wholly or in part | “Came back on” the day, with the amount |
 | Two proofs contradict each other | “We are checking this payment”, until REC-07 is settled. INF-10 corrects a wrong notice |
 
 | What the books show about the money | The payer reads |
 |---|---|
-| A hold for this payment | “Held for this payment”, with the amount |
+| A hold for this payment, and the order is still open | “Held for this payment”, with the amount |
 | A hold that has ended without a debit | “Nothing was taken from the account” |
 | A debit | “Debited on” the day |
 | A credit by the bank or a return that was credited | “Credited on” the day, with the amount and whether it came from the bank or came back |
 | A return that was not credited, because the customer already had the money | “Came back and settles what we had already given you” |
 | A contested or restricted amount | The words of **Money that cannot be used** |
-| Success after the money was given back, no debit | “Nothing was taken from the account. We are checking what this means and will write to you” |
+| The success is proven after the hold had ended, and there is no debit | “Nothing was taken from the account. We are checking what this means and will write to you” |
+| The success is proven after a debit and a credit by the bank | “Debited on” and “Credited on” with both days. “We are checking what this means and will write to you” |
 
 - *End of an ordinary payment.* No message in this service tells the payer's bank that the payee was credited, and MSG-04 allows no general positive one. The proof of the settlement therefore ends the question where the money is, and the payment is no longer listed as open. The bank's own record keeps “funded, recipient pending” from SCT-05 and REC-05 for its operators. A missing report of the credit alone starts no inquiry under REC-05, no trace and no alert under REC-08.
 - *What does not end.* If the settlement is proven only after an overdue case of SCT-07 opened, that case goes on: the trace of the credit, the review of the late payment and an exposure under SCT-18 end only by their own rules. A new trace starts at once if the payer or the payee says that the money is missing, if a return arrives or if two records contradict each other. If the credit is proven later, REC-06 completes the record, the view changes and one notice goes out.
@@ -89,7 +91,7 @@ The view shows two things apart: what is proven about the payment, and what happ
 
 ## Money that cannot be used
 
-1. *A hold for an order.* Name the order.
+1. *A hold for an order that is still open.* Name the order.
 2. *A ground that may be told.* An attachment, a freeze or an event is named after its notice went out under the rule that owns it. Each person sees the words of the notice that this person got. The holder whose name was matched sees the full text of **A freeze on the wrong person** in [[Stopped-Payments]]. Every other holder sees the shorter one, without the name. An agent sees it only if the power covers such notices, and otherwise point 3 applies.
 3. *A ground that is secret, or not told yet.* The amount counts as not available with the words “cannot be used yet”, and nothing more. All such amounts stand in one line with one sum. That includes the amount of an ended order whose money stays held, and every amount whose ground the bank has not checked yet or this person may not know. For an agent whose power does not cover the reasons, every restricted amount goes into this line.
 4. *No trace.* An order that waits for a secret ground looks the same as one that waits for a harmless one, with the same words, days, fields, codes and buttons. If money is missing for an order because an amount is stopped for a secret ground, the order shows the text of **What people are told** and not “not enough money”. A person who knows all texts can still guess that a reason is kept back. [[Stopped-Payments]] accepts that weakness.
