@@ -407,3 +407,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ASC-07 | [[Association-Accounts]] | policy | S605 | ASC-03 ASC-06 MND-05 MND-07 | [[Association-Cases]] |
 | ASC-08 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 | ASC-03 ASC-07 BUS-10 BUS-12 ACC-26 ACC-15 FHM-03 | [[Association-Cases]] |
 | ASC-09 | [[Association-Accounts]] | mixed | S605 S606 S608 | ASC-01 OPN-02 | [[Association-Cases]] |
+| TAX-01 | [[Business-Tax-Residence]] | mixed | S335 S624 S625 S626 S681 | BUS-01 BUS-02 ASC-02 | [[Business-Tax-Cases]] |
+| TAX-02 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S681 S682 S520 | TAX-01 BUS-09 | [[Business-Tax-Cases]] |
+| TAX-03 | [[Business-Tax-Residence]] | mixed | S624 S625 S626 S681 S683 S520 | TAX-02 BUS-03 ASC-04 | [[Business-Tax-Cases]] |
+| TAX-04 | [[Business-Tax-Residence]] | mixed | S335 S624 S626 S590 S681 S684 S685 | TAX-01 TAX-03 BUS-05 BUS-06 BUS-07 | [[Business-Tax-Cases]] |
+| TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S681 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 | [[Business-Tax-Cases]] |
+| TAX-06 | [[Business-Tax-Residence]] | mixed | S681 S682 | TAX-02 TAX-05 BUS-09 | [[Business-Tax-Cases]] |
+| TAX-07 | [[Business-Tax-Residence]] | mixed | S625 S335 | DAT-06 TRD-02 | [[Business-Tax-Cases]] |

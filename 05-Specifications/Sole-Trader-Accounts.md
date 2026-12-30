@@ -45,7 +45,7 @@ The owner decided on 30 December 2026 that businesses may hold accounts, see [[D
 
 MA also records the origin of the money, the reason for a new account and other accounts at the bank, and holds the interview of OPN-02 (S258 Art 13 and 23). It records whether the person is resident for exchange control. The rules for payments from and to abroad in [[Moroccan-Exchange-Controls]] were written for companies. MAD-05 sends such a payment of a trader to REVIEW.
 
-An address at home, a young business or low income is no reason to doubt the trade.
+An address at home, a young business or low income is no reason to doubt the trade. The tax residence is that of the person. TAX-07 in [[Business-Tax-Residence]] says when the statement on record is enough.
 
 ## Deciding on a trader
 

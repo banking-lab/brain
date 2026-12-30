@@ -1,6 +1,6 @@
 # Association public cases
 
-Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the association is an ordinary one that [[Association-Accounts]] covers, was founded in 2020, has a board of three adults whose power to sign is proved, has brought every paper, has no other account and matches no list. All names are invented. The owner has left every choice at its suggestion. The tax residence is not tested, see point 6 of **Papers of an association**. 1 March 2027 is a Monday, and the banks open Monday to Friday. Sources are in [[Association-Evidence]].
+Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the association is an ordinary one that [[Association-Accounts]] covers, was founded in 2020, has a board of three adults whose power to sign is proved, has brought every paper, has no other account and matches no list. All names are invented. The owner has left every choice at its suggestion. It has stated its tax residence and is active in the sense of [[Business-Tax-Residence]]. 1 March 2027 is a Monday, and the banks open Monday to Friday. Sources are in [[Association-Evidence]].
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|
