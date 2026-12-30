@@ -498,7 +498,7 @@ class VerifiedRuleTests(TestCase):
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
                 *((r, "Business-Specifications", common) for r in (
-                    "Account-Change-Basics", "Bank-Configuration", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
+                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
                     "Ordinary-Transfers", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
                 ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),

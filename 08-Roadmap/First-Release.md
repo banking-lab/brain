@@ -81,7 +81,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 3 | The rest of the right-hand column | One new stop rule for this release: record the event, take no new order and allow no use of the money that the event can touch, keep the deadlines and texts of the approved rules, and give the case to a person. A payment that was already sent, and money that arrives, is still booked by its own rule |
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Write a short text first for those that build on many rules outside the release |
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
-| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | The same |
+| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | As in step 4 |
 | 7 | BOK-01 to BOK-10 | Review [[Bank-Day]]. It is a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
 | 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08 | Write a short text first. SYS-03 and SYS-09 still name the earlier rules on the bank's books, which BOK-01 to BOK-10 replace here. They come last, because they name most of the others |
 

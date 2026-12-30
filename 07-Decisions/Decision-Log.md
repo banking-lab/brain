@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-30 — Independent review of the bank's books, day and money
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined BOK-01 to BOK-10 in [[Bank-Day]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Day-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The owner has not approved the ten rules. No builder release follows.
+
 ## 2026-12-30 — Payment checks approved
 
 The owner approved the 15 rules for the checks of names and signs of crime money on an ordinary euro payment between BE and FR by choosing “Approve the 15 rules”. They are CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]]. They had passed the independent review recorded below.
