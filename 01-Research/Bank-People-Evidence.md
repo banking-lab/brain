@@ -20,14 +20,14 @@ These bind BE and FR, and not MA.
 | S731, Articles 135, 136 and 136/2 | The supervisor gets all information, inspects on the spot and takes copies. It can ask for talks with staff whom it names. A report that it marks confidential goes to nobody without its express agreement | The preparatory text mentions talks with one person alone. It is no law |
 | S731, Article 223 | The statutory auditor is proposed only with the agreement of the supervisor, asked for at least two months before. Silence for two months after a complete file counts as agreement | It does not say what a chosen auditor may read before the appointment |
 | S732 Code of companies, Article 3:68 | The statutory auditor may at any time see all books, letters, minutes and documents on the spot and ask for explanations | It does not mention reports of a suspicion |
-| S520 Anti-money-laundering law, Articles 8, 10, 55 and 56 | An independent audit and checks at recruitment and on a new post, where size and kind justify it. A confidential or anonymous way to report a breach. Nobody tells the customer or third parties of a report. Telling a supervisor is excepted | A person inside the bank is taken here as no third party. The statutory auditor is not named |
+| S520 Anti-money-laundering law, Articles 8 to 10, 55 and 56 | An independent audit and checks at recruitment and on a new post, where size and kind justify it. A confidential or anonymous way to report a breach of this law to the member of management in charge and to the compliance person of Article 9. Nobody tells the customer or third parties of a report. Telling a supervisor is excepted | A person inside the bank is taken here as no third party. The statutory auditor is not named |
 
 ## France
 
 | Source and locator | Finding | Limit |
 |---|---|---|
 | S335 Monetary code, L. 511‑33, L. 612‑23, L. 612‑24 and L. 612‑27 | Secrecy cannot be held against the supervisor. It checks on papers and on the spot, may use outside inspectors, auditors and experts, gets copies and can summon and hear people. The managers see the draft of the report. The results go to no third party without the supervisor's agreement, outside the cases in the law | Unofficial text. The Constitutional Council has been asked about one article (L. 612‑23) |
-| S335, L. 561‑18 and R. 561‑38‑4 | A report of a suspicion is confidential against third parties other than the named authorities. Permanent and periodic checks are made by dedicated people | Neither names the statutory auditor |
+| S335, L. 561‑18 and R. 561‑38‑4 | A report of a suspicion is confidential against third parties other than the named authorities. Permanent checks are made partly by people in operations and partly by people with no other task, periodic ones by dedicated people | Neither names the statutory auditor |
 | S377 Commercial code, L. 821‑60 and L. 821‑61 | The statutory auditor may check at any time and gets contracts, books and minutes on the spot. Helpers whom the auditor names have the same rights. Professional secrecy cannot be held against the auditor | How this fits L. 561‑18 was not found |
 
 The French order of 3 November 2014 on internal control was refused by both public sites (error 403). It may say more on roles.
@@ -44,9 +44,11 @@ The French order of 3 November 2014 on internal control was refused by both publ
 ## Where the texts leave a doubt
 
 - *A single report of a suspicion for the statutory auditor.* At FR one text opens everything and the other closes it. At BE and MA no exception was found. The draft sends the question to REVIEW and gives nothing until then.
-- *How few people.* No text gives a number. The 13 in the draft come from counting the steps in the notes that ask for two people, with one person away.
+- *Registry.* S335 supports an approved rule, so its row does not name the articles read here. They stand in the table above.
+- *How few people.* No text gives a number. The 17 in the draft come from counting the steps in the notes that ask for several people, with one person away. Risk management and permanent checks apart from compliance are not among them, although S731 Article 35 and S442 circular 4/W/2014 ask for them, because no note gives them a task.
 - *Who is close.* The list is a proposal. The EU texts only speak of close relations and the closest family.
 - *A former own area at BE and FR.* No fixed time was found. The 12 months are the Moroccan rule.
+- *Telling a customer that an auditor or inspector looked.* [[Personal-Data]] lists the looks into the service file. No text read says whether such looks may be left out. The draft leaves them out for everybody, says so to everybody and sends the question to REVIEW.
 - *Reading by the internal auditor of secret items.* The unlimited access and the ban on telling third parties fit together if the auditor belongs to the bank. That is a reading.
 
 ## What the notes said before
