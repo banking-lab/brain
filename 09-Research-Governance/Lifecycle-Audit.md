@@ -316,9 +316,11 @@ The order is a judgement. Money or access that a customer loses without an end c
 | 14 | Not written | A customer whose login is blocked can order at a branch with proof of identity. The order rules cover only electronic orders and do not say how consent and the payee check work there | **The block** in the lost login draft, ENT-07, ENT-09, CFG-05 |
 | 15 | Disagree, wording | [[Stopped-Payments]] says that the complaint periods at BE and FR are open, but CPL-04 sets them. Several account rules name standing orders and cash, which the payment rules leave out | **What people are told**, DRM-01, [[Payment-Rules]] |
 
+**What was done with the findings, 30 December 2026.** UNF-01 to UNF-06 in [[Unfinished-Payments]] draft an answer to findings 1, 11 and 12. OPN-11 and OPN-12 in [[Account-Opening]] do so for findings 5 and 6. The table above shows the state before them. Finding 1 was too broad for MA, where the payer can withdraw a transfer until the debit. BE has no such way out. Findings 3, 10, 13 and 14 are tasks in the [work queue](Work-Queue.json). Findings 4, 7, 8 and 9 went to the authors of the drafts that they concern, and finding 2 is a question to the owner. Finding 15 waits until the complaint rules are in main.
+
 **Checked and in agreement.** The periods for complaints at MA agree with EXC-11, and a complaint never delays a refund. A dormant account that is stopped, attached or frozen is not handed over. An alert on one joint holder, an attachment together with a stop, and money for a closed account that is stopped longer than three days had no answer in the twelfth challenge. The corrections in the wrong account draft answer all three.
 
-**Limits of the second audit.** Finding 2 depends on the open question to the owner whether businesses may hold accounts. No text was read to see whether a law limits the time in finding 1. The order of the findings is no legal assessment.
+**Limits of the second audit.** Finding 2 depends on the open question to the owner whether businesses may hold accounts. Whether a law limits the time in finding 1 was read afterwards, see [[Unfinished-Payment-Evidence]]. None was found. The order of the findings is no legal assessment.
 
 ## Limits
 

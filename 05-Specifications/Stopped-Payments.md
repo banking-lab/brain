@@ -17,7 +17,7 @@ This note says what a bank does with a payment when a name could be on a freeze 
 
 Each ground stops a payment or money separately. When one ends, the stop stays until every other ground has ended too.
 
-**Time limit** below means the last moment at which the bank can still send the payment in time. For an ordinary transfer that is the last sending window before the end of D+1. For an international payment it is the time agreed for that order. For a payment between two accounts of the same bank it is the end of the business day of receipt, a proposed value. For an instant transfer the clock in [[Instant-Transfers]] applies and nothing in this note stretches it.
+**Time limit** below means the last moment at which the bank can still send the payment in time. For an ordinary transfer that is the last sending window before the end of D+1. For an international payment it is the last moment that still lets the payee's bank have the money by the agreed time in UNF-01. For a payment between two accounts of the same bank it is the end of the business day of receipt, a proposed value. For an instant transfer the clock in [[Instant-Transfers]] applies and nothing in this note stretches it.
 
 ## Rules
 
