@@ -1,0 +1,137 @@
+# Stopped payments
+
+Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+This note says what a bank does with a payment when a name could be on a freeze list, when it suspects crime money, or when it fears that the payer is being deceived. Sources and limits are in [[Stopped-Payment-Evidence]]. Public cases are in [[Stopped-Payment-Cases]]. The lab uses invented names and lists. It screens nobody and sends no report.
+
+**Which rule comes first.** A confirmed freeze, an attachment and a closed account follow [[Account-Lifecycle]]. A dead holder or one who lost control follows [[Account-Holder-Events]]. Missing sender or payee data follow MAD-06 and MAD-14. Money that matches no payment follows EXC-01 to EXC-03. A payment that the payer denies follows EXC-07 to EXC-11. If one of these rules also stops the payment, it stays stopped until every ground has ended.
+
+**Name the ground.** An unusual payment is only an alert. It starts a check and is no ground by itself. The check ends as cleared or with one of these grounds, recorded with its time and author.
+
+| Ground | Meaning | Rules |
+|---|---|---|
+| Possible listed name | A customer resembles an entry on a freeze list and the comparison is not finished | SUS-01, SUS-02 |
+| Suspicion | The bank knows, suspects or has reasonable grounds to suspect that the money comes from a crime or finances terrorism | SUS-03 to SUS-05 |
+| Fear that the payer is deceived | The payer gave the order, but it looks as if somebody tricked the payer | SUS-06, SUS-07 |
+| Doubt about who ordered | Somebody else may have used the payer's login | SUS-07 |
+
+**Time limit** below means the last moment at which the bank can still send the payment in time. For an ordinary transfer that is the last sending window before the end of D+1. For an international payment it is the time agreed for that order. For a payment between two accounts of the same bank it is the end of the business day of receipt, a proposed value. For an instant transfer the clock in [[Instant-Transfers]] applies and nothing in this note stretches it.
+
+## Rules
+
+| Rule | Condition | Decision |
+|---|---|---|
+| SUS-01 | A bank in BE or FR offers instant transfers | It checks its own customers against the asset freeze measures of the EU immediately after a new or changed measure takes effect, and at least once every calendar day. The check includes settling the alerts, also on a closed day. While executing an instant transfer inside the Union it does not check payer or payee against those lists again. |
+| SUS-02 | The check of a customer has raised an alert that is not settled | Stop the payments of this customer as the table **While a name is checked** says. Settle the alert on the same calendar day. A confirmed match is an asset freeze under ACC-08. A disproved one ends the stop at once. |
+| SUS-03 | The bank knows, suspects or has reasonable grounds to suspect that the money of a payment comes from a crime that the law names, or finances terrorism | It reports to the financial intelligence unit of its country before it executes the payment and names the time limit. At MA doubt about the identity of the person who ordered or receives the payment is enough for a report. An attempt and a refused order are reported too. If the payment cannot be delayed by its nature, or a delay would hinder the investigation, it may execute first and must report at once afterwards. A suspicion found after execution is reported at once too. |
+| SUS-04 | An alert or a suspicion concerns a payment that has not been sent | Follow **Before sending**. The stop covers this one order. |
+| SUS-05 | An alert or a suspicion concerns money that arrives for a customer | Follow **Money that arrives**. |
+| SUS-06 | A bank in BE or FR fears that a payer is being deceived, and the order meets every condition of the contract | This fear alone does not allow the bank to refuse the order. It may block a payment instrument only if the contract allows it, for an objective reason about the security of this instrument or a suspicion that it is used without authority or by fraud. It then tells the payer before the block or at once after it, unless security or law forbids that, and ends the block when the reason has gone. |
+| SUS-07 | A bank fears that a payer is being deceived, or doubts who gave the order | Follow **Warning the payer**. |
+| SUS-08 | The bank refuses an order, or has reported or may report a suspicion | It gives notice of a refusal at the earliest opportunity and within the execution time, with the reason and the way to correct a mistake if possible, unless other law forbids it. It never tells the customer or others outside the exceptions in the law what the law of its country keeps secret. The table **What stays secret** names it. |
+| SUS-09 | SUS-08 forbids the true reason | Follow **What people are told**. |
+| SUS-10 | The unit opposes a payment, or a stop under this note has lasted to its next review | Follow **How a stop ends**. |
+
+**How a stop is recorded.** A stop under SUS-02, SUS-05 or SUS-10 is the kind “Bank's own debit block” in ACC-08 with its legal ground, limited to the orders or the amount that this note names. ACC-02 therefore leaves the amount out of the money available for new orders. A new order that needs it is refused under ACC-03 with the text in **What people are told**. No new hold is made for it. It is not an attachment or a freeze, and nobody but the customer gains a claim to the money.
+
+## While a name is checked
+
+| Payment of the customer | Until the alert is settled |
+|---|---|
+| New order of any kind | Refuse at once under SUS-08. No new hold |
+| Instant, received before the alert and not sent yet | Refuse at once under SUS-08. Lift its hold once |
+| Instant, arriving, no positive answer given yet | Answer that the payment cannot be executed, within the time in INS-04 |
+| Ordinary or international, received before the alert and not sent yet | Do not send. Keep the hold until the alert is settled, at the latest until the time limit. Then refuse and lift the hold once. The money stays unusable |
+| Between two accounts of the same bank, not booked yet, also if only the payee has the alert | Do not book. Keep the payer's hold as in the row above. After a refusal the money is free again, unless the payer has the alert too |
+| At MA, waiting without a hold | Leave it waiting without a hold until the alert is settled or its time limit passes, then refuse it |
+| Already sent | Do nothing to it. Its result is recorded as usual. If the match is confirmed, ACC-10 applies |
+| Settled for this customer | BE and FR credit it once and keep it unusable. MA records it in restricted suspense |
+| Money already on the account | No new debit |
+
+An instant payment that already received its positive answer counts as settled for this customer. The bank then completes it under INS-12 and INS-13 before the amount becomes unusable.
+
+If the match is disproved, credited money is free at once and an unsent order goes on if its time limit has not passed. MA then credits the money in suspense once, if MAD-06 allows it. If the alert is not settled on the same day, the stop stays, an incident is opened and the head of compliance is told that day. Time alone never ends this stop, because paying a listed person is forbidden. At MA an identity that stays plausible after the analysis counts as confirmed (S252). The reports in [[Moroccan-Vigilance]] keep their own clocks.
+
+**A payment made before the alert was raised.** A measure can take effect before the bank raises the alert. Record both times. If the match is confirmed, the bank does not undo what was sent, credited or spent in between. A payment that was sent and is not final follows ACC-10, which is a local choice here. What is left of the money is frozen. The bank records the payment as a breach of the freeze, with both times, and tells the authority.
+
+## Before sending
+
+1. *Check.* The bank checks every order for signs of crime money before it sends it. How much it checks depends on the risk. For an instant order the check ends at most `INSTANT_CHECK_MS` after receipt. The proposed value is 1,000 ms. A check that has not finished then counts as not cleared.
+2. *Cleared.* The order goes on. If the check used up time, the original receipt time still counts.
+3. *Instant, not cleared.* If the bank needs more time to decide whether there is a suspicion, or has one, it refuses this order at once and lifts the hold once. It never turns the order into an ordinary one and never queues it.
+4. *Other payments, not cleared.* Keep the hold and send nothing. Settle the alert before the time limit. If that is not possible, refuse the order before the time limit under SUS-08 and lift the hold once. Refusing for an alert that is not settled is a local choice with a legal risk, because S077 Article 79(2) forbids the refusal of a valid order unless other law prohibits the payment.
+5. *Suspicion.* Report under SUS-03. Until the report is made, nothing is sent. After it, two authorised people decide before the time limit whether to send or to refuse, and record why. They follow an instruction of the unit. Without one the suggestion at BE and MA is to refuse, unless the refusal itself could warn the customer. At FR the suggestion is to send, because S495 reads the law so that the bank must execute the reported payment in time if nobody opposes it. A refusal at FR needs another legal ground, recorded by both people. At FR and MA the payment can be sent only if the unit has not opposed it, or if the opposition has ended and no decision of the judge has reached the bank.
+6. *Opposition.* An opposition covers every payment and account that it names. At FR it can also name later payments that are linked to the reported one. If the unit opposes the payment before it is sent, send nothing and keep the hold until **How a stop ends** applies. This holds also if the time limit passes. An order that was already refused stays refused. If the payment was already sent, tell the unit at once.
+
+Each order is judged alone. An earlier alert or report about the customer is a reason to look more closely. It is never by itself a reason to refuse, and it never shuts a customer out of instant transfers. After a refusal the money is free again. If the customer orders the same payment again, the bank checks the new order and may refuse it on the same facts.
+
+A crash between the decision and the sending changes nothing. The bank reads the recorded decision before it sends. The refusal, the lifting of the hold and the notice each happen once.
+
+At FR these steps also apply to a payment that FR only passes on between BE and MA, before FR books it. The bank that sent it receives the refusal without a reason that would reveal a suspicion.
+
+## Money that arrives
+
+1. *Instant, before the positive answer.* If a suspicion is recorded, or the check cannot be finished in time, answer that the payment cannot be executed, within the time in INS-04. The money never arrives and nothing is credited. A suspicion is then reported.
+2. *Instant, after the positive answer.* The payment is completed under INS-12 and INS-13. An alert alone leaves the money usable while the bank checks. Point 4 applies from the moment a suspicion is recorded.
+3. *Ordinary or international.* The money has settled, so it is credited once under the rule of its product. MA uses restricted suspense while MAD-06 has not cleared it. If a suspicion is already recorded, point 4 applies from the moment of the credit.
+4. *Suspicion about credited money.* Report at once. From then on the money is not available for new orders. An order that was already held and needs this money follows SUS-04. The amount concerned is the credit that raised the suspicion, at most what is left of it. Other money on the account counts as spent first. The rest of the account stays usable.
+5. *No return.* Today a suspicion gives no right to send the money back. That needs the payee's agreement, a Recall that EXC-04 to EXC-06 allow, or an order of a court or authority. If the payer's bank asks for the money, the suspicion is no reason to agree, and the answer does not reveal it.
+
+Rejecting an instant payment keeps suspicious money out of the bank. The other way is to accept it, confirm it and block it until the check is complete. S493 allows both and asks for a legal basis for the block. The rejection is the suggestion here, because no text of law with such a basis for a mere check was found at BE or FR. S495 calls a short block of a suspect account legitimate even so. The owner can choose the other way.
+
+## Warning the payer
+
+1. *Before the order.* If the entered payment looks like a known kind of deception, show a warning before the payer authorises it. It names the kind of deception and what to check. The payer chooses to stop or to continue. The result of the payee check under VOP-01 to VOP-04 is shown as well and does not replace this warning.
+2. *The payer continues.* Record the warning, its text and the choice. The order is then received and follows its own rules without a further delay. The bank does not refuse it for this fear alone.
+3. *The payer stops.* No order exists. There is no hold and no charge.
+4. *A sign found only after receipt.* For an instant order the bank sends or, under SUS-04, refuses. It has no time to ask. For another order it can contact the payer through a channel that it already knew. Without an answer the order goes on at its time limit. A payer who wants to withdraw follows SCT-01, SCT-02 or the rule of the route.
+5. *Doubt about who ordered.* If facts recorded before sending point to somebody else, the consent is not proved. Block the login or the instrument if the contract allows it, and contact the holder through a channel that the bank already knew. An instant order is refused at once. If the holder then confirms it, a new order is needed. Any other order follows CFG-06. It keeps its hold and waits until the holder or the reviewer has answered, and is refused at the time limit if nobody has. An unusual amount or device alone is not such a fact. If the payment was already sent, EXC-07 to EXC-11 apply.
+6. *From fear to suspicion.* If the facts also show a suspicion under SUS-03, SUS-04 applies. Compliance decides that. The bank does not use SUS-04 only to get round SUS-06.
+
+MA follows the same steps as a local choice. No Moroccan text on this fear was found.
+
+A contract can promise the bank wider rights. This note does not rely on such a clause, because its fairness was not examined. The new EU regulation will turn SUS-06 around, but it does not apply yet. See [[Stopped-Payment-Evidence]].
+
+## What people are told
+
+**What stays secret**
+
+| Ground | What the bank may not or does not say | Why |
+|---|---|---|
+| Suspicion, report or opposition | At BE, that a report was, is being or will be made, or that an analysis is under way or possible. At FR, the report, what happened to it and the opposition. At MA, the report and the decisions about it | Law of each country |
+| Alert about crime money that is not settled | That the bank is checking for crime money | Law at BE. Local choice at FR and MA, because the refusal could reveal a later report |
+| Possible listed name | That the name is being compared | Local choice. No law on this was read |
+| Fear that the payer is deceived, doubt about who ordered, or missing money | Nothing. The bank gives the real reason, unless security forbids it or the missing money is an amount stopped for one of the grounds above | S077 Article 79(1) |
+
+The strictest rule of the three countries applies at every bank as a local choice.
+
+- *Customer.* For a refusal whose reason stays secret the text is always the same: the bank has not executed the order, the money is available again if it was held, and here is how to contact the bank. It never invents a reason such as a technical fault.
+- *While an order waits.* If the customer asks, the answer is that the order has not been executed yet. The status in every channel says the same. If an order waits beyond its time limit because of an opposition, the bank says nothing more than that.
+- *Money that arrived.* If credited money is not usable, the balance shows it as not available. If the customer asks, the bank says only that the amount cannot be used yet.
+- *Questions to the customer.* The bank may ask about the purpose or the origin of money, in the words that it uses for any check. The question does not mention a suspicion, a report or an authority.
+- *Other bank.* Use a permitted reason that is true and reveals nothing. If there is none, the assigned operator settles the wording with the other bank over the agreed channel.
+- *Staff and records.* Only the people who decide see the ground, the report and the opposition. Support staff, operating agents, public traces and ordinary logs show only that the order waits, was sent or was refused, and a case number that explains nothing. OPS-01 to OPS-09 apply to the restricted record.
+
+A freeze has its own notice rules in [[Account-Lifecycle]]. The bank charges nothing for a refusal under this note.
+
+## How a stop ends
+
+Count working days of the country of the unit. The day after the event that starts the period is day 1. The stop ends when the last day has ended. At BE Saturdays, Sundays and legal holidays do not count. At FR and MA no text read says whether Saturday counts. As a local choice it does not count there, so the bank waits longer. Record both possible end dates.
+
+| Country | Period of an opposition | What can follow |
+|---|---|---|
+| BE | At most five working days from the notice to the bank | The prosecutor decides on more. Without a decision the bank decides itself |
+| FR | Ten working days from the day on which the notice was issued | The president of the Paris court can extend it or place the money under sequestration. Without a decision the payment may be executed |
+| MA | At most four working days after the unit received the report | A judge can extend it once by up to 15 days. Without a decision the payment may be executed |
+
+1. *The opposition ends without a decision.* Credited money is free on the next working day, unless there is a new report or a restriction. For a payment that has not been sent, on the next working day two authorised people decide to send or to refuse, as in **Before sending**. The end of the period is not proof that the money is clean. If the terms of the order are no longer valid, for example an expired exchange rate, refuse it and ask the customer for a new order.
+2. *A court or prosecutor decides.* Follow the decision. A seizure or sequestration is a restriction under ACC-08. If its kind is not clear, the strictest rule there applies.
+3. *Credited money.* It is free again if the unit does not oppose by the end of the first working day after the report. This period is a proposed value, because no law in force names one. From 10 July 2027 S497 Article 71 lets a bank execute after assessing the risks, if the unit has not answered within three working days of the report. The owner can choose three days now. Later orders are still checked under SUS-04.
+4. *Every other stop.* It has a named owner and is reviewed on every working day. If at a review there is neither an unfinished check within its time limit nor a recorded ground, lift it at once.
+5. *Whole account.* A stop of the whole account needs an opposition that names the account, an open alert under SUS-02 or a restriction under ACC-08. A bank that wants to end the relation follows ACC-19.
+
+A late execution after an opposition can raise a question of liability. At FR the bank is freed from it for an opposed payment (S335, L561-24). At BE and MA escalate a claim, because no such text was read.
+
+## Postings
+
+A stop posts nothing. A hold lowers the available balance only. A refusal lifts it once. Money that arrives is booked once and counts in the balance even if the customer cannot use it. No stop moves money to an account of the bank, and the bank earns nothing from it.
