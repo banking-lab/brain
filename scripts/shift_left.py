@@ -186,6 +186,8 @@ def queue_states(text):
 
 def check_queue(before, after, seen):
     """Refuse a task that main has finished or removed. A merge of an older branch can bring it back."""
+    if not before:
+        return  # Main has no queue or a damaged one, and this change may repair it.
     back = [k for k, state in after.items() if before.get(k) == "done" != state or k not in before and seen(k)]
     if back:
         raise ValueError("Main has finished or removed these tasks, and this change brings them back: " + ", ".join(back)

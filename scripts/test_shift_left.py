@@ -536,6 +536,8 @@ class DeliveryTests(TemporaryCase):
         self.write(sl.QUEUE, "[" + row % ("new", "queued") + "]")
         self.git("commit", "-qam", "replace the task")
         self.git("checkout", "-q", "work")
+        # A damaged queue on main can be repaired.
+        sl.check_queue(sl.queue_states("{damaged"), {"old": "queued"}, lambda key: True)
         # Before the merge the branch has done nothing wrong.
         sl.check_diff("main", False, self.root)
         self.git("merge", "-q", "-X", "ours", "--no-edit", "main")

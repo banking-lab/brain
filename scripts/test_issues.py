@@ -58,8 +58,6 @@ class IssueTests(unittest.TestCase):
                          ("closed", "completed", [{"name": "work queue"}], issues.MILESTONES[1]))
         self.assertIn("**Done:** x", after[0]["body"])
         self.assertEqual(issues.plan([done], after), [])
-        # Finished work of a milestone gets an issue that closes in the next round.
-        self.assertEqual(issues.plan([done], self.github([done], self.github([done]))), [])
         self.assertEqual(issues.plan([task(state="done")], []), [])
         self.assertEqual(issues.plan([], made), [(1, {"state": "closed", "state_reason": "not_planned"})])
 
@@ -132,13 +130,14 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(first, "Approved so far: 1 of 9.\n\nProposed stage.")
         self.assertIsNone(issues.progress(first.replace("\n", "\r\n") + foot, "1 of 9."))
         self.assertEqual(issues.progress(first + foot, "2 of 9."), "Approved so far: 2 of 9.\n\nProposed stage.")
-        self.assertEqual(issues.progress(None, "2 of 9."), "Approved so far: 2 of 9.\n\n")
+        self.assertEqual(issues.progress(issues.progress(None, "1.").strip(), "2."), "Approved so far: 2.\n\n")
 
     def test_reads_the_count_that_the_release_script_prints(self):
         state = {"A": ("approved", []), "B": ("held up", ["G001"]), "C": ("open for review", [])}
         self.assertEqual(issues.counted(release.summary("First release, rules needed in full", list("ABC"), state)),
                          "1 of the 3 rules that the release needs in full, 33%.")
-        self.assertIn("unknown", issues.counted(""))
+        with self.assertRaisesRegex(ValueError, "keeps its old one"):
+            issues.counted("")
 
     def test_closes_the_later_of_two(self):
         made = self.github([task()])[0]
@@ -212,6 +211,22 @@ class RunTests(unittest.TestCase):
         self.assertEqual(self.store[1]["milestone"]["title"], issues.MILESTONES[1])
         self.run_main([task(state="done")], "--apply", store=self.store)
         self.assertEqual(self.writes, [("PATCH", "issues/1")])
+
+    def test_finished_work_of_a_milestone_opens_and_closes_in_one_run(self):
+        self.run_main([task(state="done", milestone=issues.MILESTONES[0], labels=["needs your decision"]),
+                       task("two", "done")], "--apply")
+        self.assertEqual(self.writes, [("POST", "issues"), ("PATCH", "issues/1")])
+        self.assertEqual((self.store[1]["state"], self.store[1]["state_reason"], self.store[1]["labels"]),
+                         ("closed", "completed", [{"name": "work queue"}]))
+
+    def test_counts_main_and_not_the_working_tree(self):
+        line = "First release, rules needed in full: 1 of 2 rules approved, 50%."
+        with patch.object(subprocess, "run") as run:
+            run.return_value.stdout = line
+            self.assertIn("1 of the 2", issues.approved())
+        archive, unpack, count = run.call_args_list
+        self.assertEqual((archive.args[0], archive.kwargs["cwd"]), (["git", "archive", "FETCH_HEAD"], issues.ROOT))
+        self.assertEqual((unpack.args[0][-1], count.kwargs["check"]), (count.kwargs["cwd"], True))
 
     def test_the_milestone_shows_the_count(self):
         self.assertIn("milestone Approved so far: 2.", self.run_main([], count="2."))
