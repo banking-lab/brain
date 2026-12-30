@@ -223,6 +223,20 @@ A throwaway model then ran two restrictions for separate claims, a release, the 
 
 The joint account research found France's official notice for S346 (S466). Point h says that the subsistence sum escapes attachment by law and that the bank leaves it without a request. That it does so under a European order is an inference from the purpose of the notice. The draft had let a European order reach the sum until a decision. [[Account-Lifecycle]] now leaves it free, and two cases in [[Lifecycle-Cases]] and one in [[Joint-Account-Cases]] have new amounts, worked out by hand. An independent reviewer found the third. The person with €700 now has €650 spendable instead of €550 or €600. Other protected income still waits under a European order, although the notice describes an immediate payment by the bank. The Belgian notice (S465) lists the protected income but does not say who frees it. Both notices also describe the rank of a protective attachment, which a European order shares. That is recorded as evidence and changes no amount.
 
+## Ninth independent challenge of G015
+
+A ninth agent, new to the notes, confirmed the closing rules in all three countries and the French subsistence sum under a European order. It objected to the proposed end of the fallback. The objection held.
+
+| Objection | Source | Change |
+|---|---|---|
+| A protected one-off sum at FR was held without an end or released after three working days | S334 R. 162‑5 and R. 162‑6 | **One-off sum** in [[Account-Lifecycle]] gives the legal steps. Time alone never shortens them. The day to escalate a step that never comes is a proposed value |
+| The same defect at BE, found when the other countries were checked | S337 Article 1411quater | Coded money credited in the 30 days before an attachment waits for the copy of the computation |
+| It was unclear whether a rule that asks for a decision without a time starts the limits | None found | It does for held or contested money, unless the rule says what applies without a decision. Waiting for an event that a rule or the law names is not a late decision |
+| A payment sent before closing stayed contested although a European order allowed its debit | S346 Article 24(2) | ACC-10 decides, as if the account were open |
+| The fallback did not end every case | None found | A review every ten working days is proposed. [[Held-Money-Options]] now says that money can stay held |
+
+No waiting period was found in the Moroccan text read, and time alone releases nothing there. The amounts in the new cases were worked out by hand. The other combinations that the challenge listed fall to the fallback. Its legal questions are recorded as open in [[Lifecycle-Evidence]]. The first draft of the steps looked at one attachment at a time and would have paid €50 of protected money to two creditors. It also held a later one-off sum longer than unprotected money. It gave no day to escalate a step that never comes, and two results for Belgian income without a code. An independent reviewer found these four points and seven smaller ones. The corrections then freed too much of a later one-off sum and released income claimed too late, which the same reviewer found in a second round. All were corrected.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.
