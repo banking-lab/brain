@@ -1,12 +1,22 @@
 # Decision log
 
+## 2026-12-30 — Bank's books, day and money approved
+
+The owner approved the ten rules on the bank's books, day and money for an ordinary euro payment between BE and FR by choosing “Approve the 10 rules”. They are BOK-01 to BOK-10 in [[Bank-Day]]. They had passed the independent review recorded below.
+
+The owner was told of these effects, and that the first two carry a legal risk. The bank takes and sends orders although it has too little money at the service, so a payment can fail at 16:00 on the next open day, and the payer then gets the money back with the true reason. Money that arrives without its message waits until the message comes. Two people check the books of each day, and no check stops a payment. If a record is in doubt, the customer still gets a credit on time and the bank carries the amount. If too much was credited, nothing is taken back until a person decides. The service sends a daily statement and a notice of new money. The owner was also told that no law on bookkeeping or on how much money a bank must hold was searched. That search is the task `books-money-law` in the [work queue](../09-Research-Governance/Work-Queue.json).
+
+- Owner approved BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The entry approves no other rule, among them the earlier drafts in [[Bank-Own-Accounts]], [[Operating-Day]] and [[Settlement-Money]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
 ## 2026-12-30 — Independent review of the bank's books, day and money
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined BOK-01 to BOK-10 in [[Bank-Day]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Day-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
 - Independent review passed BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
 
-The line covers the ten rules and their prerequisites at that revision only. The owner has not approved the ten rules. No builder release follows.
+The line covers the ten rules and their prerequisites at that revision only. The owner had not approved the ten rules when this was recorded. No builder release follows.
 
 ## 2026-12-30 — Payment checks approved
 

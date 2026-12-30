@@ -30,6 +30,8 @@ All three found nothing that must be fixed at commit 1700f93 of pull request 193
 BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
 ```
 
+The owner approved this revision on 30 December 2026, see [[Decision-Log]].
+
 `python3 -B scripts/research.py --ready BOK-05` prints the current revision. If it differs, this result no longer applies.
 
 Five small suggestions stayed open. They change no result of a case. One asks to say that nobody asks again for a Return that has come and is isolated. One asks what follows if a doubtful exposure turns out to be wrong and the payer never got the money. One asks to say that the payer hears the reason of a Return later if only its line is there. One would name the balances in the free money more exactly. The last would drop a prerequisite of BOK-09 that does no harm.
@@ -45,6 +47,6 @@ Five small suggestions stayed open. They change no result of a case. One asks to
 
 ## Limits
 
-- No law on the accounts, the closing of books or the liquidity of a bank was searched.
+- No law on the accounts, the closing of books or the liquidity of a bank was searched. The task `books-money-law` in the [work queue](Work-Queue.json) does that.
 - The second reader used the HTML version of S077 from the EU Publications Office and not the PDF that [[Source-Registry]] names.
 - Who finally bears an amount that the bank gave back, a restored copy and a shift handover are drafts in other notes.
