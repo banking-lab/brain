@@ -276,7 +276,7 @@ class ApprovalTests(TestCase):
                 (source, row, row.replace("2026-01-01", "2026-02-02").replace("[[Example]]", "[[Example]] [[Other]]"), None),
                 (source, row, row + "\n" + row.replace("S777", "S778"), None),
                 # A row that the approval covers has its own warning.
-                (source, "Section 1", "Section 2", None)):
+                (source, "[Sample", "[Revised", None)):
             with self.subTest(new=new):
                 self.edit(path, old, new)
                 found = self.notices()
