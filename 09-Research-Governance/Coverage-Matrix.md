@@ -488,11 +488,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BOK-08 | [[Bank-Day]] | policy | - | BOK-06 BOK-07 OPS-03 SCT-03 SCT-06 SCT-07 SCT-12 SCT-13 SCT-21 REC-08 EXC-01 EXC-07 SUS-01 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 CHK-10 CHK-11 CHK-12 | [[Bank-Day-Cases]] |
 | BOK-09 | [[Bank-Day]] | policy | - | BOK-02 BOK-04 ENT-10 SCT-03 SCT-04 SCT-05 SCT-06 ACC-05 | [[Bank-Day-Cases]] |
 | BOK-10 | [[Bank-Day]] | policy | S077 | BOK-03 BOK-09 CLR-02 SCT-04 SCT-10 SCT-13 SCT-14 OPS-03 | [[Bank-Day-Cases]] |
-| LAU-01 | [[Bank-Start]] | policy | - | LAU-02 LAU-03 LAU-04 LAU-06 SYS-01 SYS-02 SYS-05 CFG-01 CFG-02 INF-01 SUS-01 BOK-03 BOK-05 BOK-10 OPS-01 OPS-03 | [[Bank-Start-Cases]] |
-| LAU-02 | [[Bank-Start]] | policy | - | LAU-04 CFG-01 CFG-02 KEY-02 SYS-02 | [[Bank-Start-Cases]] |
-| LAU-03 | [[Bank-Start]] | policy | S613 S614 S633 S634 | KEY-01 KEY-02 KEY-03 CFG-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-21 MSG-05 BOK-06 | [[Bank-Start-Cases]] |
+| LAU-01 | [[Bank-Start]] | policy | S754 | LAU-02 LAU-03 LAU-04 LAU-06 SYS-01 SYS-02 SYS-05 CFG-01 CFG-02 INF-01 SUS-01 BOK-03 BOK-05 BOK-10 OPS-01 OPS-03 | [[Bank-Start-Cases]] |
+| LAU-02 | [[Bank-Start]] | policy | - | LAU-04 CFG-01 CFG-02 KEY-02 SYS-02 SYS-05 BOK-03 | [[Bank-Start-Cases]] |
+| LAU-03 | [[Bank-Start]] | policy | S613 S614 S633 S634 S753 | LAU-06 KEY-01 KEY-02 KEY-03 CFG-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-21 MSG-05 BOK-06 | [[Bank-Start-Cases]] |
 | LAU-04 | [[Bank-Start]] | policy | - | KEY-01 KEY-02 KEY-03 MSG-01 | [[Bank-Start-Cases]] |
-| LAU-05 | [[Bank-Start]] | policy | - | LAU-04 SYS-02 SCT-03 SCT-05 SCT-06 EXC-07 BOK-06 OPS-03 | [[Bank-Start-Cases]] |
+| LAU-05 | [[Bank-Start]] | policy | S077 | LAU-04 SYS-02 CFG-02 SCT-03 SCT-05 SCT-06 SCT-21 EXC-07 BOK-06 OPS-03 | [[Bank-Start-Cases]] |
 | LAU-06 | [[Bank-Start]] | policy | S613 | LAU-05 SYS-01 KEY-02 OPS-01 OPS-03 OPS-04 | [[Bank-Start-Cases]] |
 | ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
 | ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 S672 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
