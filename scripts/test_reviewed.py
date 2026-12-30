@@ -48,7 +48,7 @@ class ReviewedTests(TestCase):
     def refused(self, kind="", staged=False, base="main"):
         if staged:
             self.git("add", "-A")
-        with self.assertRaisesRegex(ValueError, f"No earlier commit gives the revision.*{kind} of"):
+        with self.assertRaisesRegex(ValueError, f"No commit on this branch gives the revision.*{kind} of"):
             reviewed.check(self.root, base, staged)
 
     def accepted(self, staged=False, base="main"):
@@ -144,7 +144,7 @@ class ReviewedTests(TestCase):
         self.commit()
         with patch.object(approvals, "load", side_effect=KeyError("x")), redirect_stdout(StringIO()) as out:
             reviewed.check(self.root, "main", False)
-        self.assertIn("could not be read", out.getvalue())
+        self.assertIn("KeyError", out.getvalue())
         # A file that a later check asks for may be missing in every commit.
         self.git("reset", "-q", "--hard", "main")
         self.git("rm", "-q", ".agents/skills/research-domain/SKILL.md")
@@ -153,12 +153,64 @@ class ReviewedTests(TestCase):
         self.record("challenge")
         self.accepted(staged=True)
 
+    def test_a_commit_with_errors_cannot_refute_a_record(self):
+        """The revision of a rule set can come out differently when a check behind it could not run."""
+        self.git("rm", "-q", ".agents/skills/research-domain/SKILL.md")
+        self.change("Changed")
+        self.commit()
+        self.record("independent review")
+        text = (self.root / approvals.LOG).read_text(encoding="utf-8")
+        self.commit((approvals.LOG, text[:-5] + ("aaaa" if text[-5:-1] != "aaaa" else "bbbb") + "\n"))
+        with redirect_stdout(StringIO()) as out:
+            reviewed.check(self.root, "main", False)
+        self.assertIn("missing skill research-domain", out.getvalue())
+
+    def test_a_long_branch_is_inconclusive(self):
+        self.change("Changed")
+        self.record("challenge")
+        self.commit()
+        with patch.object(reviewed, "LIMIT", 0), redirect_stdout(StringIO()) as out:
+            reviewed.check(self.root, "main", False)
+        self.assertIn("older ones", out.getvalue())
+
+    def test_the_kind_the_gap_and_the_line_ends_count(self):
+        """Compare with revisions that come from the audit and not from the code under test."""
+        self.change("Changed")
+        self.commit()
+        blockers = self.audit().blockers
+        framing, opinion = blockers.revision("G001"), blockers.interpretation.revision("G001")
+        self.assertNotEqual(framing, opinion)
+        row = "| V001 | {} | R | 2026-01-01 | challenged | {} | a | b |"
+        self.write(reviewed.OPINIONS, row.format("G001", opinion))
+        self.accepted(staged=True)
+        for gap, digest in (("G001", framing), ("G002", opinion)):
+            with self.subTest(gap):
+                self.write(reviewed.OPINIONS, row.format(gap, digest))
+                self.refused("opinion challenge", staged=True)
+        self.write(reviewed.OPINIONS, "# Empty")
+        (self.root / approvals.LOG).write_bytes(b"# Decisions\r\n\r\n- Owner approved ZZ-02 " + b"a" * 64 + b"\r\n")
+        self.git("config", "core.autocrlf", "false")
+        self.refused("owner approval", staged=True)
+
+    def test_only_the_missing_record_is_named(self):
+        self.change("Changed")
+        self.commit()
+        self.record("challenge")
+        self.record("independent review")
+        text = (self.root / approvals.LOG).read_text(encoding="utf-8")
+        self.write(approvals.LOG, text[:-5] + ("aaaa" if text[-5:-1] != "aaaa" else "bbbb") + "\n")
+        self.git("add", "-A")
+        with self.assertRaises(ValueError) as caught:
+            reviewed.check(self.root, "main", True)
+        self.assertIn("independent review of ZZ-02", str(caught.exception))
+        self.assertNotIn("challenge of", str(caught.exception))
+
     def test_the_delivery_check_asks(self):
         self.change("Changed")
         self.record("challenge")
         self.write(shift_left.FINDINGS, RECORD)
         self.git("add", "-A")
         for staged in (True, False):
-            with self.subTest(staged), redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "No earlier commit"):
+            with self.subTest(staged), redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "No commit on this branch"):
                 shift_left.check_diff("main", staged, self.root)
             self.git("commit", "-qm", "both", "--allow-empty")

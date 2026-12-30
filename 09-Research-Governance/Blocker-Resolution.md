@@ -142,17 +142,6 @@ The commands are offline. Use fictional data in an authorized isolated environme
 
 Use [resolve blocker](../.agents/skills/resolve-blocker/SKILL.md). Run --resolve before recording a challenge. A different reviewer should reconstruct the strongest counterexample and record actual objections and responses in [[Independent-Challenges]]. Use the revision that the reviewer reported, ISO date and passed or objected. The revision includes the decision evidence, classification, hypotheses, studies, the experiment plan note including protocols, and linked run evidence. Changing that note can require another challenge for every gap using it. A name comparison or digest cannot establish reviewer independence. A challenge is distinct from the separate review and decision in [[Definition-Of-Ready]].
 
-### Record a review
-
-This applies to every challenge, challenge of an opinion and review of a rule set. The author can print a revision at any time, so a printed revision does not show that anybody read the text.
-
-1. Commit the text and give the reviewer that commit.
-2. The reviewer returns the commit read, the revision printed there, the result and every objection.
-3. Only then write the record, from that report and in a later commit. Name the commit. Keep each objection, also one that has been answered. Until the report is there, write no result, not even as a draft. The handoff can say that the review is pending.
-4. If the text changes afterwards, also through a merge, the reviewer says whether the result still holds, and for which commit.
-
-The delivery check refuses a new record, or a new owner approval, whose revision no commit without that record gives. It cannot see whether a reviewer read that commit or what the report says. A result written too early therefore passes if its text was already committed, so step 3 is up to the author. A review of a version that never reached this history belongs in prose and not in the table.
-
 | Finding | Route and boundary |
 |---|---|
 | Applicable binding answer | Specify the obligation. No preference vote. |
@@ -162,6 +151,17 @@ The delivery check refuses a new record, or a new owner approval, whose revision
 | Unresolved legal question | Retain the restriction, identify qualified review needs and continue independent work. |
 
 Archive active rows, challenges and evidence together on closure following [[Decision-Research]]. Preserve their IDs. Without Python compare all tables manually, verify same-gap links and dates, check each alternative and original observation, and record that revision matching was unavailable. Do not declare a challenge current from a prior digest.
+
+### Record a review
+
+This applies to every challenge, challenge of an opinion and review of a rule set. The author can print a revision at any time, so a printed revision does not show that anybody read the text.
+
+1. Commit the text and give the reviewer that commit.
+2. The reviewer returns the commit read, the revision printed there, the result and every objection.
+3. Only then write the record, from that report and in a later commit. Name the commit and the pull request beside the result, because a merge to main keeps only the pull request. Keep each objection, also one that has been answered. Until the report is there, write no result, not even as a draft. The handoff can say that the review is pending.
+4. If the text changes afterwards, also through a merge, the reviewer says whether the result still holds, and for which commit.
+
+The delivery check refuses a new record, or a new owner approval, whose revision no commit without that record gives. If a commit could not be compared, it only warns. It cannot see whether a reviewer read that commit or what the report says. A result written too early therefore passes if its text was already committed, and so does a changed result for the same revision. Step 3 is up to the author. A review of a version that never reached this history belongs in prose and not in the table.
 
 ## Worked example on 2026-12-28
 
