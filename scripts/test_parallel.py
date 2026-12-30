@@ -424,9 +424,10 @@ class UpdateTests(Repository):
 
     def test_ranges_name_every_rule_in_them(self):
         for text in ("MSG-01 to MSG-09", "MSG-01 through MSG-09", "MSG-01–09", "MSG-01-MSG-09", "MSG-01 … MSG-09", "MSG-01\nto 09",
-                     "**MSG-01** to `MSG-09`"):
+                     "**MSG-01** to `MSG-09`", "_MSG-04_ ends", "__MSG-04__", "MSG-01 to _MSG-09_"):
             self.assertIn("MSG-04", parallel.named_ids(text), text)
         self.assertEqual(parallel.named_ids("A424–26"), {"A424", "A425", "A426"})
+        self.assertEqual(parallel.named_ids("L133-8 and R211-22, A424-26"), {"L133", "R211", "A424", "A425", "A426"})
         self.assertEqual(parallel.named_ids("MSG-01 and MSG-09"), {"MSG-01", "MSG-09"})
         self.assertEqual(parallel.named_ids("A100–2026 and MSG-09 to MSG-01"), {"A100", "MSG-09", "MSG-01"})
         self.main((self.other, "b\nMSG-01 to MSG-09 changed.\n"))
@@ -471,6 +472,16 @@ class UpdateTests(Repository):
         self.main((self.note, "Uses MSG-04 and SCT-01 and SCT-02.\n"))
         self.update()
         self.assertIn("Same IDs: SCT-02\n", self.output(parallel.report_update, "reviewed")[1])
+
+    def test_the_list_says_what_it_leaves_out(self):
+        self.main(("Else.md", "x"))
+        self.update()
+        text = self.output(parallel.report_update, "reviewed")[1]
+        self.assertIn("Not compared: names in code, links on unchanged lines and the findings log.", text)
+        self.assertNotIn("Both sides added", text)
+        self.main((parallel.FINDINGS, "# Log\ntheirs\n"))
+        self.update()
+        self.assertIn("Both sides added to Harness-Findings.md", self.output(parallel.report_update, "reviewed")[1])
 
     def test_manual_content_needs_a_review(self):
         self.main(("Else.md", "x"))
