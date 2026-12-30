@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-30 — Product direction and coverage method as standing guidance
+
+The owner asked for the vendor and product coverage work to be merged and for three parts of it to guide all later work: the product vision in [[Vision]] and the next entry, the coverage method in [[Product-Coverage-Review]] and the [directive skill](../.agents/skills/ingest-directive/SKILL.md).
+
+This adopts a direction and a way of working. The milestones, inventory and tests in [[Product-Coverage]] and [[Roadmap]] remain proposals. This entry approves no banking rule, no feature, no run and no handoff to builders.
+
+## 2026-12-30 — Vendor software and independent installations
+
+The owner clarified the three-bank decision of 2026-12-28. The provider ships a common product. For a given release, each bank receives the same backend binaries, CLI, SDK packages and UI distributions. A bank configures and deploys its copy without a bank-specific build of the vendor core. It operates its own backend processes, databases, identity integration, sessions and branding. No bank relies on another bank's application runtime or direct database access. The simulated networks and correspondent accounts remain separate interbank arrangements.
+
+This decision establishes the deployment boundary. Supported release combinations, upgrade windows, extension mechanisms and particular banking policies remain open. See [[Product-Coverage]] for proposed tests.
+
 ## 2026-12-30 — Independent review of the clearing rules
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined CLR-01 to CLR-08 in [[Clearing-Settlement]] and CFG-02 in [[Bank-Configuration]]. Two of them followed payments through the rewritten text without having seen an earlier version. One compared the external claims with the sources. The last readings found nothing that must be fixed first. [[Clearing-Rules-Review]] owns the findings, what the owner should know and the known limits. Nothing was executed.
