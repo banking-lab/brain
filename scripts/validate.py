@@ -8,7 +8,7 @@ import sys
 import tempfile
 from datetime import date
 
-NAMES = (rb"(?:password|passwd|pwd|passphrase|api[_-]?key|(?:access|secret|private)[_-]?key|(?:access|auth|refresh)[_-]?token|"
+NAMES = (rb"(?:password|passwd|passphrase|api[_-]?key|(?:access|secret|private)[_-]?key|(?:access|auth|refresh)[_-]?token|"
          rb"client[_-]?secret)\\?[\"']?")
 SECRET = re.compile(
     rb"-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----|AGE-SECRET-KEY-1[A-Z0-9]{16}|(?:AKIA|ASIA)[A-Z0-9]{16}|"
@@ -22,8 +22,8 @@ SECRET = re.compile(
     rb"(?:gh[pousr]_|github_pat_|(?:(?<![a-zA-Z])|(?<=\\[a-z])|(?<=[%x][0-9a-fA-F]{2})|(?<=[\\%]u[0-9a-fA-F]{4})|(?<=[0-9]m))sk-|"
     rb"sk-(?![a-z]{1,30}(?:-[a-z]{1,30}){1,30}(?![a-zA-Z0-9_-])))[a-zA-Z0-9_-]{24}|"
     # A name and a value in quotes. The quote that ends a JSON name may stand before the colon.
-    rb"(?i:" + NAMES + rb"\s*[:=]\s*\\?['\"][^'\"\n]{8,}['\"])|"
-    # Without quotes a digit must be in the value, so that code, sentences and examples such as password=changeme pass.
+    rb"(?i:(?:" + NAMES + rb"|pwd\\?[\"']?)\s*[:=]\s*\\?['\"][^'\"\n]{8,}['\"])|"
+    # Without quotes pwd mostly names a folder, and a digit must be in the value, so that code, sentences and examples such as password=changeme pass.
     rb"(?i:" + NAMES + rb"[ \t]{0,20}[:=][ \t]{0,20}(?=[a-z_.!@#$%^*+/=~-]{0,100}[0-9])[a-z0-9_.!@#$%^*+/=~-]{8}"
     rb"(?:[a-z0-9_.!@#$%^*+/=~-]{90}|[a-z0-9_.!@#$%^*+/=~-]{0,90}(?![a-z0-9_.!@#$%^*+/=~(\[{-])))|"
     rb"(?i:accountkey=[a-z0-9+/=]{16}|"

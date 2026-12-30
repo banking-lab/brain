@@ -149,7 +149,7 @@ class DeliveryTests(unittest.TestCase):
                            (b"eyJ", b"hbGciOiJ9." + b"eyJ" + b"zdWIiOiIx.c2ln"), (b"-----BEGIN PGP PRIVATE", b" KEY BLOCK-----"),
                            (b"whsec", b"_" + word), (b"GOCSPX", b"-" + word), (b"ya29", b"." + word), (b"glrt", b"-" + word + b"_-ab"), (b"gldt", b"-" + word + b"_-ab"),
                            (b"shpat", b"_" + b"a1b2c3d4" * 2), (b"dop_v1", b"_" + b"a1b2c3d4" * 2), (b"AGE-SECRET", b"-KEY-1" + b"A1B2C3D4" * 2),
-                           (b"hooks.slack", b".com/services/T1234567"), (b"ASIA", b"A1B2C3D4" * 2), (b"xoxp", b"-1234567890-" + word),
+                           (b"hooks.slack", b".com/services/T1234567"), (b"ASIA", b"A1B2C3D4" * 2), (b"AKIA", b"A1B2C3D4" * 2), (b"xoxp", b"-1234567890-" + word),
                            (b"gho", b"_" + word * 2), (b"github", b"_pat_" + word * 2), (b"Account" + b"Key", b"=" + word),
                            (b"-----BEGIN " + b"LONG LABEL " * 5 + b"PRIVATE", b" KEY-----"), (b"-----BEGIN RSA PRIVATE", b" KEY-----"), (b"-----BEGIN PRIVATE", b" KEY-----")):
             for before in (b"", b"x", b'"', b"=", rb"\n", b"%0A", b"/"):
@@ -161,14 +161,14 @@ class DeliveryTests(unittest.TestCase):
     def test_named_values_with_and_without_quotes(self):
         value = b"Tr0ub4dor.3x"
         for name in (b"pass" + b"word", b"PASS" + b"WORD", b"DB_PASS" + b"WORD", b"api" + b"_key", b"api" + b"Key", b"access" + b"_token",
-                     b"client" + b"_secret", b"clientS" + b"ecret", b"aws_secret_access" + b"_key", b"pass" + b"wd", b"p" + b"wd", b"pass" + b"phrase",
+                     b"client" + b"_secret", b"clientS" + b"ecret", b"aws_secret_access" + b"_key", b"pass" + b"wd", b"pass" + b"phrase",
                      b"secret" + b"_key", b"private" + b"-key", b"_auth" + b"Token", b"refresh" + b"_token"):
             for text in (name + b"=" + value, name + b' = "' + value + b'"', name + b": '" + value + b"'", b'{"' + name + b'": "' + value + b'"}',
                          b'{\\"' + name + b'\\":\\"' + value + b'\\"}', b"export " + name + b"=" + value + b"\n", name + b"=" + b"wJalrXUt/K7MDENG+bPx",
                          name + b": " + value, name + b"  = " + value, name + b" " * 30 + b"= '" + value + b"'", name + b" =\n" + b" " * 12 + b'"' + value + b'"',
                          name + b"='only-words'", name + b"=$1$" + b"x" * 300):
                 self.assertTrue(self.found(text), text)
-        for text in (b"postgres" + b"://bank:" + value + b"@db.local/x", b"https" + b"://bank:" + value + b"@example.org",
+        for text in (b"p" + b"wd='" + value + b"'", b"postgres" + b"://bank:" + value + b"@db.local/x", b"https" + b"://bank:" + value + b"@example.org",
                      b"redis" + b"://:" + value + b"@host"):
             self.assertTrue(self.found(text), text)
 
@@ -180,7 +180,7 @@ class DeliveryTests(unittest.TestCase):
                      b": required", b'": "string"', b"=[REDACTED]", b"=row1.value()"):
             self.assertFalse(self.found(name + rest), rest)
         for text in (b"https://example.org:8080/path@x", b"see http://example.org/a:b@c", b"postgres://user:${SECRET}@db", b"postgres://user:<secret>@db", b"postgres://user:password@localhost/db",
-                     b"mailto:person@example.org", b"the access key: keep it in the vault"):
+                     b"mailto:person@example.org", b'input("Pass' + b'word: ").strip()', b"PWD=/home/user1/work", b"the access key: keep it in the vault"):
             self.assertFalse(self.found(text), text)
 
     def test_long_lines_stay_quick(self):
