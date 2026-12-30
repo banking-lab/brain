@@ -31,6 +31,10 @@
 | Money in suspense after a rejected Return, reached by an attachment or not | A lawyer. Not searched yet |
 | Payer's right to that money if the Return failed only because the bank lacked cover | A lawyer. Not searched yet |
 
+**Stored but not delivered.** [[Ordinary-Transfers]] debits the payer and stores the instruction before it leaves the bank. Under **A restriction after the sending** an instruction that is proven not to have left waits for a decision under **Limit** when a legal restriction is recorded. That waiting is a local choice. It avoids a step that cannot be undone while the question is open, and it says nothing about what the law asks. No source read deals with this state, neither for a freeze nor for an attachment.
+
+**A false rejection on a restricted account.** After a rejection that turns out to be false, SCT-18 leaves the payer the money that was given back. ACC-28 puts a wrong posting on a restricted account in quarantine and asks for a recorded right to debit it. No rule says which of the two applies if a restriction reached the account before the mistake was known. Until that is decided the case goes to REVIEW. It touches Q023, which asks whether a mistaken credit may be taken back from restricted money.
+
 The owner can choose a careful result for the lab in the meantime, see question 52 in [[Owner-Choices]]. That settles none of these questions.
 
 Four searches on 30 December 2026 looked for Belgian, French and Moroccan rulings and for an EU answer on a payment under way. They found no new one.
