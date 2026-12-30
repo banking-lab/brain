@@ -38,7 +38,7 @@ The rules named are examples. The two optional experiments add accounts of their
 | Discrepancy account in [[Instant-Transfers]] and [[Delayed-Confirmation]], exposure account | Exposure |
 | Exposure of MA for a payment to another bank that was never debited from the customer, also called exposure in EUR | Unresolved outflow. If the order was held in MAD, the hold stays in MAD and the outflow is in EUR. If the customer was debited and got MAD back, it is an exposure in MAD |
 | Bank discrepancy in ACC-14 and ACC-28 | Exposure, see **Items** |
-| Suspense in EUR in **Money that cannot be credited** in [[Unfinished-Payments]] | At MA restricted suspense until MAD-06 has cleared the money, as [[Stopped-Payments]] says. After that, and at BE, suspense |
+| Suspense in EUR in **Money that cannot be credited** in [[Unfinished-Payments]] | At MA restricted suspense until MAD-06 has cleared the money, as [[Stopped-Payments]] says. After that, and at BE and FR, suspense |
 | Incoming suspense | Suspense |
 | Restricted EUR suspense | Restricted suspense in EUR |
 | Frozen money in suspense at BE or FR | Suspense with the mark restricted. It does not move |
@@ -64,8 +64,12 @@ The rules named are examples. The two optional experiments add accounts of their
 - The balance of each account in OWN-02 is the sum of its open items. The bank can list them at any time with payment, amount, age and owner.
 - Two items never cancel each other, even with equal amounts and opposite sides. Only a rule that names both payments, or both roles of one payment, can set one against the other. SCT-18 does this when a late rejection clears the payable against the exposure.
 - DRM-06 does it too. The holder already got a part from the fund that the bank now owes in full. That part lowers what is owed and the exposure of the same case once.
-- Money moves from suspense to restricted suspense, or back, when a restriction begins or ends at MA. This is one booking between two accounts and no new receipt.
-- A wrong credit can stay on a customer's account because its correction is not allowed or not yet decided (ACC-14, ACC-28). If the account on its other side was raised by the same mistake, for example because one receipt was booked twice, that account is put right at once against an exposure. A later correction debits the customer and ends the exposure. OWN-05 applies if the bank bears it.
+- Money moves from suspense to restricted suspense, or back, at MA when a restriction begins or ends or when MAD-06 clears the money. This is one booking between two accounts and no new receipt.
+- *A wrong posting whose correction is not allowed or not yet decided (ACC-14, ACC-28).* The customer's side stays in quarantine under REC-07. The account on its other side may be wrong too, too high or too low, for example because one payment was booked twice.
+  1. The difference stays open under OWN-04 until the mistake is proven and the independent reviewer of BKS-04 has confirmed it. Nothing is corrected automatically.
+  2. A linked entry then puts that account of the bank right against an exposure for the same payment. At MA an exchange that was booked twice is first reversed at its own rate. The exposure is then in MAD.
+  3. An allowed correction later debits the account that holds the wrong credit and ends the exposure. If that is money owed to a former holder, ACC-26 and ACC-28 decide whether it may be lowered. OWN-05 applies if the bank bears the amount.
+  4. A customer who was debited by mistake gets the money back under the rule of the payment, not through this step.
 - If a court decides that nothing is owed to a former holder, the item moves to suspense until the decision, or a later one, names who gets the money. The bank does not keep it as income.
 - A customer's own deposit account can hold money that is marked quarantined or contested. It stays there and is not moved to suspense for that reason alone.
 
@@ -84,7 +88,7 @@ The rules named are examples. The two optional experiments add accounts of their
 | Each settlement account | The bank's position that this service states for the same cut, after the settled items and funding events that the bank has not booked yet | Name each of them. For what is left open a difference under BKS-02 |
 | Account at FR | The deposit that FR shows for this bank at the same cut, after the bookings that the bank has not learned of yet | The same |
 | Accounts with items | The sum of their open items | Stop further bookings on the item concerned and alert operations |
-| Both positions at MA | The sum of all exchanges booked since the start, each at its own rate | Open a case. No exchange is booked to correct it |
+| Both positions at MA | The sum of all exchanges booked since the start, each at its own rate | Open a case. No new exchange is booked to make them equal. Reversing an exchange that was proven to be booked twice is allowed |
 | All accounts in one currency | Debits equal credits | OWN-01 was broken. The bank opens an incident |
 
 An amount that stands reserved at the instant service is part of the position until it moves. A cut lists it beside the balance.
