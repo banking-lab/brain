@@ -34,7 +34,8 @@ This note says what a person sees who opens an account online between two statem
 
 - Every view is recorded with person, account, power and time. The record holds no amounts.
 - A program sees what its person or role sees, with the same values and words. A code or an empty field reveals no more than the screen.
-- Every sign-in to the view asks for strong authentication. EU law would allow less for the balance and the last 90 days. The lab uses no such exception.
+- Every sign-in to the view asks for strong authentication. EU law would allow less for the balance and the last 90 days. The lab uses no such exception. A session ends after five minutes without activity, as the law asks at BE and FR.
+- A holder without a login gets the same view on paper at a branch, after the checks of **Who is at the counter** in [[Branch-Orders]], or in a way of **A person who cannot come** there.
 - The view is free.
 
 ## The figures
@@ -42,17 +43,18 @@ This note says what a person sees who opens an account online between two statem
 | Figure | Meaning |
 |---|---|
 | Booked balance | All booked entries of the account up to the moment that is named |
-| Not available | Active holds, amounts that are contested or restricted under ACC-08, and money that a rule keeps apart or unusable after an event, such as ACC-18 or ACC-22. Each amount counts once. If the whole balance is unusable, this is the whole balance |
-| Available | Booked balance less what is not available. An order for more is refused. An order for less can still be refused for another reason |
+| Not available | Active holds, amounts that are contested or restricted under ACC-08, and money that a rule keeps apart or unusable after an event, such as ACC-18 or ACC-22. A wrong credit that is kept apart until it is corrected belongs here too. Each amount counts once. If the whole balance is unusable, or no order may leave the account, this is the whole balance |
+| Available | Booked balance less what is not available, never below zero. If more is unavailable than is booked, the view says so. An order for more is refused. An order for less can still be refused for another reason |
 
 The three figures come from one state of the books and add up. Each hold is listed with its order and amount. Money in suspense is no part of any figure, because it is not credited. Tokens of [[Tokenised-Deposits]] have their own line with the number of units and are not added to the booked balance. A new order is tested again when it is given. An older figure on a screen gives no right to it.
 
 ## The lists
 
-1. *Entries.* Each booked entry with everything that **Statement** in [[Customer-Information]] lists for an entry, the newest first. A wrong entry stays and the correction names it. An entry that belongs to a payment leads to that payment.
+1. *Entries.* Each booked entry with everything that **Statement** in [[Customer-Information]] lists for an entry, the newest first. A wrong entry stays and the correction names it. An entry that belongs to a payment leads to that payment. Entries keep the order in which they were booked. If one is added while a person turns the pages, no other entry is repeated or left out.
 2. *Payments.* Each order and payment of the account, also one that was refused or withdrawn or came back. It shows reference, the payee as entered, account number, amount, charges, the time of receipt, its state, the time of that state and what happened to the money. At a conversion it shows both amounts and the rate. An order that is not sent shows only the days that were named at the receipt. They do not change while it waits, whatever the reason. For a sent one without a result the view gives the last text that the bank sent about it.
-3. *How far back.* Five years, or less if the account is younger. This is a proposed value, the same as for the mailbox. For older data the customer asks the bank, which answers from the records that it still has.
-4. *After the end.* The view ends with the login. Before that the customer gets the last statement and can take a copy of the texts, as [[Customer-Information]] says. What is still open afterwards reaches the former holder by notice.
+3. *Two equal payments* stay two lines with two references. If the answer to an order was lost, the payer finds the order here once, if the bank has it. If not, the view says that the bank has no such order yet and how to ask. It does not tell the payer to order again.
+4. *How far back.* Five years, or less if the account is younger. This is a proposed value, the same as for the mailbox. For older data the customer asks the bank, which answers from the records that it still has.
+5. *After the end.* The view ends with the login. Before that the customer gets the last statement and can take a copy of the texts, as [[Customer-Information]] says. What is still open afterwards reaches the former holder by notice.
 
 ## Words for a payment
 
@@ -81,14 +83,15 @@ The view shows two things apart: what is proven about the payment, and what happ
 | A contested or restricted amount | The words of **Money that cannot be used** |
 | Success after the money was given back, no debit | “Nothing was taken from the account. We are checking what this means and will write to you” |
 
-- *End of an ordinary payment.* No message in this service tells the payer's bank that the payee was credited, and MSG-04 allows no general positive one. After the settlement the payment is therefore no longer listed as open, although the credit of the payee is not proven to the payer's bank. SCT-05 and REC-05 speak of “funded, recipient pending”. That is the state in the bank's own record, for its operators. For the customer it is the text above. If the credit is proven later, for example because the payee's bank answers a question, REC-06 completes the record, the view changes and one notice goes out. If the payee says that nothing came, the payer reports it and SCT-19 starts the search.
+- *End of an ordinary payment.* No message in this service tells the payer's bank that the payee was credited, and MSG-04 allows no general positive one. The proof of the settlement therefore ends the question where the money is, and the payment is no longer listed as open. The bank's own record keeps “funded, recipient pending” from SCT-05 and REC-05 for its operators. A missing report of the credit alone starts no inquiry under REC-05, no trace and no alert under REC-08.
+- *What does not end.* If the settlement is proven only after an overdue case of SCT-07 opened, that case goes on: the trace of the credit, the review of the late payment and an exposure under SCT-18 end only by their own rules. A new trace starts at once if the payer or the payee says that the money is missing, if a return arrives or if two records contradict each other. If the credit is proven later, REC-06 completes the record, the view changes and one notice goes out.
 - *Payee.* A payee sees only credits. Money that is on its way or in suspense is not shown, unless a rule tells the bank to inform the payee of it.
 
 ## Money that cannot be used
 
 1. *A hold for an order.* Name the order.
-2. *A ground that may be told.* An attachment, a freeze or an event is named after its notice went out under the rule that owns it. Each person sees the words of the notice that this person got. The holder whose name was matched sees the full text of **A freeze on the wrong person** in [[Stopped-Payments]]. Every other holder and every agent sees the shorter one, without the name.
-3. *A ground that is secret, or not told yet.* The amount counts as not available with the words “cannot be used yet”, and nothing more. The same words serve every such ground and every amount whose ground the bank has not checked yet.
+2. *A ground that may be told.* An attachment, a freeze or an event is named after its notice went out under the rule that owns it. Each person sees the words of the notice that this person got. The holder whose name was matched sees the full text of **A freeze on the wrong person** in [[Stopped-Payments]]. Every other holder sees the shorter one, without the name. An agent sees it only if the power covers such notices, and otherwise point 3 applies.
+3. *A ground that is secret, or not told yet.* The amount counts as not available with the words “cannot be used yet”, and nothing more. All such amounts stand in one line with one sum. That includes the amount of an ended order whose money stays held, and every amount whose ground the bank has not checked yet or this person may not know. For an agent whose power does not cover the reasons, every restricted amount goes into this line.
 4. *No trace.* An order that waits for a secret ground looks the same as one that waits for a harmless one, with the same words, days, fields, codes and buttons. If money is missing for an order because an amount is stopped for a secret ground, the order shows the text of **What people are told** and not “not enough money”. A person who knows all texts can still guess that a reason is kept back. [[Stopped-Payments]] accepts that weakness.
 
 ## Old or missing figures
