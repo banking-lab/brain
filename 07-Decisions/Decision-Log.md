@@ -10,9 +10,9 @@ This settles the approach. It picks no result, closes no question in [[Knowledge
 
 ## 2026-12-30 — The first release is designed first, without five products
 
-The question was “Do you agree with designing the first release first, and with leaving those five products out?” The owner answered “yes ok”. The five products are overdrafts, direct debits, cards, cash and the deposit guarantee.
+The question was “Do you agree with designing the first release first, and with leaving those five products out?” The owner answered “yes ok” and went on to ask how far the work is in percent. The five products are overdrafts, direct debits, cards, cash and the deposit guarantee.
 
-The owner was told that each of the five needs new rules, that the first release is two banks and an ordinary euro payment from BE to FR, and that rules on crime and name checks, customer notices, the account view, basic login and installing a bank still have to be approved. The other rules continue while this part is designed.
+The owner was told that each of the five needs new rules, that the first release is two banks and an ordinary euro payment from BE to FR, and that rules on crime and name checks, customer notices, the account view, basic login and installing a bank still have to be approved. The message to the owner also said that this part could then be designed while work on the other rules continues.
 
 This answers question 2 in [[Owner-Choices]] for the first version. Whether one of the five comes later is open. [[First-Release]] proposes which rules the release needs. The owner has not seen that list, so it is not part of the answer. The entry approves no text of a rule, no design, no run and no handoff to builders.
 

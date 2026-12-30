@@ -4,9 +4,9 @@ Proposed list · 2026-12-30. The owner decided to design this release before the
 
 ## What the release does
 
-Two banks, BE and FR, run the same software, each with its own store, login service and staff. One simulated service settles ordinary euro transfers. Two made-up customers each have a login and money at the start. Four things happen.
+Two banks, BE and FR, run the same software, each with its own store, login service and staff. One simulated service settles ordinary euro transfers. Two made-up customers each have a login, which the bank handed over in person, and money at the start. No check of names or signs of crime ends with an alert. Four things happen.
 
-1. *A payment.* The customer of BE pays the customer of FR.
+1. *A payment.* The customer of BE pays the customer of FR. The order comes on an open day before 16:00, so nobody asks what holds for a late one.
 2. *A lost confirmation.* The payment settles, but BE does not hear of it. The service can answer before the end of the next business day.
 3. *A rejection.* The service rejects the payment, and the payer has the money back.
 4. *A denied access.* A login of one bank opens nothing at the other.
@@ -29,13 +29,13 @@ The share says nothing about the design or about work on rules that are missing.
 
 | Part | In full | Recognised |
 |---|---|---|
-| Installing and opening a bank | SYS-01 SYS-02 SYS-03 SYS-04 SYS-08 SYS-09 | SYS-05 |
+| Installing and opening a bank | SYS-01 SYS-02 SYS-03 SYS-04 SYS-09 | SYS-05 SYS-08 |
 | Settings and rights | CFG-01 CFG-02 CFG-03 CFG-05 | CFG-04 CFG-06 CFG-07 |
 | Keys and links | KEY-01 KEY-02 KEY-03 KEY-04 KEY-07 KEY-08 | KEY-05 KEY-06 |
 | Two customers and their accounts | OPN-02 OPN-04 OPN-08 OPN-09 | OPN-11 ACC-08 ACC-09 ACC-13 ACC-15 ACC-16 ACC-17 ACC-18 |
 | Login | FLG-01 FLG-02 FLG-03 LGN-04 LGN-05 | FLG-04 FLG-05 FLG-07 LGN-01 LGN-02 LGN-03 |
-| The bank's own books | OWN-01 OWN-02 OWN-03 BKS-01 BKS-02 | OWN-04 BKS-04 DAY-01 DAY-02 |
-| The bank's own money | | LIQ-01 LIQ-02 LIQ-03 LIQ-06 LIQ-07 |
+| The bank's own books | OWN-01 OWN-02 OWN-03 OWN-04 BKS-01 BKS-02 DAY-01 DAY-02 | BKS-04 |
+| The bank's own money | LIQ-01 LIQ-02 | LIQ-03 LIQ-06 LIQ-07 |
 | What a person sees | VEW-01 VEW-02 VEW-03 VEW-04 VEW-05 VEW-06 | |
 | Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 | |
 | What the customers read | INF-01 INF-03 INF-04 INF-05 INF-06 INF-09 | INF-10 CPL-01 |
@@ -46,11 +46,21 @@ The share says nothing about the design or about work on rules that are missing.
 | A missing or doubtful result | REC-01 REC-05 REC-07 REC-08 | EXC-01 EXC-07 WAP-04 |
 | Evidence for the judge | OPS-01 OPS-02 OPS-03 OPS-04 OPS-05 OPS-06 | OPS-07 |
 
-An independent reader made this list from the notes, step by step, without having seen another one. The author then checked it against [[First-Payment]] and the texts of the rules, and kept it whole.
+An independent reader made this list from the notes, step by step, without having seen another one. A second reader then checked it against the texts of the rules and moved six rules between the columns. Every rule that the steps in [[First-Payment]] name is in it.
 
 ## Why rules are held up
 
-On 30 December 2026 the script named 35 held-up rules in the middle column. **None of them contains an open question.** Each builds on a rule about something outside this release. SUS-12, for example, waits for a Moroccan rule, INF-04 for instant payments, and the login for changed limits. More legal research would therefore not free them soon, but a smaller text can.
+On 30 December 2026 the script named 39 held-up rules in the middle column. [[Knowledge-Gaps]] names none of them. Each is held up only because it builds on another rule with an open question. Most of those rules are about something outside this release. SUS-12, for example, waits for a Moroccan rule, INF-04 for instant payments, and the login for changed limits.
+
+Some of the 39 do touch a point that no source settles. The release keeps away from each one by what it leaves out:
+
+| Open point | Rule | What keeps the release away from it |
+|---|---|---|
+| Whether a login sent by post or through the application was handed over properly, see **What stays open** in [[First-Logins]] | FLG-02 | The login is handed over in person |
+| SCT-22, what the bank owes while no result is proven, and an order after 16:00 or on a closed day (G014) | INF-03, INF-04, VEW-04, SCT-20 | The order comes before 16:00, and the service answers before the end of the next business day. After that the stop rule applies |
+| Refusing an order while an alert is not settled, which carries a legal risk | SUS-04, SUS-12 | No alert occurs. If one does, the stop rule applies |
+
+So the release needs no new legal answer as long as it stays inside these limits. A smaller text can free its rules.
 
 [[Payment-Exception-Basics]] and [[Account-Change-Basics]] show how. The clear part of a rule becomes a rule of its own with the same result, and names what it leaves to the full rule. Then the clear part can be reviewed and approved alone.
 
@@ -58,16 +68,16 @@ On 30 December 2026 the script named 35 held-up rules in the middle column. **No
 
 | Step | Rules | What is needed |
 |---|---|---|
-| 1 | SYS-01 SYS-02 KEY-01 KEY-02 KEY-03 INF-01 | Review them as they are. No open question stands in the way |
+| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
 | 2 | SUS-04 SUS-12 | A part for an ordinary payment between BE and FR. Every payment passes it |
-| 3 | All rules in the right-hand column | One new stop rule for this release: recognise the event, send nothing more, change no booking, keep the deadlines and texts that the full rule names, and give the case to a person. It can point to the parts that are approved already |
-| 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | A part for one adult with one account and ordinary payments |
-| 5 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-04 LGN-05 | A part for one person with one login |
-| 6 | OPN-02 OPN-04 OPN-08 OPN-09 | A short admission of two made-up customers whom the run declares as checked |
-| 7 | OWN-01 OWN-02 OWN-03 BKS-01 BKS-02 SCT-20 | A part without MA, exchange and old accounts |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 SYS-08 KEY-08 | A part for one service and two banks. It comes last, because it names most of the others |
+| 3 | The rest of the right-hand column | One new stop rule for this release: record the event, take no new order and allow no use of the money that the event can touch, keep the deadlines and texts of the approved rules, and give the case to a person. A payment that was already sent, and money that arrives, is still booked by its own rule |
+| 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06, SCT-20 | A part for one adult with one account and ordinary payments, without SCT-22 |
+| 5 | OPN-02 OPN-04 OPN-08 OPN-09 | A short admission of two made-up customers whom the run declares as checked |
+| 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-04 LGN-05 | A part for one person with one login that is handed over in person |
+| 7 | OWN-01 to OWN-04, BKS-01 BKS-02, DAY-01 DAY-02, LIQ-01 LIQ-02 | A part without MA, exchange and old accounts. It must not build on step 8 |
+| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08 | A part for one service and two banks. It comes last, because it names most of the others |
 
-**What could be left out.** SYS-08 and KEY-08 are needed only because SYS-03 asks for a tested restore before a bank opens, and KEY-04 only because the rehearsal of KEY-07 changes a key. The release could refuse to open a restored copy, and end before a key does. The suggestion is to leave these three out of the first design and to say so in step 8. Then the middle column has 99 rules.
+**What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key.
 
 ## What no rule covers yet
 
@@ -82,10 +92,12 @@ The same reader found these points. The share above does not count them.
 | What FR does if it never hears of a payment that settled | SCT-21 speaks only of the payer's bank |
 | Where the freeze list and the result of the crime check come from | The run must declare both |
 | Strong authentication and the reading rights of the judge | Both stand only in the text around a rule, so no list or matrix shows them |
+| A customer who cannot perceive a warning | Every order has a name check that must reach the payer. The two customers have declared no such need. The design of the screens must still pass each warning to a screen reader before the payer can go on. A rule for the rest is being drafted elsewhere |
 | Values that a run must declare | For example how long an unused proof of the first administrator lasts, the length of a session and the time for which evidence is kept |
 
 ## Limits
 
-- The list is a proposal by one reader and one author, not a proof that nothing is missing. Of the long notes on events of a holder, disputed payments and wrong accounts, mainly the rule tables were read.
+- The notice about personal data and the report to a national register of accounts, both due when a real account is opened, are left out, because the customers are made up (PDA-01, OPN-10).
+- The list is a proposal by two readers and one author, not a proof that nothing is missing. Of the long notes on events of a holder, disputed payments and wrong accounts, mainly the rule tables were read.
 - The Moroccan and instant parts of a named rule are not part of this release, even where the rule contains them.
 - A change of a rule can add or remove another one. Whoever changes a rule in the list checks the list too.

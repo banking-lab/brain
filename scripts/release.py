@@ -20,9 +20,15 @@ def parts(text):
     if lines.count(HEADER) != 1:
         raise ValueError(f"{NOTE} needs one table with the header {HEADER}")
     found = []
-    for line in lines[lines.index(HEADER) + 2:]:
-        if not line.startswith("|"):
-            break
+    start = lines.index(HEADER) + 1
+    if start >= len(lines) or not re.fullmatch(r"\|(\s*:?-+:?\s*\|){3}", lines[start].strip()):
+        raise ValueError("the line under the header must separate three columns")
+    # A row that slipped out of the table would silently change the share.
+    end = next((i for i in range(start, len(lines)) if not lines[i].startswith("|")), len(lines))
+    nearest = next((line for line in lines[end:] if line.strip()), "")
+    if nearest.lstrip().startswith("|"):
+        raise ValueError(f"a row stands outside the table: {nearest.strip()}")
+    for line in lines[start + 1:end]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) != 3:
             raise ValueError(f"three cells expected: {line}")

@@ -82,6 +82,14 @@ class ReleaseTests(TestCase):
                 self.assertIn(reason, text)
                 self.assertNotIn("%", text)
 
+    def test_a_row_outside_the_table_gives_no_number(self):
+        good = "\n".join([release.HEADER, "|---|---|---|", "| One | ZZ-01 | |", "| Two | ZZ-02 | |"])
+        self.assertEqual(len(release.parts(good + "\n\nProse\n\n| Other | table |\n")), 2)
+        for text in (good.replace("|---|---|---|\n", ""), good.replace("\n| Two", "\n\n| Two"),
+                     good.replace("\n| Two", "\n  | Two"), release.HEADER):
+            with self.subTest(text), self.assertRaises(ValueError):
+                release.parts(text)
+
     def test_a_missing_list_or_a_broken_vault_gives_no_number(self):
         self.gov("Coverage-Matrix", "# Empty")
         self.assertEqual(self.run_release()[0], 1)

@@ -79,7 +79,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 ## What is still missing for the first version
 
-[[First-Release]] lists all rules that this version needs and the subjects that have no rule yet.
+[[First-Release]] proposes which rules this version needs and names the subjects that have no rule yet.
 
 | Missing | Why it matters | Next step |
 |---|---|---|
