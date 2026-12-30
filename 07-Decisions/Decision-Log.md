@@ -4,7 +4,7 @@
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined LAU-01 to LAU-06 in [[Bank-Start]], NCK-01 to NCK-05 in [[Name-Check-Link]] and SVC-01 to SVC-08 in [[Service-Setup]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] own the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed LAU-01 4f9961c5c42f0ef302972660264638e9e978b3b0825348ff75bb7581be8447d6
+- Independent review passed LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
 - Independent review passed NCK-03 e7fca82eb6bcba78ac496a18edb290510817930c14f54bc9c36436ffc5de700e
 - Independent review passed NCK-04 e240e80ecd394b41c4db12c8c324cb3a3d79a1c3bf6d8fac4afb3766ff616849
 - Independent review passed NCK-05 3649f23961538b77c14b2bc09468a7fb8aeda28676b946d5798f6f598ae3257d
