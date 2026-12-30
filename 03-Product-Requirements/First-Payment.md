@@ -11,8 +11,8 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 | Step | What must be seen | Rules | Can G014 or G015 change it? |
 |---|---|---|---|
 | 1. The payer signs in at BE and opens the account | The bank, the account, €200 booked and €200 available. A login of FR opens nothing here | CFG-05 | No |
-| 2. The payer enters name, account number and €50 | Amount and number are tested before anything else happens | R1, ENT-08, ENT-09 | No |
-| 3. BE asks FR whether name and number belong together | A match, a close name, no match or no answer, each with its own text | ENT-07, ENT-10, VOP-01 to VOP-04 | No |
+| 2. The payer enters name, account number and €50 | The right to the account, the amount and the number are tested before anything is held or sent | R1, ACC-01, ENT-08, ENT-09 | No |
+| 3. BE asks FR whether name and number belong together | A match, a close name, no match or no answer, each with its own text | ENT-07, VOP-01 to VOP-04 | No |
 | 4. BE shows the order | Both parties, €50, no charge, the latest day of arrival, until when the order can be withdrawn and the result of the check | INF-03 | No |
 | 5. The payer authorizes with strong authentication tied to amount and payee | One authorization for this one order | The part **Shared authority for direct orders** in [[Bank-Configuration]] | No |
 | 6. BE accepts | €200 booked, €150 available, one hold, a reference and the time of receipt | SCT-01, SCT-08, ACC-02, INF-04 | No |
