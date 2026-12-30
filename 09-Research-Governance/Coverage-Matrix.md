@@ -142,7 +142,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DEP-10 | [[Tokenised-Deposits]] | policy | S581 S582 S583 | DEP-06 ACC-08 ACC-09 SUS-02 LGN-01 | [[Ledger-Cases]] |
 | DEP-11 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-10 ACC-15 ACC-16 ACC-18 | [[Ledger-Cases]] |
 | DEP-12 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-05 DEP-10 ACC-11 ACC-13 END-04 | [[Ledger-Cases]] |
-| DEP-13 | [[Tokenised-Deposits]] | policy | S581 | DEP-06 DEP-08 EXC-07 EXC-09 EXC-10 EXC-12 WAP-04 WAP-08 | [[Ledger-Cases]] |
+| DEP-13 | [[Tokenised-Deposits]] | policy | S581 S582 S077 | DEP-06 DEP-07 DEP-08 EXC-07 EXC-08 EXC-09 EXC-10 EXC-12 EXC-13 WAP-04 WAP-08 | [[Ledger-Cases]] |
 | DEP-14 | [[Tokenised-Deposits]] | policy | - | DEP-01 | [[Ledger-Cases]] |
 | ENT-08 | [[Payment-Rules]] | external | S067 | - | [[Ordinary-Cases]] |
 | ENT-09 | [[Payment-Rules]] | policy | S067 | MSG-02 ACC-01 ENT-08 | [[Ordinary-Cases]] |

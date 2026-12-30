@@ -78,7 +78,7 @@ Question A has three smaller parts that were not asked yet:
 | 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
 | 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
 | 42 | The last day for an answer of a customer is a Saturday, a Sunday or a holiday. May the customer still answer on the next business day? | Yes, at all three banks. The law says so at BE, and at MA for legal holidays. At FR it is a reading of a rule on court periods | At MA only after a legal holiday, and at FR only if a court asks for it. A customer whose bank is closed then has less time | [[Counting-Periods]] |
-| 43 | A customer in the experiment holds part of the money as tokens and dies, is frozen or closes the account. Do the rules for ordinary money also reach the tokens? | Yes. They are locked together with the ordinary money and turned back before anything is paid out. Only one adult with an account alone can hold them | All tokens are turned back at every such event. That is simpler, but a freeze may forbid it | [[Tokenised-Deposits]] |
+| 43 | A customer in the experiment holds part of the money as tokens and dies, is frozen or closes the account. Do the rules for ordinary money also reach the tokens? | Yes. They are locked together with the ordinary money and turned back before anything is paid out. Only one adult with an account alone can hold them. This rests on the reading that a token is still a deposit | All tokens are turned back at every such event. That is simpler, but a freeze may forbid it | [[Tokenised-Deposits]] |
 
 ## Values
 

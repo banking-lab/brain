@@ -22,14 +22,14 @@ Only fictional BE and FR EUR accounts are enabled for issue, same-bank transfers
 | DEP-08 | Post-commit activation or posting is missing | Resume the missing step on the same identity. Never undo the earlier confirmed effect merely because its partner is delayed. |
 | DEP-09 | End of value day or recovery | Compare opening, issue, retirement, transfers, closing, locks and uncompleted work per issuer, holder and currency. Carry unresolved items forward unchanged. |
 | DEP-10 | A restriction, a stop, an alert or a block of the bank covers the account or its holder | It covers both forms of the money. Follow **One balance in two forms**. |
-| DEP-11 | A death, a loss of control or an insolvency of the holder is recorded or reported | Lock all units in the step that stops the ordinary money. The rules for that event decide about both forms together. Units that somebody else sends still arrive once and are locked too. |
+| DEP-11 | A death, a loss of control or an insolvency of the holder is recorded or reported | Lock all units in the step that stops the ordinary money. The rules for that event decide about both forms together. Units that somebody else sends still arrive once and are locked too. If the ordinary money stays usable, for example because the holder keeps control, the units do too. |
 | DEP-12 | The account ends, or money must be paid out by a rule or a decision | Turn units back into ordinary money first. Follow **Back to ordinary money**. |
 | DEP-13 | A holder denies a transfer of units, reports a wrong account, or the bank made the mistake | Follow **A transfer that went wrong**. |
 | DEP-14 | The account is a joint account or belongs to a child or a company, or an agent asks | Refuse tokens in this study. The rules for several people who act on one account have not been checked against units. |
 
 ## What reaches the units
 
-A unit is the same claim on the same bank as ordinary money, see [[Tokenised-Deposit-Evidence]]. As a local choice every rule about the money on an account therefore reaches it. No text or ruling on these events was found for tokens.
+This study treats a unit as the same claim on the same bank as ordinary money. That is a reading, see [[Tokenised-Deposit-Evidence]]. As a local choice every rule about the money on an account therefore reaches it. No text or ruling on these events was found for tokens.
 
 **One balance in two forms**
 
@@ -44,13 +44,14 @@ A unit is the same claim on the same bank as ordinary money, see [[Tokenised-Dep
 
 1. The bank locks the units and retires them once under DEP-05. The ground is recorded, for example the end of the account or a decision to pay a creditor.
 2. Only then does the rule for that event pay, from ordinary money. Nobody receives units from an estate, an attachment or a closing.
-3. An account closes only when it has no units, no staged issue and no open request. If the account must end earlier, for example at the end of a notice, all units are locked and the bank owes the whole amount under ACC-11. The retirement then goes on.
-4. If the network stands still, the case gets an owner and is reviewed on every business day. The last day of another rule does not move. *Compensation* in [[Customer-Information]] decides about harm to the customer.
+3. An account closes only when it has no units, no staged issue and no open request. If the account must end earlier, for example at the end of a notice, all units are locked and the bank owes the whole amount under ACC-11. Ordinary money moves to that obligation at once, and each unit only when it is retired, so the total never changes. The retirement then goes on.
+4. If the network stands still, the case gets an owner and is reviewed on every business day. The last day of another rule does not move, and a payout after it is recorded as late. *Compensation* in [[Customer-Information]] decides about harm to the customer.
 5. A freeze or another restriction comes first, as DEP-10 says.
 
 **A transfer that went wrong**
 
-- *Denied or without authority.* EXC-07 and EXC-09 to EXC-12 in [[Payment-Exception-Basics]] and [[Payment-Exceptions]] apply as for a payment inside one bank. That the law on refunds covers units is a cautious choice, because no source says so. The bank gives the amount back in ordinary money by the same day as for any other payment. It does not wait for the network or for the payee.
+- *Denied or without authority.* EXC-07 to EXC-13 in [[Payment-Exception-Basics]] and [[Payment-Exceptions]] apply as for a payment inside one bank. That the law on refunds covers units is a reading. The authors of S582 support it, and no ruling was found. The bank gives the amount back in ordinary money by the same day as for any other payment. It does not wait for the network or for the payee. A transfer that the core has not booked is ended and not refunded. Its units stay locked until DEP-07 proves that no request can still run.
+- *Only the form changed.* If somebody without authority turned ordinary money into units or back, nothing is refunded, because the holder still has the money. The change is turned back once if the holder wants that.
 - *Wrong account or amount.* [[Wrong-Account-Payments]] applies in the same way.
 - *The payee.* The bank asks before it takes anything. Units and ordinary money of the payee both count as money for an answer of yes. A report alone locks nothing of the payee.
 - *Mistake in the network only.* If the books of the core are right, nothing is refunded. DEP-06 and DEP-08 repair the units.
