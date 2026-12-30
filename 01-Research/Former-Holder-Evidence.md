@@ -45,7 +45,7 @@ Whether these limits run for money that a bank holds after a closing, and from w
 | S342 Belfius, version from 1 January 2027, part on the end of the relation | The bank keeps the money available without interest. If the customer does not collect it, the bank may transfer it as it finds fit or deposit it with the Belgian fund after costs |
 | S449 ABN AMRO Belgium, Articles 27.5 and 27.6 | No interest after the end. The bank chooses how it makes the money available, at the risk of the former customer |
 | S197 Société Générale, part on closing | The money is returned free of charge to an account that the customer has named. Nothing on a customer who names none |
-| S442 Moroccan model agreement, Articles 19 and 55 to 58 | Operations in progress are entered after the closing. A joint account is divided in equal parts when it closes. Nothing on a holder who does not collect the rest |
+| S442 Moroccan model agreement, Articles 19 and 55 to 58 | Operations in progress are entered after the closing. A joint account is divided in equal parts when it closes, unless the holders have told the bank otherwise in writing. Nothing on a holder who does not collect the rest |
 
 Three Belgian banks name the fund. None of the terms read gives a number of years or describes a search. They are one contract each and no rule for others.
 
@@ -54,7 +54,7 @@ Three Belgian banks name the fund. None of the terms read gives a number of year
 | Doubt | Draft position |
 |---|---|
 | Does silence count as not taking the money at BE and FR? | Open. The Belgian text is closer, because it also names a creditor who does nothing. Compliance decides each case |
-| Can the bank become free if the message about the deposit cannot reach the person? | Open at BE and FR. The draft treats the bank as not freed. The Belgian law expects money of a holder who cannot be found at the fund, but it does not say how it gets there |
+| Can the bank become free if the message about the deposit cannot reach the person? | Open at BE and FR. At MA the deposit frees the bank even if telling the person is impossible. The draft treats the bank as not freed in all three countries, as a local choice. The Belgian law expects money of a holder who cannot be found at the fund, but it does not say how it gets there |
 | When may the bank deposit? | No number of years was found. The draft uses the years of the laws on unused accounts, so that a former holder is treated no worse |
 | May the bank use the population register or the register of deaths for this search? | The texts allow it for unused accounts (S527 and S335). Nothing was found for a former holder. Compliance must confirm it |
 | Can one former joint holder collect the whole? | At FR payment to one joint creditor frees the debtor (S378, Article 1311). At MA the model agreement divides equally. The draft asks for all, as a local choice |

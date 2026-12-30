@@ -43,7 +43,7 @@ A change of power never blocks the account. Money still arrives, and everyone el
 |---|---|
 | BE and FR, recorded as “each alone” | All holders for an agent of all. One holder is enough for an agent who acts for that holder only. The others are told at once |
 | BE and FR, recorded as “all together” | All holders for an agent who signs for all. One holder can appoint an agent who gives only that holder's signature |
-| MA | All holders, because the model agreement speaks of a mandate given by the co-holders (S442, model Article 16) |
+| MA | All holders, because the model agreement speaks of a mandate given by the co-holders (S442, model Article 17) |
 | “Unproved” | All holders |
 
 That one holder is enough on an account “each alone” is a local choice. French banks differ on it.
