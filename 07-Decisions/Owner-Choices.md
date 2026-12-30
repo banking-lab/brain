@@ -34,10 +34,8 @@ Question A has three smaller parts that were not asked yet:
 
 | No. | Question | Suggestion | If the answer is different | Where |
 |---|---|---|---|---|
-| 4 | Somebody who cannot deny a payment reports it, nobody who can deny it answers, and nothing points to misuse. Does the payment stand? Typical is one holder of a joint account who reports an order of the other. It can also be an agent or a director | Yes. A payment by a stranger can then stand while the person concerned is silent, and a court could count the refund deadline from the report | The bank refunds on such a report, also if the order was valid | [[Payment-Exceptions]] |
 | 5 | May a company accept an order that one of its directors denies, if that director cannot bind it alone? This matters only if businesses may hold accounts | Yes, before the refund and unless the bank found a stranger behind it. An order that is not sent yet ends all the same, and the company gives a new one | The bank refunds first and claims the money back | [[Payment-Exceptions]] |
-| 6 | Does the bank in Morocco use the two defences of the model agreement, 30 days to dispute and its own records as proof? | No | A customer who reports late or cannot prove a theft loses more often | [[Payment-Exceptions]] |
-| 7 | A payment between two customers of the same bank was ordered by nobody with authority. Does the bank ask the payee before it takes the money back? | Yes, also after its own mistake | The bank takes it back where its terms allow that and bears fewer losses. A French ruling allows it only with the payee's agreement or such a term | [[Payment-Exceptions]] |
+| 7 | A payment between two customers of the same bank was made by the bank's own mistake, such as a second execution. Does the bank ask the payee before it takes the money back? For a denied payment the owner has chosen yes | Yes, in the same way | The bank takes it back where its terms allow that and bears fewer losses. A French ruling allows it only with the payee's agreement or such a term | [[Payment-Exceptions]] |
 | 8 | A payment succeeds after the payer got the money back. Does the bank ask the payer before a debit? | Yes. Silence counts as no, and the bank then claims the money or bears the loss | It debits without asking if the contract allows it | [[Unfinished-Payments]] |
 | 9 | If the payer agrees to that debit, may the Moroccan bank make it in dirhams? | Not until it is settled who bears a difference in the exchange rate, which is open question G004 | It debits the dirhams of the original order at most and bears the difference in the rate | [[Unfinished-Payments]] |
 | 10 | An agent orders after the mandate ended, and the bank did not know. Does the customer get the money back? | Yes, once the end is proved | The bank relies on the law that protects those who did not know, and the customer bears the loss | [[Account-Mandates]] |
@@ -103,8 +101,8 @@ No law that was read sets these values, except where the row says so. Some follo
 
 ## Not in this list
 
-- Choices that the owner has already made, see [[Decision-Log]].
-- Approvals. The five basic exception rules wait for one, see [[Exception-Basics-Review]].
+- Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
+- Approvals. No reviewed set of rules waits for one at present.
 - The settings of a run in [[Operational-Evidence]]. They are chosen when a run is planned.
 - Legal questions. They stay with the researcher or with counsel, see [[Knowledge-Gaps]].
 - Local choices that the text marks as cautious and that no note offers as a question. A reader who wants another result can ask for it at any time.
