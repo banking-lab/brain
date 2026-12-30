@@ -116,7 +116,7 @@ No law that was read sets these values, except where the row says so. Some follo
 
 | Subject | Proposed values |
 |---|---|
-| Held money | Next working day and five working days for the first decision, three and ten for the last decision maker, and a review every ten. A one-off sum at FR two months or ten working days, see [[Account-Lifecycle]] |
+| Held money | Saturday as no working day in the French 15 working days. Next working day and five working days for the first decision, three and ten for the last decision maker, and a review every ten. A one-off sum at FR two months or ten working days, see [[Account-Lifecycle]] |
 | Open losses | Facts in five business days, decision in ten more, a question to another bank closed after 15, monthly review, management after a year, see [[Payment-Exceptions]] |
 | International payments | Cut-off at 16:00, return in three business days, decision at MA on day 3 and at the latest on day 10, last decision maker after 15, 14 days for the payer to answer. The question repeated every five days follows a guideline. See [[Unfinished-Payments]] |
 | Wrong account or amount | Refund by the next business day, escalation of an international payment after 15, information in five, see [[Wrong-Account-Payments]] |
