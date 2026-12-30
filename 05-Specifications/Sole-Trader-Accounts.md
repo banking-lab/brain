@@ -29,7 +29,7 @@ The owner decided on 30 December 2026 that businesses may hold accounts, see [[D
 ## The request
 
 1. *What it names.* The person, the trade, its name and number in the register, the expected kinds of payment, and whether the money comes from the trade only. OPN-01 says how it is recorded.
-2. *A person whom the bank already knows.* The identity need not be proved again if the record is complete and no look under DAT-01 in [[Customer-Data]] is overdue. The trade and its purpose are new facts and are checked.
+2. *A person whom the bank already knows.* The identity need not be proved again if the record is complete. If a look under DAT-01 in [[Customer-Data]] is overdue, the bank makes it at once with this request. Its own delay is no reason to refuse or to wait. The trade and its purpose are new facts and are checked.
 3. *One holder.* The business account is never a joint account, because then the money of two people and a trade would mix. This is a local choice. Partners who run a business together are not covered.
 4. *Not registered yet.* The person exists in law, unlike a company before its registration, and can open a private account at any time. The business account waits for the proof in the next part. At BE somebody who has applied for registration may already ask, because the law on the basic service names them (S590 VII.59/4 §1). The account opens only when the number is there. If the number has not come by business day 8, the bank says that the request would be refused on day 10 and names the missing number. The person can take the request back and hand it in again with the number, and then no refusal is counted. This follows the rule for a new company.
 
