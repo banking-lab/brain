@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says what the living banks and the two clearing services do when one bank stops and nobody there answers any more. It covers BE, FR and MA as the bank that stopped, and FR also as the bank that carries payments between BE and MA. Sources and limits are in [[Failed-Bank-Evidence]]. Public cases are in [[Failed-Bank-Cases]].
 
-**What it leaves to others.** A bank that closes and says so follows **While a bank is closed** in [[Bank-Installation]]. A bank that leaves by plan is question 75 in [[Owner-Choices]], and money paid to customers from a deposit guarantee is question 2. The rules of each product still say how a payment is booked. This note decides only what changes because the other bank is gone. The approved rules of the services in [[Clearing-Settlement]] stay as they are.
+**What it leaves to others.** A bank that closes and says so follows **While a bank is closed** in [[Bank-Installation]]. A bank that leaves by plan is question 75 in [[Owner-Choices]], and money paid to customers from a deposit guarantee is outside the first version, see [[Decision-Log]]. The rules of each product still say how a payment is booked. This note decides only what changes because the other bank is gone. The approved rules of the services in [[Clearing-Settlement]] stay as they are.
 
 **Words.**
 
@@ -136,4 +136,4 @@ There is no other route between BE and MA. That is a choice of the lab (CFG-03).
 - **A pause of payments.** An authority in the Union can suspend payments of a failing bank until the end of the business day after the notice. The lab does not simulate this.
 - **Undoing payments made shortly before.** A Moroccan liquidator can ask a court to undo unusual payments of the last six months. Belgian and French law have rules of this kind too. The lab simulates no such claim.
 - **Money between BE and MA after FR has failed.** Both banks can agree whose it is, but the lab has no way to move it. The customer waits until the owner allows a payment outside the lab for this case or another route.
-- **The customers of the failed bank.** Their accounts, their orders that never left and a payout to them are not covered. The deposit guarantee is question 2.
+- **The customers of the failed bank.** Their accounts, their orders that never left and a payout to them are not covered. The deposit guarantee is outside the first version, see [[Decision-Log]].

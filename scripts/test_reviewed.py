@@ -48,7 +48,7 @@ class ReviewedTests(TestCase):
     def refused(self, kind="", staged=False, base="main"):
         if staged:
             self.git("add", "-A")
-        with self.assertRaisesRegex(ValueError, f"No commit on this branch gives the revision.*{kind} of"):
+        with self.assertRaisesRegex(ValueError, f"No compared commit gives the revision.*{kind} of"):
             reviewed.check(self.root, base, staged)
 
     def accepted(self, staged=False, base="main"):
@@ -164,14 +164,64 @@ class ReviewedTests(TestCase):
         with redirect_stdout(StringIO()) as out:
             reviewed.check(self.root, "main", False)
         self.assertIn("missing skill research-domain", out.getvalue())
+        # A challenge does not rest on those checks, so an error elsewhere is no excuse for it.
+        self.commit((approvals.LOG, "# Decisions"))
+        self.change("Changed again")
+        self.record("challenge")
+        self.commit()
+        self.refused("challenge")
+        self.write(approvals.LOG, text[:-5] + ("aaaa" if text[-5:-1] != "aaaa" else "bbbb") + "\n")
+        self.commit()
+        self.refused("challenge")
+
+    def test_an_honest_challenge_excuses_no_early_review(self):
+        skill = ".agents/skills/research-domain/SKILL.md"
+        text = (self.root / skill).read_text(encoding="utf-8")
+        self.git("rm", "-q", skill)
+        self.change("Changed")
+        self.record("independent review")
+        self.commit()
+        self.record("challenge")
+        self.commit()
+        self.write(skill, text)
+        self.commit()
+        self.refused("independent review")
+
+    def test_one_unreadable_commit_keeps_a_challenge_open(self):
+        self.git("rm", "-q", ".agents/skills/research-domain/SKILL.md")
+        self.commit()
+        self.write("Unread.md", "# Unread")
+        self.commit()
+        self.change("Changed")
+        self.record("challenge")
+        self.record("independent review")
+        self.commit()
+        load, calls = approvals.load, []
+
+        def first_fails(*args, **more):
+            calls.append(args)
+            if len(calls) == 1:
+                raise KeyError("x")
+            return load(*args, **more)
+
+        with patch.object(approvals, "load", side_effect=first_fails), redirect_stdout(StringIO()) as out:
+            reviewed.check(self.root, "main", False)
+        self.assertIn("KeyError", out.getvalue())
+        self.assertIn("missing skill", out.getvalue())
 
     def test_a_long_branch_is_inconclusive(self):
         self.change("Changed")
         self.record("challenge")
         self.commit()
-        with patch.object(reviewed, "LIMIT", 0), redirect_stdout(StringIO()) as out:
-            reviewed.check(self.root, "main", False)
-        self.assertIn("older ones", out.getvalue())
+        for limit in (0, 1):
+            with patch.object(reviewed, "LIMIT", limit), redirect_stdout(StringIO()) as out, \
+                    patch.object(approvals, "load", wraps=approvals.load) as load:
+                reviewed.check(self.root, "main", False)
+            self.assertIn(f"{2 - limit} older ones", out.getvalue())
+            self.assertLessEqual(load.call_count, limit)
+        self.commit(("Other.md", "x"))
+        with patch.object(reviewed, "LIMIT", 3):
+            self.refused("challenge")
 
     def test_the_kind_the_gap_and_the_line_ends_count(self):
         """Compare with revisions that come from the audit and not from the code under test."""
@@ -192,6 +242,15 @@ class ReviewedTests(TestCase):
         self.git("config", "core.autocrlf", "false")
         self.refused("owner approval", staged=True)
 
+    def test_a_new_gap_or_rule_needs_an_earlier_commit_too(self):
+        audit = self.audit()
+        for path, line in ((reviewed.parallel.CHALLENGES, "| G009 | R | 2026-01-01 | passed | {} | a | b |"),
+                           (approvals.LOG, "- Independent review passed ZZ-09 {}")):
+            with self.subTest(path):
+                self.write(path, line.format(audit.attested("ZZ-02")))
+                self.refused("", staged=True)
+                self.git("reset", "-q", "--hard", "main")
+
     def test_only_the_missing_record_is_named(self):
         self.change("Changed")
         self.commit()
@@ -211,6 +270,6 @@ class ReviewedTests(TestCase):
         self.write(shift_left.FINDINGS, RECORD)
         self.git("add", "-A")
         for staged in (True, False):
-            with self.subTest(staged), redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "No commit on this branch"):
+            with self.subTest(staged), redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "No compared commit"):
                 shift_left.check_diff("main", staged, self.root)
             self.git("commit", "-qm", "both", "--allow-empty")
