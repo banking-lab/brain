@@ -1,5 +1,43 @@
 # Decision log
 
+## 2026-12-30 — Bank's books, day and money approved
+
+The owner approved the ten rules on the bank's books, day and money for an ordinary euro payment between BE and FR by choosing “Approve the 10 rules”. They are BOK-01 to BOK-10 in [[Bank-Day]]. They had passed the independent review recorded below.
+
+The owner was told of these effects, and that the first two carry a legal risk. The bank takes and sends orders although it has too little money at the service, so a payment can fail at 16:00 on the next open day, and the payer then gets the money back with the true reason. Money that arrives without its message waits until the message comes. Two people check the books of each day, and no check stops a payment. If a record is in doubt, the customer still gets a credit on time and the bank carries the amount. If too much was credited, nothing is taken back until a person decides. The service sends a daily statement and a notice of new money. The owner was also told that no law on bookkeeping or on how much money a bank must hold was searched. That search is the task `books-money-law` in the [work queue](../09-Research-Governance/Work-Queue.json).
+
+- Owner approved BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The entry approves no other rule, among them the earlier drafts in [[Bank-Own-Accounts]], [[Operating-Day]] and [[Settlement-Money]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the bank's books, day and money
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined BOK-01 to BOK-10 in [[Bank-Day]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Day-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The owner had not approved the ten rules when this was recorded. No builder release follows.
+
+## 2026-12-30 — Rules for setting up a bank approved
+
+The owner approved eight rules by choosing “Approve the 8 rules” on the question “Approve the 8 rules for setting up a bank, its keys and the contract?”. They are SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. They had passed the independent review recorded below.
+
+The owner was told of these effects first. One person can set up an empty bank alone, and others confirm most steps before it opens, which carries a legal risk. One administrator can stop a bank at once, and restarting needs two people. A message signed with a wrong key is set aside and not rejected, so the payer's money stays bound until people settle it. The present French order on the content of the contract could not be read, so the list may be incomplete for FR. The rules also contain the suggestions of questions 70 and 71 in [[Owner-Choices]], so the approval accepts them. The message to the owner named the first one. It did not name the second one, two people chosen in advance who step in when administrators are missing.
+
+- Owner approved KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
+- Owner approved INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
+
+Each line covers the rule and its prerequisites at that revision only. The entry approves no other rule, among them the drafts in [[Bank-Installation]] and [[Bank-Keys]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the rules for setting up a bank
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Bank-Setup-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
+- Independent review passed INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the eight rules when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Payment checks approved
 
 The owner approved the 15 rules for the checks of names and signs of crime money on an ordinary euro payment between BE and FR by choosing “Approve the 15 rules”. They are CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]]. They had passed the independent review recorded below.

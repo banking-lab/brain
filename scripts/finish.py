@@ -79,6 +79,8 @@ def finish(args):
                 "Merging records work without granting banking policy or builder approval.")
         pulls = [api("pulls", "-f", f"head={branch}", "-f", "base=main", "-f",
                      "title=" + git("log", "-1", "--format=%s"), "-f", "body=" + body)]
+        # Later runs after a merge repair what this one could not do.
+        subprocess.run([sys.executable, "-B", "scripts/issues.py", "--apply", "--pull", str(pulls[0]["number"])])
     # GitHub can report the previous head briefly after a push.
     for _ in range(5):
         if len(pulls) != 1 or pulls[0]["head"]["sha"] == head:
@@ -98,6 +100,9 @@ def finish(args):
                      "-f", "merge_method=squash")
         require(result["merged"], "Merge failed.")
         print("Merged", result["sha"])
+        # The merge stands even if this fails. The next merge or a run by hand repairs it.
+        if subprocess.run([sys.executable, "-B", "scripts/issues.py", "--apply"]).returncode:
+            print("WARNING: The issues do not match the queue. Run python3 -B scripts/issues.py --apply again.")
 
 
 if __name__ == "__main__":

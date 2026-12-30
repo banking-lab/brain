@@ -97,6 +97,13 @@ class DeliveryTests(unittest.TestCase):
         self.deliver(self.head)
         self.assertIn("sha=" + self.head, self.api.call_args.args)
 
+    def test_only_a_merge_updates_the_issues(self):
+        update = [finish.sys.executable, "-B", "scripts/issues.py", "--apply"]
+        for revision, times in ((None, 0), (self.head, 1)):
+            with self.subTest(revision=revision):
+                self.deliver(revision)
+                self.assertEqual([c.args[0] for c in self.run_command.call_args_list].count(update), times)
+
     def test_missing_hook(self):
         with patch.object(finish.os, "access", return_value=False), self.assertRaises(SystemExit):
             self.deliver()
@@ -141,13 +148,19 @@ class RepeatTests(unittest.TestCase):
         for name in [k for k in os.environ if k == "CI" or k.startswith("GIT_")]:
             del os.environ[name]
         self.git("init", "-q")
-        for name in ("check_vault", "research", "shift_left"):
+        for name in ("check_vault", "research", "shift_left", "release"):
             Path(f"scripts/{name}.py").write_text("")
         self.checks("")
         self.git("add", "-A")
 
     def git(self, *args):
         subprocess.run(["git", *args], check=True)
+
+    def test_a_failing_count_of_the_first_release_stops_the_check(self):
+        Path("scripts/release.py").write_text("raise SystemExit(1)")
+        self.git("add", "-A")
+        with self.assertRaises(SystemExit):
+            validate.validate()
 
     def checks(self, extra):
         Path("scripts/test_sample.py").write_text(

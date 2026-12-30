@@ -28,7 +28,25 @@ In the dated [[Decision-Log]] entry identify the reviewer, owner decision, ratio
 - Owner approved RULE_ID REVISION
 ```
 
-The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Remove an active attestation on withdrawal by marking the historical line withdrawn and record the reason. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
+The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
+
+## End an approval
+
+An approval counts while the log holds its line and its review line for the revision that the present files give. The delivery check refuses a change that undoes an approval which counts on main. If it stops yours, take the first of these that fits:
+
+1. Undo that part. A remark in the row of a mapped source counts, and so does another link to that source in any note outside the decision and governance folders. To say who read a source or where else it is used, write its number, without the link, in a note that no approval covers, or in the pull request.
+2. If the content must change, get a new review of the new text and the owner's own answer to it. Add both as new lines. Keep the old ones and mark them as withdrawn, so that they cannot count again if the old text returns. This also holds for a new checking date of a mapped source, because the date is part of the row.
+3. If the approval must end before that, keep its line and put the date and the reason before it as shown here. One edit can end several approvals, and each needs its own line. Tell the owner in the pull request and in the same turn:
+
+```text
+- Withdrawn YYYY-MM-DD, REASON. Owner approved RULE_ID REVISION
+```
+
+Mark a review line in the same way. A script cannot tell a harmless remark from a new limit of a source, so the whole row counts towards the revision.
+
+## Move on with a careful result
+
+Where finished research found no clear legal answer, the owner may pick a careful lab result. [[Careful-Results]] holds the method, the table and the conditions. Run `python3 -B scripts/research.py --design RULE` with the actual ID. Exit 0 means that the set is reviewed, approved and complete apart from legal questions that such a result covers. It is good for design only. --ready still names the open question and the mark, and stays blocked. A design must show the mark wherever it uses the rule.
 
 ## Separate assessments
 
