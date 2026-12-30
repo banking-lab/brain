@@ -92,7 +92,7 @@ Each message says which account it concerns, what will happen, by when and how t
 3. **Receipt.** When the fund proves that it has the money, debit the obligation and credit the bank's settlement asset once.
 4. **No receipt.** If the fund rejects the money, the obligation stays and the bank corrects the reason before it sends again. If the result is unknown, follow [[Payment-Recovery]] and send nothing until the first attempt has a proven result.
 
-A payment to the account after step 1 is refused or returned as one to a closed account under ACC-07. If the holder or an heir comes forward between step 1 and step 2, the bank does not send the money. It pays the obligation under ACC-11, and to heirs only under ACC-18. If they come after step 2, they are told how to claim from the fund. At BE at €250 or less they are told that no claim is left once the fund has the money. If the fund then rejects the money, they are paid by the bank in the same way.
+A payment to the account after step 1 is refused or returned as one to a closed account under ACC-07. If the holder or an heir comes forward between step 1 and step 2, the bank does not send the money. It pays the obligation under ACC-11, and to heirs only under ACC-18, or under ACC-22 if the account was joint. If they come after step 2, they are told how to claim from the fund. At BE at €250 or less they are told that no claim is left once the fund has the money. If the fund then rejects the money, they are paid by the bank in the same way.
 
 **Open items.** Each of these stops steps 1 and 2, but not the search.
 

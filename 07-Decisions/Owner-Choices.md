@@ -35,7 +35,7 @@ Question A has three smaller parts that were not asked yet:
 | No. | Question | Suggestion | If the answer is different | Where |
 |---|---|---|---|---|
 | 4 | Somebody who cannot deny a payment reports it, nobody who can deny it answers, and nothing points to misuse. Does the payment stand? Typical is one holder of a joint account who reports an order of the other. It can also be an agent or a director | Yes. A payment by a stranger can then stand while the person concerned is silent, and a court could count the refund deadline from the report | The bank refunds on such a report, also if the order was valid | [[Payment-Exceptions]] |
-| 5 | May a company accept an order that one of its directors denies, if that director cannot bind it alone? This matters only if businesses may hold accounts | Yes, before the refund and unless the bank found a stranger behind it | The bank refunds first and claims the money back | [[Payment-Exceptions]] |
+| 5 | May a company accept an order that one of its directors denies, if that director cannot bind it alone? This matters only if businesses may hold accounts | Yes, before the refund and unless the bank found a stranger behind it. An order that is not sent yet ends all the same, and the company gives a new one | The bank refunds first and claims the money back | [[Payment-Exceptions]] |
 | 6 | Does the bank in Morocco use the two defences of the model agreement, 30 days to dispute and its own records as proof? | No | A customer who reports late or cannot prove a theft loses more often | [[Payment-Exceptions]] |
 | 7 | A payment between two customers of the same bank was ordered by nobody with authority. Does the bank ask the payee before it takes the money back? | Yes, also after its own mistake | The bank takes it back where its terms allow that and bears fewer losses. A French ruling allows it only with the payee's agreement or such a term | [[Payment-Exceptions]] |
 | 8 | A payment succeeds after the payer got the money back. Does the bank ask the payer before a debit? | Yes. Silence counts as no, and the bank then claims the money or bears the loss | It debits without asking if the contract allows it | [[Unfinished-Payments]] |
@@ -76,6 +76,7 @@ Question A has three smaller parts that were not asked yet:
 | 38 | Is an order accepted with an expired document? | Only with a second valid document or, at BE and FR, with a check by a second employee | It is refused until there is a valid one | [[Branch-Orders]] |
 | 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
 | 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
+| 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
 
 ## Values
 
