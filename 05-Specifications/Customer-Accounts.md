@@ -2,11 +2,10 @@
 
 Draft for owner review · 2026-12-28 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-Local ledger proposal for each bank. Only a holder, or a person whose power for the holder is recorded under [[Account-Mandates]], can initiate a customer order in this slice. Only a locally assigned case operator may inquire under [[Bank-Configuration]]. A customer cannot post directly to a settlement, correspondent or FX account.
+Local ledger proposal for each bank. Only a holder, or a person whose power for the holder is recorded under [[Account-Mandates]], can initiate a customer order in this slice. Only a locally assigned case operator may inquire under [[Bank-Configuration]]. A customer cannot post directly to a settlement, correspondent or FX account. ACC-01 in [[Payment-Entry]] says when the state of the source account stops a new order. It holds for every product.
 
 | Rule | Condition | Result |
 |---|---|---|
-| ACC-01 | Source closed, frozen for debit, wrong currency or unauthorized | Refuse a new order before a hold. Hide account details from unauthorized users. |
 | ACC-02 | Active source and full debit ≤ booked balance less active holds and any contested or restricted amount under ACC-08 | Reserve once. Available falls, booked stays unchanged. No overdraft. |
 | ACC-03 | Insufficient available amount | INSUFFICIENT_FUNDS. Never partially reserve. |
 | ACC-04 | Local accounts active, distinct and eligible | In one balanced entry debit payer deposit liability and credit recipient deposit liability. Reject identical accounts. No external message. |

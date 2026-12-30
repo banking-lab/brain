@@ -28,7 +28,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | COR-04 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 | [[Corridor-Cases]] |
 | COR-05 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-03 MSG-08 | [[Corridor-Cases]] |
 | COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 ACC-27 | [[Corridor-Cases]] |
-| ACC-01 | [[Customer-Accounts]] | policy | S077 S078 S079 S084 | CFG-05 | [[Delayed-Confirmation]] |
+| ACC-01 | [[Payment-Entry]] | policy | S077 S078 S079 S084 | CFG-05 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 ACC-08 | [[Delayed-Confirmation]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] |
 | ACC-04 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Book-Cases]] |
@@ -40,13 +40,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FX-03 | [[Foreign-Exchange]] | policy | - | FX-01 FX-02 | [[Corridor-Cases]] |
 | FX-04 | [[Foreign-Exchange]] | policy | - | ACC-02 OPS-09 | [[Corridor-Cases]] |
 | FX-05 | [[Foreign-Exchange]] | policy | - | FX-03 COR-03 MSG-08 | [[Corridor-Cases]] |
-| ENT-01 | [[Payment-Rules]] | policy | S068 | R2 ENT-02 ENT-06 | [[Delayed-Confirmation]] |
-| ENT-02 | [[Payment-Rules]] | external | S068 | - | [[Delayed-Confirmation]] |
+| ENT-01 | [[Payment-Entry]] | policy | S068 | ENT-02 ENT-06 ENT-09 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| ENT-02 | [[Payment-Entry]] | external | S068 | - | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | ENT-03 | [[Payment-Rules]] | external | S051 S069 | - | [[Delayed-Confirmation]] |
 | ENT-04 | [[Payment-Rules]] | policy | S051 S042 S077 S082 S083 | CFG-04 ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 | [[Delayed-Confirmation]] |
 | ENT-05 | [[Payment-Rules]] | policy | S051 S069 | ENT-03 ACC-02 ACC-03 | [[Delayed-Confirmation]] |
-| ENT-06 | [[Payment-Rules]] | policy | - | CFG-05 ACC-01 MSG-02 | [[Delayed-Confirmation]] |
-| ENT-07 | [[Payment-Rules]] | external | S051 S042 S043 S160 | - | [[Delayed-Confirmation]] |
+| ENT-06 | [[Payment-Entry]] | policy | - | CFG-05 ACC-01 MSG-02 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| ENT-07 | [[Payment-Entry]] | external | S051 S042 S043 S069 S160 | - | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | INS-12 | [[Instant-Transfers]] | external | S039 S050 S051 | - | [[Delayed-Confirmation]] |
 | INS-13 | [[Instant-Transfers]] | policy | S053 S050 | INS-02 INS-04 INS-12 CLR-03 CLR-04 CLR-05 CLR-06 | [[Delayed-Confirmation]] |
 | INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 ACC-27 ACC-25 ACC-26 | [[Delayed-Confirmation]] |
@@ -120,16 +120,16 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | REC-06 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-07 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
 | REC-08 | [[Payment-Recovery]] | policy | - | MSG-01 | [[Delayed-Confirmation]] |
-| R1 | [[Payment-Rules]] | policy | S037 S038 | CFG-02 CFG-03 ENT-09 | [[Ordinary-Cases]] |
-| R2 | [[Payment-Rules]] | policy | S037 S039 S041 | CFG-02 CFG-03 | [[Delayed-Confirmation]] |
+| R1 | [[Payment-Entry]] | policy | S037 S038 | CFG-01 CFG-02 CFG-03 ENT-09 | [[Payment-Entry-Cases]] [[Ordinary-Cases]] |
+| R2 | [[Payment-Entry]] | policy | S037 S039 S041 | CFG-01 CFG-02 CFG-03 ENT-01 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | R3 | [[Payment-Rules]] | policy | S066 S030 S027 | CFG-02 CFG-03 MAD-01 MAD-02 MAD-03 MAD-04 MAD-05 MAD-06 | [[Corridor-Cases]] |
 | R4 | [[Payment-Rules]] | policy | S066 S030 S027 | CFG-02 CFG-03 MAD-01 MAD-02 MAD-03 MAD-04 MAD-05 MAD-06 | [[Corridor-Cases]] |
 | R5 | [[Payment-Rules]] | policy | S066 | CFG-02 MAD-01 MAD-05 | [[Corridor-Cases]] |
-| R6 | [[Payment-Rules]] | policy | - | CFG-02 | [[Business-Specifications]] |
-| VOP-01 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
-| VOP-02 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
-| VOP-03 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
-| VOP-04 | [[Payment-Rules]] | policy | S051 S042 S043 | CFG-02 | [[Delayed-Confirmation]] |
+| R6 | [[Payment-Entry]] | policy | - | CFG-02 ENT-09 | [[Payment-Entry-Cases]] |
+| VOP-01 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| VOP-02 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| VOP-03 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
+| VOP-04 | [[Payment-Entry]] | policy | S051 S042 S043 S069 | CFG-02 ENT-07 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | DEP-01 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
 | DEP-02 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
 | DEP-03 | [[Tokenised-Deposits]] | policy | S013 S014 S015 | ACC-01 | [[Ledger-Cases]] |
@@ -144,8 +144,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DEP-12 | [[Tokenised-Deposits]] | policy | S581 S582 | DEP-05 DEP-10 ACC-26 ACC-13 END-04 | [[Ledger-Cases]] |
 | DEP-13 | [[Tokenised-Deposits]] | policy | S581 S582 S077 | DEP-06 DEP-07 DEP-08 EXC-07 EXC-08 EXC-09 EXC-10 EXC-12 EXC-13 WAP-04 WAP-08 | [[Ledger-Cases]] |
 | DEP-14 | [[Tokenised-Deposits]] | policy | - | DEP-01 | [[Ledger-Cases]] |
-| ENT-08 | [[Payment-Rules]] | external | S067 | - | [[Ordinary-Cases]] |
-| ENT-09 | [[Payment-Rules]] | policy | S067 | MSG-02 ACC-01 ENT-08 | [[Ordinary-Cases]] |
+| ENT-08 | [[Payment-Entry]] | external | S067 | - | [[Payment-Entry-Cases]] [[Ordinary-Cases]] |
+| ENT-09 | [[Payment-Entry]] | policy | S067 S068 S078 | CFG-05 MSG-02 ACC-01 CFG-01 CFG-02 CFG-03 ENT-02 ENT-08 ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 OPS-09 | [[Payment-Entry-Cases]] [[Ordinary-Cases]] |
 | ENT-10 | [[Payment-Rules]] | policy | S160 S097 S174 | R1 ENT-07 CFG-01 CFG-04 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 SCT-09 SCT-13 | [[Ordinary-Cases]] |
 | CLR-07 | [[Clearing-Settlement]] | policy | S045 S161 | CLR-01 | [[Clearing-Cases]] [[Ordinary-Cases]] |
 | CLR-08 | [[Clearing-Settlement]] | policy | S160 | CLR-01 CLR-02 CLR-03 CLR-04 CLR-05 CLR-06 CLR-07 CFG-02 MSG-07 MSG-09 OPS-09 | [[Clearing-Cases]] [[Ordinary-Cases]] |
@@ -303,6 +303,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
 | INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-26 ACC-13 ACC-15 ACC-19 ACC-20 WAP-03 | [[Customer-Information-Cases]] |
 | INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 S471 S378 S472 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-26 WAP-02 WAP-05 CFG-05 | [[Customer-Information-Cases]] |
+| VEW-01 | [[Account-View]] | policy | S078 S442 S621 | CFG-05 CFG-06 MND-01 MND-03 MND-05 ACC-15 ACC-22 | [[Account-View-Cases]] |
+| VEW-02 | [[Account-View]] | policy | - | ACC-02 ACC-08 ACC-28 ACC-18 ACC-22 | [[Account-View-Cases]] |
+| VEW-03 | [[Account-View]] | policy | S442 | INF-07 INF-09 | [[Account-View-Cases]] |
+| VEW-04 | [[Account-View]] | policy | S077 | INF-04 INF-10 INS-07 INS-08 INS-11 SCT-05 SCT-07 SCT-19 SCT-20 SCT-21 CLR-05 MSG-04 REC-05 REC-06 REC-07 REC-08 SCT-18 UNF-03 UNF-04 UNF-06 UNF-07 | [[Account-View-Cases]] |
+| VEW-05 | [[Account-View]] | policy | - | ACC-08 SUS-08 SUS-09 SUS-11 | [[Account-View-Cases]] |
+| VEW-06 | [[Account-View]] | policy | - | ACC-02 VEW-02 SYS-08 | [[Account-View-Cases]] |
 | CPL-01 | [[Customer-Complaints]] | policy | S077 S371 S335 S491 S512 | EXC-11 | [[Customer-Complaint-Cases]] |
 | CPL-02 | [[Customer-Complaints]] | policy | S077 S335 S491 | EXC-07 EXC-11 ACC-15 INF-10 LGN-01 | [[Customer-Complaint-Cases]] |
 | CPL-03 | [[Customer-Complaints]] | policy | S491 S512 S517 | CPL-01 INF-09 | [[Customer-Complaint-Cases]] |
