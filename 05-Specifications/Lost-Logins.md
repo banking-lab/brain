@@ -38,7 +38,7 @@ A forgotten password that nobody else knows is no such report. The owner only ne
 1. *What.* The login that is reported, with every open session, device and unused code of it. If the person does not know which part is affected, all of it.
 2. *When.* The block and its record are one durable step. The bank's durable sequence decides whether an order came before or after it.
 3. *Not more.* Other logins stay open, also those of a joint holder or an agent, unless facts show that they are affected too.
-4. *Another way.* The owner can give orders at a branch with proof of identity. The same limits apply.
+4. *Another way.* The owner can give orders at a branch with proof of identity, see [[Branch-Orders]]. The same limits apply.
 5. *What the screen shows.* Only that the login is blocked and how to reach the bank. The notice of a refused order under INF-06 goes to the people whom INF-09 names, by a safe way.
 6. *Other notices.* While the owner cannot open the mailbox, every text that INF-01 to INF-10 or CPL-03 to CPL-06 require goes to the owner by a safe way and as a full text, for example by letter. A notice that points to the closed mailbox does not count as provided. An address that was entered in the risky time is not used.
 7. *After a restart* the block still holds. If the bank cannot read whether a login is blocked, it accepts no order with it.
@@ -92,8 +92,8 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 
 ## Changes that a thief would make
 
-1. *Strong authentication.* A higher limit, a new device and new contact data need the same strong authentication as an order.
-2. *Limit.* The payer can change the limit at any time before an order. The new one applies at once and in the bank's durable order, see ENT-03 and ENT-05. A lower limit can also be set by telephone or at a branch. The bank does not add a waiting time, because the law on instant payments lets the payer change the limit before each order.
+1. *Strong authentication.* A higher limit, a new device and new contact data need the same strong authentication as an order. At a branch, the proof of identity and the signature that BRO-01 and BRO-03 in [[Branch-Orders]] ask for take its place for a limit.
+2. *Limit.* The payer can change the limit at any time before an order. The new one applies at once and in the bank's durable order, see ENT-03 and ENT-05. A lower limit can also be set by telephone, or at a branch as point 1 says. The bank does not add a waiting time, because the law on instant payments lets the payer change the limit before each order.
 3. *Notice.* Tell the owner of each such change at once, by a safe way. After a change of a telephone number or address the notice goes to the old one as well.
 4. *After a report.* Every change made with the login in the risky time that the owner does not confirm is undone, in the same step as the block if the start is known. If it is not known, they are undone as soon as the owner has answered, and at the latest before a new login works. The limit goes back to the last one that the owner had set or confirmed. Payments made meanwhile are not undone by this.
 5. *Counted amounts.* Whether a payment that the owner did not order still counts against the daily limit follows the counter rules of [[Payment-Rules]]. The owner can set another limit for the rest of the day.

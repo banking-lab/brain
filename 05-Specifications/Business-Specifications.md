@@ -24,6 +24,8 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Clearing-Settlement]] | CLR | Prefunding, queue order, finality and failed returns |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
 | [[Unfinished-Payments]] | UNF | International payments without a result or that cannot be credited, and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
+| [[Ending-Accounts]] | END | Who may end an account, for which reason, with how much notice and in which form, with [[Ending-Account-Cases]] |
+| [[Branch-Orders]] | BRO | Orders that a holder gives at a branch, with [[Branch-Order-Cases]] |
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
 | [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
