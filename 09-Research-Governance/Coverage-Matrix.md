@@ -220,6 +220,6 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OPN-05 | [[Account-Opening]] | mixed | S371 S493 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
 | OPN-06 | [[Account-Opening]] | mixed | S371 S494 S335 | OPN-01 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
 | OPN-07 | [[Account-Opening]] | mixed | S335 S371 S258 | OPN-02 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
-| OPN-08 | [[Account-Opening]] | mixed | S371 S493 S335 S258 | OPN-02 OPN-04 | [[Account-Opening-Cases]] |
-| OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-19 SCT-12 | [[Account-Opening-Cases]] |
+| OPN-08 | [[Account-Opening]] | mixed | S371 S493 S335 S258 | OPN-02 OPN-04 CFG-05 | [[Account-Opening-Cases]] |
+| OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-08 ACC-12 ACC-13 ACC-19 SCT-12 MAD-04 MAD-05 | [[Account-Opening-Cases]] |
 | OPN-10 | [[Account-Opening]] | mixed | S497 S499 | OPN-08 | [[Account-Opening-Cases]] |
