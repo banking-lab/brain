@@ -434,6 +434,11 @@ class Audit:
                 reasons.append(f"missing {label.lower()} for this revision")
         return revision, reasons
 
+    def ready(self):
+        """Return the rules that pass. Without an approval line none can, and working out every other revision takes minutes."""
+        named = {line.split()[3] for line in self.log.splitlines() if re.match(r"- Owner approved \S+ ", line)}
+        return [rid for rid in self.defs if rid in named and not self.readiness(rid)[1]]
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -610,7 +615,7 @@ def main(argv=None):
           "Run --review for draft questions and prose locations.")
     print(f"{len(audit.source_issues)} sources need review, "
           f"{sum(row[-1] == '-' for row in audit.matrix.values())} rules lack indexed examples, "
-          f"{sum(not audit.readiness(r)[1] for r in audit.defs)} rule scopes pass recorded readiness checks.")
+          f"{len(audit.ready())} rule scopes pass recorded readiness checks.")
     return 0
 
 

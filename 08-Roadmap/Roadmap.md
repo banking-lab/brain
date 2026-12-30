@@ -16,3 +16,15 @@ Use [[Product-Coverage]] to propose the smallest useful release. Start with two 
 - **Business scope to technical design.** Name the included actors, installations, journeys and exclusions. Trace each included outcome to requirements, evidence and public cases. Account for every unresolved dependency and owner choice that can change the contract. Obtain independent challenge. If a material choice remains open, explore alternatives but leave the contract provisional.
 - **Design to implementation.** Architecture, interface and data contracts, UX and judge design can progress together once the business outcomes are explicit. Reconcile them against the same examples, including configuration errors and recovery. Apply [[Definition-Of-Ready]] and obtain explicit handoff authority for the exact scope before building. A repository merge grants none.
 - **Implementation to evaluation.** Future implementation repositories own source, packaging, migrations and executable tests. Brain retains the decisions, design rationale, proposed contracts and acceptance criteria. Plan integration checks and the faulty controls above before coding. Verify from a clean state and preserve independent observations before assessing operator or agent performance. Private evaluation material stays outside public repositories.
+
+## Proposed stages of the first release
+
+The milestones on GitHub show these stages. The owner asked for milestones on 30 December 2026 and has not approved these stages or conditions. Building is not one of them, because the code belongs in another repository. A full progress bar only means that all known tasks are closed. [[Harness-Improvement]] says how tasks become issues.
+
+| Stage | What it holds | Done when |
+|---|---|---|
+| First release 1: rules approved | The business rules that two banks need for one ordinary euro payment from BE to FR | The owner has approved every rule that the release needs in full, and an approved rule says how it stops safely at the events that it only recognises |
+| First release 2: functional specification | What each person sees and does, and what each part of the system must do, traced to the approved rules and their public cases | The owner accepts it, and no open choice could still change it |
+| First release 3: technical design | Architecture, interfaces, data and the design of the independent judge, checked against the same cases, including the faulty controls | [[Definition-Of-Ready]] is met and the owner allows building for this exact scope |
+
+Work on a later stage can start before the one before it is done, as long as it stays provisional.
