@@ -24,11 +24,11 @@ This note follows a list of frozen names from its publication to the last settle
 | Bank | List | It counts from |
 |---|---|---|
 | BE and FR | Freezes of the European Union | The moment that the regulation in the Official Journal names (S340 paragraph 30, S069 question 161) |
-| BE | Names of the United Nations Security Council | The moment at which the Council or its committee adopts the freeze (S725 Article 236) |
+| BE | Names of the United Nations Security Council | The moment at which the Council or its committee adopts the freeze (S756 Article 236) |
 | BE | The Belgian national list | The day that the decree names. In the two decrees that were read it is the day of their publication (S726, S728). That this day begins at 00:00 is a reading |
 | FR | French orders | The day on which the order enters into force (S340 paragraph 123) |
 | FR | Names of the Security Council | The moment at which they stand in the French register. That holds until a regulation or a French order takes over, for at most ten open days (S340 paragraph 25) |
-| MA | Names of the Security Council and the local Moroccan list | The publication on the site of the national commission. It is an order to freeze without a warning, say the guides of the commission (S724, S259) |
+| MA | Names of the Security Council and the local Moroccan list | The publication on the site of the national commission. It is an order to freeze without a warning, say the guides of the commission (S755, S259) |
 
 - FR's register holds French, European and United Nations names in one file. It is a help for the whole of FR and does not replace the look at the Official Journal.
 - *The ten days of FR.* The last of them stands in **The list of dated steps** in [[Operating-Day]]. FR looks for the act that takes over on each of them. If none has come by the end of the tenth, FR asks the Treasury at once and does not lift by itself until it has an answer. This is a local choice with a legal risk, because the ground has ended by law. Compliance decides again on every calendar day.
