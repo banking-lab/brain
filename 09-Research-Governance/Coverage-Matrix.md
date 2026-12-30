@@ -298,3 +298,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | MND-06 | [[Account-Mandates]] | policy | S197 S384 S442 S547 | OPN-02 ACC-13 ACC-20 MND-03 | [[Account-Mandate-Cases]] |
 | MND-07 | [[Account-Mandates]] | policy | S378 S197 S442 | MND-02 MND-03 MND-04 MND-05 | [[Account-Mandate-Cases]] |
 | MND-08 | [[Account-Mandates]] | external | S524 S526 S546 | MND-01 MND-03 MND-06 | [[Account-Mandate-Cases]] |
+| FHM-01 | [[Former-Holder-Money]] | policy | S197 S384 S385 | ACC-13 ACC-19 END-01 | [[Former-Holder-Cases]] |
+| FHM-02 | [[Former-Holder-Money]] | policy | S342 S378 S372 S377 S472 S250 | ACC-11 ACC-13 BKS-05 UNF-03 | [[Former-Holder-Cases]] |
+| FHM-03 | [[Former-Holder-Money]] | policy | S527 S335 | FHM-02 INF-09 ACC-18 | [[Former-Holder-Cases]] |
+| FHM-04 | [[Former-Holder-Money]] | policy | S384 S385 S197 S378 S442 | FHM-01 FHM-02 MND-01 ACC-08 ACC-11 ACC-18 OPN-11 OPN-12 END-01 | [[Former-Holder-Cases]] |
+| FHM-05 | [[Former-Holder-Money]] | mixed | S548 S378 S472 S529 S527 S335 S258 | FHM-02 FHM-03 DRM-04 | [[Former-Holder-Cases]] |
+| FHM-06 | [[Former-Holder-Money]] | mixed | S529 S335 | FHM-05 DRM-06 | [[Former-Holder-Cases]] |
