@@ -501,7 +501,7 @@ class VerifiedRuleTests(TestCase):
         for rule in {"MSG-09", "OPS-09", *approvals.recorded((root / approvals.LOG).read_text())}:
             scope = approvals.research.closure([rule], audit.dependencies)
             covered = {Path(name).stem for name, *_ in audit.inputs(rule) + audit.verified_inputs(rule)} | {Path(approvals.LOG).stem}
-            for reader in {audit.defs[r] for r in scope} | {audit.matrix[r][-1][2:-2] for r in scope if audit.matrix[r][-1] != "-"}:
+            for reader in {audit.defs[r] for r in scope} | {note for r in scope for note in approvals.example_notes(audit.matrix[r][-1])}:
                 for note, sentence in self.instructions(named.sub("", audit.notes[reader])):
                     if note not in covered:
                         with self.subTest(rule=rule, reader=reader, note=note):
