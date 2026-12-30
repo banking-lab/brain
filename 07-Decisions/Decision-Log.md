@@ -5,6 +5,7 @@
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 28 rules for an ordinary euro payment from the hold to its end. The last readings found nothing that must be fixed first. They also found that no word of the message rules, the clearing rules and EXC-01 changed, although a correction of the script moved their revisions. [[Ordinary-Payment-Review]] owns the scope, the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
 
 - Independent review passed SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+- Independent review passed SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
 - Independent review passed MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
 - Independent review passed CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
 - Independent review passed EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
