@@ -425,7 +425,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
 | SYS-01 | [[Bank-Administrators]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Bank-Setup-Cases]] |
 | SYS-02 | [[Bank-Administrators]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-05 CFG-07 | [[Bank-Setup-Cases]] |
-| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 | [[Installation-Cases]] |
+| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 SIT-09 | [[Installation-Cases]] |
 | SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 FLG-03 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Administrators]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Bank-Setup-Cases]] |
 | SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 KEY-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
