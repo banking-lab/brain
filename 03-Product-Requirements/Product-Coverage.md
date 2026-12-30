@@ -58,7 +58,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 | Not decided | Close a bank by plan | Missing | [[Bank-Installation]] names the gap | Question 75 in [[Owner-Choices]] asks whether a bank can leave the lab |
 | Not decided | Leave a payment service while the bank stays | Partly | When a service is switched off for good, CFG-04 in [[Bank-Configuration]] cancels an order that was not sent. For a stop in an emergency PRD-06 in [[Withdrawn-Products]] decides. In [[Clearing-Settlement]] an item that the service has accepted goes on. **Accepting money going back** there covers returns while the link exists | These rules were written for switching off and not for leaving for good. What happens to the position at the service, and to a return once the link itself has ended, has no rule. Question 75 in [[Owner-Choices]] |
 | Not decided | End the account of BE or MA at FR while the bank stays | Partly | MA ends its relationship with a correspondent that cannot comply, in [[Moroccan-Exchange-Controls]] | Nothing says what then happens to open payments, a later return and the balance, or what follows if FR ends the account. Because of that rule at MA the case can arise even if the owner leaves it out of the first version. Question 75 names it, and task `account-at-fr-ends` stays open whatever the answer is |
-| Not decided | A bank stops for good without notice | Partly | FBK-01 to FBK-09 in [[Failed-Banks]] for the other banks and the clearing services | Whether an authority is simulated is question 96. The money of the failed bank at a service and its own customers have no rule. A bank that a service or an authority stops for a time, and that comes back, is task `bank-stopped-for-a-time`. Protected deposits belong to question 2 |
+| Not decided | A bank stops for good without notice | Partly | FBK-01 to FBK-09 in [[Failed-Banks]] for the other banks and the clearing services | Whether an authority is simulated is question 96. The money of the failed bank at a service and its own customers have no rule. A bank that a service or an authority stops for a time, and that comes back, is task `bank-stopped-for-a-time`. Protected deposits are outside the first version |
 
 **Found by the walk from outside.** [[Outside-Events-Walk]] followed what others start or change on 30 December 2026. Evals had not listed these two journeys.
 
@@ -70,7 +70,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 **Excluded in a rule note.** Found by a search for exclusions on 30 December 2026. Other notes may hold more.
 
 - Payment initiation services in [[Payment-Exception-Basics]] and [[Payment-Rules]].
-- Cards in [[Payment-Exception-Basics]] and [[Lost-Logins]], cash in [[Branch-Orders]]. Question 2 in [[Owner-Choices]] asks about both, and about overdrafts, direct debits and the deposit guarantee.
+- Cards in [[Payment-Exception-Basics]] and [[Lost-Logins]], cash in [[Branch-Orders]]. The owner left both out of the first version, and also overdrafts, direct debits and the deposit guarantee, see [[Decision-Log]].
 - Crimes against the bank's own systems in [[Lost-Logins]].
 - Orders by post, telephone, fax or e-mail in [[Branch-Orders]].
 - Advertising, credit and insurance, and the meetings and reports of the complaints unit, in [[Customer-Complaints]].
@@ -85,7 +85,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 
 The walk from outside also met events that are proposed as too remote for this lab: a lawsuit against the bank, the end of the vendor, the theft of all records at the identity provider, the press, a merger of two banks, a change of currency and claims for interest between banks.
 
-Most of these exclusions are choices of a draft. The words of EXC-07 on cards and payment initiation were approved with that rule. The owner has not answered question 2.
+Most of these exclusions are choices of a draft. The words of EXC-07 on cards and payment initiation were approved with that rule. The owner answered question 2 for the first version only.
 
 **Not checked yet.** The same comparison lists seven more journeys that the notes name only in part: staff roles, a customer who cannot use the usual channel or language, migration, screening with a new list, access for an auditor or a planned inspection, a setting for the whole bank, and the loss of a site. It also found no word on viewing an account through another provider. A leak of data has its own task `data-leak`. Nobody has compared these eight with the rule notes since then, so they have no state here. Task `partly-named-journeys`.
 

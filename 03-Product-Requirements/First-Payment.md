@@ -79,6 +79,8 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 ## What is still missing for the first version
 
+[[First-Release]] lists all rules that this version needs and the subjects that have no rule yet.
+
 | Missing | Why it matters | Next step |
 |---|---|---|
 | The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | SCT-03 checks them through that section. The matrix cannot name SUS-04 and SUS-12 there, because both build on SCT-03. Find a way to show them in the report |
