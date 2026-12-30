@@ -62,7 +62,7 @@ The service has settled, but its message to BE is lost. The money of the payee i
 | The message comes before the first question is due | The same balances as in the example. No investigation opens | None |
 | The message comes later, but before B | The same balances. One investigation opened and is closed | None |
 | The message is lost, and the service answers the question of BE before B | The same balances, with a record of the question | None |
-| The message is lost, and the service answers only after B | One overdue case with one alert, and an assessment at B. Whether BE already had to give back €50 is open | G014 |
+| The message is lost, and the service answers only after B | One alert after 24 hours without a result, then at B one overdue case with its own alert and an assessment. Whether BE already had to give back €50 is open | G014 |
 | The service answers before B that it rejected the item | The payer has €200 again. SCT-04 decides | None |
 | Nobody asks before B | The same as the run before the rejection, although an answer was there to be had | G014, without need |
 
