@@ -6,7 +6,7 @@ This note says what a bank does when a customer's login is lost, stolen, known t
 
 **Words.** A *login* is everything that one person uses to reach the bank and to give an order: name, password, code, device, application or fingerprint. Its *owner* is that person, who can be a holder, an agent or a director. The law calls it a payment instrument. A *safe way* to reach the owner is one that the bank already knew before the trouble started and that does not use the login concerned.
 
-**Which rule comes first.** These rules decide about access and about orders that have not been sent. EXC-07 to EXC-11 decide whether a payment was ordered, about its refund and about who bears the loss. **Doubt about who ordered** in [[Stopped-Payments]] decides about one order that looks wrong. ACC-15 to ACC-20 decide if the owner has died or lost control. If a suspicion is about the owner's own conduct, SUS-04 applies, and a login is not blocked in a way that would reveal it.
+**Which rule comes first.** These rules decide about access and about orders that have not been sent. EXC-07 to EXC-11 decide whether a payment was ordered, about its refund and about who bears the loss. **Doubt about who ordered** in [[Stopped-Payments]] decides about one order that looks wrong. ACC-15 to ACC-20 decide if the owner has died or lost control. A report by somebody who cannot deny the order also counts here. For the login and for orders not yet sent, these rules replace point 4 of **Whose order it was**. If a suspicion is about the owner's own conduct, SUS-04 applies, and a login is not blocked in a way that would reveal it.
 
 A login block never blocks the account. Money still arrives, and orders of other people with their own login go on.
 
@@ -41,7 +41,7 @@ A forgotten password that nobody else knows is no such report. The owner only ne
 4. *Another way.* The owner can give orders at a branch with proof of identity. The same limits apply.
 5. *After a restart* the block still holds. If the bank cannot read whether a login is blocked, it accepts no order with it.
 
-After the report the payer bears no loss from the login, except for own fraud. That is the law at BE and FR. At MA it is a local choice.
+After the report the payer bears no loss from the login, except for own fraud. That is the law for consumers at BE and FR. A contract with another customer may say otherwise there, but the lab gives everyone the same protection. At MA it is a local choice.
 
 ## Block by the bank
 
@@ -52,34 +52,37 @@ After the report the payer bears no loss from the login, except for own fraud. T
 
 ## Orders already given
 
-Ask the owner at once about every order that was given with the login since they last had it safely. The *risky time* starts then. If the owner does not know, it starts at the last order that they confirm. Until they have confirmed one, every open order given with the login is in it.
+Ask the owner at once about every order that was given with the login since they last had it safely. The *risky time* starts then. If the owner does not know, it starts right after the last order that they confirm. Until they have confirmed one, every order given with the login in the last 13 months is in it, waiting or sent. The 13 months are a local choice that follows the period for a denial in EXC-07.
+
+Use the first row that fits. Who may deny or accept an order is in **Who can deny** and *Taken back* in [[Payment-Exceptions]].
 
 | Order given with the login | Not sent yet | Already sent |
 |---|---|---|
-| Before the risky time, or confirmed by the owner | Goes on as ordered | Nothing follows from the block |
-| The owner says it is not theirs, or does not recognise it | It is a denial. EXC-09 ends the order and lifts its hold | It is a denial. EXC-09 with EXC-07 or EXC-11 |
-| In the risky time, and the owner knows when it started but has not answered about this order | CFG-06 stops it. It is refused at its time limit if nobody has confirmed it. An instant order is refused at once | These are signs of misuse, so point 1 of **Whose order it was** applies. The owner can still confirm the order |
+| Somebody who can deny it says that it is not theirs, or does not recognise it. This wins over a confirmation by anybody else | It is a denial. Once the person is verified, EXC-09 ends the order and lifts its hold. Until then CFG-06 stops it | It is a denial. EXC-09 with EXC-07 or EXC-11 |
+| Before the risky time, or confirmed by the owner, or accepted by a holder as *Taken back* allows | Goes on as ordered | Nothing follows from the block |
+| In the risky time, and the owner knows when it started but has not answered about this order | CFG-06 stops it. It is refused at its time limit if nobody has confirmed or accepted it and REVIEW has not decided that it stands. An instant order is refused at once | These are signs of misuse, so point 1 of **Whose order it was** applies. The owner can still confirm the order |
 | In the risky time, whose start nobody knows, and no answer yet | The same | The bank suspects misuse. Point 4 of **Whose order it was** applies, with its deadline at the end of the next business day |
 
 - An instant order in the risky time that has no result yet was already sent. Trace it, and never send a second one.
-- If an order needs several signatures and one was given with this login in the risky time, that signature does not count until the owner has confirmed it. The other signatures stay.
+- If an order needs several signatures and one was given with this login in the risky time, that signature does not count until the owner has confirmed it. The other signatures stay, and the order waits as in the third row until its time limit. If the signature is denied, the first row ends the whole order, and a new order needs all signatures.
 - A confirmation comes by a safe way or in person, never through the blocked login. A later order needs a new consent.
+- At MA the law makes an order irrevocable and lets it be opposed only after loss or theft, or if the payee is insolvent. Stopping an order because a login was merely known to somebody else is therefore a local choice there, with a legal risk if the order was real.
 - An order that has been refused does not come back when the login is unblocked.
 
 ## Failed attempts
 
 1. After five wrong attempts in a row the login is blocked for one hour, with a notice to the owner by a safe way. A right login sets the count back to zero. The law at BE and FR allows at most five. The hour is a proposed value.
-2. The notice says that the next five wrong attempts block it until the owner gets a new one. That second block has no end of its own.
+2. The notice says that the next five wrong attempts block it until the owner gets a new one or it is opened again under **A new login**. That second block has no end of its own.
 3. The message on the screen never says which part was wrong.
 4. Wrong attempts alone are no sign that an order was given by somebody else. Orders already given go on.
 
 ## A new login
 
 1. *Who.* Only the owner, after a check of identity that uses no part of the blocked login. That is in person with proof of identity, or remotely with strong authentication by other means that were not affected.
-2. *New, not opened again.* If somebody else may have had or known the login, all its parts are replaced, and the old ones never work again. This also holds if a lost device is found. Only a login that was blocked by mistake or after wrong attempts can be opened again with the same device.
+2. *New, not opened again.* If somebody else may have had or known the login, all its parts are replaced, and the old ones never work again. This also holds if a lost device is found. Only a login that nobody else can have had or known can be opened again with the same device, for example after a wrong alert, after wrong attempts or if a missing device was at home all the time.
 3. *Delivery.* Two parts of a login never go through the same channel. Each has to be activated by the owner before its first use. Until then the bank bears the risk of sending.
 4. *Contact data.* A telephone number, address or device that was changed in the risky time, or less than seven days ago, is not used for the check or for delivery. Seven days is a proposed value.
-5. *When.* As soon as the check has succeeded, and never later because a refund or a complaint is still open.
+5. *When.* The owner can ask for a new login, or for the end of a block, at any hour of any day by at least one way that does not need the login. The law asks for this at BE and FR. Access is given as soon as the check has succeeded, and never later because a refund or a complaint is still open.
 6. *Login of an agent.* If the holder asked for the block, a new login also needs the holder's agreement and a mandate that is still in force. If a joint holder reported the login of the other, the owner alone decides.
 7. *Owner who died or lost control.* No new login. The rules of [[Account-Holder-Events]] decide who gets access.
 8. *Price.* The report, the block and the new login cost nothing in the lab. The law at BE and FR would allow the direct cost of a replacement.
@@ -89,9 +92,9 @@ Ask the owner at once about every order that was given with the login since they
 1. *Strong authentication.* A higher limit, a new device and new contact data need the same strong authentication as an order.
 2. *Limit.* The payer can change the limit at any time before an order. The new one applies at once and in the bank's durable order, see ENT-03 and ENT-05. A lower limit can also be set by telephone or at a branch. The bank does not add a waiting time, because the law on instant payments lets the payer change the limit before each order.
 3. *Notice.* Tell the owner of each such change at once, by a safe way. After a change of a telephone number or address the notice goes to the old one as well.
-4. *After a report.* Every change made with the login in the risky time that the owner does not confirm is undone, in the same step as the block if the start is known. The limit goes back to the last one that the owner had set or confirmed. Payments made meanwhile are not undone by this.
+4. *After a report.* Every change made with the login in the risky time that the owner does not confirm is undone, in the same step as the block if the start is known. If it is not known, they are undone as soon as the owner has answered, and at the latest before a new login works. The limit goes back to the last one that the owner had set or confirmed. Payments made meanwhile are not undone by this.
 5. *Counted amounts.* Whether a payment that the owner did not order still counts against the daily limit follows the counter rules of [[Payment-Rules]]. The owner can set another limit for the rest of the day.
 
 ## Joint accounts and companies
 
-A block of one holder's login leaves the other holder's untouched. An objection to orders of the other holder is no report of a lost login. **Objection** in [[Joint-Account-Events]] covers it. If a company or a holder reports that a director or agent may no longer act, the bank ends that person's access at once. CFG-06 then decides about the orders already given, and not this note.
+A block of one holder's login leaves the other holder's untouched. An objection to orders of the other holder is no report of a lost login. **Objection** in [[Joint-Account-Events]] covers it. If a company or a holder reports that a director or agent may no longer act, the bank ends that person's access at once. CFG-06 then decides about the orders already given, and not this note. If the login itself was misused, this note applies as well.
