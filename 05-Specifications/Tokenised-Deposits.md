@@ -44,7 +44,7 @@ This study treats a unit as the same claim on the same bank as ordinary money. T
 
 1. The bank locks the units and retires them once under DEP-05. The ground is recorded, for example the end of the account or a decision to pay a creditor.
 2. Only then does the rule for that event pay this part, from ordinary money. As a local choice ordinary money that is free is paid on its own day and does not wait for the units. Units that are not retired are not free. Each part is paid once. Nobody receives units from an estate, an attachment or a closing.
-3. An account closes only when it has no units, no staged issue and no open request. If the account must end earlier, for example at the end of a notice, all units are locked and the bank owes the whole amount under ACC-11. Ordinary money moves to that obligation at once, and each unit only when it is retired, so the total never changes. The retirement then goes on.
+3. An account closes only when it has no units, no staged issue and no open request. If the account must end earlier, for example at the end of a notice, all units are locked and the bank owes the whole amount under ACC-26. Ordinary money moves to that obligation at once, and each unit only when it is retired, so the total never changes. The retirement then goes on.
 4. If the network stands still, the case gets an owner and is reviewed on every business day. The last day of another rule does not move, and a payout after it is recorded as late. *Compensation* in [[Customer-Information]] decides about harm to the customer.
 5. A freeze or another restriction comes first, as DEP-10 says.
 
