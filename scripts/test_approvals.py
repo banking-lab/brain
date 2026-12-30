@@ -395,6 +395,23 @@ class ApprovalTests(TestCase):
                 (found,) = approvals.outside(self.root, "main", "HEAD", self.audit(), ["ZZ-01", "ZZ-02"], ("", ""))
                 self.assertTrue(found.startswith(start), found)
 
+    def test_a_listed_passage_counts_only_for_its_reader(self):
+        """A note that only mentions the text must not borrow the entry of another note, and each reason keeps its own rules."""
+        other = "05-Specifications/Plain.md"
+        self.prepare("See [[Plain]] and S777.", (other, "# Plain\n\nFive days.\n\nNothing else.\n"),
+                     ("05-Specifications/Other.md", "| ZZ-03 | In | Out |\n\nApply [[Plain]].\n"), ("05-Specifications/Early-Cases.md", "See [[Plain]].\n"),
+                     ("05-Specifications/Zero-Cases.md", "See [[Plain]].\n"),
+                     (MATRIX, self.matrix + "\n| ZZ-03 | [[Other]] | policy | - | - | [[Early-Cases]] [[Zero-Cases]] |\n"))
+        with patch.dict(approvals.READS, {"Other": {"Plain": ("# ",)}}):
+            for new, expected in (("else", "Lower priority: this change edits notes that the notes of ZZ-02 link"), ("for S777", "The notes of ZZ-02 send")):
+                with self.subTest(new=new):
+                    self.git("checkout", "-qB", "task", "main")
+                    self.edit(other, "Nothing else", "Something " + new)
+                    found = list(approvals.outside(self.root, "main", "HEAD", self.audit(), ["ZZ-02", "ZZ-03"], ("", "")))
+                    self.assertEqual(len(found), 2)
+                    for start in (expected, "The notes of ZZ-03 send"):
+                        self.assertEqual(sum(text.startswith(start) for text in found), 1, found)
+
     def test_notes_of_the_rules_that_it_builds_on_count(self):
         """ZZ-02 depends on ZZ-01, so a note that only ZZ-01 sends readers to matters as well."""
         base, plain = "05-Specifications/Base.md", "05-Specifications/Plain.md"
@@ -481,8 +498,8 @@ class VerifiedRuleTests(TestCase):
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
                 *((r, "Business-Specifications", common) for r in ("Bank-Configuration", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases", "Payment-Exception-Basics")),
-                *((r, "Ordinary-Transfers", ("B is the first instant",)) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
-                ("Bank-Configuration", "Ordinary-Transfers", ("calendar excluding",)), ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
+                *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
+                ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
                 ("Corridor-Cases", "Correspondent-Operations", ("| BE → MA |",)), ("Corridor-Cases", "Foreign-Exchange", ("| Into MA |",)),
                 ("Corridor-Cases", "Moroccan-Exchange-Controls", ("MAD-07", "Independent checks", "restricted EUR suspense")),
                 ("Delayed-Confirmation", "Instant-Transfers", ("seven seconds",)), ("Delayed-Confirmation", "Payment-Recovery", ("Reconciliation",)),
@@ -509,7 +526,7 @@ class VerifiedRuleTests(TestCase):
         line = "- Owner approved PR 65 at 558e477 for yy-01."
         self.assertEqual([list(approvals.unclear(prose + line)) for prose in ("", "YY-01 is approved as well.\n")], [[], [line]])
         # Other wording, such as "as in [[Other]]", needs a reader.
-        for text in ("Follow [[Other]].", "This follows [[Other]].", "Using [[Other]], count days.", "The clock in [[Other]] applies.",
+        for text in ("Follow [[Other]].", "This follows [[Other]].", "Using [[Other]], count days.", "Applying [[Other]], count days.", "The clock in [[Other]] applies.",
                      "Apply ZZ-01 and the clock in [[Other]].", "Fixtures under [[Other]]."):
             self.assertEqual([n for n, _ in self.instructions(named.sub("", text))], ["Other"], text)
         for text in ("See [[Other]].", "Use ZZ-01 in [[Other]]."):
@@ -519,7 +536,7 @@ class VerifiedRuleTests(TestCase):
     def instructions(text):
         """Yield each note that a sentence tells readers to use, with the sentence."""
         for sentence in re.split(r"(?<=[.!?])\s+|\n|\|", text):
-            if re.search(r"\b(?:appl(?:y|ies|ied)|follows?|(?:re-?)?us(?:e|es|ing)|comply|observe|governs?)\b|\b(?:under|per) \[\[", sentence, re.I):
+            if re.search(r"\b(?:appl(?:y|ies|ied|ying)|follows?|(?:re-?)?us(?:e|es|ing)|comply|observe|governs?)\b|\b(?:under|per) \[\[", sentence, re.I):
                 yield from ((note, sentence) for note in sorted(approvals.linked(sentence)))
 
     def test_state_of_other_checks_is_called_unrelated(self):
