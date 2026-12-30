@@ -431,7 +431,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | AUQ-08 | [[Authority-Questions]] | policy | S277 S643 S644 | AUQ-03 AUQ-05 OPS-04 DLK-05 DLK-06 DLK-07 | [[Authority-Question-Cases]] |
 | KEY-01 | [[Signing-Keys]] | policy | S614 S632 | SYS-01 SYS-02 OPS-01 OPS-05 | [[Bank-Setup-Cases]] |
 | KEY-02 | [[Signing-Keys]] | policy | S631 | KEY-01 SYS-05 OPS-03 | [[Bank-Setup-Cases]] |
-| KEY-03 | [[Signing-Keys]] | policy | S632 | KEY-01 KEY-02 MSG-01 MSG-04 MSG-09 OPS-06 SCT-21 | [[Bank-Setup-Cases]] |
+| KEY-03 | [[Signing-Keys]] | policy | S632 | KEY-01 KEY-02 MSG-01 MSG-04 MSG-09 OPS-06 SCT-03 SCT-21 CFG-02 CLR-05 | [[Bank-Setup-Cases]] |
 | KEY-04 | [[Bank-Keys]] | policy | S614 S631 S632 | KEY-01 KEY-02 KEY-03 CFG-02 CFG-04 OPS-05 SCT-21 UNF-02 UNF-03 INS-01 | [[Bank-Keys-Cases]] |
 | KEY-05 | [[Bank-Keys]] | policy | S614 S631 S632 | KEY-02 KEY-03 KEY-04 SYS-02 CLR-07 OPS-03 | [[Bank-Keys-Cases]] |
 | KEY-06 | [[Bank-Keys]] | policy | S632 | KEY-02 KEY-05 CLR-02 CLR-04 CLR-05 CLR-08 MSG-09 REC-07 SCT-04 SCT-05 SCT-06 SCT-18 SCT-19 SCT-21 UNF-01 UNF-03 UNF-06 EXC-07 EXC-11 EXC-13 | [[Bank-Keys-Cases]] |

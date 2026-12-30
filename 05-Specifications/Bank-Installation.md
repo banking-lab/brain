@@ -8,7 +8,7 @@ These rules follow one bank from an empty copy of the vendor software to its fir
 
 **Words used here.**
 
-- *Installation*, *generation*, *administrator*, *reserve approver*, *two people* and *outside record* mean what [[Bank-Administrators]] says.
+- *Installation*, *generation*, *administrator*, *reserve approver*, *last decision maker*, *auditor*, *two people* and *outside record* mean what [[Bank-Administrators]] says.
 - A *closed* bank accepts no new order, sends no order and allows no change by a person, apart from the steps that this note names. **While a bank is closed** says what goes on.
 
 SYS-01, SYS-02 and SYS-05 stand in [[Bank-Administrators]], with the parts **First administrators**, **Changes by administrators** and **Missing administrators**.
@@ -45,7 +45,7 @@ A product that another bank or a service cannot confirm yet stays off. It does n
 
 A closed bank still owes what other rules demand. These steps go on, and all of them reach the outside record:
 
-- the steps on signing keys in [[Bank-Keys]]: creating one, making it known, pausing it, ending a pause and the link check. None of them moves money
+- the steps on signing keys in [[Signing-Keys]] and [[Bank-Keys]]: creating one, making it known, pausing it, ending a pause and the link check. None of them moves money
 - receiving messages, orders to withdraw, reports, denials and complaints, by another route if the software cannot take them
 - blocks, freezes and suspensions, at once
 - refunds, restorations, hold releases, notices and answers to other banks on the day that their rule names. After a restore the limits in **Restored copy** apply
@@ -110,7 +110,7 @@ The approved answers in [[Clearing-Settlement]] cover one item at a time. A bank
 ## Joining the other banks
 
 - A bank becomes reachable for a product at a time that both banks and the service have confirmed. An entry in the bank's own list does not make another bank reachable.
-- Each side confirms the address and the signing key of the other through a second path. [[Bank-Keys]] says who creates a key, how it changes, what follows a theft and what shows that a new link works. No product starts before that.
+- Each side confirms the address and the signing key of the other through a second path. [[Signing-Keys]] says who creates a key and makes it known, and [[Bank-Keys]] how it changes, what follows a theft and what shows that a new link works. No product starts before that.
 - For an account at FR both sides confirm owner, account, currency, opening balance and time. If one fact differs, no payment uses the account.
 
 ### First money

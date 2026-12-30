@@ -12,19 +12,24 @@ A *durable medium* is a form that the customer can keep and open again unchanged
 
 ## What the contract says
 
-1. The bank, its address, how to reach it, its supervisor, and the public register with the bank's number there.
+1. The bank, its address, how to reach it, its supervisor, and the public register with the bank's number there. At BE also its company number.
 2. Which services the account has, and which details an order needs. For a transfer the account number decides where the money goes.
 3. How the customer agrees to an order, and until when it can be withdrawn.
 4. When an order counts as received, the daily cut-off and the maximum time of each service. For an international payment the time is an agreed one, because the EU maximum does not apply.
-5. Every charge, and the rate or the way in which the rate is set.
+5. Every charge, and the rate or the way in which the rate is set. If it was agreed, that a changed rate applies at once.
 6. Spending limits, and how to change them.
 7. How to keep the login safe, how to report its loss, how the bank warns about a fraud, and when the bank may block the login.
-8. By when a payment that is wrong or was not ordered must be reported, and who bears which loss.
-9. Which information comes when, in which form and language, and to which address. What equipment and software the customer needs, and the right to get the contract terms at any time.
-10. How long the contract runs, how it is changed and ended, which law applies, and where a complaint can go.
+8. By when a payment that is wrong or was not ordered must be reported, who bears which loss, and what the bank answers for, also if a payment is late, wrong or not carried out.
+9. Which information comes when and how often, in which form and language, and to which address. What equipment and software the customer needs, and the right to get the contract terms at any time.
+10. How long the contract runs, how it is changed and ended, and whether silence counts as consent to a change. Which law applies, which court decides if that was agreed, and where a complaint can go. At BE also the address of the complaints body and how to reach the Economic Inspection.
 
-The law also lists rights for cards with two brands and refunds of direct debits. The lab has neither.
+The customer gets the contract in good time before agreeing to it. The law also lists rights for cards with two brands and refunds of direct debits. The lab has neither.
 
 ## Law and choice
 
-At BE and FR the law asks for this information (S077 Articles 52 and 53, S371 VII.23 and S335). A customer who is no consumer may agree to less there. The lab gives every customer the same, as a local choice. At MA the law asks for a written agreement and a copy for the customer, and a model of the central bank names its least content (S442). The items that the model does not name are a local choice there.
+At BE and FR the law asks for this information (S077 Articles 51 to 53, S371 VII.21 to VII.23, S335 L312-1-1 and L314-12). It is free (S077 Article 40, S371 VII.7, S335 L314-7).
+
+- *FR.* A ministerial order of 29 July 2009 sets the content of the contract of a deposit account. Its present text could not be read. According to a study of that year it also asks for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account. The list here is therefore not proven complete for FR, and a real bank must compare it with the order. No French article that was read says that a customer can ask for the contract at any time. That rests on the directive.
+- *No consumer.* The law lets such a customer agree to less at BE and for most of this at FR. At FR a person who acts professionally must still get a written contract whose content an order sets (S335 L312-1-6). The lab gives every customer the same list, as a local choice.
+- *MA.* The law asks for a written agreement and a copy for the customer (S442). A model of the central bank names clauses that this list does not hold, for example on personal data, joint accounts, seizures and tax. The items that the model does not name, and a free copy at any time later, are local choices.
+- *Spending limits.* The law asks whether limits can be agreed. How to change them is an addition of this lab.

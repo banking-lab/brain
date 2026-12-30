@@ -4,7 +4,7 @@ Research draft · 2026-12-30. This note follows one ordinary payment from start 
 
 ## The example
 
-A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in the draft [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in the draft [[First-Logins]].
+A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in the drafts [[Bank-Administrators]] and [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in the draft [[First-Logins]].
 
 ## Step by step
 
