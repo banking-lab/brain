@@ -61,7 +61,7 @@ If the change takes a product away or lowers a limit of the bank, [[Withdrawn-Pr
 | Amount | Amount and currency. Charges, also when they are zero |
 | Conversion between EUR and MAD | Both amounts, the rate and the time at which the quote ends, under FX-01. The rate comes from MA in both directions |
 | Time | Same bank: at once. Ordinary: when the order counts as received and the last day on which the payee's bank gets the money. Instant: ten seconds after receipt for the result. International: the day on which the agreed time in UNF-01 ends, and that crediting the payee can take longer |
-| Withdrawal | Until when the order can still be withdrawn. For an ordinary order after the cut-off or on a closed day the law does not settle this, see SCT-22 in [[Ordinary-Transfers]]. The display then says until when the payer can ask for it, which is the moment at which the order counts as received, and that the bank sends nothing until it has decided on a request that came before |
+| Withdrawal | Until when the order can still be withdrawn. For an ordinary order after the cut-off or on a closed day the law does not settle this, see SCT-22 in [[Transfer-Recovery]]. The display then says until when the payer can ask for it, which is the moment at which the order counts as received, and that the bank sends nothing until it has decided on a request that came before |
 
 MSG-02 asks for a quote on every international order. If a bank at BE or FR sends euros to MA, it shows the quote that MA gave, says that MA converts the euros and adds no rate of its own. Without a valid quote there is no order. The payer is told that MA credits the payee only when its own checks allow it, so the amount in dirhams is what MA owes at that rate and no promise of a day.
 
