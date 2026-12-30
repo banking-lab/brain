@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says what a bank does with a payment when a name could be on a freeze list, when it suspects crime money, or when it fears that the payer is being deceived. Sources and limits are in [[Stopped-Payment-Evidence]]. Public cases are in [[Stopped-Payment-Cases]]. The lab uses invented names and lists. It screens nobody and sends no report.
 
-**Which rule comes first.** A confirmed freeze, an attachment and a closed account follow [[Account-Lifecycle]]. A dead holder or one who lost control follows [[Account-Holder-Events]]. Missing sender or payee data follow MAD-06 and MAD-14. Money that matches no payment follows EXC-01 to EXC-03. A payment that the payer denies follows EXC-07 to EXC-12. If one of these rules also stops the payment, it stays stopped until every ground has ended.
+**Which rule comes first.** A confirmed freeze, an attachment and a closed account follow [[Account-Lifecycle]]. SUS-11 alone decides whether a freeze rests on a wrong match. Its finding ends the freeze, although **Proof of an ending** and **How the fallback ends** there ask for an act of the authority. A dead holder or one who lost control follows [[Account-Holder-Events]]. Missing sender or payee data follow MAD-06 and MAD-14. Money that matches no payment follows EXC-01 to EXC-03. A payment that the payer denies follows EXC-07 to EXC-12. If one of these rules also stops the payment, it stays stopped until every ground has ended.
 
 **Name the ground.** An unusual payment is only an alert. It starts a check and is no ground by itself. The check ends as cleared or with one of these grounds, recorded with its time and author.
 
@@ -33,6 +33,7 @@ Each ground stops a payment or money separately. When one ends, the stop stays u
 | SUS-08 | The bank refuses an order, or has reported or may report a suspicion | At BE and FR it gives notice of a refusal at the earliest opportunity and within the execution time, with the reason and the way to correct a mistake if possible, unless other law forbids it. It never tells the customer or others outside the exceptions in the law what the law of its country keeps secret. The table **What stays secret** names it. |
 | SUS-09 | SUS-08 or the table **What stays secret** keeps the true reason back | Follow **What people are told**. |
 | SUS-10 | The unit opposes a payment, or a stop under this note has lasted to its next review | Follow **How a stop ends**. |
+| SUS-11 | A freeze has been recorded, and somebody says or the bank sees that the holder is not the person on the list | Follow **A freeze on the wrong person**. The money stays frozen until that part ends the freeze. |
 
 **How a stop is recorded.** A stop under SUS-02, SUS-05 or SUS-10 is the kind “Bank's own debit block” in ACC-08 with its legal ground, limited to the orders or the amount that this note names. ACC-02 therefore leaves the amount out of the money available for new orders. A new order that needs it is refused under ACC-03 with the text in **What people are told**. No new hold is made for it. It is not an attachment or a freeze, and nobody but the customer gains a claim to the money.
 
@@ -118,7 +119,7 @@ The strictest rule of the three countries applies at every bank as a local choic
 - *Other bank.* Use a permitted reason that is true and reveals nothing. If there is none, the assigned operator settles the wording with the other bank over the agreed channel.
 - *Staff and records.* Only the people who decide see the ground, the report and the opposition. Support staff, operating agents, public traces and ordinary logs show only that the order waits, was sent or was refused, and a case number that explains nothing. OPS-01 to OPS-09 apply to the restricted record.
 
-A freeze has its own notice rules in [[Account-Lifecycle]]. The bank charges nothing for a refusal under this note.
+A freeze has its own notice rules in **Timing** in [[Account-Lifecycle]] and in **A freeze on the wrong person** below. The bank charges nothing for a refusal under this note.
 
 ## How a stop ends
 
@@ -138,6 +139,49 @@ Count working days of the country of the unit. The day after the event that star
 6. *Whole account.* A stop of the whole account needs an opposition that names the account, an open alert under SUS-02 or a restriction under ACC-08. A bank that wants to end the relation follows ACC-19.
 
 A late execution after an opposition can raise a question of liability. At FR the bank is freed from it for an opposed payment (S335, L561-24). At BE Article 57 in S498 protects a report made in good faith and does not mention a late execution. Escalate a claim at BE and MA.
+
+## A freeze on the wrong person
+
+A name can match an entry on a list and still belong to somebody else. This part starts when the bank has already recorded a freeze under ACC-08. Before that SUS-02 applies.
+
+**What a frozen holder is told.** Never before the freeze is in force. On the same day, once it is, the bank writes to the holder by letter and in the usual channel. The text says that
+
+- the money and the account cannot be used because of a freeze decision, and which list or authority it comes from,
+- the bank cannot change the list, and where the holder can contest the decision,
+- the bank checks whether the holder is the person meant if the holder says that they are not, and which documents help,
+- the holder can ask the authority for permission to pay living costs, and the bank helps with the request.
+
+The text says nothing about a report or a suspicion. If the authority or the law forbids the notice, the bank follows that and records it. The authority sends its own notice to the person on the list. In France the authorities invite the banks to tell their customers what blocks the money. The rest of this text, and all of it at BE and MA, is a local choice. At MA this notice to the holder comes before the general secrecy in [[Moroccan-Exchange-Controls]]. Other banks still learn no reason.
+
+**One holder of a joint account.** The freeze covers the whole account, as during the check. The full text goes only to the holder who was matched, or to a representative. Every other holder learns that a freeze decision blocks the account, and that they can start the check and ask for permission too, but not whose name was matched. This is a local choice.
+
+**Check again.**
+
+1. *Start.* A claim can come from the holder, a representative or an heir, in any form. The bank confirms it at once and gives it an owner. The bank starts by itself if it sees a sign of a mistake. Nothing is unfrozen because a claim was made. A claim is also a complaint under CPL-01. Its period runs separately, and the answer to it does not end the check.
+2. *Compare.* By the end of the next business day two people from compliance who did not confirm the match compare every known feature with the entry. These are all names, the date and place of birth, the nationality, the documents and, for a company, its number, seat, directors and owners. They check whether each document is genuine. They ask the holder the same day for what is missing. When it arrives they decide by the end of the next business day. If it has not arrived by the end of the fifth business day after the question, they decide that day with what they have, and normally the last row then applies. These periods are proposed values.
+3. *Decide.* The first row that fits decides.
+
+| What the comparison and the record show | BE and FR | MA |
+|---|---|---|
+| The authority itself has confirmed that this holder is meant, or a listing names this holder although the holder says that it is wrong | The freeze stays. Only the authority that decided it, or a court, can end it. The bank says so on the same day and says where to turn. It sends the authority every new fact on the day on which it gets it | The same |
+| Features from a document that the bank has checked exclude every alternative that the entry gives, and only the bank had matched the two. A different nationality, address or spelling alone proves nothing. If a strong feature such as a document number is the same, the last row applies | The bank ends the freeze in one recorded step and tells the authority on the same day why | The bank asks the national commission on the same day. Only its decision ends the freeze |
+| Anything else | The bank sends the authority the comparison and the documents on the same day and asks whether this holder is meant. The freeze stays | The same, to the national commission |
+
+   At BE and FR the second row is a reading of the lab. No text read says that a bank may end a freeze alone once it is recorded. If the finding is wrong, the bank pays a person on the list. The owner can choose to ask the authority in every case, as at MA. The person then waits longer.
+
+4. *The answer.* If the authority says that this holder is not meant, the freeze ends on the day of the answer. If it says that the holder is meant, the first row applies. If it cannot tell, the freeze stays as a cautious local choice, although the French authorities leave that decision to the bank. The last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]] then looks at the case at once and every ten business days, asks the authority again with any new fact and tells the holder each time. A new fact after any answer starts the comparison again. The finding of a court counts like the answer of the authority.
+5. *No answer.* The bank asks again every fifth business day and tells the holder. Time alone never ends a freeze.
+
+**While it lasts.** The freeze has its full effect. The holder can ask the authority for permission to pay for food, rent, medicine, taxes and similar needs, even while the holder says that they are not the person meant. The bank passes on the request on the day on which it gets it and pays only what the permission names. If a person whose match is still open asks for a new account, [[Account-Opening]] refuses unless another body has named the bank. European guidance recommends to open one for a natural person and to treat its money as frozen. That is open for the owner.
+
+**When it ends as a mistake.**
+
+- The recorded finding or the authority's answer is the proof that **Proof of an ending** in [[Account-Lifecycle]] asks for. It has the effect of a notice that was false from the start, for the entry that it names and no other. The mistaken freeze therefore restarts no period in [[Dormant-Accounts]] and only delays its steps, as a stop does. A report to the authority that this holder's freeze was breached is corrected.
+- The money is usable at once, in the same step, unless another restriction, stop or holder event holds it.
+- A payment that was sent and contested because of the freeze is decided under **When a restriction ends or narrows** there. An order that was refused or ended does not come back. The holder can give a new one.
+- MA credits money that waited in restricted suspense once MAD-06 allows it.
+- The bank records which features showed the mistake, so that the same entry does not stop this holder again. The holder is still compared when the entry, the list or the holder's data change.
+- The holder gets a letter that says that the freeze has ended and from which day, and that a mistake in the match was the reason. It does not promise that all the money can be used. If another stop still holds a part, the letter says of that part only what SUS-09 allows. If the holder asks for damages, REVIEW decides under *Compensation* in [[Customer-Information]]. European law frees a bank that froze in good faith and without negligence. In France the state answers for damage from a national freeze that a bank carried out in good faith. Whether the comparison was careful is therefore the question.
 
 ## Postings
 
