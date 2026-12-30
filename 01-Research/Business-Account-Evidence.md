@@ -63,4 +63,4 @@ The public pages of Belfius, BNP Paribas Fortis, KBC Brussels and Bank of Africa
 
 ## Not checked
 
-Sole traders, associations, foundations, trusts, listed companies, mergers, moves of a seat, trades that are themselves covered by the law on money laundering, Moroccan offshore zones and the insolvency of a company. Case law was searched only through the general web. No live register was contacted. Regulation (EU) 2024/1624 (S523) applies from 10 July 2027 and was not applied.
+Associations, foundations, trusts, listed companies, mergers, moves of a seat, trades that are themselves covered by the law on money laundering, Moroccan offshore zones and the insolvency of a company. Case law was searched only through the general web. No live register was contacted. Regulation (EU) 2024/1624 (S523) applies from 10 July 2027 and was not applied.
