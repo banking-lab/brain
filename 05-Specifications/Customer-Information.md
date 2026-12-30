@@ -8,7 +8,7 @@ This note says what a bank tells its customer about a payment and an account: in
 
 **Provided and made available.** The bank *provides* information if it sends it or actively says where it is. It only *makes it available* if the customer has to look for it.
 
-At BE and FR the law lets a customer who is no consumer agree to less. The lab gives every customer the same information, as a local choice. For MA each point without a Moroccan source in the evidence note is a local choice too.
+At BE and FR the law lets a customer who is no consumer agree to less for most of this information, but not for the notice of a refusal. The lab gives every customer the same information, as a local choice. For MA each point without a Moroccan source in the evidence note is a local choice too.
 
 ## Rules
 
@@ -17,8 +17,8 @@ At BE and FR the law lets a customer who is no consumer agree to less. The lab g
 | INF-01 | An account can make or receive payments | The contract names every item of **What the contract says**. The customer can ask for it at any time and gets it free of charge on a durable medium. |
 | INF-02 | The bank wants to change the contract, a price or anything in **What the contract says** | Provide the change at least two months before it applies. Follow **Changes**. |
 | INF-03 | A payer fills in an order and has not yet authorised it | Show every item of **Before an order** without being asked. The law at BE and FR asks for the time and the charges only if the payer wants them. |
-| INF-04 | An order is received, or a payment of the customer is debited, changes its state or comes back | Tell the payer at each step of **After an order**. |
-| INF-05 | Money is credited to a customer | Tell the payee without undue delay what **To the payee** lists. |
+| INF-04 | An order is received or ends, or a payment of the customer is debited, changes its state, comes back or is refunded | Tell the payer at each step of **After an order**. |
+| INF-05 | A payment from somebody else is credited to a customer | Tell the payee without undue delay what **To the payee** lists. |
 | INF-06 | The bank refuses an order | Follow **Refusal**. |
 | INF-07 | A calendar month ends | Provide a statement under **Statement**. |
 | INF-08 | A calendar year ends | Provide the overview under **Yearly charges**. |
@@ -27,7 +27,7 @@ At BE and FR the law lets a customer who is no consumer agree to less. The lab g
 
 ## What the contract says
 
-1. The bank, its address, its supervisor and how to reach it.
+1. The bank, its address, how to reach it, its supervisor, and the public register with the bank's number there.
 2. Which services the account has, and which details an order needs. For a transfer the account number decides where the money goes.
 3. How the customer agrees to an order, and until when it can be withdrawn.
 4. When an order counts as received, the daily cut-off and the maximum time of each service. For an international payment the time is an agreed one, because the EU maximum does not apply.
@@ -35,16 +35,19 @@ At BE and FR the law lets a customer who is no consumer agree to less. The lab g
 6. Spending limits, and how to change them.
 7. How to keep the login safe, how to report its loss, how the bank warns about a fraud, and when the bank may block the login.
 8. By when a payment that is wrong or was not ordered must be reported, and who bears which loss.
-9. Which information comes when, in which form and language, and to which address.
-10. How the contract is changed and ended, which law applies, and where a complaint can go.
+9. Which information comes when, in which form and language, and to which address. What equipment and software the customer needs, and the right to get the contract terms at any time.
+10. How long the contract runs, how it is changed and ended, which law applies, and where a complaint can go.
+
+The law also lists rights for cards with two brands and refunds of direct debits. The lab has neither.
 
 ## Changes
 
 - The notice names the old and the new text, the day it starts, and the right to reject it. A customer who rejects it may end the contract free of charge until that day.
 - Silence counts as consent only if the contract says so and the notice repeats it. For a consumer REVIEW first checks whether using silence for this change is fair.
-- A better interest or exchange rate can apply at once. So can a change that only follows an agreed reference rate. The customer is told of a new interest rate as soon as possible.
+- A better interest or exchange rate can apply at once. So can a change that only follows an agreed reference rate, if the contract allows this. The customer is told of a new interest rate as soon as possible.
 - An order keeps the terms under which the payer authorised it.
-- Without a valid notice the old terms go on. A day that is too early does not move by itself. The bank sends a new notice.
+- A change that the customer rejected does not apply to this customer, and neither does one that met silence without such a clause. The old terms go on until the contract ends. If the bank wants to end it for that reason, ACC-19 applies.
+- Without a valid notice the old terms go on too. A day that is too early does not move by itself. The bank sends a new notice.
 
 At MA the law asks for the notice before the change applies. The two months are a local choice there.
 
@@ -69,12 +72,18 @@ A changed item starts a new display and needs a new consent. The record keeps wh
 | Received | Reference, payee as entered, account number, amount, charges, time of receipt. If the order waits, from when it counts as received | At once. A local choice for an account with a contract, because the law asks for it only for a single payment without one |
 | Debited | The same reference and payee, the amount in the currency of the account, charges, rate and amount after conversion, value date | Without undue delay. The lab shows it in the same step as the booking and sends the notice at once |
 | Result of an instant payment | Success, refusal or not yet confirmed, under INS-06, INS-07 and INS-11 | At once, free of charge |
-| Refused by another bank or by the service after sending | That the payment did not arrive, the reason that was received, and that the hold ended or the money is back | On the same business day as the bank learns it |
-| Money comes back | Reference of the original, amount, value date and the reason that was received. If it is less than the payment, how much is missing | On the same business day as the credit |
-| Held longer than announced | That the order is still open, and what the rule for that case allows the bank to say | On the business day on which the announced time ends |
+| Order ends before sending without a refusal, for example because it was withdrawn or denied | That it will not be sent, and what happened to the hold | At once |
+| Refused by another bank or by the service after sending, not instant | That the payment did not arrive, the reason under **Reasons from another bank**, and what happened to the hold or the debit | On the same business day as the bank learns it |
+| Money comes back and is credited to the payer | Reference of the original, amount, value date and the reason. If it is less than the payment, how much is missing | On the same business day as the credit |
+| Money comes back and is not credited | Reference of the original, that it came back, and that it settles an earlier refund or is still being checked | On the business day on which the bank learns it |
+| Refund or correction by the bank | Reference of the original, amount, value date and why | On the same business day as the credit |
+| Held, or without a result, longer than announced | Whether the order was sent, that its result is still open, and what the rule for that case allows the bank to say | On the business day on which the announced time ends |
 
-- **Who was paid.** The reference alone is not enough. The notice names the payee in a way that the payer recognises. It shows the name that the payer entered and the account number. A name that the name check returned is shown as VOP-01 to VOP-04 allow, never more than that.
+If the money is credited to a restricted account and cannot be used, the notice says so in the way that **To the payee** describes.
+
+- **Who was paid.** The reference alone is not enough. The notice names the payee in a way that the payer recognises. It shows the name that the payer entered and the account number, and says if the name check found a difference. That this is enough to identify the payee of a transfer is a reading of the lab. A name that the name check returned is shown as VOP-01 to VOP-04 allow, never more than that.
 - **Honest words.** A notice says what the record proves. “Sent” does not mean “arrived”. “Arrived at the payee's bank” needs the settlement or the confirmation that the rule of the service requires. Without a result the notice says that it is not yet known.
+- **Reasons from another bank.** Give the reason in plain words if it concerns the order, or an account number that is wrong or closed. If it would reveal a death, a loss of control, a restriction or a suspicion, say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment.
 - **One event, one notice.** The step that decides the event also records the duty to send the notice. After a crash the bank sends the missing one. If it may have been sent already, it is sent again with the same number, marked as a repeat.
 
 ## To the payee
@@ -87,7 +96,7 @@ If the money is credited but cannot be used, the notice says so and gives the re
 
 This part covers a refusal by the payer's own bank, before it sends the order.
 
-1. *Content.* The order, that it was refused, the reason in plain words and, if a mistake caused it, how to correct it. The notice says that no money left the account and that a hold, if there was one, has ended.
+1. *Content.* The order, that it was refused, the reason in plain words and, if a mistake caused it, how to correct it. The notice says that no money left the account and that a hold, if there was one, has ended. If SUS-09 gives the text, only that text is used.
 2. *Reason.* It is true and specific, for example that the available money is not enough, that the account number is not valid or that the daily limit is reached. A code alone is not enough. If the reason must stay secret, SUS-09 gives the text.
 3. *Time.* At once after the decision. The latest moment is the end of the execution time: the time of the result for an instant order, the end of D+1 for an ordinary one, the end of the business day of receipt for a payment inside one bank, and the agreed time for an international one.
 4. *Effect.* A refused order counts as never received, so no execution time runs for it. A corrected order is a new order with a new consent.
@@ -102,6 +111,7 @@ This part covers a refusal by the payer's own bank, before it sends the order.
 - *Beside the balance.* Money that is held, contested or restricted at the end is listed separately, with its amount and the reason that may be told. It changes neither an entry nor the booked balance.
 - *Corrections.* An entry on a statement is never changed or removed. A correction is a new entry that names the old one.
 - *Checking.* The statement asks the customer to check it and to report an error at once. At BE and FR it names the 13 months after the debit as the latest time for a payment that was not ordered or went wrong. At MA it names the period of the contract. The model contract has at most 30 days after receipt. A later report is still taken in and decided under EXC-11.
+- *At MA also.* The address of the head office, the bank identity details of the account, and for each entry the name from the central bank's list of common operations. The law also asks for the rate, amount and method of interest and commissions. The lab has none.
 - *Paper.* A customer who asks gets one copy on paper each month, free of charge. The law requires this at FR. It is a local choice at BE and MA.
 - *End.* An account that closes gets a last statement up to the closing day, before the customer loses the login.
 
@@ -109,7 +119,7 @@ This part covers a refusal by the payer's own bank, before it sends the order.
 
 | Bank | Who gets it | By when | Content |
 |---|---|---|---|
-| BE | Consumers | The last day of February | Title “relevé de frais” with the common symbol and the standard names of services. For each service the unit price, how often it was used and the total. Interest rates and totals. Total of all charges |
+| BE | Consumers | The last day of February | Title “relevé de frais” with the common symbol, the standard names of services and the link to the official website that compares charges. For each service the unit price, how often it was used and the total. Interest rates and totals. Total of all charges. Free on paper if the consumer asks |
 | FR | Natural persons and associations | 31 January | For each kind of service the number and the subtotal. Total of all charges and interest on a debit balance |
 | MA | Every customer | Two months after the end of the period | Six groups: account and subscriptions, means of payment, credit, securities, savings and investments, incidents. For each the number and the total |
 
@@ -118,8 +128,8 @@ The lab charges nothing, so every amount is zero. It still provides the overview
 ## How it reaches the customer
 
 1. *Durable medium.* The customer can keep the text and reproduce it unchanged. The bank cannot alter it afterwards. A mailbox in online banking meets this if it stays open to the customer for an adequate time. Five years is a proposed value. If the login ends earlier, the bank first offers a copy.
-2. *Active notice.* If the text lies in the mailbox, the bank also sends an e-mail or a letter to the address that the contract names and that the customer uses with others too. It says that something new is there and shows no account data. A message in the mailbox itself is no such notice. The notice is always sent for a change under INF-02, a statement, the yearly overview, a refusal and a return. A customer can choose to be told of a debit or a credit only by the statement.
-3. *Who.* Every current holder of a joint account. An agent or director sees what the mandate covers. After a loss of authority CFG-06 decides, and after a death, a loss of control or a closure the rules of [[Account-Holder-Events]] and [[Joint-Account-Events]]. Nobody else gets anything. A person who only paid or received money learns nothing about the account of the other.
+2. *Active notice.* If the text lies in the mailbox, the bank also sends an e-mail or a letter to the address that the contract names and that the customer uses with others too. It says that something new is there and shows no account data. A message in the mailbox itself is no such notice. A customer can choose to be told of an ordinary debit or credit only by the statement. For everything else the notice is always sent, also for the result of an instant payment, a late order, a refund and the correction of a wrong notice.
+3. *Who.* Every current holder of a joint account. An agent or director sees what the mandate covers. After a loss of authority CFG-06 decides, and after a death or a loss of control the rules of [[Account-Holder-Events]] and [[Joint-Account-Events]]. After a closure the former holders or their verified representative get the notices on what is still open, by letter or e-mail to the last known address. The notice says what is due to them and how to say where it should be paid. Nobody else gets anything. A person who only paid or received money learns nothing about the account of the other beyond **Reasons from another bank**.
 4. *Language.* Plain words. At BE the language of the region where the service is offered, at FR French, unless another was agreed. At MA the language of the contract.
 5. *Cost.* Free. The bank may charge only for more, more often or by another way than these rules, if the customer asked for it and the price was agreed.
 6. *Not delivered.* If the e-mail or the letter comes back, the bank uses another agreed channel on the next business day and asks the holder for a new address. The text stays in the mailbox. What was not delivered is not recorded as provided.
@@ -128,9 +138,9 @@ The lab charges nothing, so every amount is zero. It still provides the overview
 
 1. *Proof.* The bank must prove what it gave, when and by which channel. Without that proof the information counts as not given. This is the law at BE and a local choice at FR and MA.
 2. *Repair.* The bank provides it as soon as it notices the gap, with the present date and a word that it is late. It never dates it back.
-3. *Late report at BE and FR.* If the information after a debit was neither provided nor made available, the period of 13 months does not end the right to report this payment. EXC-07 then applies as if the report were in time. Information that was only made available is enough to let the period run. If the bank gives the information late, no law read says whether a new period starts. A report after that is not rejected for its date without a decision by REVIEW.
+3. *Late report at BE and FR.* If the information after a debit was neither provided nor made available, the period of 13 months does not end the right to report this payment. EXC-07 then applies as if the report were in time. The law asks the bank to provide this information. Making it available is enough only if the contract provides for that at regular times. If the bank only made it available without such a term, no text read settles whether the period runs. If the bank gives the information late, no law read says whether a new period starts. In both cases a report after 13 months is not rejected for its date without a decision by REVIEW.
 4. *The payment itself.* Missing information alone does not undo a payment and gives no refund. A customer who asks for compensation makes a complaint, and REVIEW decides.
-5. *Charges and changes.* A charge that the customer did not know before the order is not debited, or is given back. Belgian law says this for charges on the use of a payment instrument. The rest is a local choice. A change without a valid notice does not bind the customer.
+5. *Charges and changes.* A charge that the customer did not know before the order is not debited, or is given back. The law at BE and FR says this for charges on the use of a payment instrument. The rest is a local choice. A change without a valid notice does not bind the customer.
 6. *Wrong notice.* The books and the proven messages decide, not the notice. The bank corrects it at once with a new notice that names the wrong one. If the customer relied on it and lost money, REVIEW decides.
 7. *Same mistake for others.* Open an incident and look for every customer who got the same wrong or missing text.
 
@@ -141,5 +151,5 @@ The lab charges nothing, so every amount is zero. It still provides the overview
 | Statement every month at MA as well | Yes. The law asks for three months |
 | Statement at the latest | Fifth business day of the next month |
 | Text stays available | Five years |
-| Free paper copy at BE and MA | Yes |
+| Free paper copy of the monthly statement at BE and MA | Yes |
 | Yearly overview with zero charges, to every customer | Yes |
