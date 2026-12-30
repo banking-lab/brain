@@ -66,9 +66,9 @@ S077 Article 91 leaves compensation beyond a refund to the law that applies to t
 
 | Bank | What a liable bank owes | Source |
 |---|---|---|
-| BE | Full repair of the harm. Harm that is not financial gets a fair and adequate amount | S471, Civil Code Articles 5.86, 5.237, 6.30 and 6.31 |
+| BE | Under the contract, full repair of the harm whose principle could reasonably be foreseen when the contract was made. This limit falls away only for an intentional fault. Harm that is not financial gets a fair and adequate amount | S471, Civil Code Articles 5.86, 5.87, 5.237, 6.30 and 6.31 |
 | FR | The loss and the missed gain, as far as they could be foreseen when the contract was made. This limit falls away for a gross or intentional fault | S378, Civil Code Articles 1231‑1 to 1231‑3 |
-| MA | The actual loss and the missed gain that follow directly from the breach | S472, Article 264 |
+| MA | The actual loss and the missed gain that follow directly from the breach. Whoever causes harm by a fault also repairs moral harm | S472, Articles 77, 78 and 264 |
 
 No text sets a fixed sum for missing or wrong information. Whether the bank is liable depends on the case.
 
