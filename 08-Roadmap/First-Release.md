@@ -47,7 +47,7 @@ The share says nothing about the design or about work on rules that are missing.
 
 ## The list
 
-*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person.
+*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person. This does not hold for SYS-08, LIQ-03, LIQ-06 and LIQ-07, which steps 7 and 8 below bring in, and for the names and signs of crime, which [[Payment-Checks]] decides.
 
 | Part | In full | Recognised |
 |---|---|---|
@@ -93,12 +93,12 @@ So the release needs no new legal answer as long as it stays inside these limits
 |---|---|---|
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
-| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
+| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from SYS-08, LIQ-03, LIQ-06 and LIQ-07 in steps 7 and 8 and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Review them as they are |
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
 | 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | Review them as they are |
-| 7 | OWN-01 to OWN-04, BKS-06, DAY-01 DAY-02 DAY-04 DAY-06, LIQ-01 LIQ-02 | Review them as they are |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Review them as they are. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
+| 7 | OWN-01 to OWN-04, BKS-06, DAY-01 DAY-02 DAY-04 DAY-06, LIQ-01 LIQ-02 LIQ-03 LIQ-06 LIQ-07 | Review them as they are |
+| 8 | SYS-03 SYS-08 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Review them as they are. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
 
 These drafts would handle the events of [[Handed-Over-Cases]] to their end. The note itself does not name them, so that a later change of a draft does not undo an approval.
 
@@ -115,7 +115,7 @@ These drafts would handle the events of [[Handed-Over-Cases]] to their end. The 
 | What the bank owes while no result is proven | SCT-22 |
 | Key in other hands | KEY-05, KEY-06 |
 
-A start from an older copy (SYS-08) and a lack of money at the service (LIQ-03, LIQ-06, LIQ-07) have no line there. They belong to the rules of steps 7 and 8.
+A start from an older copy (SYS-08) and a lack of money at the service (LIQ-03, LIQ-06, LIQ-07) have no line there, nor does a difference in the bank's own books (BKS-06). Steps 7 and 8 bring these rules in.
 
 A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them.
 
