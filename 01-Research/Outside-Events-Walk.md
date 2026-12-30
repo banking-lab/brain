@@ -12,15 +12,15 @@ Walk for [[Product-Coverage]] · 2026-12-30. A reader who had not written the ru
 
 | Party | Event | Nearest rule | What is missing | Goes to |
 |---|---|---|---|---|
-| Scheme, lawmaker, service or FR | Announces a new version, hours, limits, terms or a law with a date | **Across releases** in [[Message-Contracts]], CLR-07, CFG-01, INF-02 | Nobody has to receive it, judge it and act before its day | `outside-changes` |
+| Scheme, lawmaker, service or FR | Announces a new version, hours, limits, terms or a law with a date | **Across releases** in [[Message-Contracts]], CLR-07, CFG-01, INF-02 | Nobody has to receive it, judge it and act before its day. KEY-07 in [[Bank-Keys]], which came to main after the walk, asks for a rehearsal and a new check of the link once a new message version is taken over | `outside-changes` |
 | Vendor or a stranger | Reports a fault or a security hole in the running release | SYS-02, SYS-06 | Who receives it, how soon it is judged, how earlier bookings are checked | `fault-notice` |
 | The bank | Finds one mistake that hit many customers | INF-10 | It covers wrong texts and not wrong bookings | `fault-notice` |
-| Service or authority | Stops one bank for a time | CFG-02, SYS-02 | Who decides, how the last day of a return is met, how the stop ends | `sudden-stop` |
+| Service or authority | Stops one bank for a time | CFG-02, SYS-02 | Who decides, how the last day of a return is met, how the stop ends. KEY-05 and KEY-06 in [[Bank-Keys]], which came to main after the walk, answer this for a stolen key only | `sudden-stop` |
 | FR as correspondent | Ends the account of BE or MA | [[Moroccan-Exchange-Controls]] | Open payments, returns and the balance | `account-at-fr-ends` |
 | Vendor | Ends the support of a release | **Vendor** in [[Bank-Installation]] | No last day for a release without support | `fault-notice` |
 | Another bank | Asks for money back because of fraud | EXC-06, SUS-03 | Whether the request itself has to be judged as a sign of crime | `partly-named-journeys` |
 | Victim or stranger | Says that a customer holds stolen money | CPL-01, SUS-03, SUS-05 | Who takes a tip that is no complaint, and what the writer is told | `partly-named-journeys` |
-| Payee | Wants to give back money unasked | EXC-06, WAP-04, SCT-12 | These begin with the payer or a bank | `partly-named-journeys` |
+| Payee | Wants to give back money unasked | SCT-12 | The payee can order a new payment. Nothing says what the payer's bank tells the payer about it, or how the payee learns the number to pay to | `partly-named-journeys` |
 | Payee who is no customer | Asks where the money is | CPL-01, INF-09 | Who answers. The rules only say what may not be told | `partly-named-journeys` |
 | Customer or former customer | Asks for an old statement or a confirmation of the balance | INF-01, INF-09, VEW-01 | No time for the answer and no form for a third party | `partly-named-journeys` |
 | Somebody else | Returns a statement that they have opened | INF-09 | It covers a letter that comes back and not one that was read | `partly-named-journeys` |
@@ -28,6 +28,12 @@ Walk for [[Product-Coverage]] · 2026-12-30. A reader who had not written the ru
 | The bank | Withdraws a product, closes a branch or must lower a limit soon | INF-02, CFG-04 | What follows for customers without a login, and any way faster than two months | `product-end` |
 
 Questions from an authority, a customer's own data and the keys of a bank had open drafts of their own on that day and were left out.
+
+## Set aside as too remote
+
+The reader also met a lawsuit against the bank, the end of the vendor, the theft of all records at the identity provider, the press, a merger of two banks, a change of currency and claims for interest between banks. No rule was looked for in detail. A teaching lab gains little from them, and each would need actors that the lab does not have.
+
+A planned inspection by an authority was not walked. The Evals project named it. It goes to `partly-named-journeys` with the access for an auditor.
 
 ## Events that a draft covers
 
