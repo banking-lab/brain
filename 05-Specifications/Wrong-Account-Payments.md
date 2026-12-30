@@ -58,7 +58,7 @@ A business customer can give up the check for orders sent as a package. Bulk ord
 
 If only the general information about what follows from ignoring a warning was missing, REVIEW decides. The text does not say whether that alone leads to a refund.
 
-**After a refund.** Debit an exposure account of the payer's bank and credit the payer once. A restricted or closed payer account follows ACC-11. If money comes back or the payee's bank compensates, it first clears this exposure. If the payer's bank receives both, it passes on the excess to the payee's bank. The payer never gets more than the amount of the payment as a refund. Proof that comes after the refund and shows that the failure caused nothing allows no debit without the payer's agreement. If nothing comes back, the bank carries the loss, and two authorised operators approve its booking. A claim of the payer for further damage goes to the assigned operator, who follows *Compensation* in [[Customer-Information]].
+**After a refund.** Debit an exposure account of the payer's bank and credit the payer once. A restricted or closed payer account follows ACC-11. If money comes back or the payee's bank compensates, it first clears this exposure. If the payer's bank receives both, it passes on the excess to the payee's bank. The payer never gets more than the amount of the payment as a refund. Proof that comes after the refund and shows that the failure caused nothing allows no debit without the payer's agreement. If nothing comes back, the bank carries the loss, and the last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]] approves its booking. A claim of the payer for further damage goes to the assigned operator, who follows *Compensation* in [[Customer-Information]].
 
 If the money came back before the refund, credit it to the payer and refund only what is still missing.
 
@@ -84,7 +84,7 @@ If the payee's bank credited another account than the ordered one, the payer's b
 
 **The wrong payee.**
 
-- The payee's bank asks the payee on the day on which the request arrives. It says which payment is meant, that the payer's bank reports a wrong account, and that the payee can agree or refuse. It says that the law can require the payee to give the money back, and that a court decides this in a dispute.
+- The payee's bank asks the payee on the day on which the request arrives. If a suspicion about the payee's money is recorded, it asks only once compliance allows it, as step 3 of **Payee bank** in [[Payment-Exceptions]] says, and its answer period runs on. It says which payment is meant, that the payer's bank reports a wrong account, and that the payee can agree or refuse. It says that the law can require the payee to give the money back, and that a court decides this in a dispute.
 - With agreement and enough spendable money, the bank debits the payee once for the full amount and returns it. Without agreement, without an answer or without the money it refuses with a true reason. For missing money it uses the reason of the scheme and names no amount. For a restricted or closed account it follows step 6 of **Payee bank** in [[Payment-Exceptions]].
 - A report of a wrong account alone never blocks the payee's money. Only a suspicion under SUS-05 or a restriction can do that.
 - A payee who later wants to pay back can make a payment of their own.

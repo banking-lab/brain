@@ -53,7 +53,7 @@ A withdrawal at the counter follows the rule of the product, also if the order w
 - *The connection ends after the signature.* The clerk looks for the order by its reference once the system is back, and never enters it a second time before that. If the system does not hold it, the bank blocks the reference in the same step, so that a late message cannot start the payment. It was then not received, and the form is marked as void. The person is told on the same day. If the system is still down when the branch closes, the person is told that the result is open. The bank tells the result on the day on which the system is back, and until then sends a message on every business day. If it was received, the times in the system count.
 - *The person leaves before the result.* The order goes on. The notice of INF-04 follows.
 - *Refusal.* The person learns the reason that INF-06 allows at the counter and gets it in writing.
-- *Signature denied later.* EXC-07 to EXC-11 apply. The bank needs the form, the record of the document and the name of the clerk to prove consent.
+- *Signature denied later.* EXC-07 to EXC-12 apply. The bank needs the form, the record of the document and the name of the clerk to prove consent.
 
 ## Choices for the owner
 

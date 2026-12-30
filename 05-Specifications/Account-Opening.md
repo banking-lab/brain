@@ -129,7 +129,7 @@ The Moroccan ban on money out before the visit also covers the payout on closing
 
 1. Before the bank confirms the closing, it tells the holder that the balance is paid only after the visit. The holder can wait with the closing.
 2. The account can close without the visit. Its balance is then an obligation to the former holder under ACC-11. The former holder can complete the visit at any branch later. The same steps confirm identity, and the bank then pays under ACC-11.
-3. If the person cannot come, compliance decides within ten business days after they say so whether identity can be confirmed in a way that the letter of 2020 treats as physical presence. Without that the money stays owed, and compliance reviews the case once a year. Whether such money ever goes to a public fund is open, see **Not covered** in [[Dormant-Accounts]].
+3. If the person cannot come, compliance decides within ten business days after they say so whether identity can be confirmed in a way that the letter of 2020 treats as physical presence. Without that the money stays owed, and compliance reviews the case once a year. FHM-05 in [[Former-Holder-Money]] says whether such money ever goes to a public fund.
 4. A payment that a law requires, for example to a creditor, does not wait for the visit.
 
 If the bank ends the account itself, the same condition applies to the payout.

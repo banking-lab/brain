@@ -322,6 +322,44 @@ The order is a judgement. Money or access that a customer loses without an end c
 
 **Limits of the second audit.** Finding 2 depends on the open question to the owner whether businesses may hold accounts. Whether a law limits the time in finding 1 was read afterwards, see [[Unfinished-Payment-Evidence]]. None was found. The order of the findings is no legal assessment.
 
+## Third audit, ten life stories through all rules
+
+30 December 2026. Three independent readers, who had not written the rules, followed ten made-up lives of accounts, companies and payments through all notes on main at 66c4667. They read the text only. No source was opened again and nothing was executed. They reported 39 points. Some describe the same defect, so the table has fewer rows. The findings marked “corrected” were checked against the text before a change. The others are leads that the queued task checks first.
+
+**Findings, the most harmful first.** “Corrected” names the place that holds the answer now.
+
+| No. | Kind | What happens | State |
+|---|---|---|---|
+| 1 | No rule | A thief uses a stolen login to close the account and name an account for the money, or to agree to a debit. The rules treat only orders, limits and new powers as suspect | Corrected in LGN-08, END-01, FHM-04 |
+| 2 | No rule | The bank debits a customer after a refund although the holder is bankrupt or has died, or a creditor has attached the account | Corrected in **After the refund** in [[Payment-Exceptions]] |
+| 3 | No rule | The bank confirms a freeze by mistake. Nothing says how the person gets out, and nothing says what a frozen holder is told | Queued, `mistaken-freeze` |
+| 4 | Disagree | An authority stops an international payment for days. One rule then lets two people send it, another never sends after the agreed time | Corrected in SUS-10 and UNF-02 |
+| 5 | Disagree with an approved rule | MSG-02 asks for a quote on every international order. INF-03 said that a payer at BE or FR sees no rate | Corrected in INF-03 |
+| 6 | Disagree | A payee under suspicion is asked to give an instant payment back, which could warn them. Inside one bank the rule already forbids that | Corrected in EXC-06 and WAP-06. SCT-16 has the same gap for other ordinary requests. Queued, `payment-decisions` |
+| 7 | Disagree with an approved rule | CFG-05 refuses operators the collection of money and the booking of a loss. Several drafts gave one or both to operators | Corrected in **After the refund**, EXC-12, UNF-04, UNF-06, WAP-04 and *Compensation* in [[Customer-Information]] |
+| 8 | Disagree with an approved rule | MSG-02 closes an order without its permission or document. Two drafts let it wait | Corrected in [[Moroccan-Exchange-Controls]] and SUS-02. The sentence in [[Payment-Rules]] stays, because an edit there would undo an approval |
+| 9 | No rule | The agent of a sole holder can go on ordering after the holder has come under guardianship or gone bankrupt | Corrected in MND-03 |
+| 10 | No rule | The holder dies, or the agent who asked loses the power, between the request to close and the closing | Corrected in END-01 |
+| 11 | Wording | Four wrong or outdated pointers, two meanings of “every signature”, and an old sentence that leaves out agents | Corrected in [[Ending-Accounts]], [[Account-Opening]], [[Branch-Orders]], [[Customer-Accounts]] |
+| 12 | No rule | The bank ends a joint account. Whose fault counts, and whose letter starts the notice | Queued, `closing-and-heirs` |
+| 13 | No rule | A former joint holder who keeps asking for money restarts every period for the other who cannot be found | Queued, `closing-and-heirs` |
+| 14 | Disagree | A joint account at MA ends because one holder could not be verified. One rule pays half, another waits | Queued, `closing-and-heirs` |
+| 15 | No rule | The Belgian limit of €250 on a joint account | Queued, `closing-and-heirs` |
+| 16 | No rule | A notice period or a complaint is running when the holder dies or loses control | Queued, `closing-and-heirs` |
+| 17 | Disagree | FR. After one heir was paid, two dates apply to the rest | Queued, `closing-and-heirs` |
+| 18 | Not written | Whether a request for wrongly sent money blocks money owed to a former holder, what happens if a payout for a former holder is proven to have failed, and the warning to a French survivor who asks to close | Queued, `closing-and-heirs` |
+| 19 | No rule | Several exposures of a bank have no day on which somebody decides about them | Queued, `payment-decisions` |
+| 20 | No rule | Whether a payer at BE or FR can withdraw an international order, and until when | Queued, `payment-decisions` |
+| 21 | No rule | A payment is carried out for a wrong amount. Two notes point to rules that decide no refund | Queued, `payment-decisions` |
+| 22 | No rule | A company undoes a valid order with a decision that it dated back, or one director denies what the company confirms | Queued, `payment-decisions` |
+| 23 | No rule | An online order that waits for a second signature has no last day | Queued, `payment-decisions` |
+| 24 | Disagree | UNF-06 and ACC-24 ask for different agreements before a debit on a joint account | Queued, `payment-decisions` |
+| 25 | Wording | Day counts inside one bank, the 13 months of a payer who was never debited, a second execution on a closed account, a creditor who waits during a name check, repeated reports about a director, an unsent order without proof of authority, and texts that a blocked login misses | Queued, `payment-decisions` |
+
+Findings 5, 7 and 8 share a cause. The drafts were compared with each other, but nobody asked which approved rule already speaks about the same person or step. The approved text stays as it is and the drafts follow it.
+
+**Limits of the third audit.** The order is a judgement about harm and no legal assessment. The corrections are drafts. LGN-08 takes over the time limits for denied orders by choice, because the law on a denied agreement to a debit was not researched.
+
 ## Limits
 
 - G015 is open in part. See the follow-up above for what is answered. French and Belgian code texts are unofficial reproductions and sanctions amendments after 16 November 2026 were not reviewed.

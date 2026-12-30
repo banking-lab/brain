@@ -77,6 +77,7 @@ That one holder is enough on an account “each alone” is a local choice. Fren
 | Director | The company, or the director | See **Directors** |
 | Any of them, last day in the record | Nobody has to act | The end of that day in the bank's own time zone. The bank reminds the holder 30 days before, a proposed value |
 | Agent or director who died, or who can no longer act for themselves | Anybody can report it | For an agent, when the report arrives. If it is disproved, the power returns. For a director, see **Directors** |
+| Agent of a sole holder who died or lost control, also by an insolvency | Anybody can report it | When the report arrives, as ACC-20 says for a joint account. The agent gives no new order. If the report is disproved, the power returns. A mandate made for a later incapacity goes to REVIEW, see **A power for later incapacity**. The power stays if a reorganisation or a French safeguard leaves payments with the holder, or if the record proves that the account lies outside the procedure. In a Moroccan safeguard the agent's orders need the same confirmation as the holder's, see **Moroccan safeguard** in [[Account-Holder-Events]]. This is a local choice |
 | Agent who became insolvent | Anybody can report it | The report arrives. REVIEW decides whether this mandate ends, because the laws do not say the same |
 | Any of them, account closed | Follows the closing | The closing takes effect. A power to dispute earlier payments stays only if the holder says so |
 
