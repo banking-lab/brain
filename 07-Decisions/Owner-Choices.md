@@ -1,6 +1,6 @@
 # Choices for the owner
 
-Prepared 30 December 2026. Nothing here is decided or approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
+Prepared 30 December 2026. Apart from **Already answered**, nothing here is decided. Nothing is approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
 
 ## How to use this list
 
@@ -15,7 +15,7 @@ Prepared 30 December 2026. Nothing here is decided or approved. This note collec
 | Letter | Question | Answer | Where |
 |---|---|---|---|
 | A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | [[Held-Money-Options]] |
-| B | When does the payer get the held money back if an international payment has no result? | After four common business days, which are days on which all three banks are open | [[Unfinished-Payments]] |
+| B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
 | C | May businesses hold accounts? | Yes. Rules for opening a business account must still be written | [[Account-Opening]], [[Account-Mandates]] |
 
 Question A has three smaller parts that are still open:
@@ -56,7 +56,7 @@ Question A has three smaller parts that are still open:
 | 23 | Does a bank ever refuse to pay a former holder because the claim is too old? | No | Yes, once counsel has confirmed the time limits | [[Former-Holder-Money]] |
 | 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part, with exceptions in the note. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
 | 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
-| 45 | A payer who is on no list orders a payment to a person on a freeze list. Is the payer's money free again after the refusal? | Yes, once two people have checked by the next business day that the payer does not act for the listed person | It stays held until the authority has answered. The payer then waits without a known end | [[Stopped-Payments]] |
+| 45 | A payer who is on no list orders a payment to a person on a freeze list. Is the payer's money free again after the refusal? | Yes, once two people have checked by the next business day that the payer does not act for the listed person and is not owned or controlled by that person | It stays held until the authority has answered. The payer then waits without a known end | [[Stopped-Payments]] |
 | 25 | Does a notice that ends a mandate count at once and in any form? | Yes | Only in writing or after one to three days. The former agent can then still pay | [[Account-Mandates]] |
 | 26 | Can one joint holder end the mandate of an agent of all? | Yes, in every country | At MA all must sign, and the agent stays until then | [[Account-Mandates]] |
 | 27 | Can a holder be added to or taken off an open account? | No, a new account is opened | Yes if all agree. Many rules then need a date for each holder | [[Account-Mandates]] |
