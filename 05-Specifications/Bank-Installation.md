@@ -59,6 +59,7 @@ The bank opens only if all of these are recorded:
 - its own internal accounts in [[Bank-Own-Accounts]], except those that wait for another bank or a service under SYS-09, with a zero balance or, where OWN-03 allows one, an opening amount under SYS-09
 - the outside record, with a proven complete copy of all events so far
 - one successful test of a restore from its own backup, with SYS-08
+- a second place with a first test of the move under SIT-09 in [[Site-Loss]], or the statement of the run that the bank has one place only
 
 Two administrators confirm the opening. Accounts for the first customers can be opened under OPN-08 before it. These customers cannot order until the bank is open.
 
@@ -147,7 +148,7 @@ The approved answers in [[Clearing-Settlement]] cover one item at a time. A bank
 
 ### First money
 
-All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. One of them enters it. The other did not and is the independent person whom BKS-06 asks for. A customer reads “First money” with the day and the amount, and gets no notice of its own for it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. A second amount for the same account is refused. The accounts of BE and MA at FR can get more later, but only through a request under [[Settlement-Money]].
+All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. One of them enters it. The other did not and is the independent person whom BKS-06 asks for. A customer reads “First money” with the day and the amount, and gets no notice of its own for it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. One of them enters it, and the other is the independent person. A second amount for the same account is refused. The accounts of BE and MA at FR can get more later, but only through a request under [[Settlement-Money]].
 
 Money at a clearing service follows the opening position and the funding events in [[Clearing-Settlement]], also later ones. The opening position is the first amount of the bank's own account for that service, and no second one is entered for it. The bank's own books follow each such event automatically. Nobody enters it by hand.
 
@@ -165,6 +166,6 @@ Money at a clearing service follows the opening position and the funding events 
 
 - **A list for an interval.** No approved rule lets a bank ask a service or FR for all its items in a period. Without it SYS-08 often ends inconclusive. The list needs a change to approved clearing and message rules, so it is its own task in the [work queue](../09-Research-Governance/Work-Queue.json).
 - **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service or its account at FR and stay. Its money, open items, debts to customers and evidence would need rules first.
-- **Values.** The limit for a session, the end of an unused proof, the interval for looking through rights, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. A test that needs one is inconclusive until the bank declares it.
+- **Values.** The limit for a session, the end of an unused proof, the interval for looking through rights, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. Only after the loss of a site does [[Site-Loss]] propose times. A test that needs one is inconclusive until the bank declares it.
 - **An upgrade of the simulated services.** Only the banks are covered here.
-- **MA.** Which duties on information systems the Moroccan supervisor sets has not been read. The rules here are lab choices at all three banks.
+- **MA.** The duties on information systems that the Moroccan supervisor sets have been read only in part, see [[Site-Loss-Evidence]]. The rules here are lab choices at all three banks.
