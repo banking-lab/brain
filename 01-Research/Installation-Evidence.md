@@ -54,4 +54,14 @@ A reviewer walked through the first draft with times and amounts and found seven
 
 A second reading found four more in the corrected text. Holds could stay for ever after a restore. Without a record of keys nobody could order again. A refund during an upgrade kept the bank closed. An administrator who suspended the other one first could not be stopped.
 
+## What a fresh reader found after the merge
+
+A reader who had seen none of the earlier work followed seven dated lives through all rules at commit `0291994` and reported 17 points. All are corrected, and each serious one has a case.
+
+- Two other notes read a missing order in a restored system as proof that nothing had happened. Following them would have paid twice. SYS-08 now comes first for every such rule.
+- An order that looks unsent had no end if nobody could prove that it had not been sent. Returns and payouts were not covered at all.
+- A payment proven while its hold still stood went to the wrong rule, and a proven debit could exceed the balance because a credit was missing.
+- A first administrator could enter an accomplice as reserve approver. A provider lost for good locked the bank out.
+- No rule said how a customer gets a first login, what a closed bank does with money on its way, or what happens to payments booked with a stolen key.
+
 [[Installation-Cases]] also answers the first journeys on the public list of Banking Lab evals, which was written before the coverage map was seen: the empty installation, the first configuration, the first administrator, staff, internal accounts and opening balances, joining a service, keys, a new release and a restore. Prices, a yearly close, customers taken over from an older system and a bank that leaves are not covered here.
