@@ -1,196 +1,242 @@
 # Open legal questions
 
-30 December 2026. This list has two readers. The project owner picks a careful result for the lab where research found no clear answer. A lawyer can answer the questions at the end. It decides nothing, approves no rule and closes no gap. The owner chose the approach, not a single result. [[Decision-Log]] owns that decision once it is recorded there.
+30 December 2026. This list has two readers. The project owner picks careful results for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach, not a single result. [[Decision-Log]] owns that decision once it is recorded there.
 
-A careful result is a choice for a lab with made-up customers. It is not legal advice, and a lawyer checks it before any real use. Where the law is clear, the rules follow it and the point is not listed.
+A careful result is a choice for a lab with made-up customers and no legal advice. A lawyer checks it before any real use. Where the law is clear, the rules follow it in every case.
 
 ## In short
 
-- 18 legal questions are open, some of them in all three countries. They are collected in seven choices, because many have the same careful answer.
-- They hold up 27 rules directly. Choices 1 to 4 belong together: with all four, the 13 rules on attachments, deaths, insolvencies and joint accounts have a result for every question. A single one of them frees no rule.
-- The first release, an ordinary euro payment from BE to FR, needs none of them. [[First-Payment]] shows why, step by step. Its limits keep every such case out.
-- A choice alone frees nothing yet. The research on a whole gap must also be recorded as finished and checked again.
+- 18 legal questions are open, most of them in more than one country. Many have the same careful answer, so there are eight choices, L1 to L8.
+- 27 rules hold such a question themselves. L1 to L5 belong together. They touch the 13 rules on attachments, freezes, deaths, insolvencies and joint accounts.
+- In most cases the drafts already contain a careful result. A yes then accepts it for the lab. **New** marks a result that would change a draft.
+- The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
+- A yes alone frees no rule. The research on the whole gap must also be recorded as finished and checked again, and the rules still need approval.
 
-| Choice | About | Gaps | Rules held up by these gaps |
+**How to answer.** “L1 to L8 as suggested” or “as suggested, L2 the other way” is enough. Each choice stands alone.
+
+| Choice | About | Gaps | Rules that hold a question of these gaps |
 |---|---|---|---|
-| 1 | A payment is under way when something happens to the payer | G015, G016, G017 | 13 |
-| 2 | Money that arrives or stays on such an account | G015, G016, G017 | the same 13 |
-| 3 | The bank wants money for itself, or corrects its own mistake | G015, G017 | 9 of the 13 |
-| 4 | An order given with a dead person's login | G016 | 4 of the 13 |
-| 5 | A payment between Europe and Morocco with missing or late proof | G003 | 9 |
-| 6 | An instant payment without a result and the daily limit | G002 | 4 |
-| 7 | An ordinary payment without proof of arrival | G014 | 1, SCT-22 |
+| L1 | A payment is under way when something happens to the payer | G015, G016, G017 | 13 |
+| L2 | A freeze reaches a payment that could still be stopped | G015 | 4 of the 13 |
+| L3 | Money that arrives or stays on such an account | G015, G016, G017 | the same 13 |
+| L4 | The bank wants money for itself or corrects its mistake | G015, G017 | 9 of the 13 |
+| L5 | An order with a dead person's login | G016 | 4 of the 13 |
+| L6 | A payment between Europe and Morocco | G003 | 9 |
+| L7 | An instant payment without a result and the daily limit | G002 | 4 |
+| L8 | An ordinary payment without proof of arrival | G014 | 1, SCT-22 |
 
 ## The choices
 
-Each choice has a suggestion, its downside and another way. The other way that always exists is that a person decides every single case. That is what the rules do today.
+### L1. A payment is under way when something happens to the payer
 
-### 1. A payment is under way when something happens to the payer
+**Example.** A customer of BE has €200 and sends €50 on Monday. On Tuesday, before the banks settle, a creditor attaches the account. Or the customer dies, loses the capacity to decide, or goes bankrupt. Or the other holder of a joint account dies.
 
-**Example.** A customer of BE has €200 and sends €50 on Monday. On Tuesday, before the banks settle, a creditor attaches the account. Or the customer dies, goes bankrupt, or a listed name is found. Or it is a joint account, and the other holder dies.
+**Suggestion.** Use the results that the drafts have now.
 
-**Suggestion.** The bank never takes the doubt to the customer's money.
+- *The payment has not left.* After a death, a loss of control or an insolvency it waits for a decision. An order that an attachment leaves uncovered goes on. The tables name when the other joint holder's order goes on, for example at FR after a death.
+- *It has left.* It goes on, and nothing is sent twice.
+- *The payer was debited at the sending,* as usual for an ordinary payment at BE and FR. The debit stays for now. Where the tables see a doubt, a person looks at it at once.
+- *The money is only held,* as always at MA. The tables say when the debit is made, for example after a death that the bank did not know of. In every doubtful case the bank pays from its own money and debits nobody until a decision.
+- *The bank ends the account.* A payment that has left is completed.
 
-- If the instruction has not left the bank, it waits for a decision. If none comes in time, nothing leaves and the money goes back to the account once. At FR an order of the other joint holder goes on, unless somebody objects.
-- If the payment has left, it goes on. The bank does not call it back for this reason alone.
-- If the payer was already debited when the event became known, the debit stays, and a person looks at it at once.
-- If the money is only held, as always at MA, the bank pays the other bank from its own money and debits nobody until a decision.
-- If the bank itself ends the account, a payment that has left is completed and its cover stays until then.
+**Who can lose.** The bank, where it pays from its own money. The heirs, the estate or the creditor, who miss the €50 while an earlier debit stays.
 
-**Downside.** The bank can lose the amount. A payee can wait or not be paid although the order was good. Under a freeze, money of a listed person can leave although it could perhaps have been stopped. An authority may see that differently, so this is the riskiest part of the suggestion.
+**Another way.** A person decides every case, also the ones for which the tables have a result. It is slower, and two similar cases can end differently.
 
-**Another way.** Ask the service to cancel every payment that can still be stopped under a freeze. That is stricter toward the listed person and harder on a wrongly named customer. The service can also refuse.
+This choice contains question 52 in [[Owner-Choices]] as far as an attachment is concerned, with the exceptions named there. The tables are in [[Account-Lifecycle]], [[Account-Holder-Events]] and [[Joint-Account-Events]].
 
 | Country | What the sources show | What no source settles |
 |---|---|---|
-| BE | Attachment: a Belgian article of about 2008 calls a transfer under way if the payer was debited before the attachment, and lets it finish. Other authors look at the moment of the order. Bankruptcy: two appeal rulings, of 1992 and 2006, look at the day the transfer is carried out and let an unaware bank claim the money back from the payee. Death: a bank that did not know is protected | Whether a sent payment must be stopped under a freeze. Death or bankruptcy with an earlier debit. Whether the rulings hold for the law of today |
-| FR | Liquidation: the highest court let transfers stand that were ordered the day before. Attachment: a ruling of 2022 keeps the whole balance attached. A freeze stops an order that has not been carried out | Whether an order that waits at the service counts as carried out. A bank that knows of the death |
-| MA | An order that reached the bank first goes first, by one academic text. The code enters operations in progress when it closes an account at a death | Whether a sent payment is an operation in progress. Whether an order may be withdrawn after an attachment |
+| BE | Attachment: a student article of about 2008, read as a summary, lets a transfer finish if the payer was debited before. Other authors look at the moment of the order. Bankruptcy: two appeal rulings, of 1992 and 2006, look at the day on which the transfer is carried out and let an unaware bank claim the money back from the payee. Death: a bank that did not know is protected | An earlier debit after a death or a bankruptcy. Whether the two rulings hold for the law of today |
+| FR | Liquidation: the highest court let transfers stand that were ordered the day before. Attachment: a ruling of 2022 keeps the whole balance attached, for transfers that had not been deducted yet. Death: a first ruling, known second-hand, protected a bank that did not know | A debit that was booked before the attachment, and a protective attachment. A transfer that paid an earlier debt. A bank that knows of the death |
+| MA | An order that reached the bank first goes first, by one academic text. The code enters operations in progress when a death closes the account. It also bans the payment of earlier debts after an insolvency judgment | What counts as an operation in progress, and which of the two articles prevails |
 
-**Who can settle it.** A lawyer in each country. For a freeze the Treasury at BE and FR and the national sanctions commission at MA. For the end of an account by the bank, the bank's own contract can settle most of it.
+**Who can settle it.** A lawyer in each country. The bank's own contract can settle most of the last point, the end of the account.
 
-### 2. Money that arrives or stays on such an account
+### L2. A freeze reaches a payment that could still be stopped
+
+**Example.** The €50 has left BE and waits at the service until 16:00. At noon the payer's name appears on a freeze list.
+
+**Suggestion. New.** The bank asks the service at once to cancel the payment, as long as that is possible, and tells the authority. If the service cancels it, the €50 comes back and is frozen too. If not, the payment runs, the bank records why, and the authority decides on the debit if it is still open.
+
+**Who can lose.** A payee who has a good claim, and a customer who only has the same name as a listed person. A payment that is stopped cannot simply be repeated.
+
+**Another way.** The payment runs, as after an attachment. Money of a listed person can then leave although it could have been stopped. Today ACC-10 asks a person at once whether cancellation must be sought.
+
+| Country | What the sources show | What no source settles |
+|---|---|---|
+| BE | EU law forbids every movement of frozen money without permission. A guide from Luxembourg stops a transfer where it is | Whether that includes calling back a payment that has left |
+| FR | The supervisor's guidelines stop orders that have not been carried out, also earlier ones | Whether an order that waits at the service has been carried out |
+| MA | The freeze takes effect at once and bars any transfer | The same, and what protects a payee in good faith |
+
+**Who can settle it.** The Treasury at BE and at FR, and the national sanctions commission at MA. Asking them needs the owner's agreement.
+
+### L3. Money that arrives or stays on such an account
 
 **Example.** €80 arrives two days after the holder's death. A creditor of one joint holder attaches an account with €200, and the other holder says that €120 is their salary. One of three heirs asks for a third.
 
-**Suggestion.** Credit the money once, keep all of it apart, and pay only what everybody concerned agrees to or a person decides on proof. Money that the law protects stays free. An objection stops new orders and leaves a payment that has left alone. If an instant payment arrives and cannot be made available, the payer gets the answer that it was not made available.
+**Suggestion.** Use the results that the drafts have now.
 
-**Downside.** The other joint holder or an heir can wait months for money that is theirs. The payer of an instant payment can get money back although the payee also has a claim to it.
+- Credit the money once. Keep apart only what the event may reach, up to the missing amount after an attachment. Everything else stays usable.
+- After an attachment of a joint account the whole balance counts until a part is proven.
+- After a death nobody gets a share until the heirs are proven. At FR the other joint holder may go on using an account that each could use alone, until somebody objects.
+- An objection stops new orders. At BE and FR a payment that has left keeps its result. At MA it stays open until the debit.
+- An instant payment to such an account is credited and reported as credited with access restricted by law. If nobody decides in time, the payer gets the money back.
 
-**Another way.** Free half of a joint account, or an heir's share, at once. It is quicker for the family. The bank may then pay twice.
+**Who can lose.** The other joint holder or an heir, who waits for money that may be theirs. The payer's bank, which gives the instant payment back although the payee also has it.
+
+**Another way.** Free half of a joint account or an heir's stated share at once. It is quicker for the family, and the bank may pay twice.
 
 | Country | What the sources show | What no source settles |
 |---|---|---|
-| BE | Everything the bank owes at the attachment is blocked, incoming transfers that the banks have already settled included. Money that comes later is free. The bank may block a whole joint account if it does not know the parts | When the bank knows the parts. Whether it may pay the person who has only the use of the estate |
-| FR | A joint account is blocked in full, and the holders prove what is theirs. Heirs need a deed | Whether an account that needs all signatures can be attached. When a transfer that comes in counts as done. Whether one heir alone may object |
-| MA | The debtor's part is attached, by one text, and equal parts are assumed when the account closes | Whether a bank may accept a credit for an account that a death has closed. How much of a joint account an attachment reaches |
+| BE | An attachment blocks everything that the bank owes at that moment, with transfers that the banks have settled. One appeal ruling left later money free. A bank may block a whole joint account if it does not know the parts | When the bank knows the parts. Whether it may pay the person who only has the use of the estate |
+| FR | A joint account is blocked in full, and the holders prove what is theirs. Heirs need a deed, or for a small balance a statement signed by all of them | Whether an account that needs all signatures can be attached. When an incoming transfer counts as done. Whether one heir alone may object |
+| MA | The bank may block the account until the debtor's part is known. Equal parts are assumed when the account closes | How much of a joint account the attachment reaches. Whether a bank may accept money for an account that a death has closed |
 
-**Who can settle it.** A lawyer in each country. Whether a frozen instant credit counts as made available is a question for the European Commission or the European Payments Council.
+**Who can settle it.** A lawyer in each country. Whether a restricted instant credit counts as made available is a question for the European Commission or the European Payments Council.
 
-### 3. The bank wants money for itself, or corrects its own mistake
+### L4. The bank wants money for itself or corrects its mistake
 
 **Example.** A owes the bank €80 on a loan, and A and B have €200 on a joint account. Or the bank credited €30 by mistake, and then a creditor attaches the account.
 
-**Suggestion.** The bank takes nothing by itself. It asks, and it debits only with the holder's agreement or a court's order. Until then the bank carries the €30 or waits for the €80.
+**Suggestion. New** for the loan. The bank never takes a debt of one holder from a joint account by itself. It asks, and it needs the written agreement of every holder who does not owe the money. It takes nothing from attached or frozen money without a recorded right or a court order. A wrong €30 stays apart until then. The bank's own accidental transfer to an account that was already frozen by the EU can be corrected, as guidance of the Council allows.
 
-**Downside.** The bank can lose money that is really its own.
+**Who can lose.** The bank, which may not get back money that is its own.
 
-**Another way.** Allow it where a clear clause in the contract says so. Such clauses exist in some contracts, and French and Belgian sources call several of them unfair.
+**Another way.** Keep ACC-24 as it is drafted. It lets the bank take money after a recorded decision, with tests of the clause, the debt and the holders. More legal questions stay open with it.
 
 | Country | What the sources show | What no source settles |
 |---|---|---|
-| BE | A clause must name objective circumstances | Whether a loan of one holder can be taken from a joint balance |
-| FR | The highest court let no bank take back a transfer that it had credited unless the customer agreed or the contract said so. A clause that leaves the choice to the bank is unfair | Whether that also holds for a mistaken entry under an attachment |
+| BE | An opinion on mortgage loans asks that a clause names objective circumstances | Whether a loan of one holder can be taken from a joint balance |
+| FR | The highest court did not let a bank take back a credited transfer without the customer's agreement or a contract term. A commission and two courts found clauses unfair that leave the choice to the bank | Whether that also holds for a mistaken entry under an attachment. Whether set-off with one holder binds the other |
 | MA | A specialist writes that a bank corrects a wrong entry with a counter-entry, and relies on French authors | Whether an attachment changes that |
 
-**Who can settle it.** The contract first, then a lawyer on whether the clause is fair. This choice can also be left out: with “the bank takes nothing”, ACC-24 needs no more than a ban.
+**Who can settle it.** The contract first, then a lawyer on whether the clause is fair.
 
-### 4. An order given with a dead person's login
+### L5. An order with a dead person's login
 
 **Example.** A holder dies on Monday. On Tuesday somebody sends €50 with the login. The bank hears of the death on Friday.
 
-**Suggestion.** Treat it as a payment that the holder did not order. The bank gives the €50 back to the estate once, by the end of the next business day after it knows.
+**Suggestion.** Use the result of the draft. The holder did not order this payment. The bank gives the €50 back to the estate at once, and at the latest by the end of the next business day. The money stays apart until a person decides whether the bank may claim it back. At BE and FR a report after 13 months goes to a person instead.
 
-**Downside.** The bank loses €50 if a court later protects a bank that did not know. Relatives who paid a real bill of the dead person get the same treatment.
+**Who can lose.** The bank, if a court later protects a bank that did not know. Relatives who paid a real bill get the same treatment.
 
 **Another way.** Protect the bank as long as nobody told it. One French case and the title of a Moroccan ruling of 2026 point there.
 
 | Country | What the sources show | What no source settles |
 |---|---|---|
-| BE | A payment without the payer's consent is not authorised, whatever the bank knew. The banking ombudsman told a bank in 2010 to repay a debit after a death that nobody competent had ordered. There the bank knew of the death | An order given while the bank did not know |
-| FR | The same payment rule. An old ruling makes the bank prove that it did not know | The same |
-| MA | A bank is not freed by paying on an order that neither the holder nor an agent signed | Whether the bank is free as long as the heirs have told it nothing |
+| BE | A payment without the payer's consent is not authorised, whatever the bank knew. The banking ombudsman gave a non-binding opinion in 2010 on a debit after a death that nobody competent had ordered. The bank should repay what went beyond a reasonable funeral and did not follow it. That bank knew of the death | An order while the bank did not know |
+| FR | The same payment rule. A ruling of 1978 makes the bank prove that it did not know | The same |
+| MA | Paying on an order that neither the holder nor an agent signed does not free a bank | Whether the bank is free as long as the heirs have told it nothing |
 
 **Who can settle it.** A lawyer in each country.
 
-### 5. A payment between Europe and Morocco with missing or late proof
+### L6. A payment between Europe and Morocco
 
-**Example.** €100 arrives at FR on Friday for a customer of MA, and a name or purpose is missing until Wednesday. Or a customer withdraws a payment to Morocco after it was sent and before the dirhams were debited.
+**Example.** €100 arrives at FR on Friday for a customer of MA, and a name or the purpose is missing until Wednesday. Or a customer of MA withdraws a payment after it was sent and before the dirhams are debited.
 
-**Suggestion.** Tell the customer of the money and make it usable at once, and ask for the missing data beside that. Only a freeze, a recorded suspicion or a term that the law allows stops it. A withdrawal before the dirham debit counts for the customer, and the bank carries what it already paid. A report to an authority or a repayment never waits for the other.
+**Suggestion.** Use the results that the drafts have now.
 
-**Downside.** Money can be spent before its purpose is known, which is a risk with the exchange office. The bank can lose the amount of a late withdrawal.
+- Tell the customer at once that money has arrived and what is missing. Ask for it on the first day. Credit the money as soon as the required data are there. Money with complete data is usable at once, also if only an advice or another proof between the banks is late.
+- A withdrawal that reaches MA before the dirham debit counts. The bank carries what it has already paid.
+- A report to an authority and a repayment to a customer do not wait for each other.
 
-**Another way.** Leave payments with Morocco out until a lawyer has answered. That removes nine rules and one of three banks from the corridor. It is the clean way if Morocco comes later anyway.
+**Who can lose.** The payee, who waits for money that has arrived. MA, which may not get back what FR has paid out.
+
+**Another way.** Leave payments with Morocco out until a lawyer has answered. Eight of the nine rules then wait without harm. The ninth, R5, is about payments inside one bank and stays needed at BE and FR.
 
 | Country | What the sources show | What no source settles |
 |---|---|---|
-| BE and FR | The usual time limits do not cover the leg outside Europe. Money that has arrived for the payee must be usable | Whether missing data allow a hold on it. What is owed after part of a payment is cancelled |
-| MA | An order can be withdrawn until the debit. Purpose and proof must be on file | When a withdrawal counts against the bank that has already paid FR. Which report goes to whom and by when |
+| BE and FR | The usual time limits do not cover the leg outside Europe. A bank decides by its own risk rules whether it asks, refuses or waits when data are missing | How long money may wait for data. When a withdrawal counts between the banks. What is owed after a part of the payment is cancelled |
+| MA | An order can be withdrawn until the debit. Names, account and purpose must be there at every amount | Who carries what FR has paid. Which report goes to whom and by when |
 
-**Who can settle it.** The exchange office and a lawyer at MA, and the contract between the three banks. Who bears a difference in the exchange rate, G004 with COR-05, COR-06 and FX-05, is not a legal question. It is a business choice of the owner and is question 9 in [[Owner-Choices]] in part.
+**Who can settle it.** The exchange office, a lawyer and the contract between the three banks.
 
-### 6. An instant payment without a result and the daily limit
+**Not in this list.** Who bears a difference in the exchange rate after a booked exchange is G004, with COR-05, COR-06 and FX-05. The price is a business choice of the owner. Whether the bank may collect a shortfall is a legal question too, Q018, and is not counted among the 18. Question 9 in [[Owner-Choices]] covers a part.
 
-**Example.** The customer has a limit of €1,000 a day and has used €900. An instant payment of €50 gets no answer, so the money is usable again. Then the customer orders €50.01.
+### L7. An instant payment without a result and the daily limit
 
-**Suggestion.** The open €50 keeps counting toward the limit until its result is known, and the bank says so. The €50.01 is refused, €50 would pass. No money is held for it.
+**Example.** The customer has a limit of €1,000 a day and has used €900. An instant payment of €50 gets no answer, so the money is usable again. Then the customer orders €50.01 on the same day.
 
-**Downside.** A customer can be stopped by a payment that never happened. The law allows a refusal only for agreed reasons, so the contract must say it.
+**Suggestion. New.** The open €50 counts toward the limit of that day until its result is known, and the bank says so. The €50.01 is refused, and €50 would pass. No money is held for the first payment. The contract names this.
 
-**Another way.** Do not count it. The customer can then pay more than €1,000 on one day if the first payment did arrive.
+**Who can lose.** The customer, who can be stopped by a payment that never happened. The bank, if the law does not accept this reason for a refusal.
 
-**What the sources show.** At BE and FR the money must be usable again at once, so a new hold in its place is not allowed without its own ground. No source says whether the limit may still count the payment.
+**Another way.** Do not count it. The customer can then pay more than €1,000 on one day if the first payment did arrive. Today LIM-01 only compares both ways.
 
-**Who can settle it.** The contract with the customer can settle most of it. A lawyer should say whether such a clause is allowed. No question at MA.
+**What the sources show, at BE and FR.** The money must be usable again at once, so a new hold in its place is doubtful. A bank may refuse an order that meets all agreed conditions only if the law forbids the payment. No source says whether the limit may count a payment without a result. MA has no instant payments.
 
-### 7. An ordinary payment without proof of arrival
+**Who can settle it.** A lawyer, on whether such a term is allowed. Then the contract.
 
-**Example.** €50 was debited. The next business day ends and nothing shows that the other bank received it. Two weeks later proof arrives that it did.
+### L8. An ordinary payment without proof of arrival
 
-**Suggestion.** Give the €50 back at the latest when the payer reports it and the proof is still missing. If the proof comes later, the payer keeps the money, and the bank only asks for it. A withdrawal of an order placed after 16:00 or on a closed day counts if it reaches the bank before the day on which the order counts as received.
+**Example.** €50 was debited. The next business day ends, and nothing shows that the other bank received it. Two weeks later proof arrives that it did.
 
-**Downside.** The bank pays twice if the payment did arrive and the payer does not give the money back.
+**Suggestion. New.** The bank gives the €50 back when the next business day has ended without proof, also if the payer has not complained. If the proof comes later, the payer keeps the money, and the bank only asks for it. A withdrawal counts if it reaches the bank before the order counts as received. This matters for an order after 16:00 or on a closed day.
 
-**Another way.** Wait for the result and give nothing back until a failure is proven. The law puts the proof on the bank, so this is the weaker reading.
+**Who can lose.** The bank, which pays twice if the payment did arrive and the payer returns nothing. A fault at the service can make that many payments at once.
 
-**What the sources show.** At BE and FR the payer's bank must prove that the money arrived in time. No text gives it extra time to look, and none says that missing proof alone is enough. No question at MA.
+**Another way.** Give it back only when the payer reports it, and tell the payer at once that the proof is missing. Fewer payments are then paid twice, and a payer who does not react waits. Today SCT-22 leaves every case to a person.
+
+**What the sources show, at BE and FR.** The payer's bank must prove that the money arrived in time. No text gives it extra time to look, and none says that missing proof alone is enough. The question does not arise at MA under these rules.
 
 **Who can settle it.** A lawyer at BE and at FR.
 
+## What stays with a person
+
+These smaller points have no suggested result here. A person decides them, as today.
+
+- An order of one joint holder if no signing agreement can be found, G017.
+- The day from which a loss of capacity counts, G016.
+- Whether a bank is free if it paid a share on a deed that later proves incomplete, G016. Whether a Belgian bank must count the advance of a partner against their share. Whether it may pay heirs money that a payer has asked back.
+- Whether the court officer must approve a transfer first in a Moroccan safeguard, G016.
+- A payment that the bank sent by mistake after it had recorded the restriction, G015.
+
+A rule that holds one of them stays open in that part, even with a yes to every choice.
+
 ## What could be left out
 
-- **Joint accounts.** Without them the five rules ACC-20 to ACC-24 go, and with them the hardest part of choices 1 to 3.
-- **Payments with Morocco**, see choice 5.
-- **A bank that pays itself**, see choice 3.
-- Attachments, freezes, deaths and insolvencies cannot be left out of a product for real customers. A first release can keep them away by its limits.
+- **Joint accounts.** The five rules ACC-20 to ACC-24 are then not needed.
+- **Payments with Morocco**, see L6.
+- **A bank that pays itself from a joint account**, see L4.
+- Attachments, freezes, deaths and insolvencies cannot be left out of a product for real customers.
 
 ## Two points outside the known gaps
 
-- **A login by letter or through another provider.** FLG-02 allows three ways to hand over a login. No source read says whether a code from a registered letter proves the person strongly enough. Handing it over in person avoids the question. It should become a question of its own before one of the other ways is approved.
-- **An alert that is still open at the time limit.** The law gives few reasons to refuse an order. [[Stopped-Payments]] refuses it at BE and marks this as a risk. One French guideline speaks for waiting and an EU article speaks against a refusal. The owner and the reviewers of [[Payment-Checks]] know the risk, but no gap records it.
+- **A login by letter or through another provider.** FLG-02 allows three ways to hand over a login. No source read says whether a code from a registered letter proves the person strongly enough. Handing it over in person avoids the question.
+- **An alert that is still open at the time limit.** The law gives few reasons to refuse an order. [[Stopped-Payments]] refuses it at BE and marks this as a legal risk.
 
-Neither is a gap in [[Knowledge-Gaps]] yet.
+Neither is in [[Knowledge-Gaps]] yet. Both need a question of their own before the rules that depend on them are approved for more than the first release.
 
 ## Questions for a lawyer
 
-All facts are made up. Amounts and dates are only there to fix the order of events. Please say for each answer which text or ruling it rests on, and whether it is certain.
+This is not the same list of 18. It joins and splits the recorded questions, whose numbers stand in brackets. All facts are made up. The customer is a private person unless the question says otherwise, the account is in euros, at MA in dirhams, and the payment is an ordinary transfer. Please say which text or ruling an answer rests on and how certain it is.
 
-**Belgium, France and Morocco, each for its own law**
+**For Belgium, France and Morocco, each for its own law**
 
-1. A customer orders €50 on Monday. The bank debits the account, or only holds the money, and sends the payment. On Tuesday, before the banks settle, an attachment reaches the bank. Does the attachment reach the €50? Must the bank try to stop the payment? Would the answer change if the payment had not left the bank?
-2. The same with an asset freeze instead of the attachment.
-3. The same with the death of the customer, once with a bank that knows and once with a bank that does not.
-4. The same with a judgment that opens a liquidation or bankruptcy, and with one that opens a reorganisation. Can the bank claim the €50 from the payee?
-5. The same on a joint account when the other holder ordered the payment. May the other holder go on ordering? Does an heir's objection reach a payment that has left?
-6. Somebody uses the login of a dead customer. The bank does not know of the death. Must it repay?
-7. An account of two people is attached for the debt of one. How much is blocked, and what must the other one prove?
-8. Money arrives after the attachment, the death or the judgment. Who gets it? May a bank pay one heir a share, or pay the person who has only the use of the estate?
-9. The bank credited €30 by mistake before the attachment. May it take the €30 back?
-10. May a bank take the loan debt of one holder from a joint account if the contract says so?
-11. The bank ends the contract while a payment is under way. May it keep the money for it?
+1. A customer with €200 orders €50 on Monday. A creditor claims €500, and the attachment reaches the bank on Tuesday, before the banks settle. (a) The bank debited the account on Monday. (b) It only holds the money. Does the attachment reach the €50? Must the bank ask the service to cancel the payment while that is possible? What if the bank has not sent it yet, or sent it by mistake after the attachment? Is it different for a protective attachment, a tax attachment or a European account preservation order? (Q022)
+2. The same with an asset freeze of the payer on a UN, an EU or a national list. (Q022)
+3. The same with the death of the customer, and with a judgment that a person can no longer decide alone. The bank learns of it (a) before the sending, (b) between sending and settlement, (c) after the settlement. (Q030)
+4. The customer is a company. A judgment opens (a) a liquidation or bankruptcy, (b) a reorganisation in which the company keeps control. The €50 paid (c) an invoice from before the judgment, (d) a new one. May the debit stand? Can the bank claim the €50 from the payee, also if it knew? (Q031)
+5. A and B have a joint account on which each may order alone. B orders €50, and then A dies or goes bankrupt. May the payment be completed? May B go on ordering? Does an objection of one heir stop a payment that has left, or new orders? What if nobody can find the agreement on who may sign? (Q034, Q035, Q036)
+6. A customer dies on Monday. Somebody uses the login on Tuesday, and the heirs tell the bank on Friday. Must the bank repay? Does it matter that the customer had kept the login carelessly? (Q037)
+7. The joint account of A and B holds €200. A creditor of A alone claims €500. (a) Each may order alone, (b) both must sign. How much is blocked, and what must B prove? (Q038)
+8. €80 arrives after the attachment, the death or the judgment. Who gets it? May the bank pay one heir a share, or pay the person who only has the use of the estate? Can a creditor of one heir attach that share? (Q023, Q032)
+9. The bank credited €30 by mistake, and then an attachment arrived. May the bank take the €30 back without the holder or the court? (Q023)
+10. The contract lets the bank set off its claims against all accounts of a customer. A owes €80 on a loan. May the bank take it from the joint account of A and B? (Q039)
+11. The bank ends the contract with the notice that the law asks for. A payment of €50 left on the last day and settles on the next. The contract is silent. May the bank keep the €50 for it? (Q033)
 
-**Belgium and France only**
+**For Belgium and France**
 
-12. An ordinary payment was debited. The next business day has ended without proof that the other bank received it. Must the bank give the money back at once, only after the customer reports it, or only when a failure is proven? If proof comes later, may the bank claim the money back?
-13. An instant payment has no result, and the money is usable again. May the bank still count it toward the customer's daily limit and refuse the next payment?
-14. An instant payment reaches a frozen payee, or the account of a dead one, and is kept apart. Was it made available?
+12. An ordinary payment of a consumer was debited. The next business day has ended without proof that the other bank received it, and nothing shows a failure. Must the bank give the money back at once, or only after the customer reports it? If proof comes later, may it claim the money back? (Q013)
+13. The customer orders at 18:00, after the bank's cut-off, and withdraws at 23:00. Does the withdrawal count? (Q013)
+14. An instant payment has no result, and the money is usable again. May the bank count it toward the agreed daily limit and refuse the next payment? May it place a new hold? (Q006, Q012)
+15. An instant payment is credited to an account that is frozen or belongs to a dead person, and nobody can use it. Was it made available to the payee? (Q023, Q032)
+16. FR passes a payment between a customer of BE or FR and a customer of MA. The payer's address or the purpose is missing. How long may each bank wait, and what does it owe the customer meanwhile? When does a withdrawal still count? Which reports are due after a part of the payment is cancelled? (Q015, Q016, Q017)
 
-**Morocco only**
+**For Morocco**
 
-15. Which operations are “in progress” when an account closes under Articles 503 to 505 of the Commercial Code?
-16. Must the court officer in a safeguard approve a transfer before it is sent?
-17. Can a customer withdraw a transfer to a foreign bank after it was sent and before the dirhams were debited? Does that still count after an attachment, and who then gets the money?
-18. Money from abroad arrives with missing data. May the bank hold it, and which reports are due by when?
+17. Which operations are in progress when an account closes under Articles 503 to 505 of the Commercial Code? Does Article 505 or Article 690 prevail for a payment that left before a liquidation judgment? Must the court officer in a safeguard approve a transfer before it is sent? (Q030, Q031)
+18. A customer withdraws a transfer in euros after MA sent it and before the dirhams are debited, (a) before and (b) after FR has booked it. Does the withdrawal count? Does it still count after an attachment, and who then gets the money? Euros arrive with a missing name or purpose. How long may the bank hold them, and which reports are due by when? (Q015, Q016, Q017, Q022)
 
 [[Legal-Opinions]] holds the arguments for and against, by question and country. [[Legal-Question-Search]] says what was read, what was searched without result and what could not be opened.
