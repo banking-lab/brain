@@ -14,7 +14,7 @@ A letter goes to the wrong person, an employee reads the file of a neighbour, a 
 - The *lead* is a named employee who is on duty for leaks at every hour of every day. The *privacy officer* of [[Personal-Data]] decides about the danger, and a named deputy does so at night and on closed days. Nobody who caused the leak or is suspected of it takes one of these parts.
 - The *data authority* is the data protection authority at BE, the CNIL at FR and the CNDP at MA.
 
-**Counting.** Hours run on every day, also at night and on closed days. They count from the minute in the record.
+**Counting.** Hours run on every day, also at night and on closed days. They count from the minute in the record. The bank counts the hours that have really passed, also when the clocks change to summer or winter time.
 
 | Rule | Condition | Decision |
 |---|---|---|
@@ -35,15 +35,15 @@ A letter goes to the wrong person, an employee reads the file of a neighbour, a 
 2. *Stop it.* The lead closes the way by which data leave: a page, an access, a batch of letters, a link. A list that still goes out is stopped before anybody knows how many people it touched.
 3. *Keep the proof.* The letter, the message, the list of looks into the file and the records of the system stay as they are. Under OPS-05 an open case holds them.
 4. *Look for the other half.* If one person got the letter of another, somebody else may have theirs. The lead checks the whole batch, the same hour and the same template.
-5. *Other rules start now.* If a login, a secret code or a key may be known, LGN-01 or KEY-05 applies at once. If an address or a number was changed by a thief, LGN-07 applies.
+5. *Other rules start now.* If a login, a secret code or a key may be known, LGN-01, LGN-02, FLG-04 or KEY-05 applies at once. If an address or a number was changed by a thief, LGN-07 applies.
 
 ## Was it a leak
 
 1. *Limit.* The lead decides within 24 hours after the first sign. The guidance knows a short check and names no limit for all cases. It gives 24 hours as an example (S688).
 2. *Still not clear.* After 24 hours the bank treats the leak as noticed if one recorded fact speaks for it, such as a look into the file without a purpose at the time in question. The time in the record is then the end of the 24 hours. This is a local choice, so that nobody can wait for certainty.
-3. *Nothing speaks for it.* The bank records what it checked and closes the case. If a person had reported it, they hear what was checked and that nothing was found. The bank does not say that nothing happened if it cannot know that.
+3. *Nothing speaks for it.* The bank records what it checked and closes the case. If a person had reported it, they hear what was checked and “We found no look without a purpose and no other sign of a leak”, and then the sentences of **What the bank does not show** in [[Personal-Data]]. Everybody gets these words. The bank does not say that nothing happened if it cannot know that.
 4. *A look that nobody can explain* counts as one without a purpose. The bank must be able to show why a file was opened. The Belgian authority warned a bank that could not (S694).
-5. *Data out of reach.* A failure that nobody planned is a leak in the sense of this note as soon as it keeps people from their data or their money. **The danger** decides what follows. A loss that a complete copy repairs in time harms nobody, and it is recorded.
+5. *Data out of reach.* A failure that nobody planned is a leak in the sense of this note as soon as it keeps people from their data or their money. **The danger** decides what follows. A loss that a complete copy repairs in time is likely to harm nobody if no one without a right was in the system. It is recorded. If somebody was, for example a thief who locked the data and asks for money, the bank also finds out whether data were seen or taken. A good copy does not answer that.
 
 ## Getting the data back
 
@@ -57,12 +57,12 @@ A letter goes to the wrong person, an employee reads the file of a neighbour, a 
 
 ## The danger
 
-The privacy officer decides within 24 hours after the bank noticed the leak, for each person or each group with the same data. If a fact is missing, the higher step counts until it is known.
+The privacy officer decides within 24 hours after the bank noticed the leak, for each person or each group with the same data. If a fact is missing, the higher step counts until it is known. If a promised letter does not come, point 2 of **Getting the data back** applies and the bank decides again.
 
 | Step | When | Examples | What follows |
 |---|---|---|---|
 | None likely | Nobody can use the data, or the receiver is bound by secrecy and has confirmed that the data are gone | An encrypted computer is stolen, the key is safe and a complete copy exists. A letter comes back unopened. A tax adviser got the paper of another client of the bank and has destroyed it | Record |
-| Some | Few and ordinary data reached one known stranger who gave them back and has no link to the person | A customer opened the letter with one statement of another and returned it. An e-mail showed the addresses of 50 customers to each other | Record, and tell the data authority |
+| Some | Few and ordinary data reached strangers whom the bank knows and who have no link to the person. They have returned or deleted the data, or have confirmed that they will, and nothing speaks against that | A customer opened the letter with one statement of another and returned it. An e-mail showed the addresses of 50 customers to each other | Record, and tell the data authority |
 | High | The data help somebody to take money or to pass as the person, or they went to somebody who may use them against the person, or they cannot be found again, or the harm cannot be undone | Login data, a copy of an identity document, telephone number with birthday and account. Any account data in the hands of a thief or of a person close to the customer, such as a former partner. The address of a person who hides from somebody. A payment that went wrong because data were changed | Record, tell the data authority and tell the person |
 
 1. *One person is enough.* A leak about one customer can be a high danger. A large number raises the danger and a small one does not lower it.
@@ -83,7 +83,7 @@ The privacy officer decides within 24 hours after the bank noticed the leak, for
 
 ## Telling the person
 
-1. *When.* As soon as the danger is found to be high. On the same day if the person can still protect themselves, and otherwise by the end of the next calendar day. The law at BE and FR says “without undue delay”, and the day is a local choice. A missing detail or the notice to the authority is no reason to wait.
+1. *When.* As soon as the danger is found to be high. If the person can still protect themselves, at once and at the latest 12 hours after the decision. Otherwise by the end of the next calendar day. The law at BE and FR says “without undue delay”. The 12 hours and the day are a local choice. A missing detail or the notice to the authority is no reason to wait.
 2. *A message of its own.* It has a clear title and holds nothing else, no other news and no advertising. Everything in point 3 stands in the first message itself and not only behind a link or a telephone number. The CNIL fined a firm whose e-mail left out what could follow (S696).
 3. *What it says*, in plain words:
    - what happened and when,
@@ -95,14 +95,14 @@ The privacy officer decides within 24 hours after the bank noticed the leak, for
    - how to reach the privacy officer and that they can complain to the data authority,
    - that the bank never asks for a code or a login.
 4. *Last sentences.* Every such message ends with the sentences of **What the bank does not show** in [[Personal-Data]], the same for everybody. They give no sign that there is more.
-5. *The way.* The bank uses a contact that the leak did not touch. If a thief may read the mailbox, the telephone or the post, it does not use that one. It uses the language of the contract and the form that the person chose, as INF-09 asks. A person with danger on the same day is also called.
+5. *The way.* The bank uses a contact that the leak did not touch. If a thief may read the mailbox, the telephone or the post, it does not use that one. It uses the language of the contract and the form that the person chose, as INF-09 asks. A person who can still protect themselves is also called.
 6. *Not reached.* If a message comes back, the bank tries every other contact that it has on the next calendar day. It does not wait for the next visit, as **Not delivered** in [[Customer-Information]] otherwise allows.
 7. *No contact at all*, or an effort out of proportion for many people without an account: a public text that is as easy to find, with a number to call. It names nobody. Whoever gets in touch later hears what concerns them.
 8. *Joint account.* Each holder whose data left gets an own message. The bank tells a verified representative instead if the person cannot act, and the person too if they can understand it.
 9. *Somebody close was the stranger.* The message does not name them on its own. If the person asks who it was, the privacy officer weighs that, as point 5 of **The copy** in [[Personal-Data]] says for an employee. If life or health is in danger, the bank says what the person needs for their safety.
 10. *The police ask to wait.* The bank waits only if a police or judicial authority asks for it in writing and says why. The case names a day on which the bank asks again, at the latest after ten business days. When the reason ends, the message goes out on the same day. If waiting puts somebody in danger, counsel decides at once.
 11. *When the bank need not tell.* The data cannot be read by the stranger, or the bank has removed the high danger before anything could happen. The record says which and why. The data authority can still order the message.
-12. *A person asks* whether their data were in a leak. They get a true answer within two business days, also if the danger was small. For the control file point 3 of **If the data are secret** applies.
+12. *A person asks* whether their data were in a leak. Everybody gets the same frame within two business days. First come the leaks of their service data, also those with a small danger. Then follows “Apart from what these sentences speak of, we found no leak of your data”, and then the sentences. Without any leak the answer is this frame alone.
 13. *Money.* A payment that was not ordered follows EXC-07 to EXC-12. Somebody who wants compensation makes a complaint under [[Customer-Complaints]]. The message does not ask anybody to give up a right.
 
 ## If the data are secret
@@ -111,16 +111,16 @@ This is about the control file of [[Personal-Data]], the questions of authoritie
 
 1. *Compliance takes over the case* as soon as such data are touched. Only the people who need it for the leak learn of the content.
 2. *The stranger* is asked for silence too and does not hear what the paper means.
-3. *The person.* A question from them gets the sentences and no other word about the control file.
+3. *The person.* A question from them gets the frame of point 12 of **Telling the person** and no other word about the control file.
 
 | Bank | Does the bank tell the person of the high danger | Does it tell the data authority |
 |---|---|---|
 | BE | No, for data that the bank collected for the checks on crime money. S520 Art 65 takes away this message | Yes. The article does not take away this notice |
-| FR | No text read lifts the duty for these checks. S335 L. 561‑18 forbids to say that a report exists. A decree lists the exceptions that S652 Art 58 allows, and it was not read. So counsel decides before the time in **Telling the person** ends | Yes |
-| MA | No. S253 forbids to reveal a report, and no duty to tell the person was read | Yes, as in **Telling the data authority** |
+| FR | No text read lifts the duty for these checks. S335 L. 561‑18 forbids to say that a report exists. A decree lists the exceptions that S652 Art 58 allows, and it was not read. So counsel decides before the time in **Telling the person** ends. Without a decision by then the bank sends nothing about the secret data and records why. The last decision maker then asks counsel every day | Yes |
+| MA | No. S253 forbids to reveal a report. For an alert and other papers of the checks silence is a local choice. No duty to tell the person was read | Yes, as in **Telling the data authority** |
 
 4. *What the authority hears.* That papers from the checks which the law orders were seen by a stranger, how many people it touches and what the bank did. It does not hear whether a report exists or about whom, unless it asks and the law lets the bank answer. Counsel reads the notice first, and the 72 hours do not stop for that.
-5. *Mixed leaks.* If service data of the same person left too, the person hears of these. The message does not say that something is missing. It ends with the sentences, like every other one.
+5. *Mixed leaks.* If service data of the same person left too, their danger is judged as if the secret data had not left. If it is high by itself, the person gets the message of DLK-06 about the service data, at the same time as everybody else with the same data. If it is not, no message goes out, because it would show that there is more. The message does not say that something is missing. It ends with the sentences, like every other one.
 6. *A question of an authority* that a stranger has seen. The desk tells that authority on the same day, because its inquiry can suffer. The law at BE above does not cover such questions by itself. Counsel decides whether the person can be told, and asks the authority for its view. If the message waits, the bank asks again every ten business days.
 7. *Listed names.* No law that closes these papers was read. Counsel decides, and secrecy alone is no reason to be silent about a high danger.
 8. *Safety first.* If a leak of secret data puts life or health in danger, the bank asks the police or the authority for protection at once. Counsel decides on the same day what the person must hear.
@@ -130,32 +130,42 @@ This is about the control file of [[Personal-Data]], the questions of authoritie
 
 This is a second and separate notice. It depends on the size of the failure and not on the danger to a person. One notice never replaces the other.
 
-1. *Record.* The bank records every incident in its systems and its payment services, also one without personal data.
-2. *Major or not.* The lead classifies it within 20 hours after the first sign, and again when a fact changes. The 20 hours are a local choice that leaves four for the report. At BE and FR an incident is major if it hits a service that the law calls critical (S687 Art 6) and at least one of these is true:
-   - somebody entered the systems with bad intent, and data could be lost by it (S687 Art 8 and 9),
-   - two or more of these are met: more than 10 percent of the clients of the service or more than 100,000 are touched, or more than 30 percent of the other banks, or more than 10 percent of the usual daily payments by number or amount; the public or the press notices it; it lasts more than 24 hours, or a critical service is down for more than two; it reaches two or more EU countries; a loss of data harms the aims or the legal duties of the bank; it costs more than €100,000.
+1. *Record.* The bank records every incident in its systems and its payment services, also one without personal data. The law at BE and FR counts an incident in a payment service whether or not a computer failed (S613 Art 3 and 23). So a lost batch of statements on paper is judged here too.
+2. *Major or not.* The lead classifies it within 20 hours after the first sign, and again when a fact changes. The 20 hours are a local choice that leaves four for the report. At BE and FR both of these must be true:
+   - *The service counts* (S687 Art 6). The incident hits a system behind a critical or important function, or a service that needs a licence or is supervised, or it is itself a successful break-in.
+   - *It is large* (S687 Art 8 and 9). Either somebody broke in with bad intent and data can be lost by it, or two or more of these lines are met.
+
+| Line | Met if |
+|---|---|
+| People and payments | More than 10 percent of the clients of the service or more than 100,000, more than 30 percent of the other banks, more than 10 percent of the usual daily payments by number or amount, or a client or bank of special weight |
+| Good name | The press reports it, different clients complain again and again, the bank may fail a duty towards its supervisor, or it may lose clients to an extent that hurts it |
+| Time | It lasts more than 24 hours, or a critical service is down for more than two |
+| Countries | Two or more EU countries feel it |
+| Data | A loss of data harms the aims or the legal duties of the bank |
+| Money | It costs more than €100,000 |
+
 3. *Small and again.* Every month the bank looks for incidents with one cause that came at least twice in six months. If together they reach point 2, they count as one major incident.
 
 | | BE and FR (S686 Art 5) | MA |
 |---|---|---|
-| First report | Within four hours after the incident was classified as major, and within 24 hours after the bank became aware of it. If it becomes major only later, within four hours from then | The same (S690 Art 36) |
+| First report | Within four hours after the incident was classified as major, and within 24 hours after the bank became aware of it. If it becomes major only later, within four hours from then | Within four hours after the class and never later than 24 hours after the detection (S690 Art 36). The directive has no line for an incident that becomes major later. MA then reports at once and says why |
 | Next report | Within 72 hours after the first, also without news, and when service is back | Within three days after the first |
 | Last report | Within one month after the latest of these. If the day is closed, by noon of the next working day | When the incident is under control, and at the latest three weeks after the first |
 | To whom | The financial supervisor of the bank | Bank Al-Maghrib |
 | Closed days | The first and the next report do not wait for a working day | The directive has no exception |
 
-4. *MA before May 2028.* The directive of Bank Al-Maghrib (S690) applies from 5 May 2028. MA follows it from the start, as a local choice. It names criteria and no numbers. MA uses the numbers of point 2 without the one on EU countries.
+4. *MA before May 2028.* The directive of Bank Al-Maghrib (S690) applies from 5 May 2028. MA follows it from the start, as a local choice. It asks the bank to set its own criteria and gives a list of what they must cover, without numbers (S690 Art 35). MA uses the lines of point 2 without the one on EU countries. It adds the effect on staff and on firms that it depends on, on the stability of the banks as a whole, on the trail of the data and on national security.
 5. *MA and the cyber authority.* A body that the state has named as vital declares an incident in its systems to the DGSSI as soon as it learns of it (S691 Art 8 and 14). Banking is one of the sectors (S692). The list of the bodies is secret. MA therefore acts as if it were on it. It sends what it knows at once and completes it later (S693).
-6. *Late.* The bank tells the supervisor before the time ends that it will be late, and why.
+6. *Late.* The bank tells the supervisor before the time ends that it will be late, and why (S686 Art 5). At MA this is a local choice.
 7. *Clients.* If a major incident touches the money interests of clients, BE and FR tell them as soon as they know of it, with what the bank has done (S613 Art 19). That holds for companies too, and for a leak that is no danger to a person. MA does the same as a local choice. If the same person also has to be told under DLK-06, one message can serve both if it holds everything.
 8. *Secret papers* stay out of this report as they stay out of the notice to the data authority.
 
 ## Others
 
-1. *A firm that works for the bank* tells it at once and at the latest 24 hours after it noticed a leak, on every day and at any hour. It does not judge the danger first. The 24 hours are a proposed value for the contract, because the law says only “without undue delay”. The 72 hours of the bank start when the firm tells it, or earlier if the bank knew.
-2. *Whose data.* Each bank decides about its own customers and tells its own authority. BE does not do it for FR or MA.
-3. *Another bank got data by mistake*, for example a message with the wrong receiver. It tells the sender on the same day, uses the data for nothing and keeps only what its own rules on messages make it keep. It does not write to the customer of the other bank.
-4. *A bank whose failure touches the customers of others*, such as FR as the correspondent of MA. It tells the other banks at once, so that they can judge the danger for their customers. If a law forbids that, compliance decides what can be said.
+1. *A firm that works for the bank* tells it at once and at the latest 24 hours after it noticed a leak, on every day and at any hour. It does not judge the danger first. The 24 hours are a proposed value for the contract, because the law at BE and FR says only “without undue delay”. The directive at MA leaves the time to the contract (S690 Art 22). The 72 hours of the bank start when the firm tells it, or earlier if the bank knew.
+2. *Whose data.* Each bank decides about the data for which it is responsible and tells its own authority. BE does not do it for FR or MA.
+3. *Another bank got data by mistake*, for example a message with the wrong receiver. It tells the sender on the same day, uses the data for nothing, keeps only what its own rules on messages make it keep and confirms that in writing. It does not write to the customer of the other bank.
+4. *A bank whose failure touches the customers of others*, such as FR as the correspondent of MA. It tells the other banks at once, so that they can judge the danger for their customers. If FR decided itself why and how it used the data, it also follows DLK-04 to DLK-07 for them, also for people who are not its customers. If it only worked on behalf of the other bank, point 1 applies. Counsel decides a doubt, and the 72 hours do not stop for it. If a law forbids that, compliance decides what can be said.
 5. *An authority lost the data* that it had received lawfully. That is a matter for this authority. The bank still helps a customer who asks how to protect the account.
 
 ## The record

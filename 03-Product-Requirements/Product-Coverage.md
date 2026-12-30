@@ -74,7 +74,7 @@ On 30 December 2026 Banking Lab Evals wrote its own list of 40 journeys for a ne
 
 Most of these exclusions are choices of a draft. The words of EXC-07 on cards and payment initiation were approved with that rule. The owner has not answered question 2.
 
-**Not checked yet.** The same comparison lists eight more journeys that the notes name only in part: staff roles, a customer who cannot use the usual channel or language, migration, settlement money, screening with a new list, access for an auditor, a setting for the whole bank, and the loss of a site. It also found no word on interest, on viewing an account through another provider and on an accidental leak of data. Nobody has compared these eleven with the rule notes since then, so they have no state here. Task `partly-named-journeys`.
+**Not checked yet.** The same comparison lists eight more journeys that the notes name only in part: staff roles, a customer who cannot use the usual channel or language, migration, settlement money, screening with a new list, access for an auditor, a setting for the whole bank, and the loss of a site. It also found no word on interest and on viewing an account through another provider. A leak of data was the eleventh and has its own line above. Nobody has compared the other ten with the rule notes since then, so they have no state here. Task `partly-named-journeys`.
 
 ## Installations to compare
 

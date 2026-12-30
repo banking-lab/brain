@@ -282,15 +282,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PDA-07 | [[Personal-Data]] | mixed | S660 S254 S520 | PDA-02 | [[Personal-Data-Cases]] |
 | PDA-08 | [[Personal-Data]] | mixed | S652 S653 S655 S660 S648 S254 S657 | PDA-02 ACC-18 MND-01 OPN-05 FLG-07 | [[Personal-Data-Cases]] |
 | PDA-09 | [[Personal-Data]] | mixed | S660 S648 S662 S254 S656 S658 S657 | PDA-02 PER-01 CPL-04 | [[Personal-Data-Cases]] |
-| DLK-01 | [[Data-Leaks]] | mixed | S660 S688 | OPS-05 LGN-01 LGN-07 KEY-05 | [[Data-Leak-Cases]] |
+| DLK-01 | [[Data-Leaks]] | mixed | S660 S688 | OPS-05 LGN-01 LGN-02 LGN-07 FLG-04 KEY-05 | [[Data-Leak-Cases]] |
 | DLK-02 | [[Data-Leaks]] | mixed | S660 S688 S694 | DLK-01 | [[Data-Leak-Cases]] |
 | DLK-03 | [[Data-Leaks]] | mixed | S688 | DLK-01 | [[Data-Leak-Cases]] |
 | DLK-04 | [[Data-Leaks]] | mixed | S660 S688 S689 | DLK-02 | [[Data-Leak-Cases]] |
-| DLK-05 | [[Data-Leaks]] | mixed | S660 S688 S698 S254 S697 S690 | DLK-04 PDA-02 | [[Data-Leak-Cases]] |
+| DLK-05 | [[Data-Leaks]] | mixed | S660 S688 S698 S254 S697 | DLK-04 PDA-02 | [[Data-Leak-Cases]] |
 | DLK-06 | [[Data-Leaks]] | mixed | S660 S688 S689 S696 S613 | DLK-04 PDA-03 PDA-04 INF-09 CPL-01 EXC-07 LGN-01 | [[Data-Leak-Cases]] |
 | DLK-07 | [[Data-Leaks]] | mixed | S660 S520 S335 S652 S253 S254 | DLK-05 DLK-06 AUQ-03 AUQ-05 PDA-04 | [[Data-Leak-Cases]] |
 | DLK-08 | [[Data-Leaks]] | mixed | S613 S686 S687 S690 S691 S692 S693 | DLK-01 OPS-03 | [[Data-Leak-Cases]] |
-| DLK-09 | [[Data-Leaks]] | mixed | S660 S688 S690 | DLK-05 DLK-06 DLK-07 | [[Data-Leak-Cases]] |
+| DLK-09 | [[Data-Leaks]] | mixed | S660 S688 S690 | DLK-04 DLK-05 DLK-06 DLK-07 | [[Data-Leak-Cases]] |
 | DLK-10 | [[Data-Leaks]] | mixed | S660 S688 | DLK-04 PDA-06 DAY-04 OPS-05 | [[Data-Leak-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
