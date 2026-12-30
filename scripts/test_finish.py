@@ -148,13 +148,19 @@ class RepeatTests(unittest.TestCase):
         for name in [k for k in os.environ if k == "CI" or k.startswith("GIT_")]:
             del os.environ[name]
         self.git("init", "-q")
-        for name in ("check_vault", "research", "shift_left"):
+        for name in ("check_vault", "research", "shift_left", "release"):
             Path(f"scripts/{name}.py").write_text("")
         self.checks("")
         self.git("add", "-A")
 
     def git(self, *args):
         subprocess.run(["git", *args], check=True)
+
+    def test_a_failing_count_of_the_first_release_stops_the_check(self):
+        Path("scripts/release.py").write_text("raise SystemExit(1)")
+        self.git("add", "-A")
+        with self.assertRaises(SystemExit):
+            validate.validate()
 
     def checks(self, extra):
         Path("scripts/test_sample.py").write_text(
