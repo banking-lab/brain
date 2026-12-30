@@ -111,11 +111,10 @@ These drafts would handle the events of [[Handed-Over-Cases]] to their end. The 
 | Wrong payee | WAP-02, WAP-04 |
 | Fear that the payer is deceived, freeze on the wrong person | SUS-07, SUS-11 |
 | Complaint, missing or wrong text | CPL-01, INF-10 |
-| Wrong entry on a restricted or closing account | ACC-28 |
 | What the bank owes while no result is proven | SCT-22 |
 | Key in other hands | KEY-05, KEY-06 |
 
-A start from an older copy (SYS-08) has no line there. Step 8 brings that rule in.
+A start from an older copy (SYS-08) has no line there. Step 8 brings that rule in. Neither has a wrong entry on a restricted or closing account (ACC-28). BOK-02 keeps it as an item of the bank, and a correction against the holder waits for the full draft.
 
 A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
 
