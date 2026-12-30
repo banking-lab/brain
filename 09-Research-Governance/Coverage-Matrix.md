@@ -364,23 +364,39 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
 | SYS-01 | [[Bank-Installation]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Installation-Cases]] |
 | SYS-02 | [[Bank-Installation]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-07 | [[Installation-Cases]] |
-| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 | [[Installation-Cases]] |
+| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 | [[Installation-Cases]] |
 | SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 FLG-03 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Installation]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Installation-Cases]] |
-| SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
+| SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 KEY-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
 | SYS-07 | [[Bank-Installation]] | policy | S614 S619 | SYS-08 OPS-01 | [[Installation-Cases]] |
-| SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
-| SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 REC-07 EXC-07 EXC-11 | [[Installation-Cases]] |
+| SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 KEY-08 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
+| SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-02 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
-| FBK-01 | [[Failed-Banks]] | policy | S650 S651 S652 S653 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
-| FBK-02 | [[Failed-Banks]] | policy | S650 S335 S077 S160 | FBK-01 SCT-04 SCT-13 INS-06 UNF-02 CLR-05 SUS-04 | [[Failed-Bank-Cases]] |
-| FBK-03 | [[Failed-Banks]] | policy | S077 S652 S653 S377 S250 | FBK-01 SCT-14 UNF-03 UNF-04 UNF-06 EXC-13 EXC-07 INS-07 SCT-18 | [[Failed-Bank-Cases]] |
+| FBK-01 | [[Failed-Banks]] | policy | S680 S681 S682 S683 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
+| FBK-02 | [[Failed-Banks]] | policy | S680 S335 S077 S160 | FBK-01 SCT-04 SCT-13 INS-06 UNF-02 CLR-05 SUS-04 INF-06 SYS-02 | [[Failed-Bank-Cases]] |
+| FBK-03 | [[Failed-Banks]] | policy | S077 S682 S683 S377 S250 | FBK-01 SCT-14 UNF-03 UNF-04 UNF-06 EXC-13 EXC-07 INS-07 SCT-18 | [[Failed-Bank-Cases]] |
 | FBK-04 | [[Failed-Banks]] | policy | S160 S371 S377 S250 | FBK-01 SCT-06 SCT-12 EXC-01 EXC-02 EXC-03 EXC-06 OWN-03 UNF-05 SUS-09 | [[Failed-Bank-Cases]] |
-| FBK-05 | [[Failed-Banks]] | policy | S652 S371 S377 S250 S084 | FBK-01 COR-01 COR-03 UNF-01 MSG-03 OWN-02 OWN-03 ACC-08 | [[Failed-Bank-Cases]] |
-| FBK-06 | [[Failed-Banks]] | policy | S077 S652 S377 | FBK-01 FBK-04 UNF-03 COR-06 OWN-05 CFG-03 | [[Failed-Bank-Cases]] |
-| FBK-07 | [[Failed-Banks]] | policy | S650 S383 S335 S084 | FBK-01 CFG-02 CLR-01 CLR-04 CLR-05 CLR-08 | [[Failed-Bank-Cases]] |
-| FBK-08 | [[Failed-Banks]] | policy | S653 S652 S084 | FBK-01 SUS-12 BKS-02 EXC-13 OPS-05 SYS-08 | [[Failed-Bank-Cases]] |
-| FBK-09 | [[Failed-Banks]] | policy | S653 S160 | FBK-01 SYS-09 SYS-08 SCT-18 UNF-06 | [[Failed-Bank-Cases]] |
+| FBK-05 | [[Failed-Banks]] | policy | S682 S371 S377 S250 S084 | FBK-01 COR-01 COR-03 UNF-01 MSG-03 OWN-02 OWN-03 ACC-08 | [[Failed-Bank-Cases]] |
+| FBK-06 | [[Failed-Banks]] | policy | S077 S682 S377 | FBK-01 FBK-04 UNF-03 COR-06 OWN-05 CFG-03 UNF-04 DAY-02 DAY-06 | [[Failed-Bank-Cases]] |
+| FBK-07 | [[Failed-Banks]] | policy | S680 S383 S335 S084 | FBK-01 CFG-02 CLR-01 CLR-04 CLR-05 CLR-08 | [[Failed-Bank-Cases]] |
+| FBK-08 | [[Failed-Banks]] | policy | S683 S682 S084 | FBK-01 SUS-12 SUS-02 BKS-02 EXC-04 EXC-13 OPS-05 SYS-08 DAY-02 | [[Failed-Bank-Cases]] |
+| FBK-09 | [[Failed-Banks]] | policy | S683 S160 | FBK-01 SYS-09 SYS-08 SCT-18 UNF-06 | [[Failed-Bank-Cases]] |
+| AUQ-01 | [[Authority-Questions]] | policy | S643 S639 S635 | SUS-03 OPS-05 WAP-03 SUS-12 EXC-04 | [[Authority-Question-Cases]] |
+| AUQ-02 | [[Authority-Questions]] | policy | S635 S636 S637 S639 S401 S577 S600 S640 S641 S642 S084 S644 S402 S645 S649 S334 S335 S253 S520 S643 | AUQ-01 | [[Authority-Question-Cases]] |
+| AUQ-03 | [[Authority-Questions]] | policy | S635 S636 S638 S639 S401 S600 S640 S641 S643 S334 S335 S253 S520 S644 | AUQ-02 SUS-09 | [[Authority-Question-Cases]] |
+| AUQ-04 | [[Authority-Questions]] | policy | S635 S636 S637 S638 S639 S577 S600 S640 S644 S402 S645 S646 S253 S335 S520 S643 | AUQ-02 PER-01 PER-02 | [[Authority-Question-Cases]] |
+| AUQ-05 | [[Authority-Questions]] | policy | S635 S636 S639 S600 S646 S648 S253 S335 S520 | SUS-09 CPL-01 VEW-05 OPS-05 DAY-03 DAY-04 | [[Authority-Question-Cases]] |
+| AUQ-06 | [[Authority-Questions]] | policy | S647 S254 S084 S644 S636 | AUQ-02 | [[Authority-Question-Cases]] |
+| AUQ-07 | [[Authority-Questions]] | policy | S635 S335 S643 | AUQ-02 ACC-08 ACC-09 SUS-10 | [[Authority-Question-Cases]] |
+| AUQ-08 | [[Authority-Questions]] | policy | S277 S643 S644 | AUQ-03 AUQ-05 OPS-04 | [[Authority-Question-Cases]] |
+| KEY-01 | [[Bank-Keys]] | policy | S614 S632 | SYS-01 SYS-02 OPS-01 OPS-05 | [[Bank-Keys-Cases]] |
+| KEY-02 | [[Bank-Keys]] | policy | S631 | KEY-01 SYS-05 OPS-03 | [[Bank-Keys-Cases]] |
+| KEY-03 | [[Bank-Keys]] | policy | S632 | KEY-01 KEY-02 MSG-01 MSG-04 MSG-09 OPS-06 SCT-21 | [[Bank-Keys-Cases]] |
+| KEY-04 | [[Bank-Keys]] | policy | S614 S631 S632 | KEY-01 KEY-02 KEY-03 CFG-02 CFG-04 OPS-05 SCT-21 UNF-02 UNF-03 INS-01 | [[Bank-Keys-Cases]] |
+| KEY-05 | [[Bank-Keys]] | policy | S614 S631 S632 | KEY-02 KEY-03 KEY-04 SYS-02 CLR-07 OPS-03 | [[Bank-Keys-Cases]] |
+| KEY-06 | [[Bank-Keys]] | policy | S632 | KEY-02 KEY-05 CLR-02 CLR-04 CLR-05 CLR-08 MSG-09 REC-07 SCT-04 SCT-05 SCT-06 SCT-18 SCT-19 SCT-21 UNF-01 UNF-03 UNF-06 EXC-07 EXC-11 EXC-13 | [[Bank-Keys-Cases]] |
+| KEY-07 | [[Bank-Keys]] | policy | S633 S634 | KEY-02 KEY-03 KEY-04 CFG-02 MSG-01 SCT-04 SCT-05 SCT-06 SCT-21 | [[Bank-Keys-Cases]] |
+| KEY-08 | [[Bank-Keys]] | policy | S631 S632 | KEY-01 KEY-02 KEY-03 KEY-05 KEY-07 OPS-01 | [[Bank-Keys-Cases]] |
 | FLG-01 | [[First-Logins]] | policy | S077 S371 S335 S442 | OPN-02 OPN-09 OPN-11 MND-01 LGN-07 ENT-05 | [[First-Login-Cases]] |
 | FLG-02 | [[First-Logins]] | policy | S077 S078 S225 S630 S628 S629 | FLG-01 BRO-06 | [[First-Login-Cases]] |
 | FLG-03 | [[First-Logins]] | policy | S078 S630 | FLG-01 FLG-02 LGN-02 CFG-05 | [[First-Login-Cases]] |
