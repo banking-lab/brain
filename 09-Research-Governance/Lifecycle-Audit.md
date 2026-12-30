@@ -320,7 +320,7 @@ The order is a judgement. Money or access that a customer loses without an end c
 
 **Checked and in agreement.** The periods for complaints at MA agree with EXC-11, and a complaint never delays a refund. A dormant account that is stopped, attached or frozen is not handed over. An alert on one joint holder, an attachment together with a stop, and money for a closed account that is stopped longer than three days had no answer in the twelfth challenge. The corrections in the wrong account draft answer all three.
 
-**Limits of the second audit.** Finding 2 depends on the open question to the owner whether businesses may hold accounts. Whether a law limits the time in finding 1 was read afterwards, see [[Unfinished-Payment-Evidence]]. None was found. The order of the findings is no legal assessment.
+**Limits of the second audit.** Finding 2 depended on the question whether businesses may hold accounts. The owner answered yes on 30 December, see [[Decision-Log]]. Whether a law limits the time in finding 1 was read afterwards, see [[Unfinished-Payment-Evidence]]. None was found. The order of the findings is no legal assessment.
 
 ## Third audit, ten life stories through all rules
 
