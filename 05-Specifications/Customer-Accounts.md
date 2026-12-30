@@ -9,9 +9,9 @@ Local ledger proposal for each bank. Only a holder, or a person whose power for 
 | ACC-02 | Active source and full debit ≤ booked balance less active holds and any contested or restricted amount under ACC-08 | Reserve once. Available falls, booked stays unchanged. No overdraft. |
 | ACC-03 | Insufficient available amount | INSUFFICIENT_FUNDS. Never partially reserve. |
 | ACC-04 | Local accounts active, distinct and eligible | In one balanced entry debit payer deposit liability and credit recipient deposit liability. Reject identical accounts. No external message. |
-| ACC-05 | Definitive failure before booking | Release the matching hold once. A restricted or closed account follows ACC-11. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
+| ACC-05 | Definitive failure before booking | Release the matching hold once. A restricted or closed account follows ACC-26. Repeated failure changes nothing. A missing reply follows [[Payment-Recovery]]. |
 | ACC-06 | Authoritative success with outstanding hold | Replace the hold with the final debit in one local transaction. If the account was restricted after sending follow ACC-10. After timeout restoration follow [[Instant-Transfers]] instead. |
-| ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. A freeze that still permits crediting follows ACC-12. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
+| ACC-07 | Recipient closed or blocked for credits | Refuse local or instant before acceptance. A freeze that still permits crediting follows ACC-27. After ordinary settlement use [[Ordinary-Transfers]]. After FR booking use [[Correspondent-Operations]]. |
 
 If an account is restricted or closed, or a person loses authority, while an order is outstanding, use [[Account-Lifecycle]]. If the holder dies, loses capacity or becomes insolvent, or the bank ends the account, [[Account-Holder-Events]] prevails over any conflicting rule.
 

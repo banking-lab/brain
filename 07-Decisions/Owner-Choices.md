@@ -16,7 +16,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 |---|---|---|---|
 | A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | [[Held-Money-Options]] |
 | B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
-| C | May businesses hold accounts? | Yes. Rules for an ordinary company are drafted and not approved | [[Business-Account-Opening]], [[Account-Mandates]] |
+| C | May businesses hold accounts? | Yes. Rules for an ordinary company and for a sole trader are drafted and not approved | [[Business-Account-Opening]], [[Sole-Trader-Accounts]], [[Account-Mandates]] |
 
 Question A has three smaller parts that are still open:
 
@@ -58,6 +58,7 @@ Question A has three smaller parts that are still open:
 | 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part, with exceptions in the note. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
 | 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
 | 45 | A payer who is on no list orders a payment to a person on a freeze list. Is the payer's money free again after the refusal? | Yes, once two people have checked by the next business day that the payer does not act for the listed person and is not owned or controlled by that person | It stays held until the authority has answered. The payer then waits without a known end | [[Stopped-Payments]] |
+| 52 | May the lab use one careful result while the law is open on an attachment or a freeze that comes after a payment was sent? | Yes. The bank carries the amount as its own exposure, and nothing is debited or released without a decision, apart from the exceptions in ACC-10. The customer cannot use the held money or some later credits in that time, although the law may later say that they were free. The bank may lose the amount, or pay a payer back who is also free of the debt. A yes does not settle the law. The gap stays open until a source or a lawyer answers it | Use only ACC-25 to ACC-28 in the first version, so that a person decides each such case | [[Account-Lifecycle]], [[Account-Change-Basics]] |
 | 25 | Does a notice that ends a mandate count at once and in any form? | Yes | Only in writing or after one to three days. The former agent can then still pay | [[Account-Mandates]] |
 | 26 | Can one joint holder end the mandate of an agent of all? | Yes, in every country | At MA all must sign, and the agent stays until then | [[Account-Mandates]] |
 | 27 | Can a holder be added to or taken off an open account? | No, a new account is opened | Yes if all agree. Many rules then need a date for each holder | [[Account-Mandates]] |
@@ -88,6 +89,21 @@ Question A has three smaller parts that are still open:
 | 48 | How does a bank at FR and MA count an owner who holds a company through another one? | In two ways, by multiplying and by following control. Whoever passes 25% in one of them counts | Only by multiplying. Somebody who controls the chain can then be missed. At BE the law asks for both | [[Business-Account-Opening]] |
 | 49 | May BE end the account that the chamber asked it to open because it was not used for twelve months, or because the company has another one? | No | Yes, with two months' notice, as the law allows | [[Business-Account-Opening]] |
 | 50 | What happens to the unused money of a Belgian company? The law on the public fund does not reach it | The bank keeps owing it and writes once a year | The bank ends the account with notice and keeps the money as owed | [[Business-Account-Opening]] |
+| 56 | May a person who trades in their own name use a private account for the trade? | Yes. The bank asks about the trade and offers a business account | No. The bank asks the person to move the trade and otherwise ends the private account. A basic account cannot be ended for this | [[Sole-Trader-Accounts]] |
+| 57 | Can a private account be turned into a business account? | No. The person opens a second one | Yes, with a new title. At FR older private money then lies on an account for the trade | [[Sole-Trader-Accounts]] |
+| 58 | May the bank take what a sole trader owes it from their other account? | Never | At BE and MA with a clear clause and a notice. At FR the law keeps the two parts of the property apart | [[Sole-Trader-Accounts]] |
+
+## Running the software
+
+| No. | Question | Suggestion | If the answer is different | Where |
+|---|---|---|---|---|
+| 70 | May one person set up an empty bank alone? | Yes, until it opens. Other people then confirm every step | Two people from the first step. Nobody can test an installation alone | [[Bank-Installation]] |
+| 71 | May two people named in advance step in if administrators are missing? | Yes, with an alert. They get no right to money or cases | No. If fewer than two administrators are left, nobody can change the bank any more | [[Bank-Installation]] |
+| 72 | May an employee of the vendor see live data of a bank? | Only one case, for a limited time, after the bank allows it | Never. The bank then has to solve every case itself | [[Bank-Installation]] |
+| 73 | May a bank need a service of the vendor to run, such as a licence check? | No | Yes. One fault at the vendor can then stop all three banks | [[Bank-Installation]] |
+| 74 | Where does the first money in the lab come from? | One declared amount for each account at its start, with an equal entry called simulated funding | From sources such as cash or salaries, which need their own rules | [[Bank-Installation]] |
+| 75 | Can a bank leave the lab, with its money, customers and records handled by rules? | Not in the first version | Yes. Rules for its open payments, debts and evidence must be written first | [[Bank-Installation]] |
+| 82 | After a restore a bank cannot explain what happened on some accounts. How long do they stay closed for debits? | Until it is explained. The last decision maker looks at each at a fixed interval. The customer may be without the money for a long time | The bank opens them after a fixed time and bears the loss if money leaves twice | [[Bank-Installation]] |
 
 ## Values
 
@@ -104,6 +120,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |
 | Opening | Ten business days to decide at MA and for an ordinary account at BE. For a basic account at BE that is law. Six months for an unfinished request, twice ten business days to prove an identity, see [[Account-Opening]] |
 | Companies | Six business days to decide at FR and ten at MA, an extract less than three months old, one look at the registers a year, ten business days for new papers, one business day to report a difference, warning on day 8 at BE, see [[Business-Account-Opening]] |
+| Sole traders | The same times to decide, the same age of an extract and the same yearly look as for companies. Three monthly questions before the bank stops asking, one year for “EI” to leave the title after the trade ended, five business days for REVIEW when the whole business passes to somebody else, see [[Sole-Trader-Accounts]] |
 | Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
@@ -113,7 +130,7 @@ No law that was read sets these values, except where the row says so. Some follo
 ## Not in this list
 
 - Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
-- Approvals. The 16 entry rules wait for one, and the approvals of the message rules, the clearing rules and EXC-01 wait to be renewed, see [[Entry-Rules-Review]].
+- Approvals. None is waiting, see [[Decision-Log]].
 - The settings of a run in [[Operational-Evidence]]. They are chosen when a run is planned.
 - Legal questions. They stay with the researcher or with counsel, see [[Knowledge-Gaps]].
 - Local choices that the text marks as cautious and that no note offers as a question. A reader who wants another result can ask for it at any time.

@@ -1,5 +1,20 @@
 # Decision log
 
+## 2026-12-30 — Entry rules approved and three approvals renewed
+
+The owner approved the 16 rules for the start of a euro payment by choosing “Approve the 16 and renew the three”. They are R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP-01 to VOP-04 and ACC-01 in [[Payment-Entry]] and CFG-01 and CFG-03 in [[Bank-Configuration]]. The same answer renewed the approvals of the message rules, the clearing rules and EXC-01. All had passed the independent review recorded below.
+
+The owner was told of three effects first. The payer can continue after any warning about the payee's name, and then normally gets no refund for a wrong payee. If the name check is down, payments go on with a warning. Payments to real banks outside the lab are refused. The owner was also told that no word of the renewed rules had changed, and was pointed to [[Entry-Rules-Review]] for all effects.
+
+- Owner approved R1 411c5497b529f6c88a30d44be8c4257fd1fd7869d9d86bfb6a6777e860608d81
+- Owner approved R2 4ebe958def737ec0d595292db442cc1b6695c01ccc162afdafb7ff2d84749b49
+- Owner approved R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
+- Owner approved MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
+- Owner approved CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
+- Owner approved EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
+
+Each line covers the rule and its prerequisites at that revision only. R1, R2 and R6 together include the 16 rules, MSG-09 the 13 message rules, and CLR-08 also CLR-01 to CLR-07 and CFG-02. The entry approves no other rule, among them CFG-04, ENT-03 to ENT-05 and ENT-10, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
 ## 2026-12-30 — Independent review of the entry rules
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 16 rules for the start of a euro payment in [[Payment-Entry]] and [[Bank-Configuration]]. The last readings found nothing that must be fixed first. They also found that the message rules, the clearing rules and EXC-01 kept every word when the entry rules moved out of [[Payment-Rules]], although their revisions changed. [[Entry-Rules-Review]] owns the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
@@ -11,7 +26,7 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 - Independent review passed CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
 - Independent review passed EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
 
-Each line covers the rule and its prerequisites at that revision only. This entry gives no owner approval. No builder release follows.
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 16 rules or renewed the three approvals when this was recorded. No builder release follows.
 
 ## 2026-12-30 — Clearing rules approved
 

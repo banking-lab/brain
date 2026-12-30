@@ -1,10 +1,10 @@
 # Entry rules review
 
-30 December 2026. Scope is R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP-01 to VOP-04 and ACC-01 in [[Payment-Entry]] with their cases in [[Payment-Entry-Cases]], and CFG-01 and CFG-03 in [[Bank-Configuration]], which they need. These are 16 rules. This is a documentary review by agents. Nothing was executed. The review itself gives no owner approval, legal conclusion or builder release.
+30 December 2026. Scope is R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP-01 to VOP-04 and ACC-01 in [[Payment-Entry]] with their cases in [[Payment-Entry-Cases]], and CFG-01 and CFG-03 in [[Bank-Configuration]], which they need. These are 16 rules. This is a documentary review by agents. Nothing was executed. The review itself gives no owner approval, legal conclusion or builder release. [[Decision-Log]] records the approval that the owner gave afterwards.
 
 ## Why this set
 
-These rules decide the first steps of the payment that [[First-Payment]] follows. No open gap blocks them. R1 alone supports about 120 other rules. Their other prerequisites were approved before, and **Three approvals to renew** says why some of these approvals must be renewed.
+These rules decide the first steps of the payment that [[First-Payment]] follows. No open gap blocks them. R1 alone supports about 120 other rules. Their other prerequisites were approved before, and **Three renewed approvals** says why some of these approvals had to be renewed.
 
 ## Method
 
@@ -37,9 +37,9 @@ R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
 
 `python3 -B scripts/research.py --ready R1` prints the current revision, and the same works for the others. If one differs, this result no longer applies to it.
 
-## Three approvals to renew
+## Three renewed approvals
 
-The owner approved the message rules, the clearing rules and EXC-01 at revisions that also covered the whole of [[Payment-Rules]]. The only reason was that this note repeated the links of two sources, S067 and S068, on which those rules rest. Moving the entry rules changed that note, so the three approvals no longer count.
+The owner approved the message rules, the clearing rules and EXC-01 at revisions that also covered the whole of [[Payment-Rules]]. The only reason was that this note repeated the links of two sources, S067 and S068, on which those rules rest. Moving the entry rules changed that note, so the three approvals no longer counted. The owner renewed them together with the approval of the 16 rules.
 
 A reviewer compared everything that the three revisions cover with the state before. No word of these 23 rules, their cases, their sources or their table rows changed. Payment-Rules dropped out, and [[Payment-Amount-Evidence]] with the two links came in. The renewed revisions are these.
 
@@ -61,7 +61,7 @@ MSG-09 covers the 13 message rules, CLR-08 also the eight clearing rules and CFG
 - **REVIEW is final for an order.** If a setting is missing, the customer has to order again later.
 - **After the gates.** A freeze or a route that closes just after the receipt can still stop an order. Somebody who loses the right to the account a second after ordering has still given a valid order.
 - **Every new order needs a new check,** also one that only corrects a refused order.
-- **CFG-01 and CFG-03.** An approval includes them. They say that exactly one version of the settings counts at a time, and what follows from a missing right or a service that is down.
+- **CFG-01 and CFG-03.** The approval includes them. They say that exactly one version of the settings counts at a time, and what follows from a missing right or a service that is down.
 
 ## Known limits
 
