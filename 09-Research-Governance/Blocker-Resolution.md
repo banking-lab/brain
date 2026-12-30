@@ -148,7 +148,7 @@ Use [resolve blocker](../.agents/skills/resolve-blocker/SKILL.md). Run --resolve
 | Evidence supports a real choice | Check --decision, then present the bounded choice and trade-offs for explicit approval. |
 | Documented silence | Design a comparison. Withhold a policy recommendation and any live use. |
 | Reproduced behavior | Describe only the observed implementation and conditions. Do not infer legal permission. |
-| Unresolved legal question | Retain the restriction, identify qualified review needs and continue independent work. |
+| Unresolved legal question | Retain the restriction, identify qualified review needs and continue independent work. If the search is finished, offer careful results to the owner under [[Careful-Results]]. The question stays open. |
 
 Archive active rows, challenges and evidence together on closure following [[Decision-Research]]. Preserve their IDs. Without Python compare all tables manually, verify same-gap links and dates, check each alternative and original observation, and record that revision matching was unavailable. Do not declare a challenge current from a prior digest.
 

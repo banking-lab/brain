@@ -1,0 +1,46 @@
+# Careful results
+
+Method · 2026-12-30. The owner chose on 30 December 2026 how the lab treats a case in which no law or ruling gives a clear answer: with a careful result that the owner picks from prepared suggestions. Such a rule can move on to design, marked as not legally confirmed, and a lawyer checks it before any real use. The owner still approves each set of rules. The decision itself stands in [[Decision-Log]].
+
+A careful result is a choice for a lab with made-up banks and money. It says nothing about what the law requires. The question stays open in [[Knowledge-Gaps]], and `--ready` stays blocked for every rule that builds on it.
+
+## When it is allowed
+
+All of these must hold for the question and the country. `python3 -B scripts/research.py --design RULE` checks what the tables show. The rest is for the reviewer.
+
+- **The question is legal and open.** Its row in [[Resolution-Questions]] says qualified, and the class in [[Blocker-Register]] is legal or regulation. A question of behavior, money or policy keeps its own way.
+- **The law gives no answer.** No finding cites a deciding source, no country has only supported findings, and the position in [[Legal-Opinions]] is reasoned, qualified-review or contract-dependent. Where the law is clear, the rule follows it.
+- **The research is finished.** The class row says silent. The official law of the country and of the EU was read where it is in scope, no finding is open or in conflict, and the last attempt for the question is limited and current. A position of evidence-unavailable is unfinished research, because somebody has not read the law yet.
+- **Others have challenged it.** The challenge of the gap and the challenge of the legal position are passed, current and not by the author.
+- **The owner picked exactly this text.** A line in [[Decision-Log]] names the result and its revision.
+- **Nothing else is open.** Every open question of the gap, in every country of its scope, has a result that names the rule. If one question does not touch the rule, split the gap or the rule first.
+
+If one condition fails later, for example because a new ruling is found, `--design` blocks again and says why. A pick lapses when the text, the question, a finding or the legal position changes.
+
+## How to record one
+
+1. Finish the research and both challenges. Prepare at least two results that the owner can pick from. Say for each what a bank then does, who bears the loss if a court decides otherwise, and which one is suggested. Careful means that the customer does not lose money or a right because the question is open, and that no money leaves the bank that could not come back. If these two pull apart, say so and let the owner weigh it.
+2. Ask the owner through [[Owner-Choices]]. An answer picks a result and approves no rule.
+3. Add a row below. Write **Not legally confirmed (LR001)**, with the actual ID, at the end of the outcome of each rule that the row names. The check asks for the mark in the rule and the row together. Commit both.
+4. Print the revision with `--design`. In the entry of [[Decision-Log]] with the owner's words, add the line below in a later commit. The delivery check refuses a pick whose text no earlier commit holds.
+5. Have the set reviewed and approved as [[Definition-Of-Ready]] says.
+6. When the question is answered, take the mark, the row and the gap out together and follow the answer. Until the mark is gone the release check stays blocked, also if the gap has been closed by mistake.
+
+```text
+- Owner picked LR001 REVISION
+```
+
+A public case must show what happens under the result and call the legal part inconclusive. A judge never reports it as lawful or as a breach.
+
+## Results
+
+No result has been picked yet.
+
+| Result | Gap | Question/area | Rules | What the lab does | Why it is careful | What would overturn it | Prepared by |
+|---|---|---|---|---|---|---|---|
+
+## Limits
+
+- The check compares records. It cannot tell whether a search was good, whether a result is careful or whether the words of the pick are the owner's. A person or another agent reads those.
+- Some gaps have a plan for an experiment. Their challenge goes stale with every entry in the decision log, so `--design` can ask for a renewal although nothing about the question changed. The pick and the approval stay valid.
+- On 30 December 2026 no open question met all conditions. The French questions of G002 were nearest and lacked only current challenges and a current record that the search has ended. For G003 and G014 the search of documents was also recorded as incomplete. For Belgium most official texts were still missing, and G015 to G017 were still under research.

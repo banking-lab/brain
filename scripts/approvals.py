@@ -8,6 +8,7 @@ import re
 import tarfile
 from tempfile import TemporaryDirectory
 
+from careful import PICK
 from parallel import GOV, ROW, edited, git, linked, named_ids, show
 import research
 from review import example_notes
@@ -63,7 +64,7 @@ def unclear(log):
     kinds_of_rule = set(re.findall(r"\b([A-Z]{2,8})-\d", log))
     for line in log.splitlines():
         words = " ".join(re.findall(r"\w+", line)).casefold()
-        if RECORDED.fullmatch(line) or words.startswith("withdrawn"):
+        if RECORDED.fullmatch(line) or PICK.fullmatch(line) or words.startswith("withdrawn"):
             continue
         kind = next((k for k in KINDS if words.startswith(k.casefold())), None)
         # Prose such as "Owner approved the plan" is fine. A rule or a revision after those words is not.

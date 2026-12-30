@@ -1,0 +1,218 @@
+"""Public tests for careful results that the owner picked. Every note is made up."""
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest import TestCase
+
+import approvals
+import test_research
+import test_reviewed
+
+RULE = "| ZZ-01 | Input | Outcome. Not legally confirmed (LR001) |\n| ZZ-02 | Other | Effect |"
+ROW = "| LR001 | G001 | Q001/XX | ZZ-01 | Pay at once | The customer never waits | A ruling that allows a delay | Analyst |"
+
+
+class CarefulTests(TestCase):
+    base = test_research.HarnessTests
+    write, gov, audit = base.write, base.gov, base.audit
+    for name in ("decision_fixture", "register", "questions_fixture", "work_fixture", "opinion_fixture", "challenge"):
+        locals()[name] = getattr(base, name)
+    del name
+
+    def setUp(self):
+        self.base.setUp(self)
+        self.opinion_fixture()
+        self.write("05-Specifications/Example.md", RULE)
+        self.gov("Careful-Results", ROW)
+        self.write("05-Specifications/Cases.md", self.cases.replace(
+            "| outcome authority |", "| outcome authority audit logging monitoring privacy proof tracing |"))
+        self.renew()
+        self.pick()
+
+    def renew(self):
+        """Do what a researcher and two reviewers do after a change of the evidence."""
+        self.gov("Resolution-Attempts", self.attempts)
+        blockers = self.audit().blockers
+        old = blockers.work_revision("G001")
+        lines = [line.split("|") for line in self.attempts.splitlines()]
+        for cells in lines:
+            cells[-2] = f" {old} "
+        self.gov("Resolution-Attempts", "\n".join("|".join(c) for c in lines))
+        self.challenge()
+        digest = self.audit().blockers.interpretation.revision("G001")
+        self.gov("Opinion-Challenges", f"| V001 | G001 | Peer | 2026-01-01 | challenged | {digest} | Later proof | Check times |")
+
+    def pick(self, revision=None, mark="- "):
+        revision = revision or self.audit().careful.revision("LR001")
+        self.log = f"# Decisions\n\n{mark}Owner picked LR001 {revision}\n"
+        self.write("07-Decisions/Decision-Log.md", self.log)
+        self.renew()
+
+    def attest(self, rule):
+        """Record a review and an approval of the present text."""
+        digest = self.audit().attested(rule)
+        self.write("07-Decisions/Decision-Log.md", self.log + "".join(
+            f"- {kind} {rule} {digest}\n" for kind in approvals.KINDS))
+        self.renew()
+
+    def design(self, rule="ZZ-01", errors=()):
+        audit = self.audit()
+        self.assertEqual(audit.errors, list(errors))
+        return audit.careful.design(rule, test_research.closure([rule], audit.dependencies))[1]
+
+    def missing(self):
+        return audit.careful.check("ZZ-01", "G001")[1] if not (audit := self.audit()).errors else audit.errors
+
+    def test_a_picked_result_lets_the_rule_and_its_dependents_move_on(self):
+        for rule in ("ZZ-01", "ZZ-02"):
+            with self.subTest(rule):
+                self.assertEqual({r.split(" for this")[0] for r in self.design(rule)},
+                                 {"missing independent review passed", "missing owner approved"})
+                self.attest(rule)
+                self.assertEqual(self.design(rule), [])
+
+    def test_real_use_stays_blocked_and_the_mark_stays_visible(self):
+        self.attest("ZZ-02")
+        audit = self.audit()
+        reasons = audit.readiness("ZZ-02")[1]
+        self.assertIn("ZZ-01 G001", reasons)
+        self.assertIn("ZZ-01 LR001 careful result, not legally confirmed", reasons)
+        self.assertIn("G001", audit.gaps)
+        with redirect_stdout(StringIO()) as out:
+            self.assertTrue(audit.careful.report("ZZ-02", {"ZZ-01", "ZZ-02"}))
+        for text in ("NOT LEGALLY CONFIRMED: LR001 for Q001/XX (G001)", "A ruling that allows a delay", "a lawyer checks them", "no release check"):
+            self.assertIn(text, out.getvalue())
+        self.assertFalse(audit.decisions.check("G001")[0] == "choice")
+
+    def test_a_gap_that_disappears_does_not_confirm_the_rule(self):
+        self.attest("ZZ-01")
+        self.gov("Careful-Results", "# Empty")
+        audit = self.audit()
+        self.assertIn("ZZ-01 LR001 careful result, not legally confirmed", audit.readiness("ZZ-01")[1])
+        self.assertTrue(audit.errors)
+
+    def test_no_result_without_the_owner_or_after_a_change(self):
+        for change in (lambda: self.pick("0" * 64), lambda: self.pick(mark="- Withdrawn: "),
+                       lambda: self.pick(mark="- An agent says: "),
+                       lambda: self.gov("Careful-Results", ROW.replace("Pay at once", "Pay later"))):
+            self.pick()
+            self.assertEqual(self.missing(), [])
+            change()
+            self.renew()
+            self.assertIn("LR001 not picked by the owner in its present text", self.missing())
+            self.gov("Careful-Results", ROW)
+
+    def test_new_law_for_the_question_undoes_the_pick(self):
+        self.gov("Legal-Findings", self.finding.replace("Timing open", "A new ruling narrows it"))
+        self.renew()
+        self.assertIn("LR001 not picked by the owner in its present text", self.missing())
+
+    def refused(self, text):
+        self.pick()
+        self.assertTrue(any(text in m for m in self.missing()), self.missing())
+        self.assertTrue(any(text in r for r in self.design()))
+
+    def test_no_result_where_the_law_is_clear(self):
+        for state in ("mandatory", "prohibited", "permitted-discretion"):
+            with self.subTest(state):
+                self.gov("Legal-Opinions", self.opinion.replace("reasoned", state))
+                self.refused(f"the legal position is {state}")
+        self.gov("Legal-Opinions", self.opinion)
+        self.gov("Legal-Findings", self.finding.replace("qualified", "supported"))
+        self.refused("the law of XX gives an answer")
+        self.gov("Legal-Findings", self.finding)
+        self.register("legal", "binding")
+        self.refused("the law gives an answer")
+
+    def test_no_result_while_research_is_unfinished(self):
+        for note, text, old, new, reason in (
+                ("Resolution-Questions", self.questions, "legal | qualified", "legal | investigate", "the question is investigate"),
+                ("Legal-Findings", self.finding, "qualified", "open", "Q001/timing/XX open"),
+                ("Legal-Findings", self.finding, "qualified", "conflict", "Q001/timing/XX conflict"),
+                ("Legal-Opinions", self.opinion, "reasoned", "evidence-unavailable", "the legal position is evidence-unavailable"),
+                ("Legal-Authorities", self.authority, "official", "reproduction", "verify applicable official authority")):
+            with self.subTest(reason):
+                self.gov(note, text.replace(old, new))
+                self.refused(reason)
+                self.gov(note, text)
+        for state in ("incomplete", "unsearched", "inaccessible", "conflict"):
+            with self.subTest(state):
+                self.register("legal", state)
+                self.refused(f"the search of documents is {state}")
+
+    def test_no_result_without_current_independent_challenges(self):
+        self.challenge(name="Author")
+        self.assertTrue(any("author cannot" in m for m in self.missing()))
+        self.challenge(result="objected")
+        self.assertTrue(any("independent challenge outstanding" in m for m in self.missing()))
+        self.renew()
+        self.gov("Opinion-Challenges", "# Empty")
+        self.assertTrue(any("no current independent challenge of the legal position" in m for m in self.missing()))
+        self.gov("Resolution-Attempts", "# Empty")
+        self.assertTrue(any("no recorded end of the search" in m for m in self.missing()))
+
+    def test_every_question_of_the_gap_needs_its_own_result(self):
+        self.gov("Resolution-Questions", self.questions.replace("financial | conditional", "financial | investigate"))
+        self.refused("Q002 has no careful result")
+        self.gov("Resolution-Questions", self.questions)
+        self.gov("Legal-Scope", "| G001 | XX YY | - | Q001/timing | 2026-01-01 |")
+        self.refused("Q001/YY has no careful result")
+
+    def test_a_rule_that_the_result_does_not_name_stays_blocked(self):
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 ZZ-02 | Which policy? | Verify scope |")
+        self.refused_rule = self.design("ZZ-02")
+        self.assertIn("ZZ-02 G001 Q001/XX has no careful result", self.refused_rule)
+
+    def test_mark_and_result_belong_together(self):
+        for rule, row in ((RULE.replace(" Not legally confirmed (LR001)", ""), ROW), (RULE, "# Empty"),
+                          (RULE.replace("Effect", "Effect. Not legally confirmed (LR001)"), ROW)):
+            self.write("05-Specifications/Example.md", rule)
+            self.gov("Careful-Results", row)
+            self.assertTrue(any("must carry the mark" in e for e in self.audit().errors))
+        self.write("05-Specifications/Example.md", RULE)
+        for old, new in (("G001", "G009"), ("Q001/XX", "Q002/XX"), ("ZZ-01", "ZZ-09"), ("LR001", "L001"),
+                         ("A ruling that allows a delay", "-")):
+            self.gov("Careful-Results", ROW.replace(old, new))
+            self.assertTrue(any("invalid careful result" in e for e in self.audit().errors), new)
+        self.gov("Careful-Results", ROW + "\n" + ROW.replace("LR001", "LR002"))
+        self.assertTrue(any("second careful result" in e for e in self.audit().errors))
+
+    def test_a_vault_without_results_works_as_before(self):
+        (self.root / "09-Research-Governance/Careful-Results.md").unlink()
+        self.write("05-Specifications/Example.md", RULE.replace(" Not legally confirmed (LR001)", ""))
+        audit = self.audit()
+        self.assertEqual(audit.errors, [])
+        self.assertIn("ZZ-01 G001", audit.readiness("ZZ-01")[1])
+        self.assertTrue(audit.careful.design("ZZ-01", {"ZZ-01"})[1])
+
+    def test_a_pick_line_is_no_damaged_approval(self):
+        self.assertEqual(approvals.unclear(self.log), {})
+        self.assertTrue(approvals.unclear(self.log.replace("picked", "approved")))
+
+
+class PickRecordTests(TestCase):
+    """The text comes first. The owner's pick of exactly that text comes in a later commit."""
+    git, commit = test_reviewed.ReviewedTests.git, test_reviewed.ReviewedTests.commit
+    refused, accepted = test_reviewed.ReviewedTests.refused, test_reviewed.ReviewedTests.accepted
+
+    def setUp(self):
+        test_reviewed.ReviewedTests.setUp(self)
+        self.write(test_reviewed.NOTE, RULE)
+        self.write("09-Research-Governance/Careful-Results.md", ROW)
+
+    def pick(self):
+        self.write(approvals.LOG, f"# Decisions\n\n- Owner picked LR001 {self.audit().careful.revision('LR001')}\n")
+
+    def test_text_and_pick_cannot_arrive_together(self):
+        self.pick()
+        self.refused("owner pick", staged=True)
+
+    def test_a_pick_of_a_committed_text_is_accepted(self):
+        self.commit()
+        self.pick()
+        self.accepted(staged=True)
+
+    def test_a_pick_of_another_text_is_refused(self):
+        self.commit()
+        self.write("09-Research-Governance/Careful-Results.md", ROW.replace("Pay at once", "Pay later"))
+        self.pick()
+        self.refused("owner pick", staged=True)

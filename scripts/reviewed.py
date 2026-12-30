@@ -2,6 +2,7 @@
 import re
 
 import approvals
+from careful import PICK
 import parallel
 import research
 
@@ -20,10 +21,13 @@ def records(read):
         for _, cells in research.rows(read(path)):
             if len(cells) > revision and re.fullmatch("[0-9a-f]{64}", cells[revision]):
                 found.add((kind, cells[name], cells[revision]))
+    found |= {("owner pick", key, revision) for key, revision in PICK.findall(read(approvals.LOG))}
     return found | {(approvals.KINDS[k], rule, r) for k, rule, r in approvals.RECORDED.findall(read(approvals.LOG))}
 
 
 def computed(audit, kind, key):
+    if kind == "owner pick":
+        return audit.careful.revision(key) if key in audit.careful.rows else None
     if kind in FIND:
         return FIND[kind](audit, key)
     return audit.attested(key) if key in audit.matrix and key in audit.defs else None
