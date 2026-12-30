@@ -374,11 +374,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
 | FBK-01 | [[Failed-Banks]] | policy | S650 S651 S652 S653 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
 | FBK-02 | [[Failed-Banks]] | policy | S650 S335 S077 S160 | FBK-01 SCT-04 SCT-13 INS-06 UNF-02 CLR-05 SUS-04 | [[Failed-Bank-Cases]] |
-| FBK-03 | [[Failed-Banks]] | policy | S077 S652 S653 S377 S250 | FBK-01 SCT-14 UNF-04 UNF-06 EXC-13 EXC-07 | [[Failed-Bank-Cases]] |
-| FBK-04 | [[Failed-Banks]] | policy | S160 S371 S377 S250 | FBK-01 SCT-06 SCT-12 EXC-03 EXC-06 UNF-05 SUS-09 | [[Failed-Bank-Cases]] |
-| FBK-05 | [[Failed-Banks]] | policy | S652 S371 S377 S250 S084 | FBK-01 COR-01 COR-03 OWN-02 OWN-03 ACC-08 | [[Failed-Bank-Cases]] |
+| FBK-03 | [[Failed-Banks]] | policy | S077 S652 S653 S377 S250 | FBK-01 SCT-14 UNF-03 UNF-04 UNF-06 EXC-13 EXC-07 INS-07 SCT-18 | [[Failed-Bank-Cases]] |
+| FBK-04 | [[Failed-Banks]] | policy | S160 S371 S377 S250 | FBK-01 SCT-06 SCT-12 EXC-01 EXC-02 EXC-03 EXC-06 OWN-03 UNF-05 SUS-09 | [[Failed-Bank-Cases]] |
+| FBK-05 | [[Failed-Banks]] | policy | S652 S371 S377 S250 S084 | FBK-01 COR-01 COR-03 UNF-01 MSG-03 OWN-02 OWN-03 ACC-08 | [[Failed-Bank-Cases]] |
 | FBK-06 | [[Failed-Banks]] | policy | S077 S652 S377 | FBK-01 FBK-04 UNF-03 COR-06 OWN-05 CFG-03 | [[Failed-Bank-Cases]] |
-| FBK-07 | [[Failed-Banks]] | policy | S650 S383 S335 S084 | FBK-01 CFG-02 CLR-04 CLR-05 | [[Failed-Bank-Cases]] |
+| FBK-07 | [[Failed-Banks]] | policy | S650 S383 S335 S084 | FBK-01 CFG-02 CLR-01 CLR-04 CLR-05 CLR-08 | [[Failed-Bank-Cases]] |
 | FBK-08 | [[Failed-Banks]] | policy | S653 S652 S084 | FBK-01 SUS-12 BKS-02 EXC-13 OPS-05 SYS-08 | [[Failed-Bank-Cases]] |
 | FBK-09 | [[Failed-Banks]] | policy | S653 S160 | FBK-01 SYS-09 SYS-08 SCT-18 UNF-06 | [[Failed-Bank-Cases]] |
 | FLG-01 | [[First-Logins]] | policy | S077 S371 S335 S442 | OPN-02 OPN-09 OPN-11 MND-01 LGN-07 ENT-05 | [[First-Login-Cases]] |
@@ -393,3 +393,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 OWN-01 | [[Bank-Own-Account-Cases]] |
 | OWN-04 | [[Bank-Own-Accounts]] | policy | - | BKS-02 BKS-04 OWN-02 FX-05 | [[Bank-Own-Account-Cases]] |
 | OWN-05 | [[Bank-Own-Accounts]] | policy | - | EXC-13 CFG-05 UNF-06 OWN-02 INF-10 | [[Bank-Own-Account-Cases]] |
+| DAY-01 | [[Operating-Day]] | policy | - | OPS-03 SYS-04 CFG-02 SUS-01 | [[Operating-Day-Cases]] |
+| DAY-02 | [[Operating-Day]] | policy | - | BKS-02 BKS-04 BKS-05 OWN-04 OWN-01 COR-03 MSG-08 | [[Operating-Day-Cases]] |
+| DAY-03 | [[Operating-Day]] | policy | - | CFG-07 OPS-03 CFG-05 SUS-08 SUS-09 | [[Operating-Day-Cases]] |
+| DAY-04 | [[Operating-Day]] | policy | - | PER-01 PER-02 OPS-03 | [[Operating-Day-Cases]] |
+| DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
+| DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-04 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
