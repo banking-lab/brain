@@ -25,14 +25,14 @@ This note says what a person sees who opens an account online between two statem
 | Holder of a joint account | The same for the whole account, with the name of the person who gave each order |
 | Remaining holder of a joint account after an event of [[Joint-Account-Events]] | The same as before, also while nobody may order. This is a local choice, because that note decides only who may order and who is paid. The view says that orders are stopped. It names the event only as far as the bank has told this holder. At MA a verified death closes the account. The view then ends as for every closed account, and this holder gets the last statement and the notices on what is still open. If REVIEW decides under **Moroccan joint accounts** there that the account continues, the view returns |
 | A holder who lost control of the account | Nothing while CFG-06 or ACC-15 stops the access. The verified representative sees what the document of appointment covers |
-| Heirs | No online view. [[Account-Holder-Events]] says what they get and who decides |
+| Heirs | No online view. **Other people** in [[Personal-Data]] says what they can ask, and [[Account-Holder-Events]] who is paid |
 | Agent or person with a power | Only if the recorded power says that the person may see the account. What the power names, from its first day. Older entries only if the power names them. If the person may order but not see, only the own orders and their state, with the words of the notice |
 | A person whose power or authority ends | Nothing from the moment at which MND-03, MND-05 or CFG-06 ends or stops the right, also in an open session. For an agent that is the receipt of the notice, before any check. For a director **Directors** in [[Account-Mandates]] says when |
 | Operator with an assigned case | The payment of the case, its state, its times and the case number. Of the balance only what the case needs. No secret ground, as **What people are told** in [[Stopped-Payments]] says |
 | Support staff without a case | Nothing. A question of a customer first opens a case, after the bank has made sure who asks |
 | Another bank, or a session from it | Nothing. FR as the bank between BE and MA sees its own books and no customer's view |
 
-- Every view is recorded with person, account, power and time. The record holds no amounts.
+- Every view is recorded with person, account, power and time. The record holds no amounts. [[Personal-Data]] says how long it is kept and what the customer can learn from it.
 - A program sees what its person or role sees, with the same values and words. A code or an empty field reveals no more than the screen.
 - Every sign-in to the view asks for strong authentication. EU law would allow less for the balance and the last 90 days. The lab uses no such exception. A session ends after five minutes without activity, as the law asks at BE and FR.
 - A holder without a login gets the same view on paper at a branch, after the checks of **Who is at the counter** in [[Branch-Orders]], or in a way of **A person who cannot come** there.
@@ -53,7 +53,7 @@ The three figures come from one state of the books and add up. Each hold is list
 1. *Entries.* Each booked entry with everything that **Statement** in [[Customer-Information]] lists for an entry, the newest first. A wrong entry stays and the correction names it. An entry that belongs to a payment leads to that payment. Entries keep the order in which they were booked. If one is added while a person turns the pages, no other entry is repeated or left out.
 2. *Payments.* Each order and payment of the account, also one that was refused or withdrawn or came back. It shows reference, the payee as entered, account number, amount, charges, the time of receipt, its state, the time of that state and what happened to the money. At a conversion it shows both amounts and the rate. An order that is not sent shows only the days that were named at the receipt. They do not change while it waits, whatever the reason. For a sent one without a result the view gives the last text that the bank sent about it.
 3. *Two equal payments* stay two lines with two references. If the answer to an order was lost, the payer finds the order here once, if the bank has it. If not, the view says that the bank has no such order yet and how to ask. It does not tell the payer to order again. After a restore **Old or missing figures** applies instead.
-4. *How far back.* Five years, or less if the account is younger. This is a proposed value, the same as for the mailbox. For older data the customer asks the bank, which answers from the records that it still has.
+4. *How far back.* Five years, or less if the account is younger. This is a proposed value, the same as for the mailbox. For older data the customer asks the bank under PDA-02 in [[Personal-Data]].
 5. *After the end.* The view ends with the login. Before that the customer gets the last statement and can take a copy of the texts, as [[Customer-Information]] says. What is still open afterwards reaches the former holder by notice.
 
 ## Words for a payment

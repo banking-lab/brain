@@ -273,6 +273,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAT-05 | [[Customer-Data]] | mixed | S371 S335 S066 S258 S521 | LGN-07 DAT-06 DAT-07 END-03 MAD-11 R5 | [[Customer-Data-Cases]] |
 | DAT-06 | [[Customer-Data]] | mixed | S335 S371 S622 S401 S624 S625 S626 | PER-01 | [[Customer-Data-Cases]] |
 | DAT-07 | [[Customer-Data]] | mixed | S520 S335 S253 S258 | OPN-11 INF-09 ACC-08 ACC-09 ACC-19 END-02 END-03 | [[Customer-Data-Cases]] |
+| PDA-01 | [[Personal-Data]] | mixed | S660 S254 S520 S652 S657 | INF-01 OPN-01 | [[Personal-Data-Cases]] |
+| PDA-02 | [[Personal-Data]] | mixed | S660 S648 S656 | LGN-01 LGN-07 BRO-01 CPL-01 | [[Personal-Data-Cases]] |
+| PDA-03 | [[Personal-Data]] | mixed | S660 S661 S662 S650 S651 S648 S254 | PDA-02 VEW-01 VEW-04 INF-07 | [[Personal-Data-Cases]] |
+| PDA-04 | [[Personal-Data]] | mixed | S520 S335 S253 S254 | SUS-09 AUQ-03 AUQ-05 | [[Personal-Data-Cases]] |
+| PDA-05 | [[Personal-Data]] | mixed | S660 S254 S656 S371 | PDA-02 DAT-04 DAT-05 BKS-05 WAP-01 | [[Personal-Data-Cases]] |
+| PDA-06 | [[Personal-Data]] | mixed | S660 S520 S335 S253 S254 S377 S371 S523 S655 S659 | PDA-02 END-01 FHM-01 CPL-04 | [[Personal-Data-Cases]] |
+| PDA-07 | [[Personal-Data]] | mixed | S660 S254 S520 | PDA-02 | [[Personal-Data-Cases]] |
+| PDA-08 | [[Personal-Data]] | mixed | S652 S653 S655 S660 S648 S254 S657 | PDA-02 ACC-18 MND-01 OPN-05 | [[Personal-Data-Cases]] |
+| PDA-09 | [[Personal-Data]] | mixed | S660 S648 S662 S254 S656 S658 S657 | PDA-02 PER-01 CPL-04 | [[Personal-Data-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
