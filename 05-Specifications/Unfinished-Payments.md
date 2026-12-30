@@ -82,7 +82,7 @@ An operator who took part in the payment does not decide steps 2 and 5 alone. Un
 
 ## Choices for the owner
 
-**When does the hold end?** The owner chose B on 30 December 2026, see [[Decision-Log]]. No law that was read sets a time for a payment between BE or FR and MA.
+**When does the hold end?** The owner chose B on 30 December 2026, see [[Decision-Log]]. That only common business days count, the wait at MA and the use of money owed after a closing are proposals. No law that was read sets a time for a payment between BE or FR and MA.
 
 | Choice | For the payer | For the bank |
 |---|---|---|
