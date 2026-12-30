@@ -335,7 +335,7 @@ The order is a judgement. Money or access that a customer loses without an end c
 | 3 | No rule | The bank confirms a freeze by mistake. Nothing says how the person gets out, and nothing says what a frozen holder is told | Drafted in SUS-11, after the audit. What an authority owes for its own mistake is not covered |
 | 4 | Disagree | An authority stops an international payment for days. One rule then lets two people send it, another never sends after the agreed time | Corrected in SUS-10 and UNF-02 |
 | 5 | Disagree with an approved rule | MSG-02 asks for a quote on every international order. INF-03 said that a payer at BE or FR sees no rate | Corrected in INF-03 |
-| 6 | Disagree | A payee under suspicion is asked to give an instant payment back, which could warn them. Inside one bank the rule already forbids that | Corrected in EXC-06 and WAP-06. SCT-16 has the same gap for other ordinary requests. Queued, `payment-decisions` |
+| 6 | Disagree | A payee under suspicion is asked to give an instant payment back, which could warn them. Inside one bank the rule already forbids that | Corrected in EXC-06 and WAP-06. EXC-06 now covers ordinary requests under SCT-15 and SCT-16 too |
 | 7 | Disagree with an approved rule | CFG-05 refuses operators the collection of money and the booking of a loss. Several drafts gave one or both to operators | Corrected in **After the refund**, EXC-12, UNF-04, UNF-06, WAP-04 and *Compensation* in [[Customer-Information]] |
 | 8 | Disagree with an approved rule | MSG-02 closes an order without its permission or document. Two drafts let it wait | Corrected in [[Moroccan-Exchange-Controls]] and SUS-02. The sentence in [[Payment-Rules]] stays, because an edit there would undo an approval |
 | 9 | No rule | The agent of a sole holder can go on ordering after the holder has come under guardianship or gone bankrupt | Corrected in MND-03 |
@@ -348,13 +348,13 @@ The order is a judgement. Money or access that a customer loses without an end c
 | 16 | No rule | A notice period or a complaint is running when the holder dies or loses control | Drafted in END-04 and CPL-04 |
 | 17 | Disagree | FR. After one heir was paid, two dates apply to the rest | Corrected in [[Dormant-Accounts]]. The law looks at whether any heir claimed, so the claim of one within twelve months of the death ends the period for the whole account |
 | 18 | Not written | Whether a request for wrongly sent money blocks money owed to a former holder, what happens if a payout for a former holder is proven to have failed, and the warning to a French survivor who asks to close | Drafted in [[Former-Holder-Money]] and END-01 |
-| 19 | No rule | Several exposures of a bank have no day on which somebody decides about them | Queued, `payment-decisions` |
-| 20 | No rule | Whether a payer at BE or FR can withdraw an international order, and until when | Queued, `payment-decisions` |
-| 21 | No rule | A payment is carried out for a wrong amount. Two notes point to rules that decide no refund | Queued, `payment-decisions` |
-| 22 | No rule | A company undoes a valid order with a decision that it dated back, or one director denies what the company confirms | Queued, `payment-decisions` |
-| 23 | No rule | An online order that waits for a second signature has no last day | Queued, `payment-decisions` |
-| 24 | Disagree | UNF-06 and ACC-24 ask for different agreements before a debit on a joint account | Queued, `payment-decisions` |
-| 25 | Wording | Day counts inside one bank, the 13 months of a payer who was never debited, a second execution on a closed account, a creditor who waits during a name check, repeated reports about a director, an unsent order without proof of authority, and texts that a blocked login misses | Queued, `payment-decisions` |
+| 19 | No rule | Several exposures of a bank have no day on which somebody decides about them | Drafted in EXC-13 |
+| 20 | No rule | Whether a payer at BE or FR can withdraw an international order, and until when | Drafted in UNF-07, with a choice for the owner |
+| 21 | No rule | A payment is carried out for a wrong amount. Two notes point to rules that decide no refund | Drafted in WAP-08 |
+| 22 | No rule | A company undoes a valid order with a decision that it dated back, or one director denies what the company confirms | Drafted in **Directors** in [[Account-Mandates]] and **A company and its director** in [[Payment-Exceptions]]. The second is a choice for the owner |
+| 23 | No rule | An online order that waits for a second signature has no last day | Drafted in MND-02, with the limit that a branch already uses |
+| 24 | Disagree | UNF-06 and ACC-24 ask for different agreements before a debit on a joint account | Clarified in UNF-06 and ACC-24. The debit is not one under ACC-24 |
+| 25 | Wording | Day counts inside one bank, the 13 months of a payer who was never debited, a second execution on a closed account, a creditor who waits during a name check, repeated reports about a director, an unsent order without proof of authority, and texts that a blocked login misses | Corrected in the notes that own them |
 
 Findings 5, 7 and 8 share a cause. The drafts were compared with each other, but nobody asked which approved rule already speaks about the same person or step. The approved text stays as it is and the drafts follow it.
 
