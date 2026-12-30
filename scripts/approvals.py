@@ -305,9 +305,13 @@ def warn(root, base, staged):
         found = warnings(root, base, git(root, "write-tree").strip() if staged else "HEAD")
     except Exception as error:
         found = [f"Approvals and reviews were not checked: {error}"]
+    show_warnings(found, "Approval or review")
+
+
+def show_warnings(found, title):
     for text in found:
         # One plain line each. File names and rule text could otherwise start a workflow command.
         text = " ".join(text.replace("\u2014", "-").split()).encode("ascii", "backslashreplace").decode()
         print("WARNING:", text)
         if os.environ.get("GITHUB_ACTIONS") == "true":
-            print("::warning title=Approval or review::" + text.replace("%", "%25"))
+            print(f"::warning title={title}::" + text.replace("%", "%25"))

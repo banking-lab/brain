@@ -380,6 +380,25 @@ class DeliveryTests(TemporaryCase):
             with self.subTest(record), self.assertRaises(ValueError):
                 self.check(record=record)
 
+    def test_a_weakness_without_a_better_check_is_announced(self):
+        """The author finds the weakness, records it and leaves the check as it was."""
+        good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
+        weak = good.replace("Isolated draft error", "Reusable method weakness, recorded only")
+        task, done = '[{"id": "improve", "state": "queued"}]', '[{"id": "old", "state": "done"}]'
+        self.git("checkout", "-q", "main")
+        self.write(sl.QUEUE, done.replace("done", "queued"))
+        self.git("add", "-A")
+        self.git("commit", "-qm", "queue")
+        self.git("checkout", "-qB", "work")
+        for path, record, text, expected in (
+                ("05-Specifications/X.md", weak, "x", 1), (sl.GOV + "/Knowledge-Gaps.md", weak, "x", 1), (sl.QUEUE, weak, done, 1),
+                ("05-Specifications/X.md", good, "x", 0), ("scripts/a.py", weak, "x", 0), (".agents/skills/x/SKILL.md", weak, "x", 0),
+                (sl.GOV + "/Draft-Review.md", weak, "x", 0), (sl.QUEUE, weak, task, 0)):
+            for staged in (True, False):
+                with self.subTest(path=path, text=text, staged=staged, record=record), redirect_stdout(StringIO()) as out:
+                    self.check(path, record, staged=staged, text=text)
+                self.assertEqual(out.getvalue().count("improves no check or instruction"), expected)
+
     def test_scope_covers_new_places(self):
         for path in ("AGENTS.md", ".github/workflows/x.yml", ".githooks/pre-commit", sl.QUEUE, "01-Research/X.md",
                      "02-Domain-Knowledge/X.md", "06-Evaluation-Strategy/X.md", "05-Specifications/Évil.md",
