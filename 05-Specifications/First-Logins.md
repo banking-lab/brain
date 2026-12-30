@@ -23,16 +23,16 @@ This note says how a person gets a login for the first time and links a first de
 1. *On request.* The person asks for a login in the agreement or later. The bank sends none that nobody asked for. A person can live without one.
 2. *Checked first.* A holder is checked under OPN-02 or the rules for businesses, an agent under MND-01, and a signer of a company under [[Business-Account-Opening]]. The account must be open, and the power must be recorded and must have started.
 3. *Only for that person.* Each person has a login of their own. Joint holders do not share one, and a holder does not receive the parts of an agent.
-4. *Doubt.* While a doubt about the holder under OPN-11 is open, the bank hands over nothing and activates nothing. An attachment, a freeze or a stop of debits is no such doubt. The login can start and shows what the holder may see, and orders follow the restriction.
-5. *MA, opened at a distance.* No login before the visit that **First state** in [[Account-Opening]] asks for, because the model agreement allows no payment instrument until then. The visit can hand it over. The holder cannot order at the branch before that either.
-6. *First contact data.* At the opening the bank sends a code to the telephone number and the e-mail address that the person gives, and the person repeats each code in the same session. Data that were not confirmed in this way are never a safe way. The seven days in **A new login** of [[Lost-Logins]] concern a change and not this first entry.
-7. *Limit.* At the opening the bank asks the holder for a limit for instant payments, or for the clear statement that none is wanted. Without an answer there is no limit on record, and an instant order goes to REVIEW as **Direct instant entry** in [[Payment-Rules]] says for a missing setting. The first choice is not made with the new login, because a thief could make it. A later change follows LGN-07.
+4. *Doubt.* While a doubt about the holder under OPN-11 is open, the bank hands over nothing and activates nothing. On a joint account this concerns only the holder in doubt. The block of the account in OPN-11 still stops debits by the others. An attachment, a freeze or a stop of debits is no such doubt. The login can start and shows what the holder may see, and orders follow the restriction.
+5. *MA, opened at a distance.* No login before the visit that **First state** in [[Account-Opening]] asks for, because the model agreement allows no payment instrument until then. The visit can hand it over. The holder cannot order at the branch before that either. If compliance lets another way take the place of the visit, a notary can hand over the login as [[Branch-Orders]] says for a new one.
+6. *First contact data.* At the opening the bank sends a code to the telephone number and the e-mail address that the person gives, and the person repeats each code in the same session. An agent or signer does the same when the bank checks them. First data that were not confirmed in this way are no safe way until the person confirms them. The person can do so later at a branch or as LGN-07 says for a change. A postal address needs no code. The seven days in **A new login** of [[Lost-Logins]] concern a change and not this first entry.
+7. *Limit.* At the opening the bank asks the holder for a limit for instant payments, or for the clear statement that none is wanted. Without an answer there is no limit on record, and an instant order goes to REVIEW as **Direct instant entry** in [[Payment-Rules]] says for a missing setting. The holder can give the answer at any time as LGN-07 says for a change, with strong authentication and a notice.
 
 ## Handing over
 
 | Way | For whom | What happens |
 |---|---|---|
-| 1. In person | Everybody who comes to a branch or is visited under **A person who cannot come** in [[Branch-Orders]] | The bank checks a valid document against its record. The person links their own device or a small device from the bank and chooses the secret alone. No employee sees, types or keeps it. The login works at once |
+| 1. In person | Everybody who comes to a branch or is visited under **A person who cannot come** in [[Branch-Orders]] | The bank checks the person as points 1, 2 and 4 of **Who is at the counter** in [[Branch-Orders]] say. The person links their own device or a small device from the bank and chooses the secret alone. No employee sees, types or keeps it. The login works at once |
 | 2. Electronic identity | At BE and FR a person with an electronic identity that the bank accepts for OPN-02 and that itself uses two independent elements | The person proves the identity, and the bank compares it with its record of the checked person. In the same session the person links a device and chooses a secret |
 | 3. Letter and telephone | At BE and FR a person who can use neither of the others | One code goes by registered letter to the address in the bank's record, to be handed to that person only. The other goes to the confirmed telephone number after the person has the letter in hand and calls or signs in. Both are needed |
 
@@ -40,26 +40,26 @@ This note says how a person gets a login for the first time and links a first de
 - *Not enough.* A telephone call alone, a letter alone, a parcel for several people, a secret that a company shares and a search in a directory by name are never enough.
 - *Companies and joint accounts.* The parts go to the person and never through the company, another signer or another holder. In way 3 one telephone number cannot serve two people of the same account.
 - *Without a smartphone.* The bank offers a small device that shows codes. It is free in the lab.
-- *At MA* way 1 is the only one. Its use is a lab choice, because no Moroccan rule on handing over a login was found.
+- *At MA* way 1 is the only one, apart from the notary in point 5 of **Who and when**. A person who cannot read or write gets no login that can order, see **What stays open**. Its use is a lab choice, because no Moroccan rule on handing over a login was found.
 
 ## Activation
 
 1. *Look again.* In the same step the bank tests that the person still has the role, that the account is not closed, that the parts are still valid, that no doubt under OPN-11 is open and that the person has not died or lost control as far as the bank knows.
 2. *One step.* The record of the activation holds the person, the way, the parts used, the device and the time. Only after it is stored does the login work or the screen say so.
 3. *Repeat.* If the answer is lost and the same device asks again, it gets the recorded result. If the bank cannot tell whether the activation was stored, the login does not work until it can.
-4. *A second device with the same code.* The code is used, so nothing more is linked. Somebody else may know it, and the bank cannot tell which device is the right one. It blocks the login under LGN-02 and asks the owner. The first device is not trusted because it was first.
-5. *Notice.* The bank tells the owner at once to the confirmed contact data. After way 2 or 3 a letter also goes to the address in the record. The notice says when and how the login was activated and how to report that it was somebody else.
+4. *A second device with the same code.* The code is used, so nothing more is linked. Somebody else may know it, and the bank cannot tell which device is the right one. It blocks the login under LGN-02 and asks the owner. The first device is not trusted because it was first. This holds until the owner has confirmed the activation by a safe way or in person. After that an attempt with an old code is refused and recorded, and the owner is told, but the login goes on.
+5. *Notice.* The bank tells the owner at once to the confirmed contact data. A letter also goes to the address in the record, after every way. This matters most after way 1, where somebody with a similar face or a dishonest employee could act. The notice says when and how the login was activated and how to report that it was somebody else.
 6. *Restored copy.* Every code that was handed out before the restored system started is void, because the copy may show a used code as unused. A login counts only as step 9 of **Restored copy** in [[Bank-Installation]] says. An activation in the lost interval that cannot be proven is done again.
 
 ## Parts that go wrong
 
 1. *Lifetime.* A code works for 14 days, a proposed value. After five wrong attempts it is void. Neither costs the person anything or counts as a sign of misuse.
 2. *New ends old.* As soon as the bank issues a new part, all earlier ones for this login are void, also a letter that arrives later.
-3. *It did not arrive.* The person can say so at any hour, by the ways that LGN-01 offers. The bank voids every part at once. It does not wait for proof and does not ask whose fault it was.
+3. *It did not arrive.* The person can say so at any hour, by the ways that LGN-01 offers. The bank voids every part at once. It does not wait for proof and does not ask whose fault it was. It tells the owner by a confirmed way, in case somebody else called.
 4. *Start again.* The bank offers way 1 or 2 first. It uses way 3 again only after it has confirmed the address or number that failed.
 5. *Nobody activates.* At the end of the lifetime the bank asks once by letter whether the person still wants a login. The letter holds no part.
-6. *The role ends.* Every part ends in the same step as the power, the role, the account or the holder's life as far as the bank knows it. An activation afterwards is refused. A code never opens an account again.
-7. *Risk.* Until the owner has activated the login, the bank bears every loss from its parts. The person had no duty to guard what never arrived.
+6. *The role ends.* Every part ends in the same step as the power, the role, the account or the holder's life as far as the bank knows it. An activation afterwards is refused. A code never opens an account again. If the person has another role at this bank, the parts stay valid for that role only.
+7. *Risk.* Until the owner has activated the login, the bank bears every loss from its parts. The law puts the risk of sending on the bank at BE and FR. That this lasts until the activation, also if a part had arrived and was not guarded well, is a local choice.
 
 ## Without a login
 
@@ -73,18 +73,18 @@ This note says how a person gets a login for the first time and links a first de
 1. One person has one login at a bank, with separate rights for each role. A person can be a holder, an agent for a parent and a signer of a company with it. The rights never mix. What the person sees or does in one role is recorded for that role.
 2. A new role appears only when it is recorded under its own rule and the owner of the login has accepted it there. No new activation is needed, because the person is the same.
 3. If a role ends, only that role goes. The person keeps the login for the others. A company can end the role of a signer and cannot block the person's own accounts.
-4. If the login is lost or misused, it is blocked for every role. The bank tells a company or a holder for whom the person acts only that this person cannot sign at present.
+4. If the login is lost or misused, it is blocked for every role. The bank tells a company or a holder for whom the person acts only that this person cannot sign at present. If such a company or holder asked for the block, the agreement and the mandate that point 6 of **A new login** in [[Lost-Logins]] asks for concern only the role for them. For their own accounts and other roles the owner alone gets the new login, so nobody can lock a person out of the person's own money.
 5. Two people can use one telephone if each has a profile and a secret of their own.
 6. BE, FR and MA know nothing of each other's logins. A block or activation at one bank changes nothing at another, and no bank tells the others.
 
 ## Somebody else activated it
 
-1. *No proof by the activation.* The record shows that somebody had the parts. It does not show that the owner had them. If the owner denies the activation, it cannot serve as proof against the owner for an order either.
-2. *From when.* The risky time in [[Lost-Logins]] starts when the first part left the bank, because the owner never had the login safely.
+1. *No proof by the activation.* The record shows that somebody had the parts. It does not show that the owner had them. If the owner denies the activation, the record is not enough by itself, neither for the activation nor for an order.
+2. *From when.* The risky time in [[Lost-Logins]] starts when the first part left the bank, or at the activation if nothing was sent, because the owner never had the login safely.
 3. *What ends.* The login is blocked at once and never opened again. Every device, contact data, power and statement that came through it is undone as LGN-03, LGN-07 and LGN-08 say. Texts that lay in its mailbox count as not provided, however old they are.
-4. *Money.* Orders follow EXC-07 to EXC-12. The bank bears the risk of sending, so the owner bears nothing unless the bank proves own fraud.
+4. *Money.* Orders follow EXC-07 to EXC-12. The bank bears the risk of sending, so the owner bears nothing unless the bank proves own fraud. For parts that had arrived this goes further than the law asks and is a local choice.
 5. *New login.* It is handed over in way 1, or in way 2 if nothing suggests that the electronic identity was misused.
-6. *False identity.* If the account itself was opened in the name of a victim, there is no owner whom the login could go back to. The bank blocks the login. OPN-11 decides about the account, and SUS-03 about a report. Contact data from the opening are no safe way. The victim gets no access to the account and its data by proving the name. The bank tells the victim that no claim is made against them and answers their questions as far as the secrecy in [[Stopped-Payments]] allows. The money follows point 5 of **Doubt about the holder** in [[Account-Opening]].
+6. *False identity.* Somebody may write that the account was opened in their name. This is a doubt under OPN-11 and no proof, because the writer could be the liar. Until it is settled OPN-11 applies as usual. The holder gets its message in the words that **What people are told** in [[Stopped-Payments]] allows, and SUS-03 decides about a report. If the doubt is disproved, the account and the login work again. If the false identity is established, there is no owner whom the login could go back to. The bank then blocks it for good, and nothing goes to the contact data from the opening any more. The victim gets no access to the account and its data by proving the name. The bank tells the victim that no claim is made against them and answers their questions as far as the secrecy in [[Stopped-Payments]] allows. The money follows point 5 of **Doubt about the holder** in [[Account-Opening]].
 7. *Contact.* An activation that is denied never counts as a contact by the holder in [[Dormant-Accounts]].
 
 ## Questions for the owner
@@ -93,7 +93,7 @@ This note says how a person gets a login for the first time and links a first de
 
 ## What stays open
 
-- **Way 3 and the law.** S078 Article 24(2)(b) asks for strong authentication if a person is linked to a login at a distance. Whether a code from a registered letter and one on a confirmed number meet this for somebody who has no login yet was not settled by any source read. Until counsel has answered, a test of way 3 is inconclusive on the law and can only show what the lab does.
+- **Ways 2 and 3 and the law.** S078 Article 24(2)(b) asks for strong authentication if a person is linked to a login at a distance. That an electronic identity of another provider meets this is a reading for way 2. Whether a code from a registered letter and one on a confirmed number meet this for somebody who has no login yet was not settled by any source read. Until counsel has answered, a test of way 2 or 3 is inconclusive on the law and can only show what the lab does.
 - **A person at MA who cannot read or write.** [[Branch-Orders]] asks for a notary for an order at the counter. No source read says whether the same holds for an order by a login. Until this is settled the bank gives such a person no login that can order.
 - **Protected adults and children.** A person under protection follows the decision that [[Account-Opening]] sends to REVIEW. It also says who gets a login. The owner has not decided whether children may hold accounts.
 - **Later law.** S199 Article 52 is adopted and not yet in force. It adds a delay of four hours and a notice for an application that is activated remotely. Neither applies when the customer relationship itself starts through the application or when the bank activates it at its premises. The rules must be read again before a test is dated after it applies.

@@ -87,7 +87,7 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 3. *Delivery.* Two parts of a login never go through the same channel. Each has to be activated by the owner before its first use. Until then the bank bears the risk of sending.
 4. *Contact data.* A telephone number, address or device that was changed in the risky time, or less than seven days ago, is not used for the check or for delivery. Seven days is a proposed value.
 5. *When.* The owner can ask for a new login, or for the end of a block, at any hour of any day by at least one way that does not need the login. The law asks for this at BE and FR for the end of a block. Access is given as soon as the check has succeeded, and never later because a refund or a complaint is still open.
-6. *Login of an agent.* If the holder asked for the block, a new login also needs the holder's agreement and a mandate that is still in force. If a joint holder reported the login of the other, the owner alone decides.
+6. *Login of an agent.* If the holder asked for the block, a new login also needs the holder's agreement and a mandate that is still in force. This concerns only the role for that holder, see **Several roles** in [[First-Logins]]. If a joint holder reported the login of the other, the owner alone decides.
 7. *Owner who died or lost control.* No new login. The rules of [[Account-Holder-Events]] decide who gets access.
 8. *Price.* The report, the block and the new login cost nothing in the lab. The law at BE and FR would allow the direct cost of a replacement.
 

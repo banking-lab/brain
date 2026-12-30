@@ -25,7 +25,7 @@ This note covers a private person's payment account that nobody uses, from the l
 | The same by a legal representative or, after a death, by an heir | Yes | Yes | Yes |
 | The same by a person with a mandate | Yes, as a reading | Yes | Yes, as a reading |
 | An act on another account of the holder at the same bank | Yes | Yes. For the ten years this is a reading | REVIEW, because the law speaks of the account itself |
-| Any contact in which the bank knows that it deals with the holder, such as a login, a call or a signed receipt for a letter | Yes | Yes | Yes, if it concerns this account. Otherwise REVIEW |
+| Any contact in which the bank knows that it deals with the holder, such as a login that nobody denies, a call or a signed receipt for a letter | Yes | Yes | Yes, if it concerns this account. Otherwise REVIEW |
 | Money from someone else, or a payment collected under an old mandate or standing order | No for money that comes in. REVIEW for a payment out | Yes while the holder lives, because every operation counts except those in the next row | No for money that comes in. REVIEW for a payment out |
 | Interest and the bank's own fees | No | No | No |
 | A letter that comes back, or that nobody answers | No | No | No |
