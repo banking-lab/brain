@@ -43,7 +43,7 @@ This note says what a person sees who opens an account online between two statem
 | Figure | Meaning |
 |---|---|
 | Booked balance | All booked entries of the account up to the moment that is named |
-| Not available | Active holds, amounts that are contested or restricted under ACC-08, and money that a rule keeps apart or unusable after an event, such as ACC-18 or ACC-22. A wrong credit that is kept apart until it is corrected, as in ACC-28, belongs here too. Each amount counts once. If the whole balance is unusable, or no order may leave the account, this is the whole balance |
+| Not available | Active holds, amounts that are contested or restricted under ACC-08, and money that a rule keeps apart or unusable after an event, such as ACC-30 or ACC-33. A wrong credit that is kept apart until it is corrected, as in ACC-28, belongs here too. Each amount counts once. If the whole balance is unusable, or no order may leave the account, this is the whole balance |
 | Available | Booked balance less what is not available, never below zero. If more is unavailable than is booked, the view says so. An order for more is refused. An order for less can still be refused for another reason |
 
 The three figures come from one state of the books and add up. Each hold is listed with its order and amount, except the hold of an ended order. Money in suspense is no part of any figure, because it is not credited. Tokens of [[Tokenised-Deposits]] have their own line with the number of units and are not added to the booked balance. A new order is tested again when it is given. An older figure on a screen gives no right to it.
