@@ -50,14 +50,20 @@ class DraftTests(TemporaryCase):
             self.assertEqual("Lifecycle review [possible lines Draft.md:1]" in self.prompts(line), expected, line)
 
     def test_claims_of_absence_are_listed(self):
-        # Each of the first five was written after reading too little. The rule existed.
+        # The first five were written after reading too little. The rule existed. The next four
+        # come from a later draft, which the first pattern passed over.
         for line, expected in [
                 ("No text read protects income from a trade in the same way.", True),
                 ("The French code has no article on who must prove it.", True),
                 ("No Moroccan law covers a lost login.", True),
                 ("At BE a duty to do this was not found.", True),
                 ("Nothing was found for the time after the liquidation.", True),
+                ("The law says nothing about who signs.", True),
+                ("At FR and MA the texts read do not say so.", True),
+                ("The Moroccan circular does not name a period.", True),
+                ("If the statutes are silent, the bank asks.", True),
                 ("The bank has no doubt and refuses nobody.", False),
+                ("The bank does not say that it reported.", False),
                 ("The judgment names the assets covered.", False)]:
             self.assertEqual("Absence review [possible lines Draft.md:1]" in self.prompts(line), expected, line)
         self.assertRegex(self.prompts("Hello"), r"Absence review \[no wording.*decree part.*already cites")
