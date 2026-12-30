@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-The other rules start from an account that exists. This note covers the time before that, from a person's request until the first payment may run. It covers payment accounts for private persons at BE, FR and MA. The owner has not decided whether children or businesses may hold accounts, so no rule here decides their requests. Sources and limits are in [[Account-Opening-Evidence]]. Public cases are in [[Account-Opening-Cases]].
+The other rules start from an account that exists. This note covers the time before that, from a person's request until the first payment may run. It covers payment accounts for private persons at BE, FR and MA. Businesses may hold accounts too, as the owner decided on 30 December 2026, see [[Decision-Log]]. How an ordinary company opens one is in [[Business-Account-Opening]], which uses OPN-08, OPN-09, OPN-11 and OPN-12 and takes the place of the others. For any other business no rule exists yet. The owner has not decided whether children may hold accounts. Sources and limits are in [[Account-Opening-Evidence]]. Public cases are in [[Account-Opening-Cases]].
 
 **Words used here.** A *basic account* is the account that BE must offer under S371 VII.57, or that FR opens after the Banque de France has named it. An *ordinary account* is any other payment account. A person is *checked* when the bank has established who they are, has verified it against evidence, and knows what the account is for. For a person with a prominent public office it also needs the steps under **Prominent public office**.
 
@@ -147,7 +147,7 @@ If the bank ends the account itself, the same condition applies to the payout.
 | Time to prove identity after a later doubt | Ten business days, once ten more | Another period. A longer one keeps a real holder blocked for longer |
 | MA limits an account opened on instruction to cash | Do not use it | Use it. Such customers cannot send transfers |
 
-Children and businesses are a separate question to the owner. Until it is answered a request from either is out of scope, and a test that depends on it is inconclusive.
+Children are a separate question to the owner. Until it is answered a request from a child is out of scope, and a test that depends on it is inconclusive. So is a request from a business that [[Business-Account-Opening]] does not cover.
 
 ## When to look again
 

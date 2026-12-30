@@ -1,6 +1,6 @@
 # Choices for the owner
 
-Prepared 30 December 2026. Nothing here is decided or approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
+Prepared 30 December 2026. Apart from **Already answered**, nothing here is decided. Nothing is approved. This note collects what the drafts leave to the project owner, so that nobody has to look through more than ten notes. The note that owns a rule also owns the full text of its choice. A decision belongs in [[Decision-Log]].
 
 ## How to use this list
 
@@ -8,15 +8,17 @@ Prepared 30 December 2026. Nothing here is decided or approved. This note collec
 - **When.** No question here blocks the drafting. Each should be answered before the owner approves the rules that it belongs to, because that approval also accepts the suggestions and values in their text. The questions about what exists in the lab should come first, because other rules follow from them.
 - **What an answer does.** It approves no rule and closes no open gap. Most of these drafts also wait for open gaps, see [[Definition-Of-Ready]].
 
-## Already asked
+## Already answered
 
-| Letter | Question | Suggestion | If the answer is different | Where |
-|---|---|---|---|---|
-| A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | It is held without any limit, every doubt goes to a court or authority at once, or income or all of it becomes free at a limit at the risk of the bank | [[Held-Money-Options]] |
-| B | When does the payer get the held money back if an international payment has no result? | After four common business days, which are days on which all three banks are open | Later, never without a result, or after one day. The money is blocked for longer, or the bank bears more late payments | [[Unfinished-Payments]] |
-| C | May businesses hold accounts? | Yes. This suggestion stands in the question and in no draft | After a yes, rules for opening a business account must still be written. After a no, nobody at MA could pay abroad without a new rule, because the Moroccan rules clear only payments of companies. The rules on companies and directors would then not be needed | [[Account-Opening]], [[Account-Mandates]], [[Lifecycle-Audit]] |
+[[Decision-Log]] holds the answers of 30 December 2026.
 
-Question A has three smaller parts that were not asked yet:
+| Letter | Question | Answer | Where |
+|---|---|---|---|
+| A | What happens to held money if nobody decides in time? | Decide in stages and keep it held | [[Held-Money-Options]] |
+| B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
+| C | May businesses hold accounts? | Yes. Rules for an ordinary company are drafted and not approved | [[Business-Account-Opening]], [[Account-Mandates]] |
+
+Question A has three smaller parts that are still open:
 
 - A1. Does the bank pay a refund on its legal day from its own money, also if the held money is not decided? Suggested yes.
 - A2. Which person at the bank is the last decision maker? Many rules use this role. No suggestion.
@@ -34,7 +36,7 @@ Question A has three smaller parts that were not asked yet:
 
 | No. | Question | Suggestion | If the answer is different | Where |
 |---|---|---|---|---|
-| 5 | May a company accept an order that one of its directors denies, if that director cannot bind it alone? This matters only if businesses may hold accounts | Yes, before the refund and unless the bank found a stranger behind it. An order that is not sent yet ends all the same, and the company gives a new one | The bank refunds first and claims the money back | [[Payment-Exceptions]] |
+| 5 | May a company accept an order that one of its directors denies, if that director cannot bind it alone? | Yes, before the refund and unless the bank found a stranger behind it. An order that is not sent yet ends all the same, and the company gives a new one | The bank refunds first and claims the money back | [[Payment-Exceptions]] |
 | 7 | A payment between two customers of the same bank was made by the bank's own mistake, such as a second execution. Does the bank ask the payee before it takes the money back? For a denied payment the owner has chosen yes | Yes, in the same way | The bank takes it back where its terms allow that and bears fewer losses. A French ruling allows it only with the payee's agreement or such a term | [[Payment-Exceptions]] |
 | 8 | A payment succeeds after the payer got the money back. Does the bank ask the payer before a debit? | Yes. Silence counts as no, and the bank then claims the money or bears the loss | It debits without asking if the contract allows it | [[Unfinished-Payments]] |
 | 9 | If the payer agrees to that debit, may the Moroccan bank make it in dirhams? | Not until it is settled who bears a difference in the exchange rate, which is open question G004 | It debits the dirhams of the original order at most and bears the difference in the rate | [[Unfinished-Payments]] |
@@ -54,6 +56,7 @@ Question A has three smaller parts that were not asked yet:
 | 23 | Does a bank ever refuse to pay a former holder because the claim is too old? | No | Yes, once counsel has confirmed the time limits | [[Former-Holder-Money]] |
 | 24 | Who can collect money that is left from a joint account? | All former holders together. At MA one of them may get an equal part, with exceptions in the note. If one stays silent for years, the money can go to the fund | One of them gets the whole, if each could order alone before | [[Former-Holder-Money]] |
 | 41 | One heir of a dead joint holder is frozen. How much of the joint account is frozen? | The whole balance, until the authority or a qualified reviewer names the part that is free | Only the part that the dead holder may have had. The part is not known, so the bank can pay out frozen money | [[Joint-Account-Events]] |
+| 45 | A payer who is on no list orders a payment to a person on a freeze list. Is the payer's money free again after the refusal? | Yes, once two people have checked by the next business day that the payer does not act for the listed person and is not owned or controlled by that person | It stays held until the authority has answered. The payer then waits without a known end | [[Stopped-Payments]] |
 | 25 | Does a notice that ends a mandate count at once and in any form? | Yes | Only in writing or after one to three days. The former agent can then still pay | [[Account-Mandates]] |
 | 26 | Can one joint holder end the mandate of an agent of all? | Yes, in every country | At MA all must sign, and the agent stays until then | [[Account-Mandates]] |
 | 27 | Can a holder be added to or taken off an open account? | No, a new account is opened | Yes if all agree. Many rules then need a date for each holder | [[Account-Mandates]] |
@@ -78,6 +81,11 @@ Question A has three smaller parts that were not asked yet:
 | 44 | How does somebody order at a branch who cannot sign or cannot read? | At BE and FR in spoken words or by a mark, with two employees. At MA through a notary or an agent with a power from a notary | Only through an agent everywhere. A person who lost the use of the hands then depends on somebody else | [[Branch-Orders]] |
 | 42 | The last day for an answer of a customer is a Saturday, a Sunday or a holiday. May the customer still answer on the next business day? | Yes, at all three banks. The law says so at BE, and at MA for legal holidays. At FR it is a reading of a rule on court periods | At MA only after a legal holiday, and at FR only if a court asks for it. A customer whose bank is closed then has less time | [[Counting-Periods]] |
 | 43 | A customer in the experiment holds part of the money as tokens and dies, is frozen or closes the account. Do the rules for ordinary money also reach the tokens? | Yes. They are locked together with the ordinary money and turned back before anything is paid out. Only one adult with an account alone can hold them. This rests on the reading that a token is still a deposit | All tokens are turned back at every such event. That is simpler, but a freeze may forbid it | [[Tokenised-Deposits]] |
+| 46 | May a bank refuse a company for its own commercial reasons? | No. Every company that passes the checks gets an account | Yes, with a list of grounds. Refused companies then depend on the body that names a bank | [[Business-Account-Opening]] |
+| 47 | Does BE ask the directors of a company whether they were convicted of fraud and similar offences? The law orders a refusal then | No. It uses only an official document that it has. The risk is an account against the law | Yes, with a statement or an extract. The bank then handles sensitive data, and whether it may is open | [[Business-Account-Opening]] |
+| 48 | How does a bank at FR and MA count an owner who holds a company through another one? | In two ways, by multiplying and by following control. Whoever passes 25% in one of them counts | Only by multiplying. Somebody who controls the chain can then be missed. At BE the law asks for both | [[Business-Account-Opening]] |
+| 49 | May BE end the account that the chamber asked it to open because it was not used for twelve months, or because the company has another one? | No | Yes, with two months' notice, as the law allows | [[Business-Account-Opening]] |
+| 50 | What happens to the unused money of a Belgian company? The law on the public fund does not reach it | The bank keeps owing it and writes once a year | The bank ends the account with notice and keeps the money as owed | [[Business-Account-Opening]] |
 
 ## Values
 
@@ -93,6 +101,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Logins | One hour of block after five wrong attempts, two business days for the check of a block, seven days for changed contact data. The five attempts are the most that the law allows at BE and FR. See [[Lost-Logins]] |
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |
 | Opening | Ten business days to decide at MA and for an ordinary account at BE. For a basic account at BE that is law. Six months for an unfinished request, twice ten business days to prove an identity, see [[Account-Opening]] |
+| Companies | Six business days to decide at FR and ten at MA, an extract less than three months old, one look at the registers a year, ten business days for new papers, one business day to report a difference, warning on day 8 at BE, see [[Business-Account-Opening]] |
 | Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |

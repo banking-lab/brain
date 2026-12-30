@@ -1,5 +1,15 @@
 # Decision log
 
+## 2026-12-30 — Held money, payments without a result and businesses
+
+The owner answered three questions that the drafts had left open, by choosing one option on each.
+
+- **Held money.** Chosen “Decide in stages, keep it held” for the question what happens when nobody decides in time about blocked money that is in doubt. The owner was told that the customer may wait for a court's answer, that the money stays there for the creditor, and that the bank must decide on time but does not pay twice. The other options were to free proven income on day 3, to hold without a time limit and to release everything at the time limit. This is option B in [[Held-Money-Options]].
+- **International payment without a result.** Chosen “After four business days” for the question when a customer gets blocked money back. The owner was told that the customer waits four days at most, and that the bank asks the customer to pay and may bear the loss if the payment arrives later. The other options were four days and then a decision by a person, one business day, and only when a result is found. This is choice B in [[Unfinished-Payments]].
+- **Businesses.** Chosen “Yes, businesses too” for the question whether businesses may hold accounts in the lab. The owner was told that the drafted Moroccan payments between companies can then be used, and that opening a business account is not researched yet and comes next. The other options were only private persons, and private persons now and businesses later.
+
+The question on held money did not name the numbers of days in the stages, the last decision maker, refunds from the bank's own money or the Belgian computation. They stay proposals. The question on international payments did not say that only days count on which all three banks are open, that at MA the request to pay waits for G004, or what happens after a closing. These stay proposals too. Whether children may hold accounts stays open. This entry approves no text of a rule, no legal conclusion, no run and no handoff to builders.
+
 ## 2026-12-30 — Three choices for payments that somebody disputes
 
 The owner answered three questions about the drafts in [[Payment-Exceptions]] and took the suggested answer each time. The choices are the owner's.

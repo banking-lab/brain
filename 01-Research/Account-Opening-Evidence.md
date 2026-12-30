@@ -2,7 +2,7 @@
 
 Checked 30 December 2026. Question: what must or may a bank do between a private person's request for a payment account and the first payment? Belgium, France and Morocco were read separately. An independent reader worked out counterexamples from the texts before seeing a draft. See [[Account-Opening]] for the proposals and [[Account-Opening-Cases]] for the public cases.
 
-Children and businesses were left out, because the owner has not decided whether they may hold accounts. Most national texts below are unofficial copies. No ruling on a refusal by a Belgian, French or Moroccan bank was read, except S522.
+Children and businesses were left out, because the owner had not decided whether they may hold accounts. On 30 December 2026 the owner allowed businesses, see [[Decision-Log]]. [[Business-Account-Evidence]] reads the texts on companies. Most national texts below are unofficial copies. No ruling on a refusal by a Belgian, French or Moroccan bank was read, except S522.
 
 ## Sources
 
