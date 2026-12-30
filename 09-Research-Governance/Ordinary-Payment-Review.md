@@ -25,26 +25,26 @@ One agent followed 15 payments through the earlier text and found eight points a
 
 ## Result
 
-The reader and the reviewer of the full difference passed the 28 rules, and the reviewer of sources passed what the text says about them. Three small wordings in ACC-25 and SCT-21 followed, which reviewers had suggested. The reader and the reviewer of the full difference read them again and passed the revisions below. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
+The reader and the reviewer of the full difference passed the 28 rules, and the reviewer of sources passed what the text says about them. Three small wordings in ACC-25 and SCT-21 followed, which reviewers had suggested. The reader and the reviewer of the full difference read them again and passed. After that only the script changed, which gave the revisions below, and the reviewer of the full difference checked that no word of the rules had changed. The result applies to these readiness revisions only. Together they cover the 28 rules and their prerequisites.
 
 ```text
-SCT-21 ad349ff63e945e94d0c36e1f8717c94b4080fa60dfe8102cb43c1e36cea4d521
-SCT-06 72541112935c52118cb2b7ad084cfbb6b717d106fc59493a8475035bcfcaa0a9
+SCT-21 be8050b2c66801061affb7d827fb34dc5a95a84c2c25aa44070f9ecda0bc1ae2
+SCT-06 40412210c99d23dd9653bd2c8e8d5e5bc78f9ce3cd5568d896d1507e64842cfb
 ```
 
 `python3 -B scripts/research.py --ready SCT-21` prints the current revision, and the same works for SCT-06. If one differs, this result no longer applies to it.
 
 ## Three renewals
 
-The approvals of the message rules, the clearing rules and EXC-01 need a renewal, although no word of their rules, cases, sources or table rows changed. A revision used to cover the whole file with the recorded reviews of models. A change for one rule therefore undid the approval of others. The script now counts only the recorded reviews that belong to the rule. That correction itself changes the three revisions once.
+The approvals of the message rules, the clearing rules and EXC-01 need a renewal, although no word of their rules, cases, sources or table rows changed. A revision used to cover the whole file with the recorded reviews of models. A change for one rule therefore undid the approval of others. The script now counts the checks that belong to the rule set and every other check that tests one of its rules. That correction itself changes the three revisions once.
 
 ```text
-MSG-09 b76832b75ef9531332d8e1b2c79be2807ef1fb15e1a95d2af86892b08a2fc9dc
-CLR-08 8caed64aa0ced4f3e1991a2432eb594bc4081307c018750367966f89b735a006
-EXC-01 1a354522e8f41ac319fc4cff19e13890477ef207c566843de9faa4f42cdfa90e
+MSG-09 762eb62ab7e0387a2a4f3dffe0fdcd7c444177093df0ec2710bfbf082175c3a0
+CLR-08 0f531cf8800dd52432b361ba67a1b79669fe1bcb3cd5ca7e937630671e4d154c
+EXC-01 fedac29ff48c90d3ea52e4d1e67d644e848a4d6a2a7f05e528e40bdefc9cb949
 ```
 
-A reviewer compared what the old and the new state cover with the same script and found it identical. Work on the checks of other rules no longer reaches these approvals. R1, R2, R6, OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
+A reviewer compared what the old and the new state cover with the same script and found it identical. Work on checks that test only other rules no longer reaches these approvals. A first version of the correction overlooked some checks that belong to another group, which the separate project Banking Lab Evals found. A new test now changes and deletes every row of the model for each of the five revisions, and each check of a covered rule moves the revision. R1, R2, R6, OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
 
 ## What the owner should know
 

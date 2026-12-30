@@ -36,6 +36,7 @@ Question A has three smaller parts that are still open:
 | 62 | Must banks that run different releases of the software be able to pay each other, and how far may the releases be apart? | Yes, as long as they still speak a message version that all of them have agreed. How far apart is not proposed | If all banks must run the same release, one bank's upgrade needs the others | [[Bank-Installation]] and [[Product-Coverage]] |
 | 76 | Can a bank in the lab define a product of its own? | No. Each bank switches the products given to it on or off and sets their limits. These are local, ordinary euro, instant euro and international payments, at MA only local and international ones | Yes. Rules for the definition, the approval, the contract and the end of a product must be written first | [[Product-Coverage]] |
 | 77 | Does a bank in the lab report statistics, tax data and incidents of the whole bank to authorities? | Not in the first version. Reports about one customer or one payment stay, such as a suspicion. [[Customer-Complaints]] already leaves the reports of the complaints unit outside | Yes. The duties of each country must be researched, and the reports go to a simulated authority | [[Product-Coverage]] |
+| 78 | Does a bank have operators on duty at night and on closed days? | No. Machines go on. For each kind of alert at least two people can be reached one after the other, and compliance can also decide on that day. Other cases wait for the next business day, so a customer can wait longer | Yes, in shifts. More people are needed, and cases are looked at sooner | [[Operating-Day]] |
 
 ## People and money
 
@@ -114,6 +115,10 @@ Question A has three smaller parts that are still open:
 | 75 | Can a bank leave the lab, or end one service or its account at FR, with its money, customers and records handled by rules? | Not in the first version | Yes. Rules for its open payments, debts and evidence must be written first | [[Bank-Installation]] |
 | 82 | After a restore a bank cannot explain what happened on some accounts. How long do they stay closed for debits? | Until it is explained. The last decision maker looks at each at a fixed interval. The customer may be without the money for a long time | The bank opens them after a fixed time and bears the loss if money leaves twice | [[Bank-Installation]] |
 | 83 | Somebody steals the key of one bank and sends a payment that another bank books. Which bank bears the loss? | The bank whose key was stolen, until its report arrives. After that the bank that still accepts the key | Another split, agreed between the banks. Until it is decided the amount stays an open case | [[Bank-Installation]] |
+| 84 | May the bank start a login by a registered letter and a confirmed telephone number? | Yes, only for a person who can use neither the branch, a visit nor an electronic identity. Whether the law at BE and FR accepts it is open | No. Such a person has no login and orders through an agent | [[First-Logins]] |
+| 85 | Must a login that was activated at a distance wait before its first payment? | No, until the new EU rule of four hours applies | Yes, four hours already now. A thief has less time, and a new customer waits | [[First-Logins]] |
+| 86 | May a customer of MA who opened at a distance look at the account online before the visit? | No. A login could be a means of payment that the model agreement excludes | Yes, to look only. Counsel should confirm it first | [[First-Logins]] |
+| 87 | Does the bank give a small device to a person without a smartphone? | Yes, free of charge | No. The person orders at the branch only | [[First-Logins]] |
 
 ## Values
 

@@ -64,12 +64,25 @@ def within(low, high, limit, test):
     return "in" if high <= last else "out" if low > last else "U"
 
 
-def own_rows(text, groups):
-    """Leave out each model row that names another check in its second cell. Keep every other line, also where no check is named."""
-    def other(line):
-        cells = line.split("|")
-        return line.startswith("|") and len(cells) > 2 and cells[2].strip() in LABEL.keys() - groups
-    return "\n".join(line for line in text.splitlines() if not other(line))
+# Where a row of the model names its rules, or the path that leads to one. A row without either concerns every rule.
+RULE_CELLS = {"Path": (3,), "Clock": (3,), "Link": (3, 5)}
+PATH_CELLS = {"Sequence": 3, "Fault": 4}
+
+
+def own_rows(text, groups, rules, paths):
+    """Leave out each model row that belongs to another check and to other rules. Keep every line where that is not certain."""
+    kept, kind = [], None
+    for line in text.splitlines():
+        cells = [s.strip() for s in line.split("|")]
+        kind = (kind or cells[1]) if line.startswith("|") else None
+        if kind and len(cells) > 5 and cells[2] in LABEL.keys() - groups:
+            named = {cells[n] for n in RULE_CELLS.get(kind, ()) if n < len(cells)}
+            if kind in PATH_CELLS:
+                named = {paths.get(cells[PATH_CELLS[kind]])}
+            if named and None not in named and not named & rules:
+                continue
+        kept.append(line)
+    return "\n".join(kept)
 
 
 def units(account, eur):
@@ -222,7 +235,7 @@ class Verification:
                     rule = line.split("|")[1].strip()
                     if self.owners.get(rule) == note:
                         rules[rule] = line
-        observed = {}
+        observed = self.observed = {}
         for key, (group, rule, note, trigger, outcome) in d["Path"].items():
             row = self.match(rule, note, trigger)
             observed[key] = row
@@ -304,21 +317,25 @@ class Verification:
             for group in sorted(self.active):
                 self.record(group, "inventory", "model", ["reconcile-independent-model"])
 
-    def own_state(self, groups):
-        """Return the recorded state of these checks only. The model has its own part, so its digest is left out."""
-        used = {src for src, claims in self.claims.items() if any(self.data["Path"][path][0] in groups for *_, path in claims)}
+    def own_state(self, groups, rules):
+        """Return the recorded state of these checks and of the claims about these rules. The model has its own part, so its digest is left out."""
+        used = {src for src, claims in self.claims.items()
+                if any(rid in rules or self.data["Path"][path][0] in groups for _, rid, path in claims)}
         return {kind: {key: value for key, value in self.baseline[kind].items() if key in keep}
                 for kind, keep in (("bindings", groups), ("coverage", groups), ("sources", used))}
 
-    def parts(self, groups):
-        """List what a fingerprint rests on, as file, reason and content."""
-        return [(MODEL + ".md", "verification", own_rows(self.notes[MODEL], groups)),
+    def parts(self, groups, rules):
+        """List what a fingerprint rests on, as file, reason and content. Another check counts as far as it tests one of the rules."""
+        paths = {key: row[1] for key, row in self.data["Path"].items()}
+        cases = {key: row for key, row in self.observed.items() if paths[key] in rules and self.data["Path"][key][0] not in groups}
+        return [(MODEL + ".md", "verification", own_rows(self.notes[MODEL], groups, rules, paths)),
                 (TRACES + ".md", "verification", self.notes[TRACES]),
-                ("Reviewed-Scope.json", "verification", self.own_state(groups)),
+                ("Reviewed-Scope.json", "verification", self.own_state(groups, rules)),
+                ("Rules and cases", "examples that another check uses for these rules", cases),
                 *(("Rules and cases", "verified under " + LABEL[g], self.pins[g]) for g in sorted(groups))]
 
-    def fingerprint(self, groups):
-        return digest(json.dumps([content for *_, content in self.parts(groups)], sort_keys=True))
+    def fingerprint(self, groups, rules):
+        return digest(json.dumps([content for *_, content in self.parts(groups, rules)], sort_keys=True))
 
     def impact(self, src):
         for key, rid, path in self.claims.get(src, []):

@@ -393,7 +393,8 @@ class Audit:
 
     def verified_inputs(self, rid):
         """List what the verification part of an attested revision rests on."""
-        return [part for groups in [self.verified_groups(rid)] if groups for part in self.verification.parts(groups)]
+        return [part for groups in [self.verified_groups(rid)] if groups
+                for part in self.verification.parts(groups, closure([rid], self.dependencies))]
 
     def revision(self, rid):
         return sha256("\n".join(text for *_, texts in self.inputs(rid) for text in texts).encode()).hexdigest()
@@ -405,7 +406,7 @@ class Audit:
     def attested(self, rid):
         """Return the revision that a review or approval names."""
         revision, groups = self.revision(rid), self.verified_groups(rid)
-        return spec_checks.digest(revision + self.verification.fingerprint(groups)) if groups else revision
+        return spec_checks.digest(revision + self.verification.fingerprint(groups, closure([rid], self.dependencies))) if groups else revision
 
     def control_cases(self, rid):
         scope = sorted(closure([rid], self.dependencies))

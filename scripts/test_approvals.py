@@ -568,6 +568,43 @@ class VerifiedRuleTests(TestCase):
         with patch.dict(checks.pins, M="changed"):
             self.assertNotEqual(old.attested("MSG-09"), new.attested("MSG-09"))
 
+    def test_every_check_of_a_covered_rule_moves_the_revision(self):
+        """If this fails, somebody could weaken or delete a check of an approved rule while the approval stays valid."""
+        root = Path(__file__).resolve().parents[1]
+        audit = approvals.research.Audit(root, date.today())
+        checks, model = audit.verification, audit.verification.notes["Verification-Model"]
+        lines, paths = model.splitlines(), {key: row[1] for key, row in checks.data["Path"].items()}
+
+        def unnoticed(rule):
+            """Yield each row that can change or go away without moving the revision, with every rule that it names in any way."""
+            groups, scope = audit.verified_groups(rule), approvals.research.closure([rule], audit.dependencies)
+            before = checks.fingerprint(groups, scope)
+            for n, line in enumerate(lines):
+                for other in ([line + " weaker"], []):
+                    with patch.dict(checks.notes, {"Verification-Model": "\n".join(lines[:n] + other + lines[n + 1:])}):
+                        if line and checks.fingerprint(groups, scope) == before:
+                            words = {cell.strip() for cell in line.split("|")}
+                            yield line, (words | {paths[w] for w in words & paths.keys()}) & scope
+
+        quiet = {rule: list(unnoticed(rule)) for rule in ("MSG-09", "CLR-08", "EXC-01", "SCT-06", "SCT-21")}
+        for rule, rows in quiet.items():
+            with self.subTest(rule=rule):
+                self.assertEqual([line for line, named in rows if named], [])
+        # The rows that an outside reviewer found, each with the sets that hold its rule, and rows of rules outside every set. SCT-06 needs neither SCT-04 nor SCT-11.
+        for row, moves in (("| unsent | O | SCT-03 |", {"SCT-06", "SCT-21"}), ("| reject | O | SCT-04 |", {"SCT-21"}),
+                           ("| reject-send | O | SCT-11 |", {"SCT-21"}), ("| cut | O | clearing | reject |", {"SCT-21"}),
+                           ("| original-reference | D | MSG-02 |", quiet.keys()), ("| service-replay | I | CLR-06 |", {"CLR-08", "SCT-06", "SCT-21"}),
+                           ("| hold | X | ACC-02 |", {"SCT-06", "SCT-21"}), ("| double | O | SCT-20 |", set()), ("| export | X | MAD-04 |", set())):
+            self.assertEqual(model.count(row), 1)
+            with self.subTest(row=row):
+                self.assertEqual({rule for rule, rows in quiet.items() if not any(line.startswith(row) for line, _ in rows)}, set(moves))
+        # A check in another group also rests on its example and on its claim about a source.
+        scope = approvals.research.closure(["SCT-21"], audit.dependencies)
+        before = checks.fingerprint(audit.verified_groups("SCT-21"), scope)
+        for table, key in ((checks.observed, "reject"), (checks.baseline["sources"], "S160")):
+            with self.subTest(key=key), patch.dict(table, {key: "changed"}):
+                self.assertNotEqual(checks.fingerprint(audit.verified_groups("SCT-21"), scope), before)
+
     def test_changed_checks_are_named_as_a_possible_cause(self):
         root = Path(__file__).resolve().parents[1]
         old, new = (approvals.research.Audit(root, date.today()) for _ in range(2))

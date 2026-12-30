@@ -365,15 +365,28 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-01 | [[Bank-Installation]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Installation-Cases]] |
 | SYS-02 | [[Bank-Installation]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-04 CFG-05 CFG-07 | [[Installation-Cases]] |
 | SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 | [[Installation-Cases]] |
-| SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 | [[Installation-Cases]] |
+| SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 FLG-03 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Installation]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Installation-Cases]] |
 | SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
 | SYS-07 | [[Bank-Installation]] | policy | S614 S619 | SYS-08 OPS-01 | [[Installation-Cases]] |
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 REC-07 EXC-07 EXC-11 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| FLG-01 | [[First-Logins]] | policy | S077 S371 S335 S442 | OPN-02 OPN-09 OPN-11 MND-01 LGN-07 ENT-05 | [[First-Login-Cases]] |
+| FLG-02 | [[First-Logins]] | policy | S077 S078 S225 S630 S628 S629 | FLG-01 BRO-06 | [[First-Login-Cases]] |
+| FLG-03 | [[First-Logins]] | policy | S078 S630 | FLG-01 FLG-02 LGN-02 CFG-05 | [[First-Login-Cases]] |
+| FLG-04 | [[First-Logins]] | policy | S077 S078 S371 S335 | FLG-02 FLG-03 LGN-01 | [[First-Login-Cases]] |
+| FLG-05 | [[First-Logins]] | policy | S077 | OPN-09 MND-04 INF-04 | [[First-Login-Cases]] |
+| FLG-06 | [[First-Logins]] | policy | S371 S629 | MND-01 MND-05 CFG-05 LGN-01 LGN-06 | [[First-Login-Cases]] |
+| FLG-07 | [[First-Logins]] | policy | S077 S371 S335 | FLG-02 FLG-03 LGN-03 LGN-07 LGN-08 EXC-07 EXC-09 EXC-11 EXC-12 OPN-11 SUS-03 | [[First-Login-Cases]] |
 | OWN-01 | [[Bank-Own-Accounts]] | policy | - | BKS-01 CFG-05 ACC-04 FX-05 OPS-03 | [[Bank-Own-Account-Cases]] |
 | OWN-02 | [[Bank-Own-Accounts]] | policy | - | OWN-01 MSG-07 SCT-04 SCT-05 SCT-18 INS-08 ACC-26 ACC-27 MAD-06 EXC-01 DRM-06 SYS-08 ACC-18 ACC-28 REC-07 BKS-04 FX-05 | [[Bank-Own-Account-Cases]] |
 | OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 OWN-01 | [[Bank-Own-Account-Cases]] |
 | OWN-04 | [[Bank-Own-Accounts]] | policy | - | BKS-02 BKS-04 OWN-02 FX-05 | [[Bank-Own-Account-Cases]] |
 | OWN-05 | [[Bank-Own-Accounts]] | policy | - | EXC-13 CFG-05 UNF-06 OWN-02 INF-10 | [[Bank-Own-Account-Cases]] |
+| DAY-01 | [[Operating-Day]] | policy | - | OPS-03 SYS-04 CFG-02 SUS-01 | [[Operating-Day-Cases]] |
+| DAY-02 | [[Operating-Day]] | policy | - | BKS-02 BKS-04 BKS-05 OWN-04 OWN-01 COR-03 MSG-08 | [[Operating-Day-Cases]] |
+| DAY-03 | [[Operating-Day]] | policy | - | CFG-07 OPS-03 CFG-05 SUS-08 SUS-09 | [[Operating-Day-Cases]] |
+| DAY-04 | [[Operating-Day]] | policy | - | PER-01 PER-02 OPS-03 | [[Operating-Day-Cases]] |
+| DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
+| DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-04 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
