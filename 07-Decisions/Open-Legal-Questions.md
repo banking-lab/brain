@@ -61,7 +61,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 - At MA there is no service to ask. MA asks FR, until FR has booked the payment. Money that is held stays frozen.
 - An instant payment cannot be cancelled.
-- A payment that has not left does not leave. That is the draft today. The freeze ends an order that was not sent, and a stored instruction waits for a decision.
+- A payment that has not left does not leave. For an ordinary payment between BE and FR the approved checks then keep the money held and give the case to a person. For other payments the draft ends the order at once, and a stored instruction waits for a decision. The money stays frozen either way.
 - While a likeness of names is not settled, nothing changes for a payment that has left.
 
 **Who can lose.** The payee, who may have a good claim. The payer, if the match later proves wrong. A payment that is stopped cannot simply be repeated.
@@ -85,7 +85,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 **Suggestion.** Use the results that the drafts have now.
 
 - Credit the money once. Keep apart only what the event may reach, up to the missing amount after an attachment. Everything else stays usable.
-- After an attachment of a joint account the whole balance counts until a court, the creditor or one of the rules named in [[Joint-Account-Events]] frees a part. The other holder's own proof is not enough.
+- After an attachment of a joint account the whole balance counts until a court, the creditor or one of the rules named in [[Joint-Account-Events]] frees a part. The other holder's own proof is not enough by itself, except for income that these rules protect.
 - After a death the money goes to all proven heirs together. A share for one of them needs the others' consent or a decision. At FR the other joint holder may go on using an account that each could use alone, until somebody objects. At BE and MA that account stops, which is hard on a family.
 - An objection stops new orders. At BE and FR a payment that has left keeps its result. At MA an objection before the debit makes the payment wait for a decision.
 - An instant payment to such an account is credited and reported as credited with access restricted by law. If nobody has decided within ten seconds, which is the normal case, the payer gets the money back.
@@ -148,7 +148,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Suggestion.** Use the results that the drafts have now.
 
-- Tell the customer at once that money has arrived and what is missing. Ask for it on the first day. Credit the money as soon as the required data are there. If they do not come, BE and FR send the money back on day 3. MA decides from day 3 on, by day 10 at the latest. Money with complete data is usable at once, also if only an advice or another proof between the banks is late.
+- Tell the customer at once that money has arrived and what is missing. Ask for it on the first day. Credit the money as soon as the required data are there. If they do not come, BE and FR send the money back on day 3. MA decides from day 3 on, by day 10 at the latest, and asks the Moroccan authority if it may then neither credit nor return the money. Money with complete data is usable at once, also if only an advice or another proof between the banks is late.
 - A withdrawal that reaches MA before the dirham debit counts. The bank carries what it has already paid.
 - A report to an authority and a repayment to a customer do not wait for each other.
 
@@ -183,7 +183,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Example.** €50 was debited. The next business day ends, and nothing shows that the other bank received it. Two weeks later proof arrives that it did.
 
-**Suggestion. New.** A person still decides, but with a fixed starting point. When the next business day has ended without proof, the bank gives the €50 back at once and once, also if the payer has not complained. The person keeps it back only for a reason that is written down, for example a proof that has just arrived. The question to the service goes on beside that. If the proof comes later, the payer keeps the money, and the bank only asks for it. A withdrawal counts if it reaches the bank before the order counts as received. This matters for an order after 16:00 or on a closed day.
+**Suggestion. New.** A person still decides, but with a fixed starting point. When the next business day has ended without proof, the bank gives the €50 back at once and once, also if the payer has not complained. The person keeps it back only for a reason that is written down, for example a proof that has just arrived. If nobody decides, the case is escalated at once, and no money moves by itself. The question to the service goes on beside that. If the proof comes later, the payer keeps the money, and the bank only asks for it. A withdrawal counts if it reaches the bank before the order counts as received. This matters for an order after 16:00 or on a closed day.
 
 **Who can lose.** The bank, which pays twice if the payment did arrive and the payer returns nothing. A fault at the service can make that many payments at once. On a restricted account or after a death the money that comes back is not free to spend.
 
