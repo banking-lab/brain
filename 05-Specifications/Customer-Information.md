@@ -57,11 +57,11 @@ At MA the law asks for the notice before the change applies. The two months are 
 |---|---|
 | Parties | The account that pays, the name the payer entered, the account number of the payee and the result of the name check. Where a service has no name check, the sentence that the bank does not compare the name with the number, as WAP-07 asks at MA |
 | Amount | Amount and currency. Charges, also when they are zero |
-| Conversion at MA | Both amounts, the rate and the time at which the quote ends, under FX-01 |
+| Conversion between EUR and MAD | Both amounts, the rate and the time at which the quote ends, under FX-01. The rate comes from MA in both directions |
 | Time | Same bank: at once. Ordinary: when the order counts as received and the last day on which the payee's bank gets the money. Instant: ten seconds after receipt for the result. International: the day on which the agreed time in UNF-01 ends, and that crediting the payee can take longer |
 | Withdrawal | Until when the order can still be withdrawn |
 
-If a bank at BE or FR sends euros to MA, it says that the payee's bank converts them and that the amount in dirhams is not known. It names no rate and no amount of its own.
+MSG-02 asks for a quote on every international order. If a bank at BE or FR sends euros to MA, it shows the quote that MA gave, says that MA converts the euros and adds no rate of its own. Without a valid quote there is no order. The payer is told that MA credits the payee only when its own checks allow it, so the amount in dirhams is what MA owes at that rate and no promise of a day.
 
 A changed item starts a new display and needs a new consent. The record keeps what was shown and when.
 

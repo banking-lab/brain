@@ -21,6 +21,7 @@ A login block never blocks the account. Money still arrives, and orders of other
 | LGN-05 | A login attempt fails | Follow **Failed attempts**. |
 | LGN-06 | The owner of a blocked login wants access again | Follow **A new login**. |
 | LGN-07 | A payment limit, a device, a telephone number or an address is changed | Follow **Changes that a thief would make**. |
+| LGN-08 | A login is blocked, or its owner denies a statement that was made with it, and the statement was neither an order nor a change under LGN-07 | Follow **Other requests and agreements**. |
 
 ## The report
 
@@ -97,6 +98,19 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 3. *Notice.* Tell the owner of each such change at once, by a safe way. After a change of a telephone number or address the notice goes to the old one as well.
 4. *After a report.* Every change made with the login in the risky time that the owner does not confirm is undone, in the same step as the block if the start is known. If it is not known, they are undone as soon as the owner has answered, and at the latest before a new login works. The limit goes back to the last one that the owner had set or confirmed. Payments made meanwhile are not undone by this.
 5. *Counted amounts.* Whether a payment that the owner did not order still counts against the daily limit follows the counter rules of [[Payment-Rules]]. The owner can set another limit for the rest of the day.
+
+## Other requests and agreements
+
+A login can carry more than orders. With it somebody can ask to close the account, name an account for money that is owed, agree to a debit, agree to give a payment back, or end an objection. A thief could use each of them to take money. These points cover every such statement that was made in the risky time, and every other one that the owner denies. A new power follows point 8 of **Recording a power** in [[Account-Mandates]]. A new consent that ends an objection must come from every holder, as [[Joint-Account-Events]] says. All of this is a local choice.
+
+1. *Not carried out yet.* The statement does not count from the block or the denial on. It counts again only when the owner confirms it by a safe way. A period in which an answer was needed runs on, and no confirmation in time means no.
+2. *Request to close.* The account stays open. If it has already closed, the bank does not reopen it, because ACC-11 forbids that. It tells the owner at once and offers an account of the same kind, as point 3 of **If the ending is disputed** in [[Ending-Accounts]] does.
+3. *Where money should go.* The bank pays nothing to the account that the statement named. If it has already paid, a payment before the closing is an order, and **Orders already given** applies. A payment after the closing did not reach the former holder. If the owner denies the statement, the debt under FHM-02 exists again by the end of the next business day, and the bank carries the amount as an exposure and tries to recover it as EXC-10 says. If the owner has not answered, two operators check for signs of misuse by the end of the next business day, and such signs count as a denial until the owner confirms.
+4. *Agreement to a debit or to give money back.* This is an agreement under EXC-06, EXC-12, WAP-06 or UNF-06. If the account was already debited and the owner denies the agreement, no agreement existed. The bank restores the account once with the original value date and carries the amount as an exposure. At BE and FR it does so by the end of the next business day after the denial, and holds back only for the reason in EXC-07. At MA REVIEW decides within ten business days, as for an order in EXC-11. Whether the law counts such a debit as a payment that was not authorised was not researched, so the time is taken over by choice. Money that another bank or the payer received by it is not taken back without a right to do so. The case in which the agreement was asked for goes on as if there had been none.
+5. *End of an objection.* The account is “all together” again from the block or the denial. An order that another holder gave alone before that, while the record said “each alone”, keeps its normal result.
+6. *Denial of an order.* It stands until the owner says by a safe way that it was not theirs. A withdrawn order does not come back.
+
+A record of the login alone does not prove that the owner made the statement, as with an order. If other proof shows that the owner did, the statement counts from the day on which it was made, but an account that the bank has kept open or money that it has given back under these points is changed only by a new step under its own rule.
 
 ## Joint accounts and companies
 
