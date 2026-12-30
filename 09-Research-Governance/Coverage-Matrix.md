@@ -473,4 +473,4 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SVC-05 | [[Service-Setup]] | policy | - | SVC-06 CLR-08 OPS-05 | [[Service-Setup-Cases]] |
 | SVC-06 | [[Service-Setup]] | policy | - | CLR-04 CLR-06 CLR-07 DAY-02 | [[Service-Setup-Cases]] |
 | SVC-07 | [[Service-Setup]] | policy | - | SVC-06 SCT-05 SCT-06 SCT-10 SCT-14 REC-07 MSG-05 MSG-08 MSG-09 CLR-06 SCT-21 EXC-01 BKS-02 | [[Service-Setup-Cases]] |
-| SVC-08 | [[Service-Setup]] | policy | - | KEY-03 KEY-07 SYS-03 SYS-09 NCK-02 NCK-03 SVC-06 CFG-05 SCT-04 CLR-05 | [[Service-Setup-Cases]] |
+| SVC-08 | [[Service-Setup]] | policy | S176 | KEY-03 KEY-07 PRF-03 SYS-03 SYS-09 NCK-02 NCK-03 SVC-06 CFG-05 SCT-04 CLR-05 | [[Service-Setup-Cases]] |

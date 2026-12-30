@@ -55,6 +55,10 @@ Two people of the service confirm the opening. Before it the service gives no re
 
 A later release can let the service recover. The first release only has to stop safely.
 
+## Repeated questions
+
+If a bank sends a question again with the same ID, the service answers with what it knows at that moment and not with its first answer. SCT-21 already counts on this. A question is no payment message, so the duplicate rule of [[Message-Contracts]], by which an identical message gets the earlier response, is not meant for it. The answer has its own ID and time.
+
 ## The end
 
 1. Within a run the service keeps its release and its settings, apart from the list of banks, the funding, and the changes of flags and links that the run declared or that **Who takes part** allows. A new release needs a new run with a rehearsal of its own.
@@ -64,7 +68,7 @@ A later release can let the service recover. The first release only has to stop 
 
 ## The statement
 
-1. The service makes one for each bank after each pass, also after an empty one and one that it ran late, and one at midnight at the end of each calendar day. That of midnight shows the position for the cut in [[Operating-Day]].
+1. The service makes one for each bank after each pass, also after an empty one and one that it ran late, and one at midnight in Brussels at the end of each calendar day, which it sends by 00:15. That of midnight shows the position for the cut in [[Operating-Day]].
 2. For each bank the statements are numbered from 1 without a gap. Each names the time up to which it reaches and starts where the one before ended.
 3. It holds the first position, every change since then and the last position. A change shows its settlement ID or funding ID, its amount, whether it came or went, its time and, for a payment, the original references. It holds no name and no account number.
 4. The service stores it in one step with the pass or the end of the day, and sends it until the delivery is proven. A repeat has the same number and content.
@@ -91,8 +95,8 @@ A later release can let the service recover. The first release only has to stop 
 6. Every try is recorded. A failed step can be tried again after its cause is written down. The report shows all tries and never only the last one.
 7. The run declares its clock. A clock that runs faster is allowed if all parties use the same one and every due time and window is still passed through. If one is jumped over, the step that needs it is inconclusive.
 
-**A payment that is rejected.** The rehearsal and one run in [[First-Payment]] need one. The simplest cause that the approved rules offer is this: BE has checked the way and sent the order, and the service then finds the link to FR off when the item arrives. It rejects the item at once. The run declares the time at which the link goes off. No bank needs too little money for it.
+**A payment that is rejected.** The rehearsal and one run in [[First-Payment]] need one. The simplest cause that the approved rules offer is this: BE has checked the way and sent the order, and the service then finds the flag of FR for receiving ordinary transfers off when the item arrives. It rejects the item at once. The run declares the times at which the flag goes off and on again. No bank needs too little money for it. The reason code is CNOR. S176, pp. 8 and 9, uses it in a rejection when the bank of the payee does not or no longer take part at the clearing service. That a flag that is off counts as no longer taking part is a reading of this lab.
 
 ## Limits and choices
 
-No outside source was used for these rules. They are choices of this lab, above all the three people, no recovery of the store, no change of release within a run, the second place for the numbers, a statement after each pass, the minute, the 30 minutes and the hour. The statement answers one part of what task `interval-list` in the [work queue](../09-Research-Governance/Work-Queue.json) asks for. A bank with a restored copy can use it, but this note does not say when a list is complete for a time in which the service itself was closed, and it does not change what [[Bank-Installation]] says on **Restored copy**. The instant service, a member that joins during a run, a price and a dispute between the banks are not covered.
+Apart from the reason code, no outside source was used for these rules. They are choices of this lab, above all the three people, no recovery of the store, no change of release within a run, the second place for the numbers, a statement after each pass, the minute, the 30 minutes and the hour. The statement answers one part of what task `interval-list` in the [work queue](../09-Research-Governance/Work-Queue.json) asks for. A bank with a restored copy can use it, but this note does not say when a list is complete for a time in which the service itself was closed, and it does not change what [[Bank-Installation]] says on **Restored copy**. The instant service, a member that joins during a run, a price and a dispute between the banks are not covered.
