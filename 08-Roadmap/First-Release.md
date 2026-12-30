@@ -91,7 +91,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 
 | Step | Rules | What is needed |
 |---|---|---|
-| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-04 CFG-06 CFG-07 ACC-08 ACC-09 | Review them together and as they are. They build on each other, and no open question stands in the way |
+| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | Done. The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
 | 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from SYS-08, LIQ-03, LIQ-06 and LIQ-07 in steps 7 and 8 and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Review them as they are |

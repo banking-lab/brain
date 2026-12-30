@@ -12,10 +12,11 @@ At BE and FR the law lets a customer who is no consumer agree to less for most o
 
 ## Rules
 
+INF-01 stands in [[Account-Contract]], with the list **What the contract says**.
+
 | Rule | Condition | Decision |
 |---|---|---|
-| INF-01 | An account can make or receive payments | The contract names every item of **What the contract says**. The customer can ask for it at any time and gets it free of charge on a durable medium. |
-| INF-02 | The bank wants to change the contract, a price or anything in **What the contract says** | Provide the change at least two months before it applies. Follow **Changes**. |
+| INF-02 | The bank wants to change the contract, a price or anything in the list of [[Account-Contract]] | Provide the change at least two months before it applies. Follow **Changes**. |
 | INF-03 | A payer fills in an order and has not yet authorised it | Show every item of **Before an order** without being asked. The law at BE and FR asks for the time and the charges only if the payer wants them. |
 | INF-04 | An order is received or ends, or a payment of the customer is debited, changes its state, comes back or is refunded | Tell the payer at each step of **After an order**. |
 | INF-05 | A payment from somebody else is credited to a customer | Tell the payee without undue delay what **To the payee** lists. |
@@ -24,21 +25,6 @@ At BE and FR the law lets a customer who is no consumer agree to less for most o
 | INF-08 | A calendar year ends | Provide the overview under **Yearly charges**. |
 | INF-09 | The bank provides any information under these rules | Follow **How it reaches the customer**. |
 | INF-10 | Required information was not given, came late or was wrong | Follow **Missing or wrong information**. |
-
-## What the contract says
-
-1. The bank, its address, how to reach it, its supervisor, and the public register with the bank's number there.
-2. Which services the account has, and which details an order needs. For a transfer the account number decides where the money goes.
-3. How the customer agrees to an order, and until when it can be withdrawn.
-4. When an order counts as received, the daily cut-off and the maximum time of each service. For an international payment the time is an agreed one, because the EU maximum does not apply.
-5. Every charge, and the rate or the way in which the rate is set.
-6. Spending limits, and how to change them.
-7. How to keep the login safe, how to report its loss, how the bank warns about a fraud, and when the bank may block the login.
-8. By when a payment that is wrong or was not ordered must be reported, and who bears which loss.
-9. Which information comes when, in which form and language, and to which address. What equipment and software the customer needs, and the right to get the contract terms at any time.
-10. How long the contract runs, how it is changed and ended, which law applies, and where a complaint can go.
-
-The law also lists rights for cards with two brands and refunds of direct debits. The lab has neither.
 
 ## Changes
 
