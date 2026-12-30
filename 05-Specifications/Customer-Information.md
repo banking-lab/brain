@@ -108,7 +108,7 @@ This part covers a refusal by the payer's own bank, before it sends the order.
 
 - *Period.* Every calendar month, for every account, also without an entry. The law gives the payer a right to this at BE and FR and asks for one at least every three months at MA. The bank provides it by the fifth business day of the next month, a proposed value.
 - *Head.* The words “account statement”, the bank with its address and branch, the holder or holders with name and address, account number, currency, first and last day.
-- *Money.* The booked balance at the start, every entry, and the booked balance at the end. Start plus entries equals end. If a restore left an interval of the month unexplained, *After a restore* in [[Operating-Day]] comes first.
+- *Money.* The booked balance at the start, every entry, and the booked balance at the end. Start plus entries equals end. If the account is not explained yet after a restore, *After a restore* in [[Operating-Day]] comes first.
 - *Each entry.* What it is, reference, the other party, amount, credit or debit, date of execution, value date, each charge or tax, and at a conversion the rate and both amounts.
 - *Beside the balance.* Money that is held, contested, restricted or in quarantine at the end is listed separately, with its amount and the reason that may be told. It changes neither an entry nor the booked balance.
 - *Corrections.* An entry on a statement is never changed or removed. A correction is a new entry that names the old one.

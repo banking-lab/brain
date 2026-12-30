@@ -46,14 +46,14 @@ During the day the operator works in this order: harm that is happening now, suc
 ## Close
 
 1. **Freeze.** At midnight the bank freezes the cut without a person, on every calendar day. A posting belongs to the day on which it was booked. A message that arrived before midnight and was booked after it belongs to the later day. The cut names it as an item on its way.
-2. **Collect.** For the same cut the bank asks each service for its position, and takes the advices of each change that it already got under MSG-08. FR gives BE and MA a statement of their accounts at FR with the first balance, each entry and the last balance. It does so without being asked and without a person, for every calendar day and also on its closed days. This statement is a new proposal. COR-03 only says how FR books. If FR itself was restored, the statement names the interval that is not known. If the other side cuts in another time zone, name the bookings between the two moments.
-3. **Compare.** Make the comparisons under **At a cut** in [[Bank-Own-Accounts]] and those of BKS-02 and BKS-05. Start from the last *proven* cut and match each entry since then on its own, with an advice of the service or an entry in the statement of FR. A last figure that fits is not enough, because two errors can hide each other.
+2. **Collect.** For the same cut the bank asks each service for its position, and takes the *proof* of each change that it already has. That is the item or the confirmation with its settlement ID, the advice under MSG-08 for a payment that it sent, or the declared funding event. FR gives BE and MA a statement of their accounts at FR with the first balance, each entry and the last balance. It does so without being asked and without a person, for every calendar day and also on its closed days. This statement is a new proposal. COR-03 only says how FR books. If FR itself was restored, the statement names the interval that is not known. If the other side cuts in another time zone, name the bookings between the two moments.
+3. **Compare.** Make the comparisons under **At a cut** in [[Bank-Own-Accounts]] and those of BKS-02 and BKS-05. Start from the last *proven* cut and match each entry since then on its own, with a proof of the service or an entry in the statement of FR. Also match each proof and each entry of FR with a booking. One that has no partner is a difference, not a missing source. A last figure that fits is not enough, because two errors can hide each other.
 4. **List.** Write down every open item with its owner, age and next date, also if all numbers agree.
 5. **Result.** The close operator proposes one of three results. The reviewer looks at the evidence and accepts it or sends it back.
 
 | Result | Meaning | Is the cut proven? |
 |---|---|---|
-| Agreed | Every comparison was made, and a named item explains every difference | Yes |
+| Agreed | Every comparison was made, and a named item explains every difference. For a service this means agreement with its position and with every proof that the bank holds | Yes |
 | With differences | Every comparison was made. Differences that nobody can explain yet are open cases | Yes |
 | Not proven | The position for this cut, a statement of FR since the last proven cut, or another source is missing | No. The cut stays an open item, and the bank assigns it again each business day until it gets one of the other results or a later cut is proven |
 
@@ -66,11 +66,11 @@ Nothing else waits for a result. Payments, refunds and statements for customers 
 ## If a close does not succeed
 
 - *A difference.* It becomes a case with an owner on the same day. The bank books nothing only to make numbers equal, and no difference is too small to count. If the items of an account do not add up, or debits and credits differ, OWN-04 and OWN-01 say which bookings stop at once.
-- *A missing statement.* Ask for it again at once. Make the comparisons that do not need it. If it is certain that it can never be supplied, the last decision maker can accept a new opening balance with an independent check, as **Close and recover** in [[Book-Controls]] allows. The lost time stays not proven, and the question what happened in it stays a case.
+- *A missing statement.* Ask for it again at once. Make the comparisons that do not need it. If it is certain that it can never be supplied, the last decision maker can accept a new opening balance with an independent check, as **Close and recover** in [[Book-Controls]] allows. The new balance is the one that the service or FR states, nothing is booked to reach it, and the difference from the books stays a case with its amount. This goes further than that note, which speaks of an initial balance. Here the lost time stays not proven, also when later cuts are proven.
 - *Late.* A cut without an accepted result is an overdue item under OPS-03, with its age counted from the last day.
 - *Three business days late.* If a cut is still not proven, and no later one is, at the end of the third business day after the day on which its result was due, the last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]] decides by the end of the next business day what follows. If a product is to stay off, administrators do it under SYS-02. Three days and one day are proposed values.
 - *A closed bank.* The cuts are frozen and checked as on any other day, because money on its way still moves. **While a bank is closed** in [[Bank-Installation]] names this step.
-- *A restored copy.* **Restored copy** in [[Bank-Installation]] comes first. An entry that is rebuilt keeps its original date and so belongs to its original day. Money that moved in the lost interval and had never been booked belongs to the day on which it is booked, with its own value date. If nobody can say whether it had been booked, it gets the day on which the money moved, as step 5 there says. When the interval is explained, each cut from its start up to that day is frozen again as a linked revision and gets a new result by the end of the next business day. The three business days above count from there. If the outside record holds an earlier result for a cut, that result is kept, the two are compared, and a difference is a case. Until then the revision of these cuts is not proven.
+- *A restored copy.* **Restored copy** in [[Bank-Installation]] comes first. Each effect that is entered again or for the first time under step 5 there has its original date and so belongs to that day. For money that had not been booked before the failure this is the day on which it moved. When the interval is explained, each cut from its start up to that day is frozen again as a linked revision and gets a new result by the end of the next business day. The three business days above count from the day on which that result is due. If the outside record holds an earlier result for a cut, that result is kept, the two are compared, and a difference is a case. Until then the revision of these cuts is not proven.
 
 ## Handover
 
@@ -109,7 +109,7 @@ The table shows the steps with a rhythm or a far date that were found on 30 Dece
 
 The bank assigns both checks to a close operator and a reviewer.
 
-**Month.** The check has a result by the fifth business day of the next month, the day of the statements. It needs the last cut of the month as a proven cut. If that is missing, the check is recorded as not proven and stays open.
+**Month.** The check has a result by the fifth business day of the next month, the day of the statements. It needs the last cut of the month or a later one as a proven cut. With a later one, the balances at the end of the month are those of the later cut less what was booked in between. Without either, the check is not proven and stays open.
 
 1. Each account has one statement, also one without an entry, and an account that closed has its last one.
 2. The balances at the end of all statements equal the customer accounts in the books, separately for each currency.
@@ -134,5 +134,5 @@ A real bank would also draw up yearly accounts, have them audited and report to 
 
 - Whether a bank has people on duty at night and on closed days, or only people who can be reached, is question 78 in [[Owner-Choices]]. SUS-02 needs somebody for compliance on every calendar day at BE and FR. A test needs the declared times.
 - The number of people is not fixed. The check of a cut needs a close operator and a reviewer. A finding needs two operators, who can be the same two people.
-- No rule lets a bank ask a service or FR for all items of a time. If an advice is lost too, a difference can stay unexplained. The task `interval-list` in the [work queue](../09-Research-Governance/Work-Queue.json) waits for the owner, because it changes approved rules.
+- No rule lets a bank ask a service for all items of a time. If the bank lost the proof of two equal payments, one in and one out, and booked neither, the position fits and nobody sees the mistake. So *agreed* does not replace the complete statement that BKS-02 asks for. The task `interval-list` in the [work queue](../09-Research-Governance/Work-Queue.json) waits for the owner, because it changes approved rules.
 - No rule of the services says by when they state their position for a cut. Until one does, a position that is missing at the end of the next business day makes the cut not proven.
