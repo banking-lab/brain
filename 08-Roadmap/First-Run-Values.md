@@ -124,7 +124,8 @@ It is a run of its own, before the set-up of the four runs, with its own stores,
 | When | Step of LAU-03 or of the check link |
 |---|---|
 | Monday 1 February, 08:05 | FR asks BE, which is still closed, for the check of a name and gets no answer |
-| Tuesday 2 February, 10:00 | Before the orders each bank asks for the other lines of **The answer** in [[Name-Check-Link]], apart from the reported key and the closed bank, for an answer after six seconds, for one with a wrong signature and for one under an unknown ID. An alert at the eleventh question is expected |
+| Tuesday 2 February, 10:00 | Before the orders each bank asks for the other lines of **The answer** in [[Name-Check-Link]], apart from the reported key and the closed bank, for an answer after six seconds, for one with a wrong signature and for one under an unknown ID. These are test questions and count for no alert |
+| Tuesday, 10:15 | Eva enters eleven different names for the number of Luc and orders nothing. BE alerts its operations once, and FR tells BE once. Luc does the same for the number of Eva |
 | Tuesday, 10:30 | Eva and Luc each order €10 for the other. Both settle at 12:00 |
 | Tuesday, 14:00 | Each orders €10 for the number that nobody holds. The check of the payee cannot be made, and they go on. Both items settle at 16:00. The other bank sends the money back, and that settles by 09:00 on Wednesday |
 | Wednesday 3 February, 10:04 | Eva orders €10. FR has announced at 09:45 that its flag for receiving goes off at 10:05, and the item arrives at 10:06. The service rejects it |

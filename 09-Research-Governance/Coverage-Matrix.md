@@ -525,4 +525,4 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SVC-05 | [[Service-Setup]] | policy | - | SVC-06 CLR-08 OPS-05 LAU-02 | [[Service-Setup-Cases]] |
 | SVC-06 | [[Service-Setup]] | policy | - | CLR-04 CLR-06 CLR-07 BOK-06 | [[Service-Setup-Cases]] |
 | SVC-07 | [[Service-Setup]] | policy | S077 | SVC-06 SCT-05 SCT-06 SCT-10 SCT-14 REC-07 MSG-05 MSG-08 MSG-09 CLR-06 SCT-21 EXC-01 BOK-07 HND-02 | [[Service-Setup-Cases]] |
-| SVC-08 | [[Service-Setup]] | policy | - | SVC-01 LAU-02 LAU-03 PRF-03 SCT-04 CLR-05 CFG-02 | [[Service-Setup-Cases]] |
+| SVC-08 | [[Service-Setup]] | policy | - | SVC-01 LAU-02 LAU-03 PRF-03 MSG-04 SCT-04 CLR-05 CFG-02 | [[Service-Setup-Cases]] |
