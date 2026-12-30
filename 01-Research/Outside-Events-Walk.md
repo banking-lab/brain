@@ -1,6 +1,6 @@
 # What others start or change
 
-Walk for [[Product-Coverage]] · 2026-12-30. A reader who had not written the rules read the rules at commit `01509e1`. The instruction went further than step 1 of [[Product-Coverage-Review]] at that commit, which asked only for what comes without notice. It also named announced changes and the parties under **Steps**. Its exact words were not kept, so nobody can repeat the walk word for word. No legal source was opened and nothing was executed. This note is a list of leads. It approves nothing and proposes no rule.
+Walk for [[Product-Coverage]] · 2026-12-30. A reader who had not written the rules read the rules at commit `01509e1`. The instruction went further than step 1 of [[Product-Coverage-Review]] at that commit, which for events from outside asked only for what comes without notice. It also named announced changes and the parties under **Steps**. Its exact words were not kept, so nobody can repeat the walk word for word. No legal source was opened and nothing was executed. This note is a list of leads. It approves nothing and proposes no rule.
 
 **Starting facts.** BE, FR and MA are open on Monday 1 March 2027. Each has a private customer and a small company. A payment from BE to FR has not settled, and one from MA to BE waits at FR. A new version of the scheme rules is announced for November.
 
@@ -12,7 +12,7 @@ Walk for [[Product-Coverage]] · 2026-12-30. A reader who had not written the ru
 
 | Party | Event | Nearest rule | What is missing | Goes to |
 |---|---|---|---|---|
-| Scheme, lawmaker, service or FR | Announces a new version, hours, limits, terms or a law with a date | **Across releases** in [[Message-Contracts]], CLR-07, CFG-01, INF-02 | Nobody has to receive it, judge it and act before its day. KEY-07 in [[Bank-Keys]], which came to main after the walk, asks for a rehearsal and a new check of the link once a new message version is taken over | `outside-changes` |
+| Scheme, lawmaker, service or FR | Announces a new version, hours, limits, terms or a law with a date | **Across releases** in [[Message-Contracts]], CLR-07, CFG-01, INF-02 | Nobody has to receive it, judge it and act before its day. KEY-07 in [[Bank-Keys]], which came to main after the walk, asks for a rehearsal and a new check of the link once a new message version is taken over | `outside-changes`, drafted in [[Outside-Changes]] |
 | Vendor or a stranger | Reports a fault or a security hole in the running release | SYS-02, SYS-06 | Who receives it, how soon it is judged, how earlier bookings are checked | `fault-notice`, drafted in [[System-Faults]] |
 | The bank | Finds one mistake that hit many customers | INF-10 | It covers wrong texts and not wrong bookings | `fault-notice`, drafted in [[System-Faults]] |
 | Service or authority | Stops one bank for a time | CFG-02, SYS-02 | Who decides, how the last day of a return is met, how the stop ends. KEY-05 and KEY-06 in [[Bank-Keys]], which came to main after the walk, answer this for a stolen key only | `sudden-stop` |
@@ -23,7 +23,7 @@ Walk for [[Product-Coverage]] · 2026-12-30. A reader who had not written the ru
 | Payee | Wants to give back money unasked | SCT-12, INF-05 | The payee can order a new payment, and the first payer is told of it as of any other. Nothing links it to the old payment or says how the payee learns the number to pay to | `partly-named-journeys` |
 | Payee who is no customer | Asks where the money is | CPL-01, INF-09 | Who answers. The rules only say what may not be told | `partly-named-journeys` |
 | Customer or former customer | Asks for an old statement or a confirmation of the balance | INF-01, INF-09, VEW-01 | No time for the answer and no form for a third party. [[Personal-Data]], which came to main after the walk, now gives a person their own statements | `partly-named-journeys` |
-| Somebody else | Returns a statement that they have opened | INF-09 | It covers a letter that comes back and not one that was read | `data-leak` |
+| Somebody else | Returns a statement that they have opened | INF-09 | It covers a letter that comes back and and not one that was read | `data-leak`, drafted in [[Data-Leaks]] |
 | Customer | Pledges or assigns the balance | [[Joint-Account-Claims]] | Only joint accounts name it | Named as excluded on the map |
 | The bank | Withdraws a product, closes a branch or must lower a limit soon | INF-02, CFG-04 | What follows for customers without a login, and any way faster than two months | `product-end` |
 
@@ -37,7 +37,7 @@ A planned inspection by an authority was not walked. The Evals project named it.
 
 ## Events that a draft covers
 
-The walk followed these to their nearest rule and wrote down no ID. The rules in the table were looked up later on the same day by the same reader, at commit `434cd45`. They show the nearest rule then and do not prove which one the walk had found. Rules of AUQ, CHG, DLK, FIX and KEY came after the walk and are named only as additions. For a star the walk had read only the row of the rule. The reader has now read the whole sections.
+The walk followed these to their nearest rule and wrote down no ID. The rules in the table were looked up later on the same day by the same reader, at commit `434cd45`. They show the nearest rule then and do not prove which one the walk had found. Rules of AUQ, CHG, DLK, FIX, KEY and PDA came after the walk. Except for PDA-08 they are named only as additions. For a star the walk had read only the row of the rule. The reader has now read the whole sections. *Row only* means that on the second look only the row of the rule was read. Whether its section covers the event was not checked again, so these lines are leads.
 
 | Party | Event | Nearest rule | Found on the second look |
 |---|---|---|---|
