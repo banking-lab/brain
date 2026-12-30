@@ -58,7 +58,7 @@ At MA the law asks for the notice before the change applies. The two months are 
 | Parties | The account that pays, the name the payer entered, the account number of the payee and the result of the name check. Where a service has no name check, the sentence that the bank does not compare the name with the number, as WAP-07 asks at MA |
 | Amount | Amount and currency. Charges, also when they are zero |
 | Conversion at MA | Both amounts, the rate and the time at which the quote ends, under FX-01 |
-| Time | Same bank: at once. Ordinary: when the order counts as received and the last day on which the payee's bank gets the money. Instant: ten seconds after receipt for the result. International: the agreed time, marked as an estimate |
+| Time | Same bank: at once. Ordinary: when the order counts as received and the last day on which the payee's bank gets the money. Instant: ten seconds after receipt for the result. International: the day on which the agreed time in UNF-01 ends, and that crediting the payee can take longer |
 | Withdrawal | Until when the order can still be withdrawn |
 
 If a bank at BE or FR sends euros to MA, it says that the payee's bank converts them and that the amount in dirhams is not known. It names no rate and no amount of its own.
