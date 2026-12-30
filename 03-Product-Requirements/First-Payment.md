@@ -4,7 +4,7 @@ Research draft · 2026-12-30. This note follows one ordinary payment from start 
 
 ## The example
 
-A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator and its logins belongs to the task `vendor-installation`.
+A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator and its logins stands in the draft [[Bank-Installation]], SYS-01 to SYS-05.
 
 ## Step by step
 
@@ -84,7 +84,7 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 | The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | Name them in SCT-03 when its words can change, and find a way to show them in the report |
 | A rejection and the question to the service still wait for G015 | SCT-04 and SCT-18 name ACC-11, so SCT-07 and SCT-21 wait with them, although no account in the example is restricted | Name ACC-26 in both when the message rules are next approved |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
-| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Task `vendor-installation` |
+| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]], not approved |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
 
 What a customer sees between two statements, and what the payer reads once a payment has settled, was missing in the first version of this note. [[Account-View]] now drafts it.
