@@ -218,7 +218,7 @@ class ApprovalTests(TestCase):
                 self.assertNotIn("Write", text)
         for line in ("- " + full, "- Withdrawn 2026-01-01. " + full, "A review of ZZ-02 is planned.", "The reviewer passed the plan.",
                      "- Owner approved the added facade at 12345678 euros.", "- Owner approved PR 65 at 558e477.",
-                     "- Owner approved pull request 65 at 558e477.", "- Independent review passed pull-request 77 at 51b49cd.", "PR 65 (558e477) passed its checks. It lists ZZ-02.",
+                     "- Owner approved pull request 65 at 558e477.", "- Owner approved pull request-77 at 558e477.", "- Owner approved PR 65 at 558e477 on dec-29.", "- Independent review passed pull-request 77 at 51b49cd.", "PR 65 (558e477) passed its checks. It lists ZZ-02.",
                      "- PR 65 at 558e477 passed its checks. It lists ZZ-02.", "- The third reviewer passed the plan at 558e477."):
             with self.subTest(line):
                 self.commit((approvals.LOG, log + line + "\n"))
@@ -368,6 +368,9 @@ class ApprovalTests(TestCase):
         other = "05-Specifications/Plain.md"
         text = "# Plain\n\n## Common\n\n1. Missing proof decides nothing.\n\n### Detail\n\nStop.\n\n## Rest\n\nNothing else.\n\n| Side | Debit |\n|---|---|\n| In | A |\n\nEnd.\n"
         self.prepare("See [[Plain]].", (other, text))
+        with patch.dict(approvals.SHARED, {"Plain": ("# ",)}):
+            self.edit(other, "Nothing else", "Nothing more")
+            self.assertIn("Plain.md (changes shared text under 'the title'), from Example", self.notices()[0])
         with patch.dict(approvals.SHARED, {"Plain": ("## Common", "| Side |")}):
             for old, new, expected in (
                     ("nothing.", "nothing. Never do this.", "'Common'"), ("1. Missing proof decides nothing.\n", "", "'Common'"),

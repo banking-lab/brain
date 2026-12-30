@@ -79,6 +79,8 @@ def read_log(root, tree):
 def unclear(log):
     """Find lines that look like a review or approval but do not count as one, with the kind that their first words name."""
     result = {}
+    # A rule typed in lower case counts only if the log records rules of that kind, unlike "dec-29" or "pull request-77".
+    kinds_of_rule = {name for match in RECORDED.finditer(log) for name in re.findall(r"\b([A-Z]{2,8})-\d", match[0])}
     for line in log.splitlines():
         words = " ".join(re.findall(r"\w+", line)).casefold()
         if RECORDED.fullmatch(line) or words.startswith("withdrawn"):
@@ -89,7 +91,7 @@ def unclear(log):
         short = re.search(r"\b(?=[a-f]*\d)(?=\d*[a-f])[0-9a-f]{7,}\b", rest, re.I)
         # A pull request is not a rule set, so its commit is no revision unless a recorded one starts that way.
         request = re.match(r"\s*(?:PR|pull request) ?[1-9]", rest, re.I)
-        about = (not request or re.search(r"\b" + research.RULE + r"\b", line, re.I)
+        about = (not request or re.search(r"\b" + research.RULE + r"\b", line) or kinds_of_rule & set(re.findall(r"\b([A-Z]+)-\d", line.upper()))
                  or short and any(revision.startswith(short[0].lower()) for *_, revision in RECORDED.findall(log)))
         if re.search(r"\b[0-9a-f]{64}\b", line, re.I) or kind and about and (
                 re.match(r" [A-Z]{1,8} ?\d", rest) or short) or not kind and not request and short and line.lstrip().startswith(("-", "*")) and re.search(
@@ -140,9 +142,11 @@ def moved_rows(root, base, tree):
 
 # Text without an ID that approved notes tell their readers to use, by note and the start of a line in it.
 # A heading stands for its section, any other line for its paragraph or table.
-SHARED = {"Business-Specifications": ("## Common behavior for every rule",), "Correspondent-Operations": ("| Direction |",),
-          "Foreign-Exchange": ("| Direction |",), "Ledger-Trials": ("| Direction |",),
-          "Ordinary-Transfers": ("Research draft", "Use a unique posting role")}
+# "# " stands for the whole note, for notes that readers must apply without being told which part.
+SHARED = {"Business-Specifications": ("## Common behavior for every rule",), "Foreign-Exchange": ("| Direction |",),
+          "Ledger-Trials": ("| Direction |", "The rate is"), **dict.fromkeys((
+              "Correspondent-Operations", "Instant-Transfers", "Moroccan-Exchange-Controls", "Ordinary-Transfers",
+              "Payment-Recovery"), ("# ",))}
 
 
 def passage(text, start):
@@ -204,7 +208,7 @@ def outside(root, base, tree, now, rules, logs):
             defined = {m[1] for m in ROW.finditer(exact)} & ids
             nearby = named_ids(near) & ids - defined
             old, new = (show(root, r, path) for r in (base, tree))
-            shared = [start.strip("#| ") for start in SHARED.get(Path(path).stem, ()) if passage(old, start) != passage(new, start)]
+            shared = [start.strip("#| ") or "the title" for start in SHARED.get(Path(path).stem, ()) if passage(old, start) != passage(new, start)]
             words = [w for w in (shared and "changes shared text under " + ", ".join(f"'{s}'" for s in shared),
                                  defined and "changes " + ", ".join(sorted(defined)),
                                  nearby and "mentions " + ", ".join(sorted(nearby))) if w]
