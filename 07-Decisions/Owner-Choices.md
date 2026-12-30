@@ -30,7 +30,7 @@ Question A has three smaller parts that are still open:
 
 A question that was put to the owner stands here until it is answered, so that nobody asks it again without a reason. When to repeat one is in step 6 of [manage-product](../.agents/skills/manage-product/SKILL.md). Questions asked before this list began on 30 December 2026 have no date here. Remove the row when [[Decision-Log]] holds the answer.
 
-| No. | Asked on | What waits for it |
+| No. or subject | Asked on | What waits for it |
 |---|---|---|
 
 ## What exists in the lab
