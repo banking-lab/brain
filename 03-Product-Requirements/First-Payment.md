@@ -19,7 +19,7 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 | 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | SUS-04, SUS-12, SCT-03, SCT-09, MSG-03, INF-04 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
 | 8. The service settles | €50 moves once from BE to FR, with one settlement number | CLR-01, CLR-02, CLR-04, CLR-07 | Only if a restriction takes effect after the sending. Whether BE must then ask the service to cancel the item is open (G015) |
 | 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | SUS-05, SUS-12, SCT-05, SCT-10, INF-05 | Only if the payee's account is restricted (G015) |
-| 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. No rule yet says how, see **What is still missing** | SCT-05, CLR-06, REC-05 | Only if nothing proves the result by the end of the next business day (G014) |
+| 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. [[Account-View]] drafts the words | SCT-05, CLR-06, REC-05, VEW-04 | Only if nothing proves the result by the end of the next business day (G014) |
 
 ## Testing the two open questions
 
@@ -81,13 +81,13 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 | Missing | Why it matters | Next step |
 |---|---|---|
-| What a customer sees between two monthly statements | INF-07 covers the statement and [[Bank-Configuration]] lets the holder inspect the account. No rule says which balances, entries and open payments the screen shows, how far back, and how it treats a result that is not known | Draft it with [[Customer-Information]] |
-| What the payer is told when an ordinary payment has settled | **After an order** in [[Customer-Information]] has a line for the result of an instant payment only. REC-05 shows “funded, recipient pending”, and REC-06 completes when the bank of the payee confirms the credit. No rule makes that bank tell the origin, so an ordinary payment can stay pending forever | Draft it with the view above. The suggestion is a last state “the bank of the payee has the money”, which does not claim that the payee was credited |
 | The checks of names and crime signs in the rules for sending and crediting | SCT-03 and SCT-05 do not name them, so a builder who reads only these leaves them out | Name them in both rules when SCT-03 is next reviewed, and find a way to show them in the readiness report |
 | The clear and the open parts of SCT-02 and SCT-07 in one rule | They block the example, although no answer changes it | Split them after the one for G015 is in |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
 | Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Task `vendor-installation` |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
+
+What a customer sees between two statements, and what the payer reads once a payment has settled, was missing in the first version of this note. [[Account-View]] now drafts it.
 
 ## Sources and limits
 

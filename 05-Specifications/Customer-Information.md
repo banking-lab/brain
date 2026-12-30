@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-This note says what a bank tells its customer about a payment and an account: in the contract, before an order, after it, on a refusal and in regular statements. Sources and limits are in [[Customer-Information-Evidence]]. Public cases are in [[Customer-Information-Cases]]. Opening an account, yearly tax documents and advertising are outside this note.
+This note says what a bank tells its customer about a payment and an account: in the contract, before an order, after it, on a refusal and in regular statements. Sources and limits are in [[Customer-Information-Evidence]]. Public cases are in [[Customer-Information-Cases]]. What an account shows between two statements is in [[Account-View]]. Opening an account, yearly tax documents and advertising are outside this note.
 
 **Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-06, INS-07 and INS-11 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-12 decide about a payment that was not ordered. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. That note also says what the contract of the Moroccan bank states on months and years.
 
@@ -72,6 +72,7 @@ A changed item starts a new display and needs a new consent. The record keeps wh
 | Received | Reference, payee as entered, account number, amount, charges, time of receipt. If the order waits, from when it counts as received | At once. A local choice for an account with a contract, because the law asks for it only for a single payment without one |
 | Debited | The same reference and payee, the amount in the currency of the account, charges, rate and amount after conversion, value date | Without undue delay. The lab shows it in the same step as the booking and sends the notice at once |
 | Result of an instant payment | Success, refusal or not yet confirmed, under INS-06, INS-07 and INS-11 | At once, free of charge |
+| Ordinary or international payment, settled or booked for the payee's bank | That the payee's bank has the money, and when. Never that the payee was credited, unless that is proven | [[Account-View]] shows it as soon as it is proven. A separate notice only if an earlier one said that the result is open, or if [[Unfinished-Payments]] asks for one |
 | Order ends before sending without a refusal, for example because it was withdrawn or denied | That it will not be sent, and what happened to the hold | At once |
 | Refused by another bank or by the service after sending, not instant | That the payment did not arrive, the reason under **Reasons from another bank**, and what happened to the hold or the debit | On the same business day as the bank learns it |
 | Money comes back and is credited to the payer | Reference of the original, amount, value date and the reason. If it is less than the payment, how much is missing | On the same business day as the credit |

@@ -60,6 +60,19 @@ A payer owes a charge for using a payment instrument only if its full amount was
 
 The notice within eight days in the same collection belongs to securities accounts and is not used here.
 
+## The view between two statements
+
+Checked 30 December 2026 for [[Account-View]].
+
+| Question | Finding | Limit |
+|---|---|---|
+| Must a bank show the balance and the entries online? | S077 Articles 57 and 58 and their national texts, read above, ask for information after a debit and a credit. They speak of providing it or making it available at regular times. No text read orders an online view or says how far back it goes | For BE and FR only the texts named in this note were read |
+| Strong authentication for looking | S078 Article 10. A bank may leave it out for the balance and the payments of the last 90 days, but not at the first access and not if more than 180 days have passed since the last strong one. For older payments it is always due, as the answer of the EBA in S613 confirms | The answer is older than the change from 90 to 180 days between two strong authentications. The 90 days for the payments shown stayed the same. Article 10a covers access through a provider that collects account data, which the lab does not have |
+| Morocco | S442, directive 1/G/10 of 3 May 2010, Article 1, point 14, printed p. 1124. Looking at and printing the balance and the history of the account by internet or cash machine is free, without the price of the subscription to that channel. The number of operations and a minimum balance are no condition (Article 2) | It lists services that a bank can offer and makes them free. It names no period and no content |
+| What the payer learns about the credit of the payee | S077 Article 57 asks for a reference that identifies each payment and, where fitting, for information on the payee. It does not ask the payer's bank to say that the payee was credited | A reading |
+
+The words for the states, the limits for agents and staff and all periods in [[Account-View]] are local choices.
+
 ## Compensation
 
 S077 Article 91 leaves compensation beyond a refund to the law that applies to the contract. These articles were read on 30 December 2026.
