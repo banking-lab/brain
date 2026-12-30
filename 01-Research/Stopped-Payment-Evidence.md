@@ -41,7 +41,7 @@ S069 question 27 says that a bank should not turn an instant order into an ordin
 
 The answers also say that “one would have to assess whether there is a legal basis” for such a block.
 
-The Belgian unit accepts a report after an instant payment, and the Maltese answer expects a rejection when there is already a suspicion. This note concludes from both that they fit together. Whoever has a suspicion before sending can still refuse, and whoever finds it later reports then.
+The Belgian unit accepts a report after an instant payment, and the Maltese answer expects a rejection when there is already a suspicion. This note concludes from both that they fit together. No text read says so directly. Whoever has a suspicion before sending can still refuse, and whoever finds it later reports then.
 
 ## Fraud against the payer
 

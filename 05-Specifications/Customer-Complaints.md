@@ -36,7 +36,7 @@ What the law asks is marked in **Time** and **Where to go next**. Every other po
 
 - Every duty under another rule keeps its own time. A refund under EXC-07 is due when that rule says, and never waits for the answer.
 - What the message reports counts as reported when the bank received the complaint. That covers a payment that was not ordered, a lost login, a death or a wish to withdraw an order. Staff pass it on at once to the rule that covers it.
-- A complaint alone moves no money, undoes no payment, lifts no stop and withdraws no order. A decision to pay needs a rule that allows it. The lab knows no payment out of goodwill.
+- A complaint alone moves no money, undoes no payment, lifts no stop and withdraws no order. A decision to pay needs a rule that allows it. A refund follows the rule of its payment. For harm that a missing or wrong text or check caused, that rule is *Compensation* in [[Customer-Information]]. As a local choice, REVIEW follows the same steps for harm from any other breach of a duty of the bank. The complaint does not close while such a decision is open, and **More time** says what the answer tells meanwhile. The lab knows no payment out of goodwill.
 - The bank never closes an account, refuses an order or ends a contract because somebody complained. A complaint does not stop a closing that has another ground, and it goes on after the closing.
 - An answer that a period has passed, or no answer at all, is never an admission by the customer or by the bank.
 

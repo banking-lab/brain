@@ -8,6 +8,8 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 |---|---|---|
 | [[Bank-Configuration]] | CFG | Membership, account currencies, service permissions and configuration changes |
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
+| [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
+| [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |
@@ -21,8 +23,10 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Moroccan-Exchange-Controls]] | MAD | Service imports, exports, restrictions and recovery in [[Corridor-Cases]] |
 | [[Clearing-Settlement]] | CLR | Prefunding, queue order, finality and failed returns |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
-| [[Payment-Exceptions]] | EXC | Unmatched money, recall of an instant transfer and payments the customer did not order, with [[Exception-Cases]] |
+| [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
+| [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
+| [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account, with [[Wrong-Account-Cases]] |
 | [[Customer-Information]] | INF | What a customer is told in the contract, before and after an order, on a refusal and in statements, with [[Customer-Information-Cases]] |
 | [[Customer-Complaints]] | CPL | What counts as a complaint, when it is answered, what the answer says and where the customer can go next, with [[Customer-Complaint-Cases]] |
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
