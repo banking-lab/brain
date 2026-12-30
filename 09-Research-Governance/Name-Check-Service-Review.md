@@ -43,15 +43,16 @@ SVC-08 90d5c77765f22a2b8aebee418964eb1c7d2a6d9194747f3016038c1ad326458f
 
 ## What the owner should know
 
-- **No answer about a name.** Until the link for the check has started, a bank cannot send a payment to the other bank. If it fails later, payments go on, and the payer reads that the name is not verified. A closed bank gives no answer either.
+- **No answer about a name.** Until the link for the check has started, a bank refuses orders to the other bank. The law allows that only if a law forbids the payment, or perhaps if the contract says that such payments are not offered yet. If the link fails later, payments go on, and the payer reads that the name is not verified. A closed bank gives no answer either, and neither does a bank that gets a question with a wrong signature. The law wants a check before each order. Both are legal risks.
 - **Stolen key of the check.** One report ends the checks for the rest of the run, and orders go on. The law wants a check before each order, so this is a legal risk.
-- **Refund after a false check.** If a stolen key led to a wrong payee, an operator has until the end of the next business day to decide, and the refund may take one business day more. The law wants it without delay, so this is a legal risk.
+- **Refund after a false check.** If a check was not done as the law wants, for example because of a stolen key, and the money reached a wrong payee, the payer's bank must refund it. An operator has until the end of the next business day to decide, and the refund may take one business day more. The law wants it without delay, so this is a legal risk.
 - **Names.** Only spellings that the run declares count as a match. Capitals alone can cause a warning. The law wants the payer to see the name of the holder when the entry almost matches, so this is a legal risk.
 - **Too many checks.** After ten names without an order there is an alert, and nobody is stopped until a person decides. The bank that answers counts too and may read the names. This goes further than the rulebook of the scheme allows, and the law on personal data was not read. This is a legal risk.
-- **Loss of the service.** If the service loses its records, the run is over. Payments under way have no proven result, and both banks refuse new orders to each other. This is a legal risk.
+- **Loss of the service.** If the service loses its records, the run is over. Payments under way have no proven result, and the payer's bank must still answer for them. Both banks refuse new orders to each other. This is a legal risk.
 - **Statement without the payment.** The payee waits until the payment itself arrives, although the money is there. The law wants it available at once, so this is a legal risk.
 - **Rejected payment.** The release causes one on purpose. FR switches off receiving after BE has sent. BE then answers to its customer for a payment that was not carried out, so this is a legal risk.
-- **Stopping a bank.** The service can switch off the sending or receiving of a bank for a reason of security. Only all three sides can switch it on again. When a service may do this was not researched.
+- **Stopping a bank.** The service can switch off the sending or receiving of a bank for a reason of security. Only all three sides can switch it on again, and no longest time is set. Until then new orders that need this part are refused. A payment under way can be rejected, and the payer's bank answers for it. A bank may refuse a valid order only if a law forbids the payment, a bank must be able to receive transfers from the whole Union, and the rules on access to a payment system must be fair and proportionate. This is a legal risk.
+- **No answer from the service in time.** A payment whose finding comes too late ends unpaid, and the payer's bank answers for it. This is a legal risk.
 - **People.** The service needs three people who work for no bank.
 
 ## Limits

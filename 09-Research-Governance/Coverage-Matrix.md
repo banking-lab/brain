@@ -532,15 +532,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | HND-02 | [[Handed-Over-Cases]] | policy | S077 S160 S051 | HND-01 CLR-05 REC-08 SCT-04 SCT-05 SCT-06 SCT-07 SCT-14 SCT-18 SCT-21 PRF-03 OPS-09 | [[Handed-Over-Examples]] |
 | HND-03 | [[Handed-Over-Cases]] | policy | - | HND-02 | [[Handed-Over-Examples]] |
 | NCK-01 | [[Name-Check-Link]] | policy | S042 S051 | ENT-07 ENT-09 VOP-04 MSG-01 | [[Name-Check-Cases]] |
-| NCK-02 | [[Name-Check-Link]] | policy | S042 | NCK-01 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 LAU-05 LAU-06 OPS-03 | [[Name-Check-Cases]] |
-| NCK-03 | [[Name-Check-Link]] | policy | S042 | NCK-01 NCK-02 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 HND-02 OPS-06 SCT-03 | [[Name-Check-Cases]] |
-| NCK-04 | [[Name-Check-Link]] | policy | S042 S051 | NCK-02 KEY-01 KEY-02 KEY-03 LAU-01 LAU-02 LAU-03 LAU-04 VOP-04 CFG-02 R1 ENT-09 OPS-03 | [[Name-Check-Cases]] |
+| NCK-02 | [[Name-Check-Link]] | policy | S042 S051 | NCK-01 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 LAU-05 LAU-06 OPS-03 | [[Name-Check-Cases]] |
+| NCK-03 | [[Name-Check-Link]] | policy | S042 S051 | NCK-01 NCK-02 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 HND-02 OPS-06 SCT-03 | [[Name-Check-Cases]] |
+| NCK-04 | [[Name-Check-Link]] | policy | S042 S051 S077 | NCK-02 KEY-01 KEY-02 KEY-03 LAU-01 LAU-02 LAU-03 LAU-04 VOP-04 CFG-02 R1 ENT-09 OPS-03 | [[Name-Check-Cases]] |
 | NCK-05 | [[Name-Check-Link]] | policy | S042 | NCK-01 NCK-02 OPS-03 OPS-05 CFG-05 | [[Name-Check-Cases]] |
 | SVC-01 | [[Service-Setup]] | policy | - | SVC-02 SVC-04 KEY-02 LAU-01 LAU-02 LAU-03 LAU-04 LAU-05 BOK-03 CLR-04 CLR-07 | [[Service-Setup-Cases]] |
-| SVC-02 | [[Service-Setup]] | policy | - | LAU-02 LAU-05 CFG-02 KEY-03 CLR-05 | [[Service-Setup-Cases]] |
-| SVC-03 | [[Service-Setup]] | policy | - | CLR-04 CLR-07 SCT-07 SCT-21 OPS-01 OPS-04 KEY-02 CFG-02 | [[Service-Setup-Cases]] |
-| SVC-04 | [[Service-Setup]] | policy | - | CLR-01 CLR-05 KEY-01 OPS-03 | [[Service-Setup-Cases]] |
+| SVC-02 | [[Service-Setup]] | policy | S077 S356 | LAU-02 LAU-05 CFG-02 KEY-03 CLR-05 | [[Service-Setup-Cases]] |
+| SVC-03 | [[Service-Setup]] | policy | S077 | CLR-04 CLR-07 SCT-07 SCT-21 OPS-01 OPS-04 KEY-02 CFG-02 | [[Service-Setup-Cases]] |
+| SVC-04 | [[Service-Setup]] | policy | S077 | CLR-01 CLR-05 KEY-01 OPS-03 | [[Service-Setup-Cases]] |
 | SVC-05 | [[Service-Setup]] | policy | - | SVC-06 CLR-08 OPS-05 LAU-02 | [[Service-Setup-Cases]] |
 | SVC-06 | [[Service-Setup]] | policy | - | CLR-04 CLR-06 CLR-07 BOK-06 | [[Service-Setup-Cases]] |
 | SVC-07 | [[Service-Setup]] | policy | S077 | SVC-06 SCT-05 SCT-06 SCT-10 SCT-14 REC-07 MSG-05 MSG-08 MSG-09 CLR-06 SCT-21 EXC-01 BOK-07 HND-02 | [[Service-Setup-Cases]] |
-| SVC-08 | [[Service-Setup]] | policy | S176 | SVC-01 LAU-02 LAU-03 PRF-03 MSG-04 SCT-04 CLR-05 CFG-02 | [[Service-Setup-Cases]] |
+| SVC-08 | [[Service-Setup]] | policy | S077 S176 S356 | SVC-01 LAU-02 LAU-03 PRF-03 MSG-04 SCT-04 CLR-05 CFG-02 | [[Service-Setup-Cases]] |

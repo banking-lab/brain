@@ -102,6 +102,7 @@ These points are choices of this lab: the direct link, one question without a re
 
 These choices have a legal risk for a real bank:
 
+- Until the check link has started, a bank refuses orders to the other bank. S077 Article 79(2) allows a refusal of a valid order only if other law forbids the payment, unless the contract says that such payments are not offered yet.
 - After a report about a key of this link no name is checked until the end of the run, and orders go on. A closed bank and a wrong signature give no answer either. S051 Article 5c(1) wants a check before each order. If the check was not done as the law wants and the money reaches a wrong payee for that reason, Article 5c(8) makes the payer's bank refund it without delay. Here the decision may take until the end of the next business day and the refund one business day more. If the failure was at the payee's bank, that bank compensates the payer's bank.
 - A name that the run does not declare is no match, for example *MARC PETIT* in capitals. The law wants the payer to see the name of the holder when the entry almost matches.
 - The rulebook lets the data of a check be used only for the answer and for a dispute (§4.7, point 19, and §4.8, point 17). The count at the answering bank, and reading the names after a fault or a possible misuse, go further. The law on personal data was not read for this.
