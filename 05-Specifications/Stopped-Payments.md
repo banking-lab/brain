@@ -139,7 +139,7 @@ The strictest rule of the three countries applies at every bank as a local choic
 - *Questions to the customer.* The bank may ask about the purpose or the origin of money, in the words that it uses for any check. The question does not mention a suspicion, a report or an authority.
 - *Complaint.* A customer who disputes a refusal or a stop starts the periods of **Time** and **More time** in [[Customer-Complaints]] at every bank. The answer gives no reason that stays secret.
 - *Other bank.* Use a permitted reason that is true and reveals nothing. If there is none, the assigned operator settles the wording with the other bank over the agreed channel.
-- *Staff and records.* Only the people who decide see the ground, the report and the opposition. Support staff, operating agents, public traces and ordinary logs show only that the order waits, was sent or was refused, and a case number that explains nothing. OPS-01 to OPS-09 apply to the restricted record.
+- *Staff and records.* Only the people who decide see the ground, the report and the opposition. The internal auditor during a check and an inspector of the supervisor may read them too, under STF-06 and STF-08 in [[Bank-People]]. Support staff, operating agents, public traces and ordinary logs show only that the order waits, was sent or was refused, and a case number that explains nothing. OPS-01 to OPS-09 apply to the restricted record.
 
 A freeze has its own notice rules in **Timing** in [[Account-Lifecycle]] and in **A freeze on the wrong person** below. The bank charges nothing for a refusal under this note.
 

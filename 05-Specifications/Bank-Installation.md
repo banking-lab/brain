@@ -43,7 +43,7 @@ These rules follow one bank from an empty copy of the vendor software to its fir
 - One administrator can suspend any right, one product or the whole bank alone and at once. A suspended bank is closed, so **While a bank is closed** applies. Ending the suspension needs a proposal and an approval. A suspension of an administrator alerts both reserve approvers. The suspended person cannot propose or approve anything about it. The two reserve approvers together can end it, suspend the other administrator as well, or both. Nobody can suspend a reserve approver through the software.
 - A configuration version starts at its approval or later, never in the past. A version that has been in force is never edited. A correction is a new version and says which earlier decisions it concerns. CFG-01 to CFG-04 then decide which version counts for an order.
 - Opening a customer's account or recording a mandate is no change by an administrator. The rules in [[Account-Opening]] and [[Account-Mandates]] own it, and it creates no new version for the whole bank.
-- The bank looks through all rights at a fixed interval that it declares. A right that nobody confirms is suspended.
+- The bank looks through all rights at a fixed interval that it declares, at least every six months under STF-02 in [[Bank-People]]. A right that nobody confirms is suspended.
 
 ## Opening the bank
 
@@ -52,7 +52,8 @@ The bank opens only if all of these are recorded:
 - one configuration version in force, with the bank's own name, country, currency and time zone
 - the link to its identity provider, tested with one accepted and one refused sign-in
 - two administrators, and two reserve approvers whose identifiers the last decision maker has confirmed
-- an auditor, who receives the alerts that this note names and gets no other right by this
+- an internal auditor, who receives the alerts that this note names. What the auditor may read is in STF-06 of [[Bank-People]]
+- for every role in **Roles** of [[Bank-People]] the person, and the substitute where the table asks for one
 - for each kind of case that the bank declared, one operator to work on it and another to confirm findings, and the recipients of its alerts
 - for each product that it offers to another bank, the confirmation under SYS-09 and what KEY-07 asks for
 - its own internal accounts in [[Bank-Own-Accounts]], except those that wait for another bank or a service under SYS-09, with a zero balance or, where OWN-03 allows one, an opening amount under SYS-09

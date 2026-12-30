@@ -35,6 +35,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Unfinished-Payments]] | UNF | International payments without a result or that cannot be credited, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
 | [[Ending-Accounts]] | END | Who may end an account, for which reason, with how much notice and in which form, with [[Ending-Account-Cases]] |
 | [[Moving-Abroad]] | MOV | Help for a private person who wants an account in another country: the list, the day, the balance and what can stand in the way, with [[Moving-Cases]] |
+| [[Bank-People]] | STF | The roles of the staff of a bank, joining, absence, leaving and conflicts, and what an auditor or an inspector may see, with [[Bank-People-Cases]] |
 | [[Branch-Orders]] | BRO | Orders that a holder gives at a branch, with [[Branch-Order-Cases]] |
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
 | [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |

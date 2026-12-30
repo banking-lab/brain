@@ -134,6 +134,8 @@ Question A has three smaller parts that are still open:
 | 87 | Does the bank give a small device to a person without a smartphone? | Yes, free of charge | No. The person orders at the branch only | [[First-Logins]] |
 | 88 | Does a customer who asks learn that an authority asked for their data? | No. Everybody gets the same text that names no single case, unless the customer shows the paper of a tax office, a customs office, a social security body, a civil court or a bailiff | Yes, where no law keeps it secret. Customers of BE and FR then learn more, and silence shows a criminal inquiry | [[Authority-Questions]] |
 | 89 | How long may a bank take if neither the request nor the law names a time? | Ten business days, and five for a criminal inquiry at FR | Another number. The law at FR asks for an answer as soon as possible in a criminal inquiry | [[Authority-Questions]] |
+| 120 | May one person lead compliance and also risk and other permanent checks at a small bank of the lab? | No. Every bank fills the roles with 13 people, so each step that needs two people still has them if one is away | Yes, at MA, where the rules allow it for a small bank. That bank then needs a rule for the day on which this person is away or has a conflict | [[Bank-People]] |
+| 121 | May staff hold an account at the bank for which they work? | Yes, as ordinary customers. As staff they never see or touch it | No. A bank then checks on joining and asks new staff to move their account elsewhere, which nobody can force on a joint holder | [[Bank-People]] |
 
 ## Values
 
@@ -162,6 +164,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
 | Information and branch | Statement by the fifth business day, five business days until a letter counts as delivered, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
 | Keys | Twelve months for a key, seven days in which the old and the new one both count, alerts 30 and seven days before the end, 30 minutes to call back after a report and ten minutes for the answer to a link check, see [[Bank-Keys]] |
+| People of a bank | A look through all rights every six months, ten business days of absence before a right is suspended, one year in which a former tie still counts, and 12 months before an auditor checks a former own area. The 12 months are a Moroccan rule and copied for BE and FR, see [[Bank-People]] |
 | Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so. After a death the heirs get the full period again, see [[Counting-Periods]] |
 
 ## Not in this list
