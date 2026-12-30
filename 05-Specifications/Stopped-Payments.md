@@ -63,7 +63,7 @@ If the match is disproved and no other ground is open, credited money is free at
 
 ## A listed name on the other side
 
-SUS-02 is about a bank's own customer. This part is about the payee of an order or the payer of money that arrives, if another bank holds that person's account.
+[[Freeze-Lists]] says which lists each bank uses and from when a new name counts. SUS-02 is about a bank's own customer. This part is about the payee of an order or the payer of money that arrives, if another bank holds that person's account.
 
 1. *Which payments.* Every bank compares both names of an ordinary payment to or from another country and of every international payment, before it sends, credits or passes on the money. For an instant transfer inside the Union neither name is compared with the EU lists meanwhile, as SUS-01 says. FR still compares a cross-border one with the French list within `INSTANT_CHECK_MS`. If the names resemble each other, or the comparison is not finished then, FR refuses the order or answers that the payment cannot be executed.
 2. *An order that is not sent.* Send nothing and keep the hold while the names are compared. The bank can ask its customer or the other bank for a date of birth, an address or another detail, in the words that **What people are told** allows. If the match is disproved, the order goes on. If the alert is still open at the time limit, refuse the order under SUS-08 and lift the hold once.

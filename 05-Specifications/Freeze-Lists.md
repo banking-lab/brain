@@ -1,0 +1,115 @@
+# Freeze lists
+
+Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+
+This note follows a list of frozen names from its publication to the last settled alert: who watches for it, how the bank knows that it is genuine and complete, who is compared, what holds if it does not arrive or cannot be read, and how a name leaves it. What happens to a customer or a payment after a match is in [[Stopped-Payments]] and [[Account-Lifecycle]]. Sources and limits are in [[Freeze-List-Evidence]]. Public cases are in [[Freeze-List-Cases]].
+
+**The lab uses invented lists only.** Every publisher, name and date in it is made up. No real list is ever loaded, because a real person could otherwise be compared with invented customers.
+
+**Words.** A *measure* is the legal act that freezes a person's money or ends that. An *entry* is one person or body on a list, with other names, birthday, numbers and the act. A *file* is the copy of a list that a machine can read. A *version* is what the bank uses at one moment: all entries of all its lists, with a number and a time. *New entries* are the entries that were added or changed since the last version.
+
+| Rule | Condition | Proposed decision |
+|---|---|---|
+| LST-01 | A bank starts, or a law about lists changes | The bank has every list of **Which lists**, each with its publisher, its two ways to hear of a change and the moment from which a measure counts. |
+| LST-02 | A list can change at any hour | Look for changes as **Watching** says, on every day and at every hour. |
+| LST-03 | A change was found | Make a new version as **Taking in** says. A measure counts from its legal moment and not from the arrival of a file. |
+| LST-04 | A new version is in use | Compare as **Who is compared** says. |
+| LST-05 | A list, a file or the comparison is missing | Follow **When something is missing**. |
+| LST-06 | An entry was changed or ended | Follow **A name leaves the list**. |
+| LST-07 | A list of MA changed | Tell the commission the result within eight hours after its publication, also if nobody matched. Follow **The report of MA**. |
+| LST-08 | Every day, once a year and after each change of the comparison | Test it as **Tests** says. |
+
+## Which lists
+
+| Bank | List | It counts from |
+|---|---|---|
+| BE and FR | Freezes of the European Union | The moment that the regulation in the Official Journal names (S340 paragraph 30, S069 question 161) |
+| BE | Names of the United Nations Security Council | At once, without waiting for a regulation of the Union (S723) |
+| BE | The Belgian national list | The moment that the decree names. If it names none, its publication, as a cautious local choice |
+| FR | French orders | The day on which the order enters into force (S340 paragraph 123) |
+| FR | Names of the Security Council | The moment at which they stand in the French register. That holds until a regulation or a French order takes over (S340 paragraph 25) |
+| MA | Names of the Security Council and the local Moroccan list | The publication on the site of the national commission. It is an order to freeze without a warning (S724, S259) |
+
+- FR's register holds French, European and United Nations names in one file. It is a help for the whole of FR and does not replace the look at the Official Journal.
+- MA does not use the European or French lists as its own. No text read makes them law there. BE and FR compare their side of a payment. Question 117 in [[Owner-Choices]] can change this.
+- No bank uses a list of another country, such as that of the United States. At BE and FR a regulation of the Union forbids to follow some of those rules (S340 paragraph 111). For MA this is a local choice.
+- A firm can deliver the files. The bank stays responsible, and the contract says that every list above is covered, how fast a change is delivered on any day and how the bank can check that (S340 paragraphs 102 and 110, S584 paragraphs 26 to 29).
+
+## Watching
+
+1. *Two ways.* For each list the bank gets the notice of the publisher and also looks at the publisher's page itself. The two do not depend on the same mailbox, firm or line.
+2. *How often.* A program looks every 15 minutes on every day, a proposed value, because the law at BE and FR says “immediately” and gives no number. Every look is recorded, also if nothing changed.
+3. *Who.* Each bank names a person and a deputy for lists. One of them can be reached at any hour. MA gives both names to the national commission, which asks for it (S259).
+4. *Known before it counts.* A regulation can be published before the moment from which it counts. The bank prepares the version at once and compares it quietly. Nobody is stopped and nobody is told anything before that moment. Compliance hears of a match and has people ready. The stop begins with the first second of the measure. If the match also gives a suspicion, SUS-03 applies by itself.
+5. *A press report or a rumour* is no measure. The person for lists looks at the official source.
+
+## Taking in
+
+1. *The text decides.* The file is a help. The European Commission itself says that only the Official Journal is authentic, and that a bank may not wait for its file (S069 question 161). If the text is there and the file is not, two people enter the new entries from the text within one hour, a proposed value.
+2. *Is it genuine?* The file comes from the recorded address over a protected line. If the publisher gives a checksum, it must fit (S722). A file that somebody sends by e-mail is never used.
+3. *Is it complete?* The bank checks that the file can be read to its end, that its date is later than the last one, and that the number of old entries, plus the new, minus the ended ones, gives the number in the file. A file without entries is never a valid list.
+4. *Added or changed names* go into the version at once and without a person. A wrong addition is found when its alert is settled, and a missing one can let money go.
+5. *Missing names.* If an entry of the last version is not in the file, it stays until two people have found the act that ends it. A cut file could otherwise free a frozen person.
+6. *A strange file.* If it adds more than 500 entries or raises alerts for more than one customer in a hundred, both proposed values, the person for lists looks at once. The entries stay in use meanwhile. Two people can take out an entry that the text does not hold. Its alerts then end as disproved.
+7. *All at once.* A version replaces the last one as a whole. No comparison uses one half of each. Old versions are kept as long as the checks that used them.
+
+## Who is compared
+
+1. *New entries first.* As soon as a version is in use or counts, the bank compares the new entries with everybody in point 2. This is short. It then repeats the whole comparison. Both are finished, with every alert settled, on the same calendar day, as SUS-01 and SUS-02 ask. A change after the daily run needs a second run on that day.
+2. *Everybody.* All holders of every account, agents, representatives, directors, owners and beneficial owners, people who asked for an account that is not decided yet, and former customers, heirs and others to whom the bank still owes money.
+3. *Every day.* BE and FR repeat the whole comparison on every calendar day, because the law asks for it (SUS-01). MA does the same as a local choice. Its guide asks for a comparison at each update and all the time, without a number (S252).
+4. *Payments that wait.* An ordinary or international payment that was compared with an older version, and is not yet sent, credited or passed on, is compared with the new entries first. SUS-12 says for which payments both names are compared and what FR does with an instant one.
+5. *No general halt.* While the comparison runs, payments of customers without an alert go on. If one of them turns out to be on the list, **A payment made before the alert was raised** in [[Stopped-Payments]] applies, from the moment at which the measure counts. This is a local choice with a legal risk. A halt for everybody would delay all instant payments at every change.
+6. *People cleared before.* A person whom the bank has cleared for an entry raises no new alert for the same entry. The bank forgets that clearance as soon as the entry or the data of the person change (S584 paragraph 13).
+7. *What the record says.* Each comparison keeps the number of the version, its start, its end, how many people were compared and how many exist in the books. If the two numbers differ, the comparison is not finished.
+8. *How close.* The bank also finds names that are written in another way, in another order or in another alphabet. S723 calls exact comparison a thing to avoid and names 85 percent as a usual degree. `NAME_MATCH_PERCENT` is a setting with 85 as the proposed value. Two people change it, with a reason, and everybody is compared again at once.
+
+## When something is missing
+
+| What is missing | Step |
+|---|---|
+| One way of watching | The other one goes on. The person for lists hears of it within one hour |
+| Both ways for one list, for one hour | A person looks at the official source in another way every hour and records what stands there. The last version stays in use |
+| The official source itself | The last version stays in use. The bank looks for the text in another official place, such as the journal in place of the register |
+| All official sources of one list for 24 hours | Compliance and the last decision maker decide on every calendar day what goes on, and record it. Suggested: payments go on with the last version, and international ones only after a person has looked at both names. Question 116 in [[Owner-Choices]] |
+| A file that cannot be read, or fails a check | Not one entry of it is used by the machine. Two people enter the new entries from the text |
+| The comparison itself | The bank compares the new entries by a second program or by hand. Payments that need a comparison of both names wait until their time limit under SUS-12. The instant ones that need no such comparison go on |
+| The daily comparison is not finished when the day ends | BE and FR have then broken their duty. An incident opens, the head of compliance knows at once, and the comparison goes on without a break. FR tells its supervisor of a serious failure (S340 paragraph 100). At BE and MA telling it is a local choice |
+
+1. *When it is back,* the bank makes every version that it missed and compares each one from the moment at which it counted. It looks at each payment since then of a person who matches. What was sent stays sent and is recorded as a breach with both times.
+2. *A late file* is no excuse and no reason to blame a customer. The record shows when the measure counted, when the text could be read, when the version was in use and when the last alert was settled.
+3. *Customers* hear nothing of the failure by itself. An order that ends because of it gets the text of **What people are told** in [[Stopped-Payments]].
+
+## A name leaves the list
+
+1. *Proof.* Two people find the act or the entry in the official source that ends the measure and the moment from which it ends. At MA that is the removal from the list on the commission's site (S259).
+2. *Every other list.* The person can still stand on another list of the same bank. A Moroccan freeze stays if the name is also on the local list (S259). An attachment, a suspicion or another ground stays too.
+3. *Lift.* If nothing else holds the money, the freeze ends at once and on the same day, also on a closed day, without waiting for a letter of the authority. ACC-08 and **When a restriction ends or narrows** in [[Account-Lifecycle]] say what happens to the money. The bank tells the holder.
+4. *A changed entry.* If a birthday, a number or a name changes, everybody is compared with the new entry. A person who was frozen and no longer fits follows **A freeze on the wrong person** in [[Stopped-Payments]] at once. A person who was cleared and now fits gets a new alert.
+5. *A regulation that has run out.* Many measures end on a day unless they are renewed. The bank enters that day in **The list of dated steps** in [[Operating-Day]] and looks for the renewal on that day. It lifts nothing because of the calendar alone, until two people have read the official source on that day.
+
+## The report of MA
+
+1. *Eight hours.* MA tells the national commission the result on its platform within eight hours after the publication on the commission's site. Hours at night, on Sundays and on holidays count (S259). A list published at 08:30 is answered by 16:30.
+2. *Yes and no.* The report is due with a match, with a possible match and also with none.
+3. *The freeze does not wait* for the report or for an answer. A possible match is treated as a match until the commission decides (S252). SUS-02 says what that means for each payment.
+4. *After it.* The decision that confirms a freeze is announced within 24 hours. MA sends the list of what it holds, with amounts and attempts, within 48 hours after that decision (S259).
+5. *Two clocks.* The commission also sends a request through the platform. If the request comes later than the publication, MA counts from the publication. This is a cautious local choice.
+6. *Platform out of order.* MA sends the report by the other way that it has agreed with the commission, records it, and repeats it on the platform when that works again.
+7. BE and FR tell their Treasury of a match, as [[Stopped-Payments]] says. No text read asks them for a report without one.
+
+## Tests
+
+1. *Every day* the bank enters an invented entry and an invented customer that fit each other in a different spelling, one for each list. The alert must come. If it does not, the comparison counts as missing. The pair can never touch a real account or a report to an authority.
+2. *Once a year,* and at once after a doubt or a change, somebody who does not run the comparison looks at the degree, the lists, the people compared, the payments and the times (S584 paragraphs 6, 55 and 56).
+3. *A serious weakness* goes to the management on the same day (S584 paragraph 57).
+
+## Evidence
+
+The record names for each change the measure, the moment at which it counts, each look that found it, the file with its checksum, the people who entered or removed something, the version, each comparison with its numbers, each alert with its end, and the report of MA. It is part of the control file of [[Personal-Data]]. Operators outside compliance see that a version is in use and that a comparison is finished, and no name. OPS-01 to OPS-09 apply.
+
+## Values and choices for the owner
+
+- *Values.* A look every 15 minutes. One hour to enter names from the text and until a person takes over a look that fails. 500 entries or one customer in a hundred as a strange file. 85 percent for `NAME_MATCH_PERCENT`. 24 hours without any official source before the last decision maker decides.
+- *May payments go on if no official source of a list can be reached for a day?* Suggested: yes, with the last version, and international ones after a person has looked. The other answer stops them, so no new name is missed and many customers wait. Question 116 in [[Owner-Choices]].
+- *Does MA also compare with the lists of the Union?* Suggested: no. BE and FR compare their side. The other answer finds a match before the money leaves MA and stops people whom no Moroccan law freezes. Question 117 in [[Owner-Choices]].

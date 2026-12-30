@@ -36,7 +36,7 @@ The operator who starts the day looks at these points before other work and reco
 3. *Links.* Do the services, the bank at the other end of the account at FR and the identity provider answer? Is the outside record of [[Bank-Installation]] up to date?
 4. *Cuts.* Which cuts have no result yet, and which are not proven? After a weekend there are several.
 5. *Open items.* Which are overdue, which end today and which have no owner?
-6. *Names.* At BE and FR: was every customer checked at once after each new or changed measure and at least once on each calendar day, as SUS-01 asks, and is each alert settled? No rule read here gives MA such a rhythm.
+6. *Names.* At BE and FR: was every customer checked at once after each new or changed measure and at least once on each calendar day, as SUS-01 asks, and is each alert settled? No rule read here gives MA such a rhythm. As a local choice MA does the same, see [[Freeze-Lists]].
 7. *People.* Is there a second operator for findings, a reviewer for the cuts, and somebody to reach for compliance and for each alert until the next start?
 
 A point without a good answer is an open item with an owner. If a person is missing in point 7, the bank names one, not the operator. If nobody can be named, the item escalates. Nothing that needs no person waits for this list, and it is no approval of the day.

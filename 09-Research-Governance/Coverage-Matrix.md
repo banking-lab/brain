@@ -300,6 +300,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ASK-06 | [[Outside-Requests]] | policy | S077 | ASK-05 INF-07 SUS-09 | [[Outside-Request-Cases]] |
 | ASK-07 | [[Outside-Requests]] | mixed | S716 S717 S718 S719 S377 S543 S520 S084 | ASK-05 ASK-06 MND-01 AUQ-01 AUQ-03 SUS-09 | [[Outside-Request-Cases]] |
 | ASK-08 | [[Outside-Requests]] | policy | S077 | ASK-01 ASK-06 ASK-07 DLK-01 INF-10 | [[Outside-Request-Cases]] |
+| LST-01 | [[Freeze-Lists]] | mixed | S340 S069 S723 S724 S259 S584 | SUS-01 | [[Freeze-List-Cases]] |
+| LST-02 | [[Freeze-Lists]] | mixed | S051 S259 | LST-01 SUS-03 | [[Freeze-List-Cases]] |
+| LST-03 | [[Freeze-Lists]] | mixed | S069 S584 S722 S727 | LST-01 LST-02 SUS-02 | [[Freeze-List-Cases]] |
+| LST-04 | [[Freeze-Lists]] | mixed | S051 S069 S584 S723 S252 | LST-03 SUS-01 SUS-02 SUS-12 | [[Freeze-List-Cases]] |
+| LST-05 | [[Freeze-Lists]] | policy | S340 S069 | LST-02 LST-04 SUS-09 SUS-12 | [[Freeze-List-Cases]] |
+| LST-06 | [[Freeze-Lists]] | mixed | S259 S340 | LST-03 ACC-08 SUS-11 DAY-04 | [[Freeze-List-Cases]] |
+| LST-07 | [[Freeze-Lists]] | external | S259 S252 | LST-04 SUS-02 | [[Freeze-List-Cases]] |
+| LST-08 | [[Freeze-Lists]] | policy | S584 | LST-04 LST-05 | [[Freeze-List-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
