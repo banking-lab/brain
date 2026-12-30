@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note says how a bank records, changes and ends the power of a person to act on an account that is already open, and what happens when somebody wants to join or leave a joint account. Many other rules rely on the recorded mandate. Sources and limits are in [[Account-Mandate-Evidence]]. Public cases are in [[Account-Mandate-Cases]].
 
-**Words.** An *agent* acts for a holder because the holder gave a mandate. A *director* acts for a company because the law, its statutes or an appointment says so. Businesses may hold accounts, as the owner decided on 30 December 2026, see [[Decision-Log]]. How they open one is not drafted yet. A *power* is what one agent or director may do on one account. A *notice of end* is any statement that a power has ended, was withdrawn or was given up. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
+**Words.** An *agent* acts for a holder because the holder gave a mandate. A *director* acts for a company because the law, its statutes or an appointment says so. Businesses may hold accounts, as the owner decided on 30 December 2026, see [[Decision-Log]]. How an ordinary company opens one is in [[Business-Account-Opening]]. A *power* is what one agent or director may do on one account. A *notice of end* is any statement that a power has ended, was withdrawn or was given up. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
 
 **Two terms that other rules use.**
 
