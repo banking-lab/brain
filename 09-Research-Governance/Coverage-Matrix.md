@@ -294,11 +294,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DLK-10 | [[Data-Leaks]] | mixed | S660 S688 | DLK-04 PDA-06 DAY-04 OPS-05 | [[Data-Leak-Cases]] |
 | ASK-01 | [[Outside-Requests]] | policy | S520 S335 S253 | SUS-03 SUS-04 SUS-05 SUS-09 EXC-07 WAP-04 CPL-01 LGN-01 PDA-04 OPS-05 | [[Outside-Request-Cases]] |
 | ASK-02 | [[Outside-Requests]] | policy | S520 S335 S077 | ASK-01 EXC-06 SCT-15 SCT-16 UNF-07 SUS-03 SUS-05 | [[Outside-Request-Cases]] |
-| ASK-03 | [[Outside-Requests]] | policy | S077 S335 | INF-05 INF-09 VEW-01 PDA-08 CPL-01 | [[Outside-Request-Cases]] |
-| ASK-04 | [[Outside-Requests]] | policy | S077 S720 S721 | ASK-01 EXC-06 SUS-06 SUS-07 | [[Outside-Request-Cases]] |
+| ASK-03 | [[Outside-Requests]] | policy | S077 S335 S084 | INF-05 INF-09 VEW-01 PDA-02 PDA-08 CPL-01 WAP-04 | [[Outside-Request-Cases]] |
+| ASK-04 | [[Outside-Requests]] | policy | S077 S720 S721 | ASK-01 EXC-06 SUS-06 SUS-07 WAP-06 SCT-15 SCT-16 MAD-11 | [[Outside-Request-Cases]] |
 | ASK-05 | [[Outside-Requests]] | policy | S077 S442 | INF-07 INF-09 VEW-01 PDA-03 PDA-08 MND-01 | [[Outside-Request-Cases]] |
 | ASK-06 | [[Outside-Requests]] | policy | S077 | ASK-05 INF-07 SUS-09 | [[Outside-Request-Cases]] |
-| ASK-07 | [[Outside-Requests]] | mixed | S716 S717 S718 S719 S377 S543 S520 | ASK-05 ASK-06 MND-01 AUQ-01 | [[Outside-Request-Cases]] |
+| ASK-07 | [[Outside-Requests]] | mixed | S716 S717 S718 S719 S377 S543 S520 S084 | ASK-05 ASK-06 MND-01 AUQ-01 AUQ-03 SUS-09 | [[Outside-Request-Cases]] |
 | ASK-08 | [[Outside-Requests]] | policy | S077 | ASK-01 ASK-06 ASK-07 DLK-01 INF-10 | [[Outside-Request-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |

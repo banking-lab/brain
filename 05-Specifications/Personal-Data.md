@@ -129,6 +129,8 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Looks into a file, sign-ins and technical data | 18 months, as a proposal, because a payment can be denied for 13 months. Data that prove a payment stay with the payment | The same | The same |
 | Recorded calls and messages that belong to nothing above | Six months, as a proposal | The same | The same |
 | The record of a leak under [[Data-Leaks]] | Five years after the case ends, as a proposal | The same | The same |
+| A tip under [[Outside-Requests]] from which nothing followed, also about somebody who is no customer | One year after the decision, as a proposal | The same | The same |
+| A confirmation and its number under [[Outside-Requests]] | Five years after its issue, as a proposal | The same | The same |
 | A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
 | An objection to advertising | As long as the bank holds anything about the person | The same | The same |
 
