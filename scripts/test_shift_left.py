@@ -62,7 +62,7 @@ class DraftTests(TemporaryCase):
                 ("At FR and MA the texts read do not say so.", True),
                 ("The Moroccan circular does not name a period.", True),
                 ("If the statutes are silent, the bank asks.", True),
-                # Forms that the second pattern passed over, all from notes in the vault.
+                # Forms that the second pattern passed over, taken from notes in the vault or modelled on them.
                 ("Neither text speaks of a login.", True),
                 ("None of the three sources says this.", True),
                 ("The laws set no time for this.", True),
@@ -74,6 +74,11 @@ class DraftTests(TemporaryCase):
                 ("None of the texts names it.", True),
                 ("The code does not regulate this.", True),
                 ("We could not find a ruling.", True),
+                ("The directive gives no answer.", True),
+                ("The guidelines do not address this.", True),
+                ("The code contains no such rule.", True),
+                ("The regulation text does not fix a day.", True),
+                ("No circular was found.", True),
                 ("The customer has no right by law.", False),
                 ("Neither bank says why.", False),
                 ("The law sets a period of ten days.", False),
@@ -423,10 +428,12 @@ class DeliveryTests(TemporaryCase):
         for path, record, text, expected in (
                 ("05-Specifications/X.md", weak, "x", 1), (sl.GOV + "/Knowledge-Gaps.md", weak, "x", 1), (sl.QUEUE, weak, task % "queued", 1),
                 (sl.QUEUE, named, task % "queued", 0), (sl.QUEUE, named, task % "blocked", 0), (sl.QUEUE, named, task % "done", 1),
-                (sl.QUEUE, named.replace("improve-it", "improve-it-all"), task % "queued", 1), (sl.QUEUE, named, "{damaged", 1),
-                (sl.QUEUE, good + "\n" + weak.replace("Probe", "Test").replace("Three", "Four"), task % "queued", 1),
+                (sl.QUEUE, named.replace("improve-it", "improve-it-all"), task % "queued", 1),
+                (sl.QUEUE, named.replace("improve-it", "re-improve-it"), task % "queued", 1), (sl.QUEUE, named.replace("`improve-it`", "improve-it"), task % "queued", 1),
+                (sl.QUEUE, named, '[{"id": null, "state": "queued"}]', 1), (sl.QUEUE, named, '[{"id": 5}]', 1), (sl.QUEUE, named, "{damaged", 1),
+                (sl.QUEUE, good.replace("Return to audit", "Leave it to `improve-it`") + "\n" + weak.replace("Probe", "Test").replace("Three", "Four"), task % "queued", 1),
                 ("05-Specifications/X.md", good, "x", 0), ("scripts/a.py", weak, "x", 0), (".agents/skills/x/SKILL.md", weak, "x", 0),
-                (sl.GOV + "/Draft-Review.md", weak, "x", 0)):
+                (sl.GOV + "/Draft-Review.md", weak, "x", 0), (sl.GOV + "/History-Review.md", weak, "x", 0)):
             for staged in (True, False):
                 with self.subTest(path=path, text=text, staged=staged, record=record), redirect_stdout(StringIO()) as out:
                     self.check(path, record, staged=staged, text=text)

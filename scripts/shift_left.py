@@ -231,7 +231,7 @@ def check_diff(base, staged=False, root=ROOT):
         problems = record_problems(record, files, ids, exists)
         if problems:
             raise ValueError(f"Shift-left record '{record[0][:60]}': " + ". ".join(problems))
-    # A task hands the improvement on only if the record names it and it is still open.
+    # A task hands the improvement on only if the record names its ID in backticks and it is still open.
     try:
         waiting = [t["id"] for t in json.loads(read(now, [QUEUE])) if t["state"] != "done"]
     except (ValueError, TypeError, KeyError):
@@ -239,9 +239,9 @@ def check_diff(base, staged=False, root=ROOT):
     if not any(name.startswith(METHOD) for name in changed):
         approvals.show_warnings([
             f"The record '{record[0][:60]}' names a reusable method weakness, but this change improves no check or instruction. "
-            "Improve the one that missed it, or name an open task of the work queue in the record. If neither is worth it, say why there."
+            "Improve the one that missed it, or name an open task of the work queue in the record, with its ID in backticks. If neither is worth it, say why there."
             for record in new if record[2].casefold().startswith(DISPOSITIONS[0])
-            and not any(re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", " ".join(record)) for i in waiting)], "Weakness without a better check")
+            and not any(f"`{i}`" in " ".join(record) for i in waiting)], "Weakness without a better check")
 
 
 def known_rules(root):
