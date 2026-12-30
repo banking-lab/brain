@@ -18,7 +18,7 @@ ACC-13 and ACC-19 say what happens to open payments and to the balance when an a
 
 ## The holder ends the account
 
-1. *Who.* A sole holder, or for a company whoever its recorded signing rule names. On a joint account every holder, also if each may order alone, unless the agreement lets one holder close it. An agent needs a recorded power in force that names the closing of the account. If only one holder of a joint account asks, the request already works as an objection under **Objection** in [[Joint-Account-Events]]. From its receipt nobody can order alone any more. At FR a survivor who may still order alone after the death of another holder loses that too, so the bank says so before it records the request. The bank tells the other holders on the same day. The account goes on until all have agreed. For MA see **Closing by one holder** there.
+1. *Who.* A sole holder, or for a company whoever its recorded signing rule names. On a joint account every holder, also if each may order alone, unless the agreement lets one holder close it. An agent needs a recorded power in force that names the closing of the account. If only one holder of a joint account asks, the request already works as an objection under **Objection** in [[Joint-Account-Events]]. From its receipt nobody can order alone any more. At FR a holder who may still order alone after a death or a loss of capacity of another holder would lose that too. As a local choice this request alone is no objection there. The bank explains the effect and asks for a confirmation, and only the confirmed request counts as received. The bank tells the other holders on the same day. The account goes on until all have agreed. For MA see **Closing by one holder** there.
 2. *How.* In writing with a signature, at a branch or by the login with strong authentication. The bank confirms the identity and sends a receipt at once. A copy goes by a safe way as [[Lost-Logins]] defines it and names the account that the money goes to, because a thief could ask for the closing. If the login was lost or misused, LGN-08 decides about the request. S442 asks for a signed request and the receipt at MA. At BE and FR both are local choices. The holder gives back cards and cheques if there are any, which the lab does not offer yet. The bank shows every unsent order first, as **Unsent when the holder closes** in [[Account-Lifecycle]] asks.
 3. *When it ends.*
 
@@ -49,15 +49,20 @@ The law of the three countries asks for notice but does not list reasons for an 
 
 - Reasons 1 and 5 are enough if they are met for one holder. So is reason 2, if this account was used. Reason 6 looks at the account as a whole.
 - Reasons 3 and 4 must be met for every holder. What one of them said or did is not the fault of the others.
-- A ground for a basic account below must be met for every holder, except illegal use of this account.
-- Each holder gets a letter of their own. The notice of all runs from the last delivery. A letter does not tell one holder what another did. It says that the reason concerns another holder.
+- A ground for a basic account below must be met for every holder, except illegal use of this account and, at FR, the duties against money laundering. One holder is enough for these two.
+- Each holder gets a letter of their own. The notice of all runs from the last delivery, and an ending without notice takes effect with it. The letter to a holder who did nothing names the ground and says that it concerns the use of the account or another holder. It gives no name and no details. **Reasons that must stay secret** comes first. For a basic account the law asks for the specific reasons, and whether such a letter is enough is open. So compliance approves its text.
 - The bank offers an account of their own to every holder for whom no reason exists, as OPN-11 does.
 
 Otherwise an unused account ends only under [[Dormant-Accounts]]. A low balance, debts, a complaint, a mediation or a lost login is never a reason.
 
 **Notice.** At least two months at BE and FR, at least 60 days at MA. BE also needs a contract that lets the bank end it. A shorter notice is possible only for reason 1, or at MA for a serious fault that S250 Article 525 describes. ACC-19 asks for the recorded decision.
 
-**The holder dies or loses control during the notice.** The first letter no longer counts. The bank sends a new one to the verified representative, office holder or heirs, and the full notice runs from its delivery. Until somebody is verified no notice runs, and the account follows [[Account-Holder-Events]] or [[Joint-Account-Events]]. Reason 1 is the exception, because the law then forbids the bank to go on. A death that closes an account at MA needs no notice. This is a local choice.
+**The holder dies or loses control during the notice.** These are local choices.
+
+- *The bank learns it before the end.* A report that is not verified yet pauses the notice. If it proves false, the notice runs on for the days that were left. If it is verified, the first letter no longer counts. The account follows [[Account-Holder-Events]] or [[Joint-Account-Events]].
+- *A new letter.* The bank decides anew under ACC-19 and only if a reason still stands without the holder's own conduct. The letter goes to the verified representative, office holder or heirs and, on a joint account, to every other holder. The full notice runs from the last delivery. The new letter does not tell the heirs what the dead holder did.
+- *The bank learns it after the end.* The ending stands, and ACC-17 and ACC-18 decide about the money that is owed.
+- *Exceptions.* Reason 1 goes on without a new period, because the law then forbids the bank to go on. A death that closes an account at MA needs no notice.
 
 ## The bank ends a basic account
 

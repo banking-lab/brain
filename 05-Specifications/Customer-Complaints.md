@@ -62,7 +62,7 @@ This is the latest day. The bank answers as soon as it knows the result. If anot
 
 **If the person is not identified.** Ask once for what is missing, in the receipt. The period goes on. If the proof is still missing on the latest day, the answer says what the bank could check without it and reveals nothing about an account.
 
-**If the person dies or loses control.** The complaint goes on with its first day. The answer goes to the verified representative, office holder or heirs. If nobody is verified by the latest day, the bank finishes the answer, records why it was not delivered and sends it by the end of the next business day after somebody is. At MA it is not a special circumstance for more time by itself. This is a local choice.
+**If the person dies or loses control.** The complaint goes on with its first day. The answer goes to the verified representative, office holder or heirs. If nobody is verified by the latest day, the bank finishes the answer, records why it was not delivered and sends it by the end of the next business day after somebody is. The complaint is closed with the finished answer. The time to go to a mediator can still end, so the letter to the heirs names that time. At MA it is not a special circumstance for more time by itself. This is a local choice.
 
 ## More time
 
