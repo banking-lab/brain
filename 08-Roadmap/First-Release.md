@@ -42,8 +42,8 @@ The share says nothing about the design or about work on rules that are missing.
 | Keys and links | KEY-01 KEY-02 KEY-03 KEY-04 KEY-07 KEY-08 | KEY-05 KEY-06 |
 | Two customers and their accounts | OPN-02 OPN-04 OPN-08 OPN-09 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
 | Login | FLG-01 FLG-02 FLG-03 LGN-05 | FLG-04 FLG-05 FLG-07 LGN-01 LGN-02 LGN-03 LGN-04 |
-| The bank's own books | OWN-01 OWN-02 OWN-03 OWN-04 BKS-06 DAY-01 DAY-02 DAY-04 DAY-06 | |
-| The bank's own money | LIQ-01 LIQ-02 | LIQ-03 LIQ-06 LIQ-07 |
+| The bank's own books and day | BOK-01 BOK-02 BOK-03 BOK-04 BOK-05 BOK-06 BOK-07 BOK-08 | |
+| The bank's own money | BOK-09 BOK-10 | LIQ-03 LIQ-06 LIQ-07 |
 | What a person sees | VEW-01 VEW-02 VEW-03 VEW-04 VEW-05 VEW-06 | |
 | Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 | |
 | What the customers read | INF-01 INF-03 INF-04 INF-05 INF-06 INF-09 | INF-10 CPL-01 |
@@ -58,9 +58,9 @@ An independent reader made this list from the notes, step by step, without havin
 
 ## Why rules are held up
 
-On 30 December 2026 the script named 37 held-up rules in the middle column, and [[Knowledge-Gaps]] named none of them. Each was held up only because it built on another rule with an open question. On the same day the settled parts of those other rules became rules of their own in [[Holder-Change-Basics]], [[Instant-Result-Basics]] and [[Corridor-Basics]]. Nearly all links now lead there. BKS-06 stands in for BKS-01, BKS-02 and BKS-04 in the list, and ACC-29 to ACC-32 stand in for ACC-13 and ACC-16 to ACC-19.
+On 30 December 2026 the script named 37 held-up rules in the middle column, and [[Knowledge-Gaps]] named none of them. Each was held up only because it built on another rule with an open question. On the same day the settled parts of those other rules became rules of their own in [[Holder-Change-Basics]], [[Instant-Result-Basics]] and [[Corridor-Basics]]. Nearly all links now lead there. BOK-01 to BOK-10 stand in for the rules on the bank's books, day and money, and ACC-29 to ACC-32 stand in for ACC-13 and ACC-16 to ACC-19.
 
-SCT-20 is no longer in the list. It asks for a comparison of all histories of a payment and includes the open part of a late result. In the four runs BKS-06, OWN-04 and DAY-02 compare the books with the service item by item, REC-07 handles a contradiction, and OPS-04 and OPS-06 hold the history and the times. Of the whole list only SCT-22, in the right-hand column, is still held up. It is that open part, and the release only has to recognise it.
+SCT-20 is no longer in the list. It asks for a comparison of all histories of a payment and includes the open part of a late result. In the four runs BOK-04 and BOK-06 compare the books with the service item by item, REC-07 handles a contradiction, and OPS-04 and OPS-06 hold the history and the times. Of the whole list only SCT-22, in the right-hand column, is still held up. It is that open part, and the release only has to recognise it.
 
 Some rules do touch a point that no source settles. The release keeps away from each one by what it leaves out:
 
@@ -82,7 +82,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 4 | INF-03 INF-04 INF-05 INF-06 INF-09, VEW-01 to VEW-06 | Review them as they are |
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
 | 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | Review them as they are |
-| 7 | OWN-01 to OWN-04, BKS-06, DAY-01 DAY-02 DAY-04 DAY-06, LIQ-01 LIQ-02 | Review them as they are |
+| 7 | BOK-01 to BOK-10 | Review [[Bank-Day]]. It is a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
 | 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08 | Review them as they are. They come last, because they name most of the others |
 
 A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them.
@@ -101,7 +101,6 @@ The same reader found these points. The share above does not count them.
 | How the service itself is set up, and who may take part in it | No rule covers its store, its start or its people |
 | A rehearsal before the opening | KEY-07 asks for payments before customers can use the link, and only an open bank takes payments. A sentence must allow the rehearsal in a separate run |
 | Why the payment of the third run is rejected | Several causes are possible. Too little cover brings rules on the bank's own money with it |
-| What FR does if it never hears of a payment that settled | The comparison at the close finds it at the end of the next business day at the latest (DAY-02), once the service states its position for the cut. SCT-21, which asks earlier, speaks only of the payer's bank |
 | Where the freeze list and the result of the crime check come from | The run must declare both |
 | Strong authentication and the reading rights of the judge | Both stand only in the text around a rule, so no list or matrix shows them |
 | A customer who cannot perceive a warning | Every order has a name check that must reach the payer. The two customers have declared no such need. The design of the screens must still pass each warning to a screen reader before the payer can go on. A rule for the rest is being drafted elsewhere |
