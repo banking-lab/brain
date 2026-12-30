@@ -205,7 +205,7 @@ The text says nothing about a report or a suspicion. If the authority or the law
 - The money is usable at once, in the same step, unless another restriction, stop or holder event holds it.
 - If the customer's debit for a sent payment waits because of the freeze, **When a restriction ends or narrows** in [[Account-Lifecycle]] decides it. An order that was refused or ended does not come back. The holder can give a new one.
 - MA credits money that waited in restricted suspense once MAD-06 allows it.
-- The bank records which features showed the mistake, so that the same entry does not stop this holder again. The holder is still compared when the entry, the list or the holder's data change.
+- The bank records which features showed the mistake, so that the same entry does not stop this holder again. The holder is still compared when the entry or the holder's data change.
 - The holder gets a letter that says that the freeze has ended and from which day, and that a mistake in the match was the reason. It does not promise that all the money can be used. If another stop still holds a part, the letter says of that part only what SUS-09 allows. If the holder asks for damages, REVIEW decides under *Compensation* in [[Customer-Information]]. European law frees a bank that froze in good faith and without negligence. In France the state answers for damage from a national freeze that a bank carried out in good faith. Whether the comparison was careful is therefore the question.
 
 ## Postings
