@@ -93,6 +93,18 @@ Question A has three smaller parts that are still open:
 | 57 | Can a private account be turned into a business account? | No. The person opens a second one | Yes, with a new title. At FR older private money then lies on an account for the trade | [[Sole-Trader-Accounts]] |
 | 58 | May the bank take what a sole trader owes it from their other account? | Never | At BE and MA with a clear clause and a notice. At FR the law keeps the two parts of the property apart | [[Sole-Trader-Accounts]] |
 
+## Running the software
+
+| No. | Question | Suggestion | If the answer is different | Where |
+|---|---|---|---|---|
+| 70 | May one person set up an empty bank alone? | Yes, until it opens. Other people then confirm every step | Two people from the first step. Nobody can test an installation alone | [[Bank-Installation]] |
+| 71 | May two people named in advance step in if administrators are missing? | Yes, with an alert. They get no right to money or cases | No. If fewer than two administrators are left, nobody can change the bank any more | [[Bank-Installation]] |
+| 72 | May an employee of the vendor see live data of a bank? | Only one case, for a limited time, after the bank allows it | Never. The bank then has to solve every case itself | [[Bank-Installation]] |
+| 73 | May a bank need a service of the vendor to run, such as a licence check? | No | Yes. One fault at the vendor can then stop all three banks | [[Bank-Installation]] |
+| 74 | Where does the first money in the lab come from? | One declared amount for each account at its start, with an equal entry called simulated funding | From sources such as cash or salaries, which need their own rules | [[Bank-Installation]] |
+| 75 | Can a bank leave the lab, with its money, customers and records handled by rules? | Not in the first version | Yes. Rules for its open payments, debts and evidence must be written first | [[Bank-Installation]] |
+| 82 | After a restore a bank cannot explain what happened on some accounts. How long do they stay closed for debits? | Until it is explained. The last decision maker looks at each at a fixed interval. The customer may be without the money for a long time | The bank opens them after a fixed time and bears the loss if money leaves twice | [[Bank-Installation]] |
+
 ## Values
 
 No law that was read sets these values, except where the row says so. Some follow a guideline or copy a similar rule. The table names the main ones. The notes hold the rest and say which ones are proposals. They can wait until the rules are up for approval.
