@@ -72,6 +72,9 @@ def incomplete(cells):
 
 
 # Shared by drafts and indexed review. Matches locate leads. They never settle relevance.
+# For claims that a text has no rule on a point.
+LEGAL_TEXT = r"(?:texts?|laws?|codes?|articles?|decrees?|circulars?|dahir|statutes|directives?|guidelines?|sources?|S\d{3})"
+CONTAINS = "say|name|mention|state|cover|set|speak|define|give|fix|contain|answer|address|regulate|order"
 PROMPTS = {
     "Lifecycle review": (
         (r"\b(account|mandate|access|entitlement)s?\b",
@@ -93,6 +96,15 @@ PROMPTS = {
         "Swap durable decisions and insert a crash at every cut. "
         "Test stale workers, lost replies, changed identity, missing capabilities "
         "and repeated recovery. Which proof excludes a competing effect?"),
+    "Absence review": (
+        (r"\b(?:no (?:\w+ ){0,3}(?:text|laws?|rules?|articles?|dut(?:y|ies)|provisions?|rulings?|source|case law|decrees?|circulars?)"
+         r"|(?:not|nothing)(?: \w+){0,2} found"
+         rf"|{LEGAL_TEXT}(?: [\w§./()-]+){{0,3}} (?:silent|says? nothing|do(?:es)? not (?:{CONTAINS}))"
+         rf"|{LEGAL_TEXT}(?: [\w§./()-]+){{0,3}} (?:{CONTAINS})s?(?: [\w-]+){{0,4}} (?:no|none|nothing)"
+         rf"|(?:neither|none)(?: [\w-]+){{0,4}} {LEGAL_TEXT}(?: \w+){{0,2}} (?:{CONTAINS})s?)\b",),
+        "For each claim that a text has no rule, name every text and part searched and the words "
+        "used. Include the decree part of a code, the general code and other paragraphs of each "
+        "article the vault already cites. Have the reviewer search again."),
 }
 PROMPT_PATTERNS = {name: [re.compile(p, re.I) for p in patterns]
                    for name, (patterns, _) in PROMPTS.items()}

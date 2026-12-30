@@ -49,6 +49,36 @@ class DraftTests(TemporaryCase):
                 ("The window closes during delivery", False)]:
             self.assertEqual("Lifecycle review [possible lines Draft.md:1]" in self.prompts(line), expected, line)
 
+    def test_claims_of_absence_are_listed(self):
+        # The first five were written after reading too little. The rule existed. The next four
+        # come from a later draft, which the first pattern passed over.
+        for line, expected in [
+                ("No text read protects income from a trade in the same way.", True),
+                ("The French code has no article on who must prove it.", True),
+                ("No Moroccan law covers a lost login.", True),
+                ("At BE a duty to do this was not found.", True),
+                ("Nothing was found for the time after the liquidation.", True),
+                ("The law says nothing about who signs.", True),
+                ("At FR and MA the texts read do not say so.", True),
+                ("The Moroccan circular does not name a period.", True),
+                ("If the statutes are silent, the bank asks.", True),
+                # Forms that the second pattern passed over, all from notes in the vault.
+                ("Neither text speaks of a login.", True),
+                ("None of the three sources says this.", True),
+                ("The laws set no time for this.", True),
+                ("The text sets no period.", True),
+                ("The law orders a refusal but names no way to find out.", True),
+                ("Article 24(2) does not say whether it counts.", True),
+                ("S250 does not define the words.", True),
+                ("No such decree was found.", True),
+                ("Neither bank says why.", False),
+                ("The law sets a period of ten days.", False),
+                ("The bank has no doubt and refuses nobody.", False),
+                ("The bank does not say that it reported.", False),
+                ("The judgment names the assets covered.", False)]:
+            self.assertEqual("Absence review [possible lines Draft.md:1]" in self.prompts(line), expected, line)
+        self.assertRegex(self.prompts("Hello"), r"Absence review \[no wording.*decree part.*already cites")
+
     def test_questions_do_not_depend_on_wording(self):
         # None of these contains a lifecycle trigger. The question must still be asked once.
         for line in ("The customer dies while a transfer is pending", "Garnishment follows reservation",
