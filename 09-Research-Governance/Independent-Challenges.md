@@ -104,6 +104,6 @@ G016 has two blocking defects, both with several measures on one heir. First, A'
 
 G017 passed. The rules on whose order it was gave one result before and after sending, and ACC-24 was safe in every case tried in the three countries.
 
-The legal questions of G015 are now open in [[Lifecycle-Evidence]] and those of G016 in [[Holder-Event-Evidence]]. These are not yet listed as open questions:
+The legal questions of G015 are now open in [[Lifecycle-Evidence]] and those of G016 in [[Holder-Event-Evidence]]. Those of G017 are now open in [[Joint-Account-Evidence]]:
 
-- **G017** — Now listed as open in [[Joint-Account-Evidence]]. Can the bank's own taking shortly before an insolvency be set aside? Do Belgian rules on consumer debt collection apply when a bank pays itself? From which report does the refund deadline run when one holder reports and the other is silent? [[Payment-Exception-Evidence]] discusses it, but no question owns it.
+- **G017** — Can the bank's own taking shortly before an insolvency be set aside? Do Belgian rules on consumer debt collection apply when a bank pays itself? From which report does the refund deadline run when one holder reports and the other is silent? [[Payment-Exception-Evidence]] discusses it, but no question owns it.
