@@ -194,7 +194,7 @@ These legal questions are new. The two of G015 are now open in [[Lifecycle-Evide
 - **G016 and G017** — May a bank keep the customer's money under an opposition after the order was withdrawn, denied or found invalid?
 - **G017** — If one person who may bind a company alone denies an order that another gave, does the refund deadline start?
 
-Those three results, now superseded, were at the revisions of commit `3aa443d`: G015 `143a0ccbff3d1bd811d6adfc3ac43eb264ce882504139b5ef27b6087ae6f4311` passed, G016 `d3737a29254ebf2d6ba6c637779cf0bb376ce53f2338c5037b7cc58ca549eb43` passed and G017 `51fabb24d93cd4b0bdc02b1285ba702ea87031d93994aeb29d879dce719afe04` passed. The same reader then rechecked the two clarified places at commit `385042b` and found nothing that blocks. PR 87 answered three smaller points of that recheck. ACC-16 still has no pointer to the hold that an opposition keeps.
+Those three results, now superseded, were at the revisions of commit `3aa443d`: G015 `143a0ccbff3d1bd811d6adfc3ac43eb264ce882504139b5ef27b6087ae6f4311` passed, G016 `d3737a29254ebf2d6ba6c637779cf0bb376ce53f2338c5037b7cc58ca549eb43` passed and G017 `51fabb24d93cd4b0bdc02b1285ba702ea87031d93994aeb29d879dce719afe04` passed. The same reader then rechecked the two clarified places at commit `385042b` and found nothing that blocks. Of its five smaller points PR 87 answered three, and START.md, which was out of date, has been updated. ACC-16 still has no pointer to the hold that an opposition keeps.
 
 A reader new to the notes made a thirteenth challenge of the three gaps at commit `054bd2e`, after more than ten new rule notes had been added. The reader tested those notes only where they meet the gaps. G017 passed. G015 and G016 were objected to with one blocking point each, at `e89f17a2480f1f5dcd06ce8d9e4536ace4ae25279a067267ca9595f9a5641ea4` and `6ce4dfbdda70e0ee80ef7041a70bbcd81b549837fe9b920940eee50b1e5b197c`. The revision of G017 was `d1e819068f9e26746add4dfd4cd34b1dd6ace5e1acefd93b7707f1e30e9f6dbf`. PR 113 answered both points, and the same reader, who had proposed no wording, checked the answers at commit `e8dc481`. All three gaps passed there. The results in the table and V051 to V053 in [[Opinion-Challenges]] belong to `e8dc481`, and no opinion needs to be revised. A pass is no approval, and the gaps stay open because legal evidence is still missing. These findings still need checking at the sources.
 
@@ -204,22 +204,22 @@ G016 had one blocking conflict between a rule and its public case. A payer says 
 
 The reader found SUS-12 and the part on a payment that FR passes on sound where they meet money that is attached, inherited or on a joint account. At `054bd2e` [[Held-Money-Options]] was a fair basis and [[Owner-Choices]] stated the choices on these gaps as the rules have them. The owner has since chosen option B.
 
-In these places the rules leave a doubt or need two notes to be read together, and there is one safe result:
+In these places, among others, the rules leave a doubt or need two notes to be read together, and there is one safe result:
 
 - ACC-15 resumes "the normal rules, including the final debit" when a reported death is disproved. It does not point to **Withdrawn at MA**, so a reader of that row alone could debit a withdrawn order. This pointer should come first.
 - After a limit to MAD 500, no day is named for the decision on a withdrawn amount. It stays held under the limits of the fallback.
 - SUS-12 does not say how to find what is left of a listed payer's credit in a mixed balance. The higher amount stays unusable.
 - [[Account-Lifecycle]] does not say whether Saturday counts in the French 15 working days. The later day is safe.
 - An international credit reaches a closed and attached account in Belgium. It stays until a decision.
-- A token transfer waits while a European order covers only a part of the balance. ACC-09 lets it go on, and one sentence in [[Tokenised-Deposits]] can be read to stop it.
+- A token transfer waits while a restriction covers only a part of the balance, for example a European order. ACC-09 lets it go on, and one sentence in [[Tokenised-Deposits]] can be read to stop it.
 - A bank in between passes on too much to an attached payee. The excess stays unusable.
 - There is an open name alert about one heir, and another heir asks for a share. Nobody is paid until the alert is settled.
 - One joint holder may close the account alone and names an own account. The money goes out on the word of both.
-- A frozen company account in France is dissolved. BUS-10 says that it closes and ACC-13 that it does not end without permission. The money stays restricted either way.
+- A company in France whose account is frozen is dissolved. BUS-10 says that it closes and ACC-13 that it does not end without permission. The money stays restricted either way.
 
 These wording points can wait:
 
-- The authorisation path and the repeated test in ACC-10 do not lead to the rule on a withdrawal.
+- The authorisation path and the repeated test in ACC-10 do not lead to the rule on a withdrawal. The row was left as it is because an approval was thought to fix it. The reader could not confirm that. A trial edit gave only a warning about linked notes.
 - **Withdrawn at MA** asks counsel to confirm "a large amount" without naming one.
 - The time limits for held money are missing from the numbered choices in [[Owner-Choices]], and its value table does not say whether Saturday is a working day.
 - After a death in France, a request to close waits for a confirmation while a notice of leaving works at once.
@@ -229,7 +229,7 @@ These wording points can wait:
 
 These legal questions were not found recorded as open under a gap. They stay here until the notes that own the evidence take them over:
 
-- **G015** — Does a withdrawal in Morocco still count after an attachment or freeze reached the money, and does the money then fall to the creditor? Does Saturday count in the 15 working days of S334 L162-1? Does a closed last day extend the creditor's 15 days in S334 R. 162-5? May the bank free the payer's money when only the payee is a confirmed listed person? [[Stopped-Payment-Evidence]] discusses the last one.
+- **G015** — Does a withdrawal in Morocco still count after an attachment or freeze reached the money, and does the money then fall to the creditor? Does Saturday count in the 15 working days of S334 L162-1? Does a closed last day extend the creditor's 15 days in S334 R. 162-5? May the bank free the payer's money when only the payee is a confirmed listed person? [[Stopped-Payment-Evidence]] discusses the last one and lists the question on Saturday for its own periods. [[Counting-Periods]] suggests an answer for the closed last day, and **One-off sum** follows it.
 - **G016** — May a bank pay the heirs money that a payer has asked back?
 - **G017** — May one holder in Morocco withdraw their own sent order alone once the account needs all signatures?
 
