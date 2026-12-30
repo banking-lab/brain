@@ -27,6 +27,8 @@
 | Later credit at FR and MA | A lawyer. S339 and S422 point to the moment at which the money arrives at FR |
 | Frozen instant credit, available or not | The European Commission or the European Payments Council. Asking them needs the owner's agreement |
 | Mistaken credit of the bank under an attachment | A lawyer |
+| Order that the bank sent by mistake after it had recorded the restriction, customer debit | A lawyer. Not searched yet |
+| Money in suspense after a rejected Return, reached by an attachment or not | A lawyer. Not searched yet |
 
 The owner can choose a careful result for the lab in the meantime, see question 52 in [[Owner-Choices]]. That settles none of these questions.
 

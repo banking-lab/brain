@@ -210,15 +210,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-20 | [[Joint-Account-Events]] | policy | S250 S345 S371 S372 S377 S378 S379 S380 S390 S391 S405 S407 S408 S409 S415 S442 | ACC-15 ACC-19 | [[Joint-Account-Cases]] |
 | ACC-21 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S390 S391 S405 S407 S408 S410 S415 S442 | ACC-16 ACC-17 ACC-20 | [[Joint-Account-Cases]] |
 | ACC-22 | [[Joint-Account-Events]] | policy | S077 S250 S335 S345 S371 S372 S373 S377 S378 S379 S380 S385 S390 S405 S406 S407 S409 S410 S411 S412 S413 S414 S415 S416 S417 S442 | ACC-07 ACC-18 ACC-20 | [[Joint-Account-Cases]] |
-| ACC-23 | [[Joint-Account-Events]] | policy | S334 S337 S343 S346 S347 S351 S357 S378 S379 S442 S448 S463 S464 S465 S466 S467 S468 S469 | ACC-08 ACC-09 ACC-25 ACC-26 ACC-27 ACC-20 | [[Joint-Account-Cases]] |
-| ACC-24 | [[Joint-Account-Claims]] | policy | S194 S334 S342 S343 S349 S378 S380 S385 S442 S445 S447 S474 S475 S476 S477 S478 S479 S481 S482 S483 S484 S485 S486 S487 S488 S489 S490 | ACC-02 ACC-08 ACC-09 ACC-26 ACC-15 ACC-18 ACC-20 ACC-22 ACC-23 ACC-11 | [[Joint-Account-Cases]] |
+| ACC-23 | [[Joint-Account-Events]] | policy | S334 S337 S343 S346 S347 S351 S357 S378 S379 S442 S448 S463 S464 S465 S466 S467 S468 S469 | ACC-08 ACC-09 ACC-25 ACC-26 ACC-27 ACC-20 ACC-10 ACC-11 ACC-12 | [[Joint-Account-Cases]] |
+| ACC-24 | [[Joint-Account-Claims]] | policy | S194 S334 S342 S343 S349 S378 S380 S385 S442 S445 S447 S474 S475 S476 S477 S478 S479 S481 S482 S483 S484 S485 S486 S487 S488 S489 S490 | ACC-02 ACC-08 ACC-09 ACC-26 ACC-15 ACC-18 ACC-20 ACC-22 ACC-23 ACC-10 ACC-11 | [[Joint-Account-Cases]] |
 | ACC-25 | [[Account-Change-Basics]] | policy | - | ACC-26 | [[Account-Change-Cases]] |
 | ACC-26 | [[Account-Change-Basics]] | policy | S332 | - | [[Account-Change-Cases]] |
 | ACC-27 | [[Account-Change-Basics]] | policy | S332 S335 S253 S347 | ACC-26 | [[Account-Change-Cases]] |
 | ACC-28 | [[Account-Change-Basics]] | policy | S332 | ACC-26 ACC-27 REC-07 CFG-07 | [[Account-Change-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Account-Lifecycle]] | policy | - | CFG-05 | [[Lifecycle-Cases]] |
-| BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-25 ACC-26 ACC-27 ACC-13 ACC-28 | [[Book-Cases]] |
+| BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |
 | EXC-01 | [[Payment-Exception-Basics]] | policy | S470 S179 S326 | MSG-07 MSG-09 | [[Exception-Basics-Cases]] |
 | EXC-02 | [[Payment-Exceptions]] | policy | S160 S179 S378 S471 S472 S470 | EXC-01 MAD-06 MAD-09 MAD-15 SCT-12 | [[Exception-Cases]] |
 | EXC-03 | [[Payment-Exceptions]] | policy | S160 S179 S378 | EXC-02 MSG-07 MAD-09 | [[Exception-Cases]] |
