@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 The owner decided on 30 December 2026 that businesses may hold accounts, see [[Decision-Log]]. This note says how an ordinary company opens a payment account at BE, FR or MA, how the bank finds out who owns it and who may sign for it, and what happens when the company changes, ends or stops using the account. Nothing here is approved. Sources and limits are in [[Business-Account-Evidence]]. Public cases are in [[Business-Account-Cases]].
 
-**Which companies.** At BE a company with limited liability (SRL) or a public company (SA). At FR a SARL, a SAS or an SA. At MA a SARL or an SA. The company is entered in the company register of its bank's country, has its seat there and wants one account in EUR, or in MAD at MA. A sole trader follows [[Sole-Trader-Accounts]]. An association, a foundation, a trust, a listed company, a company with a foreign seat, a company in a Moroccan offshore zone and a company whose own business falls under the law against money laundering are not covered. A request from one of them is recorded, and a test that depends on it is inconclusive.
+**Which companies.** At BE a company with limited liability (SRL) or a public company (SA). At FR a SARL, a SAS or an SA. At MA a SARL or an SA. The company is entered in the company register of its bank's country, has its seat there and wants one account in EUR, or in MAD at MA. A sole trader follows [[Sole-Trader-Accounts]] and an ordinary association [[Association-Accounts]]. A foundation, a trust, a listed company, a company with a foreign seat, a company in a Moroccan offshore zone and a company whose own business falls under the law against money laundering are not covered. A request from one of them is recorded, and a test that depends on it is inconclusive.
 
 **Which rule comes first.** For such a company this note takes the place of OPN-01 to OPN-07 and OPN-10 in [[Account-Opening]]. OPN-08, OPN-09 and OPN-12 apply with the changes in BUS-08, and OPN-11 with those in BUS-09. Every other rule treats the company as the one holder of its account. Its directors are no joint holders. How a director's power is recorded, changed and ended stays in **Directors** of [[Account-Mandates]]. An insolvency follows [[Account-Holder-Events]].
 
@@ -41,6 +41,7 @@ The owner decided on 30 December 2026 that businesses may hold accounts, see [[D
 | Its proof | A recent extract of the company register and the statutes. The law asks for evidence that suits the risk (S520 Art 27) | An official extract less than three months old that shows name, form, seat, partners as far as the register names them and representatives, or a copy certified by the registry, if a representative attends in person (S335 R. 561‑5‑1). Otherwise at least two of the measures of R. 561‑5‑2 | The statutes, the legal publication or a register extract less than three months old, the accounts of the past year and the decisions that appointed the directors. A company without a full year has no such accounts and says so. A document that is not in Arabic, French or English needs a sworn translation |
 | The representatives and signers | Identity and power verified before the person first uses the power (S520 Art 22, 30 and 31) | Identity and power verified (S335 R. 561‑5‑4) | The same data as for a private customer, and the paper that gives the power (Art 14 and 15) |
 | Purpose | Before opening (S520 Art 34) | Before opening (S335 L. 561‑5‑1) | Before opening, with the financial position, the origin of the money, the reason for a new account and other accounts at the bank (Art 23) |
+| Tax residence | A signed statement of the company and, if it is passive, one about each owner. TAX-01 to TAX-04 in [[Business-Tax-Residence]] | The same | The same |
 | Talk | Not asked for by the texts read | Not asked for by the texts read | An interview with those who apply and any agent before the opening. The report is signed by the customer and the bank (Art 13) |
 
 1. *Same proof everywhere.* As a local choice each bank asks for an extract that is less than three months old on the day of the decision.
@@ -138,7 +139,7 @@ The bank writes on the business day of the decision, free of charge, to the repr
 
 ## Later changes
 
-1. *What the company reports.* A new name, seat, legal form, activity, owner, representative or signer. A representative or a signing rule follows MND-05.
+1. *What the company reports.* A new name, seat, legal form, activity, owner, representative or signer. A representative or a signing rule follows MND-05. What a change means for the tax residence follows TAX-05 and TAX-06 in [[Business-Tax-Residence]], with times of their own.
 2. *What the bank does itself.* It looks into the company register and the owner register once a year, and at once when it learns of a change. The laws ask for current data and set no period for this lab's customers. One year is a proposed value.
 3. *New owner or new data.* The bank asks for the papers. The company has ten business days after the question was delivered. Two operators can give ten more once. The account works meanwhile. A new owner is compared with the freeze lists on the day the bank learns the name. The register is compared again under BUS-04.
 4. *Doubt.* If the facts show that the bank may not know who the company is, who owns it or who controls it, the steps in **Doubt about the holder** of [[Account-Opening]] apply. There “identity” then also means the owners and the control. For a basic service at BE its point 4 uses the table of BUS-11 in place of the list for private persons. That table has a ground for this case. A late paper about a known fact is no such doubt. If the period of point 3 ends and a fact about identity, owners or control is still not proved, it becomes one. For any other missing paper the bank asks again every month, and the account works.
@@ -199,7 +200,7 @@ If the search shows that the company has ended, **The company ends** applies and
 | BE ends a basic service after twelve unused months, or because of another account | No | Yes, with two months' notice |
 | Unused money of a company at BE | It stays at the bank, with one letter a year | End the account with notice and keep the money as owed |
 
-Sole traders have their own rules in [[Sole-Trader-Accounts]]. Associations come after this.
+Sole traders have their own rules in [[Sole-Trader-Accounts]], and ordinary associations in [[Association-Accounts]].
 
 ## When to look again
 

@@ -1,6 +1,6 @@
 # Business account public cases
 
-Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the company is an ordinary one that [[Business-Account-Opening]] covers, was registered in 2020, has one director who may bind it alone and owns all shares, has brought every paper, has no other account and matches no list. All names are invented. The owner has left every choice at its suggestion. 1 March 2027 is a Monday, and the banks open Monday to Friday. See [[Business-Account-Evidence]] for sources.
+Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the company is an ordinary one that [[Business-Account-Opening]] covers, was registered in 2020, has one director who may bind it alone and owns all shares, has brought every paper, has stated its tax residence, is active in the sense of [[Business-Tax-Residence]], has no other account and matches no list. All names are invented. The owner has left every choice at its suggestion. 1 March 2027 is a Monday, and the banks open Monday to Friday. See [[Business-Account-Evidence]] for sources.
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|

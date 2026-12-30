@@ -179,7 +179,7 @@ This is a second and separate notice. It depends on the size of the failure and 
 
 ## What this note leaves open
 
-- Questions 100 to 102 in [[Owner-Choices]] hold the choices for the owner.
+- Questions 110 to 112 in [[Owner-Choices]] hold the choices for the owner.
 - **FR and secret data.** The decree with the exceptions from the message to the person was not read. Until it is, counsel decides each time.
 - **Which bank is vital at MA.** The list is secret, so no public test can show it.
 - **Forms.** The web forms of the authorities and the templates for the supervisor were not compared.

@@ -71,7 +71,7 @@ The payer's bank uses the way that fits the state of the payment.
 |---|---|
 | Not authorised yet | The payer corrects the number. The check runs again |
 | Received but not sent | A withdrawal follows SCT-01, SCT-02 or the rule of the route. If the order can no longer be withdrawn, it is sent, and the steps below start afterwards |
-| Sent, result not known or not settled | Wait for the result under the rule of the product. Send no request yet. At MA, as long as UNF-07 still allows a withdrawal of an international order, the bank first tells the payer so and until when, and asks on the same day whether the payer wants that. UNF-07 then applies. An ordinary payment that the bank sent to another number or for another amount than ordered does not wait. **A wrong payment that still waits** in [[Ordinary-Transfers]] applies |
+| Sent, result not known or not settled | Wait for the result under the rule of the product. Send no request yet. At MA, as long as UNF-07 still allows a withdrawal of an international order, the bank first tells the payer so and until when, and asks on the same day whether the payer wants that. UNF-07 then applies. An ordinary payment that the bank sent to another number or for another amount than ordered does not wait. **A wrong payment that still waits** in [[Transfer-Recovery]] applies |
 | Settled ordinary transfer | One request under SCT-16 |
 | Settled instant transfer | One request under EXC-05 and EXC-06 |
 | Booked between two accounts of the same bank | The bank asks the payee itself. The steps and days of **Payee bank** in [[Payment-Exceptions]] apply, as a local choice. The days are business days of the bank and count from the day on which the payee is asked, as in EXC-12 |
@@ -107,7 +107,7 @@ The lab charges nothing for the recovery. That is a local choice.
 2. It asks the customer who got the money by mistake. It debits that customer only with agreement, once, and clears the exposure. If that account is restricted, closing or closed, or its holder has died or lost control, agreement alone is not enough and its own rule must also allow the debit. This follows a French ruling about a transfer credited to the payee (S502) and is a local choice for this case and for BE and MA.
 3. Without agreement the exposure stays open, and EXC-13 says who decides about a claim and by when.
 
-If the payee's bank cannot be shown to have received the amount in time, the payer's bank is liable to the payer (S077 Article 89(1)). Whether missing proof alone already makes a refund due is decided under SCT-22 in [[Ordinary-Transfers]].
+If the payee's bank cannot be shown to have received the amount in time, the payer's bank is liable to the payer (S077 Article 89(1)). Whether missing proof alone already makes a refund due is decided under SCT-22 in [[Transfer-Recovery]].
 
 ## A wrong amount
 
