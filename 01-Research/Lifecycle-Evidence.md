@@ -91,6 +91,7 @@ The same €80 credit has different outcomes. A sanctions freeze can accept the 
 - Whether one creditor's request for payment makes the holder's request late toward other creditors who attached the same account (S334 R. 162‑6), and whether the subsistence sum left to the debtor lowers a one-off sum of the other joint holder (R. 162‑7).
 - Who computes Belgian coded income for several months that was credited more than 30 days before the attachment (S337 Articles 1411ter and 1411quater), and whether a Belgian bank may itself free proved income without a code. Whether the days left under Article 1411ter are counted on the day of the attachment, and whether earlier debits lower the protected part.
 - Whether the creditor's 15 days in S334 R. 162‑5 start with a request made before the kept part exists, or before the bank tells the creditor about it.
+- Whether the creditor's 15 days to contest start before the bank has told the creditor of the kept part (S334 R. 162‑4 and R. 162‑9).
 - What follows if a French bank frees periodic income or a spouse's wages and does not tell the creditor (S334 R. 162‑4 and R. 162‑9), and whether money already available goes back if the creditor contests.
 - Whether the holder's duty to return an excess to the creditor (S334 R. 162‑8) relieves the bank, or lets the bank recover it.
 - When a one-off protected sum credited after a French attachment becomes available, and what ends the wait if the creditor never asks for payment (S334 R. 162‑5).
