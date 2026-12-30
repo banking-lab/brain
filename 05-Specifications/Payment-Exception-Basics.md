@@ -2,9 +2,9 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-These five rules are the part of the exception rules that touches no open gap. They say who looks after money that cannot be matched, what the scheme allows when an instant transfer is asked back, and what Belgian and French law says about a payment that the payer did not authorise. [[Payment-Exceptions]] builds on them and holds the other six rules, which are drafts of their own. Sources and limits are in [[Payment-Exception-Evidence]]. Public cases are in [[Exception-Basics-Cases]].
+These five rules are the part of the exception rules that touches no open gap. They say who looks after money that cannot be matched, what the scheme allows when an instant transfer is asked back, and what Belgian and French law says about a payment that the payer did not authorise. [[Payment-Exceptions]] builds on them and holds the other exception rules, which are drafts of their own. Sources and limits are in [[Payment-Exception-Evidence]]. Public cases are in [[Exception-Basics-Cases]].
 
-**What these rules leave open.** They stand without the other six. Until those are approved the subjects below have no approved rule. Such a case stays open with a named owner, goes to REVIEW and moves no money that these five rules do not require to move.
+**What these rules leave open.** They stand without the other exception rules. Until those are approved the subjects below have no approved rule. Such a case stays open with a named owner, goes to REVIEW and moves no money that these five rules do not require to move.
 
 - When money that the approved rules in [[Message-Contracts]] cannot match is applied or sent back. This includes money that only a draft product rule, such as SCT-12, would send back.
 - How each bank prepares, answers and books a Recall or customer request.
