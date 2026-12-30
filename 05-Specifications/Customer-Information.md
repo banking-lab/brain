@@ -46,7 +46,7 @@ The law also lists rights for cards with two brands and refunds of direct debits
 - Silence counts as consent only if the contract says so and the notice repeats it. For a consumer REVIEW first checks whether using silence for this change is fair.
 - A better interest or exchange rate can apply at once. So can a change that only follows an agreed reference rate, if the contract allows this. The customer is told of a new interest rate as soon as possible.
 - An order keeps the terms under which the payer authorised it.
-- A change that the customer rejected does not apply to this customer, and neither does one that met silence without such a clause. The old terms go on until the contract ends. If the bank wants to end it for that reason, ACC-19 applies.
+- A change that the customer rejected does not apply to this customer, and neither does one that met silence without such a clause. The old terms go on until the contract ends. If the bank wants to end it for that reason, ACC-19 applies. That is a local choice.
 - Without a valid notice the old terms go on too. A day that is too early does not move by itself. The bank sends a new notice.
 
 At MA the law asks for the notice before the change applies. The two months are a local choice there.
@@ -75,15 +75,15 @@ A changed item starts a new display and needs a new consent. The record keeps wh
 | Order ends before sending without a refusal, for example because it was withdrawn or denied | That it will not be sent, and what happened to the hold | At once |
 | Refused by another bank or by the service after sending, not instant | That the payment did not arrive, the reason under **Reasons from another bank**, and what happened to the hold or the debit | On the same business day as the bank learns it |
 | Money comes back and is credited to the payer | Reference of the original, amount, value date and the reason. If it is less than the payment, how much is missing | On the same business day as the credit |
-| Money comes back and is not credited | Reference of the original, that it came back, and that it settles an earlier refund or is still being checked | On the business day on which the bank learns it |
+| Money comes back and is not credited | Reference of the original, that it came back, and that it covers an amount that the customer already has back or is still being checked | On the business day on which the bank learns it |
 | Refund or correction by the bank | Reference of the original, amount, value date and why | On the same business day as the credit |
 | Held, or without a result, longer than announced | Whether the order was sent, that its result is still open, and what the rule for that case allows the bank to say | On the business day on which the announced time ends |
 
-If the money is credited to a restricted account and cannot be used, the notice says so in the way that **To the payee** describes.
+If the money is credited to a restricted account and cannot be used, the notice says so in the way that **To the payee** describes. If a return is credited only in part, one notice names both parts. If a hold stays for a reason that must stay secret, SUS-09 gives the text.
 
 - **Who was paid.** The reference alone is not enough. The notice names the payee in a way that the payer recognises. It shows the name that the payer entered and the account number, and says if the name check found a difference. That this is enough to identify the payee of a transfer is a reading of the lab. A name that the name check returned is shown as VOP-01 to VOP-04 allow, never more than that.
 - **Honest words.** A notice says what the record proves. “Sent” does not mean “arrived”. “Arrived at the payee's bank” needs the settlement or the confirmation that the rule of the service requires. Without a result the notice says that it is not yet known.
-- **Reasons from another bank.** Give the reason in plain words if it concerns the order, or an account number that is wrong or closed. If it would reveal a death, a loss of control, a restriction or a suspicion, say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment.
+- **Reasons from another bank.** Give the reason in plain words, unless it would reveal a death, a loss of control, a restriction or a suspicion. Then say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment.
 - **One event, one notice.** The step that decides the event also records the duty to send the notice. After a crash the bank sends the missing one. If it may have been sent already, it is sent again with the same number, marked as a repeat.
 
 ## To the payee
@@ -110,7 +110,7 @@ This part covers a refusal by the payer's own bank, before it sends the order.
 - *Each entry.* What it is, reference, the other party, amount, credit or debit, date of execution, value date, each charge or tax, and at a conversion the rate and both amounts.
 - *Beside the balance.* Money that is held, contested or restricted at the end is listed separately, with its amount and the reason that may be told. It changes neither an entry nor the booked balance.
 - *Corrections.* An entry on a statement is never changed or removed. A correction is a new entry that names the old one.
-- *Checking.* The statement asks the customer to check it and to report an error at once. At BE and FR it names the 13 months after the debit as the latest time for a payment that was not ordered or went wrong. At MA it names the period of the contract. The model contract has at most 30 days after receipt. A later report is still taken in and decided under EXC-11.
+- *Checking.* The statement asks the customer to check it and to report an error at once. At BE and FR it names the 13 months after the debit, or at BE also after a credit, as the latest time for a payment that was not ordered or went wrong. At MA it names the period of the contract. The model contract has at most 30 days after receipt. A later report is still taken in and decided under EXC-11.
 - *At MA also.* The address of the head office, the bank identity details of the account, and for each entry the name from the central bank's list of common operations. The law also asks for the rate, amount and method of interest and commissions. The lab has none.
 - *Paper.* A customer who asks gets one copy on paper each month, free of charge. The law requires this at FR. It is a local choice at BE and MA.
 - *End.* An account that closes gets a last statement up to the closing day, before the customer loses the login.
@@ -136,7 +136,7 @@ The lab charges nothing, so every amount is zero. It still provides the overview
 
 ## Missing or wrong information
 
-1. *Proof.* The bank must prove what it gave, when and by which channel. Without that proof the information counts as not given. This is the law at BE and a local choice at FR and MA.
+1. *Proof.* The bank must prove what it gave, when and by which channel. Without that proof the information counts as not given. This is the law at BE. The directive asks the same of French law, but no article of the monetary code was found that says it. At MA it is a local choice.
 2. *Repair.* The bank provides it as soon as it notices the gap, with the present date and a word that it is late. It never dates it back.
 3. *Late report at BE and FR.* If the information after a debit was neither provided nor made available, the period of 13 months does not end the right to report this payment. EXC-07 then applies as if the report were in time. The law asks the bank to provide this information. Making it available is enough only if the contract provides for that at regular times. If the bank only made it available without such a term, no text read settles whether the period runs. If the bank gives the information late, no law read says whether a new period starts. In both cases a report after 13 months is not rejected for its date without a decision by REVIEW.
 4. *The payment itself.* Missing information alone does not undo a payment and gives no refund. A customer who asks for compensation makes a complaint, and REVIEW decides.

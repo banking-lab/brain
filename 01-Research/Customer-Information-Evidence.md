@@ -30,7 +30,7 @@ The rules of S077, Title III, are nearly the same in both countries. They cover 
 | Regular information | Article 57(2). The payer may ask for it at least once a month, free of charge | VII.27 §2. The King may order more. No such decree was found | L. 314‑14 II. The bank may not refuse a free copy on paper once a month |
 | Yearly charges | Not in S077 | VII.4/2. For consumers, by the end of February, under the title “relevé de frais”, with a link to the comparison website. Free on paper if the consumer asks | L. 314‑7 III. For natural persons and associations, during January |
 | Cost of the information | Article 40. Free. A charge only for more than the law asks | VII.7 | L. 314‑7 I and II |
-| Proof | Article 41. The bank must prove that it informed | VII.8 | No article found in the code |
+| Proof | Article 41. The bank must prove that it informed | VII.8 | No article found in the monetary code. The civil code was not read for this |
 
 A customer who is no consumer can agree to other rules on this information (S077 Article 38, S371 VII.5, S335 L. 314‑5). French law excepts the yearly charges. The notice of a refusal does not belong to this group (S077 Article 61, S371 VII.29).
 
@@ -71,7 +71,7 @@ S199 Articles 13, 16, 20 and 25 will ask for more. The payer will see the commer
 ## Not established
 
 - What the French ministerial orders on account contracts and on the information after a payment say in detail. The official site refused access. The rules take the items from S077.
-- Whether the bank has to prove at FR that it informed the customer. The rules assume so.
+- Which French article makes the bank prove that it informed the customer. S077 Article 41 requires such a rule of every member state. The rules apply it.
 - Whether a Belgian customer keeps the right to report after 13 months when only the information after the debit was missing. The rules follow the directive.
 - Whether the 13 months end the right to report if the information was only made available although the bank had to provide it. The rules send this to REVIEW too.
 - Whether information that is given late starts a new period of 13 months. The rules send this to REVIEW.
