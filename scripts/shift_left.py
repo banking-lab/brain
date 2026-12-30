@@ -184,6 +184,7 @@ def check_diff(base, staged=False, root=ROOT):
             raise ValueError(run.stderr.strip())
         return run.stdout
 
+    upstream = base
     base = git("merge-base", base, "HEAD").strip()
     target = ["--cached", base] if staged else [base, "HEAD"]
     changed = set(git("diff", "--no-ext-diff", "--no-renames", "--name-only", "-z", *target).split("\0")) - {""}
@@ -192,6 +193,8 @@ def check_diff(base, staged=False, root=ROOT):
     # First, so that a missing record below cannot hide it.
     import approvals
     approvals.warn(root, base, staged)
+    import reviewed
+    reviewed.check(root, upstream, staged)
     listing = ["ls-files", "-z"] if staged else ["ls-tree", "-r", "-z", "--name-only", "HEAD"]
     files = set(git(*listing).split("\0")) - {""}
 

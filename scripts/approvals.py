@@ -17,13 +17,13 @@ KINDS = {"Owner approved": "owner approval", "Independent review passed": "indep
 RECORDED = re.compile(r"^- (" + "|".join(KINDS) + ") (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
 
 
-def load(root, tree):
+def load(root, tree, strict=True):
     """Read one commit or tree. The checks that run are the ones in this clone."""
     with TemporaryDirectory() as folder:
         with tarfile.open(fileobj=io.BytesIO(git(root, "archive", tree, text=False))) as archive:
             archive.extractall(folder)
         audit = research.Audit(Path(folder), date.today())
-    if audit.errors:
+    if strict and audit.errors:
         raise ValueError(audit.errors[0])
     return audit
 
