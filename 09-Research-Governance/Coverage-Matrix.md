@@ -212,7 +212,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | EXC-08 | [[Payment-Exceptions]] | external | S077 S191 S335 S371 | - | [[Exception-Cases]] |
 | EXC-09 | [[Payment-Exceptions]] | policy | S077 S190 S335 S371 | EXC-07 ACC-17 ACC-11 ACC-20 ACC-21 CFG-06 | [[Exception-Cases]] |
 | EXC-10 | [[Payment-Exceptions]] | policy | S077 S190 S092 S160 S335 S371 | ACC-11 EXC-04 EXC-06 EXC-08 EXC-09 SCT-15 INS-08 | [[Exception-Cases]] |
-| EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S472 S473 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
+| EXC-11 | [[Payment-Exceptions]] | policy | S077 S250 S441 S442 S472 S473 S487 S491 S492 | EXC-09 ACC-17 MAD-09 | [[Exception-Cases]] |
 | SUS-01 | [[Stopped-Payments]] | external | S051 S069 | - | [[Stopped-Payment-Cases]] |
 | SUS-02 | [[Stopped-Payments]] | policy | S051 S069 S252 S259 | SUS-01 SUS-08 ACC-03 ACC-08 ACC-10 ACC-12 INS-04 INS-12 INS-13 MAD-06 | [[Stopped-Payment-Cases]] |
 | SUS-03 | [[Stopped-Payments]] | external | S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
@@ -221,5 +221,5 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SUS-06 | [[Stopped-Payments]] | external | S077 S371 S069 S495 | - | [[Stopped-Payment-Cases]] |
 | SUS-07 | [[Stopped-Payments]] | policy | S077 S069 S495 S342 | SUS-04 SUS-06 SUS-08 CFG-06 VOP-01 VOP-02 VOP-03 VOP-04 SCT-01 SCT-02 EXC-07 EXC-09 EXC-10 EXC-11 | [[Stopped-Payment-Cases]] |
 | SUS-08 | [[Stopped-Payments]] | external | S077 S371 S494 S498 S335 S253 S493 | - | [[Stopped-Payment-Cases]] |
-| SUS-09 | [[Stopped-Payments]] | policy | S493 S494 S335 | SUS-08 OPS-09 | [[Stopped-Payment-Cases]] |
-| SUS-10 | [[Stopped-Payments]] | policy | S494 S335 S253 S497 | SUS-03 ACC-08 ACC-19 | [[Stopped-Payment-Cases]] |
+| SUS-09 | [[Stopped-Payments]] | policy | S077 S493 S494 S335 S253 | SUS-08 OPS-09 | [[Stopped-Payment-Cases]] |
+| SUS-10 | [[Stopped-Payments]] | policy | S494 S495 S498 S335 S253 S497 | SUS-03 ACC-08 ACC-19 | [[Stopped-Payment-Cases]] |
