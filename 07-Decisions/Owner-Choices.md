@@ -77,6 +77,7 @@ Question A has three smaller parts that were not asked yet:
 | 38 | Is an order accepted with an expired document? | Only with a second valid document or, at BE and FR, with a check by a second employee | It is refused until there is a valid one | [[Branch-Orders]] |
 | 39 | Can a branch take a form and enter it later? | No | Yes. The order then counts from the entry | [[Branch-Orders]] |
 | 40 | Are orders by post or telephone offered? | No | Yes, with a call back | [[Branch-Orders]] |
+| 44 | How does somebody order at a branch who cannot sign or cannot read? | At BE and FR in spoken words or by a mark, with two employees. At MA through a notary or an agent with a power from a notary | Only through an agent everywhere. A person who lost the use of the hands then depends on somebody else | [[Branch-Orders]] |
 | 42 | The last day for an answer of a customer is a Saturday, a Sunday or a holiday. May the customer still answer on the next business day? | Yes, at all three banks. The law says so at BE, and at MA for legal holidays. At FR it is a reading of a rule on court periods | At MA only after a legal holiday, and at FR only if a court asks for it. A customer whose bank is closed then has less time | [[Counting-Periods]] |
 | 43 | A customer in the experiment holds part of the money as tokens and dies, is frozen or closes the account. Do the rules for ordinary money also reach the tokens? | Yes. They are locked together with the ordinary money and turned back before anything is paid out. Only one adult with an account alone can hold them. This rests on the reading that a token is still a deposit | All tokens are turned back at every such event. That is simpler, but a freeze may forbid it | [[Tokenised-Deposits]] |
 
@@ -94,10 +95,10 @@ No law that was read sets these values, except where the row says so. Some follo
 | Logins | One hour of block after five wrong attempts, two business days for the check of a block, seven days for changed contact data. The five attempts are the most that the law allows at BE and FR. See [[Lost-Logins]] |
 | Mandates | Next business day to record a power, business day 5 for the last of several signatures, reminder 30 days before the last day, 30 days before the bank ends a power, 30 days without effect for a repeated notice, see [[Account-Mandates]] |
 | Opening | Ten business days to decide at MA and for an ordinary account at BE. For a basic account at BE that is law. Six months for an unfinished request, twice ten business days to prove an identity, see [[Account-Opening]] |
-| Ending | Ten business days for a confirmation or an answer, and ten more than the notice needs for the delivery, see [[Ending-Accounts]] |
+| Ending | Ten business days for a confirmation or an answer, ten more than the notice needs for the delivery, and two months after a second message on new terms, see [[Ending-Accounts]] |
 | Unused accounts | One month between closing and transfer at MA, one month each for the letter and the money at BE, see [[Dormant-Accounts]] |
 | Money after a closing | One month between the steps of the search, twelve months until an old instruction is asked again, three months after the notice at BE, six months if only one former holder answers, one business day to pay, see [[Former-Holder-Money]] |
-| Information and branch | Statement by the fifth business day, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
+| Information and branch | Statement by the fifth business day, five business days until a letter counts as delivered, texts kept for five years, order sent one minute after the signature, see [[Customer-Information]] and [[Branch-Orders]] |
 | Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so. After a death the heirs get the full period again, see [[Counting-Periods]] |
 
 ## Not in this list
