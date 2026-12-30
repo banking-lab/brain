@@ -41,7 +41,7 @@ EXC-07 e3f3efef3628759572351fb40db883a58dfb5e10f33db3b7b4b9e192d21df61d
 EXC-08 71492240cadd5beee4413379f6d150ef834a71c6e4d7ae0e904d62f1528c94f5
 ```
 
-`python3 -B scripts/research.py --ready EXC-07` prints the current revision, and the same works for the others. If one differs, this result no longer applies to that rule. A change to the note or its cases changes all five. A change to an evidence note changes only some of them. For example, a change to [[Payment-Exception-Evidence]] changes EXC-01 and EXC-08 but not EXC-07. Compare such a change by hand before relying on the review or an approval.
+`python3 -B scripts/research.py --ready EXC-07` prints the current revision, and the same works for the others. If one differs, this result no longer applies to that rule. On 30 December the owner renewed the approval of EXC-01 at a new revision without a change of words, see [[Entry-Rules-Review]]. A change to the note or its cases changes all five. A change to an evidence note changes only some of them. For example, a change to [[Payment-Exception-Evidence]] changes EXC-01 and EXC-08 but not EXC-07. Compare such a change by hand before relying on the review or an approval.
 
 ## What the owner should know
 
