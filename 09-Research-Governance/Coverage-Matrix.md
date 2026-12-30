@@ -479,15 +479,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
 | DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-06 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
 | BOK-01 | [[Bank-Day]] | policy | - | CFG-05 OPS-01 OPS-03 SCT-10 | [[Bank-Day-Cases]] |
-| BOK-02 | [[Bank-Day]] | policy | - | BOK-01 SCT-04 SCT-05 SCT-06 SCT-18 ACC-26 EXC-01 EXC-07 REC-07 CHK-10 | [[Bank-Day-Cases]] |
+| BOK-02 | [[Bank-Day]] | policy | - | BOK-01 SCT-03 SCT-04 SCT-05 SCT-06 SCT-18 ACC-26 EXC-01 EXC-07 REC-07 CHK-10 | [[Bank-Day-Cases]] |
 | BOK-03 | [[Bank-Day]] | policy | - | BOK-01 CFG-05 CLR-04 | [[Bank-Day-Cases]] |
 | BOK-04 | [[Bank-Day]] | policy | - | BOK-01 BOK-02 BOK-03 ACC-02 CLR-04 REC-07 | [[Bank-Day-Cases]] |
-| BOK-05 | [[Bank-Day]] | policy | - | BOK-06 BOK-08 BOK-10 CFG-01 OPS-03 SUS-01 | [[Bank-Day-Cases]] |
-| BOK-06 | [[Bank-Day]] | policy | - | BOK-04 CLR-04 CLR-06 MSG-08 OPS-03 | [[Bank-Day-Cases]] |
-| BOK-07 | [[Bank-Day]] | policy | - | BOK-04 BOK-06 CFG-01 CFG-02 CLR-06 OPS-03 REC-07 SCT-05 SCT-06 SCT-21 | [[Bank-Day-Cases]] |
-| BOK-08 | [[Bank-Day]] | policy | - | BOK-06 BOK-07 OPS-03 SCT-03 SCT-06 SCT-07 SCT-12 SCT-13 SCT-21 REC-08 EXC-01 EXC-07 SUS-01 CHK-01 CHK-11 CHK-12 | [[Bank-Day-Cases]] |
-| BOK-09 | [[Bank-Day]] | policy | - | BOK-02 SCT-03 SCT-06 ACC-05 | [[Bank-Day-Cases]] |
-| BOK-10 | [[Bank-Day]] | policy | S077 | BOK-03 BOK-09 CLR-02 SCT-04 OPS-03 | [[Bank-Day-Cases]] |
+| BOK-05 | [[Bank-Day]] | policy | - | BOK-06 BOK-07 BOK-08 BOK-10 CFG-01 OPS-03 SUS-01 | [[Bank-Day-Cases]] |
+| BOK-06 | [[Bank-Day]] | policy | - | BOK-04 CLR-04 CLR-06 MSG-05 MSG-08 OPS-03 | [[Bank-Day-Cases]] |
+| BOK-07 | [[Bank-Day]] | policy | S077 | BOK-02 BOK-04 BOK-06 CHK-10 CLR-06 EXC-01 MSG-05 MSG-09 OPS-03 REC-07 SCT-05 SCT-06 SCT-21 | [[Bank-Day-Cases]] |
+| BOK-08 | [[Bank-Day]] | policy | - | BOK-06 BOK-07 OPS-03 SCT-03 SCT-06 SCT-07 SCT-12 SCT-13 SCT-21 REC-08 EXC-01 EXC-07 SUS-01 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 CHK-10 CHK-11 CHK-12 | [[Bank-Day-Cases]] |
+| BOK-09 | [[Bank-Day]] | policy | - | BOK-02 BOK-04 ENT-10 SCT-03 SCT-04 SCT-05 SCT-06 ACC-05 | [[Bank-Day-Cases]] |
+| BOK-10 | [[Bank-Day]] | policy | S077 | BOK-03 BOK-09 CLR-02 SCT-04 SCT-10 SCT-13 SCT-14 OPS-03 | [[Bank-Day-Cases]] |
 | ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
 | ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 S672 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
 | ASC-03 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 S609 | ASC-02 MND-01 MND-05 | [[Association-Cases]] |

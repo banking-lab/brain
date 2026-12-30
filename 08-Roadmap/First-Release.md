@@ -43,7 +43,7 @@ The share says nothing about the design or about work on rules that are missing.
 | Two customers and their accounts | OPN-02 OPN-04 OPN-08 OPN-09 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
 | Login | FLG-01 FLG-02 FLG-03 LGN-05 | FLG-04 FLG-05 FLG-07 LGN-01 LGN-02 LGN-03 LGN-04 |
 | The bank's own books and day | BOK-01 BOK-02 BOK-03 BOK-04 BOK-05 BOK-06 BOK-07 BOK-08 | |
-| The bank's own money | BOK-09 BOK-10 | LIQ-03 LIQ-06 LIQ-07 |
+| The bank's own money | BOK-09 BOK-10 | |
 | What a person sees | VEW-01 VEW-02 VEW-03 VEW-04 VEW-05 VEW-06 | |
 | Placing the order | R1 R6 ENT-07 ENT-08 ENT-09 ENT-10 ACC-01 ACC-02 ACC-03 ACC-05 VOP-01 VOP-02 VOP-03 VOP-04 | |
 | What the customers read | INF-01 INF-03 INF-04 INF-05 INF-06 INF-09 | INF-10 CPL-01 |
@@ -83,9 +83,11 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 5 | OPN-02 OPN-04 OPN-08 OPN-09 | Write a short admission of two made-up customers whom the run declares as checked. Without it these rules also bring in OPN-01, OPN-03, OPN-06 and, for the tax residence, DAT-06 |
 | 6 | SYS-04 FLG-01 FLG-02 FLG-03 LGN-05 | Review them as they are |
 | 7 | BOK-01 to BOK-10 | Review [[Bank-Day]]. It is a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08 | Review them as they are. They come last, because they name most of the others |
+| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08 | Write a short text first. SYS-03 and SYS-09 still name the earlier rules on the bank's books, which BOK-01 to BOK-10 replace here. They come last, because they name most of the others |
 
-A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them.
+A fresh reader followed the four runs with exact amounts through these rules. The money adds up in each of them. That was with the earlier rules on the bank's books, before BOK-01 to BOK-10 took their place.
+
+A review of a rule covers everything that it builds on. For steps 4 to 6 that reaches up to 80 rules outside the release, so they too need a short text and not a review as they are. A shortage of the bank's own money is no event for the stop rule of step 3, because BOK-10 says that orders go on.
 
 No legal question stands in the way of steps 4 to 8. A shorter text for this release is a choice for a simpler design. It costs a second text that must agree with the first.
 
