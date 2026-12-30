@@ -80,10 +80,17 @@ class IssueTests(unittest.TestCase):
         made = self.github([task()])[0]
         stranger = {**made, "labels": [], "author_association": "NONE"}
         for foreign in (stranger, {**stranger, "author_association": "CONTRIBUTOR"}, {**made, "pull_request": {}},
-                        {**made, "labels": [], "body": "An issue of the owner."}):
+                        {**made, "labels": [], "body": "An issue of the owner."},
+                        {**made, "labels": [], "body": "It wrote <!-- queue task: one --> twice."}):
             with self.subTest(foreign=foreign):
                 self.assertEqual([n for n, _ in issues.plan([task()], [foreign])], [None])
                 self.assertEqual(issues.plan([task(state="done")], [foreign]), [])
+
+    def test_names_a_labelled_issue_without_a_task(self):
+        made = {**self.github([task()])[0], "title": "Mine", "body": "My own."}
+        with redirect_stdout(StringIO()) as out:
+            self.assertEqual(issues.plan([task(state="done")], [made]), [])
+        self.assertIn("#1 has the label", out.getvalue())
 
     def test_closes_the_later_of_two(self):
         made = self.github([task()])[0]
@@ -101,17 +108,19 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(issues.hint(tasks[1:]), "")
 
     def test_refuses_wrong_fields(self):
-        for wrong in ({"title": ""}, {"title": " x"}, {"title": "x" * 101}, {"milestone": "Soon"}, {"milestone": None},
+        for wrong in ({"title": ""}, {"title": " x"}, {"title": "a\nb"}, {"title": "x" * 101}, {"milestone": "Soon"}, {"milestone": None},
                       {"labels": ["blocked"]}, {"labels": "legal question"}):
             with self.subTest(wrong=wrong), self.assertRaises(ValueError):
                 issues.check([task(**wrong)])
+        with self.assertRaisesRegex(ValueError, "another task"):
+            issues.check([task(), task("two", title="One")])
         issues.check([task(), task("two", title="Good", milestone=issues.MILESTONES[1], labels=["needs your decision"])])
 
 
 class RunTests(unittest.TestCase):
     """Run the command against a made-up GitHub."""
 
-    def run_main(self, tasks, *args, milestones=issues.MILESTONES, lag=False, store=None):
+    def run_main(self, tasks, *args, milestones=issues.MILESTONES, lag=False, store=None, later=None):
         self.store, self.writes = {} if store is None else store, []
         shown = [] if lag else None
 
@@ -134,7 +143,7 @@ class RunTests(unittest.TestCase):
 
         def show(command, **_):
             self.assertEqual(command, ["git", "show", "FETCH_HEAD:" + issues.QUEUE])
-            return json.dumps(tasks)
+            return json.dumps(tasks if later is None or fetch.call_count < 2 else later)
 
         with patch.object(issues, "api", api), patch.object(subprocess, "run") as fetch, \
                 patch.object(subprocess, "check_output", show), redirect_stdout(StringIO()) as out:
@@ -154,6 +163,15 @@ class RunTests(unittest.TestCase):
     def test_a_late_list_makes_no_second_issue(self):
         self.run_main([task()], "--apply", lag=True)
         self.assertEqual(self.writes, [("POST", "issues")])
+
+    def test_follows_a_merge_that_comes_in_between(self):
+        self.run_main([task()], "--apply", later=[task(state="done")])
+        self.assertEqual((len(self.store), self.store[1]["state"]), (1, "closed"))
+
+    def test_reads_every_page(self):
+        rows = [{"number": n} for n in range(250)]
+        with patch.object(issues, "api", lambda path: rows[(int(path.rsplit("=", 1)[1]) - 1) * 100:][:100]):
+            self.assertEqual(issues.pages("issues"), rows)
 
     def test_a_missing_milestone_stops_before_the_first_write(self):
         with self.assertRaisesRegex(ValueError, "no milestone"):

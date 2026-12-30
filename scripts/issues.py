@@ -20,10 +20,14 @@ MARK = re.compile(r"<!-- queue task: ([a-z0-9-]+) -->")
 
 def check(tasks):
     """Refuse a wrong optional field, before it reaches an issue."""
+    seen = set()
     for task in tasks:
         title, labels = task.get("title", "Task"), task.get("labels", [])
-        if not isinstance(title, str) or not title or title != title.strip() or len(title) > 100:
-            raise ValueError(f"{task['id']} needs a title of 1 to 100 characters without spaces around it, or none")
+        if not isinstance(title, str) or not title or title != " ".join(title.split()) or len(title) > 100:
+            raise ValueError(f"{task['id']} needs a title of 1 to 100 characters on one line without extra spaces, or none")
+        if name(task) in seen:
+            raise ValueError(f"{task['id']} has the title of another task")
+        seen.add(name(task))
         if task.get("milestone", MILESTONES[0]) not in MILESTONES:
             raise ValueError(f"{task['id']} names an unknown milestone. Known: " + ", ".join(MILESTONES))
         if not isinstance(labels, list) or not all(isinstance(x, str) for x in labels) or set(labels) - CHOSEN:
@@ -51,8 +55,7 @@ def wanted(task, waiting):
     if before:
         lines.append("**Comes after:** " + ", ".join(before))
     lines.append(f"Made from the task `{task['id']}` in the [work queue](https://github.com/{REPO}/blob/main/{QUEUE}). "
-                 "The next merge replaces changes made here to the text, state, milestone and the labels of the queue. "
-                 "Comments and other labels stay.")
+                 "To change it, change the task. The next merge replaces what differs here. Comments and other labels stay.")
     lines.append(f"<!-- queue task: {task['id']} -->")
     labels = {OWN, *task.get("labels", [])} | {FROM_STATE[s] for s in [task["state"]] if s in FROM_STATE}
     return {"title": name(task), "body": "\n\n".join(lines), "labels": labels, "milestone": task.get("milestone")}
@@ -80,12 +83,18 @@ def plan(tasks, issues):
         if "pull_request" in issue or not (labelled or issue.get("author_association") in TRUSTED):
             continue
         mark = MARK.search(issue["body"] or "")
+        if mark and not labelled and f"Made from the task `{mark[1]}` in the" not in issue["body"]:
+            continue  # An issue that only quotes a mark.
         # Somebody may have replaced the whole text. The label and the title then still tell the task.
         key = mark[1] if mark else titles.get(issue["title"]) if labelled else None
+        if not key and not labelled:
+            continue
         if key in found:
             extra.append(issue)
         elif key:
             found[key] = issue
+        elif issue["state"] == "open":
+            print(f"#{issue['number']} has the label {OWN} and no task. Close it by hand or remove the label.")
     extra += [i for key, i in found.items() if key not in known]
     steps = [(i["number"], {"state": "closed", "state_reason": "not_planned"}) for i in extra if i["state"] == "open"]
     waiting = {t["id"]: name(t) for t in tasks if t["state"] != "done"}
