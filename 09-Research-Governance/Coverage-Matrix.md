@@ -250,7 +250,17 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DRM-06 | [[Dormant-Accounts]] | mixed | S527 | DRM-04 ACC-11 | [[Dormant-Account-Cases]] |
 | UNF-01 | [[Unfinished-Payments]] | policy | S077 S371 S335 S540 S447 S450 S541 | REC-03 | [[Unfinished-Payment-Cases]] |
 | UNF-02 | [[Unfinished-Payments]] | policy | S077 | UNF-01 ACC-09 SUS-04 SUS-10 | [[Unfinished-Payment-Cases]] |
-| UNF-03 | [[Unfinished-Payments]] | policy | S077 S371 S335 S250 S442 | UNF-01 REC-03 REC-04 REC-08 MAD-07 ACC-10 ACC-11 ACC-17 | [[Unfinished-Payment-Cases]] |
+| UNF-03 | [[Unfinished-Payments]] | policy | S077 S371 S335 S250 S442 | UNF-01 REC-03 REC-04 REC-08 COR-02 COR-03 MAD-07 ACC-10 ACC-11 ACC-13 ACC-17 ACC-18 | [[Unfinished-Payment-Cases]] |
 | UNF-04 | [[Unfinished-Payments]] | policy | S250 S470 | UNF-01 UNF-05 REC-05 REC-06 COR-05 | [[Unfinished-Payment-Cases]] |
 | UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-12 COR-06 EXC-01 MAD-04 MAD-05 MAD-06 MAD-08 MAD-09 OPN-09 | [[Unfinished-Payment-Cases]] |
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-08 INS-11 SCT-18 UNF-03 ACC-11 | [[Unfinished-Payment-Cases]] |
+| INF-01 | [[Customer-Information]] | external | S077 S371 S335 S442 | - | [[Customer-Information-Cases]] |
+| INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-19 | [[Customer-Information-Cases]] |
+| INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 UNF-01 WAP-07 | [[Customer-Information-Cases]] |
+| INF-04 | [[Customer-Information]] | policy | S077 S371 S335 S442 S510 | INS-06 INS-07 INS-11 SCT-02 SCT-07 SCT-11 SCT-12 SCT-18 ACC-11 EXC-07 EXC-09 INF-09 VOP-01 VOP-02 VOP-03 VOP-04 WAP-02 WAP-05 WAP-06 | [[Customer-Information-Cases]] |
+| INF-05 | [[Customer-Information]] | policy | S077 S371 S335 S442 | ACC-12 INF-09 | [[Customer-Information-Cases]] |
+| INF-06 | [[Customer-Information]] | policy | S077 S371 S335 | SUS-08 SUS-09 SCT-13 ACC-03 INF-09 | [[Customer-Information-Cases]] |
+| INF-07 | [[Customer-Information]] | policy | S077 S371 S335 S250 S442 S342 | INF-09 EXC-07 EXC-11 ACC-13 | [[Customer-Information-Cases]] |
+| INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
+| INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-11 ACC-13 ACC-15 ACC-19 ACC-20 WAP-03 | [[Customer-Information-Cases]] |
+| INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 S471 S378 S472 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-11 WAP-02 WAP-05 | [[Customer-Information-Cases]] |
