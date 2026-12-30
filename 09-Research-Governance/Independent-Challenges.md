@@ -154,15 +154,23 @@ These legal questions were not found recorded as open. Those of G015 are now ope
 
 Those three results, now superseded, were at the revisions of commit `b548ed4`: G015 `cc1160b9f087e040d6c3c6493545f3927e96b6744ee4affdfbac63bb59d9df66` objected, G016 `07f3ca408aa5926ba12c59f2a6bbdf09096b6a84091632ec30b76769d305680b` objected and G017 `11781666108faa0d2c4635e3b1ab44ec4962c4a1506dc4d29bfedb29835be5e1` objected. PR 75, PR 76 and PR 81 answered them in that order.
 
-The reader of the eleventh challenge then checked those answers at commit `f3207c1`. This reader knew the notes by then but had proposed no wording. All three gaps passed. PR 84 then settled three points on the debts of one heir. The same reader checked it at commit `3aa443d`, recomputed its five public cases by hand and found no wrong amount. The results in the table and V048 to V050 in [[Opinion-Challenges]] belong to `3aa443d`, and no opinion needs to be revised. A pass is no approval, and the gaps stay open because legal evidence is still missing. These findings still need checking at the sources. The reader opened S337 Article 1411ter in an unofficial copy and S334 R. 162-4 to R. 162-8. S371 Article VII.42 was not found again and rests on the earlier reading. S252, S253, S335, S493 to S498 and S508 were not opened. Neither were any rulings, bank terms or Moroccan texts other than S491. [[Stopped-Payments]] was checked only where it meets these gaps. Matrimonial property beyond a spouse's wages, usufructs, foreign estates and closure by the bank, apart from the limit during a freeze, were not tested.
+The reader of the eleventh challenge then checked those answers at commit `f3207c1`. This reader knew the notes by then but had proposed no wording. All three gaps passed. PR 84 then settled three points on the debts of one heir. The same reader checked it at commit `3aa443d`, recomputed its five public cases by hand and found no wrong amount. The results in the table and V048 to V050 in [[Opinion-Challenges]] belong to `3aa443d`, and no opinion needs to be revised. A pass is no approval, and the gaps stay open because legal evidence is still missing. These findings still need checking at the sources. The reader opened S337 Article 1411ter in an unofficial copy and S334 R. 162-4 to R. 162-8. The copy of S334 used in the earlier round was unofficial too. S371 Article VII.42 was not found again and rests on the earlier reading. S252, S253, S335, S493 to S498 and S508 were not opened. Neither were any rulings, bank terms or Moroccan texts other than S491. [[Stopped-Payments]] was checked only where it meets these gaps. Matrimonial property beyond a spouse's wages, usufructs, foreign estates and closure by the bank, apart from the limit during a freeze, were not tested.
 
 For G015 the reader had first named D120, which is not a reframing. Asked about it, the reader then tested D071, D072 and D103 at `f3207c1`. With €200 and a sent €50, the kind of restriction changed the result within one country, and the rules follow that. D072 and D103 hold for the narrower questions that they ask.
 
-The reader traced one amount through each changed rule and through the neighbouring rules that do the opposite. For the €80 benefit in Belgium €26.66 is free after 20 days and nothing after 40 days, once the computation is recorded. Nothing is released by time. The day from which the days left count is a local choice, and [[Lifecycle-Evidence]] lists it as open. For the estate the second creditor gets €20, €30 waits and A has €50 at once, whether the release or the return comes first. A script with 720 orders of three measures found no payment above what either reading allows. It left out blocks of the whole balance, freezes and payments to the other creditors. A second script for PR 84 ran 852 orders of an attachment, a credit and a cost, and also found none. It left out several costs or credits, unequal shares and freezes together with attachments. For the agent's login €50 is back by the end of the next business day, also when the agent is silent or confirms the order.
+The reader traced one amount through each changed rule and through the neighbouring rules that do the opposite. For the €80 benefit in Belgium €26.66 is free after 20 days and nothing after 40 days, once the computation is recorded. Nothing is released by time. The day from which the days left count is a local choice, and [[Lifecycle-Evidence]] lists it as open. For the estate the second creditor gets €20, €30 waits and A has €50 at once, whether the release or the return comes first. A script with 720 orders of three measures found no payment above what either reading allows. It left out blocks of the whole balance, freezes and payments to the other creditors. A second script for PR 84 ran 852 orders of an attachment, a credit and a cost, and also found none. It left out several costs or credits, unequal shares, rounding, blocks of the whole balance and freezes together with attachments. At BE and FR the €50 paid with the agent's login is back by the end of the next business day, also when the agent is silent or confirms the order.
 
 [[Held-Money-Options]] is now a fair basis for the owner's choice. All six points above are corrected. It could still say that money held wrongly can harm the holder for good and that the holder may have a claim against the bank.
 
-EXC-01 to EXC-11 each give one safe result. One choice of the owner is open in [[Payment-Exceptions]]: whether an order stands when only somebody who cannot deny it reports it.
+EXC-01 to EXC-11 each give one safe result. One choice of the owner is open in [[Payment-Exceptions]]: whether an order stands when only somebody who cannot deny it reports it. If it stands, a court could still count the refund deadline from that first report. The owner should also know these consequences before approving:
+
+- A holder can get a refund for a valid order of their own agent. The bank then needs proof and a separate right to collect.
+- "I do not recognise it" counts as a denial. It also ends an unsent valid order at once, which can make a payment late.
+- While the bank holds evidence of a valid order it sends no Recall, so the chance to recover the money can pass.
+- The holder as payer of an agent's order, one ceiling of €50 for each event and the bank coming first when money returns are readings without a ruling.
+- An unproved joint agreement and a missing decision in Morocco are escalated but have no final end.
+- The choices for Morocco go further than the official model agreement requires.
+- The new EU regulation will require a review of EXC-07 to EXC-10.
 
 Two places give one result only when two sentences are read together, and one of them read alone gives a wrong amount. They should be made clearer before the owner is asked to approve the rules concerned:
 
@@ -171,11 +179,13 @@ Two places give one result only when two sentences are read together, and one of
 
 [[Stopped-Payments]] does not yet say three things. Does an alert about one joint holder stop an order of the other? Can an attachment and a stopped amount count the same euros? With €250, an attachment of €120 and €50 stopped, €80 or €130 could be spendable, and €80 is the cautious result. What follows when an opposition on a closed account outlasts the three days for a SEPA return?
 
-Five smaller points can wait:
+Seven smaller points can wait:
 
 - ACC-18 does not say that money coming back after a booked loss belongs to the bank, although **After the refund** does.
 - The fallback and [[Stopped-Payments]] do not point to each other.
 - ACC-19 has no pointer to the limit during a freeze.
+- Money arrives for a closed account while a name alert is open. The one safe result is that it stays until the alert is settled.
+- An estate of €200 includes a credit of €50 under suspicion. The one safe result for two equal heirs is €75 each.
 - For the debts of one heir, three combinations are not described: returned creditor money together with a cost paid after a credit, the upper limit of a stated debt after a cost, and a cost approved but not yet paid when a credit arrives. In the examples tried no money leaves wrongly.
 - After a refund the bank must prove that the customer gave the order. The text does not say that an agent's act counts as the customer's.
 
