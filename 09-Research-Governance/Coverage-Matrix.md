@@ -365,13 +365,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-04 BKS-02 BKS-05 REC-07 EXC-07 EXC-13 INS-07 INS-08 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 COR-03 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | CFG-02 OPN-08 MSG-01 MSG-09 CLR-04 BKS-02 COR-01 REC-07 EXC-07 EXC-11 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
-| AUQ-01 | [[Authority-Questions]] | policy | S639 S635 S631 | SUS-03 OPS-05 | [[Authority-Question-Cases]] |
+| AUQ-01 | [[Authority-Questions]] | policy | S639 S635 S631 | SUS-03 OPS-05 WAP-03 SUS-12 | [[Authority-Question-Cases]] |
 | AUQ-02 | [[Authority-Questions]] | policy | S631 S632 S633 S635 S401 S577 S600 S636 S637 S638 S084 S640 S402 S641 S645 S334 S335 S253 S520 S639 | AUQ-01 | [[Authority-Question-Cases]] |
 | AUQ-03 | [[Authority-Questions]] | policy | S631 S632 S634 S635 S401 S600 S636 S637 S639 S334 S335 S253 S520 | AUQ-02 SUS-09 | [[Authority-Question-Cases]] |
 | AUQ-04 | [[Authority-Questions]] | policy | S631 S632 S633 S634 S635 S577 S600 S636 S640 S402 S641 S642 S253 S335 S520 S639 | AUQ-02 PER-01 PER-02 | [[Authority-Question-Cases]] |
 | AUQ-05 | [[Authority-Questions]] | policy | S631 S632 S635 S600 S642 S644 S253 S335 S520 | SUS-09 CPL-01 VEW-05 OPS-05 | [[Authority-Question-Cases]] |
 | AUQ-06 | [[Authority-Questions]] | policy | S643 S254 S084 S640 S632 | AUQ-02 | [[Authority-Question-Cases]] |
-| AUQ-07 | [[Authority-Questions]] | policy | S631 S335 | AUQ-02 ACC-08 ACC-09 SUS-10 | [[Authority-Question-Cases]] |
+| AUQ-07 | [[Authority-Questions]] | policy | S631 S335 S639 | AUQ-02 ACC-08 ACC-09 SUS-10 | [[Authority-Question-Cases]] |
 | AUQ-08 | [[Authority-Questions]] | policy | S277 S639 S640 | AUQ-03 AUQ-05 OPS-04 | [[Authority-Question-Cases]] |
 | OWN-01 | [[Bank-Own-Accounts]] | policy | - | BKS-01 CFG-05 ACC-04 FX-05 OPS-03 | [[Bank-Own-Account-Cases]] |
 | OWN-02 | [[Bank-Own-Accounts]] | policy | - | OWN-01 MSG-07 SCT-04 SCT-05 SCT-18 INS-08 ACC-26 ACC-27 MAD-06 EXC-01 DRM-06 SYS-08 ACC-18 ACC-28 REC-07 BKS-04 FX-05 | [[Bank-Own-Account-Cases]] |
