@@ -30,9 +30,9 @@ One agent followed orders through the earlier text and found nine points. The ru
 All three passed the rules. The result applies to these readiness revisions only. Together they cover the 16 rules and their prerequisites.
 
 ```text
-R1 f8fff2b827cf7b6cd7e6c7d95d4586bbff1467fbd1f2c5b76a578af74e2c2701
-R2 b5fd919f72235c5b76d3efd3c5d4d0721a38e9c1d5c8839bd0062a1434bb7b96
-R6 f43061718f3e47925cc7a1fdd84882f98651ddecebde1b6889e4ad34240440dd
+R1 411c5497b529f6c88a30d44be8c4257fd1fd7869d9d86bfb6a6777e860608d81
+R2 4ebe958def737ec0d595292db442cc1b6695c01ccc162afdafb7ff2d84749b49
+R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
 ```
 
 `python3 -B scripts/research.py --ready R1` prints the current revision, and the same works for the others. If one differs, this result no longer applies to it.
@@ -49,7 +49,7 @@ CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
 EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
 ```
 
-MSG-09 covers the 13 message rules, CLR-08 also the eight clearing rules and CFG-02. From now on an edit to Payment-Rules no longer reaches them. OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
+MSG-09 covers the 13 message rules, CLR-08 also the eight clearing rules and CFG-02. Payment-Rules now names its sources only by number. From now on an edit there reaches neither these approvals nor one of the 16 rules. OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
 
 ## What the owner should know
 

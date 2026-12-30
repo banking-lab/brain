@@ -4,9 +4,9 @@
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 16 rules for the start of a euro payment in [[Payment-Entry]] and [[Bank-Configuration]]. The last readings found nothing that must be fixed first. They also found that the message rules, the clearing rules and EXC-01 kept every word when the entry rules moved out of [[Payment-Rules]], although their revisions changed. [[Entry-Rules-Review]] owns the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed R1 f8fff2b827cf7b6cd7e6c7d95d4586bbff1467fbd1f2c5b76a578af74e2c2701
-- Independent review passed R2 b5fd919f72235c5b76d3efd3c5d4d0721a38e9c1d5c8839bd0062a1434bb7b96
-- Independent review passed R6 f43061718f3e47925cc7a1fdd84882f98651ddecebde1b6889e4ad34240440dd
+- Independent review passed R1 411c5497b529f6c88a30d44be8c4257fd1fd7869d9d86bfb6a6777e860608d81
+- Independent review passed R2 4ebe958def737ec0d595292db442cc1b6695c01ccc162afdafb7ff2d84749b49
+- Independent review passed R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
 - Independent review passed MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
 - Independent review passed CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
 - Independent review passed EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55

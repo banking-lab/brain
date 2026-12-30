@@ -22,7 +22,7 @@ The part **What closes a route** in [[Payment-Entry]] gives the results for a ro
 
 ## Which amount rules apply?
 
-ENT-02 and ENT-08 in [[Payment-Entry]] set the range of the amounts for euro payments between BE and FR, and [[Payment-Amount-Evidence]] has the sources. [Regulation 2024/886, Article 1 inserting Article 5a(6)](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32024R0886) gives the user a choice of daily or per-transaction instant limit. No source read here sets a universal Moroccan transfer allowance.
+ENT-02 and ENT-08 in [[Payment-Entry]] set the range of the amounts for euro payments between BE and FR, and [[Payment-Amount-Evidence]] has the sources. S051, Article 5a(6), gives the user a choice of daily or per-transaction instant limit. No source read here sets a universal Moroccan transfer allowance.
 
 Proposed checks use exact minor units. Never round excess input precision or split an order to pass a limit. Apply these checks in sequence and report the first blocking reason. All codes below are internal. For R1 and R2 the eight gates of [[Payment-Entry]] take the place of steps 1, 2 and 4, and steps 5 to 7 follow them.
 
