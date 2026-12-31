@@ -563,14 +563,15 @@ class DeliveryTests(TemporaryCase):
         def output(*args):
             return subprocess.check_output(["git", "-C", str(self.root), *args], text=True).strip()
 
-        def hosted():
-            """Give the value of BASE as the workflow would for a pull request into main."""
+        def hosted(event="", into=""):
+            """Give the value of BASE as the workflow would. A run by hand has no event base and no target branch."""
             text = (Path(sl.__file__).parent.parent / ".github/workflows/research.yml").read_text(encoding="utf-8")
-            values = {"github.event.pull_request.base.sha": event, "github.base_ref": "main"}
+            values = {"github.event.pull_request.base.sha": event, "github.base_ref": into}
             return re.sub(r"\$\{\{(.*?)\}\}", lambda m: next(filter(None, (
                 values.get(name.strip(), name.strip().strip("'")) for name in m[1].split("||")))),
                 re.search(r"^ +BASE: (.*)$", text, re.M)[1])
 
+        self.assertEqual(hosted(), "refs/remotes/origin/main")
         event = output("rev-parse", "main")
         record = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
         for path, others, own, fault in (("README.md", None, None, False), ("scripts/b.py", record, None, True),
@@ -590,13 +591,16 @@ class DeliveryTests(TemporaryCase):
                 self.git("checkout", "-q", "--detach")
                 self.git("merge", "-q", "--no-ff", "-m", "merge of GitHub", "work")
                 # Main can move once more before the job fetches it.
-                self.git("update-ref", "refs/remotes/origin/main",
-                         output("commit-tree", "-p", "main", "-m", "later", "main^{tree}"))
+                merge = output("rev-parse", "HEAD")
+                self.git("checkout", "-q", "main")
+                self.git("commit", "-q", "--allow-empty", "-m", "later")
+                self.git("update-ref", "refs/remotes/origin/main", "main")
+                self.git("checkout", "-q", "--detach", merge)
                 if fault:
                     with self.assertRaisesRegex(ValueError, "Add a shift-left record"):
-                        sl.check_diff(hosted(), False, self.root)
+                        sl.check_diff(hosted(event, "main"), False, self.root)
                 else:
-                    sl.check_diff(hosted(), False, self.root)
+                    sl.check_diff(hosted(event, "main"), False, self.root)
 
 
 class QueueTests(TemporaryCase):
