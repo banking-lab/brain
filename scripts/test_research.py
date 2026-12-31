@@ -89,6 +89,22 @@ class HarnessTests(unittest.TestCase):
     def audit(self, day=1):
         return Audit(self.root, date(2026, 1, day))
 
+    def test_report_counts_rules_that_wait_through_others(self):
+        def report():
+            with patch("research.ROOT", self.root), redirect_stdout(StringIO()) as output:
+                research.main(["--as-of", "2026-01-01"])
+            return output.getvalue()
+
+        self.assertIn("\nRules named by an open gap: 0. Rules that wait only because they depend on one of these: 0.\n", report())
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |\n| G002 | ZZ-02 | Which day? | Verify day |")
+        text = report()
+        self.assertRegex(text, r"G001 .*\| rules: 1 and 0 through them")
+        self.assertIn("\nRules named by an open gap: 2. Rules that wait only because they depend on one of these: 0.", text)
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
+        text = report()
+        self.assertRegex(text, r"G001 .*\| rules: 1 and 1 through them")
+        self.assertIn("\nRules named by an open gap: 1. Rules that wait only because they depend on one of these: 1. Most wait for ZZ-01 (1).\n", text)
+
     def decision_fixture(self):
         self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
         self.register()

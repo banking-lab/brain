@@ -117,7 +117,7 @@ class ApprovalTests(TestCase):
         for error in (RuntimeError("odd"), AttributeError("odd")):
             with patch.object(approvals, "warnings", side_effect=error), redirect_stdout(StringIO()) as out:
                 approvals.warn(self.root, "main", False)
-            self.assertEqual(out.getvalue(), "WARNING: Approvals and reviews were not checked: odd\n")
+            self.assertIn("WARNING: Approvals and reviews were not checked: odd\n", out.getvalue())
 
     def test_a_failure_in_one_part_keeps_the_other_warnings(self):
         self.edit(NOTE, "Other", "Changed")
@@ -312,6 +312,45 @@ class ApprovalTests(TestCase):
             self.git("commit", "-qam", "mark", "--allow-empty")
             self.kept()
             self.assertRegex(" ".join(self.found()), "The approved set ZZ-02 stops counting: .*missing owner approved")
+
+    def test_rules_that_wait_only_through_another_are_named(self):
+        """About 250 rules came to wait for eight open questions this way before anybody noticed."""
+        def held():
+            return " ".join(approvals.held_up(self.root, "main", "HEAD"))
+
+        gap = ("09-Research-Governance/Knowledge-Gaps.md", "| G001 | ZZ-01 | Conflict | Check |")
+        matrix = (self.root / MATRIX).read_text(encoding="utf-8")
+        later = (MATRIX, matrix + "\n| ZZ-03 | [[Example]] | policy | - | ZZ-02 | [[Cases]] |")
+        note = (NOTE, (self.root / NOTE).read_text(encoding="utf-8") + "\n| ZZ-03 | Third | Effect |")
+        self.commit(("README.md", "x"))
+        self.assertEqual(held(), "")
+        # A new question names one rule, and the other one waits with it.
+        self.commit(gap)
+        self.assertRegex(held(), r"^1 more rule now waits .*: ZZ-02\. Most wait for ZZ-01 \(1\)\. In all 1 ")
+        with redirect_stdout(StringIO()) as out:
+            approvals.warn(self.root, "main", False)
+        self.assertIn("WARNING: 1 more rule now waits", out.getvalue())
+        # A new rule may depend on it at a distance.
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.commit(later, note)
+        self.assertRegex(held(), r"^1 more rule now waits .*: ZZ-03\. Most wait for ZZ-01 \(1\)\. In all 2 ")
+        # What waited before is not reported again.
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.edit(NOTE, "Third", "Fourth")
+        self.assertEqual(held(), "")
+        # A new dependency alone is enough, and a rule that the question names itself is not counted.
+        self.commit((MATRIX, later[1].replace("| - | ZZ-01 |", "| - | - |")))
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.assertEqual(approvals.load(self.root, "HEAD", strict=False).waiting(), {})
+        self.commit((MATRIX, later[1]))
+        self.assertRegex(held(), r"^2 more rules now wait .*: ZZ-02, ZZ-03\. Most wait for ZZ-01 \(2\)")
+        self.commit((gap[0], gap[1].replace("ZZ-01 |", "ZZ-01 ZZ-02 |")))
+        self.assertRegex(held(), r"^1 more rule now waits .*: ZZ-03\. Most wait for ZZ-01 \(1\), ZZ-02 \(1\)")
+        self.git("rm", "-q", "09-Research-Governance/Knowledge-Gaps.md")
+        self.git("commit", "-qm", "unreadable")
+        with redirect_stdout(StringIO()) as out:
+            approvals.warn(self.root, "main", False)
+        self.assertIn("WARNING: Rules that wait through others were not checked", out.getvalue())
 
     def test_a_dropped_line_and_a_removed_rule_are_refused(self):
         self.commit((approvals.LOG, "# Decisions\n"))

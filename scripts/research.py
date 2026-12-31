@@ -1,6 +1,6 @@
 """Offline Banking Lab research inventory and scoped readiness checks."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -42,6 +42,13 @@ ID = re.compile(r"\b(?:" + RULE + r"|[SG][0-9]{3,})\b")
 
 def items(cell):
     return set() if cell == "-" else set(cell.split())
+
+
+def widest(roots):
+    """Name the rules that hold up the most others. Splitting off their settled part frees the most."""
+    count = Counter(rule for group in roots for rule in group)
+    top = sorted(count, key=lambda rule: (-count[rule], rule))[:3]
+    return f" Most wait for {', '.join(f'{rule} ({count[rule]})' for rule in top)}." if top else ""
 
 
 def closure(seeds, edges):
@@ -367,6 +374,14 @@ class Audit:
                 "open_gaps": {"direct": sorted(near), "only_via_prerequisites": dict(sorted(via.items())),
                               "evidence_records": sorted(recorded), "survey_background": sorted(sources - recorded)}}
 
+    def waiting(self):
+        """Return the rules that no open gap names but that depend on one it names, each with those rules.
+
+        They count as blocked too. A total per gap that leaves them out looks small while most of the rules wait."""
+        named = {r for r in self.defs if self.blocks[r] & self.gaps.keys()}
+        found = {r: closure([r], self.dependencies) & named for r in self.defs.keys() - named}
+        return {r: roots for r, roots in found.items() if roots}
+
     def print_forms(self, sources):
         """Ask by source form. The rule's wording cannot show that its source is a scan."""
         marked = sorted(s for s in sources if self.forms.get(s, set()) & {"scan", "amending"})
@@ -609,17 +624,22 @@ def main(argv=None):
                   or audit.blockers.interpretation.tasks(gap) else "recorded", "| --interpret", gap)
         print("BLOCKED\n" + "\n".join(reasons) if reasons else "Recorded checks passed. Confirm human authorization before handoff.")
         return 2 if reasons else 0
+    waiting = audit.waiting()
     for gap in sorted(audit.gaps):
         route, flags = audit.decisions.check(gap)
         status = audit.blockers.register[gap][3] if gap in audit.blockers.register else "unclassified"
         tasks, waits = audit.blockers.work(gap)
         challenge = "pending" if gap not in audit.blockers.register or audit.blockers.review_flags(gap) else "recorded"
-        print(f"{gap} {route} / {status} | challenge: {challenge} | research blockers: {len(flags)} | work: {len(tasks)} | dependencies: {len(waits)} | --work {gap} | --resolve {gap}")
+        named = {r for r in audit.defs if gap in audit.blocks[r]}
+        through = sum(bool(roots & named) for roots in waiting.values())
+        print(f"{gap} {route} / {status} | challenge: {challenge} | research blockers: {len(flags)} | work: {len(tasks)} | dependencies: {len(waits)} | rules: {len(named)} and {through} through them | --work {gap} | --resolve {gap}")
     if args.details:
         for key, problem in sorted(audit.source_issues.items()):
             print(key, problem)
         for key in sorted(audit.defs):
             print(key, ", ".join(sorted(audit.blocks[key])) or "no direct evidence flags")
+    print(f"Rules named by an open gap: {sum(bool(audit.blocks[r] & audit.gaps.keys()) for r in audit.defs)}. "
+          f"Rules that wait only because they depend on one of these: {len(waiting)}.{widest(waiting.values())}")
     print(f"{sum(bool(v) for v in audit.missing.values())} rules lack structured review evidence. "
           "Run --review for draft questions and prose locations.")
     print(f"{len(audit.source_issues)} sources need review, "
