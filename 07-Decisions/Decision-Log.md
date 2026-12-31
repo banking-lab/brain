@@ -12,6 +12,10 @@ The card said that the bank can lose the whole amount, that dishonest people cou
 
 The choice approves no rule. [[Morocco-Lab-Choices]] drafts UNF-09 from these words. The question of law stays open.
 
+- Owner picked LR005 for UNF-09 a354722b0f73beb51aaae29b9b3f5d5d64d028baa9c05e55e8de35cdd529a385
+- Owner picked LR006 for UNF-09 9058b60792ffbe38f90d049673cc944889dc9c1d359053b830510776f256023d
+- Owner picked LR007 for UNF-09 45375d686c0df2770c6dc726cff38e78f8f414181fc23737f335b5b5a9ede906
+
 ## 2026-12-31 — Three unclear cases at the bank in Morocco: all three suggestions
 
 The owner chose “Take all three suggestions” on the question “Choose what the lab does in three unclear cases at the bank in Morocco”, on 31 December 2026 at 10:39:40 UTC. This answers questions 146 to 148 and gives G019 careful results under [[Careful-Results]]. The exact words, in a file beside the question, were:
@@ -31,6 +35,10 @@ The card offered to take all three suggestions, to take them with an online orde
 OQ004 in [[Owner-Questions]] holds the words of the question and the risks that the readers named. Among them: the bank can lose the amount of an order that is withdrawn after the sending, an authority can count the credit in dirhams from the arrival of the euros, and rejected money can wait for months or for good. It is only for the lab, and a lawyer checks it before any real use.
 
 The choice approves no rule. [[Morocco-Lab-Choices]] drafts UNF-10 from these words. The questions of law stay open.
+
+- Owner picked LR008 for UNF-10 cece433e26ad89ef65c3581ecb6f95609f23d0aaddba84d2c5cb61002d73615d
+- Owner picked LR009 for UNF-10 d33f41c531b1847033717b21d52a15503de386bd3e05aebf26e9c5ceca0f1243
+- Owner picked LR010 for UNF-10 604e17d5362d302bcae57bbd6a3a5938a9976f23ae5b8f60c273d185a3912b3a
 
 ## 2026-12-31 — Contracts, notices and agreements of the first release accepted
 
