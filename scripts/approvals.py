@@ -575,6 +575,19 @@ def held_up(root, base, tree):
                f"In all {len(now)} wait this way. Do they need the open part? If not, depend on the rule that holds only the settled part, or split it off if there is none yet.")
 
 
+def without_example(root, base, tree):
+    """Name the kinds of public case that a rule asks for and lacks only since this change. An older lack is left to the report."""
+    if not git(root, "diff", "--name-only", base, tree, "--", "0*.md").strip():
+        return
+    old, now = (load(root, name, strict=False).missing for name in (base, tree))
+    new = {rule: sorted(kinds - old.get(rule, set())) for rule, kinds in now.items() if kinds - old.get(rule, set())}
+    if new:
+        names = [f"{rule} ({', '.join(new[rule])})" for rule in sorted(new)]
+        yield (f"By their own words these rules need a public case of a kind that they do not have, and this change adds the lack: {'; '.join(names[:12])}"
+               f"{f' and {len(names) - 12} more' if len(names) > 12 else ''}. Add each to the example note of the rule. "
+               "`python3 -B scripts/research.py --review RULE` prints what each kind asks, and without a rule it goes through all.")
+
+
 def amended_citations(root, base, tree):
     """Name citations of an article that a newer source changes, if this change adds the citation or the newer source."""
     import amended
@@ -610,6 +623,11 @@ def warn(root, base, staged):
     except Exception as error:
         found = [f"Rules that wait through others were not checked: {error}"]
     show_warnings(found, "Waiting through another rule")
+    try:
+        found = list(without_example(root, base, git(root, "write-tree").strip() if staged else "HEAD"))
+    except Exception as error:
+        found = [f"Missing public cases were not checked: {error}"]
+    show_warnings(found, "Rule without an example")
     try:
         found = list(amended_citations(root, base, git(root, "write-tree").strip() if staged else "HEAD"))
     except Exception as error:
