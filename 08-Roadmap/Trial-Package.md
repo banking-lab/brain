@@ -2,6 +2,8 @@
 
 Work order for the builders of the small trial · 31 December 2026. The owner allowed the trial on that day, see [[Decision-Log]]. [[First-Build]] holds its conditions, and this note says what the builders get. It allows nothing beyond the trial.
 
+**Not handed over yet.** The owner wants six roles to review the design first: a solution, a technical, a security, a backend and a frontend architect, and an expert for the experience of developers. Until their findings are settled nobody starts. Then this paragraph goes.
+
 ## Get the package
 
 Take this vault at the commit that the hand-over names, and run this from its root with a new folder outside the vault:

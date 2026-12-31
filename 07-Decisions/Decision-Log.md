@@ -23,6 +23,8 @@ The owner had a message with 16 risks that four independent agents named. Among 
 
 It allows neither the rest of the release nor the judge, approves no rule and does not accept [[First-Release-Checks]]. After the report the owner is asked again. [[Trial-Package]] is the hand-over.
 
+At 15:45:44 UTC the owner added: “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”. The accepted design is therefore reviewed from these six sides first. The package goes to the builders only after their findings are settled. A finding that changes what the owner accepted goes back to the owner.
+
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 
 The owner chose “Approve all three” on the question “Approve the plan of the first runs, its values and the list of case runs?”, on 31 December 2026 at 13:13:19 UTC. It is OQ005 in [[Owner-Questions]]. The text is that of commit 2dfd680afff2141c2a0b0fd3eef5f13c52d9c515 in [[First-Run-Plan]], [[First-Run-Values]] and [[First-Case-Runs]], with the text revision that the rows there name. The other two answers on offer were to approve the plan and the values but not the list, and to change something first, for example to a shorter list.
