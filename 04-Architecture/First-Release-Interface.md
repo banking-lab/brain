@@ -2,6 +2,8 @@
 
 Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Fifth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
+**A new version is proposed.** On the same day the owner gave [[Design-Principles]]. They change the form of a call here, and let a program act for a customer. [[API-Contract]] has the new form. [[Platform-Architecture]] opens the new version, and [[Platform-Changes]] lists each change. This text stands as it was accepted until the owner decides.
+
 This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. [[First-Release-Supplement]] adds the rows for a reported key, a cancellation, a denied payment and four more texts. [[First-Release-Design-Choices]] names the actions that this design adds. In every other difference those two count.
 
 ## The form of a call

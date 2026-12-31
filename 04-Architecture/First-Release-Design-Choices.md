@@ -2,6 +2,8 @@
 
 Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Opening page of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
+**A new version is proposed.** On the same day the owner gave [[Design-Principles]]. They replace the choice of language for the banks here. [[Platform-Architecture]] opens the new version, and [[Platform-Changes]] lists each change. This text stands as it was accepted until the owner decides.
+
 The choices below shape everything else. Each has a recommendation, the alternatives that were compared and what would change it. Six more notes complete the design. They are listed at the end. The design carries out what [[First-Release-Parts]] asks for and adds no duty, apart from what **What came first**, **What the design adds for the staff** and **One difference from the accepted specification** below name.
 
 ## For the owner

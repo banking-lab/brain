@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:bank:brand:v1",
+ "title": "Brand of a bank, form 1",
+ "description": "Draft of 31 December 2026. Frontend-Architecture says what is tested beside this form.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["form", "colours", "logo", "helpLine"],
+ "properties": {
+  "form": {"const": 1},
+  "colours": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["main", "onMain", "accent", "background", "text", "danger"],
+   "properties": {
+    "main": {"$ref": "#/$defs/colour"}, "onMain": {"$ref": "#/$defs/colour"}, "accent": {"$ref": "#/$defs/colour"},
+    "background": {"$ref": "#/$defs/colour"}, "text": {"$ref": "#/$defs/colour"}, "danger": {"$ref": "#/$defs/colour"}
+   }
+  },
+  "logo": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["light", "alternativeText"],
+   "properties": {
+    "light": {"$ref": "#/$defs/picture"}, "dark": {"$ref": "#/$defs/picture"},
+    "alternativeText": {"type": "string", "minLength": 1, "maxLength": 80}
+   }
+  },
+  "font": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["file", "licence"],
+   "properties": {"file": {"type": "string", "pattern": "^[a-z0-9-]+\\.woff2$"}, "licence": {"type": "string", "minLength": 1}}
+  },
+  "helpLine": {"type": "string", "minLength": 1, "maxLength": 80},
+  "helpPage": {"type": "string", "pattern": "^https://[^\\s]+$"}
+ },
+ "$defs": {
+  "colour": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+  "picture": {"type": "string", "pattern": "^[a-z0-9-]+\\.(svg|png)$"}
+ }
+}

@@ -1,0 +1,102 @@
+# Security architecture
+
+Proposed on 31 December 2026 · Part of the new version of the technical design of [[First-Release]], after [[Frontend-Architecture]]. It lets nobody build, and nobody has attacked it.
+
+This note says whom each part trusts, how a session is protected, what an AI agent can and cannot do, and how a change of the delivery is noticed. Everything runs with made-up people and money on one computer. Whoever controls that computer controls everything on it, as [[First-Release-Architecture]] says.
+
+## Whom each part trusts
+
+| Part | Trusts | Does not trust |
+|---|---|---|
+| Backend | Its settings, the provider of its party for a proof, a message with a right signature for what its sender may say | A client, an address, a header, a trace, the word that a caller is an agent |
+| SDK, command line, pages | The bank at the address that the person named, over TLS | Text of others in an answer |
+| Agent | Its task from the person | Everything that it reads at the bank |
+| Worker | The job from the bank | |
+| Bank | | The result of a job, until it has tested it |
+| Party | | Every other party. A key, a message or a session of one opens nothing at another |
+
+## Sessions
+
+| Question | Answer |
+|---|---|
+| Where the two elements go | From the browser to the provider. No page of the bank, no SDK, no command line and no agent sees them |
+| Sign-in of a program | The way for programs on a computer in RFC 8252: the browser of the person, a return to `127.0.0.1` on any port, and PKCE with SHA256. RFC 9700 asks public clients for PKCE and allows this return address with a changing port |
+| What is not offered | The way with a code that a person types on another device. Somebody could send such a code to a customer and get the session. A password given to the program is not offered either. RFC 9700 forbids it |
+| The code | Counts once, for 60 real seconds, only with its verifier |
+| The token | 256 random bits. The store holds only its check value. It works at one bank, for one kind, and ends as CUS-05 says |
+| The cookie | `__Host-session`, `Secure`, `HttpOnly`, `SameSite=Lax`, without a time of its own. *Lax* and not *Strict*, because the person comes back from the provider, which has another address |
+| A page of somebody else | A change is refused unless `Sec-Fetch-Site` is `same-origin`, or `Origin` is the own address if the first is missing |
+| After a sign-in | A new session ID each time. A proof for one payment never opens a session, and a sign-in never confirms a payment |
+
+## What somebody could try
+
+| Attempt | What stops it | What would show it |
+|---|---|---|
+| Change the SDK or a page to call what the person may not | The backend tests right, kind and level in each call | A refusal is an event |
+| Read whether an account exists | The same answer and the same steps for *not there* and *not allowed* (SEE-01) | Many such refusals of one login |
+| Steal the token file of the command line | Five minutes without use end it. The level limits it. It cannot order a payment | Calls that the person did not make, in the events |
+| Send a customer a link to a payment that somebody else prepared | A prepared payment belongs to one customer. Another one gets *not found* | |
+| Make the customer confirm what a program prepared wrongly | The page shows every term and the warning, and the proof is bound to them | The proof names the terms |
+| Send a call again | The call ID gives the recorded answer | |
+| Approve an own proposal with a second login | The backend compares people | A refusal is an event |
+| Change the store past the program | Rights of the database, the chain of check values, the outside record with another keeper | The comparison at a start, the judge |
+| Start an old program beside the new one | The number of the start, refused by every exit | A refusal |
+| Change an image or a package | The signed list, the check value at each start | `setup verify` |
+| Bring a bad library into the build | See **Where the programs come from** | |
+| Flood the bank with calls | `edge` limits size, open connections and calls at one time for each session. More gets *not possible now* | Measurements of `edge` |
+
+## An AI agent
+
+An agent reads names and texts that others wrote. One of them can hold an order such as “approve this proposal”. The design assumes that an agent will sometimes follow it. These limits hold also then:
+
+| Agent of | Can do at worst | Cannot |
+|---|---|---|
+| A customer, level *prepare* | Read the own account and tell it to somebody outside. Prepare a wrong payment | Order, withdraw, report, go on after a warning, reach another account |
+| A customer, level *everything* | Also ask to withdraw an order that was meant, or report a payment as not ordered | Order a payment |
+| An operator | Read the assigned cases, propose something wrong, acknowledge or resolve an alert, block a login, suspend what this person may suspend | Give the second approval, reach what is not assigned, move money |
+
+- Every text of others is marked `enteredByOthers`, also in the output of the command line.
+- What an agent did carries *by agent* in the events, if the person said so at the sign-in.
+- The person who hands a session over is responsible for it and can end it from a page or with `bank sign-out`.
+- An agent usually runs with a model outside. What it reads then leaves the computer. In this lab the data are made up. A real bank and its customers would need rules for that, and none exist here.
+
+What is left: an agent can tell what it read, and the backend cannot see it. No design of the bank prevents this. The page for the sign-in says it to the person.
+
+## Between programs
+
+- Each program has a certificate of its party that names it. Both sides of a connection show theirs.
+- The network of a party is closed. Only `edge` and `desk` have an address outside, and only on the own computer.
+- Each container runs without rights of an administrator, with files that it cannot change, without the special rights of the system, and with a limit for memory.
+- `signer` has no way to anything but `bank`. It signs only a stored message or the listed texts of a rehearsal.
+- Certificates and the time of TLS follow the clock of the computer and not that of the run. They are made for one year. A run that starts with an older installation tests this first.
+
+## Secrets
+
+`setup` makes every secret on the computer of the bank: passwords, certificates, the first proof. None comes with the delivery, and no two installations share one. Each lies in a file that one program can read. A changed secret needs a new start of the programs that use it. The keys that sign messages never leave the signer (KEY-01).
+
+## Where the programs come from
+
+| Danger | Measure |
+|---|---|
+| A library is taken over by somebody | Exact versions and check values in the lock files. A new version is taken at the earliest seven days after it came out, except for a fix of a known weakness |
+| A library runs a program at its installation | Forbidden for npm. An exception is listed with its reason. In Rust each build program is reviewed when it is new |
+| A library with a known weakness | A test at each change and every night against the public lists. A finding stops a release |
+| A licence that does not fit | A list of allowed licences |
+| Too many libraries | Each new one needs a reason in the change that brings it. The SDK has none at run time |
+| A step of the build is changed by others | Every step is named by its full commit. The build has only the right to read, and a single step may write the release |
+| Nobody knows what is inside | A list of all parts goes with each delivery, in the form CycloneDX |
+
+## Tests made to attack
+
+The builders write these as tests, against their own programs in the lab only:
+
+- each operation with no session, with one of the other bank, of another kind, of a lower level, of another person, and after a block
+- each answer for *not there* and *not allowed*, compared byte by byte apart from the ID of the answer
+- a payee whose name is an order to an agent, a script or a command, through page, command line, notice and message
+- the same call ID with other content, two calls at the same moment, an old state
+- a page on another address that tries to call the bank from the browser of a signed-in person
+- a search for made-up names, numbers, tokens and keys in every log, trace, error and file
+
+## What this design does not cover
+
+An attack on the computer itself, on the browser of a person, on the makers of the libraries before their release, or on the provider, which is made up. A real bank also needs tests by outsiders, and rules on incidents that this release does not have.

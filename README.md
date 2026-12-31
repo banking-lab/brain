@@ -30,6 +30,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | What must the product do? | [Product scope](03-Product-Requirements/Product-Scope.md) |
 | What do banks share? | [System boundaries](04-Architecture/System-Boundaries.md) |
 | How is the first release built, and how is it judged? | [Design choices](04-Architecture/First-Release-Design-Choices.md) with the notes that they name at the end, and the [judge](06-Evaluation-Strategy/First-Release-Judge.md) with its proposed [list of checks](06-Evaluation-Strategy/First-Release-Checks.md). [Start of building](08-Roadmap/First-Build.md) says what may be built and [Trial package](08-Roadmap/Trial-Package.md) is the work order of the small trial |
+| What is the new version of the design, with Rust, an SDK and a command line? | [Platform architecture](04-Architecture/Platform-Architecture.md), the [API contract](04-Architecture/API-Contract.md) with its files, and [what changes for the owner](04-Architecture/Platform-Changes.md). A proposal |
 | What happens when a payment times out? | [Delayed confirmation](05-Specifications/Delayed-Confirmation.md) |
 | How can we verify a result? | [Independent judge](06-Evaluation-Strategy/Independent-Judge.md) |
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |

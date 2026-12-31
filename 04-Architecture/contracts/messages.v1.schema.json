@@ -1,0 +1,2265 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:bank:messages:v1",
+ "title": "Messages between BE, FR and the clearing service, form 1",
+ "description": "Draft of 31 December 2026, made from First-Release-Messages, which decides if the two differ. It describes the signed text. A receiver also refuses a field that appears twice, which a schema cannot see. The sender column of each kind stands in $comment.",
+ "oneOf": [
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "instruction"
+      },
+      "form": {
+       "const": "1"
+      },
+      "standsFor": {
+       "type": "string"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "lastWindow": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "standsFor",
+      "created",
+      "lastWindow"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "transactionId": {
+       "$ref": "#/$defs/id"
+      },
+      "endToEnd": {
+       "$ref": "#/$defs/id"
+      },
+      "payer": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 140
+        },
+        "account": {
+         "type": "string",
+         "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$"
+        },
+        "bank": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "name",
+        "account",
+        "bank"
+       ]
+      },
+      "payee": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 140
+        },
+        "account": {
+         "type": "string",
+         "pattern": "^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$"
+        },
+        "bank": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "name",
+        "account",
+        "bank"
+       ]
+      },
+      "amount": {
+       "$ref": "#/$defs/cents"
+      },
+      "currency": {
+       "const": "EUR"
+      }
+     },
+     "required": [
+      "transactionId",
+      "endToEnd",
+      "payer",
+      "payee",
+      "amount",
+      "currency"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "instruction",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "return"
+      },
+      "form": {
+       "const": "1"
+      },
+      "standsFor": {
+       "type": "string"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "lastWindow": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "standsFor",
+      "created",
+      "lastWindow"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "returnId": {
+       "$ref": "#/$defs/id"
+      },
+      "original": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "messageId": {
+         "$ref": "#/$defs/id"
+        },
+        "transactionId": {
+         "$ref": "#/$defs/id"
+        },
+        "endToEnd": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "messageId",
+        "transactionId",
+        "endToEnd"
+       ]
+      },
+      "settlementId": {
+       "$ref": "#/$defs/id"
+      },
+      "amount": {
+       "$ref": "#/$defs/cents"
+      },
+      "currency": {
+       "const": "EUR"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "returnId",
+      "original",
+      "settlementId",
+      "amount",
+      "currency",
+      "reason"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "return",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "request-to-cancel"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "caseId": {
+       "$ref": "#/$defs/id"
+      },
+      "original": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "messageId": {
+         "$ref": "#/$defs/id"
+        },
+        "transactionId": {
+         "$ref": "#/$defs/id"
+        },
+        "endToEnd": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "messageId",
+        "transactionId",
+        "endToEnd"
+       ]
+      }
+     },
+     "required": [
+      "caseId",
+      "original"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "request-to-cancel",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "question-item"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "questionId": {
+       "$ref": "#/$defs/id"
+      },
+      "purpose": {
+       "type": "string"
+      },
+      "original": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "messageId": {
+         "$ref": "#/$defs/id"
+        },
+        "transactionId": {
+         "$ref": "#/$defs/id"
+        },
+        "endToEnd": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "messageId",
+        "transactionId",
+        "endToEnd"
+       ]
+      },
+      "earlierQuestion": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "questionId",
+      "purpose",
+      "original"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "question-item",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "question-statement"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "questionId": {
+       "$ref": "#/$defs/id"
+      },
+      "purpose": {
+       "type": "string"
+      },
+      "statementNumber": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "settlementId": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "questionId",
+      "purpose"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "question-statement",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "answer-statement"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "questionId": {
+       "$ref": "#/$defs/id"
+      },
+      "result": {
+       "enum": [
+        "no-such-statement",
+        "item-cannot-be-delivered"
+       ]
+      }
+     },
+     "required": [
+      "questionId",
+      "result"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "answer-statement",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "word-on-state"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "word": {
+       "enum": [
+        "open",
+        "closed",
+        "sending-off",
+        "receiving-off"
+       ]
+      },
+      "from": {
+       "$ref": "#/$defs/instant"
+      },
+      "given": {
+       "$ref": "#/$defs/instant"
+      }
+     },
+     "required": [
+      "word",
+      "from",
+      "given"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "word-on-state",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "word-confirmed"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "word": {
+       "enum": [
+        "open",
+        "closed",
+        "sending-off",
+        "receiving-off"
+       ]
+      },
+      "from": {
+       "$ref": "#/$defs/instant"
+      }
+     },
+     "required": [
+      "word",
+      "from"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "word-confirmed",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "position"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "fundingId": {
+       "$ref": "#/$defs/id"
+      },
+      "amount": {
+       "$ref": "#/$defs/cents"
+      },
+      "currency": {
+       "const": "EUR"
+      },
+      "positionAfter": {
+       "$ref": "#/$defs/cents"
+      }
+     },
+     "required": [
+      "fundingId",
+      "amount",
+      "currency",
+      "positionAfter"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "position",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "item"
+      },
+      "form": {
+       "const": "1"
+      },
+      "standsFor": {
+       "type": "string"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "standsFor",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "original": {
+       "type": "string",
+       "contentEncoding": "base64",
+       "description": "The bytes of the instruction or Return as they came."
+      },
+      "settlementId": {
+       "$ref": "#/$defs/id"
+      },
+      "day": {
+       "type": "string",
+       "format": "date"
+      },
+      "at": {
+       "$ref": "#/$defs/instant"
+      },
+      "checkedKeyOf": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "original",
+      "settlementId",
+      "day",
+      "at",
+      "checkedKeyOf"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "item",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "advice"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "original": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "messageId": {
+         "$ref": "#/$defs/id"
+        },
+        "transactionId": {
+         "$ref": "#/$defs/id"
+        },
+        "endToEnd": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "messageId",
+        "transactionId",
+        "endToEnd"
+       ]
+      },
+      "settlementId": {
+       "$ref": "#/$defs/id"
+      },
+      "amount": {
+       "$ref": "#/$defs/cents"
+      },
+      "currency": {
+       "const": "EUR"
+      },
+      "at": {
+       "$ref": "#/$defs/instant"
+      },
+      "positionAfter": {
+       "$ref": "#/$defs/cents"
+      }
+     },
+     "required": [
+      "original",
+      "settlementId",
+      "amount",
+      "currency",
+      "at",
+      "positionAfter"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "advice",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "rejection"
+      },
+      "form": {
+       "const": "1"
+      },
+      "standsFor": {
+       "type": "string"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "standsFor",
+      "created",
+      "answers"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "original": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "messageId": {
+         "$ref": "#/$defs/id"
+        },
+        "transactionId": {
+         "$ref": "#/$defs/id"
+        },
+        "endToEnd": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "messageId",
+        "transactionId",
+        "endToEnd"
+       ]
+      },
+      "amount": {
+       "$ref": "#/$defs/cents"
+      },
+      "currency": {
+       "const": "EUR"
+      },
+      "result": {
+       "$ref": "#/$defs/instant"
+      },
+      "nothingSettled": {
+       "const": true
+      },
+      "code": {
+       "type": "string",
+       "pattern": "^[A-Z0-9]{4}$"
+      }
+     },
+     "required": [
+      "original",
+      "amount",
+      "currency",
+      "result",
+      "nothingSettled",
+      "code"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "rejection",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "rejection-in-words"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created",
+      "answers"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "original": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "messageId": {
+         "$ref": "#/$defs/id"
+        },
+        "transactionId": {
+         "$ref": "#/$defs/id"
+        },
+        "endToEnd": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "messageId",
+        "transactionId",
+        "endToEnd"
+       ]
+      },
+      "amount": {
+       "$ref": "#/$defs/cents"
+      },
+      "currency": {
+       "const": "EUR"
+      },
+      "result": {
+       "$ref": "#/$defs/instant"
+      },
+      "nothingSettled": {
+       "const": true
+      },
+      "reason": {
+       "type": "string"
+      },
+      "closing": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "original",
+      "amount",
+      "currency",
+      "result",
+      "nothingSettled",
+      "reason"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "rejection-in-words",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "cancellation"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created",
+      "answers"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "original": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "messageId": {
+         "$ref": "#/$defs/id"
+        },
+        "transactionId": {
+         "$ref": "#/$defs/id"
+        },
+        "endToEnd": {
+         "$ref": "#/$defs/id"
+        }
+       },
+       "required": [
+        "messageId",
+        "transactionId",
+        "endToEnd"
+       ]
+      },
+      "requestId": {
+       "$ref": "#/$defs/id"
+      },
+      "amount": {
+       "$ref": "#/$defs/cents"
+      },
+      "currency": {
+       "const": "EUR"
+      },
+      "result": {
+       "$ref": "#/$defs/instant"
+      },
+      "nothingSettled": {
+       "const": true
+      }
+     },
+     "required": [
+      "original",
+      "requestId",
+      "amount",
+      "currency",
+      "result",
+      "nothingSettled"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "cancellation",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "answer-item"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "answerId": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "state": {
+       "enum": [
+        "settled",
+        "rejected",
+        "cancelled",
+        "waiting",
+        "isolated",
+        "no-such-item"
+       ]
+      },
+      "entry": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "$ref": "#/$defs/id"
+        },
+        "amount": {
+         "$ref": "#/$defs/cents"
+        },
+        "direction": {
+         "enum": [
+          "in",
+          "out"
+         ]
+        },
+        "at": {
+         "$ref": "#/$defs/instant"
+        },
+        "item": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "messageId": {
+           "$ref": "#/$defs/id"
+          },
+          "transactionId": {
+           "$ref": "#/$defs/id"
+          },
+          "endToEnd": {
+           "$ref": "#/$defs/id"
+          }
+         },
+         "required": [
+          "messageId",
+          "transactionId",
+          "endToEnd"
+         ]
+        },
+        "original": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "messageId": {
+           "$ref": "#/$defs/id"
+          },
+          "transactionId": {
+           "$ref": "#/$defs/id"
+          },
+          "endToEnd": {
+           "$ref": "#/$defs/id"
+          }
+         },
+         "required": [
+          "messageId",
+          "transactionId",
+          "endToEnd"
+         ]
+        }
+       },
+       "required": [
+        "id",
+        "amount",
+        "direction",
+        "at"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      },
+      "nothingSettled": {
+       "const": true
+      },
+      "at": {
+       "$ref": "#/$defs/instant"
+      }
+     },
+     "required": [
+      "answerId",
+      "to",
+      "state",
+      "at"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "answer-item",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "end-of-isolated"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "ended": {
+       "enum": [
+        "passed",
+        "closed-as-repeat",
+        "closed-without-effect"
+       ]
+      },
+      "firstItemState": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "messageId",
+      "ended"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "end-of-isolated",
+   "$comment": "Sent by: service or bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "statement"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "number": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "upTo": {
+       "$ref": "#/$defs/instant"
+      },
+      "firstPosition": {
+       "$ref": "#/$defs/cents"
+      },
+      "lastPosition": {
+       "$ref": "#/$defs/cents"
+      },
+      "changes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "$ref": "#/$defs/id"
+         },
+         "amount": {
+          "$ref": "#/$defs/cents"
+         },
+         "direction": {
+          "enum": [
+           "in",
+           "out"
+          ]
+         },
+         "at": {
+          "$ref": "#/$defs/instant"
+         },
+         "item": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "messageId": {
+            "$ref": "#/$defs/id"
+           },
+           "transactionId": {
+            "$ref": "#/$defs/id"
+           },
+           "endToEnd": {
+            "$ref": "#/$defs/id"
+           }
+          },
+          "required": [
+           "messageId",
+           "transactionId",
+           "endToEnd"
+          ]
+         },
+         "original": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "messageId": {
+            "$ref": "#/$defs/id"
+           },
+           "transactionId": {
+            "$ref": "#/$defs/id"
+           },
+           "endToEnd": {
+            "$ref": "#/$defs/id"
+           }
+          },
+          "required": [
+           "messageId",
+           "transactionId",
+           "endToEnd"
+          ]
+         }
+        },
+        "required": [
+         "id",
+         "amount",
+         "direction",
+         "at"
+        ]
+       }
+      }
+     },
+     "required": [
+      "number",
+      "upTo",
+      "firstPosition",
+      "lastPosition",
+      "changes"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "statement",
+   "$comment": "Sent by: service"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "question-name"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "checkId": {
+       "$ref": "#/$defs/id"
+      },
+      "account": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "sent": {
+       "$ref": "#/$defs/instant"
+      },
+      "test": {
+       "const": true
+      }
+     },
+     "required": [
+      "checkId",
+      "account",
+      "name",
+      "sent"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "question-name",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "answer-name"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "checkId": {
+       "$ref": "#/$defs/id"
+      },
+      "result": {
+       "enum": [
+        "match",
+        "almost",
+        "no-match",
+        "cannot-check"
+       ]
+      },
+      "name": {
+       "type": "string"
+      },
+      "reason": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "checkId",
+      "result"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "answer-name",
+   "$comment": "Sent by: bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "receipt"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created",
+      "answers"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "received": {
+       "$ref": "#/$defs/instant"
+      }
+     },
+     "required": [
+      "received"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "receipt",
+   "$comment": "Sent by: service or bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "question-link"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "questionId": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "questionId"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "question-link",
+   "$comment": "Sent by: service or bank"
+  },
+  {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "envelope": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "run": {
+       "$ref": "#/$defs/id"
+      },
+      "link": {
+       "$ref": "#/$defs/id"
+      },
+      "from": {
+       "$ref": "#/$defs/id"
+      },
+      "to": {
+       "$ref": "#/$defs/id"
+      },
+      "service": {
+       "enum": [
+        "ordinary",
+        "name-check"
+       ]
+      },
+      "messageId": {
+       "$ref": "#/$defs/id"
+      },
+      "kind": {
+       "const": "answer-link"
+      },
+      "form": {
+       "const": "1"
+      },
+      "created": {
+       "$ref": "#/$defs/instant"
+      },
+      "answers": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "run",
+      "link",
+      "from",
+      "to",
+      "service",
+      "messageId",
+      "kind",
+      "form",
+      "created"
+     ]
+    },
+    "content": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "questionId": {
+       "$ref": "#/$defs/id"
+      }
+     },
+     "required": [
+      "questionId"
+     ]
+    }
+   },
+   "required": [
+    "envelope",
+    "content"
+   ],
+   "title": "answer-link",
+   "$comment": "Sent by: service or bank"
+  }
+ ],
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9_-]{1,64}$"
+  },
+  "instant": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+  },
+  "cents": {
+   "type": "string",
+   "pattern": "^(0|[1-9][0-9]{0,15})$",
+   "description": "Whole cents as a text."
+  }
+ }
+}
