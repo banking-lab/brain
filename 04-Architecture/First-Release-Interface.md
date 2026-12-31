@@ -2,7 +2,7 @@
 
 Proposal · 2026-12-31 · Fifth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
-This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. [[First-Release-Supplement]] adds the rows for a reported key, a cancellation, a denied payment and four more texts. [[First-Release-Design-Choices]] names four actions that this design adds. In every other difference those two count.
+This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. [[First-Release-Supplement]] adds the rows for a reported key, a cancellation, a denied payment and four more texts. [[First-Release-Design-Choices]] names the actions that this design adds. In every other difference those two count.
 
 ## The form of a call
 
@@ -156,6 +156,7 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Write the reason that N04, N20 or N27 leaves to a person | Whoever decided the case, for N27 its operator | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
 | Correct a wrong notice with N23. Whoever found the mistake writes the wrong and the right sentence, and the software adds the rest | Operator | Another reads both sentences | NTC-06 |
 | Send a missing notice late. It keeps its line and its number, and the software makes its own text with the line *late* | Operator, assigned | | NTC-06 |
+| Write a text that no approved text covers, for the cases in **Texts that a person writes** of [[First-Release-Notices]], such as the answer to a complaint or the refund of a denied payment | The operator or decision maker of the case | Another reads it before it goes out | NTC-05, HND-03 |
 | Give the holder on request the proof L07 of a report about a login, with the same time and case number | Operator | | CUS-06 |
 | Record which words were read out on the telephone, to whom and when | Operator | | CUS-06 |
 | Read N26 to the customer by telephone, enter the answer and add papers. The operator sees the order and the four questions, not the reason. The answer goes to compliance at once | Operator, assigned | | CHK-05 |
@@ -243,6 +244,17 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 **Records (B10).** The auditor reads the alerts that a rule names, only on a screen (OPS-04).
 
 The check of who was appointed first has no function. The last decision maker writes its result with the keeper into a part of the outside record that holds no events, and B1 only shows it. A decision maker sees no account and no payment, only what an assigned operator put in the case.
+
+**States that only the case runs need.** Approved rules name these states, and no screen has an action for them. The four runs do not use them. Each function records what is said to have happened, with its document. It does not decide whether a bank may do it.
+
+| Function | Who | Approver | Rules |
+|---|---|---|---|
+| Record an attachment with its amount, a seizure, another legal restriction, a bank block or a block of debits, with its source, start and end | Operator, assigned | Another, assigned | ACC-01 to ACC-03, ACC-25, CHK-07, HND-01 |
+| Record the time at which the closing of an account takes effect, after the decision of the case. The rest becomes a debt to the former holder. This release has no function to pay it out | Operator, assigned | Another, assigned | ACC-01, ACC-26, SCT-06, HND-01 |
+| Record that it is established that the bank must give the money of a sent payment back, although nobody denied it and no result is proven | Operator, assigned | Another, assigned | SCT-18 |
+| End the assignment of a person to a case or a check. It works at once, also in an open session | The owner of the case | | CFG-05 |
+| Place or release a hold on the evidence of a case | Last decision maker or deputy, who see none of it | | OPS-05 |
+| Hand out a copy of the evidence of a case to a named person for a purpose and a period. The software makes the copy, and the remover deletes it with the rest | Last decision maker or deputy, who see none of it | The other of the two | OPS-05 |
 
 ## Functions for the people of the service
 

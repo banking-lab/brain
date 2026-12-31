@@ -2,7 +2,7 @@
 
 Proposal · 2026-12-31 · Opening page of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
-The choices below shape everything else. Each has a recommendation, the alternatives that were compared and what would change it. Six more notes complete the design. They are listed at the end. The design carries out what [[First-Release-Parts]] asks for and adds no duty, apart from what **What came first**, **What the design adds to the screens** and **One difference from the accepted specification** below name.
+The choices below shape everything else. Each has a recommendation, the alternatives that were compared and what would change it. Six more notes complete the design. They are listed at the end. The design carries out what [[First-Release-Parts]] asks for and adds no duty, apart from what **What came first**, **What the design adds for the staff** and **One difference from the accepted specification** below name.
 
 ## For the owner
 
@@ -23,12 +23,14 @@ The owner is asked to accept the technical design with the first four choices be
 
 **What came first.** The accepted specification asks for the exact words of the contracts and notices before the design is accepted. The owner accepted them on 31 December 2026, see [[Decision-Log]]. More sentences between the banks and the service were added after that: W17 to W20, a few words in W08 and W14, and more exact reasons in V01. With W17 to W20 two sides ask and say whether a message or money has arrived, or that a message was closed without effect. V01 gives the reason for a rejection. [[First-Release-Agreements]] lists them under **Added after the acceptance**. The rule on stolen keys, STK-01, was approved after the specification. It adds W21 to W30 there. They are read out on the telephone after a key is reported stolen, and W21 and W25 hold account numbers, W25 also the name of a payer. The law on personal data was not compared for this. A bank has only two operators. If a report suspects one of them, nobody can confirm that a payment set apart under this key is genuine, so it ends unpaid. [[First-Release-Supplement]] says what STK-01 and a few other points add to the screens, the parts and the texts, and it asks the owner to accept these sentences too. It needs its own yes, before the design or together with it. The design is written for both.
 
-**What the design adds to the screens.** The approved rule EXC-07 needs four actions that neither the accepted specification nor the supplement has. Accepting the design accepts them:
+**What the design adds for the staff.** The approved rule EXC-07 needs four actions that neither the accepted specification nor the supplement has. Accepting the design accepts them:
 
 - *B6.* An operator records what a payer says about a payment, at first and each later time. A payer who takes the denial back before the refund ends it.
 - *B6.* Two operators record that the bank itself found that nobody with authority ordered a payment.
 - *B7.* Compliance can record that it has sent a written report of a suspicion of fraud by the payer, before it has the proof that the authority received it. The refund then waits for this proof, at most until 23:00 on the last day of its deadline. This is our choice and not the words of the rule. A customer may wait a day longer, and a real bank would carry the legal risk. The supplement asks for the proof first. Because the money goes back at once, a proof of the next morning would then always come too late. If the owner accepts both, this line counts.
 - *B7.* Compliance records the date of the next check of a refund that is held back, and that the grounds no longer hold.
+
+A fifth addition writes a whole text, such as the answer to a complaint, with a second reader. Six more serve only the case runs, in which the judge plays the public cases of the rules. They record a restriction or the closing of an account, money that must go back although nobody denied the payment, the end of an assignment, and a hold on evidence or a copy of it. [[First-Release-Interface]] lists them under **States that only the case runs need**. Nobody can pay out the rest of a closed account in this release.
 
 A risk stays. If the bank itself finds that an order in its records came from nobody with authority, the payer gets the money back, but no approved rule lets the bank ask for the end of the waiting payment. It can still settle, and the bank is then short of the money.
 
