@@ -74,17 +74,8 @@ Reading the cases against the functions of the design showed that some could not
 |---|---|
 | Record an attachment, a seizure, another legal restriction, a bank block or a block of debits | Rows on ACC-01 to ACC-03, SCT-03 and CHK-07. The first draft of the design recorded a freeze only for a confirmed name or an opposition |
 | Let the closing of an account take effect | Rows on ACC-01, SCT-06 and HND-01 |
-| Record that the bank must give money back although nobody denied the payment | Rows on SCT-18 |
+| Decide that the bank must give money back although nobody denied the payment | Rows on SCT-18 |
 | End an assignment, place a hold on evidence, hand out a copy | Rows on CFG-05, MSG-09 and OPS-05 |
-
-The design has to settle these details before the owner is asked:
-
-| Row | What it needs |
-|---|---|
-| row 26 of [[Ordinary-Payment-Cases]], third run | An attachment whose amount nobody has recorded yet |
-| row 15 of [[Clearing-Cases]], third run | A link that is switched off at the service |
-| row 16 of [[Message-Trials]] | Somebody other than the owner of the case who can end the assignment, because the operator who loses it is the owner |
-| row 18 of [[Payment-Entry-Cases]], first two runs | A call without a check of the name, which no screen makes |
 
 ## New cases
 
@@ -235,7 +226,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 |---|---|---|
 | 2 | An order counts as received on Monday, so … | Text for the second run |
 | 13 | €100 waits with €99.99 of cover. BE asks … | Text for the last run |
-| 15 | €50 is queued on Monday at 17:00, and … | Marc pays the €10 to a number that nobody holds at BE. In the second run the setting is missing. The third run needs a link that is switched off |
+| 15 | €50 is queued on Monday at 17:00, and … | Marc pays the €10 to a number that nobody holds at BE. In the second run the setting is missing. For the third run the service starts again on Tuesday at 08:00 with a link that is declared as off |
 | 16 | A run declares €100 for BE, €30 for … | Without the €10 from the instant service |
 | 24 | BE sends an item of €50 at 10:00 … | Without the second run |
 
@@ -341,7 +332,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 4 | Delayed reply after a fictional release switch at … | One version of the messages from the set-up to the end |
 | 13 | For MSG-02 and CFG-05. Pay €50 from account … | Without account A2, because each customer has one |
 | 15 | For CFG-05 and MSG-02. Send K46 with an … | Without the recall to MA |
-| 16 | For CFG-05. Open a case with a declared … | The second operator loses the assignment while the bank still has the case |
+| 16 | For CFG-05. Open a case with a declared … | An administrator ends the assignment of the second operator |
 | 19 | Change versions at 00:00 without overlap. Receive an … | One version of the messages from the set-up to the end |
 | 25 | For PRF-03. Refuse a recovery for lack of … | Only the Return with MS03 and the unknown code, which is a listed text. MS03 stands for a closed account here. The refused recovery is left out |
 | 26 | For MSG-03, MSG-04, MSG-06 and MSG-08. Send an … | Version without its own check for the first message. The other three are listed texts |
@@ -432,7 +423,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 2 | BE's limit is €50. Ana orders €50.00, in … | The fourth run begins with a missing setting |
 | 10 | Eva orders €50 from Ana's account on 1 … | Nobody can give or lose a power over an account |
 | 17 | The item settles on 1 March at 12:00 … | Dora pays €20 to BE in the pass that brings the €50, so FR has too little for the Return |
-| 26 | An attachment covers €100 of Ana's €200, and … | The function must take an attachment whose amount is not known yet for the third run |
+| 26 | An attachment covers €100 of Ana's €200, and … | In the third run the attachment is recorded with an amount that is not known yet |
 
 ### Payment Check Cases
 
@@ -476,7 +467,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 12 | Ordinary and instant, one at a time: no … | Only ordinary payments |
 | 16 | Bo's account also belongs to Mia Roux. Ana … | No joint account and no second signature |
 | 17 | The payee is a company at FR with … | Without the company, because no company is a customer |
-| 18 | A program with Ana's rights sends an authorised … | The first two runs need a call that no screen makes |
+| 18 | A program with Ana's rights sends an authorised … | In the first two runs the test caller orders, because no screen makes such a call |
 | 22 | Ana and Mia must both sign for an … | No joint account and no second signature |
 
 ### Service Setup Cases
