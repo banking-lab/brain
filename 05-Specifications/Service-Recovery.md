@@ -149,7 +149,7 @@ An item that was rejected here can be paid only by a new order of the customer. 
 4. *An acceptance without a confirmation.* The payee's bank credits only when it has the confirmation of the settlement (INS-23). If neither bank has one, nobody was credited, and the item is rejected although the payee's bank had accepted.
 5. *A confirmation at one bank only* proves the settlement. If only the payee's bank has it, the payer's bank has long lifted the hold under INS-18. It then records its exposure under INS-18 and takes nothing from the customer by itself. The settlement does not prove that the payee can use the money. So the service also passes on the proof of the credit from the list of the payee's bank, even if it had done so before. Only with this proof does the payer's bank tell the customer under INS-19 that the money arrived.
 6. *Money going back* through this service has no deadline. If no source shows a result, it is rejected here, and the bank sends a new one with its own ID as **Money going back** in [[Clearing-Settlement]] allows.
-7. *No start at zero.* The service does not open with empty positions while the old ones are still being looked for. TIPS, the instant service of the Eurosystem, does this (S867). There the banks put new money in at once, and the central banks later pay the old balances in. In the lab only declared funding brings money, and nobody pays old balances in. Question 151 in [[Owner-Choices]] asks the owner.
+7. *No start at zero.* The service does not open with empty positions while the old ones are still being looked for. TIPS, the instant service of the Eurosystem, does this (S872). There the banks put new money in at once, and the central banks later pay the old balances in. In the lab only declared funding brings money, and nobody pays old balances in. Question 151 in [[Owner-Choices]] asks the owner.
 
 ## A contradiction after the opening
 
@@ -161,7 +161,7 @@ An item that was rejected here can be paid only by a new order of the customer. 
 
 ## If it takes too long
 
-1. *Aims.* Two hours from the loss to the opening if the second place is complete, and the end of the same day if the banks rebuild the list. EU law asks two hours, and payment by the end of the day, of payment systems that count as systemically important (S868). The lab assumes that its services are not. An aim never opens a service. Only the proof does.
+1. *Aims.* Two hours from the loss to the opening if the second place is complete, and the end of the same day if the banks rebuild the list. EU law asks two hours, and payment by the end of the day, of payment systems that count as systemically important (S873). The lab assumes that its services are not. An aim never opens a service. Only the proof does.
 2. *After four hours* the two people decide and record: go on with a new time, or stop trying. They decide again every four hours, and at night at least by 08:00. The banks hear each new time.
 3. *A bank is silent or has lost its own records.* The service asks again every 30 minutes and tells the other bank that it waits. Silence is no confirmation. If the bank comes back from a copy, it first ends **Restored copy** in [[Bank-Installation]], and it uses the signed messages of the service and the statements that the other bank holds only through the service.
 4. *Both ways fail.* If two people record that a part cannot be proven any more, the service opens no more in this run. Point 6 of **The store** then applies, and each payment without a proven result stays without one.
