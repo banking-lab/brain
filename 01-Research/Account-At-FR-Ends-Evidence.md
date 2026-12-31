@@ -1,6 +1,6 @@
 # Evidence on the end of a bank's account at FR
 
-Checked 31 December 2026. Question: when may or must a bank or its correspondent end the account between them, and what happens to open payments and the balance? See [[Account-At-FR-Ends]] for the proposals and [[Account-At-FR-Ends-Cases]] for the public cases. The lab is no bank, so these texts guide the proposals and oblige nobody here. S077, S335, S377 and S378 stand here without their address, because a link would change the record on which approvals of other rules rest. The address is in [[Source-Registry]].
+Checked 31 December 2026. Question: when may or must a bank or its correspondent end the account between them, and what happens to open payments and the balance? See [[Account-At-FR-Ends]] for the proposals and [[Account-At-FR-Ends-Cases]] for the public cases. The lab is no bank, so these texts guide the proposals and oblige nobody here. S077, S335, S377 and S378 stand here without their address, because a link would change the record on which approvals of other rules rest. The address is in [[Source-Registry]]. The rows of S377 and S378 there name other articles, and for S377 an edition one day older. The articles named here were read in the editions given here.
 
 | Source and locator | Finding | Limit |
 |---|---|---|

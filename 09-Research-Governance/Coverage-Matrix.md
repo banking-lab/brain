@@ -480,7 +480,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PAU-07 | [[Stopped-For-A-Time]] | policy | S830 S832 S833 S442 S681 | PAU-01 PAU-08 FBK-01 | [[Stopped-For-A-Time-Cases]] |
 | PAU-08 | [[Stopped-For-A-Time]] | policy | S830 S442 S683 | PAU-02 PAU-04 FBK-09 LAU-04 KEY-07 SYS-08 SVC-02 INF-09 | [[Stopped-For-A-Time-Cases]] |
 | COE-01 | [[Account-At-FR-Ends]] | policy | S258 S776 S271 S335 | MSG-03 SYS-09 | [[Account-At-FR-Ends-Cases]] |
-| COE-02 | [[Account-At-FR-Ends]] | policy | S834 S835 S378 S377 S258 S776 S271 | COE-01 SYS-09 INF-02 | [[Account-At-FR-Ends-Cases]] |
+| COE-02 | [[Account-At-FR-Ends]] | policy | S834 S835 S378 S377 S335 S258 S776 S271 | COE-01 SYS-09 INF-02 | [[Account-At-FR-Ends-Cases]] |
 | COE-03 | [[Account-At-FR-Ends]] | policy | S077 S335 | COE-02 CFG-03 COR-07 INF-02 UNF-01 UNF-02 UNF-03 | [[Account-At-FR-Ends-Cases]] |
 | COE-04 | [[Account-At-FR-Ends]] | policy | S258 S836 | COE-02 UNF-03 UNF-05 COR-08 | [[Account-At-FR-Ends-Cases]] |
 | COE-05 | [[Account-At-FR-Ends]] | policy | S834 S835 S836 S066 S378 | COE-04 LIQ-05 OWN-02 OWN-03 COR-02 DAY-02 | [[Account-At-FR-Ends-Cases]] |
