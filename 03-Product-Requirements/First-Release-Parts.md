@@ -1,6 +1,6 @@
 # Parts of the first release
 
-Proposal · 2026-12-31. This note says what each part of the software must do in the first release, seen from outside. [[First-Release-Behaviour]] is the start, with the four runs, the choices for the owner and the words used. [[First-Release-Screens]] has the screens. A rule comes before this note. If the two differ, this note is wrong.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]]. This note says what each part of the software must do in the first release, seen from outside. [[First-Release-Behaviour]] is the start, with the four runs, the choices for the owner and the words used. [[First-Release-Screens]] has the screens. A rule comes before this note. If the two differ, this note is wrong.
 
 A *part* is a group of duties and no decision about programs, stores or machines. The technical design can join or split parts, as long as each duty is met and the separations below hold.
 

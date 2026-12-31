@@ -1,6 +1,6 @@
 # Screens of the first release
 
-Proposal · 2026-12-31. This note says what each person of the first release sees and does. [[First-Release-Behaviour]] is the start, with the four runs, the choices for the owner and the words used. [[First-Release-Parts]] says what the software does behind the screens. A rule comes before this note. If the two differ, this note is wrong.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]]. This note says what each person of the first release sees and does. [[First-Release-Behaviour]] is the start, with the four runs, the choices for the owner and the words used. [[First-Release-Parts]] says what the software does behind the screens. A rule comes before this note. If the two differ, this note is wrong.
 
 A *screen* is a set of facts and actions that belong together, not a drawing. The design decides on layout, colours and the number of pages. The program interface offers the functions of the staff in this note with the same rights, facts and words. Each screen has a number, and the last column of each table names the rules. Their public cases stand in the notes that **Trace** in [[First-Release-Behaviour]] names.
 

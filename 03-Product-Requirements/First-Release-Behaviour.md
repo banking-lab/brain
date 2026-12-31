@@ -1,6 +1,6 @@
 # Behaviour of the first release
 
-Proposal · 2026-12-31 · Functional specification of [[First-Release]]. The owner has not accepted it. It lets nobody build.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Functional specification of [[First-Release]]. It approves no rule and lets nobody build.
 
 ## The release on one page
 
