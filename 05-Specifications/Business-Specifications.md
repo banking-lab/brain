@@ -67,6 +67,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[First-Customers]] | CUS | How a made-up person becomes a customer in the first release, gets a login, signs in and loses it, with [[Customer-Side-Cases]] |
 | [[Account-View]] | VEW | What a person sees of an account and its payments between two statements, with [[Account-View-Cases]] |
 | [[Dispute-Basics]] | DSP | Short rules for a denied, wrong, doubled or missing ordinary payment between BE and FR, the requests between the banks, complaints and wrong texts, with [[Dispute-Cases]] |
+| [[Dispute-Setup]] | DSP | The way for messages between the banks, books, texts, view, rehearsal and checks for such disputes, with [[Dispute-Setup-Cases]] |
 | [[Customer-Complaints]] | CPL | What counts as a complaint, when it is answered, what the answer says and where the customer can go next, with [[Customer-Complaint-Cases]] |
 | [[Account-Mandates]] | MND | How the power of an agent or a director is recorded, changed and ended, and how somebody joins or leaves a joint account, with [[Account-Mandate-Cases]] |
 | [[First-Logins]] | FLG | How a holder, an agent or a signer gets a login for the first time and links a device, with [[First-Login-Cases]] |
