@@ -127,6 +127,10 @@ class ReleaseTests(TestCase):
                 self.assertIn("names " + missing, self.run_release()[1])
         self.write(release.TRACES[2], "| P2 | ZZ-01, ZZ-02 |")
         self.assertIn("names 0 of", self.run_release()[1])
+        # A rule that is only recognised needs no screen.
+        self.listing("| One | ZZ-01 | ZZ-02 |")
+        self.write(release.TRACES[2], "| P2 | ZZ-01 |")
+        self.assertIn("names 0 of", self.run_release()[1])
 
     def test_a_shorter_list_shows_next_to_main(self):
         self.assertIn("The list holds 1 and 1 rules in 1 parts. On main: unknown here.", self.run_release()[1])

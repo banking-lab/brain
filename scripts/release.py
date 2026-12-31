@@ -125,7 +125,8 @@ def changes(found, before):
     return [f"{name} against main: {' '.join(rules)}" for name, rules in lists if rules]
 
 
-# The parts of the specification that say what carries out each rule.
+# The parts of the specification that say what carries out each rule. The table of Behaviour lists cases by group and proves
+# no screen or part. The supplement counts from its first draft, because this line asks what nobody has written yet.
 TRACES = [f"03-Product-Requirements/First-Release-{name}.md" for name in ("Screens", "Parts", "Supplement")]
 
 

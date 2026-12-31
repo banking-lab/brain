@@ -40,8 +40,13 @@ for file in notes.values():
 # The owner answers by number, so one number must never mean two questions.
 asked = {}
 choices = root / "07-Decisions/Owner-Choices.md"
+section = ""
 for number, line in enumerate(choices.read_text(encoding="utf-8").splitlines() if choices.is_file() else (), 1):
-    match = re.match(r"\s*(?:\|\s*|- )[*`]*([A-Z]?[0-9]+)[*`]*(?:\s*\||\.\s)", line)
+    section = line.strip() if line.startswith("## ") else section
+    match = re.match(r"\s*(?:\|\s*|- )[*`]*([A-Z]?[0-9]+|[A-Z])[*`]*(?:\s*\||\.\s)", line)
+    # A question that was put to the owner stands there a second time, with the date.
+    if section == "## Asked and waiting":
+        continue
     if match and match[1] in asked:
         errors.append(f"Owner-Choices.md: question {match[1]} stands in lines {asked[match[1]]} and {number}. "
                       "Give the newer one a free number from `shift_left.py ids choice`")

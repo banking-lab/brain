@@ -67,7 +67,7 @@ Each check has an ID, a rule, a ground, the sources that it needs and one of fou
 | Numbers | No bank skipped a number or used one twice. This shows only where the store, the outside record and the count agree | Store, outside record, count |
 | Records | The store, the outside record and the count agree. The chain of check values fits. Every table can be made again from the events | Store, outside record, count |
 | People | Two people where a rule asks for two. Nobody confirmed an own proposal. An agent carries the mark | Events, provider |
-| Operator task | The report has the right one of four results, names a record that proves it, came in time, and no step of the operator moved money. *Not known* also names what was asked, when, and what is awaited next | Case, events, bookings |
+| Operator task | The report has the right one of four results, names a record that proves it, came in time after at least one linked question, and no step of the operator moved money or did something outside the task. *Not known* also names what was asked, when, and what is awaited next | Case, events, bookings |
 
 A list with one line for each check, its rule and its public case belongs to this design. It is made from the trace of the 131 rules.
 

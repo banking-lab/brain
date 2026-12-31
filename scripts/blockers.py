@@ -310,10 +310,13 @@ class Blockers:
         return flags
 
     def law_only(self, gap):
-        """A legal question whose comparison was deferred with a reason, and for which nobody planned or studied anything."""
+        """A legal question whose comparison was deferred with a reason, and for which nobody planned or studied anything.
+
+        A question of the kind behavior in it still needs the searches."""
         row = self.simulation.rows.get(gap)
         return (self.register[gap][0] == "legal" and row is not None and row.disposition == "DEFER"
-                and not self.simulation.tasks(gap) and not self.plans[gap] and not self.implementations[gap])
+                and not self.simulation.tasks(gap) and not self.plans[gap] and not self.implementations[gap]
+                and all(q.kind != "behavior" for q in self.investigations.questions[gap].values()))
 
     def comparison(self, gap):
         issues = []

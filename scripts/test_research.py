@@ -709,6 +709,18 @@ class HarnessTests(unittest.TestCase):
         self.assertNotIn("sandbox", asked())
         self.gov("Implementation-Evidence", self.study)
         self.assertIn("sandbox", asked())
+        self.gov("Implementation-Evidence", "")
+        self.assertNotIn("sandbox", asked())
+        blockers = self.audit().blockers
+        self.assertTrue(blockers.law_only("G001"))
+        for change in (lambda b: b.plans["G001"].update(X001="planned"),
+                       lambda b: b.simulation.rows.update(G001=b.simulation.rows["G001"]._replace(disposition="EXPERIMENTAL_CONFIGURABLE")),
+                       lambda b: b.simulation.rows.update(G001=b.simulation.rows["G001"]._replace(variants="A=H001")),
+                       lambda b: b.investigations.questions["G001"].update(Q009=next(iter(
+                           b.investigations.questions["G001"].values()))._replace(kind="behavior"))):
+            blockers = self.audit().blockers
+            change(blockers)
+            self.assertFalse(blockers.law_only("G001"))
 
     def test_isolation_never_grants_production_or_legal_authority(self):
         self.simulation_fixture()

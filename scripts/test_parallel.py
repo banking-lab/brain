@@ -247,7 +247,7 @@ class ChoiceTests(Repository):
         self.assertIn("choice next unused: 21", self.output(parallel.report_ids, ["choice"])[1])
         self.commit((parallel.CHOICES, self.base.replace("9 to 11", "9 to 30")))
         self.assertIn("choice next unused: 31", self.output(parallel.report_ids, ["choice"])[1])
-        self.commit((parallel.CHOICES, self.base + "| 40 | Theirs? |\n"))
+        self.commit((parallel.CHOICES, self.base + "| **40** | Theirs? |\n"))
         self.git("update-ref", "refs/remotes/origin/other", "HEAD")
         self.git("reset", "-q", "--hard", "main")
         self.assertIn("choice next unused: 41", self.output(parallel.report_ids, ["choice"])[1])
@@ -282,6 +282,14 @@ class ChoiceTests(Repository):
                 self.assertIn("question 7 stands in lines 5 and", run().stderr)
         self.commit((parallel.CHOICES, self.base + "- A1. One?\n- A1. Two?\n"))
         self.assertIn("question A1 stands", run().stderr)
+        self.commit((parallel.CHOICES, self.base + "| B | One? |\n| B | Two? |\n"))
+        self.assertIn("question B stands", run().stderr)
+        asked = "\n## Asked and waiting\n\n| No. or subject | Asked on |\n|---|---|\n| 7 | 1 May |\n\n## Next\n\n"
+        self.commit((parallel.CHOICES, self.base + asked))
+        self.assertEqual(run().returncode, 0, run().stderr)
+        self.assertEqual(parallel.choice_rows(self.base + asked)[7].strip(), "Pay at once? |")
+        self.commit((parallel.CHOICES, self.base + asked + "| 7 | Another? |\n"))
+        self.assertIn("question 7 stands", run().stderr)
         self.commit((parallel.CHOICES, self.base + "| 9 | Open? |\n| Keys | 7 |\n\n7 days are enough. A1 too.\n"))
         self.assertEqual(run().returncode, 0, run().stderr)
 
