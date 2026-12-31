@@ -79,9 +79,9 @@ A request that the bank recorded after the sending stops nothing. The bank revie
 
 If the bank decides earlier that it refuses the order, it ends it and tells the payer at once. It does not wait for the last window.
 
-**After a crash.** A stored instruction that is proven not to have left the bank is delivered after the restart if its last window has not passed. **A restriction after the sending** names the exception. An instruction whose delivery is uncertain is not sent again, neither under the same nor under a new ID, until it is proven that it has not left. SCT-21 asks for its state. A receipt for a file proves nothing about an item in it. If it is proven that nothing has left and nothing can still leave, the bank moves the payable back to the deposit once, as SCT-04 does.
+**After a crash.** A stored instruction that is proven not to have left the bank is delivered after the restart if its last window has not passed. There are two exceptions. **A restriction after the sending** names the first one. The second one is a doubt, recorded before the delivery, that the person had the right when the order was placed. The delivery then waits for a decision, as an unsent order does. An order that was given without valid consent is never delivered, and the money goes back at once when this is established. Once the payer has the money back for any reason, an instruction that is proven not to have left is never delivered either. An instruction whose delivery is uncertain is not sent again, neither under the same nor under a new ID, until it is proven that it has not left. SCT-21 asks for its state. A receipt for a file proves nothing about an item in it. If it is proven that nothing has left and nothing can still leave, the bank moves the payable back to the deposit once, as SCT-04 does. If the payer already has the money back, the payable clears that exposure instead.
 
-**A restriction after the sending.** ACC-25 applies. If a legal restriction is recorded while it is proven that the instruction has not left the bank, the delivery waits for the decision under **Limit** in [[Account-Change-Basics]]. If nobody has decided by the last window, nothing leaves any more, and the payable goes back to the deposit once under ACC-26. A bank block or a request to close that is recorded after the sending does not stop the delivery. If a block or a closing was recorded before and should have stopped the order, ACC-25 says what follows.
+**A restriction after the sending.** ACC-25 applies. If a legal restriction is recorded while it is proven that the instruction has not left the bank, the delivery waits for the decision under **Limit** in [[Account-Change-Basics]]. If nobody has decided by the last window, nothing leaves any more, and the payable goes back to the deposit once under ACC-26. If the payer already has the money back, the payable clears that exposure instead. A bank block or a request to close that is recorded after the sending does not stop the delivery. If a block or a closing was recorded before and should have stopped the order, ACC-25 says what follows.
 
 ## From the sending to the end
 
@@ -105,6 +105,7 @@ If the bank decides earlier that it refuses the order, it ends it and tells the 
 | What is proven later | What the bank does |
 |---|---|
 | The service rejected or cancelled the item | Clear the payable against the exposure. Nothing more for the payer |
+| The instruction never left and can no longer leave | Clear the payable against the exposure. Nothing more for the payer |
 | The item settled | Clear the payable against the settlement asset. The exposure stays open, and the payer keeps the money. [[Unfinished-Payments]] has a draft on how the bank may ask for it |
 | The item settled and then came back | The money that came back reduces the exposure instead of paying twice |
 | The rejection that led to the credit was false, and the item settled | The settlement stands. Debit the exposure and credit the settlement asset. The payer keeps the money |
@@ -134,7 +135,7 @@ The service answers with its record of the item and the bank's position. The net
 | Cancelled before settlement | SCT-04, also if the bank did not expect the answer. If the payer was never debited for this item, nothing is credited. [[Transfer-Recovery]] says when a bank asks for a cancellation |
 | Still waiting in the queue | Record it and go on with step 4 |
 | Received but isolated, so that it has no result yet | Record it and alert operations at once. It is neither waiting in the queue nor rejected. Go on with step 4 |
-| No such item | Alert operations at once. Deliver the stored instruction if it is proven that it has not left the bank, nothing holds the delivery under ACC-25 and its last window has not passed. It is no proof of a failure. Go on with step 4 |
+| No such item | Alert operations at once. Deliver the stored instruction if it is proven that it has not left the bank, nothing holds the delivery under **After a crash** or ACC-25 and its last window has not passed. It is no proof of a failure. Go on with step 4 |
 | The answer does not agree with that entry or with an earlier proven result | REC-07. Post nothing from either of them alone |
 | None | Record it. Go on with step 3 or, if the question is proven to have arrived, with step 4 |
 
@@ -180,4 +181,5 @@ The sources support the seven rules under **External constraints**. They do not 
 - to let the payer keep the money if the payment turns out to have settled after a refund
 - to stop the tests at the first reason for a refusal
 - that only a person who can order at that time may ask to withdraw
+- to hold back an instruction that has not left while it is in doubt that the person had the right to order, and never to deliver it once the payer has the money back. Both have a legal risk. If the order was valid and misses its last window, the bank has not carried it out and may owe the loss (S077 Articles 79(2), 83 and 89)
 - the exposure account and the way it is cleared.
