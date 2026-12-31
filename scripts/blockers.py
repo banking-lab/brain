@@ -27,7 +27,17 @@ else:
 # An entry can permit or stop a run without naming the plan.
 EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental"
 # "G001 to G008" names each gap in it.
-SPAN = re.compile(r"\b([GHIQX])([0-9]{3,})(?: ?[-–] ?| to | through | until )\1?([0-9]{3,})\b", re.I)
+SPAN = re.compile(r"\b([GHIQX])([0-9]{3,})(?:\s*(?:[-–—]|\.\.+)\s*|\s+(?:up\s+)?(?:to|through|until)\s+)(?:\1)?([0-9]{1,4})\b", re.I)
+
+
+def in_span(key, text):
+    for letter, first, last in SPAN.findall(re.sub(r"[*`]", "", text)):
+        end = int(first[:-len(last)] + last) if len(last) < len(first) else int(last)
+        # A far larger second number is a year or an amount.
+        if key[0] == letter.upper() and int(first) <= int(key[1:]) <= end < int(first) + 1000:
+            return True
+    return False
+
 
 COMMANDS = {
     "interpret": "compare legal readings, challenge and remaining risks",
@@ -194,9 +204,7 @@ class Blockers:
         keys = {gap, *self.plans[gap], *self.implementations[gap], *self.options[gap], *self.investigations.questions[gap]}
         named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(keys))) + r")\b|" + EXPERIMENT, re.I)
         lines = "\n".join(line for line in without_records(self.audit.log).splitlines() if line.strip())
-        spans = lambda entry: any(key[0] == letter.upper() and int(first) <= int(key[1:]) <= int(last)
-                                  for letter, first, last in SPAN.findall(entry) for key in keys)
-        return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry) or spans(entry)]
+        return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry) or any(in_span(key, entry) for key in keys)]
 
     def work_revision(self, gap):
         inputs = [self.audit.decisions.revision(gap), self.register.get(gap),

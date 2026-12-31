@@ -83,7 +83,8 @@ class CarefulTests(TestCase):
                       "## Approval\n\nThe owner approved these. The entry approves no run.\n\n"
                       f"- Owner approved ZZ-01 {line}\n- Independent review passed ZZ-01 {line}\n\n",
                       f"## Old\n\n- Withdrawn 2026-01-01, the text changed. Owner approved ZZ-01 {line}\n\n",
-                      "## Simulated names\n\nEvery name in the lab is simulated.\n\n"):
+                      "## Simulated names\n\nEvery name in the lab is simulated.\n\n",
+                      "## Others\n\nG000 and G009 differ. G002 to G008 and G000 - 2026-12-31 stay as they are. So does T000 to T002.\n\n"):
             with self.subTest(entry):
                 self.write(path, head + entry + rest)
                 self.assertEqual(work(), before)
@@ -98,7 +99,7 @@ class CarefulTests(TestCase):
                       "## Tool\n\nThe simulator is ready.\n\n", "## Scope\n\nG001 leaves the first version.\n\n",
                       "## Study\n\nI003 is no longer available.\n\n", "## Q001\n\nThe lab waits.\n\n",
                       "## Reading\n\nH001 is out.\n\n", "## Scope\n\nG000 to G008 leave the first version.\n\n",
-                      "## Stop\n\nX000–002 are over.\n\n", "## Stop\n\nEvery test\nrun is over.\n\n",
+                      "## Stop\n\n**X000**–3 are over.\n\n", "## Stop\n\nEvery test\nrun is over.\n\n", "## Stop\n\nThe pilot is over.\n\n",
                       "## Permit\n\n- Owner approved X001 on an isolated build.\n\n",
                       f"## Permit\n\n- Owner approved X001 {line}\n\n",
                       f"## Permit\n\n- Owner approved X001 on the isolated build sha256:{line}\n\n",
