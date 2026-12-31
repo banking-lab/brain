@@ -22,8 +22,8 @@ Checked 31 December 2026. Question: who can reserve or block money on the accoun
 ## What this means for the proposals
 
 - None of the five contracts of banks (S834, S835, S911 to S913) lets the other bank reserve money for one payment, as far as they were read. The bank that keeps the account carries out, refuses or lets the payment wait. The rule that nobody reserves follows this practice.
-- The nearest real reservation is that of the central banks (S910). It solves a problem that FR does not have, because many payments wait there. It is the other choice in question 164.
-- Three contracts (S835, S911, S912) let the bank take back a wrong credit without asking. The draft blocks the money for two days, asks and then decides. That is slower for FR and safer for the owner. It is question 165. All three rest on a clause of the contract, so the draft asks for one too.
+- The nearest real reservation is that of the central banks (S910). It solves a problem that FR does not have, because many payments wait there. It is the other choice in question 165.
+- Three contracts (S835, S911, S912) let the bank take back a wrong credit without asking. The draft blocks the money for two days, asks and then decides. That is slower for FR and safer for the owner. It is question 166. All three rest on a clause of the contract, so the draft asks for one too.
 - For the amount and the end of an attachment or a freeze the draft uses the rules for a company's account in [[Account-Lifecycle]]. That these rules fit the account of a bank is a reading.
 
 - No text that was read protects the ordinary account of a commercial bank at another bank from its creditors. The texts protect central banks and payment systems by name (S335, S346), which speaks against a further unwritten exception. This is a reading and no ruling.
