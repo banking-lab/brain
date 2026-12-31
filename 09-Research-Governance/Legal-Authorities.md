@@ -280,3 +280,13 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E674 | G014 | FR | official | applicable | 2026-12-29 | S904 Court of Cassation, commercial chamber, published. An order of July 2018, under the text before 6 August 2018 | Three rulings of the same day, 24-17.780, 24-18.534 and 24-19.776, say the same in paragraph 4 on orders of 2020 to 2022, under the present text |
 | E675 | G014 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
 | E677 | G016 | FR | official | historical | Ruling of 2010 on payments of 2003, before the special payment rules | S907 Court of Cassation, commercial chamber, unpublished, official open data | Appeal ruling: Lyon, 15 January 2008, read only in the annex |
+| E678 | G020 | EU | official | applicable | 2026-12-29 | S077, consolidated edition of 17 January 2025 | No later change to these articles. See [[Official-Law-Check]] |
+| E679 | G020 | BE | official | applicable | 2026-12-29 | S186 through 4 August 2026. [[Belgian-Bill-Check]] shows no later change in any text that Parliament voted | - |
+| E680 | G020 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
+| E681 | G020 | FR | official | historical | Ruling of 2023 on payments of November 2010 | S915, the file of the court's own site | No later ruling on this case was found |
+| E682 | G020 | FR | official | historical | Ruling of 2010 on payments of 2003, before the special payment rules | S907, unpublished, official open data | The page of the court refuses automated reading. The open data hold the same text |
+| E683 | G020 | FR | reproduction | unconfirmed | 1978 ruling before the payment services rules | S386 in the Juricaf copy | No later confirmation searched |
+| E684 | G020 | FR | official | applicable | 2026-12-29 | S573 | - |
+| E685 | G020 | EU | official | applicable | 2026-12-29 | S763, official text | - |
+| E686 | G020 | BE | reproduction | unconfirmed | Updated to 2 April 2026, unofficial | S372 | The official portal refused access for G015 |
+| E687 | G020 | FR | reproduction | unconfirmed | As read for G016 on 29 December | S378 | See [[Official-Law-Check]] |

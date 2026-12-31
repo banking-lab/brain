@@ -6,10 +6,10 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 
 ## In short
 
-- 19 legal questions are open, most of them in more than one country. On 30 December there were 18. Three on payments with Morocco have since dropped out, because the law answers them or they are no question of law. That search left four narrower ones.
-- 12 of them wait for a direction. Many have the same careful answer, so there are five choices, L1 to L5.
+- 20 legal questions are open, most of them in more than one country. On 30 December there were 18. Three on payments with Morocco have since dropped out, because the law answers them or they are no question of law. That search left four narrower ones. On 31 December the one on a dead person's login was split, because only BE and FR are ready for a choice.
+- 13 of them wait for a direction. Many have the same careful answer, so there are five choices, L1 to L5.
 - For the other seven the owner has chosen a careful result, see L6 to L8.
-- 25 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
+- 26 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
 - In most cases the drafts already contain a careful result. A yes then keeps that direction. **New** marks a result that would change a draft.
 - The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. The owner has chosen, and SCT-23 drafts it. Until a release takes that rule a person decides. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
 - A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L6 to L8 have come as far as the pick.
@@ -22,7 +22,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 | L2 | A freeze reaches a payment that could still be stopped | G015 | 4 of the 13 |
 | L3 | Money that arrives or stays on such an account | G015, G016, G017 | the same 13 |
 | L4 | The bank wants money for itself or corrects its mistake | G015, G017 | 9 of the 13 |
-| L5 | An order with a dead person's login | G016 | 4 of the 13 |
+| L5 | An order with a dead person's login | G020 for BE and FR, G016 for MA | DLG-01, and 4 of the 13 |
 | L6, chosen | A payment between Europe and Morocco | G018, G019 | 5. Six more hold G003, which the law and a choice of the owner have settled in the main |
 | L7, chosen | An instant payment without a result and the daily limit | G002 | 5 |
 | L8, chosen | An ordinary payment without proof of arrival | G014 | 2, SCT-22 and SCT-23 |
@@ -132,19 +132,18 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Example.** A holder dies on Monday. On Tuesday somebody sends €50 with the login. The bank hears of the death on Friday.
 
-**Suggestion.** Use the result of the draft. The holder did not order this payment. The bank gives the €50 back to the estate at once, and at the latest by the end of the next business day. The money stays apart until a person decides whether the bank may claim it back. At BE and FR a report after 13 months goes to a person instead.
+**BE and FR.** No source found decides whether the bank must give the money back, see [[Dead-Holder-Login-Law]]. The question is now a gap of its own, G020, with the draft rule DLG-01 in [[Dead-Holder-Logins]]. Number 167 in [[Owner-Choices]] holds two exact texts.
 
-**Who can lose.** The bank, if a court later protects a bank that did not know. Relatives who paid a real bill get the same treatment.
+- *Suggested.* The bank gives the €50 back to the estate at the latest by the end of the next business day, also without a mistake of its own. The money stays apart until a person has decided whether the bank may take any of it back. The bank can lose the money. Relatives who paid a real bill get the same treatment.
+- *The other way.* The debit stands if the bank shows that it did not know of the death and that the order passed every check. The heirs then have to find the person who ordered it.
 
-**Another way.** Protect the bank as long as nobody told it. A French ruling of 2010, the report of one of 2023 and the title of a Moroccan ruling of 2026 point there.
-
-**What must come first.** Somebody has to read two rulings, the French one of 2023 and the Moroccan one of 2026, because they may decide this case or come close to it. The French one is reported to concern card payments, and of the Moroccan one only the title is known. Until then the lab cannot offer exact words. Both sites refuse automated reading, and a person can probably open them: [Bordeaux](https://www.courdecassation.fr/decision/657806a2ba3a458318c81409) and [Casablanca](https://www.jurisprudence.ma/decision/responsabilite-bancaire-labsence-de-notification-du-deces-du-titulaire-du-compte-par-les-heritiers-exonere-la-banque-pour-les-operations-effectuees-post-mortem-ca-com-casablanca-2026/).
+**MA.** The older suggestion to give the money back there too is now doubtful. A ruling of Casablanca of 2026 seems to say that the bank is not liable if the heirs did not tell it of the death, unless it is proven that it knew. Only a short summary by somebody else is public, and the ruling was not read. Until somebody has read it, the lab offers no exact words for MA. The case stays in G016.
 
 | Country | What the sources show | What no source settles |
 |---|---|---|
-| BE | A payment without the payer's consent is not authorised, whatever the bank knew. The banking ombudsman gave a non-binding opinion in 2010 on a debit after a death that nobody competent had ordered. The bank should repay what went beyond a reasonable funeral and did not follow it. That bank knew of the death | An order while the bank did not know |
-| FR | The same payment rule. A ruling of 1978 makes the bank prove that it did not know. A ruling of 2010 found no fault of a bank that was not shown to know, for two transfers made two and three days after the death, probably over the internet with the access codes. The family had asked for damages, and the payments were older than today's refund rule. The ruling of Bordeaux of 11 December 2023 on card payments after a death is known only from a report | The same |
-| MA | Paying on an order that neither the holder nor an agent signed does not free a bank | Whether the bank is free as long as the heirs have told it nothing |
+| BE | A payment without the payer's consent is refunded, and the text names no mistake of the bank. Three banks accept no blame for orders carried out before they are told of a death. The banking ombudsman gave a non-binding opinion in 2010 on a bank that knew of the death | Whether the refund rule covers an order while the bank did not know, and whether the heirs can use it |
+| FR | The same payment rule. In 2010 the highest court and in 2023 the court of appeal in Bordeaux found no mistake of a bank that was not shown to know. In both cases the family had asked for damages. A ruling of 1978 makes the bank prove that it did not know | The same |
+| MA | Paying on an order that neither the holder nor an agent signed does not free a bank. The summary of the Casablanca ruling points the other way | Whether that ruling says what the summary says |
 
 **Who can settle it.** A lawyer in each country.
 
@@ -227,7 +226,7 @@ Neither is in [[Knowledge-Gaps]] yet. Both need a question of their own before t
 
 ## Questions for a lawyer
 
-This is not the same list of 19. It joins and splits the recorded questions, whose numbers stand in brackets. All facts are made up. The customer is a private person unless the question says otherwise, the account is in euros, and the payment is an ordinary transfer that the banks settle through a clearing service. At MA the facts differ. The account is in dirhams, and the payment goes abroad in euros through the account that MA has at FR. The dirhams are held and debited later. Instead of a service, FR would be asked to stop it. Please say which text or ruling an answer rests on and how certain it is.
+This is not the same list of 20. It joins and splits the recorded questions, whose numbers stand in brackets. All facts are made up. The customer is a private person unless the question says otherwise, the account is in euros, and the payment is an ordinary transfer that the banks settle through a clearing service. At MA the facts differ. The account is in dirhams, and the payment goes abroad in euros through the account that MA has at FR. The dirhams are held and debited later. Instead of a service, FR would be asked to stop it. Please say which text or ruling an answer rests on and how certain it is.
 
 **For Belgium, France and Morocco, each for its own law**
 
@@ -236,7 +235,7 @@ This is not the same list of 19. It joins and splits the recorded questions, who
 3. The same with the death of the customer, and with a judgment that a person can no longer decide alone. The bank learns of it (a) before the sending, (b) between sending and settlement, (c) after the settlement. (Q030)
 4. The customer is a company. A judgment opens (a) a liquidation or bankruptcy, (b) a reorganisation in which the company keeps control. The €50 paid (c) an invoice from before the judgment, (d) a new one. May the debit stand? Can the bank claim the €50 from the payee, also if it knew? (Q031)
 5. A and B have a joint account on which each may order alone. B orders €50, and then A dies, can no longer decide alone, goes bankrupt or enters a reorganisation. The bank learns of it (a) before and (b) after the settlement. May the payment be completed? May B go on ordering? Does an objection of one heir stop a payment that has left, or new orders? What if nobody can find the agreement on who may sign? At MA, may the other holder or an heir withdraw B's payment before the debit? (Q034, Q035, Q036)
-6. A customer dies on Monday. Somebody uses the login on Tuesday, and the heirs tell the bank on Friday. Must the bank repay? Does it matter that the customer had kept the login carelessly? (Q037)
+6. A customer dies on Monday. Somebody uses the login on Tuesday, and the heirs tell the bank on Friday. Must the bank repay? Does it matter that the customer had kept the login carelessly? Can the heirs ask for the refund, or only for damages? (Q037, Q050)
 7. The joint account of A and B holds €200. A creditor of A alone claims €500. (a) Each may order alone, (b) both must sign. How much is blocked, and what must B prove? (Q038)
 8. €80 arrives after the attachment, the death or the judgment. Who gets it? May the bank pay one heir a share, or pay the person who only has the use of the estate? Can a creditor of one heir attach that share? (Q023, Q032)
 9. The bank credited €30 by mistake, and then an attachment arrived. May the bank take the €30 back without the holder or the court? (Q023)

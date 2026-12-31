@@ -136,3 +136,8 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M144 | G019 | K043 | E650 | Terms of a payment institution | different | different | silent | Nothing on money from abroad |
 | M145 | G004 | K016 | E670 | Zürcher Kantonalbank, terms of 2013 | different | same | documented | The customer bears gains and losses when a payment is given back |
 | M146 | G004 | K016 | E671 | ICBC Paris, terms of 2026 | different | unclear | documented | The customer bears the loss or gain when a credit in foreign currency is taken back |
+| M147 | G020 | K046 | E688 | Belgian terms | same | unclear | documented | No liability for orders carried out before notice. Who gave the order is not said |
+| M148 | G020 | K046 | E691 | Belgian terms | same | unclear | documented | No blame for orders carried out before notice. Who gave the order is not said |
+| M149 | G020 | K046 | E692 | Belgian terms | same | unclear | documented | No blame before notice. Who gave the order is not said |
+| M150 | G020 | K046 | E693 | Belgian terms | same | different | silent | Names only orders that the holder gave before the death |
+| M151 | G020 | K046 | E697 | Dutch terms, joint account | different | same | documented | The bank may carry out orders until it is told in writing. The Dutch body applied this to payments with the dead holder's card |

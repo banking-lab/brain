@@ -243,6 +243,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-32 | [[Holder-Change-Basics]] | policy | S077 S250 S340 | ACC-02 ACC-25 ACC-26 | [[Holder-Change-Cases]] |
 | ACC-33 | [[Holder-Change-Basics]] | policy | S250 S345 S371 S378 S408 S442 | ACC-15 ACC-30 ACC-29 | [[Holder-Change-Cases]] |
 | ACC-34 | [[Holder-Change-Basics]] | policy | S378 S380 S442 S474 | ACC-02 ACC-33 | [[Holder-Change-Cases]] |
+| DLG-01 | [[Dead-Holder-Logins]] | policy | S077 S186 S762 | ACC-15 ACC-30 EXC-10 | [[Dead-Holder-Login-Cases]] |
 | CFG-06 | [[Account-Lifecycle]] | policy | S077 | CFG-05 | [[Lifecycle-Cases]] |
 | CFG-07 | [[Bank-Administrators]] | policy | - | CFG-05 | [[Bank-Setup-Cases]] |
 | BKS-05 | [[Book-Controls]] | policy | S332 S250 | BKS-01 ACC-10 ACC-11 ACC-12 ACC-13 ACC-14 | [[Book-Cases]] |
