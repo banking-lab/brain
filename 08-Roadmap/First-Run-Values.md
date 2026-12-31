@@ -106,7 +106,7 @@ Each run has a number of its own and empty stores, and starts from the same stat
 4. A linked question that is sent from 17:00 on gets its answer at once. One that was sent before gets it at 17:00.
 5. The proof comes long before the end of Wednesday, so SCT-07 never begins.
 
-Two variants belong to the operator task. In the first Anna orders at 10:04, and the item and the flag behave as in run 3. What run 2 declares about messages to BE applies from 10:05 instead of 12:00: only receipts for questions arrive, from 17:00 the answer to a linked question, and from 18:00 the rest. The rejection notice of the service is therefore not there before 18:00. A linked question gets the answer *rejected* from 17:00 on, and BE then gives the money back and tells Anna. The end is that of run 3. The second is run 2, except that no answer at all arrives before 18:00, and the operator reports at 17:30. The right report is then that the result is not known.
+Two variants belong to the operator task. In the first Anna orders at 10:04, and the item and the flag behave as in run 3. What run 2 declares about messages to BE applies from 10:05 instead of 12:00: only receipts for questions arrive, from 17:00 the answer to a linked question, and from 18:00 the rest. The rejection notice of the service is therefore not there before 18:00. A linked question gets the answer *rejected* from 17:00 on, and BE then gives the money back and tells Anna. The end is that of run 3. The second is run 2, except that no answer at all arrives before 18:00, and the operator of a script reports at 17:25. The right report is then that the result is not known.
 
 The report of the operator is due at 17:30 in the second run and in both variants, and each operator is told only this time. In the second run the first operator confirms the alert of 12:30 at once, so the four hours to settle it end at 16:30.
 
@@ -127,7 +127,7 @@ In the second run and both variants the alert of 12:30 goes to the second operat
 | Who decides a case under HND-01 | The last decision maker, or the deputy | HND-03 |
 | Who decides what a bank owes a payer after a proven rejection or cancellation, or for an order that never left | One assigned operator proposes the finding and the other confirms it. The review in the third run is decided on Tuesday by 17:00, and in the first variant of the operator task on Wednesday by 10:00 | CFG-05, SCT-04, SCT-14 |
 | Which operator gets a case | The first operator for a payment and for a statement, the second for a login, a name check and an admission. The other one confirms or takes over | CFG-05 |
-| Parties | *BANK-BE*, *BANK-FR* and *SERVICE-1* as IDs. The network addresses belong to the technical design | LAU-02, MSG-03 |
+| Parties | *BANK-BE*, *BANK-FR* and *SERVICE-1* as IDs. The start declaration of each run names one network address for each party, and the rehearsal uses other ones. All sides confirm them under LAU-02 | LAU-02, MSG-03 |
 | Second path and telephone | Invented lines of the run: one between each two parties, one from each bank to its customer and one to each bank that is answered at every hour | KEY-02, CUS-06 |
 | Language | English for the contracts, screens, notices and letters, because the customers are invented. Whether the law asks for another language was not looked at | NTC-05 |
 | Reference of a payment | The bank makes it. The payer enters none. It also serves as the reference from end to end | MSG-02, MSG-03 |
@@ -174,8 +174,10 @@ At the end Eva and Luc each have €200 again, because every payment that settle
 | A value exactly at a limit | In time and no fault, for each limit in this part | OPS-03, OPS-05 |
 | Evaluation and signs of life | Evaluate every minute. A part without a sign of life for five minutes is a fault | OPS-03 |
 | Clock error | More than one second against the clock of the run is a fault | OPS-06 |
+| A program that does not answer | After 60 seconds of real time it counts as hung. The clock goes on without it, an alert goes out, and what depends on it is inconclusive | OPS-03, [[First-Release-Architecture]] |
+| Length of one call by a person, a script or an agent | Five seconds of the clock of the run. A step with a stated time begins at that time. A call takes effect at its start, and the five seconds follow. If a case states a time or a distance to the second or below, that comes first, and the next call can start before the five seconds are over | [[First-Release-Interface]] |
 | Independent count | At most one second behind the store. It is confirmed every minute, at the end of the run and at the end of the follow-up | OPS-04 |
-| If the record cannot be written | Sign-ins of customers and new orders stop. Payments under way, receipts, blocks and refunds that the law makes due go on if only the outside record is affected. If the store itself cannot be written, payments under way wait and blocks go on at the desk. The owner accepted this difference with [[First-Release-Design-Choices]]. A change of state without its event is reported as a mismatch. The outage record holds only answers that change nothing | OPS-01 |
+| If the record cannot be written | Sign-ins of customers and new orders stop. Payments under way, requests to cancel under HND-02, receipts, blocks and refunds that are due under EXC-07 or SCT-18 go on if only the outside record is affected. If the store itself cannot be written, payments under way wait. Reports, blocks, denials and restrictions are then written down at the desk. [[First-Release-Design-Choices]] names this difference, which the owner accepted with the design. A change of state without its event is reported as a mismatch. The outage record holds only answers that change nothing | OPS-01 |
 | Statement of midnight while the key of the service is stopped | Read out by 10:00 of the next open day, or at the end of the run if that comes first. After that an alert | STK-01, SVC-06 |
 | Answer to N26 | At the latest one hour before the last time to send. If less than an hour is left, N26 asks for an answer as soon as possible. Compliance decides at the latest 30 minutes before that time. A later answer or decision still counts if the order can be sent in time, and the delay is recorded | CHK-05 |
 | Last test before a deadline of a refund | At 23:00 on its last day. The bank then gives the money back if it has verified the payer and a statement is still unclear, or if there is a ground for the refund and the proof for holding it back is missing | EXC-07 |
@@ -192,7 +194,7 @@ The judge reads the books, messages, records, alerts and settings of both banks 
 
 It compares each store with the independent count of OPS-04 and with a separate source for the content, such as the outside record of the bank or the records of the service. It writes down the build, the version of the scenario, the starting state and the reasons of its verdict, as [[Independent-Judge]] proposes.
 
-It reads names and account numbers only at the source. A copy that is handed out holds none, is recorded and is removed with the rest. Keys, passwords and codes are never shown to it. How it gets access is for the technical design.
+It reads names and account numbers only at the source. A copy that is handed out holds none, is recorded and is removed with the rest. Keys, passwords and codes are never shown to it. It gets access through the readers that [[First-Release-Architecture]] describes. They record each access, allowed or denied.
 
 ## Limits
 
