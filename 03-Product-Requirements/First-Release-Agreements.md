@@ -85,22 +85,34 @@ The person who calls names the own side and the time. The person who is called s
 | W14 | A bank asks for the end of an item that has not settled, after a report about its key | “Please cancel the item {message ID}. The reason: {the payer did not order it, we sent it twice, or we have no order for it}.” | HND-02 |
 | W15 | A bank plans a pause of the name check | “{name} does not answer questions about names from {time} to {time}.” | NCK-04 |
 | W16 | A bank gets more than ten questions about one number in 24 hours | “Since {time} you have asked more than ten times about one account number of ours. Please look at why.” | NCK-05 |
+| W17 | The other bank, which quotes the references, asks about a payment that has settled and is not yet credited | “The money for {original references} has settled. It is not yet credited.” | SVC-07 |
+| W18 | A side does not know whether its message or its word has arrived | “Have you received {our message {message ID}, or: our word of {time} that {the words}}?” | LAU-05, SCT-21 |
+| W19 | The answer to W18 | “We {received it at {time}, or: have no record that we received it}.” | LAU-05, SCT-21 |
+| W20 | The service has closed an isolated message without effect | “We have closed your message {message ID} without any effect, because {it repeats an item that we already have, its ID belongs to other content, or it came too late or contradicts a result}. {The first item {message ID} {has settled at {time}, waits, was rejected at {time}, or was cancelled at {time}}, or: There is no first item}.” | CLR-05 |
+
+W17 names no payee, no account number and no amount. The bank says it in place of W19 as long as the change is open, and never says then that nothing has arrived. A bank with an older copy says W10 in place of W17 and W19. W19 says only what the records show. It is no result of a payment, and nobody sends a payment again or moves money because of it. W20 is never called a rejection. If the message was forged, the service tells the true owner of the key in the call of W07 and W08 and does not say W20.
 
 W01 and W02 say nothing about the reason.
 
 ## V01. The rejection in words
 
-If no reason code of the message profile is true, the service tells the payer's bank the reason in words (SVC-08, PRF-03). The bank never passes these words on to a customer. The customer reads N08 in [[First-Release-Notices]].
+If no reason code of the message profile is true, the service tells the bank that sent the item the reason in words (SVC-08, PRF-03). The bank never passes these words on to a customer. The customer reads N08 in [[First-Release-Notices]].
 
-The last words are {reason}. There are three:
+The last words are {reason}. An original without cover gets the code ED05 and not this notice. If a code is true for one of the other causes, the service sends the code. Otherwise it takes the words of the first line that fits:
 
 | Cause | {reason} |
 |---|---|
+| Two people of the service have found that the item is invalid | two people of the service have found that this item cannot be used, because {what is wrong with it} |
 | The payee's bank has switched off its receiving, or is closed | {name of the payee's bank} does not receive ordinary payments at present |
 | The payer's bank has switched off its sending | {name of the payer's bank} has switched off its sending of ordinary payments |
 | The service has switched it off for security | the service passes no ordinary payments to {name of the payee's bank} at present |
+| The link of one of the two banks is off | the link of the service with {name of the bank} is not in operation |
+| No window is left, because the item came too late, a window was missed or a finding came late | the last window of this item, {last window}, has passed |
+| A Return has no cover on its last window | the position of {name of the bank that sent it} was too small for this item at its last window, {last window} |
 
-Any other cause without a true code goes to two people of the service, who write the reason.
+The two people write what is wrong with an invalid item, and the reason for any other cause without a true code. They name no customer and no check.
+
+The three lines about flags are only for an original, because flags do not matter for money going back. After a rejected Return the first payment stays settled, and the bank that wanted to send the money back still owes it (CLR-08). The notice then ends with this sentence: “This ends only this attempt. The first payment stays settled.”
 
 > Rejection {ID of this notice}. Item: {original references}. Amount: {amount}. Rejected at {time of the rejection}. Nothing has settled, and no position has changed. Reason: {reason}.
 
