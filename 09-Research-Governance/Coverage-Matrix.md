@@ -57,6 +57,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INS-17 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-04 INS-13 MSG-04 ACC-05 REC-07 ACC-25 ACC-26 ACC-29 ACC-30 INS-03 INS-05 | [[Instant-Result-Cases]] |
 | INS-18 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 S160 | INS-17 ACC-02 INS-03 REC-07 | [[Instant-Result-Cases]] |
 | INS-19 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-18 MSG-04 CLR-04 CLR-06 REC-07 | [[Instant-Result-Cases]] |
+| INS-20 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | ENT-01 ENT-05 LIM-02 ACC-02 ACC-07 ACC-09 ACC-29 ACC-26 ACC-31 CFG-04 CFG-06 SUS-01 SUS-02 SUS-04 SUS-08 SUS-12 MSG-02 MSG-03 INS-18 CLR-03 | [[Instant-Payment-Cases]] |
+| INS-21 | [[Instant-Payment-Basics]] | policy | S039 S050 | INS-20 INS-18 | [[Instant-Payment-Cases]] |
+| INS-22 | [[Instant-Payment-Basics]] | policy | S039 S050 | INS-20 CLR-03 CLR-04 CLR-05 ACC-07 ACC-27 ACC-30 SUS-01 SUS-02 SUS-05 SUS-12 ACC-31 ACC-32 REC-08 PRF-01 MSG-04 MSG-05 | [[Instant-Payment-Cases]] |
+| INS-23 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | INS-22 CLR-04 CLR-06 ACC-27 ACC-30 INS-17 INS-19 | [[Instant-Payment-Cases]] |
+| INS-24 | [[Instant-Payment-Basics]] | policy | S039 S050 | INS-17 INS-18 INS-19 INS-23 CLR-03 CLR-06 MSG-05 PRF-01 REC-08 | [[Instant-Payment-Cases]] |
 | INS-01 | [[Instant-Transfers]] | external | S039 S050 S051 | R2 ENT-03 | [[Delayed-Confirmation]] |
 | INS-02 | [[Instant-Transfers]] | policy | S050 S053 | INS-15 CLR-03 ACC-07 | [[Delayed-Confirmation]] |
 | INS-03 | [[Instant-Transfers]] | external | S039 S050 | INS-15 | [[Delayed-Confirmation]] |
