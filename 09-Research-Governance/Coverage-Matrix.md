@@ -355,6 +355,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-19 SCT-18 UNF-03 ACC-26 CFG-05 ACC-34 EXC-09 | [[Unfinished-Payment-Cases]] |
 | UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 UNF-03 UNF-06 | [[Unfinished-Payment-Cases]] |
 | UNF-08 | [[Unfinished-Payments]] | mixed | S776 S271 S258 S066 | UNF-01 UNF-03 UNF-05 COR-07 MAD-16 MAD-17 SUS-09 EXC-01 | [[Unfinished-Payment-Cases]] |
+| UNF-09 | [[Morocco-Lab-Choices]] | policy | S250 S335 S371 S762 | UNF-01 UNF-04 UNF-06 ACC-26 MAD-16 | [[Morocco-Choice-Cases]] |
+| UNF-10 | [[Morocco-Lab-Choices]] | policy | S250 S066 S258 | UNF-03 UNF-05 UNF-07 UNF-08 MAD-16 MAD-17 EXC-09 SUS-09 | [[Morocco-Choice-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-26 ACC-32 ACC-33 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-31 OPN-09 OPN-11 DRM-01 ACC-33 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S330 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |

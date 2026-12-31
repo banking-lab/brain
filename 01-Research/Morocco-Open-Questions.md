@@ -85,10 +85,10 @@ Swift (S809) asks a bank that receives a payment to say within two business days
 
 ## What follows for the drafts
 
-- UNF-07 lets an online order at MA be withdrawn until the debit unless REVIEW decides otherwise by the third business day, and REVIEW may not refuse only because the order was given online. That fits the better reading. Whether the bank should rather write into its terms that an online order is final, as two banks do, is a choice for the owner.
-- UNF-08 step 6 and UNF-05 step 4 send money back only on a listed ground or after an answer of the authority. The fourth ground can now be put to the authority by name. Until it has answered, the draft stays as it is.
-- MAD-13 leaves the start open. A sale on the day of clearing, with value on that day, would make it matter less. That is a proposal for the owner.
-- If no answer turns up, all three can become careful results under [[Careful-Results]].
+- UNF-07 lets an online order at MA be withdrawn until the debit. The owner chose this for the lab on 31 December 2026, and UNF-10 in [[Morocco-Lab-Choices]] holds the exact words. It fits the better reading. Two banks write into their terms that an online order is final.
+- UNF-08 step 6 and UNF-05 step 4 send money back only on a listed ground or after an answer of the authority. The fourth ground can now be put to the authority by name. The owner chose that MA asks first, see UNF-10.
+- MAD-13 leaves the start open. A sale on the day of clearing, with value on that day, makes it matter less. The owner chose this for the lab, see UNF-10.
+- No answer turned up. All three are now careful results under [[Careful-Results]], and the questions of law stay open.
 
 ## Limits
 

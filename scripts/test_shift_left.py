@@ -657,6 +657,16 @@ class QueueTests(TemporaryCase):
 
 
 class CommandTests(TestCase):
+    def test_the_daily_run_names_approvals_that_lapse(self):
+        import approvals
+        with patch.object(sys, "argv", ["shift_left.py", "next"]), patch.object(sl, "select", return_value=None), \
+                patch.object(approvals, "lapsing", return_value=["2 approved sets stop counting"]), redirect_stdout(StringIO()) as out:
+            sl.main()
+        self.assertIn("WARNING: 2 approved sets stop counting\n", out.getvalue())
+        hosted = (Path(sl.__file__).parent.parent / ".github/workflows/research.yml").read_text(encoding="utf-8")
+        self.assertRegex(hosted, r"cron: '\d+ \d+ \* \* \*'")
+        self.assertIn("shift_left.py next --fresh | tee", hosted)
+
     def test_options_reach_the_checks(self):
         with patch.object(sl, "lookup", return_value={}) as lookup, patch.object(sl, "check_diff") as check, \
                 redirect_stdout(StringIO()) as out:
