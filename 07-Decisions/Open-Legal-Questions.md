@@ -136,14 +136,14 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Who can lose.** The bank, if a court later protects a bank that did not know. Relatives who paid a real bill get the same treatment.
 
-**Another way.** Protect the bank as long as nobody told it. One French case and the title of a Moroccan ruling of 2026 point there.
+**Another way.** Protect the bank as long as nobody told it. A French ruling of 2010, the report of one of 2023 and the title of a Moroccan ruling of 2026 point there.
 
 **What must come first.** Somebody has to read these two rulings, because they seem to decide this very case. Until then the lab cannot offer exact words. Both sites refuse automated reading, and a person can probably open them: [Bordeaux](https://www.courdecassation.fr/decision/657806a2ba3a458318c81409) and [Casablanca](https://www.jurisprudence.ma/decision/responsabilite-bancaire-labsence-de-notification-du-deces-du-titulaire-du-compte-par-les-heritiers-exonere-la-banque-pour-les-operations-effectuees-post-mortem-ca-com-casablanca-2026/).
 
 | Country | What the sources show | What no source settles |
 |---|---|---|
 | BE | A payment without the payer's consent is not authorised, whatever the bank knew. The banking ombudsman gave a non-binding opinion in 2010 on a debit after a death that nobody competent had ordered. The bank should repay what went beyond a reasonable funeral and did not follow it. That bank knew of the death | An order while the bank did not know |
-| FR | The same payment rule. A ruling of 1978 makes the bank prove that it did not know. The ruling of Bordeaux of 11 December 2023 on card payments after a death is known only from a report | The same |
+| FR | The same payment rule. A ruling of 1978 makes the bank prove that it did not know. A ruling of 2010 found no fault of a bank that nobody had told, when somebody used the access codes two days after the death. The family had asked for damages, and the payments were older than today's refund rule. The ruling of Bordeaux of 11 December 2023 on card payments after a death is known only from a report | The same |
 | MA | Paying on an order that neither the holder nor an agent signed does not free a bank | Whether the bank is free as long as the heirs have told it nothing |
 
 **Who can settle it.** A lawyer in each country.

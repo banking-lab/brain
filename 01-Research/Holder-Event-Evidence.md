@@ -221,7 +221,7 @@ An eleventh challenge found that the rule held back a whole returned payment fro
 - Whether the French limit for small balances counts contested money and joint accounts.
 - Whether a Belgian or French bank may pay the surviving spouse with a usufruct alone, and whether a Belgian bank is safe if it pays a share without counting the advance. No ruling was found. Légifrance and the French court's own site refused access to two rulings that searches listed.
 - French and Moroccan consumer debt settlement and other procedures. The French and Moroccan safeguards were read only for who controls the assets.
-- A ruling read in full on a payment ordered with a dead holder's login. Searches in French, Dutch and Arabic found only reports and titles. No Belgian ruling was found.
+- A ruling read in full on a payment ordered with a dead holder's login. Searches in French, Dutch and Arabic found only reports and titles. On 31 December a French ruling of 2010 was read in full, on two transfers of 2003 and a claim for damages, see [[Legal-Question-Search#A second search on 31 December]]. No Belgian ruling was found.
 - Moroccan case law. A search listed a 2026 Casablanca commercial appeal ruling whose title says a bank was not liable for operations after a death the heirs had not reported. The site refused access, so nothing here relies on it. It points the same way as the reported Bordeaux ruling.
 - The French appeal ruling after S397 on the incoming credits. It was not found.
 - A French higher court ruling on a transfer ordered before a death and pending when the bank learns of it. S386 and S387 concern other facts.

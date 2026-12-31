@@ -279,3 +279,4 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E648 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E674 | G014 | FR | official | applicable | 2026-12-29 | S904 Court of Cassation, commercial chamber, published. Orders of a deceived employee, other facts than here | Three rulings of the same day use the same words in paragraph 4 |
 | E675 | G014 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E677 | G016 | FR | official | historical | Ruling of 2010 on payments of 2003, before the special payment rules | S907 Court of Cassation, commercial chamber, unpublished, official open data | Appeal ruling: Lyon, 15 January 2008, read only in the annex |

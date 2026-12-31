@@ -26,7 +26,16 @@
 
 ## A second search on 31 December
 
-For the order with a dead holder's login, Q037. The open data of DILA hold the published rulings of the highest French court and some appeal rulings, archives of 8 November 2026. They were searched for a death together with the refund articles, and for payments after a death. None deals with this case. The ruling of Bordeaux is not among them. A law firm's page gives the address of each ruling at the court, but the court's site refuses automated reading.
+For the order with a dead holder's login, Q037. The open data of DILA hold the rulings of the highest French court, published and unpublished, and some appeal rulings, archives of 8 November 2026. They were searched for a death together with the refund articles, and for payments after a death.
+
+**One ruling on this very case was found.** Court of Cassation, commercial chamber, 26 May 2010, 09-13.280, unpublished (S907). A holder died on 4 May 2003. On 6 and 7 May two transfers left the account, probably over the internet and with the holder's access codes. The family sued the bank for damages and lost. Nothing showed that the bank had been told of the death, and it could not know that a third person used the codes. The court found that the appeal judges had justified this.
+
+| What it settles | What it leaves open |
+|---|---|
+| Under the general law on fault a French bank that nobody had told, and that could not know, made no mistake | Whether the bank must repay without any fault. The family asked for damages and not for a refund. The payments are from 2003, before the special rules on payments without consent |
+| The first judges, whose reasons were adopted, said that the transfers were made “sans l'accord du titulaire du compte”. That is the condition of today's refund rule, L133-18, which asks for no fault | Whether today's court would treat the heirs as the payer who reported |
+
+So the ruling speaks for the bank on fault and for the heirs on consent. It makes the ruling of Bordeaux of 2023 the more important one, because it was given long after the present rules began. It is not among the open data. A law firm's page gives the address of each ruling at the court, but the court's site refuses automated reading.
 
 Two rulings came up that concern another question, the order that the holder gave before the death (Q030). Shares were moved by the bank only after the holder had died, on an order from before. The gift had not happened in time ([27 October 1993, 91-13.946](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007031344), and [6 March 1996, 94-14.222](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007035456)). They are about a gift and not about the duty of the bank. They have no evidence row yet and belong to the next work on G016.
 
