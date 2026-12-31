@@ -224,7 +224,7 @@ No law or ruling was found that says when the bank must give the money back. Und
 
 What a pick changes and what it leaves:
 
-- Both texts replace the open part of the draft SCT-22 in [[Transfer-Recovery]]. Its public cases stand in [[First-Payment-Cases]] beside those of approved rules. Two of them let an employee decide that the bank need not pay yet, which neither text allows without a named reason. They have to change, so the approved rules whose examples stand there need a new review and your approval again.
+- Both texts replace the open part of the draft SCT-22 in [[Transfer-Recovery]]. Its public cases stand in [[First-Payment-Cases]] beside those of approved rules. Two of them let an employee decide that the bank need not pay yet, which neither text allows without a named reason. Two more leave open whether a withdrawal in time counts. They have to change, so the approved rules whose examples stand there need a new review and your approval again.
 - The second text also needs a new sentence in the message to the customer. [[Payment-Notices]] holds that message together with approved rules, and the same follows for them.
 - Companies and other business customers are not covered, because they can agree on other terms with their bank. Their case stays with a person, as today. So does a payment for which a restored copy of the books still shows a hold and no debit.
 - In both texts a withdrawal in time counts even if the bank sees it only after the sending. The bank then gives the money back and can lose it.
