@@ -685,7 +685,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SVR-09 | [[Service-Recovery]] | policy | - | SVR-02 SVR-07 REC-07 | [[Service-Recovery-Cases]] |
 | SVR-10 | [[Service-Recovery]] | policy | S873 S680 | SVR-04 SVR-05 SYS-08 FBK-07 SVC-03 | [[Service-Recovery-Cases]] |
 | REL-01 | [[Release-Origin]] | policy | S915 S917 | SYS-01 KEY-02 | [[Release-Origin-Cases]] |
-| REL-02 | [[Release-Origin]] | policy | S915 S916 S917 S918 | REL-01 SYS-07 OPS-05 FIX-05 | [[Release-Origin-Cases]] |
+| REL-02 | [[Release-Origin]] | policy | S915 S916 S917 S918 | REL-01 SYS-07 OPS-05 | [[Release-Origin-Cases]] |
 | REL-03 | [[Release-Origin]] | policy | S915 S918 | REL-02 CFG-01 LAU-06 OPS-03 | [[Release-Origin-Cases]] |
 | REL-04 | [[Release-Origin]] | policy | S915 S918 | REL-02 FIX-02 FIX-05 OPS-03 | [[Release-Origin-Cases]] |
 | REL-05 | [[Release-Origin]] | policy | S915 S918 | REL-02 REL-03 SYS-02 SYS-07 KEY-05 KEY-06 KEY-07 FIX-01 FIX-02 FIX-03 FIX-04 FIX-05 EXC-07 DLK-01 SVC-03 SVR-02 | [[Release-Origin-Cases]] |

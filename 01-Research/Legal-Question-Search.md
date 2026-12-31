@@ -24,6 +24,23 @@
 - **MA.** A ruling on an attachment of a joint account. A text of the national commission on a payment that has already been sent. Its Arabic guide S259 was read again and asks to report an operation that was attempted.
 - **EU.** No answer on a frozen instant credit was found.
 
+## A second search on 31 December
+
+For the order with a dead holder's login, Q037. The open data of DILA hold the rulings of the highest French court, published and unpublished, and some appeal rulings, archives of 8 November 2026. They were searched for a death together with the refund articles, and for payments after a death.
+
+**One ruling close to this case was found.** Court of Cassation, commercial chamber, 26 May 2010, 09-13.280, unpublished (S907). A holder died on 4 May 2003. On 6 and 7 May two transfers went from his own account to a joint account that he had held with his partner. The first judges named the partner as the one who ordered and benefited. How the orders were given was never established. The judges thought that it was probably over the internet with the holder's access codes. The family sued the bank for damages and lost. It said that it had told the bank on 5 May and could not prove it. The first judges added that such a notice could have put the bank at fault. Nothing else showed that the bank knew, and it could not know that a third person used the codes. The court found that the appeal judges had justified this.
+
+| What it settles | What it leaves open |
+|---|---|
+| Under the general law on fault a French bank that nobody had told, and that could not know, made no mistake | Whether the bank must repay without any fault. The family asked for damages and not for a refund. The payments are from 2003, before the special rules on payments without consent |
+| The first judges, whose reasons were adopted, said that the transfers were made “sans l'accord du titulaire du compte”. That is the condition of today's refund rule, L133-18, which asks for no fault | Whether today's court would treat the heirs as the payer who reported |
+
+[[Holder-Event-Evidence]] was written before and still says that no such ruling was read in full. Approved rules rest on that note, so it stays as it is, and this section holds the ruling.
+
+So the ruling speaks for the bank on fault and for the heirs on consent. It makes the ruling of Bordeaux of 2023 the more important one, because it was given long after the present rules began. It is not among the open data. A law firm's page gives the address of each ruling at the court, but the court's site refuses automated reading.
+
+Two rulings came up that concern another question, the order that the holder gave before the death (Q030). Shares were moved by the bank only after the holder had died, on an order from before. The gift had not happened in time ([27 October 1993, 91-13.946](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007031344), and [6 March 1996, 94-14.222](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007035456)). They are about a gift and not about the duty of the bank. They have no evidence row yet and belong to the next work on G016.
+
 ## Out of reach
 
 | Text | Question | What would give access |
