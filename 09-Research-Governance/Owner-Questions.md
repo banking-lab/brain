@@ -8,6 +8,7 @@ Under *Covers* name what the owner decides about, with a comma between two thing
 
 | Question | Covers | Words for the owner | Choices and what follows from each |
 |---|---|---|---|
+| OQ003 | choice 142 | A payment to Morocco or from there left the payer's account and never reached the payee. The other bank has the money and does not answer. The payer's bank did its part, and nobody can show a mistake. No law or ruling that we found says what happens then. What should the lab do? It is only for the lab, and a lawyer checks it before any real use. | *Pay back after 15 business days, against a promise* (suggested). The payer promises to return the money if the payment arrived after all. The payer is not left without the money. The bank can lose it if the payment arrived and the payer cannot pay. — *Wait, and help with the claim*. The bank pays only if the money comes back or a mistake is shown. The bank loses nothing. The payer can wait for months or lose the money, and has to claim against a bank abroad. The exact words of both stand under 142 in [[Owner-Choices]]. |
 
 ## Readers
 
@@ -15,5 +16,7 @@ Give each reader one row per question and keep the last result. The result is `p
 
 | Question | Reader | Commit | Revision | Examined | Result | Risks for the owner |
 |---|---|---|---|---|---|---|
+| OQ003 | Reader of the twelfth to fifteenth checks | - | - | - | pending | - |
+| OQ003 | Reviewer of pull request 245 | - | - | - | pending | - |
 
 Keep the rows after the answer. They show what it rested on. A new question gets a new ID, also about the same rules.
