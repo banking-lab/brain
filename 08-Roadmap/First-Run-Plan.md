@@ -15,7 +15,7 @@ Proposal · 2026-12-31. This note says for each run of [[First-Release]] who doe
 | 3 | The rehearsal | The judge passes it, and two people of each side confirm its report |
 | 4 | Runs 1, 3 and 4, each with new stores and a number of its own | Each is judged alone. A failed run does not stop the next one |
 | 5 | Run 2 and its two variants, in an order that is drawn | As in step 4 |
-| 6 | The case runs, one for each public case of the release that these runs do not show | Their list, with start state, steps and expected facts, has been written and approved separately. Until then only steps 1 to 5 can be done |
+| 6 | The case runs, one for each public case of the release that these runs do not show. [[First-Case-Runs]] proposes the list | Their list, with start state, steps and expected facts, has been written and approved separately. Until then only steps 1 to 5 can be done |
 
 A person or a script does the operator task first, an agent later. If a program, a setting or the format of a message changes, step 3 and all that follows are done again. The old results stay in the record and count no more. After a change of the judge step 1 is done again, and the kept records are judged anew. A run that broke off because of the lab is repeated with a new number, and the report names both. A run that failed because of a bank is never replaced by a later one that passed.
 
@@ -270,7 +270,7 @@ These are proposals like those in [[First-Run-Values]].
 
 Every order comes on an open day before the last window, no name raises an alert, and nobody denies a payment. The runs say nothing about speed, about real customers or about the law. A judge that finds each known fault can still miss one that nobody thought of.
 
-These wrong banks, among others, would pass every fact above. The case runs must therefore hold a case for each:
+These wrong banks, among others, would pass every fact above. The case runs must therefore hold a case for each, and [[First-Case-Runs]] names it:
 
 | A bank that | The case needs |
 |---|---|
