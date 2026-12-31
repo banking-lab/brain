@@ -49,7 +49,7 @@ CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
 EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
 ```
 
-MSG-09 covers the 13 message rules, CLR-08 also the eight clearing rules and CFG-02. Payment-Rules now names its sources only by number. From now on an edit there reaches neither these approvals nor one of the 16 rules. OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
+Later that day a correction of the script moved them once more, see [[Ordinary-Payment-Review]]. MSG-09 covers the 13 message rules, CLR-08 also the eight clearing rules and CFG-02. Payment-Rules now names its sources only by number. From now on an edit there reaches neither these approvals nor one of the 16 rules. OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
 
 ## What the owner should know
 

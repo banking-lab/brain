@@ -6,7 +6,7 @@ This note says what a bank does when a court, a prosecutor, the tax office or an
 
 **Words.** The *desk* is the group of people at a bank who handle these requests. A *basis* is the article of law that gives the right to ask. *Secret request* means one that **What the customer learns** marks as secret.
 
-**Which rule comes first.** An attachment, a freeze or a block follows [[Account-Lifecycle]], a suspicion [[Stopped-Payments]], and a complaint that an outside body handles [[Customer-Complaints]]. This note adds only how the question in the same paper is answered. Messages between banks about a payment, such as a recall, a question on money sent to a wrong account or on a listed name, follow [[Wrong-Account-Payments]], [[Payment-Exceptions]] and [[Stopped-Payments]] and not this note. Reports that a bank sends without being asked, such as those to account registers, are not covered here.
+**Which rule comes first.** An attachment, a freeze or a block follows [[Account-Lifecycle]], a suspicion [[Stopped-Payments]], and a complaint that an outside body handles [[Customer-Complaints]]. This note adds only how the question in the same paper is answered. Messages between banks about a payment, such as a recall, a question on money sent to a wrong account or on a listed name, follow [[Wrong-Account-Payments]], [[Payment-Exceptions]] and [[Stopped-Payments]] and not this note. A tip, a payee without an account and an auditor of a company follow [[Outside-Requests]]. Reports that a bank sends without being asked, such as those to account registers, are not covered here.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|
@@ -25,7 +25,7 @@ This note says what a bank does when a court, a prosecutor, the tax office or an
 2. *Record.* The desk records the time of receipt at the bank, the way, the sender, the basis, the person, the data, the period of the data and the last day. The time runs from the receipt at the bank and not from the time at which the desk sees it.
 3. *Two people.* One prepares the answer. A second checks origin, basis, person and data before it goes out. Neither may be the subject of the request or close to that person, as **Conflicts and own accounts** in [[Bank-People]] says it.
 4. *No effect on money.* A request proves no wrongdoing. It causes no hold, refusal, question to the customer or closing. The desk tells compliance, which alone decides under SUS-03 whether the facts give a suspicion.
-5. *Nothing is deleted.* From the receipt until the answer is confirmed the data asked for is not deleted, also if its time to be kept ends meanwhile. Data kept only for this reason appears in no view, no copy for the customer and no answer on deletion. That answer names the ordinary time and never says that the data has been deleted. If that time has already ended, counsel decides on the words. They are the same whether or not there is a request. This is a local choice with a legal risk, because the law asks for a reason if a wish is refused. Another authority with a valid request gets the data too. The desk does not say why it still exists, and compliance decides what to say if the authority asks.
+5. *Nothing is deleted.* From the receipt until the answer is confirmed the data asked for is not deleted, also if its time to be kept ends meanwhile. Data kept only for this reason appears in no view, no copy for the customer and no answer on deletion. That answer names the ordinary time and never says that the data has been deleted. If that time has already ended, the words are those of the row *Former customer* in [[Personal-Data]], which counsel confirms. They are the same whether or not there is a request. This is a local choice with a legal risk, because the law asks for a reason if a wish is refused. Another authority with a valid request gets the data too. The desk does not say why it still exists, and compliance decides what to say if the authority asks.
 
 ## Who may ask
 
@@ -124,8 +124,8 @@ Five and ten business days are proposed values.
 ## A wrong answer
 
 1. *To the right authority, but wrong or incomplete.* The desk corrects it in writing on the day on which it finds the mistake. It names the wrong file and asks for its deletion.
-2. *About the wrong person, or to somebody without a right.* The desk asks for the return at once and tells the person who is responsible for data protection. At BE and FR the bank judges at once whether the data authority must be told. A notice that is due goes out as early as possible and within 72 hours after the bank noticed the mistake. It is due unless a risk to the person is unlikely. At MA no such duty was read, and the same is done inside the bank as a local choice.
-3. *Telling the person whose data left.* If the request is not secret and the law or the risk asks for it, the bank tells them. If it is secret, counsel decides first. The bank records who decided and why.
+2. *About the wrong person, or to somebody without a right.* The desk asks for the return at once and tells the lead of [[Data-Leaks]]. That note says how great the danger is and when each bank tells its data authority. The desk also tells the authority whose question a stranger has seen, on the same day.
+3. *Telling the person whose data left.* If the request is not secret, **Telling the person** in [[Data-Leaks]] decides. If it is secret, **If the data are secret** there applies, and counsel decides first. The bank records who decided and why.
 4. *A late answer* is still sent. A penalty for it is a cost of the bank and never of the customer.
 5. *A check of the cause* follows under OPS-04. The first answer stays in the record.
 

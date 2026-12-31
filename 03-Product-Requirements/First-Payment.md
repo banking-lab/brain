@@ -4,22 +4,22 @@ Research draft · 2026-12-30. This note follows one ordinary payment from start 
 
 ## The example
 
-A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in the draft [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in the draft [[First-Logins]].
+A customer of BE pays €50 to a customer of FR. Both are adults with an open sole account in EUR. The payer has €200, the payee €20. The payer orders on an open day before 16:00, the account number exists, BE's position at the ordinary service covers €50, and there is no fee. The amount is below every limit, every setting of the two banks is present, and the service of BE is running. The checks for listed names and for signs of crime money end without an alert at both banks. Nobody has seized or frozen anything, and neither holder has died or lost control. The payer uses the own login. How a bank gets its first administrator stands in [[Bank-Administrators]] and the draft [[Bank-Installation]], SYS-01 to SYS-05, and how the payer gets a login in [[First-Customers]], which is approved.
 
 ## Step by step
 
 | Step | What must be seen | Rules | Can G014 or G015 change it? |
 |---|---|---|---|
-| 1. The payer signs in at BE and opens the account | The bank, the account, €200 booked and €200 available. A login of FR opens nothing here | CFG-05 | No |
+| 1. The payer signs in at BE and opens the account | The bank, the account, €200 booked and €200 available. A login of FR opens nothing here | CFG-05, CUS-05, SEE-01, SEE-02 | No |
 | 2. The payer enters name, account number and €50 | The right to the account, the amount and the number are tested before anything is held or sent | R1, ACC-01, ENT-08, ENT-09 | No |
 | 3. BE asks FR whether name and number belong together | A match, a close name, no match or no answer, each with its own text | ENT-07, VOP-01 to VOP-04 | No |
-| 4. BE shows the order | Both parties, €50, no charge, the latest day of arrival, until when the order can be withdrawn and the result of the check | INF-03 | No |
+| 4. BE shows the order | Both parties, €50, no charge, the latest day of arrival, until when the order can be withdrawn and the result of the check | NTC-01 | No |
 | 5. The payer authorizes with strong authentication tied to amount and payee | One authorization for this one order | The part **Shared authority for direct orders** in [[Bank-Configuration]] | No |
-| 6. BE accepts | €200 booked, €150 available, one hold, a reference and the time of receipt | SCT-01, SCT-08, ACC-02, INF-04 | No |
-| 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | SUS-04, SUS-12, SCT-03, SCT-09, MSG-03, INF-04 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
+| 6. BE accepts | €200 booked, €150 available, one hold, a reference and the time of receipt | SCT-01, SCT-08, ACC-02, NTC-02 | No |
+| 7. BE checks the order and sends it | Both names and the order are cleared first. Then €150 booked and available. €50 is owed to the service. One instruction leaves, and the payer is told of the debit | CHK-01, SCT-03, SCT-09, MSG-03, NTC-02 | Only if a restriction meets the order (G015) or a withdrawal is still undecided (G014) |
 | 8. The service settles | €50 moves once from BE to FR, with one settlement number | CLR-01, CLR-02, CLR-04, CLR-07 | Only if a restriction takes effect after the sending. Whether BE must then ask the service to cancel the item is open (G015) |
-| 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | SUS-05, SUS-12, SCT-05, SCT-10, INF-05 | Only if the payee's account is restricted (G015) |
-| 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. [[Account-View]] drafts the words | SCT-05, CLR-06, REC-05, VEW-04 | Only if nothing proves the result by the end of the next business day (G014) |
+| 9. FR compares both names and credits the payee | €70 booked and available on the same day. The payee is told | CHK-10, CHK-11, CHK-12, SCT-05, SCT-10, NTC-04 | Only if the payee's account is restricted (G015) |
+| 10. BE learns that the item settled | BE owes the service nothing more. The payer sees that the bank of the payee has the money. [[Payment-View]] has the words | SCT-05, CLR-06, REC-05, SEE-04 | Only if nothing proves the result by the end of the next business day (G014) |
 
 ## Testing the two open questions
 
@@ -39,11 +39,11 @@ A customer of BE pays €50 to a customer of FR. Both are adults with an open so
 
 G014 asks when the bank must give money back if the debit is booked and nothing proves by B that the bank of the payee had it. G015 asks what happens to a payment if an attachment or a freeze takes effect after it was sent, and also whether the bank must then seek its cancellation.
 
-**An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match of an own customer becomes a freeze, and G015 can then matter. A confirmed payee at the other bank ends the order. [[Stopped-Payments]] has these rules, so they belong to the first version. SCT-03 and SCT-05 do not name them, and the matrix cannot list them there, because SUS-04 and SUS-12 already depend on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
+**An alert is one of the facts that changes this.** If a name resembles an entry on a list, BE sends nothing, or FR leaves the €50 in suspense and the payee stays at €20. A confirmed match of an own customer becomes a freeze, and G015 can then matter. A confirmed payee at the other bank ends the order. [[Payment-Checks]] has these rules, so they belong to the first version. The matrix cannot list them for SCT-03 and SCT-05, because they build on both. The readiness report of SCT-03 and SCT-05 therefore says nothing about these checks.
 
 **Result.** With the facts of the example every possible answer to both questions gives the same balances, messages and notices. The dependencies are still right. They are needed as soon as one of the named facts changes, and a real product meets those facts. So they stay in the matrix. SCT-01, SCT-02, SCT-03 and SCT-05 reach neither question any more. They need only the settled part in [[Account-Change-Basics]] and a decision under SCT-22 as an input, not the answer itself. They still need an independent review and the owner's approval. A restricted account still leads to G015. **Limit** there sends such a case to the full drafts, or to REVIEW without a debit.
 
-**What would remove the block honestly.** A rule that mixes a clear part with an open one blocks everything that builds on it. The clear part and the open part can stand in two rules, with the same results as before. For G015, ACC-25 to ACC-28 in [[Account-Change-Basics]] now hold the clear part of ACC-10, ACC-11, ACC-12 and ACC-14. For G014, SCT-22 in [[Ordinary-Transfers]] now holds the three open questions, and the clear parts stay where they were.
+**What would remove the block honestly.** A rule that mixes a clear part with an open one blocks everything that builds on it. The clear part and the open part can stand in two rules, with the same results as before. For G015, ACC-25 to ACC-28 in [[Account-Change-Basics]] now hold the clear part of ACC-10, ACC-11, ACC-12 and ACC-14. For G014, SCT-22 in [[Transfer-Recovery]] now holds the three open questions, and the clear parts stay where they were.
 
 | Clear part, in this rule | Open part, now in SCT-22 | Rule |
 |---|---|---|
@@ -51,7 +51,7 @@ G014 asks when the bank must give money back if the debit is booked and nothing 
 | One case, one question to the service, the alert and the record at B | What the bank owes at B without proof | SCT-07 |
 | How a duty that is established is booked, and what a later result does | Whether the bank may claim the money back after later proof | SCT-18 |
 
-The words of these three rules did not change, because they never gave an answer to the open question. SCT-04, SCT-06, SCT-07, SCT-18, SCT-19 and SCT-21 stay blocked by G015 alone. SCT-04 and SCT-18 name ACC-11 instead of ACC-26, and their words are part of the approved message rules. The task `verified-revision-scope` in the work queue would change both together. A judge of a first version can test the example without the open parts. If one of the named facts occurs in a run, all duties and clocks of the banks go on as their rules say. Only the verdict on the open part is inconclusive, and that part goes to REVIEW.
+These three rules never gave an answer to the open question. SCT-04 and SCT-18 now name ACC-26 instead of ACC-11, so no rule of this payment from the hold to its end reaches an open gap any more. A judge of a first version can test the example without the open parts. If one of the named facts occurs in a run, all duties and clocks of the banks go on as their rules say. Only the verdict on the open part is inconclusive, and that part goes to REVIEW.
 
 ## A lost confirmation
 
@@ -79,15 +79,16 @@ The last run is a gap in the drafts. [[Clearing-Settlement]] makes the service r
 
 ## What is still missing for the first version
 
+[[First-Release]] proposes which rules this version needs and names the subjects that have no rule yet.
+
 | Missing | Why it matters | Next step |
 |---|---|---|
-| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | Name them in SCT-03 when its words can change, and find a way to show them in the report |
-| A rejection and the question to the service still wait for G015 | SCT-04 and SCT-18 name ACC-11, so SCT-07 and SCT-21 wait with them, although no account in the example is restricted | Name ACC-26 in both when the message rules are next approved |
+| The checks of names and crime signs in the readiness report | **Checks that stand in another note** in [[Ordinary-Transfers]] names them now. The report of SCT-03 and SCT-05 still does not show them | CHK-01 to CHK-12 in [[Payment-Checks]] hold them for this payment, and the owner approved them. They build on SCT-03, so the reports of CHK-01, CHK-11 and CHK-12 together show the payment and its checks |
 | An answer to a restriction in a first version that does not handle it | Leaving the case out must not mean that the program ignores it | Decide with the milestone. The suggestion is to record it, keep every duty and clock running and send the open part to REVIEW |
-| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | Drafted as SYS-01 to SYS-05 in [[Bank-Installation]] and FLG-01 to FLG-07 in [[First-Logins]], not approved |
+| Logins, the first administrator and a bank from an empty store | Step 1 assumes them | SYS-01, SYS-02 and SYS-05 in [[Bank-Administrators]] are approved. So are CUS-01 to CUS-06 in [[First-Customers]]. LAU-01 to LAU-06 in [[Bank-Start]] are approved too. SYS-04 in [[Bank-Installation]] is a draft |
 | An independent review and the owner's approval of the scope | The readiness report asks for both | After the points above |
 
-What a customer sees between two statements, and what the payer reads once a payment has settled, was missing in the first version of this note. [[Account-View]] now drafts it.
+What a customer sees between two statements, and what the payer reads once a payment has settled, was missing in the first version of this note. [[Payment-View]] now says it for this payment and is approved. [[Account-View]] drafts it for other cases.
 
 ## Sources and limits
 

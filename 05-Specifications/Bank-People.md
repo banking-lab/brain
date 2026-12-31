@@ -2,7 +2,7 @@
 
 **Who may do what in a bank of the lab, who steps in, and how an auditor or an inspector sees the records.** Draft of 30 December 2026. Not approved. All people are invented. [[Bank-People-Evidence]] holds the sources and [[Bank-People-Cases]] the public cases.
 
-Many notes give a task to somebody: an administrator, an operator, compliance, the last decision maker. This note joins them. It changes none of their rules. The table of actors in [[Bank-Configuration]] still says what a customer, an agent and an operator may do.
+Many notes give a task to somebody: an administrator, an operator, compliance, the last decision maker. This note joins them. It changes none of their rules, and where an approved text gives less, that text counts. The table of actors in [[Bank-Configuration]] still says what a customer, an agent and an operator may do.
 
 A person who works for the bank and also has an account there has two separate roles. As a customer they have the rights of every customer. As staff they never act on that account.
 
@@ -11,9 +11,9 @@ A person who works for the bank and also has an account there has two separate r
 - *Staff* are all people whom the bank lets work with its records, also those of another company that works for it.
 - A *right* is a grant for one role, to one person, with a start and an end.
 - *Management* is the body that leads the bank. It appoints people outside the software. The lab does not model its meetings.
-- *Two people* has the meaning of [[Bank-Installation]].
+- *Two people* has the meaning of [[Bank-Administrators]].
 - *Close* to somebody has the meaning of point 1 of **Conflicts and own accounts**.
-- The *internal auditor* belongs to the bank and checks it from inside. The *statutory auditor* is an outside accountant whom the law asks for. The *inspector* acts for the supervisor of the bank. Where another note only says *auditor*, it means the internal auditor.
+- The *internal auditor* belongs to the bank and checks it from inside. The *statutory auditor* is an outside accountant whom the law asks for. The *inspector* acts for the supervisor of the bank. Where another note only says *auditor*, it means the internal auditor, except in [[Outside-Requests]].
 
 ## Rules
 
@@ -47,9 +47,11 @@ A person who works for the bank and also has an account there has two separate r
 3. *Before the opening.* The bank names all of them and their substitutes. **Opening the bank** in [[Bank-Installation]] then also asks for this list. A substitute needs a right of their own from the start. The substitute of the internal auditor can be somebody from outside whom management appoints, with the same limits.
 4. *When a number falls below the table.* The bank goes on. An alert reaches the last decision maker and the substitute, who ask management for a new person. If both are away, it goes to management. A step that needs two people waits for them, but its last day does not move. If the last day comes first, the rule that owns the step says what happens then. If it says nothing, management names a person in writing for this step before that day. This person fits the table and gets a right of their own under SYS-02. For a step of compliance management learns only that a person is needed. One person never takes both parts.
 5. *On call.* Compliance and the desk can be reached at any hour, because names on lists, instant payments and authorities do not wait. Question 78 in [[Owner-Choices]] asks about operators at night.
-6. *Other notes.* A rule may ask for more than this table. The rule then counts.
+6. *Other notes.* A rule may ask for more than this table. The rule then counts. A move after the loss of a site asks for administrators and reserve approvers at different places ([[Site-Loss]]).
+7. *The first release* runs with the people that [[Bank-Day]], [[Bank-Start]] and [[First-Run-Values]] name. They are fewer, and one of them may hold more tasks than this table allows. The table is a draft for the later releases and changes nothing there. The approved [[Payment-Checks]] let only those who decide see a secret ground, and [[Bank-Day]] only compliance. As long as these texts stand, the reading rights of STF-06 and STF-08 do not reach the secret items there. A wider right needs a new review and a new approval of both.
+8. *Lists and leaks.* The people for lists in [[Freeze-Lists]] and the lead in [[Data-Leaks]] come from compliance, as a proposal. The deputy of the privacy officer decides about a leak at night. Whoever caused a leak or is suspected of it takes no part in it.
 
-The law sets no such numbers. It asks for separate control functions, and at BE an internal audit that has no other task. Question 120 in [[Owner-Choices]] asks whether a small bank of the lab may join roles.
+The law sets no such numbers. It asks for separate control functions, and at BE an internal audit that has no other task. The French order lets a bank that is too small join permanent and periodic checks in one person (S766 Article 18). Question 120 in [[Owner-Choices]] asks whether a small bank of the lab may join roles.
 
 Two functions that the law asks for have no place in this table: the management of risks, and permanent checks apart from compliance. No note of the lab gives them a task yet, so they stay outside. A real bank needs them. BE names risk management as a function of its own, and MA names both.
 
@@ -70,12 +72,12 @@ Two functions that the law asks for have no place in this table: the management 
 3. *The right.* If the absence will last, or has lasted, more than ten business days, an administrator suspends the person's rights. The end of the suspension needs a proposal and an approval, and somebody checks first that the person still has the same task. A reserve approver cannot be suspended. Whoever fills this role counts as missing instead, and SYS-05 names another one.
 4. *What the person had begun.* An approval that has not been used lapses with the right (CFG-07). The same holds here for a proposal that nobody has confirmed. The next operator reads it, decides whether to make it their own, and another one confirms. A step that was already decided stays.
 5. *No borrowed login.* Nobody signs in as the absent person, also not with their permission and also not to meet a last day. Such an attempt is an alert to the internal auditor and an administrator.
-6. *The last decision maker.* The substitute has the same powers and the same limits. If both are away, management names a third person in writing until one is back. The records show who decided.
+6. *The last decision maker.* The substitute has the same powers and the same limits. If both are away, management names a third person in writing until one is back. The records show who decided. For a release after the loss of a site **One place acts** in [[Site-Loss]] comes first. It gives a deputy less and names a new person in its own way.
 
 ## Leaving
 
-1. *The end.* Every right ends with the last hour of work, or earlier when the person no longer needs it. If the bank dismisses somebody, or a recorded fact points to misuse of the job or of the access, one administrator suspends all rights at once, before the person is told. If compliance suspects crime money, point 9 of **Conflicts and own accounts** comes first. SYS-05 comes first for a reserve approver, and for the last administrator who leaves in an ordinary way. If the last administrator is dismissed or misuses the access, both reserve approvers together end the right. **None can act** in SYS-05 follows.
-2. *Beyond the software.* On the same day the person gives back devices and papers. The bank removes them from the contacts at the services, the other banks and authorities. If the person was a contact for keys, the other side confirms the new one over the second path in [[Bank-Keys]].
+1. *The end.* Every right ends with the last hour of work, or earlier when the person no longer needs it. If the bank dismisses somebody, or a recorded fact points to misuse of the job or of the access, one administrator suspends all rights at once, before the person is told. If compliance suspects crime money, point 9 of **Conflicts and own accounts** comes first. SYS-05 comes first for a reserve approver, and for the last administrator who leaves in an ordinary way. If the last administrator is dismissed or misuses the access, both reserve approvers together end the right. **None can act** in SYS-05 follows. That they end the right before the new proof is used adds to the approved SYS-05 and needs an approval of its own.
+2. *Beyond the software.* On the same day the person gives back devices and papers. The bank removes them from the contacts at the services, the other banks and authorities. If the person was a contact for keys, the other side confirms the new one over the second path in [[Signing-Keys]].
 3. *Open work.* It goes to others as for an absence.
 4. *What stays.* The records show for as long as they are kept who did what. The person's identifier is never given to somebody else. The duty to keep secrets goes on.
 5. *The person's account.* It is untouched. No rule ends the account of a customer because their job ended.
@@ -90,7 +92,7 @@ Two functions that the law asks for have no place in this table: the management 
 6. *Compliance and the desk.* A match, an alert, a report or a request of an authority goes to somebody without a tie before anybody is told of it. Nobody tells the person who was passed over, because the message alone would show that something exists. Whoever asks gets the same sentence, whether or not a task was moved: “Tasks are given out by the plan of the day.” From 10 July 2027 EU law keeps staff with such a tie away from these tasks for that customer. Here it holds from the start, also at MA. That the change stays hidden is a choice of the lab.
 7. *The last decision maker.* The substitute decides. If both have a conflict, management names a third person in writing for this one case.
 8. *A tie that nobody named.* If it comes out later, two people without a tie look again at every step that the person took on that customer. A step stands or is corrected under its own rule. Nothing is void only because of the tie. The internal auditor learns of it.
-9. *A suspicion about a member of staff.* A person from compliance without a tie works on it, as a secret item. Neither the person nor their superior learns of it. If it concerns the head of compliance, another member of compliance takes the place of the head. Compliance alone decides whether and when a right of the person is limited, and weighs that a sudden limit can warn them. The administrator who does it gets no reason. The person hears of an ordinary change of tasks, and nothing false.
+9. *A suspicion about a member of staff.* A person from compliance without a tie works on it, as a secret item. Neither the person nor their superior learns of it. If it concerns the head of compliance, another member of compliance takes the place of the head. Compliance alone decides whether and when a right of the person is limited, and weighs that a sudden limit can warn them. The administrator who does it gets no reason. SYS-02 asks somebody to review each suspension by the end of the next business day. For this one compliance confirms to the reviewer only that a recorded decision exists. The reviewer records that, and compliance keeps the reason. This adds to the approved SYS-02 and needs an approval of its own. The person hears of an ordinary change of tasks, and nothing false.
 10. *Reporting a wrong.* Each bank has a way to report a breach without giving a name. The report goes to the internal auditor, or to the last decision maker if it concerns the auditor. That is a proposal. A breach of the law on crime money goes at BE to the head of compliance and the member of management in charge, because the law names them, and from there not to the person whom it concerns. FR and MA do the same as a local choice. Nobody tells the person concerned or their superior who reported.
 
 ## Internal auditor
@@ -113,7 +115,7 @@ Two functions that the law asks for have no place in this table: the management 
 6. *To the supervisor.* The auditor may owe the supervisor a report. The bank neither prevents it nor asks to see it.
 7. *The end.* The right ends with the mandate or when a helper is withdrawn. What was read stays recorded.
 
-An accountant who audits a *customer* and asks this bank about a balance is somebody else. This note gives them no access.
+An accountant who audits a *customer* and asks this bank about a balance is somebody else. This note gives them no access. **Auditor** in [[Outside-Requests]] says what they get.
 
 ## Inspector
 
@@ -135,6 +137,7 @@ If the bank cannot tell whether a right is in force, it acts as if there were no
 
 - Whether a small bank may join roles, question 120, and whether staff may hold an account at their own bank, question 121, both in [[Owner-Choices]].
 - Whether a statutory auditor may read a single report of a suspicion. That needs a local lawyer at each bank.
-- The French order of 3 November 2014 on internal control could not be read. It may name roles and combinations.
+- Whether a later change of the French order on internal control (S766) names more roles. It was read only as published in 2014.
+- Whether an inspector may see the secret items that the approved [[Payment-Checks]] and [[Bank-Day]] close to all but a few. The law lets no bank refuse its supervisor, so this belongs to the next review of both.
 - Pay, working time and dismissal. They stay outside the lab.
-- An accountant of a customer, and how quickly compliance answers a warning from another bank. Another task drafts both.
+- How the bank covers every hour with these people. That depends on question 78 in [[Owner-Choices]].

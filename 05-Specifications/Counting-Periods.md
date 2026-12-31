@@ -57,7 +57,7 @@ The rule that sets the period comes first. If it says nothing, this holds.
 | The person cannot use the text in the form in which it came | **More time** in [[Accessible-Service]] |
 | A freeze or a stop that is no mistake | The period runs on. The rule of the restriction decides whether an answer can be carried out |
 | The login is blocked | Point 6 of **The block** in [[Lost-Logins]] |
-| The text of the bank was wrong or left something out that matters for the answer | The full period starts again with the corrected text. An answer given before it does not count unless the person repeats it. If money was already debited on that answer and the person repeats it, the first debit stands and nothing more is debited. Otherwise the bank restores the account once, and the case goes on as if there had been no agreement |
+| The text of the bank was wrong or left something out that matters for the answer | The full period starts again with the corrected text. An answer given before it does not count unless the person repeats it. If money was already debited on that answer and the person repeats it, the first debit stands and nothing more is debited. Otherwise the bank restores the account once, as point 4 of **Other requests and agreements** in [[Lost-Logins]] says, and the case goes on as if there had been no agreement |
 | The person complains | The period runs on. If the bank finds that the complaint is right, the text was wrong and the line above applies |
 
 A period that a law or a scheme sets for the bank never stops because of these events.

@@ -497,6 +497,53 @@ class DeliveryTests(TemporaryCase):
             with self.subTest(staged), self.assertRaisesRegex(ValueError, "G001 has a new revision and the same reasoning"):
                 self.check(name, good, staged=staged, text=row.format("b"))
 
+    def test_a_task_that_main_closed_does_not_come_back(self):
+        def queue(**states):
+            return "[" + ",\n".join(f'{{"id": "{k.replace("_", "-")}", "state": "{v}"}}' for k, v in states.items()) + "]"
+
+        self.git("checkout", "-q", "main")
+        # The second version removes a task and finishes another one, as a merge to main does.
+        for text in (queue(split_up="queued", ready="queued", open="queued").replace('"id": ', '"id":'),
+                     queue(ready="done", open="queued")):
+            self.write(sl.QUEUE, text)
+            self.git("add", "-A")
+            self.git("commit", "-qm", "queue")
+        self.git("checkout", "-qB", "work")
+        good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
+        for text, back in ((queue(split_up="queued", ready="done", open="queued"), "split-up"),
+                           (queue(split_up="done", ready="done", open="queued"), "split-up"),
+                           (queue(ready="queued", open="queued"), "ready"),
+                           (queue(split_up="queued", ready="blocked", open="queued"), "split-up, ready"),
+                           (queue(open="done", split="queued", split_up_more="queued"), None)):
+            # The other test covers committed work.
+            with self.subTest(text=text):
+                if back:
+                    with self.assertRaisesRegex(ValueError, f"brings them back: {back}\\. "):
+                        self.check(sl.QUEUE, good, text=text)
+                else:
+                    self.check(sl.QUEUE, good, text=text)
+
+    def test_an_old_branch_that_merges_main_is_stopped(self):
+        row = '{"id": "%s", "state": "%s"}'
+        good = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
+        self.git("checkout", "-q", "main")
+        self.write(sl.QUEUE, "[" + row % ("old", "queued") + "]")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "queue")
+        self.git("checkout", "-qB", "work")
+        self.check(sl.QUEUE, good, staged=False, text="[" + row % ("old", "queued") + ", " + row % ("mine", "queued") + "]")
+        self.git("checkout", "-q", "main")
+        self.write(sl.QUEUE, "[" + row % ("new", "queued") + "]")
+        self.git("commit", "-qam", "replace the task")
+        self.git("checkout", "-q", "work")
+        # A damaged queue on main can be repaired.
+        sl.check_queue(sl.queue_states("{damaged"), {"old": "queued"}, lambda key: True)
+        # Before the merge the branch has done nothing wrong.
+        sl.check_diff("main", False, self.root)
+        self.git("merge", "-q", "-X", "ours", "--no-edit", "main")
+        with self.assertRaisesRegex(ValueError, "brings them back: old"):
+            sl.check_diff("main", False, self.root)
+
     def test_bad_base_is_reported(self):
         with self.assertRaises(ValueError):
             sl.check_diff("no-such-revision", True, self.root)
@@ -574,10 +621,10 @@ class CommandTests(TestCase):
                     sl.main()
                 self.assertEqual(lookup.call_args.args, (sl.ROOT, ["ACC-01"], fresh))
                 self.assertIn("An empty list is not clearance", out.getvalue())
-            for extra, staged in ([], False), (["--staged"], True):
+            for extra, staged, push in ([], False, False), (["--staged"], True, False), (["--push"], False, True):
                 with patch.object(sys, "argv", ["x", "delivery", "main", *extra]):
                     sl.main()
-                self.assertEqual(check.call_args.args, ("main", staged))
+                self.assertEqual((check.call_args.args, check.call_args.kwargs), (("main", staged), {"push": push}))
 
     def test_parallel_commands_refuse_and_signal(self):
         import parallel
