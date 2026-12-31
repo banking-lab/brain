@@ -185,7 +185,7 @@ For two questions the accepted contracts say something else than [[Owner-Choices
 | 20. May a bank end an ordinary account without one of six listed reasons? | No | Clause 10: the bank can end it with two months' notice, and the contract asks for no reason | BE and FR allow this for an ordinary account (S371 Article VII.25, S335 Article L. 312-1-1). A basic account needs a listed ground (S371 Article VII.59, S335 Article L. 312-1) |
 | 36. Does every customer get a statement each month, a free paper copy at BE and a yearly overview? | Yes | Clause 9: no monthly statement. The balance and all entries of five years are online. Notices come on paper on request | The payer can ask for this information once a month free of charge, and at BE the contract must say so (S077 Article 57(2), S371 Article VII.27, S335 Article L. 314-14). Both also ask for a yearly overview of charges, BE by the end of February (S371 Article VII.4/2) and FR in January (S335 Article L. 314-7). The contracts do not offer this. **A real bank would break the law here** |
 
-The contracts hold for the invented customers of this release. No run reaches the end of a month or the date of a yearly overview. The two questions stay open for the lab as a whole.
+The contracts hold for the invented customers of this release. In no run does a customer have an account at the end of a month or on the last day for a yearly overview. The two questions stay open for the lab as a whole.
 
 ## Trace
 
