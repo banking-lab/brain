@@ -59,7 +59,7 @@ The search covered the official French collection of 8 November 2026. Of 606,373
 
 ## What follows for the drafts
 
-- UNF-04 pays only on a return or a proven mistake. At BE and FR this fits the law if the bank first shows its own part and owes only care. Step 5 now makes the bank show it, and what it cannot show counts against it. At MA the mistakes of the banks in the chain count too.
+- UNF-04 pays only on a return or a proven mistake. At BE and FR this fits the law if the bank first shows its own part and owes only care. Step 7 now makes the bank show it, and what it cannot show counts against it. At MA the mistakes of the banks in the chain count too.
 - UNF-04 did not tell the payer of the direct claim against the bank that has the money. Step 5 now does.
 - In the lab BE and MA keep their euros at FR. So FR's book always shows whether the payee's bank got the money. The hard case is then a bank that has the money and gives no answer.
 - What a bank does with its own money while nobody proves a mistake is the open rest. If no answer turns up, it can become a careful result under [[Careful-Results]], with the owner's choice between waiting for proof and paying after a fixed time against a promise to give the money back.
