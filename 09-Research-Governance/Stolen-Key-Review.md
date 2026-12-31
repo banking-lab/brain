@@ -4,7 +4,7 @@
 
 ## Why this rule
 
-The first release only has to stop safely at 42 events. For 41 of them an approved rule said how. No approved rule said what the clearing service does when a signing key is reported as stolen, or what becomes of messages from before the report. Two approved notes also seemed to differ: [[Signing-Keys]] isolates a message that a stolen key signed, and [[Handed-Over-Cases]] lets one settle that already waits. The rule changes no approved note. It builds on approved rules only and reaches no open gap.
+The first release only has to recognise the events of 42 rules and stop safely. For a stolen key an approved rule said what the bank does. No approved rule said what the clearing service does, or what becomes of messages from before the report. Two approved notes also seemed to differ: [[Signing-Keys]] isolates a message that a stolen key signed, and [[Handed-Over-Cases]] lets one settle that already waits. The rule changes no approved note. It builds on approved rules only and reaches no open gap.
 
 ## Method
 
@@ -44,7 +44,7 @@ STK-01 4373e87e4bf79c730a9ce2d6e942acaddefbe78af5efa7176b76310bb89bc2f6
 ## What the owner should know
 
 - **Forged payments from before the report.** One that the service received before the report settles unless the bank finds it on the list and has it cancelled before the next window. The money is then gone. The advice of NIST protects more. Whether such a settlement is final in law is open. This is a legal risk.
-- **No new key.** The law asks a bank to have a way to replace a stolen key. This release has none, so the bank sends nothing more until the end of the run. This is a legal risk.
+- **No new key.** The law asks a bank to have a way to replace a stolen key. This release has none. The bank whose key was stolen sends nothing more until the end of the run. If the key of the service was stolen, the bank on that link sends nothing more either, although it did nothing wrong. This is a legal risk.
 - **Orders that end unpaid.** That happens to orders held during the stop, to a genuine payment that nobody confirms in time, and to one that a forged message cancelled or rejected. The payer's bank must answer for them, so this is a legal risk.
 - **False report.** One word without proof is enough for the stop. A false one stops the bank's sending until the bank has shown that the key was safe, and for the rest of the run if it cannot. The payer's bank then answers for the unpaid orders too, so this is a legal risk.
 - **Payee waits.** If the key of the service is stolen, money that has settled is credited only after a confirmation by telephone or another second path. The law wants it available at once, so this is a legal risk.
