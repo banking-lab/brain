@@ -1,6 +1,6 @@
 # Contracts of the first release
 
-Proposal · 2026-12-31. These are the exact words of the contracts that the two made-up banks give their customers in the first release. INF-01 in [[Account-Contract]] says what a contract must hold, and it comes first. If the two differ, this note is wrong. [[First-Release-Notices]] has the notices, letters and screen texts, and [[First-Release-Agreements]] what the banks and the service confirm to each other.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]]. These are the exact words of the contracts that the two made-up banks give their customers in the first release. INF-01 in [[Account-Contract]] says what a contract must hold, and it comes first. If the two differ, this note is wrong. [[First-Release-Notices]] has the notices, letters and screen texts, and [[First-Release-Agreements]] what the banks and the service confirm to each other.
 
 **Only for a test.** Banks, people, addresses, authorities and register numbers here are invented. No lawyer has read the text. A real bank could not use it, see **What a real bank could not copy**.
 
@@ -226,7 +226,7 @@ A bank can open before it may send payments (LAU-01). Its contract then has this
 
 ## What this text chooses
 
-No approved rule fixes these points. They are proposals of this note.
+No approved rule fixes these points. The owner accepted them with this note.
 
 | Choice | Why |
 |---|---|

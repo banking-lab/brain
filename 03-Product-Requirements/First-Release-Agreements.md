@@ -1,6 +1,6 @@
 # Agreements of the first release
 
-Proposal · 2026-12-31. These are the exact words that Bank BE, Bank FR and the clearing service confirm to each other in the first release, and the words that they use on the second path and in the one notice outside the message profile. The approved rules say what must be confirmed and what follows from it. They come first. If a text here differs from a rule, the text is wrong.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]], apart from the additions named in the last section. These are the exact words that Bank BE, Bank FR and the clearing service confirm to each other in the first release, and the words that they use on the second path and in the one notice outside the message profile. The approved rules say what must be confirmed and what follows from it. They come first. If a text here differs from a rule, the text is wrong.
 
 **What this is not.** It is no membership contract of a real payment scheme and holds no price, no liability and no way to settle a dispute. [[Service-Setup]] leaves these open. The addresses in the network and the fingerprints come from the technical design and the set-up of each run. An empty field keeps the link closed.
 
@@ -118,8 +118,10 @@ The three lines about flags are only for an original, because flags do not matte
 
 ## What this note chooses
 
-No approved rule fixes these points. They are proposals of this note.
+No approved rule fixes these points. The owner accepted them with this note.
 
 1. The person who is called says the words again, and calls back if there is a doubt.
 2. The confirmation repeats three duties that LAU-02 already holds, so that the people who sign know them.
 3. The words of the table and of V01. The rules say what they hold.
+
+**Added after the acceptance.** The technical design needed more sentences. These are proposals that the owner has been told of and has not accepted one by one: W17 to W20 with the paragraph below the table that explains them, and in V01 the lines for an invalid item, a link that is off, a last window that has passed and a Return without cover, with the text around them.

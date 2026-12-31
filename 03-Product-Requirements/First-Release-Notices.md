@@ -1,6 +1,6 @@
 # Notices of the first release
 
-Proposal · 2026-12-31. These are the exact words that a customer of BE or FR reads or hears in the first release: on a screen, in a notice, in an e-mail, in a letter and on the telephone. The approved rules say what each text holds, when it goes out and what it must never say. They come first. If a text here differs from a rule, the text is wrong. The contract is in [[First-Release-Contracts]].
+Accepted by the owner on 31 December 2026, see [[Decision-Log]]. These are the exact words that a customer of BE or FR reads or hears in the first release: on a screen, in a notice, in an e-mail, in a letter and on the telephone. The approved rules say what each text holds, when it goes out and what it must never say. They come first. If a text here differs from a rule, the text is wrong. The contract is in [[First-Release-Contracts]].
 
 **Not in this note.** The words for the state of a payment and of its money are in [[Payment-View]]. The warnings after a name check are in [[First-Release-Behaviour]]. Neither is repeated here. How a text is stored, sent and laid out belongs to the technical design.
 
@@ -548,7 +548,7 @@ The form of a number and of a reference is an example. The design decides on it.
 
 ## What this note chooses
 
-No approved rule fixes these points. They are proposals of this note.
+No approved rule fixes these points. The owner accepted them with this note.
 
 1. *N13 and N14 ask the payer to wait* before ordering again. The rule asks only for the facts before it. The sentence protects against a second payment and promises nothing.
 2. *N16 asks the payer to check with the payee.* NCK-03 says only that the check may have been wrong.

@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-31 — Contracts, notices and agreements of the first release accepted
+
+The owner chose “Accept them with their choices” on the question “Accept the contracts, notices and agreements for the first release?”. The text is that of commit 5711ce15c568373906de7ccb74e3122dd94030e3 in [[First-Release-Contracts]], [[First-Release-Notices]] and [[First-Release-Agreements]]. The message to the owner named five choices that no rule settles: silence counts as a yes to a change of the contract at FR and not at BE, the customer can leave at once and the bank gives two months' notice, a dispute goes to a court where the customer lives, the bank asks the payer to wait before ordering again while a payment has no result, and all texts are in English. It said that each note lists its smaller choices.
+
+The question also offered that silence is never a yes. The owner did not choose this.
+
+Afterwards the line on the state of each note and the sentence above its choices changed. [[First-Release-Agreements]] also got sentences between the banks and the service that the technical design needs. They are marked there. The owner was told of them after the answer and has not accepted them one by one. No contract and no customer text changed. [[First-Release-Behaviour]] now points to the three notes where it said that the words are missing. No step of it changed.
+
+Independent agents read the accepted version before the question and found nothing left to correct. No lawyer has read the texts, and the owner was told so. They are for made-up customers only. This is no legal advice.
+
+The acceptance approves no rule and no building. If a text differs from a rule, the rule decides.
+
 ## 2026-12-31 — Functional specification of the first release accepted
 
 The owner chose “Accept it with its seven choices” on the question “Accept the functional specification of the first release?”. The text is that of commit cc27be4d6c67c8f31d10349a3f1d4b3bde4a7aa1 in [[First-Release-Behaviour]], [[First-Release-Screens]] and [[First-Release-Parts]]. Afterwards only the line on the state of each note changed. The owner had a summary with the seven choices and what a no would mean, and the summary said that the eleven additions of the text are accepted with it.
