@@ -176,6 +176,9 @@ At the end Eva and Luc each have €200 again, because every payment that settle
 | Clock error | More than one second against the clock of the run is a fault | OPS-06 |
 | Independent count | At most one second behind the store. It is confirmed every minute, at the end of the run and at the end of the follow-up | OPS-04 |
 | If the record cannot be written | Sign-ins of customers and new orders stop. Payments under way, receipts, blocks and refunds that the law makes due go on if only the outside record is affected. If the store itself cannot be written, payments under way wait and blocks go on at the desk. [[First-Release-Design-Choices]] puts this difference to the owner. A change of state without its event is reported as a mismatch. The outage record holds only answers that change nothing | OPS-01 |
+| Statement of midnight while the key of the service is stopped | Read out by 10:00 of the next open day, or at the end of the run if that comes first. After that an alert | STK-01, SVC-06 |
+| Answer to N26 | One hour before the last time to send. Compliance decides 30 minutes before that time | CHK-05 |
+| Last test before a deadline of a refund | At 23:00 on its last day. The bank then gives the money back if a statement of the payer is still unclear, or if the proof for holding the refund back is missing | EXC-07 |
 | Undelivered alert | Sent again every five minutes | OPS-03 |
 | Response to an alert | Confirm it within 15 minutes and settle it within four hours. After that the next one is called: first operator, second operator, last decision maker. At the service its three people in a fixed order | OPS-03 |
 | Records | Kept for 90 days after the end of the follow-up, then removed within seven days. After a block or a hold ends, seven days to catch up. This covers every store, the outside records, backups and copies that were handed out | OPS-05 |
