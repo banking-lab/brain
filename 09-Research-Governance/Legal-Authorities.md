@@ -249,7 +249,11 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E624 | G018 | BE | reproduction | unconfirmed | Read on 31 December 2026 | S814 private copy | The official site refused automatic access |
 | E625 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force since 1 October 2016 | - |
 | E626 | G018 | MA | reproduction | unconfirmed | Copy of 2026 | S580 private copy | The ministry's site reset the connection |
-| E630 | G019 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-art5 | The central bank's index also lists amendments, and a later text of Article 5 was not looked for |
-| E632 | G019 | MA | reproduction | applicable | 2026-12-29 | S835, edition of February 2026 with the changes up to law 71.24. E582 shows no later title that names the Code | The official S276 of January 2026 reset the connection on 31 December. The office's own edition of 2020 has the same words, see E644 |
+| E630 | G019 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-art5 | The central bank's collection S258 has the same words at the end of 2023. Changes after that were not found and are not excluded |
+| E632 | G019 | MA | reproduction | applicable | 2026-12-29 | S851, edition of February 2026 with the changes up to law 71.24. E582 shows no later title that names the Code | The official S276 of January 2026 reset the connection on 31 December. The office's own edition of 2020 has the same words, see E644 |
 | E633 | G019 | MA | official | applicable | 2026-12-29 | S258, collection of the central bank | - |
-| E644 | G019 | MA | official | historical | January 2020 edition | S836 Articles 329, 330 and 521 | The edition of 2026 in E632 has the same words |
+| E644 | G019 | MA | official | historical | January 2020 edition | S852 Articles 329, 330 and 521 | The edition of 2026 in E632 has the same words |
+| E645 | G019 | MA | reproduction | applicable | 2026-12-29 | S851, edition of February 2026 | The central bank quotes the same definition on its page S850 |
+| E646 | G019 | MA | official | historical | Consolidated on 18 March 2021 | S380, official copy | A private copy that says it is of 2026 was not compared. No later change of the two articles was looked for |
+| E647 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E648 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
