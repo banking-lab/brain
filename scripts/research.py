@@ -169,7 +169,8 @@ class Audit:
         text = path.read_text(encoding="utf-8") if path.is_file() else ""
         table = self.table("Source-Rechecks", "Recheck", 6) if text else {}
         for number, line in enumerate(text.splitlines(), 1):
-            if re.search(r"[0-9a-f]{64}", line) and line.strip("| ").split("|")[0].strip() not in table:
+            if not line.startswith("|") and "|" in line and re.search(r"\bS\d+ +\d{4}-\d\d?-\d\d?\b", line) or (
+                    re.search(r"[0-9a-f]{64}", line) and line.strip("| ").split("|")[0].strip() not in table):
                 self.errors.append(f"Source-Rechecks:{number} looks like a record but is no row of the table")
         present = {self.source_revision(key): key for key in self.sources} if table else {}
         self.old_rechecks = []

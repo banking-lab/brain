@@ -159,7 +159,7 @@ class HarnessTests(unittest.TestCase):
     def test_an_edited_row_ends_its_rechecks(self):
         row = self.audit().source_revision("S001")
         self.recheck(f"| S001 2026-01-21 | Reader | unchanged | {row} | Section 1 | Same edition |")
-        for old, new in (("Section 1", "Section 2"), ("[Sample]", "[Sample, second edition]"), ("2026-01-01", "2026-01-02")):
+        for old, new in (("Section 1", "Section 2"), ("[Sample]", "[Sample, second edition]"), ("2026-01-01", "2026-01-02"), ("| 30 |", "| 29 |")):
             self.gov("Source-Registry", self.source.replace(old, new))
             audit = self.audit(31)
             self.assertNotEqual(audit.source_revision("S001"), row)
@@ -188,6 +188,9 @@ class HarnessTests(unittest.TestCase):
             self.gov("Source-Registry", self.source.replace(*edit))
             self.assertEqual("S001" in day(22).source_issues, blocked)
         self.gov("Source-Registry", self.source)
+        # On the row's own day only the exact row can be told from one that was renewed that day.
+        self.recheck(record("01", "changed", row))
+        self.assertEqual(day(22).source_issues["S001"], "content changed, found 2026-01-01")
         self.recheck(record(11, "withdrawn", row))
         self.assertNotIn("S001", day(22).source_issues)
 
@@ -205,6 +208,11 @@ class HarnessTests(unittest.TestCase):
             self.assertTrue(self.audit(2).errors, new)
         self.recheck(good, good)
         self.assertTrue(self.audit(2).errors)
+        # A second slip in the same line, or a good row of that day, must not hide a line that the table does not hold.
+        for bad in (good.replace("| S001", " | S001"), good.replace("| S001", "S001"), good.replace("| S001", "- S001")):
+            for line in (bad.replace(row, row[:-1]), bad.replace(row, row.upper()), bad.replace("unchanged", "changed")):
+                self.recheck(good, line)
+                self.assertTrue(self.audit(2).errors, line)
 
     def test_source_form_marks(self):
         for mark, form in (("", None), (". Form: scan", {"scan"}), (". Form: scan amending", {"scan", "amending"}),
