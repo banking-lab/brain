@@ -27,7 +27,7 @@ Bank BE, Bank FR and the service each fill in a sheet with the facts below and c
 
 | Fact that only one bank and the service confirm | Bank BE | Bank FR |
 |---|---|---|
-| Opening position | €1,000.00 | €1,000.00 |
+| Opening position | €1,000.00 on {time of the opening position}, ID F-BE | €1,000.00 on {time of the opening position}, ID F-FR |
 
 **The confirmation of each side**
 
@@ -60,7 +60,7 @@ Bank BE and Bank FR confirm this sheet directly with each other over the second 
 | Contact on the second path | {contact} | {contact} |
 | Start of the link | {start in UTC} | The same |
 
-> We, {name}, have compared every fact on this sheet over the second path. They are the same as in our own records. We ask about a name only for a customer who wants to pay. We use an answer only to show it to this customer, for a dispute, for a fault and to find a misuse. While we are open we answer at every hour of every day, and tell the other bank before a planned pause.
+> We, {name}, have compared every fact on this sheet over the second path. They are the same as in our own records. We ask about a name only for a customer who wants to pay, or in a declared rehearsal. We use an answer only to show it to this customer, for a dispute, for a fault and to find a misuse. While we are open we answer at every hour of every day, and tell the other bank before a planned pause.
 > Confirmed by {first person} and {second person} on {time of the confirmation}.
 
 ## Words on the second path
@@ -76,7 +76,7 @@ The person who calls names the own side and the time. The person who is called s
 | W05 | The one who is called | “We have received this at {time}. From {time} on we count it as you said.” | LAU-02, LAU-05 |
 | W06 | A key may be in other hands | “The key {fingerprint} of {name} for {payments or names} may be in other hands since {time, or: we do not know since when}. Do not act on any message signed with it that you receive from now on.” | HND-01, NCK-03 |
 | W07 | A message is set apart because its signature or sender does not fit | “We have set apart a message that names you as its sender. ID {message ID}, received at {time}. Did you send it?” | KEY-03, MSG-09 |
-| W08 | The answer to W07 | Two people say: “We {sent or did not send} a message with the ID {message ID}.” For a payment the two operators of the case add: “Its amount is €{amount}, the account of the payee is {account number}, and its content is what we stored.” | KEY-03 |
+| W08 | The answer to W07 | Two people say: “We {sent or did not send} a message with the ID {message ID}.” For a payment the two operators of the case add: “Its amount is {amount}, the account of the payee is {account number}, and its content is what we stored.” | KEY-03 |
 | W09 | The service has lost its records | “The service has lost its records. They are proven up to {time}. It does not open again in this run. No new payment can be sent.” | SVC-03 |
 | W10 | A bank with an older copy is asked about anything | “The records of {name} are not complete since {time}. We cannot say whether we have what you ask about.” | LAU-06 |
 | W11 | The service switches off a bank for security | “The service has switched off {receiving or sending} of {name} from {time} on, for a reason of security. All three of us must confirm before it is switched on again.” | SVC-02 |
@@ -92,16 +92,17 @@ W01 and W02 say nothing about the reason.
 
 If no reason code of the message profile is true, the service tells the payer's bank the reason in words (SVC-08, PRF-03). The bank never passes these words on to a customer. The customer reads N08 in [[First-Release-Notices]].
 
-The last words are {reason}. There are two:
+The last words are {reason}. There are three:
 
 | Cause | {reason} |
 |---|---|
 | The payee's bank has switched off its receiving, or is closed | {name of the payee's bank} does not receive ordinary payments at present |
+| The payer's bank has switched off its sending | {name of the payer's bank} has switched off its sending of ordinary payments |
 | The service has switched it off for security | the service passes no ordinary payments to {name of the payee's bank} at present |
 
 Any other cause without a true code goes to two people of the service, who write the reason.
 
-> Rejection {ID of this notice}. Item: {original references}. Amount: €{amount}. Rejected at {time of the rejection}. Nothing has settled, and no position has changed. Reason: {reason}.
+> Rejection {ID of this notice}. Item: {original references}. Amount: {amount}. Rejected at {time of the rejection}. Nothing has settled, and no position has changed. Reason: {reason}.
 
 ## What this note chooses
 

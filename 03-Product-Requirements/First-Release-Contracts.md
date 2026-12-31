@@ -113,7 +113,7 @@ Your login has two parts: a device that only you have, and a secret that only yo
 
 *Orders before the block.* If a report or a sign puts in doubt that you gave an order, we do not send it until this is settled. We ask you by letter or telephone which orders are yours. An order can miss its time because of this. If it was yours, we look at whether we owe you something for the delay.
 
-*The end of a block.* You can ask for it at any hour on {customer line}. After a call we call you back at a number that we had before the block. If the reason was wrong or has ended and nobody else can know your login, the same login works again. Otherwise you get a new one in person. Until your login works, you cannot order, and we send your notices by letter. Money still arrives on your account.
+*The end of a block.* You can ask for it at any hour on {customer line}. After a call we call you back at a number that we had before the block. If the reason was wrong or has ended and nobody else can know your login, the same login works again. Otherwise you get a new one in person. Until your login works, you cannot order. Unless the block is only for one hour, we send your notices by letter. Money still arrives on your account.
 
 *If we see a fraud or a danger,* we tell you by letter or call you. We use only a number or an address that was not changed since the time in question. We never ask you to move your money, to confirm a payment or to tell us your secret.
 
@@ -160,7 +160,7 @@ We then try to get the money back and tell you what you need to claim it yoursel
 | After you order | That we accepted or refused the order, and that we sent it, each with the reference, the payee, the amount and the charges |
 | If a payment does not take place, comes back or stays without a result | What we know, what happens to your money, and what you can do |
 | When money arrives | Who sent it, the amount, the charges and the value date, on the day of the credit. Or that an amount has arrived and cannot be credited yet |
-| At any time online | Your balance, all entries and all payments of the last five years. This is also where you see that a payment has reached the bank of the payee. We send no notice of that |
+| At any time online | Your balance, all entries and all payments of the last five years. This is also where you see that a payment has reached the bank of the payee. We send a notice of that only if we had told you that the result was not known, or had already given you the money back |
 
 We send no monthly statement at present.
 

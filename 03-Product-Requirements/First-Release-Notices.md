@@ -375,7 +375,7 @@ Somebody without a right to the account gets only this, by telephone, letter or 
 
 > This login is blocked until {end of the block}, because five attempts in a row did not work. You can try again after that. For help call {customer line}.
 
-**S14. Blocked for another reason**
+**S14. Blocked for another reason.** Also after ten wrong attempts in a row with an unknown login.
 
 > This login is blocked. Please call {customer line} or come to {address}.
 
@@ -534,6 +534,7 @@ The form of a number and of a reference is an example. The design decides on it.
 | Texts | Rule |
 |---|---|
 | S01, S02 | NTC-01 |
+| S03 to S05 | ENT-09, NTC-03 |
 | N01 to N15 | NTC-02 |
 | N17 to N20, T01 to T14, S06 to S10 | NTC-03 |
 | N21, N22 | NTC-04 |
@@ -552,10 +553,11 @@ No approved rule fixes these points. They are proposals of this note.
 1. *N13 and N14 ask the payer to wait* before ordering again. The rule asks only for the facts before it. The sentence protects against a second payment and promises nothing.
 2. *N16 asks the payer to check with the payee.* NCK-03 says only that the check may have been wrong.
 3. *N20 says that the payer can order again,* and N25 that the payee should ask the own bank. No rule asks for either.
-4. *A person can write a reason* in N04 and N20, and a second person reads it. The rules ask for the reason and cannot foresee each one.
+4. *A person can write a reason* in N04 and N20 and the sentences of N23, and a second person reads it. The rules ask for the reason and cannot foresee each one.
 5. *A trace gets a written result* (N25). SCT-14 asks for a report and names no form.
 6. *An e-mail holds no link,* so that a customer learns never to follow one.
-7. *Every text is in English,* see [[First-Release-Contracts]].
+7. *A text with a missing field is not sent,* and operations are alerted.
+8. *Every text is in English,* see [[First-Release-Contracts]].
 
 ## Texts that a person writes
 
