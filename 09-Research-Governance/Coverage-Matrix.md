@@ -562,7 +562,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | MOV-05 | [[Moving-Abroad]] | mixed | S701 S521 | MOV-03 END-01 ACC-32 | [[Moving-Cases]] |
 | MOV-06 | [[Moving-Abroad]] | mixed | S701 S335 S442 S066 | MOV-01 DAT-05 MAD-11 OPN-12 END-01 FX-02 FX-03 FX-04 | [[Moving-Cases]] |
 | MOV-07 | [[Moving-Abroad]] | mixed | S335 S702 | MOV-02 MOV-04 INF-10 | [[Moving-Cases]] |
-| STF-01 | [[Bank-People]] | mixed | S614 S731 S442 S335 | SYS-02 SYS-03 SYS-05 CFG-07 AUQ-01 DAY-03 | [[Bank-People-Cases]] |
+| STF-01 | [[Bank-People]] | mixed | S614 S731 S442 S335 S766 | SYS-02 SYS-03 SYS-05 CFG-07 AUQ-01 DAY-03 | [[Bank-People-Cases]] |
 | STF-02 | [[Bank-People]] | mixed | S614 S520 S442 S523 | STF-01 SYS-02 DAY-03 CFG-07 | [[Bank-People-Cases]] |
 | STF-03 | [[Bank-People]] | mixed | S614 | STF-01 DAY-03 CFG-07 OPS-03 | [[Bank-People-Cases]] |
 | STF-04 | [[Bank-People]] | mixed | S614 | STF-03 SYS-02 SYS-05 KEY-02 | [[Bank-People-Cases]] |

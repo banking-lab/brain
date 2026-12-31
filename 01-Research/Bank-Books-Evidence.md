@@ -63,6 +63,7 @@ None of these points changes an approved rule. The two tensions above belong to 
 | S768 | Delegated Regulation (EU) 2015/61, consolidated text of 8 July 2022, Article 4 |
 | S769 | European Central Bank, sound practices for managing intraday liquidity risk, November 2024, pp. 1, 2, 7, 9, 10 and 12 |
 | S761 | Belgian law of 25 April 2014 on banks, as published on 7 May 2014, Article 21 and Annex I, Article 8 |
+| S731 | The same law, unofficial text updated to 3 December 2026, Article 21 only |
 
 ## Limits
 
