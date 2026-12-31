@@ -43,6 +43,7 @@ Limits: The check reads article numbers after a source ID and the word article, 
 | S170 | - | - | - | Lists its own changes |
 | S040 | - | - | - | S356 holds Regulation 260/2012 as consolidated after it |
 | S051 | - | - | - | Same act as S040 |
+| S770 | - | - | - | Same act as S040 |
 | S096 | - | - | - | The changed agreement of this bank is not registered |
 | S102 | - | - | - | Terms of one bank. No older edition is registered |
 | S138 | - | - | - | It changes Regulation 2020-04 of San Marino, which is not registered |
@@ -53,6 +54,7 @@ Limits: The check reads article numbers after a source ID and the word article, 
 | S200 | - | - | - | Awaited publication when checked. It will repeal S077 later, see [[Ordinary-Liability]] |
 | S256 | - | - | - | A decision about data sent abroad. Which older decision it changes was not looked up |
 | S331 | - | - | - | Committee text of the law of 20 July 2026. S186 and S371 hold the code as updated to 4 August 2026 |
+| S775 | - | - | - | Bill voted on 17 December 2026. It would change VII.59/4 to 59/6, 59/9 and 59/10 in S590 and S371. On 31 December no publication was found, see [[Belgian-Bill-Check]]. [[Business-Account-Evidence]] says what would change. Add rows once it is published |
 
 ## Settled places
 
