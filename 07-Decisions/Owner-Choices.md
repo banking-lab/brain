@@ -4,7 +4,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 
 ## How to use this list
 
-- **Answer by number or letter.** “Suggestions 1 to 9 accepted, 7 different” is enough. “Yes” alone is unclear, because some suggestions are No.
+- **Answer by number or letter.** “Suggestions 1 to 9 accepted, 7 different” is enough. “Yes” alone is unclear, because some suggestions are No. The owner can answer at any time. Before the lab asks one of these questions itself, all its readers have to finish, see [[Definition-Of-Ready#Ask the owner]].
 - **When.** No question here blocks the drafting. Each should be answered before the owner approves the rules that it belongs to, because that approval also accepts the suggestions and values in their text. The questions about what exists in the lab should come first, because other rules follow from them.
 - **What an answer does.** It approves no rule and closes no open gap. Most of these drafts also wait for open gaps, see [[Definition-Of-Ready]].
 
@@ -31,7 +31,7 @@ Question A has three smaller parts that are still open:
 
 ## Asked and waiting
 
-A question that was put to the owner stands here until it is answered, so that nobody asks it again without a reason. When to repeat one is in step 6 of [manage-product](../.agents/skills/manage-product/SKILL.md). Questions asked before this list began on 30 December 2026 have no date here. Remove the row when [[Decision-Log]] holds the answer.
+A question that was put to the owner stands here until it is answered, so that nobody asks it again without a reason. When to repeat one is in step 6 of [manage-product](../.agents/skills/manage-product/SKILL.md). Questions asked before this list began on 30 December 2026 have no date here. Name the ID from [[Owner-Questions]] beside the number, for example *7, OQ001*. Remove the row when [[Decision-Log]] holds the answer.
 
 | No. or subject | Asked on | What waits for it |
 |---|---|---|

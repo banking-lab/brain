@@ -18,7 +18,20 @@ For discretionary choices inspect the dated comparison required by [[Decision-Re
 - Run the scoped check in [[Draft-Review]]. Inspect the prose it identifies and resolve missing prerequisites and case evidence.
 - Trace the public examples and their asserted outcomes to each rule in the set. Record objections and resolution evidence. Only observed execution may be reported as a test result.
 - Run the workflow in [[Research-Methodology]]. For example, `python3 scripts/research.py --ready INS-07` prints the included IDs, revision and blockers. Record independent review only when it occurred. Owner approval must be explicit and cover that exact set.
-- Ask the owner only after every reader has returned a written result for the exact revisions that the question covers. List each reader with the commit, the revision and what that reader examined, also for parts that somebody else wrote. A pass of an earlier text does not count until its reader confirms the final one. If the text changes after the question, tell the owner what is new and ask again.
+- Ask the owner only as **Ask the owner** says.
+
+## Ask the owner
+
+This holds when the lab asks the owner to approve rules or to choose from [[Owner-Choices]], also when a chat or a decision card carries the question.
+
+1. Add the question to [[Owner-Questions]] and name there every reader who was asked, also for parts that somebody else wrote. A reader who has not answered yet is *pending*.
+2. When a reader answers, record the commit, the revision, what was examined, the result and each risk that the owner should know. Ask for the risks. If the reader found none, write *none found*. A pass of an earlier text does not count until its reader confirms the present one.
+3. Commit this and run `python3 -B scripts/research.py --ask OQ001` with the actual ID. It names what is missing, or prints between two lines what the owner should see, with the risks of all readers. Ask with that text only. If somebody else puts the question to the owner, send them that part.
+4. If a reader objects or finds another risk after the question, record it in the row of that reader. Tell the owner what is new and ask again. The same holds if the text changes. Keep the rows after the answer.
+
+The owner may also answer an open choice in the project without being asked, for example after reading the list. Record that answer as [ingest-directive](../.agents/skills/ingest-directive/SKILL.md) says. If a reader later names a risk that the owner did not know, tell the owner. An approval of rules or the pick of a careful result always needs the finished question.
+
+The delivery check refuses a new approval, a new pick and a new row under **Asked and waiting** if no earlier commit held the finished question, or if a reader objects or names another risk in the same change. If a new risk is committed first, the check cannot see whether the owner was told. It does not check other answers in [[Decision-Log]], and a new row under **Asked and waiting** passes although the options in the linked text changed after the readers had finished. It cannot see a reader who was left out of the table, a risk that nobody named or what the owner was shown in the chat. In the entry of [[Decision-Log]] name the risks that the owner was told.
 
 ## Record an actual decision
 
