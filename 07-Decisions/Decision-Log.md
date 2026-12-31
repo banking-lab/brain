@@ -1,5 +1,13 @@
 # Decision log
 
+## 2026-12-31 — Independent review of the rule for a stolen key
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rule examined STK-01 in [[Stolen-Key-Stop]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Stolen-Key-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed STK-01 4373e87e4bf79c730a9ce2d6e942acaddefbe78af5efa7176b76310bb89bc2f6
+
+The line covers the rule and its prerequisites at that revision only. The prerequisites are approved. The owner had not approved the rule when this was recorded. No builder release follows.
+
 ## 2026-12-31 — Five corrections to the refund limit approved and approvals renewed
 
 The owner chose “Approve and renew” on the question “Approve the five corrections and renew the approvals they touch?”. The corrections had passed the independent review recorded below. They are:
