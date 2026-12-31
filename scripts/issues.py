@@ -14,7 +14,7 @@ except ImportError:
     import release
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "banking-lab/brain"
+REPO = pulls.REPO
 QUEUE = "09-Research-Governance/Work-Queue.json"
 OWN = "work queue"
 # A stranger can write the mark. Only people with rights can set the label or have one of these roles.
@@ -65,12 +65,16 @@ def quiet(text):
     return text.replace("@", "@\u200b")
 
 
+def kind_of(task):
+    return next(iter(set(task.get("labels", [])) & pulls.KINDS), pulls.RULES)
+
+
 def wanted(task, waiting, moving=()):
     """The issue that a task should have. An open pull request finishes the tasks in moving."""
     done = task["state"] == "done"
     before = [waiting[i] for i in task["after"] if i in waiting]
     chosen = set(task.get("labels", []))
-    kind = chosen & pulls.KINDS or {pulls.RULES}
+    kind = {kind_of(task)}
     labels = {OWN, *kind} if done else {OWN, *kind, *chosen}
     if not task.get("milestone") and pulls.METHOD not in kind:
         labels.add(pulls.LATER)
@@ -179,9 +183,10 @@ def sort(tasks, rows, looked):
     """What the pull requests lack, once the issues are right."""
     # A change to the list of its rules belongs to the first release, also if it finishes no task.
     stages = {release.NOTE: MILESTONES[0], **{t["id"]: t["milestone"] for t in tasks if t.get("milestone")}}
+    kinds = {t["id"]: kind_of(t) for t in tasks}
     now = {r["number"]: r for r in rows}
     numbers = {key: i["number"] for key, i in match(tasks, rows)[0].items() if i["state"] == "open"}
-    return [(p["number"], c) for p, f in looked if (c := pulls.change(now[p["number"]], f, stages, numbers))]
+    return [(p["number"], c) for p, f in looked if (c := pulls.change(now[p["number"]], f, stages, numbers, kinds))]
 
 
 def progress(text, count):
