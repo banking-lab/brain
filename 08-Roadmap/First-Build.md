@@ -1,6 +1,6 @@
 # Start of building
 
-Proposal · 2026-12-31. This note prepares the question whether the first release may be built. The owner has not been asked yet. It allows nothing: no program, no new repository, no access and no cost.
+Proposal · 2026-12-31. This note prepares the question whether the first release may be built. OQ006 in [[Owner-Questions]] asks it. This note allows nothing by itself: no program, no new repository, no access and no cost.
 
 The project that owns this vault writes the specification and does not build. Whoever builds gets the texts below and works in other repositories.
 
@@ -13,10 +13,10 @@ The trial below needs all of these except the two marked rows.
 | Every rule that the release needs in full is approved | Yes, 131 of 131. Run `python3 -B scripts/release.py` |
 | The functional specification and its supplement are accepted | Yes, see [[Decision-Log]] |
 | The technical design is accepted | Yes, see [[Decision-Log]] |
-| The plan of the runs and its values are approved | No. OQ005 in [[Owner-Questions]] asks for it |
-| The list of case runs is approved (whole release only) | No. OQ005 asks for it as well |
+| The plan of the runs and its values are approved | Yes, see [[Decision-Log]] |
+| The list of case runs is approved (whole release only) | Yes, see [[Decision-Log]] |
 | There is one line for each check of the judge (whole release only) | Drafted in [[First-Release-Checks]]. The owner has not accepted it |
-| [[Definition-Of-Ready]] is met for exactly what is to be built | Not checked yet. The project does this before it asks |
+| [[Definition-Of-Ready]] is met for exactly what is to be built | For the rules yes: on 31 December `research.py --ready` passed for each of the 35 sets of rules that the owner approved, and they hold every rule of the trial. The hand-over itself needs the answer of the owner |
 | It is decided where the programs lie, who can read them and who writes them | No. The owner decides this with the question, see below |
 
 ## What is built
@@ -72,11 +72,17 @@ The trial needs one writer for the software, one for the lab and somebody else w
 
 The owner also names three things:
 
-- *The computer.* One ordinary computer on which the trial runs. A cloud session of an agent can build and test, but only that computer shows whether one is enough.
-- *Who gives and ends access.* The owner or somebody whom the owner names.
-- *The limit.* A last day and a highest cost. If the owner names no cost, no extra paid service is used. No number is proposed here, because nobody has measured anything.
+- *The computer.* Proposed is the cloud session in which the agents work. It costs nothing extra and holds only made-up data. The accepted design wants one ordinary computer for the release, and the trial does not show whether one is enough. The report gives the memory and time that it used, so that this can be judged. If the owner names a computer, the finished trial is run there as well.
+- *Who gives and ends access.* The owner. This project cannot do it.
+- *The limit.* Proposed are 14 days from the day on which the repository is open, the usage that the owner already pays for, and no other paid service. The 14 days are a brake and no estimate, because nobody has measured anything.
 
-Without a computer and a last day the trial does not start.
+### What the owner does after a yes to the trial
+
+1. Create a project for building, beside this one, because this project writes the specification and does not build. In it one thread writes the software and another the lab.
+2. Create one private repository for software and lab, or ask that project to do it, and give the project access to it.
+3. Give this project the right to read that repository, so that somebody who did not write the programs checks the trial. Without it the owner names somebody else.
+
+This project then hands over the package below and answers questions. Nothing starts before the first two steps are done.
 
 ### How to stop
 
@@ -88,7 +94,9 @@ One message of the owner is enough at any time. The writers then stop, their acc
 2. The 131 rules that [[First-Release]] lists, with their public cases. Other rules in the same notes are drafts and are not built.
 3. The accepted specification: [[First-Release-Behaviour]], [[First-Release-Screens]], [[First-Release-Parts]], [[First-Release-Supplement]], [[First-Release-Contracts]], [[First-Release-Notices]] and [[First-Release-Agreements]].
 4. The accepted design: [[First-Release-Design-Choices]] with the notes that it names, and [[First-Release-Checks]] once the owner has accepted it.
-5. [[First-Run-Values]], [[First-Run-Plan]] and [[First-Case-Runs]], once they are approved.
+5. [[First-Run-Values]], [[First-Run-Plan]] and [[First-Case-Runs]].
+
+For the trial the package is smaller: the rules named below with their public cases, the parts of these texts that they need, run 1 and its values.
 
 This vault is public, so a builder can also read its drafts. Only the package counts.
 
@@ -105,6 +113,16 @@ This vault is public, so a builder can also read its drafts. Only the package co
 | 3. One payment of €50 from BE to FR with one pass of the service | The books and positions equal those of run 1 in [[First-Run-Plan]], with one instruction and one settlement. The lab answers the name check, the login and the crime signs, so the messages between BE and FR about the name are left out |
 | 4. One stop between two steps at BE and one lost advice | Nothing is sent or booked twice after the restart |
 | 5. The report | It names the time that the work took, the time of a run, the use of the computer, each gap in the specification and what would have to change |
+
+The trial follows these 30 approved rules, as far as its steps reach them:
+
+- *Books and money:* BOK-01, BOK-02, BOK-03, ACC-02 and ACC-03
+- *Order and payment:* ENT-08, ENT-10, SCT-01, SCT-03, SCT-05, SCT-08, SCT-09, SCT-10, SCT-21 and REC-05
+- *Messages and keys:* MSG-01 to MSG-05, MSG-08, PRF-02 and KEY-03
+- *Service:* CLR-01, CLR-04, CLR-06 and CLR-07
+- *Restart and evidence:* LAU-06, OPS-01 and OPS-04
+
+Everything else that these rules rest on is declared at the start: the banks are open, the settings and keys count, the two customers and their accounts exist, and Anna has a right to order. No person approves anything, no screen is built, and no check of names or crime signs is made. A program of the trial is therefore no bank that may take part in a run.
 
 The person who checks the trial did not write it. Without the judge its result is an observation and no verdict.
 
