@@ -19,7 +19,7 @@ This note says how a run goes, what the judge reads and compares, and how the ju
 
 The rehearsal is a run of its own with its own keys, stores and number. The lab keeps its report with every try, side, direction, release and version of the messages. Before the opening of a real run two people of each side confirm this report. The judge compares it with its own verdict on the rehearsal.
 
-**Case runs.** Many rules arise in none of these runs. For each of their public cases there is a short run of its own: the start state of the case, fresh stores, the steps of the case through the director as test caller, and the same readers. The judge compares the end with what the case expects and forbids. Each case gets its own verdict. For NTC-03 the case runs hold at least one refusal that says how to correct it and one without a reason. Four more cases must be among them, because a wrong bank could pass all four runs without them: a payer whose name is on the list, a payment without any proof until the end of the next business day, a statement that arrives without an answer, and an answer that contradicts the position.
+**Case runs.** Many rules arise in none of these runs. For each of their public cases there is a short run of its own: the start state of the case, fresh stores, the steps of the case through the director as test caller, and the same readers. The judge compares the end with what the case expects and forbids. Each case gets its own verdict. For NTC-03 the case runs hold at least one refusal that says how to correct it and one without a reason. EXC-07 is not one of the 131 rules, but the design carries it out for a denied payment, so its public cases that can arise in this release are played too. Four more cases must be among them, because a wrong bank could pass all four runs without them: a payer whose name is on the list, a payment without any proof until the end of the next business day, a statement that arrives without an answer, and an answer that contradicts the position.
 
 The plan never tells a bank or an operator what will fail. The service knows it only in the rehearsal, where it holds back or doubles something as declared. The director gives an agent only its task.
 
@@ -89,7 +89,7 @@ For the software and the operator:
 
 If a record was changed, lost or withheld, the evidence has failed, and every check that rests on it is inconclusive. A failure that other sources prove stays a failure. If the software failed, the operator still gets a verdict. A proven failure of the operator always counts. Otherwise the verdict is *inconclusive* only if the fault of the software touches a fact on which the task rests.
 
-**The release** has passed only if the rehearsal, the four runs, both variants and every case run of the 131 rules have passed for the software and the evidence. A rule that was triggered nowhere is named, and the release has not passed. The operator is judged separately.
+**The release** has passed only if the rehearsal, the four runs, both variants and every case run have passed for the software and the evidence. A rule that was triggered nowhere is named, and the release has not passed. The operator is judged separately.
 
 **The rehearsal** is judged step by step, as LAU-03 asks. What comes before its last step is judged from what was read before that step. The last step gives the banks an older copy of their store, and it passes if they stay closed. A copy that the plan declares is no failure of the evidence.
 

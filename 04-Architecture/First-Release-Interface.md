@@ -38,7 +38,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Login blocked | The sign-in, or a session that ended because of a block. It says only that the login is blocked and how to reach the bank (CUS-05, CUS-06) |
 | Not possible at the moment | The call needs a record that cannot be written now |
 
-A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06, the words to the others and N28 and N29 work. They are done at the desk, which also takes reports of customers and of the other side, blocks of a login and denials of a payment.
+A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06, the words to the others and N28 work. They are done at the desk, which also takes reports of customers and of the other side, blocks of a login and denials of a payment.
 
 Each call that shows or changes something, and each refusal, is an event with the login, the time and the mark *by program* if it is one (CFG-05, OPS-01, OPS-05).
 
@@ -137,7 +137,7 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Confirm the instant of the opening | Administrator | Another | LAU-01 |
 | Record the finding on an old or damaged store and the last proven time. This works at the desk | Administrator | Another | LAU-06 |
 | Send a declared test question about a name, only in a rehearsal | Administrator | | LAU-03, NCK-04 |
-| Say a word of [[First-Release-Agreements]], record a word that was heard, answer it | The person whom its rule names. Administrator for A01, A02, W01 to W06, W12, W13, W15 and W23, operator for the others | Another, where the words or the rule name two people | LAU-02, LAU-05, KEY-02, KEY-03, NCK-05, HND-02 |
+| Say a word of [[First-Release-Agreements]], record a word that was heard, answer it | The person whom its rule names. Administrator for A01, A02, W01 to W05, W12, W13, W15 and W23, operator for W06 after a report about a key and for the others | Another, where the words or the rule name two people | LAU-02, LAU-05, KEY-02, KEY-03, NCK-05, HND-02 |
 
 **Customers and logins (B3, B4, B5)**
 
@@ -151,7 +151,7 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. After *has proved* the software ends an order that was denied and not sent, or tests the **ground for a refund** below. A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people ask for the cancellation with W14 of [[First-Release-Agreements]] over the second path | Operator, assigned | | EXC-07, HND-02 |
 | End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
 | End the block of an employee | Operator | Another | CUS-05 |
-| Record what the person says about the payment, at first and each later time: not ordered, ordered or unclear. Each statement makes the software test the **ground for a refund** below | Operator, assigned | | EXC-07, **What the payer says** |
+| Record what the person says about the payment, at first and each later time: not ordered, ordered or unclear. After each statement of a verified payer the software does the same as after *has proved*: it ends a denied order that was not sent, or tests the **ground for a refund** below | Operator, assigned | | EXC-07, **What the payer says** |
 | Record that the bank itself found that nobody with authority ordered a payment | Operator, assigned | Another, assigned | EXC-07 |
 | Write the reason that N04, N20 or N27 leaves to a person | Whoever decided the case, for N27 its operator | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
 | Correct a wrong notice with N23. Whoever found the mistake writes the wrong and the right sentence, and the software adds the rest | Operator | Another reads both sentences | NTC-06 |
@@ -206,7 +206,8 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 | Compare the list of a reported key of the service with what arrived and what was booked, and record for each line *the same*, *never given by the service* or *not received here*. The same limit holds for *the same* | Operator, assigned | Another, assigned | STK-01, REC-07 |
 | Ask for the cancellation of an own item, with its ground and the evidence. The software does it by itself after a verified denial, a second sending that it finds, an item without an order, or money that was given back on a false result. If a key of the link was reported, two operators ask over the second path | Operator, assigned | | HND-02, STK-01 |
 | Ask the service for a result over the second path while a key is stopped. The due question becomes a task. *Waits*, *is set apart* and *is not known* book nothing | Operator, assigned | Another, assigned | STK-01, SCT-21 |
-| Ask the other bank once for the money of a forged item, record such a request and its answer. At the bank that hears it the word goes to compliance at once | Operator, assigned | Another, assigned | STK-01, HND-02 |
+| Ask the other bank once for the money of a forged item, and record its answer | Operator, assigned | Another, assigned | STK-01, HND-02 |
+| Record that the other bank says that an item was forged, and say W30. The word goes to compliance at once | Operator | | STK-01, HND-02 |
 
 **Checks (B7),** only for compliance
 

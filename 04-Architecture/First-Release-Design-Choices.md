@@ -88,9 +88,9 @@ The column on later changes is a judgement and not a measurement.
 
 A receiver keeps each message ID and answers a repeat with the recorded state. A repeated question to the service is different. It gets what is known then, with an ID and time of its own.
 
-**Starting a bank.** Compare the store and the outside record. Enter outside what only the store has. If they differ in any other way, or one cannot be read, the bank stays closed. Enter the new number of the start in the outside record first and in the store second. Enter the reports, blocks and denials of the list. Only then deliver and accept orders. Every exit, the signing program and the outside record refuse an older start.
+**Starting a bank.** Compare the store and the outside record. Enter outside what only the store has. If they differ in any other way, or one cannot be read, the bank stays closed. Enter the new number of the start in the outside record first and in the store second. Enter what the desk wrote down: reports, blocks, denials and whatever else a refund under EXC-07 needs, and then the messages that it kept. Only then deliver and accept orders. Every exit, the signing program and the outside record refuse an older start.
 
-**Starting the service.** Compare its last number with the second place (SVC-03). If the store is older or one of them cannot be read, the service stays closed. The new number of the start goes to the second place first and to the store second. Every exit and the store refuse an older start. The service has no list to enter.
+**Starting the service.** Compare its last number with the second place (SVC-03). If the store is older or one of them cannot be read, the service stays closed. The new number of the start goes to the second place first and to the store second. Every exit and the store refuse an older start. Then it enters what its people wrote down at the desk, and after that the messages that were kept there. No pass runs before that (STK-01).
 
 **Values that were read.** In the strictest mode a value counts only once its transaction has ended well. A screen gets a balance only after that.
 

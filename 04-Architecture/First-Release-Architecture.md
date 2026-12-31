@@ -43,11 +43,11 @@ A connection that is not in this table does not exist.
 | Browser, or a program of the staff | Bank or service | The functions of the interface |
 | Browser of a customer or of the staff | The provider of the same party | Showing both elements for a sign-in or a consent. A program never does this |
 | Program of the staff that belongs to a run | Director | Asking to go on until a time |
-| Browser of the staff | Desk | A report, a block, a denial or whatever else a refund under EXC-07 needs, if the bank program cannot take it. While the store must not be used, also the finding of LAU-06, the words said to the others, and N28 and N29. At the service a report about a key, a confirmation, a request to cancel and a question of a bank |
+| Browser of the staff | Desk | A report, a block, a denial or whatever else a refund under EXC-07 needs, if the bank program cannot take it. While the store must not be used, also the finding of LAU-06, the words said to the others, and N28. At the service a report about a key, a confirmation, a request to cancel and a question of a bank |
 | Bank or service | Its store, signer, provider, courier, recorder and desk, and the count | Its work, the comparison at a start, the list of the desk |
 | Courier | Bank or service of its party, the network, the post, and the desk of its party | Taking and delivering messages, and keeping arrivals while the main program or the store is down |
 | Recorder | Its store, reading only, and the outside record | Entering events |
-| Desk | Its own place, its provider, the other programs of its party, and the post for the calls of an alert and, while the store must not be used, for the letters N28 and N29 | Blocks, reports, signs of life and alerts |
+| Desk | Its own place, its provider, the other programs of its party, and the post for the calls of an alert and, while the store must not be used, for the letter N28 | Blocks, reports, signs of life and alerts |
 | Reader | The store, the outside record and the place of the desk of its party. It only reads, and keeps its own record of each access at the lab | The judge |
 | Each remover | Its own place with its copies, the desk to read the list of periods and holds and to add its line, and the count | Removing what has expired, and telling the count that it did |
 | Remover of the lab | The records of the lab with the pictures and the plan, and the working copy of the judge | The same for the lab. It reaches no place of a party |
