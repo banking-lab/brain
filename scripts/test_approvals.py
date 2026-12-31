@@ -1,6 +1,6 @@
 """Public probes for approvals that a change would undo. Every case uses a real temporary repository."""
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, timedelta
 from io import StringIO
 import os
 import re
@@ -15,6 +15,7 @@ import test_research
 
 NOTE = "05-Specifications/Example.md"
 STUDY = "01-Research/Study.md"
+GOV_SOURCES = "09-Research-Governance/Source-Registry.md"
 MATRIX = "09-Research-Governance/Coverage-Matrix.md"
 
 
@@ -131,6 +132,7 @@ class ApprovalTests(TestCase):
             found = self.found()
         self.assertIn("The owner approval of ZZ-02 does not cover", found[0])
         self.assertIn("The cause is unknown because the earlier files cannot be read", found[0])
+        self.assertIn("Whether sets start to count as approved was not checked", found[-1])
 
     def test_output_cannot_start_a_command(self):
         with patch.object(approvals, "warnings", return_value=["Caf\u00e9\r\n::error::50% off"]), \
@@ -200,7 +202,10 @@ class ApprovalTests(TestCase):
                 ([self.withdrawn(start="- Withdrawn 2026-01-01, REASON.")], False),
                 ([self.withdrawn(start="- Withdrawn 2026-01-01, x.")], False),
                 ([self.withdrawn(start="- Withdrawn 2026-01-01, two words.")], False),
-                ([self.withdrawn(start="- Withdrawn 2026-01-01, by a mistake.")], True),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, a b c.")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, by a mistake.")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, recorded by mistake.")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, recorded for another rule.")], True),
                 ([self.withdrawn(start="- Withdrawn 2099-01-01, a new limit was needed.")], False),
                 ([], False),
                 ([approved + self.old], False),
@@ -375,7 +380,7 @@ class ApprovalTests(TestCase):
         self.git("checkout", "-q", "main")
         self.commit((approvals.RECHECKS, row.format("changed")))
         self.git("checkout", "-q", "-B", "task")
-        for text, passes in ((row.format("changed") + "\n\nMore", True), (row.format("withdrawn"), True), (row.format("unchanged"), False),
+        for text, passes in ((row.format("changed") + "\n\nMore", True), (row.format("withdrawn").replace("New edition", "The reader opened another law"), True), (row.format("unchanged"), False),
                              (row.format("changed").replace("01-02", "01-03"), False), ("# Empty", False), (None, False)):
             self.git("reset", "-q", "--hard", "main")
             if text is None:
@@ -389,6 +394,107 @@ class ApprovalTests(TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, "drops the record that a source changed: S001 2026-01-02"):
                         approvals.keep(self.root, "main", True)
+
+    def recheck(self, *rows):
+        self.commit((approvals.RECHECKS, "\n".join(rows)))
+
+    def record(self, result, finding="New edition", revision=None, compared="Section 1", day="02"):
+        revision = revision or approvals.load(self.root, "HEAD").source_revision("S001")
+        return f"| S001 2026-01-{day} | Reader | {result} | {revision} | {compared} | {finding} |"
+
+    def test_taking_back_a_changed_source_needs_a_new_reason(self):
+        self.git("checkout", "-q", "main")
+        self.recheck(self.record("changed"))
+        self.git("checkout", "-q", "-B", "task")
+        for finding in ("New edition", "Edition new", "a b c d", "New edition x", "New edition was wrong"):
+            with self.subTest(finding), self.assertRaisesRegex(ValueError, "takes back .* without a new reason: S001 2026-01-02"):
+                self.recheck(self.record("withdrawn", finding))
+                approvals.keep(self.root, "main", False)
+        self.recheck(self.record("withdrawn", "New edition. The reader opened another law."))
+        self.kept()
+        (text,) = approvals.rechecked(self.root, "main", "HEAD")
+        self.assertRegex(text, "no longer says that the source changed.*Reason given: New edition. The reader opened another law.*rest on it: ZZ-02")
+
+    def test_the_revision_of_a_changed_source_stays(self):
+        self.git("checkout", "-q", "main")
+        self.recheck(self.record("changed", day="01"))
+        self.assertTrue(approvals.load(self.root, "HEAD").source_issues)
+        self.git("checkout", "-q", "-B", "task")
+        self.recheck(self.record("changed", revision="f" * 64, day="01"))
+        self.assertFalse(approvals.load(self.root, "HEAD").source_issues.get("S001", "").startswith("content"))
+        with self.assertRaisesRegex(ValueError, "edits the revision .*S001 2026-01-01"):
+            approvals.keep(self.root, "main", False)
+        # A wrong one can be corrected.
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.recheck(self.record("changed", day="01"))
+        self.kept()
+
+    def test_each_new_source_check_is_shown_to_the_reviewer(self):
+        shown = lambda: list(approvals.rechecked(self.root, "main", "HEAD"))
+        self.recheck(self.record("unchanged", "x", compared="x"))
+        self.assertRegex(shown()[0], "Source check S001 2026-01-02 by Reader is new. Result: unchanged. Compared: x. Finding: x. "
+                         "Approved sets that rest on it: ZZ-02. A reviewer opens")
+        self.assertEqual(len(shown()), 1)
+        with redirect_stdout(StringIO()) as out:
+            approvals.warn(self.root, "main", False)
+        self.assertIn("WARNING: Source check S001", out.getvalue())
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.assertEqual(shown(), [])
+        self.recheck(self.record("unchanged", "x", compared="x"), self.record("unchanged", "Same text", "f" * 64, day="03"))
+        self.assertRegex(" ".join(shown()), "^S001 2026-01-03 has no effect, because its revision")
+        self.recheck(self.record("unchanged", "y", compared="x"))
+        self.assertIn("is edited", shown()[0])
+
+    def test_a_set_that_starts_to_count_is_named(self):
+        self.git("checkout", "-q", "main")
+        cases = (self.root / "05-Specifications/Cases.md").read_text(encoding="utf-8")
+        self.commit(("05-Specifications/Cases.md", cases.replace("outcome authority", "outcome authority logging monitoring audit tracing privacy proof")),
+                    (GOV_SOURCES, (self.root / GOV_SOURCES).read_text(encoding="utf-8").replace("| 30 |", "| 3650 |")))
+        rev = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        lines = [f"- Independent review passed ZZ-02 {rev}", f"- Owner approved ZZ-02 {rev}"]
+        self.log("Nothing yet.")
+        self.git("commit", "-qam", "open")
+        self.git("checkout", "-q", "-B", "task")
+        self.log(*lines)
+        self.git("commit", "-qam", "approved")
+        self.assertRegex(" ".join(self.found()), "The set ZZ-02 with 2 rules now counts as approved. This change records the answer. Check that the owner")
+        # The answer was there, and something else held the set back.
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.assertEqual(self.found(), [])
+        self.git("checkout", "-q", "main")
+        self.recheck(self.record("changed"))
+        self.git("checkout", "-q", "-B", "task")
+        self.recheck(self.record("withdrawn", "The reader opened another law."))
+        self.assertRegex(" ".join(self.found()), "ZZ-02 with 2 rules now counts as approved. Its approval was recorded before, .*S001 content changed")
+        # A new text that the owner approved again counts as before and still needs a look.
+        self.git("checkout", "-q", "-B", "main")
+        self.git("checkout", "-q", "-B", "task")
+        self.edit(NOTE, "Other", "Changed")
+        new = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.log(f"- Independent review passed ZZ-02 {new}", f"- Owner approved ZZ-02 {new}", self.withdrawn(rev))
+        self.git("commit", "-qam", "renewed")
+        self.assertRegex(" ".join(self.found()), "ZZ-02 with 2 rules now counts as approved for a new text. This change records the answer")
+
+    def test_easier_checks_do_not_hide_a_set_that_starts_to_count(self):
+        audit = approvals.load(self.root, "HEAD")
+        counts = patch.object(type(audit), "ready", lambda _: ["ZZ-02"])
+        with counts, patch.object(approvals, "on_main", return_value=[]) as base:
+            for code, expected in ((True, 1), (False, 0)):
+                found = list(approvals.starting(self.root, "main", audit, audit, *[approvals.recorded(approvals.read_log(self.root, "HEAD"))] * 2, code))
+                self.assertEqual((len(found), base.call_count), (expected, 1))
+                self.assertTrue(not code or "alters what counts" in found[0] or "did not count, because of" in found[0])
+
+    def test_sources_that_come_due_are_named_before_the_approvals_lapse(self):
+        text = (self.root / GOV_SOURCES).read_text(encoding="utf-8")
+        self.commit((GOV_SOURCES, text.replace("2026-01-01", str(date.today()))))
+        rev = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.approve(rev)
+        self.assertEqual(list(approvals.lapsing(self.root, 29)), [])
+        due = date.today() + timedelta(days=30)
+        (found,) = approvals.lapsing(self.root, 30)
+        self.assertRegex(found, f"1 approved sets stop counting .*S001 by {due}.*The sets: ZZ-02")
+        self.approve("f" * 64)
+        self.assertEqual(list(approvals.lapsing(self.root, 30)), [])
 
     def test_a_dropped_line_and_a_removed_rule_are_refused(self):
         self.commit((approvals.LOG, "# Decisions\n"))
@@ -954,6 +1060,7 @@ class VerifiedRuleTests(TestCase):
         # A change to the checks may be what moved the revision, so an old stale state is not asserted.
         for code in ("", "scripts/spec_checks.py"):
             with self.subTest(code=code), patch.object(approvals, "load", side_effect=[new, old]), \
+                    patch.object(approvals, "on_main", return_value=old.ready()), \
                     patch.object(approvals, "git", side_effect=lambda *a: code if a[-1] == "scripts" else ""), \
                     patch.object(approvals, "read_log", return_value="- Owner approved MSG-09 " + "a" * 64 + "\n"):
                 (text,) = approvals.warnings(root, "base", "tree")

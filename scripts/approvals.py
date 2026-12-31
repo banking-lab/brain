@@ -1,6 +1,6 @@
 """Warn when a change moves a reviewed revision, and refuse one that silently undoes an owner approval. Changes no file."""
-from collections import Counter, defaultdict
-from datetime import date
+from collections import Counter, defaultdict, namedtuple
+from datetime import date, timedelta
 import io
 import os
 from pathlib import Path
@@ -18,6 +18,7 @@ from review import example_notes
 
 LOG = "07-Decisions/Decision-Log.md"
 RECHECKS = "09-Research-Governance/Source-Rechecks.md"
+Recheck = namedtuple("Recheck", "reader result revision compared finding")
 KINDS = {"Owner approved": "owner approval", "Independent review passed": "independent review"}
 RECORDED = re.compile(r"^- (" + "|".join(KINDS) + ") (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
 
@@ -316,6 +317,10 @@ def warnings(root, base, tree):
     except (ValueError, KeyError, OSError) as error:
         result.append(f"Whether approved sets stop counting was not checked: {error}")
     try:
+        result += starting(root, base, old or load(root, base), now, earlier, records, code)
+    except (ValueError, KeyError, OSError) as error:
+        result.append(f"Whether sets start to count as approved was not checked: {error}")
+    try:
         result += outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs),
                           (logs[base], logs[tree]))
     except Exception as error:
@@ -324,18 +329,39 @@ def warnings(root, base, tree):
     return result
 
 
-def on_main(root, base, rules):
-    """Return the revisions that the checks of the base give for its own files. The checks of this change may count differently."""
+def starting(root, base, old, now, earlier, records, code):
+    """Name every set that counts as approved only since this change, or for a new text. The owner must have given each one."""
+    # Easier checks in this change would count the old files as well, so the base answers for itself.
+    before = set(on_main(root, base) if code else old.ready())
+    for rule in now.ready():
+        fresh = records[rule]["Owner approved"] - earlier[rule]["Owner approved"]
+        if rule in before and not fresh:
+            continue
+        size = len(research.closure([rule], now.dependencies))
+        text = f"The set {rule} with {size} rule{'s' * (size != 1)} now counts as approved{' for a new text' if rule in before else ''}. "
+        if fresh:
+            text += "This change records the answer. Check that the owner gave it, for this text and in words of their own."
+        else:
+            why = old.readiness(rule)[1] if rule in old.matrix and rule in old.defs else []
+            text += ("Its approval was recorded before, but it did not count, " + (f"because of: {'; '.join(why[:3])}. " if why else
+                     "and this change to scripts/ alters what counts. ") + "Check that the reason is really gone.")
+        yield text
+
+
+def on_main(root, base, rules=None):
+    """Return what the checks of the base give for its own files: the revisions of these rules, or the sets that count as approved.
+    The checks of this change may count differently."""
     if not git(root, "ls-tree", base, "--", "scripts/research.py"):
         audit = load(root, base)
-        return {rule: audit.attested(rule) for rule in rules if rule in audit.matrix and rule in audit.defs}
+        return audit.ready() if rules is None else {rule: audit.attested(rule) for rule in rules if rule in audit.matrix and rule in audit.defs}
+    wanted = "audit.ready()" if rules is None else "{r: audit.attested(r) for r in sys.argv[1:] if r in audit.matrix and r in audit.defs}"
     code = ("import datetime, json, pathlib, sys; sys.path.insert(0, 'scripts'); import research\n"
             "audit = research.Audit(pathlib.Path('.').resolve(), datetime.date.today())\n"
-            "print(json.dumps({r: audit.attested(r) for r in sys.argv[1:] if r in audit.matrix and r in audit.defs}))")
+            f"print(json.dumps({wanted}))")
     with TemporaryDirectory() as folder:
         with tarfile.open(fileobj=io.BytesIO(git(root, "archive", base, text=False))) as archive:
             archive.extractall(folder)
-        run = subprocess.run([sys.executable, "-B", "-c", code, *rules], cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        run = subprocess.run([sys.executable, "-B", "-c", code, *(rules or [])], cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if run.returncode:
         error = (run.stderr.decode("utf-8", "replace").strip().splitlines() or ["no message"])[-1]
         raise ValueError(f"The owner approvals cannot be checked, because the scripts of the base fail on its own files: {error}")
@@ -346,13 +372,20 @@ class Undone(ValueError):
     """An approval on main would end. The text may still be pushed, so that a reviewer and the owner can read it."""
 
 
+def explained(reason, earlier=""):
+    """Accept three words of three letters or more that were not there before. No script can tell whether they are true."""
+    def words(text):
+        return Counter(re.findall(r"[^\W\d_]{3,}", text.casefold()))
+    return (words(reason) - words(earlier)).total() > 2
+
+
 def withdrawals(before, after):
     """Return the approvals that this change marks as withdrawn. An older mark says nothing about a line that counted again since."""
     def marks(log):
         found = Counter()
         for day, reason, rule, revision in re.findall(r"(?m)^- Withdrawn ([0-9-]{10}), (.+) Owner approved (\S+) ([0-9a-f]{64})$", log):
             try:
-                found[rule, revision] += date.fromisoformat(day) <= date.today() and len(re.findall(r"[^\W\d_]+", reason)) > 2
+                found[rule, revision] += date.fromisoformat(day) <= date.today() and explained(reason)
             except ValueError:
                 pass
         return found
@@ -383,16 +416,75 @@ def revived(before, after):
                    "so that they cannot count again if the old text returns.")
 
 
+def read_rechecks(root, tree):
+    if not git(root, "ls-tree", tree, "--", RECHECKS):
+        return {}
+    return {cells[0]: Recheck(*cells[1:]) for _, cells in research.rows(git(root, "show", f"{tree}:{RECHECKS}"))
+            if len(cells) == 6 and re.match(r"S\d+ ", cells[0])}
+
+
+def rechecked(root, base, tree):
+    """Show each new or edited record of a source that somebody opened again. A script sees only its form, so a reader must compare it."""
+    was, now = read_rechecks(root, base), read_rechecks(root, tree)
+    new = sorted(key for key, row in now.items() if was.get(key) != row)
+    if not new:
+        return
+    audit, log = load(root, tree, strict=False), recorded(read_log(root, tree))
+    approved = [rule for rule in sorted(log) if log[rule]["Owner approved"] and rule in audit.matrix]
+    for key in new:
+        row, source = now[key], key.split()[0]
+        sets = [rule for rule in approved if any(source in audit.evidence[r] for r in research.closure([rule], audit.dependencies))]
+        rests = f"Approved sets that rest on it: {', '.join(sets) or 'none'}."
+        if key in was and was[key].result == "changed" and row.result == "withdrawn":
+            yield (f"{key} no longer says that the source changed, so approvals can count again. Reason given: {row.finding[:300]}. {rests} "
+                   "Open the source and check that the reason is true.")
+        elif row.result == "unchanged" and key in audit.old_rechecks:
+            yield (f"{key} has no effect, because its revision is not that of the present row in Source-Registry. Take the one that "
+                   f"`research.py --impact {source}` prints. {rests}")
+        else:
+            yield (f"Source check {key} by {row.reader} is {'edited' if key in was else 'new'}. Result: {row.result}. Compared: {row.compared[:300]}. "
+                   f"Finding: {row.finding[:300]}. {rests} A reviewer opens at least three of the sources in this change, or all if there are "
+                   "fewer, and compares the passages.")
+
+
+def lapsing(root, days=14):
+    """Say which approvals stop counting within some days, or have stopped, because a source must be opened again."""
+    today = date.today()
+    now, later = (research.Audit(root, today + timedelta(days=d)) for d in (0, days))
+    given, still = recorded(now.log), set(later.ready())
+    due, sets = {}, []
+    for rule in sorted(given):
+        if rule in still or rule not in now.matrix or rule not in now.defs or now.attested(rule) not in given[rule]["Owner approved"]:
+            continue
+        found = {source: later.source_issues[source][-10:] for r in research.closure([rule], later.dependencies) for source in later.evidence[r]
+                 if later.source_issues.get(source, "").startswith("review due ")}
+        if found:
+            due |= found
+            sets.append(rule)
+    if sets:
+        yield (f"{len(sets)} approved sets stop counting by {today + timedelta(days=days)} or have stopped, because these sources must be opened again: "
+               f"{', '.join(f'{source} by {day}' for source, day in sorted(due.items(), key=lambda item: (item[1], item[0])))}. Record each under "
+               f"Source-Rechecks before that day. The sets: {', '.join(sets)}.")
+
+
 def rechecks_stay(root, base, tree):
     """Refuse the silent loss of a record that a source changed. It would bring approvals back that rest on the old text."""
-    def changed(name):
-        if not git(root, "ls-tree", name, "--", RECHECKS):
-            return {}
-        rows = (cells for _, cells in research.rows(git(root, "show", f"{name}:{RECHECKS}")))
-        return {cells[0]: cells[2] for cells in rows if len(cells) > 2}
-
-    now = changed(tree)
-    lost = sorted(key for key, result in changed(base).items() if result == "changed" and now.get(key) not in {"changed", "withdrawn"})
+    was, now = read_rechecks(root, base), read_rechecks(root, tree)
+    changed = {key: row for key, row in was.items() if row.result == "changed"}
+    lost = sorted(key for key in changed if key not in now or now[key].result not in {"changed", "withdrawn"})
+    silent = sorted(key for key, row in changed.items() if key not in lost and now[key].result == "withdrawn"
+                    and not explained(now[key].finding, row.finding))
+    if silent:
+        raise ValueError(f"This change takes back the record that a source changed, without a new reason: {', '.join(silent)}. The approvals that "
+                         "rest on the old text would count again. Add to the Finding what was wrong, in three words of three letters or more.")
+    # On the day of the row's checking date only the revision says that the record is about this row.
+    moved = sorted(key for key, row in changed.items() if key not in lost and now[key].result == "changed" and now[key].revision != row.revision)
+    if moved:
+        audit = load(root, tree)
+        moved = [key for key in moved if key.split()[0] not in audit.sources or now[key].revision != audit.source_revision(key.split()[0])]
+    if moved:
+        raise ValueError(f"This change edits the revision in the record that a source changed: {', '.join(moved)}. That could end its block. Restore "
+                         "it, or correct it to the revision of the present row. If the record was wrong, set its result to withdrawn and give the reason.")
     if lost:
         raise ValueError(f"This change drops the record that a source changed: {', '.join(lost)}. Keep the row. If the record was wrong, "
                          "set its result to withdrawn and give the reason under Finding.")
@@ -449,7 +541,7 @@ def keep(root, base, staged):
         why[cause or "the way a revision is computed"].append(rule)
     raise Undone(
         "This change undoes owner approvals that count on main. Undo that part, or follow 'End an approval' in Definition-Of-Ready. "
-        "An approval that must end keeps its line, with '- Withdrawn YYYY-MM-DD, REASON.' before 'Owner approved', today's date and a reason of three words or more. `finish.py` can push a new text for its review and the owner's answer. Undone: "
+        "An approval that must end keeps its line, with '- Withdrawn YYYY-MM-DD, REASON.' before 'Owner approved', today's date and a reason of at least three words with three letters or more. `finish.py` can push a new text for its review and the owner's answer. Undone: "
         + ". ".join(f"{', '.join(rules)} ({cause})" for cause, rules in sorted(why.items(), key=lambda item: item[1])) + ".")
 
 
@@ -512,6 +604,11 @@ def warn(root, base, staged):
     except Exception as error:
         found = [f"Citations of changed texts were not checked: {error}"]
     show_warnings(found, "Changed text")
+    try:
+        found = list(rechecked(root, base, git(root, "write-tree").strip() if staged else "HEAD"))
+    except Exception as error:
+        found = [f"New source checks were not listed: {error}"]
+    show_warnings(found, "Source check")
     try:
         found = warnings(root, base, git(root, "write-tree").strip() if staged else "HEAD")
     except Exception as error:
