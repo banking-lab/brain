@@ -12,7 +12,7 @@ Research finding · 31 December 2026. G003 asks which bank may hold, release or 
 | Until when can the payer withdraw? | At BE and FR until the bank has received the order, unless a company agreed otherwise. At MA until the payer's account is debited. For an order given with a login another article may say otherwise | Law. The login at MA is open, G019 |
 | When does the bank at MA debit its customer? | No text fixes it. The drafts hold the money and debit when the booking at FR is proven. The owner chose on 30 December 2026 that a customer gets blocked money back after four business days, see [[Decision-Log]]. The moment of the debit itself was not put to the owner | Proposal in COR-08 and UNF-03 |
 | May a bank at MA act without a permission that covers the purpose? | No. An operation outside the listed ones needs the exchange office | Law |
-| What does the bank owe if the payment never reaches the payee? | The rules on liability inside the Union do not apply. Under general rules the bank gives back what returns and answers for mistakes. No text says what it owes while no mistake is proven | Law in part, see [[Lost-International-Payments]]. The rest is open, G018 |
+| What does the bank owe if the payment never reaches the payee? | The rules on liability inside the Union do not apply. Under general rules the bank gives back what returns and answers for mistakes. It must show that its own part did not fail. No text says what it owes after that | Law in part, see [[Lost-International-Payments]]. The rest is open, G018 |
 
 ## Missing data
 
