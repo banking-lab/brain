@@ -57,7 +57,8 @@ def causes(old, new, rule):
 def read_log(root, tree):
     if not git(root, "ls-tree", tree, "--", LOG):
         return ""
-    return git(root, "show", f"{tree}:{LOG}").replace("\r\n", "\n")
+    # The report splits lines at every kind of line break, so nothing may look like one line here and like two there.
+    return "\n".join([*git(root, "show", f"{tree}:{LOG}").splitlines(), ""])
 
 
 def unclear(log):
@@ -137,9 +138,13 @@ READS = {
     "Account-Contract": {**COMMON},
     "Bank-Administrators": {**COMMON},
     "Signing-Keys": {**COMMON},
+    "First-Customers": {**COMMON, "Lost-Logins": ("## Orders already given", "## Changes that a thief would make")},
+    "Payment-Notices": {**COMMON, "Payment-Checks": ("## What the customer is told",)},
+    "Payment-View": {**COMMON},
     "Account-Change-Basics": {**COMMON, "Account-Holder-Events": ("## A sent order that settles", "**Orders without valid consent.**"),
                               "Account-Lifecycle": ("**Returned payments.**",), "Joint-Account-Events": ("## Objection",), "Stopped-Payments": ("## How a stop ends",)},
     "Bank-Day": {**COMMON},
+    "Handed-Over-Cases": {**COMMON},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
@@ -292,7 +297,8 @@ def warnings(root, base, tree):
         old = old or load(root, base)
         # A gap, a source or a mark in the log can stop an approved set although its text is the same. Above only moved texts with a live line show.
         for rule in sorted(set(old.ready()) - set(now.ready())):
-            if rule in now.matrix and rule in now.defs and (now.attested(rule) == old.attested(rule) or not records[rule]["Owner approved"]):
+            live = records[rule]["Owner approved"]
+            if rule in now.matrix and rule in now.defs and (not live or now.attested(rule) in live):
                 why = [reason for reason in now.readiness(rule)[1] if reason not in old.readiness(rule)[1]]
                 result.append(f"The approved set {rule} stops counting: {'; '.join(why[:3])}. Check that this is meant and tell the owner.")
     except (ValueError, KeyError, OSError) as error:
@@ -334,7 +340,7 @@ def withdrawals(before, after):
         found = Counter()
         for day, reason, rule, revision in re.findall(r"(?m)^- Withdrawn ([0-9-]{10}), (.+) Owner approved (\S+) ([0-9a-f]{64})$", log):
             try:
-                found[rule, revision] += date.fromisoformat(day) <= date.today() and len(re.findall(r"[^\W\d_]{2,}", reason)) > 2
+                found[rule, revision] += date.fromisoformat(day) <= date.today() and len(re.findall(r"[^\W\d_]+", reason)) > 2
             except ValueError:
                 pass
         return found
@@ -344,7 +350,9 @@ def withdrawals(before, after):
 
 def revived(before, after):
     """Find old lines that count again or can do so in silence. Only a new line may bring an ended approval back."""
-    marked = set(re.findall(r"(?m)^- Withdrawn .*(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", before))
+    was_marked, is_marked = (Counter(re.findall(r"(?m)^- Withdrawn .*(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", text))
+                             for text in (before, after))
+    marked = set(was_marked)
     old, new = set(RECORDED.findall(before)), set(RECORDED.findall(after))
     lines = Counter(re.findall(r"(?m)^- (?:Withdrawn .*)?(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", after))
     was = Counter(re.findall(r"(?m)^- (?:Withdrawn .*)?(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", before))
@@ -352,6 +360,9 @@ def revived(before, after):
         if lines[kind, rule, revision] <= was[kind, rule, revision]:
             yield (f"The {KINDS[kind]} of {rule} at {revision[:8]} is withdrawn on main, and this change takes the mark off. Put the mark back. "
                    "An answer that the owner gives again needs a line of its own.")
+    for kind, rule, revision in sorted(set(was_marked - is_marked) - (new - old)):
+        yield (f"This change drops or damages the withdrawn {KINDS[kind]} of {rule} at {revision[:8]}. Put the line back. Without it nobody "
+               "sees that this approval ended.")
     for rule, kinds in sorted(recorded(after).items()):
         if len(kinds["Owner approved"]) > 1 and kinds["Owner approved"] - recorded(before)[rule]["Owner approved"]:
             yield (f"{rule} has more than one approval that is not withdrawn. Put '- Withdrawn YYYY-MM-DD, REASON.' before the older lines, "
@@ -408,7 +419,7 @@ def keep(root, base, staged):
         why[cause or "the way a revision is computed"].append(rule)
     raise Undone(
         "This change undoes owner approvals that count on main. Undo that part, or follow 'End an approval' in Definition-Of-Ready. "
-        "An approval that must end keeps its line, with '- Withdrawn YYYY-MM-DD, REASON.' before 'Owner approved', today's date and a reason of three words or more. Undone: "
+        "An approval that must end keeps its line, with '- Withdrawn YYYY-MM-DD, REASON.' before 'Owner approved', today's date and a reason of three words or more. `finish.py` can push a new text for its review and the owner's answer. Undone: "
         + ". ".join(f"{', '.join(rules)} ({cause})" for cause, rules in sorted(why.items(), key=lambda item: item[1])) + ".")
 
 

@@ -199,6 +199,8 @@ class ApprovalTests(TestCase):
                 ([self.withdrawn(), approved + now], True),
                 ([self.withdrawn(start="- Withdrawn 2026-01-01, REASON.")], False),
                 ([self.withdrawn(start="- Withdrawn 2026-01-01, x.")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, two words.")], False),
+                ([self.withdrawn(start="- Withdrawn 2026-01-01, by a mistake.")], True),
                 ([self.withdrawn(start="- Withdrawn 2099-01-01, a new limit was needed.")], False),
                 ([], False),
                 ([approved + self.old], False),
@@ -229,7 +231,10 @@ class ApprovalTests(TestCase):
         self.git("commit", "-qam", "ended")
         self.git("checkout", "-q", "-B", "task")
         for lines, problem in (([live, mark + review[2:]], "owner approval of ZZ-02 at"), ([mark + live[2:], review], "independent review of ZZ-02 at"),
-                               ([live, review], "takes the mark off"), ([mark + live[2:], mark + review[2:], live, review], ""),
+                               ([live, review], "takes the mark off"), ([], "drops or damages the withdrawn owner approval"),
+                               ([mark + live[2:] + ".", mark + review[2:]], "drops or damages"), ([mark + live[2:]], "withdrawn independent review"),
+                               ([mark + "\u2028" + live, mark + "\f" + review], "takes the mark off"),
+                               ([mark.replace("new", "low") + live[2:], mark + review[2:]], ""), ([mark + live[2:], mark + review[2:], live, review], ""),
                                ([mark + live[2:], mark + review[2:], live, "- Owner approved ZZ-02 " + "a" * 64], "more than one approval")):
             self.log(*lines)
             self.git("add", "-A")
@@ -260,6 +265,12 @@ class ApprovalTests(TestCase):
         self.assertRegex(out.getvalue(), "undoes owner approvals .*cannot be merged before")
         with redirect_stdout(StringIO()), self.assertRaises(approvals.Undone):
             shift_left.check_diff("main", root=self.root)
+        # Only this one refusal waits. Every other check still stops the push.
+        with patch.object(approvals, "keep", side_effect=ValueError("mark")), redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "mark"):
+            shift_left.check_diff("main", root=self.root, push=True)
+        import reviewed
+        with patch.object(reviewed, "check", side_effect=ValueError("early")), redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, "early"):
+            shift_left.check_diff("main", root=self.root, push=True)
         self.commit((approvals.LOG, "# Decisions\n\n" + self.withdrawn().replace("2026-01-01", "2026-02-30") + "\n"))
         with redirect_stdout(StringIO()) as out:
             shift_left.check_diff("main", root=self.root, push=True)
@@ -285,6 +296,13 @@ class ApprovalTests(TestCase):
         self.commit(("09-Research-Governance/Knowledge-Gaps.md", "| G001 | ZZ-01 | Conflict | Check |"))
         self.assertRegex(" ".join(self.found()), "The approved set ZZ-02 stops counting: .*ZZ-01 G001")
         self.kept()
+        # A renewal in the same change does not hide it.
+        self.edit(NOTE, "Other", "Changed")
+        new = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.log(f"- Independent review passed ZZ-02 {new}", f"- Owner approved ZZ-02 {new}", self.withdrawn(rev))
+        self.git("commit", "-qam", "renewed")
+        self.kept()
+        self.assertRegex(" ".join(self.found()), "The approved set ZZ-02 stops counting: .*ZZ-01 G001")
         # A mark on the wrong line is easy to set, because the log starts with the newest entry.
         self.git("reset", "-q", "--hard", "main")
         for text in ("", "Changed"):
@@ -740,15 +758,15 @@ class VerifiedRuleTests(TestCase):
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
                 *((r, "Business-Specifications", common) for r in (
-                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
-                    "Ordinary-Transfers", "Account-Contract", "Bank-Administrators", "Signing-Keys", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
+                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Handed-Over-Cases", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
+                    "Ordinary-Transfers", "Account-Contract", "Bank-Administrators", "First-Customers", "Payment-Notices", "Payment-View", "Signing-Keys", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
                 ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),
                 ("Account-Change-Basics", "Joint-Account-Events", ("Objection",)), ("Customer-Accounts", "Account-Holder-Events", ("A sent order that settles",)),
                 *((r, "Stopped-Payments", ("How a stop ends",)) for r in ("Account-Change-Basics", "Ordinary-Transfers")), ("Ordinary-Transfers", "Stopped-Payments", ("Before sending",)),
                 ("Customer-Accounts", "Account-Lifecycle", ("protected by law",)), ("Customer-Accounts", "Account-Mandates", ("Recording a power",)),
                 ("Customer-Accounts", "Correspondent-Operations", ("| BE → MA |",)), ("Customer-Accounts", "Instant-Transfers", ("Investigation and accounting",)), ("Customer-Accounts", "Payment-Recovery", ("Ordinary recovery",)),
-                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)),
+                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)), ("Payment-Notices", "Payment-Checks", ("What the customer is told",)), ("First-Customers", "Lost-Logins", ("risky time", "telephone number")),
                 ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
                 ("Corridor-Cases", "Correspondent-Operations", ("| BE → MA |",)), ("Corridor-Cases", "Foreign-Exchange", ("| Into MA |",)),
                 ("Corridor-Cases", "Moroccan-Exchange-Controls", ("MAD-07", "Independent checks", "restricted EUR suspense")),
