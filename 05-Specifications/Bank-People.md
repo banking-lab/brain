@@ -11,7 +11,7 @@ A person who works for the bank and also has an account there has two separate r
 - *Staff* are all people whom the bank lets work with its records, also those of another company that works for it.
 - A *right* is a grant for one role, to one person, with a start and an end.
 - *Management* is the body that leads the bank. It appoints people outside the software. The lab does not model its meetings.
-- *Two people* has the meaning of [[Bank-Installation]].
+- *Two people* has the meaning of [[Bank-Administrators]].
 - *Close* to somebody has the meaning of point 1 of **Conflicts and own accounts**.
 - The *internal auditor* belongs to the bank and checks it from inside. The *statutory auditor* is an outside accountant whom the law asks for. The *inspector* acts for the supervisor of the bank. Where another note only says *auditor*, it means the internal auditor.
 
@@ -47,9 +47,11 @@ A person who works for the bank and also has an account there has two separate r
 3. *Before the opening.* The bank names all of them and their substitutes. **Opening the bank** in [[Bank-Installation]] then also asks for this list. A substitute needs a right of their own from the start. The substitute of the internal auditor can be somebody from outside whom management appoints, with the same limits.
 4. *When a number falls below the table.* The bank goes on. An alert reaches the last decision maker and the substitute, who ask management for a new person. If both are away, it goes to management. A step that needs two people waits for them, but its last day does not move. If the last day comes first, the rule that owns the step says what happens then. If it says nothing, management names a person in writing for this step before that day. This person fits the table and gets a right of their own under SYS-02. For a step of compliance management learns only that a person is needed. One person never takes both parts.
 5. *On call.* Compliance and the desk can be reached at any hour, because names on lists, instant payments and authorities do not wait. Question 78 in [[Owner-Choices]] asks about operators at night.
-6. *Other notes.* A rule may ask for more than this table. The rule then counts.
+6. *Other notes.* A rule may ask for more than this table. The rule then counts. A move after the loss of a site asks for administrators and reserve approvers at different places ([[Site-Loss]]).
+7. *The first release* runs with the people that [[Bank-Day]] and [[First-Run-Values]] name. They are fewer, and one of them may hold more tasks than this table allows. The table is a draft for the later releases and changes nothing there.
+8. *Lists and leaks.* The people for lists in [[Freeze-Lists]] and the lead in [[Data-Leaks]] come from compliance, as a proposal. The deputy of the privacy officer decides about a leak at night. Whoever caused a leak or is suspected of it takes no part in it.
 
-The law sets no such numbers. It asks for separate control functions, and at BE an internal audit that has no other task. Question 120 in [[Owner-Choices]] asks whether a small bank of the lab may join roles.
+The law sets no such numbers. It asks for separate control functions, and at BE an internal audit that has no other task. The French order lets a bank that is too small join permanent and periodic checks in one person (S766 Article 18). Question 120 in [[Owner-Choices]] asks whether a small bank of the lab may join roles.
 
 Two functions that the law asks for have no place in this table: the management of risks, and permanent checks apart from compliance. No note of the lab gives them a task yet, so they stay outside. A real bank needs them. BE names risk management as a function of its own, and MA names both.
 
@@ -113,7 +115,7 @@ Two functions that the law asks for have no place in this table: the management 
 6. *To the supervisor.* The auditor may owe the supervisor a report. The bank neither prevents it nor asks to see it.
 7. *The end.* The right ends with the mandate or when a helper is withdrawn. What was read stays recorded.
 
-An accountant who audits a *customer* and asks this bank about a balance is somebody else. This note gives them no access.
+An accountant who audits a *customer* and asks this bank about a balance is somebody else. This note gives them no access. **Auditor** in [[Outside-Requests]] says what they get.
 
 ## Inspector
 
@@ -135,6 +137,6 @@ If the bank cannot tell whether a right is in force, it acts as if there were no
 
 - Whether a small bank may join roles, question 120, and whether staff may hold an account at their own bank, question 121, both in [[Owner-Choices]].
 - Whether a statutory auditor may read a single report of a suspicion. That needs a local lawyer at each bank.
-- The French order of 3 November 2014 on internal control could not be read. It may name roles and combinations.
+- Whether a later change of the French order on internal control (S766) names more roles. It was read only as published in 2014.
 - Pay, working time and dismissal. They stay outside the lab.
-- An accountant of a customer, and how quickly compliance answers a warning from another bank. Another task drafts both.
+- How the bank covers every hour with these people. That depends on question 78 in [[Owner-Choices]].

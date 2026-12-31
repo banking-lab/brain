@@ -2,9 +2,11 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
+For an ordinary euro payment of a private sole holder between BE and FR, NTC-01 to NTC-06 in [[Payment-Notices]] take the place of INF-03 to INF-06 and INF-09, and NTC-06 of the part of INF-10 on notices of this payment. This note adds what they leave to it.
+
 This note says what a bank tells its customer about a payment and an account: in the contract, before an order, after it, on a refusal and in regular statements. Sources and limits are in [[Customer-Information-Evidence]]. Public cases are in [[Customer-Information-Cases]]. What an account shows between two statements is in [[Account-View]]. Opening an account, yearly tax documents and advertising are outside this note.
 
-**Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-06, INS-07 and INS-11 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-12 decide about a payment that was not ordered. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. That note also says what the contract of the Moroccan bank states on months and years.
+**Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-17, INS-18 and INS-19 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-12 decide about a payment that was not ordered. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. That note also says what the contract of the Moroccan bank states on months and years.
 
 **Provided and made available.** The bank *provides* information if it sends it or actively says where it is. It only *makes it available* if the customer has to look for it.
 
@@ -12,10 +14,11 @@ At BE and FR the law lets a customer who is no consumer agree to less for most o
 
 ## Rules
 
+INF-01 stands in [[Account-Contract]], with the list **What the contract says**.
+
 | Rule | Condition | Decision |
 |---|---|---|
-| INF-01 | An account can make or receive payments | The contract names every item of **What the contract says**. The customer can ask for it at any time and gets it free of charge on a durable medium. |
-| INF-02 | The bank wants to change the contract, a price or anything in **What the contract says** | Provide the change at least two months before it applies. Follow **Changes**. |
+| INF-02 | The bank wants to change the contract, a price or anything in the list of [[Account-Contract]] | Provide the change at least two months before it applies. Follow **Changes**. |
 | INF-03 | A payer fills in an order and has not yet authorised it | Show every item of **Before an order** without being asked. The law at BE and FR asks for the time and the charges only if the payer wants them. |
 | INF-04 | An order is received or ends, or a payment of the customer is debited, changes its state, comes back or is refunded | Tell the payer at each step of **After an order**. |
 | INF-05 | A payment from somebody else is credited to a customer | Tell the payee without undue delay what **To the payee** lists. |
@@ -25,31 +28,18 @@ At BE and FR the law lets a customer who is no consumer agree to less for most o
 | INF-09 | The bank provides any information under these rules | Follow **How it reaches the customer**. |
 | INF-10 | Required information was not given, came late or was wrong | Follow **Missing or wrong information**. |
 
-## What the contract says
-
-1. The bank, its address, how to reach it, its supervisor, and the public register with the bank's number there.
-2. Which services the account has, and which details an order needs. For a transfer the account number decides where the money goes.
-3. How the customer agrees to an order, and until when it can be withdrawn.
-4. When an order counts as received, the daily cut-off and the maximum time of each service. For an international payment the time is an agreed one, because the EU maximum does not apply.
-5. Every charge, and the rate or the way in which the rate is set.
-6. Spending limits, and how to change them.
-7. How to keep the login safe, how to report its loss, how the bank warns about a fraud, and when the bank may block the login.
-8. By when a payment that is wrong or was not ordered must be reported, and who bears which loss.
-9. Which information comes when, in which form and language, and to which address. What equipment and software the customer needs, and the right to get the contract terms at any time.
-10. How long the contract runs, how it is changed and ended, which law applies, and where a complaint can go.
-
-The law also lists rights for cards with two brands and refunds of direct debits. The lab has neither.
-
 ## Changes
 
 - The notice names the old and the new text, the day it starts, and the right to reject it. A customer who rejects it may end the contract free of charge until that day.
 - Silence counts as consent only if the contract says so and the notice repeats it. For a consumer REVIEW first checks whether using silence for this change is fair.
 - A better interest or exchange rate can apply at once. So can a change that only follows an agreed reference rate, if the contract allows this. The customer is told of a new interest rate as soon as possible.
 - An order keeps the terms under which the payer authorised it.
-- A change that the customer rejected does not apply to this customer, and neither does one that met silence without such a clause. The old terms go on until the contract ends. If the bank wants to end it for that reason, ACC-19 applies with reason 5 of END-02, and for a basic account only with a ground of END-03. On a joint account a change applies only if every holder agreed, or stayed silent where silence counts. The rejection of one holder keeps the old terms for the whole account, and the bank tells the others. These are local choices.
+- A change that the customer rejected does not apply to this customer, and neither does one that met silence without such a clause. The old terms go on until the contract ends. If the bank wants to end it for that reason, ACC-31 applies with reason 5 of END-02, and for a basic account only with a ground of END-03. On a joint account a change applies only if every holder agreed, or stayed silent where silence counts. The rejection of one holder keeps the old terms for the whole account, and the bank tells the others. These are local choices.
 - Without a valid notice the old terms go on too. A day that is too early does not move by itself. The bank sends a new notice.
 
 At MA the law asks for the notice before the change applies. The two months are a local choice there.
+
+If the change takes a product away or lowers a limit of the bank, [[Withdrawn-Products]] adds how it is carried out. The closing of a branch is no change under this part, and PRD-08 there decides.
 
 ## Before an order
 
@@ -59,7 +49,7 @@ At MA the law asks for the notice before the change applies. The two months are 
 | Amount | Amount and currency. Charges, also when they are zero |
 | Conversion between EUR and MAD | Both amounts, the rate and the time at which the quote ends, under FX-01. The rate comes from MA in both directions |
 | Time | Same bank: at once. Ordinary: when the order counts as received and the last day on which the payee's bank gets the money. Instant: ten seconds after receipt for the result. International: the day on which the agreed time in UNF-01 ends, and that crediting the payee can take longer |
-| Withdrawal | Until when the order can still be withdrawn. For an ordinary order after the cut-off or on a closed day the law does not settle this, see SCT-22 in [[Ordinary-Transfers]]. The display then says until when the payer can ask for it, which is the moment at which the order counts as received, and that the bank sends nothing until it has decided on a request that came before |
+| Withdrawal | Until when the order can still be withdrawn. For an ordinary order after the cut-off or on a closed day the law does not settle this. SCT-02 says what the bank does with such a request, and SCT-22 in [[Transfer-Recovery]] keeps the open question. The display then says until when the payer can ask for it, which is the moment at which the order counts as received, and that the bank sends nothing until it has decided on a request that came before |
 
 MSG-02 asks for a quote on every international order. If a bank at BE or FR sends euros to MA, it shows the quote that MA gave, says that MA converts the euros and adds no rate of its own. Without a valid quote there is no order. The payer is told that MA credits the payee only when its own checks allow it, so the amount in dirhams is what MA owes at that rate and no promise of a day.
 
@@ -71,7 +61,7 @@ A changed item starts a new display and needs a new consent. The record keeps wh
 |---|---|---|
 | Received | Reference, payee as entered, account number, amount, charges, time of receipt. If the order waits, from when it counts as received | At once. A local choice for an account with a contract, because the law asks for it only for a single payment without one |
 | Debited | The same reference and payee, the amount in the currency of the account, charges, rate and amount after conversion, value date | Without undue delay. The lab shows it in the same step as the booking and sends the notice at once |
-| Result of an instant payment | Success, refusal or not yet confirmed, under INS-06, INS-07 and INS-11 | At once, free of charge |
+| Result of an instant payment | Success, refusal or not yet confirmed, under INS-17, INS-18 and INS-19 | At once, free of charge |
 | Ordinary or international payment, settled or booked for the payee's bank | That the payee's bank has the money, and when. Never that the payee was credited, unless that is proven | [[Account-View]] shows it as soon as it is proven. A separate notice only if an earlier one said that the result is open, or if [[Unfinished-Payments]] asks for one |
 | Order ends before sending without a refusal, for example because it was withdrawn or denied | That it will not be sent, and what happened to the hold | At once |
 | Cancelled at the service after sending, at the request of the bank, also after the payer denied the payment | That the payment did not take place, or for a second sending that only the second one did not, and what happened to the hold or the debit | On the same business day as the bank learns it |
@@ -79,13 +69,13 @@ A changed item starts a new display and needs a new consent. The record keeps wh
 | Money comes back and is credited to the payer | Reference of the original, amount, value date and the reason. If it is less than the payment, how much is missing | On the same business day as the credit |
 | Money comes back and is not credited | Reference of the original, that it came back, and that it covers an amount that the customer already has back or is still being checked | On the business day on which the bank learns it |
 | Refund or correction by the bank, also under WAP-02, WAP-05 and EXC-12, and a debit to which a payee agreed under those rules | Reference of the original, amount, value date and why. Each notice goes only to the customer whose account it is | On the same business day as the credit or the debit |
-| Held, or without a result, longer than announced | Whether the order was sent, that its result is still open, and what the rule for that case allows the bank to say | On the business day on which the announced time ends |
+| Held, or without a result, longer than announced | Whether the order was sent, that its result is still open, and what the rule for that case allows the bank to say | Once, on the business day on which the announced time ends, as soon as no result can come in time any more. For an ordinary payment this is when the question at 16:30 under SCT-21 has brought no result. If the result comes before that moment, no such notice is sent |
 
 If the money is credited to a restricted account and cannot be used, the notice says so in the way that **To the payee** describes. If a return is credited only in part, one notice names both parts. If a hold stays for a reason that must stay secret, SUS-09 gives the text.
 
 - **Who was paid.** The reference alone is not enough. The notice names the payee in a way that the payer recognises. It shows the name that the payer entered and the account number, and says if the name check found a difference. That this is enough to identify the payee of a transfer is a reading of the lab. A name that the name check returned is shown as VOP-01 to VOP-04 allow, never more than that.
 - **Honest words.** A notice says what the record proves. “Sent” does not mean “arrived”. “Arrived at the payee's bank” needs the settlement or the confirmation that the rule of the service requires. Without a result the notice says that it is not yet known.
-- **Reasons from another bank.** Give the reason in plain words, unless it would reveal a death, a loss of control, a restriction or a suspicion. Then say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment.
+- **Reasons from another bank.** Give the reason in plain words, unless it would reveal a death, a loss of control, a restriction or a suspicion. Then say only that the payee's bank could not credit the payment. The same holds for the result of an instant payment. If the payment failed because this bank had too little money at the service or at FR, LIQ-07 in [[Settlement-Money]] gives the words.
 - **One event, one notice.** The step that decides the event also records the duty to send the notice. After a crash the bank sends the missing one. If it may have been sent already, it is sent again with the same number, marked as a repeat.
 
 ## To the payee
@@ -148,7 +138,7 @@ The lab charges nothing, so every amount is zero. It still provides the overview
 5. *Charges and changes.* A charge that the customer did not know before the order is not debited, or is given back. The law at BE and FR says this for charges on the use of a payment instrument. The rest is a local choice. A change without a valid notice does not bind the customer.
 6. *Wrong notice.* The books and the proven messages decide, not the notice. The bank corrects it at once with a new notice that names the wrong one. If the customer relied on it and lost money, REVIEW decides.
 7. *Compensation.* This is the rule that lets the bank pay under points 4 and 6. REVIEW finds out whether the bank is liable under the law or the contract, and what harm the missing or wrong text or check caused. If it is liable, it owes the full harm that the law or the contract makes it repair. That includes lost gain and, where the law covers it, harm that is not financial, less what the customer already got back for it. The law sets this measure, see [[Customer-Information-Evidence]]. Two operators record the amount and its proof. The last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]] approves the amount and its booking as a loss of the bank. The bank credits it once and changes no earlier entry. A restricted or closed account follows ACC-26. If the bank is not liable, it pays nothing. The approval and the postings are a local choice. The decision of the bank never ends the customer's right to complain or to go to court.
-8. *Same mistake for others.* Open an incident and look for every customer who got the same wrong or missing text.
+8. *Same mistake for others.* Open an incident and look for every customer who got the same wrong or missing text. If a text reached somebody else, [[Data-Leaks]] applies too.
 
 ## Values and choices for the owner
 

@@ -10,6 +10,10 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
 | [[Customer-Data]] | DAT | When a bank looks again at the data of a private person, an expired document, a new name, a move, tax residence and questions without an answer, with [[Customer-Data-Cases]] |
+| [[Data-Leaks]] | DLK | What a bank does when data about a person reach a stranger, are changed or are lost: the first hour, the danger, whom it tells by when, and secret data, with [[Data-Leak-Cases]] |
+| [[Outside-Requests]] | ASK | What a bank does with a tip about stolen money, a warning of another bank, a payee who asks where the money is or wants to give it back, an old statement, a confirmation and an auditor, with [[Outside-Request-Cases]] |
+| [[Freeze-Lists]] | LST | A list of frozen names from its publication to the last settled alert: watching, taking in, who is compared, what holds if something is missing, a name that leaves, and the report of MA, with [[Freeze-List-Cases]] |
+| [[Site-Loss]] | SIT | What a bank does when its main place burns, floods or cannot be entered: where copies stand, who decides to move, how only one place acts, what goes on meanwhile, who works from where, moving back and tests, with [[Site-Loss-Cases]] |
 | [[Personal-Data]] | PDA | What a person can ask about their own data, what the bank does not show, corrections, how long data are kept and when they are erased, with [[Personal-Data-Cases]] |
 | [[Business-Account-Opening]] | BUS | How a company opens an account, who owns it and who signs, refusal, later changes, its end and an unused account, with [[Business-Account-Cases]] |
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
@@ -18,14 +22,19 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Dormant-Accounts]] | DRM | Unused accounts, the search for the holder and the transfer to a public fund, with [[Dormant-Account-Cases]] |
 | [[Former-Holder-Money]] | FHM | Money that a bank still owes after an account has closed, the search for the person and the end of the debt, with [[Former-Holder-Cases]] |
 | [[Account-Change-Basics]] | ACC | What holds when an account is restricted or closed during a payment, whatever the answer to the open legal question, with [[Account-Change-Cases]] |
+| [[Holder-Change-Basics]] | ACC | What holds after a death, a loss of control, an objection or the end of an account, whatever the answer to the open legal questions, with [[Holder-Change-Cases]] |
+| [[Instant-Result-Basics]] | INS | What the payer's bank does with the result of an instant payment, whatever its use of a limit means, with [[Instant-Result-Cases]] |
+| [[Open-Payment-Limit]] | LIM | What an instant payment without a result does to the customer's daily limit, as the owner chose for the lab, with [[Open-Payment-Limit-Cases]] |
+| [[Corridor-Basics]] | MAD COR BKS | What holds for payments with Morocco and for the comparison of books, whatever the answer to the open questions, with [[Corridor-Basic-Cases]] |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with the parts that wait for that answer and [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
 | [[Joint-Account-Events]] | ACC | One holder of a joint account dies, loses capacity or becomes insolvent, with [[Joint-Account-Cases]] |
 | [[Joint-Account-Claims]] | ACC | The bank's own claims against a joint account or one of its holders |
 | [[Payment-Entry]] | R1, R2, R6, ENT-01, ENT-02, ENT-06 to ENT-09, VOP, ACC-01 | Route, gates, check of the payee and right to the account for euro payments between BE and FR |
-| [[Payment-Rules]] | R3 to R5, ENT-03 to ENT-05, ENT-10, LIM | Other routes, limits and what follows the gates |
+| [[Payment-Rules]] | R3 to R5, ENT-03 to ENT-05, LIM | Other routes, limits and what follows the gates |
 | [[Operational-Evidence]] | OPS | Logging, monitoring, tracing, audit, privacy and independent proof |
-| [[Ordinary-Transfers]] | SCT | Entry, debit, windows, exceptions and [[Ordinary-Cases]]. [[First-Payment]] follows one payment through all rules, with [[First-Payment-Cases]] |
+| [[Ordinary-Transfers]] | ENT-10, SCT-01 to SCT-14, SCT-18, SCT-21 | Hold, sending, credit, rejection, Return and missing result, with [[Ordinary-Payment-Cases]] and [[Ordinary-Cases]]. [[First-Payment]] follows one payment through all rules, with [[First-Payment-Cases]] |
+| [[Transfer-Recovery]] | SCT-15 to SCT-17, SCT-19, SCT-20, SCT-22 | Recall, inquiry, reconciliation and the questions that the law leaves open |
 | [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
 | [[Correspondent-Operations]] | COR | Funding, direct and serial messages and missing advice |
 | [[Foreign-Exchange]] | FX | Rate source, duration, rounding and two-currency journals |
@@ -39,19 +48,34 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Branch-Orders]] | BRO | Orders that a holder gives at a branch, with [[Branch-Order-Cases]] |
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
 | [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
+| [[Payment-Checks]] | CHK, SUS-01, SUS-03, SUS-08 | Checks for frozen names and crime money on an ordinary payment between BE and FR, with [[Payment-Check-Cases]] |
+| [[Bank-Day]] | BOK | The bank's books, day and money for an ordinary payment between BE and FR, with [[Bank-Day-Cases]] |
+| [[Bank-Start]] | LAU | Opening a bank, joining the ordinary service, the rehearsal, the check of a link, a closed bank and a new start, with [[Bank-Start-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
 | [[Authority-Questions]] | AUQ | Who may ask a bank for data about a customer, what it gives, by when and what the customer learns, with [[Authority-Question-Cases]] |
 | [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account and payments of a wrong amount, with [[Wrong-Account-Cases]] |
+| [[Account-Contract]] | INF | What the contract of an account tells the customer, with [[Bank-Setup-Cases]] |
 | [[Customer-Information]] | INF | What a customer is told in the contract, before and after an order, on a refusal and in statements, with [[Customer-Information-Cases]] |
+| [[Payment-Notices]] | NTC | What a customer is told before, during and after an ordinary payment between BE and FR, with [[Customer-Side-Cases]] |
+| [[Payment-View]] | SEE | What a holder sees of the account and of such a payment, with [[Customer-Side-Cases]] |
+| [[First-Customers]] | CUS | How a made-up person becomes a customer in the first release, gets a login, signs in and loses it, with [[Customer-Side-Cases]] |
 | [[Account-View]] | VEW | What a person sees of an account and its payments between two statements, with [[Account-View-Cases]] |
 | [[Customer-Complaints]] | CPL | What counts as a complaint, when it is answered, what the answer says and where the customer can go next, with [[Customer-Complaint-Cases]] |
 | [[Account-Mandates]] | MND | How the power of an agent or a director is recorded, changed and ended, and how somebody joins or leaves a joint account, with [[Account-Mandate-Cases]] |
 | [[First-Logins]] | FLG | How a holder, an agent or a signer gets a login for the first time and links a device, with [[First-Login-Cases]] |
 | [[Lost-Logins]] | LGN | A lost, stolen or misused login: report, block, orders already given, new login and change of a limit, with [[Lost-Login-Cases]] |
 | [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
-| [[Bank-Installation]] | SYS | First administrator, opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
-| [[Bank-Keys]] | KEY | Signing keys of banks and services: creation, confirmation, change, theft and restore, and what shows that a new link works, with [[Bank-Keys-Cases]] |
+| [[Bank-Administrators]] | SYS, CFG | First administrator, changes by two people, a missing administrator and open work after the loss of a right, with [[Bank-Setup-Cases]] |
+| [[Bank-Installation]] | SYS | Opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
+| [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
+| [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
+| [[Name-Check-Link]] | NCK | How the bank of the payer asks the other bank whether name and account number belong together, with [[Name-Check-Cases]] |
+| [[Service-Setup]] | SVC | How the clearing service starts, who takes part, its store, people and statements, and how banks rehearse, with [[Service-Setup-Cases]] |
+| [[Stolen-Key-Stop]] | STK | What the clearing service does when a signing key is reported as stolen, and what becomes of messages from before the report, with [[Stolen-Key-Cases]] |
+| [[Signing-Keys]] | KEY | How a signing key is created, made known, used and checked, with [[Bank-Setup-Cases]] |
+| [[Bank-Keys]] | KEY | Signing keys of banks and services: change, theft and restore, and what shows that a new link works, with [[Bank-Keys-Cases]] |
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
+| [[Settlement-Money]] | LIQ | How a bank keeps enough money at the services and at FR, and what customers hear when it has too little, with [[Settlement-Money-Cases]] |
 | [[Operating-Day]] | DAY | Start and close of a day, handover between shifts, dated steps, month and year, with [[Operating-Day-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
