@@ -654,7 +654,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | REL-04 | [[Release-Origin]] | policy | S894 S897 | REL-02 FIX-02 FIX-05 OPS-03 | [[Release-Origin-Cases]] |
 | REL-05 | [[Release-Origin]] | policy | S894 S897 | REL-02 REL-03 SYS-02 SYS-07 KEY-05 KEY-06 KEY-07 FIX-01 FIX-02 FIX-03 FIX-04 FIX-05 EXC-07 DLK-01 SVC-03 SVR-02 | [[Release-Origin-Cases]] |
 | REL-06 | [[Release-Origin]] | policy | S894 | REL-01 REL-02 SYS-10 FIX-05 | [[Release-Origin-Cases]] |
-| REL-07 | [[Release-Origin]] | policy | S706 | REL-02 SVC-04 SVC-05 SVC-06 LAU-02 LAU-03 LAU-04 CFG-02 SCT-03 CLR-01 CHG-04 | [[Release-Origin-Cases]] |
+| REL-07 | [[Release-Origin]] | policy | S706 | REL-02 SVC-04 SVC-05 SVC-06 LAU-02 LAU-03 LAU-04 CFG-02 SCT-03 CLR-01 CLR-07 SCT-02 CHG-04 | [[Release-Origin-Cases]] |
 | REL-08 | [[Release-Origin]] | policy | S706 | REL-07 SVC-03 SVC-06 SVC-07 LAU-04 CLR-06 SCT-21 | [[Release-Origin-Cases]] |
-| REL-09 | [[Release-Origin]] | policy | S706 | REL-08 SVC-03 SYS-07 SCT-07 SCT-14 SCT-18 CLR-07 SVR-02 | [[Release-Origin-Cases]] |
-| REL-10 | [[Release-Origin]] | policy | S703 S706 | REL-07 REL-08 REL-09 CFG-02 CLR-03 CLR-04 CLR-05 INS-10 INS-18 INS-23 INS-24 | [[Release-Origin-Cases]] |
+| REL-09 | [[Release-Origin]] | policy | S706 | REL-08 SVC-03 SYS-07 SCT-07 SCT-14 SCT-18 CLR-07 BOK-07 SVR-02 | [[Release-Origin-Cases]] |
+| REL-10 | [[Release-Origin]] | policy | S703 S706 S770 | REL-07 REL-08 REL-09 CFG-02 CLR-03 CLR-04 CLR-05 INS-10 INS-18 INS-23 INS-24 | [[Release-Origin-Cases]] |
