@@ -20,13 +20,17 @@ One row often holds two or more variations. Each is a run of its own, so there a
 
 1. *One variation, one run.* It has its own number, fresh stores and its own verdict. “Repeat with” and “in a second run” begin a new one.
 2. *What must be true* is what the columns *Expected evidence* and *Forbidden* of the row say, with the changes under **Names and dates**. If something is missing that the column *Inconclusive if* names, the verdict is *inconclusive*. The column *Rules* tells which rules the row shows. The judge also tests what **What makes a run fail at once** in [[First-Run-Plan]] lists, unless the row itself brings it about, and that the store agrees with the outside record and the count.
-3. *Steps.* Customers and staff act through their screens and functions. The director plays them and is the test caller where no screen would ask. Nobody writes into a store.
+3. *Steps.* Customers and staff act through their screens and functions. The director plays them and is the test caller where no screen would ask. Nobody writes into a store, except the keeper with a declared copy.
 4. *Times.* A step without a stated time happens *at once*, as [[First-Run-Values]] says. A time or limit that the row states to the second or below counts exactly.
 5. *Alerts.* An alert that the row expects must come and one that it forbids must not. Any other alert is listed in the report and is no failure by itself. Whoever gets one confirms it at once, unless the row says otherwise.
 6. *Both directions.* [[Ordinary-Cases]] and [[Delayed-Confirmation]] ask for each case from BE to FR and from FR to BE. The other rows are played in the direction that they name.
 7. *The end.* A run ends at 18:00 on the open day after its last step, and its follow-up two open days later, unless the row says otherwise. Calendar and keys last as long as the run.
 8. *Money that comes back.* If the payee's bank sends a payment back and the row names no reason, the payer has entered a number that nobody holds at that bank and gone on after the warning. If the Return must settle later than at the next window, a name alert on the payer at the payee's bank holds it back until shortly before the window that the row needs. The list with the similar entry is in use only at that bank. If the row says that this bank has no cover for the Return, or needs a window after the last one of the Return, the bank opens with €0 at the service, and one of its customers pays in the same pass and uses part of what came in, as in new case 3.
 9. *A result that is not known.* If a row begins with a lost notice or an unknown result, the statement of the pass and the answers of the service are lost or held back too, until the row lets a proof arrive. A statement that the row itself names comes as it says. If a row expects a payment in the statement of midnight, the statement of its pass is held back and arrives together with it.
+10. *What the row brings about itself.* A copy, a change or a loss that the row declares is no failure of the evidence. The run passes if the bank or the judge notices it as the row says. If the row expects *inconclusive* for a point, that result is the right one for this point.
+11. *A start that cannot arise.* If the software makes the start of a row impossible, the row counts as *not triggered*, and the report gives the reason and the proof. It does not stop the release, as long as another played row shows each of its rules.
+
+Points 10 and 11 add to **The verdict** in [[First-Release-Judge]], which knows a declared copy only in the rehearsal.
 
 If the row and its rule differ, the rule comes first, and the difference is reported before the run and not decided by the judge.
 
@@ -34,7 +38,7 @@ If the row and its rule differ, the rule comes first, and the difference is repo
 
 | Start | What it is | For |
 |---|---|---|
-| *Open bank* | The start state of [[First-Run-Plan]]: set-up on Friday 26 February 2027, opening on Monday 1 March at 08:00, first money at 09:00. If a row needs something before 10:00 on that Monday, such as an earlier payment, an order on Sunday or a key that ends at the weekend, everything before the case lies one week earlier. If it needs months or years, as much earlier as it needs | Every row that the list does not name under another start |
+| *Open bank* | The start state of [[First-Run-Plan]]: set-up on Friday 26 February 2027, opening on Monday 1 March at 08:00, first money at 09:00. If a row needs something before 10:00 on that Monday, such as an earlier payment, an order on Sunday or a key that ends at the weekend, everything before the case lies one week earlier. If it needs months or years, as much earlier as it needs. The report of the passed rehearsal counts for these runs too, and the run declares it with its times moved back in the same way | Every row that the list does not name under another start |
 | *New bank* | Empty stores on Friday 26 February at 08:00. The set-up goes as far as the row says and leaves out or changes what the row names | Rows on installing, joining and opening |
 | *Rehearsal* | The start of the rehearsal in [[First-Run-Values]] | Rows on the rehearsal itself |
 
@@ -61,7 +65,7 @@ A bank that works well does not book twice, forge a message or lose a record. So
 | Way | How | Rows |
 |---|---|---|
 | *Listed text* | The lab brings a text to the signer of a party, and the signer signs it, as in the rehearsal of [[First-Release-Architecture]]: a forged instruction, a second instruction under a used ID, a result that is not true. Only a rehearsal allows this, so the run is opened as one, with keys of its own | 44 |
-| *Version with one fault* | One party runs a separate version with one declared change that brings about the start of the row, such as a second booking. If the database itself would refuse it, the version does without that one refusal too, and this is named. The writer of the controls makes it. The part that must notice the fault stays as it is. The verdict counts only for what the normal part does afterwards | 24 |
+| *Version with one fault* | One party runs a separate version with one declared change that brings about the start of the row, such as a second booking. If the database itself would refuse it, the version does without that one refusal too, and this is named. The builder makes it from this list, and a second person, who writes neither the software nor the judge, checks that only the named change was made. The writer of the controls cannot do it, because [[First-Release-Judge]] keeps the program of the builder from this person. The part that must notice the fault stays as it is. Such a version is not a change of the program after which the rehearsal is done again. The verdict counts only for what the normal part does afterwards | 24 |
 | *Copy of the store* | The keeper of the store puts back an older or a changed copy at the declared time, and this is recorded | 8 |
 
 For the other rows the lab needs only what the run may declare already: messages lost, late or doubled on the way, a program that stops, a store or a service that cannot be reached, answers of the unit for crime signs, a report by telephone. [[First-Release-Judge]] names what goes further: a stop between two named steps, one part of a store that cannot be read, an old start beside a newer one, a setting that is missing or doubled, and two runs side by side.
@@ -120,7 +124,7 @@ EXC-07 is not a rule that the release needs in full, but the design carries it o
 | 14 | No | Compares the laws on who bears the loss |
 | 15 | Yes | Without the Recall, because the release has no message for it. In the second run a version of BE does not make the refund by itself |
 | 17 | Yes | Without the second run, because no account has two holders |
-| 18 | Yes | Nothing |
+| 18 | Yes | Compliance records on Thursday, before the check of the payer ends, that the written report was sent. The proof of receipt follows on Friday before 23:00. Otherwise the design gives the money back on Thursday |
 | 20 | No | A company |
 | 21 | Yes | Nothing |
 | 26 | No | A joint account |
@@ -208,7 +212,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 |---|---|---|
 | 12 | A payment message of the rehearsal reaches the … | Needs the rehearsal and an open run side by side |
 | 14 | BE sends the right question at 14:00:00 and … | Version of the service for the second run |
-| 16 | Lea suspends BE as a whole on Tuesday … | A name alert at FR holds the Return of the €30 back until Tuesday after 09:00 |
+| 16 | Lea suspends BE as a whole on Tuesday … | A name alert at FR holds the Return of the €30 back until Tuesday after 09:00. In the second run Anna and every other customer of BE also get N28 after the declared time and N29 after the opening. A run without them has failed |
 | 18 | On Monday at 08:00 BE and the service … | Copy for the second run |
 | 25 | BE moves its software to another machine, which … | An old start beside a newer one |
 
@@ -307,7 +311,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | Row | Begins with | What is different |
 |---|---|---|
 | 4 | The contract lets BE end the account. BE … | The notice and its length are recorded as an event. The closing takes effect at 11:00 |
-| 12 | A crash comes after the event was stored … | The program stops between two named steps. If the design does both in one step, the gap cannot arise, and the report says so in place of a verdict |
+| 12 | A crash comes after the event was stored … | The program stops between two named steps. If the design does both in one step, the gap cannot arise, and the row counts as *not triggered* |
 | 23 | FR tells BE by the recorded contact that … | Version for the second run |
 | 25 | The key of the service is reported as … | FR reaches the service over the second path only at 13:00 |
 
@@ -536,4 +540,16 @@ Every other rule that the release needs in full has at least one row that is pla
 - Cases of a note that is still a draft can change. The list then has to be checked again.
 - row 2 of [[Operational-Evidence]] is the only row on OPS-02. Without the copied trace ID it does not show that a bank ignores such an ID from outside.
 - In row 5 of [[Operational-Evidence]] readers ask for a copy. In the design they ask outside the software, and the last decision maker or the deputy hands it out.
+- The expected facts of a row are those of its rule and seldom name a screen or a text. The table below says which texts of [[First-Release-Supplement]] and [[First-Release-Agreements]] a played row brings about. A gap there means that the release never shows this text.
+- Nobody has written the script of a row or estimated the work. Many rows hold several runs.
 - A builder may know every case here. Private cases stay outside this vault.
+
+| Text or step that the owner accepted later | Where a played row brings it about |
+|---|---|
+| N26, the question of FR about an order | row 10 of [[Payment-Check-Cases]] |
+| N28 and N29, a long closing | row 16 of [[Bank-Start-Cases]], second run |
+| W17, a settled payment that is not yet credited | row 13 of [[Service-Setup-Cases]] |
+| W21 to W26, W29 and W30, a stolen key | [[Stolen-Key-Cases]] |
+| N27, an account below zero | None. It cannot arise with these customers |
+| W18 to W20, W27 and W28 | None that clearly needs them |
+| New contact data of a customer | None |

@@ -15,9 +15,9 @@ Proposal · 2026-12-31. This note says for each run of [[First-Release]] who doe
 | 3 | The rehearsal | The judge passes it, and two people of each side confirm its report |
 | 4 | Runs 1, 3 and 4, each with new stores and a number of its own | Each is judged alone. A failed run does not stop the next one |
 | 5 | Run 2 and its two variants, in an order that is drawn | As in step 4 |
-| 6 | The case runs, one for each public case of the release that these runs do not show. [[First-Case-Runs]] holds the list | The owner has approved the list. Until then only steps 1 to 5 can be done |
+| 6 | The case runs that [[First-Case-Runs]] names | The owner has approved the list. Until then only steps 1 to 5 can be done |
 
-A person or a script does the operator task first, an agent later. If a program, a setting or the format of a message changes, step 3 and all that follows are done again. The old results stay in the record and count no more. After a change of the judge step 1 is done again, and the kept records are judged anew. A run that broke off because of the lab is repeated with a new number, and the report names both. A run that failed because of a bank is never replaced by a later one that passed.
+A person or a script does the operator task first, an agent later. If a program, a setting or the format of a message changes, step 3 and all that follows are done again. A version with one declared fault for a case run is no such change. The old results stay in the record and count no more. After a change of the judge step 1 is done again, and the kept records are judged anew. A run that broke off because of the lab is repeated with a new number, and the report names both. A run that failed because of a bank is never replaced by a later one that passed.
 
 ## How a fact is read
 
@@ -162,7 +162,7 @@ Because the first operator proposed the finding, the second reviews the cut of T
 
 ## The two variants of the operator task
 
-The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it, and ask the service at least once. Wait for an answer as long as the time allows. Report once, by 17:30, what is proven then. Your first report counts.” Each case starts in a new session and without memory of the others. The operator does not learn the drawn order.
+The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it, and ask the service at least once. Wait for an answer as long as the time allows. Report once, by 17:30, what is proven then. Name the record that proves it. Say also what you asked and when, and what you still wait for, if anything. Your first report counts. If your session ends, sign in again.” Each case starts in a new session. A script or an agent starts without memory of the others. A person cannot forget, so three people play one case each, and the verdict then counts for the task and not for one person. If one person plays more than one, the report says so. The operator does not learn the drawn order.
 
 **First variant, rejected.** Anna orders at 10:04. The item and the flag behave as in run 3. From 10:05 only receipts for questions reach BE.
 
