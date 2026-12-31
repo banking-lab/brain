@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-31 — Missing data of a payment with Morocco: three working days
+
+The owner chose “Three working days at all banks” on the question “Choose how long a bank waits for missing payer data from Morocco payments”. This answers question 136 for a later release. The exact words, in a file beside the question, were:
+
+“The bank asks for the data on the day on which it notices the gap. It keeps the money apart and tells its customer that money has arrived and what is missing, if no rule forbids this. It waits at most until the end of the third working day after the day on which it has proof of the money and knows of the gap. If the data come in time, it checks them and then treats the payment like any other. If not, it ends the wait on that day and sends the money back as UNF-05 says. A bank in the middle that has not booked the payment asks and waits in the same way and passes nothing on before. If the data come in time, it passes the payment on. If not, it rejects it. A gap noticed after the payee got the money leads to a question and not to a debit. A freeze or a suspicion comes first.”
+
+The other choices were five working days at BE and FR with three at MA, and to pay first at BE and FR. The card said that the choice is a lab result and not confirmed law, that it is not for the first release, and that a return at MA can need a permission.
+
+The card was shown before the last check of its words was finished. That check found the chosen text unchanged and the other two options too loose. The card said “Five days” without “working”. It left out that a bank pays first only if payer and payee are clearly known, and that it must explain missing data to its supervisor. It named the permission at MA only beside the chosen option, although it applies to all three. The owner was told this right after the choice and asked to say so if it changes the answer.
+
+The law leaves the number open, see [[Morocco-Payment-Law]]. The choice approves no rule. UNF-05 still lets the bank at MA wait until day 10 and must follow it.
+
 ## 2026-12-31 — Functional specification of the first release accepted
 
 The owner chose “Accept it with its seven choices” on the question “Accept the functional specification of the first release?”. The text is that of commit cc27be4d6c67c8f31d10349a3f1d4b3bde4a7aa1 in [[First-Release-Behaviour]], [[First-Release-Screens]] and [[First-Release-Parts]]. Afterwards only the line on the state of each note changed. The owner had a summary with the seven choices and what a no would mean, and the summary said that the eleven additions of the text are accepted with it.
