@@ -1,8 +1,8 @@
 # First case runs
 
-Proposal · 2026-12-31. This is the list for step 6 of [[First-Run-Plan]]. The four runs, the rehearsal and the two variants show the usual way of a payment. Many rules of [[First-Release]] speak only when something else happens, and their public cases say what must be true then. This note says which of these cases are played, from which state, and which are not. Nothing here has been run, and it lets nobody build.
+Approved by the owner on 31 December 2026, see [[Decision-Log]]. This is the list for step 6 of [[First-Run-Plan]]. The four runs, the rehearsal and the two variants show the usual way of a payment. Many rules of [[First-Release]] speak only when something else happens, and their public cases say what must be true then. This note says which of these cases are played, from which state, and which are not. Nothing here has been run, and it lets nobody build.
 
-**What the owner is asked.** To approve this list together with the start states and the four new cases below. The question is OQ005 in [[Owner-Questions]]. It also holds the plan of the runs and its values. The release has passed only if every played case has passed, so a case that is left out here is one that the release never shows.
+**What the owner approved.** This list together with the start states and the four new cases below. The question was OQ005 in [[Owner-Questions]]. It also held the plan of the runs and its values. The release has passed only if every played case has passed, so a case that is left out here is one that the release never shows.
 
 ## The result
 
