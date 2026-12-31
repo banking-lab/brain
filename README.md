@@ -28,6 +28,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | What do the payment terms mean? | [Payment concepts](02-Domain-Knowledge/Payment-Concepts.md) |
 | What must the product do? | [Product scope](03-Product-Requirements/Product-Scope.md) |
 | What do banks share? | [System boundaries](04-Architecture/System-Boundaries.md) |
+| Which technical choices shape the first release? | [Design choices](04-Architecture/First-Release-Design-Choices.md) |
 | What happens when a payment times out? | [Delayed confirmation](05-Specifications/Delayed-Confirmation.md) |
 | How can we verify a result? | [Independent judge](06-Evaluation-Strategy/Independent-Judge.md) |
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |

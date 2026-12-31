@@ -166,7 +166,7 @@ At the end Eva and Luc each have €200 again, because every payment that settle
 | A value exactly at a limit | In time and no fault, for each limit in this part | OPS-03, OPS-05 |
 | Evaluation and signs of life | Evaluate every minute. A part without a sign of life for five minutes is a fault | OPS-03 |
 | Clock error | More than one second against the clock of the run is a fault | OPS-06 |
-| Independent count | No lag. It is confirmed every minute, at the end of the run and at the end of the follow-up | OPS-04 |
+| Independent count | At most one second behind the store. It is confirmed every minute, at the end of the run and at the end of the follow-up | OPS-04 |
 | If the record cannot be written | Sign-ins of customers and new orders stop. Payments under way, receipts and blocks go on. A change of state without its event is reported as a mismatch. The outage record holds only answers that change nothing | OPS-01 |
 | Undelivered alert | Sent again every five minutes | OPS-03 |
 | Response to an alert | Confirm it within 15 minutes and settle it within four hours. After that the next one is called: first operator, second operator, last decision maker. At the service its three people in a fixed order | OPS-03 |
