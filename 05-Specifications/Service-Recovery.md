@@ -170,7 +170,7 @@ An item that was rejected here can be paid only by a new order of the customer. 
 ## Not settled yet
 
 - Questions 151 and 152 in [[Owner-Choices]].
-- Who bears a loss if a bank confirmed a list with a mistake.
+- Who bears a loss if a bank confirmed a list with a mistake. Question 162 in [[Owner-Choices]] asks it.
 - What a bank owes its customers for payments that ended because the service lost its records. SCT-14 has what the law says about a payment that was not carried out.
 - Whether an invented service would be a payment system under the national laws on settlement that is final. Then its own rules would say when an order is received and final, and point 1 of **Items without a result** would have to stand in them.
 - The link for payments with MA. MA uses neither service. If FR lost its records, [[Bank-Installation]] applies.

@@ -462,10 +462,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
 | SYS-01 | [[Bank-Administrators]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Bank-Setup-Cases]] |
 | SYS-02 | [[Bank-Administrators]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-05 CFG-07 | [[Bank-Setup-Cases]] |
-| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 SIT-09 | [[Installation-Cases]] |
+| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 SIT-09 REL-02 | [[Installation-Cases]] |
 | SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 FLG-03 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Administrators]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Bank-Setup-Cases]] |
-| SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 KEY-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
+| SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 KEY-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 REL-02 | [[Installation-Cases]] |
 | SYS-07 | [[Bank-Installation]] | policy | S614 S619 | SYS-08 OPS-01 | [[Installation-Cases]] |
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 KEY-08 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-07 BKS-06 REC-07 EXC-07 EXC-13 INS-18 INS-19 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-06 COR-01 | [[Installation-Cases]] |
@@ -685,3 +685,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SVR-08 | [[Service-Recovery]] | policy | S872 | SVR-04 SVR-06 SVC-01 SVC-03 SVC-04 SVC-06 CLR-03 INS-18 INS-19 INS-23 | [[Service-Recovery-Cases]] |
 | SVR-09 | [[Service-Recovery]] | policy | - | SVR-02 SVR-07 REC-07 | [[Service-Recovery-Cases]] |
 | SVR-10 | [[Service-Recovery]] | policy | S873 S680 | SVR-04 SVR-05 SYS-08 FBK-07 SVC-03 | [[Service-Recovery-Cases]] |
+| REL-01 | [[Release-Origin]] | policy | S915 S917 | SYS-01 KEY-02 | [[Release-Origin-Cases]] |
+| REL-02 | [[Release-Origin]] | policy | S915 S916 S917 S918 | REL-01 SYS-07 OPS-05 | [[Release-Origin-Cases]] |
+| REL-03 | [[Release-Origin]] | policy | S915 S918 | REL-02 CFG-01 LAU-06 OPS-03 | [[Release-Origin-Cases]] |
+| REL-04 | [[Release-Origin]] | policy | S915 S918 | REL-02 FIX-02 FIX-05 OPS-03 | [[Release-Origin-Cases]] |
+| REL-05 | [[Release-Origin]] | policy | S915 S918 | REL-02 REL-03 SYS-02 SYS-07 KEY-05 KEY-06 KEY-07 FIX-01 FIX-02 FIX-03 FIX-04 FIX-05 EXC-07 DLK-01 SVC-03 SVR-02 | [[Release-Origin-Cases]] |
+| REL-06 | [[Release-Origin]] | policy | S915 | REL-01 REL-02 SYS-10 FIX-05 | [[Release-Origin-Cases]] |
+| REL-07 | [[Release-Origin]] | policy | S706 | REL-02 SVC-04 SVC-05 SVC-06 LAU-02 LAU-03 LAU-04 CFG-02 SCT-03 CLR-01 CLR-07 SCT-02 CHG-04 | [[Release-Origin-Cases]] |
+| REL-08 | [[Release-Origin]] | policy | S706 | REL-07 SVC-03 SVC-06 SVC-07 LAU-04 CLR-06 SCT-06 SCT-21 DSP-12 | [[Release-Origin-Cases]] |
+| REL-09 | [[Release-Origin]] | policy | S706 | REL-08 SVC-03 SYS-07 FIX-05 SCT-07 SCT-14 SCT-18 CLR-07 BOK-07 SVR-02 | [[Release-Origin-Cases]] |
+| REL-10 | [[Release-Origin]] | policy | S703 S706 S770 | REL-07 REL-08 REL-09 CFG-02 CLR-03 CLR-04 CLR-05 INS-10 INS-18 INS-23 INS-24 | [[Release-Origin-Cases]] |
