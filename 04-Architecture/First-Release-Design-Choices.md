@@ -38,7 +38,7 @@ A risk stays. If the bank itself finds that an order in its records came from no
 
 **What the owner decides later, each by itself:**
 
-- the values of a run in [[First-Run-Values]]
+- the values of a run in [[First-Run-Values]], which the owner approved on 31 December 2026
 - where the program text lies and who can read it
 - whether building may begin
 - how an AI agent is tested, and whether one with a paid model does the operator task. Such a model usually runs outside, so the invented data of the task would leave the computer

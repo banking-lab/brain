@@ -248,7 +248,8 @@ class Blockers:
         if self.law_only(gap):
             # No program shows what the law says. The recorded reason for deferring a comparison stands for the searches.
             return self.check_attempts(gap, {key for key, q in self.investigations.questions[gap].items()
-                                             if q.state in {"investigate", "qualified"}}, tasks, waits)
+                                             if q.state in {"investigate", "qualified"}} | self.implementations[gap].keys(),
+                                       tasks, waits)
         # A conclusive empirical record needs no speculative search for more targets.
         empirical = kind in {"behavior", "convention"}
         questions = {key for key, q in self.investigations.questions[gap].items()
@@ -314,12 +315,14 @@ class Blockers:
         return flags
 
     def law_only(self, gap):
-        """A legal question whose comparison was deferred with a reason, and for which nobody planned or studied anything.
+        """A legal question whose comparison was deferred with a reason, and for which nobody planned or tried anything.
 
+        A document that was read before the question became one of law is no trial. Its attempt stays due.
         A question of the kind behavior in it still needs the searches."""
         row = self.simulation.rows.get(gap)
         return (self.register[gap][0] == "legal" and row is not None and row.disposition == "DEFER"
-                and not self.simulation.tasks(gap) and not self.plans[gap] and not self.implementations[gap]
+                and not self.simulation.tasks(gap) and not self.plans[gap]
+                and all(s.method == "reference" for s in self.implementations[gap].values())
                 and all(q.kind != "behavior" for q in self.investigations.questions[gap].values()))
 
     def comparison(self, gap):
