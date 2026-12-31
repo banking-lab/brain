@@ -1,5 +1,19 @@
 # Decision log
 
+## 2026-12-31 — An approval stays valid while its sources are unchanged
+
+The owner chose “Keep valid while unchanged” on the question “Should your approval of a rule stay valid for as long as its sources haven't changed?”. Each source is opened again when it is due, and [[Source-Rechecks]] records who read it and what they compared. If it has changed, the rules that rest on it are blocked at once and come back to the owner.
+
+The owner was told of these effects. A script can't prove that somebody really read a source, so an independent reviewer opens a sample again. The owner is asked again only when a source changes, so an approval can stand for months without being shown.
+
+Three ways were compared:
+
+- **Leave the date out of the revision.** Every present approval would move, and nothing would say who looked at the source or when.
+- **Record the check beside the row.** Chosen. The present approvals stay as they are, because no row changes.
+- **Renew the approvals in one batch each month.** The owner would answer again and again for a text that is the same.
+
+This decision approves no rule and extends no approval whose source has changed or is overdue without a record.
+
 ## 2026-12-30 — Rules for events handed to a person approved
 
 The owner approved the three rules for events that a person must handle in the first release by choosing “Approve the 3 rules”. They are HND-01 to HND-03 in [[Handed-Over-Cases]]. They had passed the independent review recorded below.

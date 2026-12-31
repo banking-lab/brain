@@ -2,7 +2,7 @@
 
 Records of a registered source that somebody opened again and found unchanged, changed or unavailable. The row in [[Source-Registry]] stays as it is, so the approvals that rest on it stay valid. The review interval starts again on the day of an unchanged result.
 
-This changes how long an approval lasts. Before, an approval stopped counting when a source became due, and a new date needed a new answer of the owner. With this table it stays valid without another question to the owner, for as long as every source is found unchanged. The checker sees the form of a record and never whether somebody read the source. The only guard is the reviewer of the pull request, who opens at least three of the recorded sources, or all if there are fewer, and compares them with the record.
+The owner chose this on 31 December 2026, see [[Decision-Log]]. It changes how long an approval lasts. Before, an approval stopped counting when a source became due, and a new date needed a new answer of the owner. With this table it stays valid without another question to the owner, for as long as every source is found unchanged. The checker sees the form of a record and never whether somebody read the source. The only guard is the reviewer of the pull request, who opens at least three of the recorded sources, or all if there are fewer, and compares them with the record.
 
 Before you add a row:
 
