@@ -4,144 +4,254 @@ from io import StringIO
 
 import approvals
 import asking
-import research
 import shift_left
 import test_approvals
 import test_careful
 
-HEAD = "# Questions\n\n| OQ001 | {} | Approve it? | Yes allows design. No keeps the draft |\n"
-READER = "| OQ001 | {} | 1234567 | {} | The rule and its cases | {} | {} |\n"
-LIST = "# Choices\n\n## Asked and waiting\n\n| No. or subject | Asked on |\n|---|---|\n{}\n## Open\n\n| 7 | Pay at once? | “Pay at once” | Wait |\n"
+ROW = "| {} | {} | Approve it? | Yes allows design. No keeps the draft |\n"
+READER = "| {} | {} | 1234567 | {} | The rule and its cases | {} | {} |\n"
+LIST = ("# Choices\n\n## Already answered\n\n| 2 | Cards? | No |\n\n- A1. Refund first? Yes.\n\n## Asked and waiting\n\n"
+        "| No. or subject | Asked on | What waits for it |\n|---|---|---|\n{}\n## Open\n\n"
+        "| 7 | Pay at once? | “Pay at once” | Wait | [[Example]] and [[Owner-Rules]] |\n| 8 | Wait? | No | Yes | - |\n")
+RULES = "09-Research-Governance/Owner-Rules.md"
+CAREFUL = "09-Research-Governance/Careful-Results.md"
+
+
+def only_fixture(names, cls):
+    """Take the fixture of another test class and leave its tests there."""
+    names.update({name: None for name in dir(cls) if name.startswith("test_")})
+
+
+def written(audit, read, covers, *readers, key="OQ001"):
+    """Return a question with its readers. No revision means the present one."""
+    row = ROW.format(key, covers)
+    question = asking.tables(row)[0][key]
+    now = asking.revision(question, asking.covered(question, audit, read)[0])
+    return row + "".join(READER.format(key, name, rev or now, result, risks) for name, rev, result, risks in readers)
+
+
+GOOD = ("Peer", None, "passed", "A court may decide otherwise")
 
 
 class QuestionTests(test_careful.CarefulTests):
-    # Only the fixture is wanted here, not the tests of the class it comes from.
-    for name in [n for n in dir(test_careful.CarefulTests) if n.startswith("test_")]:
-        locals()[name] = None
-    del name
+    only_fixture(locals(), test_careful.CarefulTests)
 
-    def ask(self, covers, *readers):
+    def setUp(self):
+        super().setUp()
         self.write(asking.CHOICES, LIST.format(""))
-        self.write(asking.NOTE, HEAD.format(covers))
-        audit = self.audit()
-        question = asking.tables(HEAD.format(covers))[0]["OQ001"]
-        now = asking.revision(asking.covered(question, audit, LIST.format(""))[0])
-        self.write(asking.NOTE, HEAD.format(covers) + "".join(READER.format(n, rev or now, result, risks) for n, rev, result, risks in readers))
+        self.write(RULES, "Careful means slow.")
+
+    def read(self, path):
+        return (self.root / path).read_text(encoding="utf-8") if (self.root / path).is_file() else ""
+
+    def report(self, key="OQ001"):
         with redirect_stdout(StringIO()) as out:
-            ready = asking.report("OQ001", self.root, audit)
+            ready = asking.report(key, self.root, self.audit())
         return ready, out.getvalue()
 
+    def ask(self, covers, *readers):
+        self.write(asking.NOTE, "# Questions\n\n" + written(self.audit(), self.read, covers, *readers))
+        return self.report()
+
     def test_a_question_is_printed_only_when_every_reader_passed_this_text(self):
-        good = ("Peer", None, "passed", "A court may decide otherwise")
-        for covers in ("ZZ-01", "ZZ-01, ZZ-02", "choice 7", "[[Example]]", "ZZ-02, choice 7"):
+        for covers in ("ZZ-01", "ZZ-01, ZZ-02", "choice 7", "choice A1", "[[Example]]", "[[Owner-Rules]]", "ZZ-02, choice 7"):
             with self.subTest(covers):
-                ready, text = self.ask(covers, good, ("Second", None, "passed", "The bank bears the loss"),
-                                       ("Third", None, "passed", "none found"))
+                ready, text = self.ask(covers, GOOD, ("Second", None, "passed", "The bank bears the loss"),
+                                       ("Third", None, "passed", "None found."))
                 self.assertTrue(ready, text)
-                self.assertIn("- A court may decide otherwise\n- The bank bears the loss\n", text)
-                self.assertNotIn("none found", text)
+                shown = text.split("----------")[1]
+                self.assertIn("- A court may decide otherwise\n- The bank bears the loss\n", shown)
+                self.assertIn("This is about: " + covers, shown)
+                for word in ("None found", "Peer", "1234567"):
+                    self.assertNotIn(word, shown)
         for other, reason in ((("Second", "-", "pending", "-"), "Second has not answered yet"),
                               (("Second", "a" * 64, "passed", "none found"), "Second read another text"),
                               (("Second", None, "objected", "none found"), "Second did not pass it"),
                               (("Second", None, "passed", "-"), "Second names no risk"),
                               (("Second", None, "mostly passed", "none found"), "Second did not pass it"),
+                              (("-", None, "passed", "none found"), "needs a name"),
                               (("Peer", None, "pending", "-"), "Peer has more than one row")):
             with self.subTest(reason):
-                ready, text = self.ask("ZZ-01", good, other)
+                ready, text = self.ask("ZZ-01", GOOD, other)
                 self.assertFalse(ready)
                 self.assertIn(reason, text)
                 self.assertNotIn("Approve it?", text)
-        for covers in ("ZZ-99", "choice 8", "[[Nothing]]", "ZZ-01 ZZ-02", "-"):
+        for covers in ("ZZ-99", "choice 9", "choice 2", "[[Nothing]]", "ZZ-01 ZZ-02", "-"):
             with self.subTest(covers):
-                self.assertIn("can be found", self.ask(covers, good)[1])
+                self.assertIn("can be found", self.ask(covers, GOOD)[1])
         self.assertIn("no reader is named", self.ask("ZZ-01")[1])
 
-    def test_any_change_of_the_text_reopens_the_question(self):
-        good = ("Peer", None, "passed", "none found")
-        self.assertTrue(self.ask("ZZ-01, choice 7", good)[0])
-        digest = self.root / asking.NOTE
+    def test_no_row_vanishes_without_a_message(self):
+        pending = READER.format("OQ001", "Second", "-", "pending", "-")
+        self.assertTrue(self.ask("ZZ-01", GOOD)[0])
+        good = self.read(asking.NOTE)
+        for row in (pending.replace("OQ001", ""), pending.replace("OQ001", "**OQ001**"), " " + pending, pending[2:],
+                    pending.replace("OQ001", "OQ1"), pending.replace("| pending", "pending"), pending.rstrip("| \n") + "\n",
+                    ROW.format("OQ001", "ZZ-02"), ROW.format("OQ002", "[[Example|text]]"), READER.format("OQ003", *"abcd")):
+            with self.subTest(row):
+                self.write(asking.NOTE, good + row)
+                self.assertFalse(self.report()[0])
+        self.write(asking.NOTE, good + "\n| Question | Reader |\n|---|---|\n\nPlain words.\n")
+        self.assertTrue(self.report()[0])
+        self.write(asking.NOTE, good.replace("| 1234567 |", "| soon |"))
+        self.assertIn("needs a name, a commit", self.report()[1])
+        self.assertIn("OQ009 has no row", self.report("OQ009")[1])
+
+    def test_any_change_of_the_text_or_the_words_reopens_the_question(self):
+        self.assertTrue(self.ask("ZZ-01, choice 7", GOOD)[0])
         for path, old, new in (("05-Specifications/Example.md", "| ZZ-01 | Input", "| ZZ-01 | Another input"),
-                               (asking.CHOICES, "| Wait |", "| Wait a day |")):
-            with self.subTest(path):
-                before = (self.root / path).read_text()
+                               (asking.CHOICES, "| Wait |", "| Wait a day |"), (RULES, "slow", "safe"),
+                               (asking.NOTE, "Approve it?", "Fine?"), (asking.NOTE, "No keeps the draft", "No is bad")):
+            with self.subTest(new):
+                before = self.read(path)
+                self.assertIn(old, before)
                 self.write(path, before.replace(old, new))
-                self.assertIn("read another text", " ".join(asking.problems(
-                    "OQ001", digest.read_text(), self.audit(), (self.root / asking.CHOICES).read_text())))
+                self.assertIn("read another text", self.report()[1])
                 self.write(path, before)
+        self.write(asking.CHOICES, self.read(asking.CHOICES).replace("| Yes |", "| Never |"))
+        self.assertTrue(self.report()[0])
 
 
 class AnswerTests(test_approvals.ApprovalTests):
-    for name in [n for n in dir(test_approvals.ApprovalTests) if n.startswith("test_")]:
-        locals()[name] = None
-    del name
+    only_fixture(locals(), test_approvals.ApprovalTests)
 
-    def question(self, result="passed", covers="ZZ-02"):
-        text = HEAD.format(covers)
-        parts = asking.covered(asking.tables(text)[0]["OQ001"], approvals.load(self.root, "HEAD"), LIST.format(""))[0]
-        return text + READER.format("Peer", asking.revision(parts), result, "none found")
+    def question(self, *readers, covers="ZZ-02", key="OQ001"):
+        read = lambda path: (self.root / path).read_text(encoding="utf-8") if (self.root / path).is_file() else ""
+        return written(approvals.load(self.root, "HEAD"), read, covers, *(readers or [GOOD]), key=key)
 
     def start(self):
         """Main has the note, and the task has a new text of the rule."""
         self.git("checkout", "-q", "main")
-        self.commit((asking.NOTE, "# Questions\n"), (asking.CHOICES, LIST.format("")))
+        self.commit((asking.NOTE, "# Questions\n"), (asking.CHOICES, LIST.format("")), (RULES, "Careful means slow."))
         self.git("checkout", "-q", "-B", "task")
         self.edit(test_approvals.NOTE, "Other", "Changed")
+        self.git("tag", "-f", "start")
         return approvals.load(self.root, "HEAD").attested("ZZ-02")
 
-    def refused(self, reason="No commit holds a finished question"):
+    def back(self, name="start"):
+        self.git("reset", "-q", "--hard", name)
+
+    def passes(self, staged=False):
+        asking.check(self.root, "main", staged)
+
+    def refused(self, reason="No earlier commit holds a finished question", staged=False):
         with self.assertRaisesRegex(ValueError, reason):
-            asking.check(self.root, "main", False)
+            asking.check(self.root, "main", staged)
 
     def test_an_approval_needs_a_finished_question_in_an_earlier_commit(self):
         new = self.start()
-        asking.check(self.root, "main", False)
+        self.passes()
         self.approve(new)
         self.refused("approval of ZZ-02")
-        self.git("reset", "-q", "--hard", "HEAD~1")
-        self.commit((asking.NOTE, self.question("pending")))
+        self.back()
+        self.commit((asking.NOTE, self.question(("Peer", "-", "pending", "-"))))
         self.approve(new)
         self.refused()
-        self.git("reset", "-q", "--hard", "HEAD~1")
+        self.back()
         # The finished question arrives together with the answer.
         self.commit((asking.NOTE, self.question()), (approvals.LOG, f"# Decisions\n\n- Owner approved ZZ-02 {new}\n"))
         self.refused()
-        self.git("reset", "-q", "--hard", "HEAD~1")
-        self.commit((asking.NOTE, self.question()))
+        self.back()
+        # A question about a rule that needs this one is another question.
+        self.commit((asking.NOTE, self.question(covers="ZZ-01")))
         self.approve(new)
-        asking.check(self.root, "main", False)
-        # Another revision than the one that was read.
+        self.refused()
+        self.back()
+        self.commit((asking.NOTE, self.question()))
+        self.git("tag", "ready")
+        self.approve(new)
+        self.passes()
         self.approve("b" * 64)
         self.refused("bbbbbbbb")
+        self.back("ready")
+        self.write(approvals.LOG, f"# Decisions\n\n- Owner approved ZZ-02 {new}\n")
+        self.git("add", "-A")
+        self.passes(staged=True)
+        self.write(asking.NOTE, self.question(("Peer", None, "objected", "none found")))
+        self.git("add", "-A")
+        self.refused(staged=True)
 
-    def test_a_question_on_main_supports_a_later_answer(self):
+    def test_a_later_objection_or_risk_stops_the_answer(self):
         new = self.start()
         self.commit((asking.NOTE, self.question()))
-        self.git("branch", "-qf", "main", "HEAD")
+        self.git("tag", "ready")
+        for readers in ([("Peer", None, "objected", "none found")], [GOOD, ("Second", "-", "pending", "-")],
+                        [("Peer", None, "passed", "The bank may lose the money")]):
+            with self.subTest(readers):
+                self.back("ready")
+                self.commit((asking.NOTE, self.question(*readers)), (approvals.LOG, f"# Decisions\n\n- Owner approved ZZ-02 {new}\n"))
+                self.refused()
+        # With the new risk in the question, the next answer counts.
+        self.back("ready")
+        self.commit((asking.NOTE, self.question(("Peer", None, "passed", "The bank may lose the money"))))
         self.approve(new)
-        asking.check(self.root, "main", False)
+        self.passes()
+        # The rows must stay.
+        self.commit((asking.NOTE, "# Questions\n"))
+        self.refused()
 
-    def test_an_asked_question_needs_its_id_and_its_readers(self):
+    def test_work_on_main_causes_no_false_refusal(self):
+        new = self.start()
+        self.commit((asking.NOTE, self.question() + self.question(covers="choice 7", key="OQ002")))
+        self.git("branch", "-qf", "main", "HEAD")
+        self.git("tag", "ready")
+        self.approve(new)
+        self.passes()
+        self.back("ready")
+        self.commit((asking.CHOICES, LIST.format("| 7, OQ002 | 31 December 2026 | Design |\n")))
+        self.passes()
+        self.git("checkout", "-q", "main")
+        self.commit((RULES, "Careful means slow. Another sentence."))
+        self.git("checkout", "-q", "task")
+        self.passes()
+        self.git("merge", "-q", "-m", "main", "main")
+        self.passes()
+        self.git("branch", "-qf", "main", "HEAD")
+        # Another cell of the row is no new question.
+        self.commit((asking.CHOICES, LIST.format("| 7, OQ002 | 31 December 2026 | Design and tests |\n")))
+        self.passes()
+
+    def test_an_asked_question_needs_each_id_and_its_readers(self):
         self.start()
-        self.commit((asking.CHOICES, LIST.format("| 7 | 31 December 2026 |\n")))
-        self.refused("asked question “7”")
-        self.git("reset", "-q", "--hard", "HEAD~1")
-        self.commit((asking.NOTE, self.question(covers="choice 7")))
-        self.commit((asking.CHOICES, LIST.format("| 7, OQ001 | 31 December 2026 |\n")))
-        asking.check(self.root, "main", False)
+        pending = self.question(("Peer", "-", "pending", "-"), covers="choice 8", key="OQ002")
+        self.commit((asking.NOTE, self.question(covers="choice 7") + pending))
+        self.git("tag", "ready")
+        for cell, good in (("7, OQ001", True), ("Refunds, OQ001", True), ("7", False), ("8, OQ001", False), ("8, OQ002", False),
+                           ("7, OQ001 and 8, OQ002", False), ("7, OQ009", False)):
+            with self.subTest(cell):
+                self.back("ready")
+                self.commit((asking.CHOICES, LIST.format(f"| {cell} | 31 December 2026 | Design |\n")))
+                self.passes() if good else self.refused("asked question")
+
+    def test_an_approval_that_ended_needs_a_new_question(self):
+        new = self.start()
+        self.commit((asking.NOTE, self.question()))
+        self.approve(new)
+        self.git("branch", "-qf", "main", "HEAD")
+        ended = f"# Decisions\n\n- Withdrawn 2026-01-01, a new risk was found. Owner approved ZZ-02 {new}\n"
+        self.commit((approvals.LOG, ended))
+        self.passes()
+        self.git("branch", "-qf", "main", "HEAD")
+        again = ended + f"- Owner approved ZZ-02 {new}\n"
+        self.commit((approvals.LOG, again))
+        self.refused()
+        self.back("main")
+        self.commit((asking.NOTE, self.question() + self.question(key="OQ002")))
+        self.commit((approvals.LOG, again))
+        self.passes()
 
     def test_a_pick_needs_the_question_with_its_exact_words(self):
         self.start()
         pick = (approvals.LOG, f"# Decisions\n\n- Owner picked LR001 for ZZ-02 {'a' * 64}\n")
-        row = ("09-Research-Governance/Careful-Results.md", test_careful.ROW)
         self.commit((asking.NOTE, self.question(covers="choice 7")))
         self.git("tag", "ready")
-        self.commit(row, pick)
-        asking.check(self.root, "main", False)
-        self.git("reset", "-q", "--hard", "ready")
-        self.commit((row[0], row[1].replace("Pay at once", "Pay later")), pick)
+        self.commit((CAREFUL, test_careful.ROW), pick)
+        self.passes()
+        self.back("ready")
+        self.commit((CAREFUL, test_careful.ROW.replace("Pay at once", "Pay later")), pick)
         self.refused("pick of LR001")
-        self.git("reset", "-q", "--hard", "ready~1")
-        self.commit(row, pick)
+        self.back()
+        self.commit((CAREFUL, test_careful.ROW), pick)
         self.refused("pick of LR001")
 
     def test_the_delivery_check_runs_it(self):

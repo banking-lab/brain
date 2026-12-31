@@ -4,7 +4,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 
 ## How to use this list
 
-- **Answer by number or letter.** “Suggestions 1 to 9 accepted, 7 different” is enough. “Yes” alone is unclear, because some suggestions are No.
+- **Answer by number or letter.** “Suggestions 1 to 9 accepted, 7 different” is enough. “Yes” alone is unclear, because some suggestions are No. The owner can answer at any time. Before the lab asks one of these questions itself, all its readers have to finish, see [[Definition-Of-Ready#Ask the owner]].
 - **When.** No question here blocks the drafting. Each should be answered before the owner approves the rules that it belongs to, because that approval also accepts the suggestions and values in their text. The questions about what exists in the lab should come first, because other rules follow from them.
 - **What an answer does.** It approves no rule and closes no open gap. Most of these drafts also wait for open gaps, see [[Definition-Of-Ready]].
 
