@@ -405,7 +405,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BUS-01 | [[Business-Account-Opening]] | mixed | S377 S543 S544 S590 S592 S258 S520 S335 | MND-01 | [[Business-Account-Cases]] |
 | BUS-02 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S377 S542 S543 S544 S545 S590 | BUS-01 BUS-03 MND-01 MND-05 | [[Business-Account-Cases]] |
 | BUS-03 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S251 S593 | BUS-01 | [[Business-Account-Cases]] |
-| BUS-04 | [[Business-Account-Opening]] | mixed | S520 S335 S592 S593 S251 | BUS-03 | [[Business-Account-Cases]] |
+| BUS-04 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S592 S593 S251 | BUS-03 | [[Business-Account-Cases]] |
 | BUS-05 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 S590 S591 S592 | BUS-02 BUS-03 BUS-04 ACC-08 | [[Business-Account-Cases]] |
 | BUS-06 | [[Business-Account-Opening]] | mixed | S590 S591 S335 S258 S520 S592 S594 | BUS-01 BUS-05 | [[Business-Account-Cases]] |
 | BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
