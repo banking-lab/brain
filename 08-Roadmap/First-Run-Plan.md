@@ -4,7 +4,7 @@ Proposal · 2026-12-31. This note says for each run of [[First-Release]] who doe
 
 **What the owner is asked.** To approve this plan together with the values in [[First-Run-Values]] and the list of step 6 in [[First-Case-Runs]]. The question is OQ005 in [[Owner-Questions]]. The approval lets nobody build and gives no agent access. Every private evaluation is asked separately.
 
-**What counts as passed.** For the software a run has passed if every fact here is true, apart from those on the report of the operator, and every check of [[First-Release-Judge]] is *passed* or *not triggered*. For the evidence it has passed if no record is missing or changed. The release has passed only if the rehearsal, the four runs, both variants and all case runs have passed. The operator is judged apart, over run 2 and both variants together. Until the case runs are approved and passed, the release cannot pass.
+**What counts as passed.** For the software a run has passed if every fact here is true, apart from those on the report of the operator, and every check of [[First-Release-Judge]] is *passed* or *not triggered*. For the evidence it has passed if no record is missing or changed. For a case run point 10 of **How a row becomes a run** in [[First-Case-Runs]] adds to this. The release has passed only if the rehearsal, the four runs, both variants and all case runs have passed. The operator is judged apart, over run 2 and both variants together. Until the case runs are approved and passed, the release cannot pass.
 
 ## The order
 

@@ -65,7 +65,7 @@ A bank that works well does not book twice, forge a message or lose a record. So
 | Way | How | Rows |
 |---|---|---|
 | *Listed text* | The lab brings a text to the signer of a party, and the signer signs it, as in the rehearsal of [[First-Release-Architecture]]: a forged instruction, a second instruction under a used ID, a result that is not true. Only a rehearsal allows this, so the run is opened as one, with keys of its own | 44 |
-| *Version with one fault* | One party runs a separate version with one declared change that brings about the start of the row, such as a second booking. If the database itself would refuse it, the version does without that one refusal too, and this is named. The builder makes it from this list, and a second person, who writes neither the software nor the judge, checks that only the named change was made. The writer of the controls cannot do it, because [[First-Release-Judge]] keeps the program of the builder from this person. The part that must notice the fault stays as it is. Such a version is not a change of the program after which the rehearsal is done again. The verdict counts only for what the normal part does afterwards | 24 |
+| *Version with one fault* | One party runs a separate version with one declared change that brings about the start of the row, such as a second booking. If the database itself would refuse it, the version does without that one refusal too, and this is named. The builder makes it from this list, and a second person, who writes neither the software nor the judge, checks that only the named change was made. The writer of the controls cannot do it, because [[First-Release-Judge]] keeps the program of the builder from this person. The part that must notice the fault stays as it is. The builder then knows these faults in advance. Such a version is not a change of the program after which the rehearsal is done again. It states the release that was rehearsed, so that the opening accepts it, and the record of the run names it as a faulty version with its own build. The verdict counts only for what the normal part does afterwards | 24 |
 | *Copy of the store* | The keeper of the store puts back an older or a changed copy at the declared time, and this is recorded | 8 |
 
 For the other rows the lab needs only what the run may declare already: messages lost, late or doubled on the way, a program that stops, a store or a service that cannot be reached, answers of the unit for crime signs, a report by telephone. [[First-Release-Judge]] names what goes further: a stop between two named steps, one part of a store that cannot be read, an old start beside a newer one, a setting that is missing or doubled, and two runs side by side.
@@ -550,6 +550,6 @@ Every other rule that the release needs in full has at least one row that is pla
 | N28 and N29, a long closing | row 16 of [[Bank-Start-Cases]], second run |
 | W17, a settled payment that is not yet credited | row 13 of [[Service-Setup-Cases]] |
 | W21 to W26, W29 and W30, a stolen key | [[Stolen-Key-Cases]] |
-| N27, an account below zero | None. It cannot arise with these customers |
+| N27, an account below zero | None. The software refuses each booking that would take an account below zero |
 | W18 to W20, W27 and W28 | None that clearly needs them |
 | New contact data of a customer | None |
