@@ -145,6 +145,7 @@ An update within this release is not offered during a run. LAU-01 and LAU-03 tie
 | SYS-02 in [[Bank-Administrators]] | Approved | One person proposes an upgrade and another approves it |
 | The rehearsal in [[Bank-Start]], point 3 | Approved with its rules | The steps that a change can touch are rehearsed again before it is used |
 | SYS-06 and SYS-07 in [[Bank-Installation]] | Drafts, outside this release | How a release is installed, and when a bank may go back |
+| REL-01 to REL-10 in [[Release-Origin]] | Drafts, outside this release | How a bank proves where a release comes from, with the key of the vendor over two ways and two people who check, and how a service changes its release |
 
 Whether customers are told, and how long the bank may stand still, is written nowhere. This release needs none of it.
 

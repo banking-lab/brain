@@ -76,6 +76,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Counting-Periods]] | PER | How days and months are counted, a closed last day and what happens during a period, with [[Counting-Period-Cases]] |
 | [[Bank-Administrators]] | SYS, CFG | First administrator, changes by two people, a missing administrator and open work after the loss of a right, with [[Bank-Setup-Cases]] |
 | [[Bank-Installation]] | SYS | Opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
+| [[Release-Origin]] | REL | What proves that a release comes from the vendor, what happens if it does not, and how a payment service changes its release, with [[Release-Origin-Cases]] |
 | [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
 | [[Stopped-For-A-Time]] | PAU | What happens when an authority or a service stops a living bank for a time: who is told, what waits, settles or goes back, how long it lasts and how the bank starts again, with [[Stopped-For-A-Time-Cases]] |
 | [[Account-At-FR-Ends]] | COE | What happens to payments, returns and the balance when the account of BE or MA at FR ends while all banks go on, with [[Account-At-FR-Ends-Cases]] |
