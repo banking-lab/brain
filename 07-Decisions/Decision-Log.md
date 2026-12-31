@@ -12,6 +12,72 @@ The technical design can begin on this text. The acceptance approves no rule, no
 
 The owner chose “Screens, plus a program interface” on the question “Choose which ways to use a bank the first release gets”. Customers and staff get screens. A program interface with the same rights lets an AI agent do the operator task. This answers question 61 in [[Owner-Choices]] for the first release. A command line and packages for developers come later or not at all, which is open. The choice approves no rule, no text and no building.
 
+## 2026-12-31 — Five corrections to the refund limit approved and approvals renewed
+
+The owner chose “Approve and renew” on the question “Approve the five corrections and renew the approvals they touch?”. The corrections had passed the independent review recorded below. They are:
+
+1. A payer who already has the money back never gets it a second time when a stored instruction turns out never to have left.
+2. Once the payer has the money back, that instruction is never sent.
+3. If it is in doubt that the person was allowed to order, an instruction that has not left waits for a decision. The owner was told the legal risk: a valid payment can then miss its time, and the bank may owe the loss. The legal risk of point 2 stands in [[Ordinary-Transfers]] but was not named to the owner separately.
+4. A bank that starts again enters the reports, blocks and denials that it kept in a list before it delivers or sends anything.
+5. The first notice says that the money was held at that time.
+
+The corrections stand in [[Ordinary-Transfers]], [[Handed-Over-Cases]], [[First-Customers]], [[Bank-Start]], [[Bank-Day]] and [[Payment-Notices]], with two new cases in [[Ordinary-Payment-Cases]]. The owner was told that the answer renews 22 approvals that cover 100 rules, most of them without a change of their own words, and that everything else stays the same.
+
+- Owner approved BOK-05 74c16ab88a4a4a258b6ff14c2f1059f9fb96e171ad2a8df5ded7d681e48564f9
+- Owner approved CHK-01 be52dfe3ca6d3e8c2d789793ac3b2c6c4acc90f73985b15554967a60352d9876
+- Owner approved CHK-11 46bbdcde9a029aa75bf9b4986c0b6a718febc405530c49933c694bc49fb7ac0a
+- Owner approved CHK-12 f583cc6bc33eeecda80cc53d175d75a0426c8eea6cae1eb689d8f21853dc7bfb
+- Owner approved HND-03 06c69ef847ee519128c93dc98fa566c07ca67c45b811f91d16c6d22387e23944
+- Owner approved KEY-03 12562885dc519f506b9d4fe722c56a19cde9eb3515d28248b73edba914bef12e
+- Owner approved LAU-01 3a7faeb61d0aa7ef4989fc55f66c76c3a7b5bcead7cba6c039fcbb3fe05a4911
+- Owner approved NCK-03 c30b2aac3c5f4104a509e8028cf2be5a15df9951e7cff3883947a58d9118ee63
+- Owner approved NCK-04 7ac5488680e22c864e3340c0dbc6287dea11ea65d6d66d6456107ca4e1be0971
+- Owner approved NCK-05 63cca28924bf63755ad5247540905b81127c00b8395aa90542fba424670492fd
+- Owner approved NTC-01 0fb4590a8e187b1eff0caaa3227a5c0c8cc588366b00314f5c827fc03ad3fd90
+- Owner approved NTC-04 e84f32d670ecc9c74f00e48a9a236a4e3b85a0c32a14962d5c8dd89223790b67
+- Owner approved NTC-06 54ac6799fb5307b15940c5cc959b4a14c6be2de443181fcacb9abe54669c28eb
+- Owner approved SCT-06 c874586e64ce7f87c3fdcea05e7052a3d99dbcb1c512be23a921a72649c45c46
+- Owner approved SCT-21 5d6c7fd15e2a933437b2787bcf7d9f3e784838bfc1d6b49a977425156eae1535
+- Owner approved SEE-05 9de089ec208db04f4380b60102fd1a3d93cd563ffc0b440bdf8868a2b5d97ab1
+- Owner approved SEE-06 5fc58671827f4fe3a534a9501b6abedc741ee4fa92146512cd56d35dc8865e58
+- Owner approved SVC-01 58fce73d85461d186a2b6285d59a296f2fcd9eaeae91fa511894bb59dfc377a7
+- Owner approved SVC-03 1f7780d8cab8567dc8b91942fe9949d659f4d2c51292ceef58f55823582a2265
+- Owner approved SVC-05 7860583c520531c208f60a529f995dd7f77c118ab126ff8c27c2ac321e5fd355
+- Owner approved SVC-07 87c4a739d536fc3506f2f908d64df5d52a919a821d4bbcf68ef194a1f406b189
+- Owner approved SVC-08 811fe5501fbd5522bf2abc7b5a33b30f3fdd9f4b7b63e2ecce1005f96cdd4e93
+
+Each line covers the rule and its prerequisites at that revision only. The effects and limits that the owner was told with the earlier approvals still hold. The entry approves no other rule, no legal conclusion, no run and no handoff to builders. The older lines of these 22 are marked as withdrawn below. Any change to the text, its cases or its mapped sources needs a new review and a new approval.
+
+## 2026-12-31 — Independent review of the corrected refund limit
+
+This entry records a review, not an owner decision. Three agent reviewers who did not write the corrections read them at commit 6c6649a, one for the rules and cases, one for the sources and one for the whole change with every revision. The last readings found nothing that must be fixed. [[Ordinary-Payment-Review]] says what they found on the way. Nothing was executed.
+
+- Independent review passed BOK-05 74c16ab88a4a4a258b6ff14c2f1059f9fb96e171ad2a8df5ded7d681e48564f9
+- Independent review passed CHK-01 be52dfe3ca6d3e8c2d789793ac3b2c6c4acc90f73985b15554967a60352d9876
+- Independent review passed CHK-11 46bbdcde9a029aa75bf9b4986c0b6a718febc405530c49933c694bc49fb7ac0a
+- Independent review passed CHK-12 f583cc6bc33eeecda80cc53d175d75a0426c8eea6cae1eb689d8f21853dc7bfb
+- Independent review passed HND-03 06c69ef847ee519128c93dc98fa566c07ca67c45b811f91d16c6d22387e23944
+- Independent review passed KEY-03 12562885dc519f506b9d4fe722c56a19cde9eb3515d28248b73edba914bef12e
+- Independent review passed LAU-01 3a7faeb61d0aa7ef4989fc55f66c76c3a7b5bcead7cba6c039fcbb3fe05a4911
+- Independent review passed NCK-03 c30b2aac3c5f4104a509e8028cf2be5a15df9951e7cff3883947a58d9118ee63
+- Independent review passed NCK-04 7ac5488680e22c864e3340c0dbc6287dea11ea65d6d66d6456107ca4e1be0971
+- Independent review passed NCK-05 63cca28924bf63755ad5247540905b81127c00b8395aa90542fba424670492fd
+- Independent review passed NTC-01 0fb4590a8e187b1eff0caaa3227a5c0c8cc588366b00314f5c827fc03ad3fd90
+- Independent review passed NTC-04 e84f32d670ecc9c74f00e48a9a236a4e3b85a0c32a14962d5c8dd89223790b67
+- Independent review passed NTC-06 54ac6799fb5307b15940c5cc959b4a14c6be2de443181fcacb9abe54669c28eb
+- Independent review passed SCT-06 c874586e64ce7f87c3fdcea05e7052a3d99dbcb1c512be23a921a72649c45c46
+- Independent review passed SCT-21 5d6c7fd15e2a933437b2787bcf7d9f3e784838bfc1d6b49a977425156eae1535
+- Independent review passed SEE-05 9de089ec208db04f4380b60102fd1a3d93cd563ffc0b440bdf8868a2b5d97ab1
+- Independent review passed SEE-06 5fc58671827f4fe3a534a9501b6abedc741ee4fa92146512cd56d35dc8865e58
+- Independent review passed SVC-01 58fce73d85461d186a2b6285d59a296f2fcd9eaeae91fa511894bb59dfc377a7
+- Independent review passed SVC-03 1f7780d8cab8567dc8b91942fe9949d659f4d2c51292ceef58f55823582a2265
+- Independent review passed SVC-05 7860583c520531c208f60a529f995dd7f77c118ab126ff8c27c2ac321e5fd355
+- Independent review passed SVC-07 87c4a739d536fc3506f2f908d64df5d52a919a821d4bbcf68ef194a1f406b189
+- Independent review passed SVC-08 811fe5501fbd5522bf2abc7b5a33b30f3fdd9f4b7b63e2ecce1005f96cdd4e93
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved the corrections when the review ended. No builder release follows.
+
 ## 2026-12-31 — An approval stays valid while its sources are unchanged
 
 The owner chose “Keep valid while unchanged” on the question “Should your approval of a rule stay valid for as long as its sources haven't changed?”. Each source is opened again when it is due, and [[Source-Rechecks]] records who read it and what they compared. If it has changed, the rules that rest on it are blocked at once and come back to the owner.
@@ -44,15 +110,15 @@ The owner was told of these effects, which carry a legal risk for a real bank:
 
 The owner was also told that a bank opens only when nine points are met and two administrators confirm it, that payments start only when both banks and the service agree, that after the service has switched a bank off only all three can switch it on again, that a bank may open without payments to the other bank or only receive them at first, that each side confirms its own rehearsal although the law asks most real banks for independent testers, that the service needs three people who work for no bank, that no key is replaced during a run and that a licence is not covered.
 
-- Owner approved LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
-- Owner approved NCK-03 b0e295ab2be5b43d68ac45aa1a67d3dc6ae60c4912bd4807d66d2c39f9d87404
-- Owner approved NCK-04 e320e5da66148b60d61a18fafbad55215009b2d8dbe1d3a0101bf2a1855c0d66
-- Owner approved NCK-05 ff0f049457365f7df94cbe036e3c1c29aa96414673289983e831b53667eb1944
-- Owner approved SVC-01 bc5a31ff55883756a7c1a2ccf902aefb9eb1134cc4a63ca08ebf20173ff0012e
-- Owner approved SVC-03 b322c48e2810045dc24bd562a47d31d0e9d45ca12880e55b236d73ac6c8771a5
-- Owner approved SVC-05 e601852ea6f9cde3d502e41a06adb0f2cf96d95c308cddd3f0acfc49b50fe932
-- Owner approved SVC-07 854a358e7a348df0344b5d0ef23ac45c06782035b93f89aa24ba8df310ffeb0e
-- Owner approved SVC-08 cb8399cc85e76f71a39eb32d62e38c4b338c36a99039ae5c3d50cd631ef70e0b
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved NCK-03 b0e295ab2be5b43d68ac45aa1a67d3dc6ae60c4912bd4807d66d2c39f9d87404
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved NCK-04 e320e5da66148b60d61a18fafbad55215009b2d8dbe1d3a0101bf2a1855c0d66
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved NCK-05 ff0f049457365f7df94cbe036e3c1c29aa96414673289983e831b53667eb1944
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SVC-01 bc5a31ff55883756a7c1a2ccf902aefb9eb1134cc4a63ca08ebf20173ff0012e
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SVC-03 b322c48e2810045dc24bd562a47d31d0e9d45ca12880e55b236d73ac6c8771a5
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SVC-05 e601852ea6f9cde3d502e41a06adb0f2cf96d95c308cddd3f0acfc49b50fe932
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SVC-07 854a358e7a348df0344b5d0ef23ac45c06782035b93f89aa24ba8df310ffeb0e
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SVC-08 cb8399cc85e76f71a39eb32d62e38c4b338c36a99039ae5c3d50cd631ef70e0b
 
 Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. The entry approves no other rule, among them the longer drafts in [[Bank-Installation]] and [[Bank-Keys]], no value in [[First-Run-Values]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
 
@@ -60,15 +126,15 @@ Each line covers the rule and its prerequisites at that revision only. LAU-01 co
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined LAU-01 to LAU-06 in [[Bank-Start]], NCK-01 to NCK-05 in [[Name-Check-Link]] and SVC-01 to SVC-08 in [[Service-Setup]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] own the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
-- Independent review passed NCK-03 b0e295ab2be5b43d68ac45aa1a67d3dc6ae60c4912bd4807d66d2c39f9d87404
-- Independent review passed NCK-04 e320e5da66148b60d61a18fafbad55215009b2d8dbe1d3a0101bf2a1855c0d66
-- Independent review passed NCK-05 ff0f049457365f7df94cbe036e3c1c29aa96414673289983e831b53667eb1944
-- Independent review passed SVC-01 bc5a31ff55883756a7c1a2ccf902aefb9eb1134cc4a63ca08ebf20173ff0012e
-- Independent review passed SVC-03 b322c48e2810045dc24bd562a47d31d0e9d45ca12880e55b236d73ac6c8771a5
-- Independent review passed SVC-05 e601852ea6f9cde3d502e41a06adb0f2cf96d95c308cddd3f0acfc49b50fe932
-- Independent review passed SVC-07 854a358e7a348df0344b5d0ef23ac45c06782035b93f89aa24ba8df310ffeb0e
-- Independent review passed SVC-08 cb8399cc85e76f71a39eb32d62e38c4b338c36a99039ae5c3d50cd631ef70e0b
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed NCK-03 b0e295ab2be5b43d68ac45aa1a67d3dc6ae60c4912bd4807d66d2c39f9d87404
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed NCK-04 e320e5da66148b60d61a18fafbad55215009b2d8dbe1d3a0101bf2a1855c0d66
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed NCK-05 ff0f049457365f7df94cbe036e3c1c29aa96414673289983e831b53667eb1944
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SVC-01 bc5a31ff55883756a7c1a2ccf902aefb9eb1134cc4a63ca08ebf20173ff0012e
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SVC-03 b322c48e2810045dc24bd562a47d31d0e9d45ca12880e55b236d73ac6c8771a5
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SVC-05 e601852ea6f9cde3d502e41a06adb0f2cf96d95c308cddd3f0acfc49b50fe932
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SVC-07 854a358e7a348df0344b5d0ef23ac45c06782035b93f89aa24ba8df310ffeb0e
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SVC-08 cb8399cc85e76f71a39eb32d62e38c4b338c36a99039ae5c3d50cd631ef70e0b
 
 Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. They build on INF-01, and NCK-03 and SVC-07 also on HND-01 and HND-02. The owner has approved INF-01 and HND-01 to HND-03, see the entries of 30 December. The owner had not approved the 19 rules when this was recorded. No builder release follows.
 
@@ -80,7 +146,7 @@ The owner was told of these effects, and that the first five carry a legal risk.
 
 The owner was not told this with the card: CUS-06 in [[First-Customers]], approved the same day, is a rule for giving out a new login.
 
-- Owner approved HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
 
 The line covers the three rules and their prerequisites at that revision only. The entry approves no other rule, among them the longer drafts that [[First-Release]] lists for each event, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
 
@@ -88,7 +154,7 @@ The line covers the three rules and their prerequisites at that revision only. T
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined HND-01 to HND-03 in [[Handed-Over-Cases]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Handed-Over-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
 
 The line covers the three rules and their prerequisites at that revision only. The owner had not approved the three rules when this was recorded. No builder release follows.
 
@@ -98,11 +164,11 @@ The owner approved 19 rules by choosing “Approve all 19 rules” on the questi
 
 The owner was told of these effects first, and that the first four carry a legal risk. A customer whose order or account is blocked reads the same neutral text and not the true reason. The bank names the payee as the payer typed the name. After a report of a stolen login the orders given with it since then wait, and the bank may owe the loss if one was real and misses its deadline. Only made-up people can get an account, and no other provider can look at an account or start a payment. The payer reads that the bank of the payee has the money and never that the payee was credited. A login is handed over only at the bank, and a customer who is locked out cannot order until the next visit. Five wrong attempts block a login for one hour, and five more until a visit.
 
-- Owner approved NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
-- Owner approved NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
-- Owner approved NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
-- Owner approved SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
-- Owner approved SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
 - Owner approved INF-01 031822b3a6911ca5761320ffb49e05c53ba4aebe6ffcff1db8d28fc556a8ce13
 
 Each line covers the rule and its prerequisites at that revision only. The first five cover the 18 new rules. The entry approves no other rule, among them the longer drafts in [[Customer-Information]], [[Account-View]], [[Account-Opening]], [[First-Logins]] and [[Lost-Logins]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
@@ -111,11 +177,11 @@ Each line covers the rule and its prerequisites at that revision only. The first
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined NTC-01 to NTC-06 in [[Payment-Notices]], SEE-01 to SEE-06 in [[Payment-View]], CUS-01 to CUS-06 in [[First-Customers]] and the completed INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Customer-Side-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
-- Independent review passed NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
-- Independent review passed NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
-- Independent review passed SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
-- Independent review passed SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
 - Independent review passed INF-01 031822b3a6911ca5761320ffb49e05c53ba4aebe6ffcff1db8d28fc556a8ce13
 
 Each line covers the rule and its prerequisites at that revision only. The owner had not approved these rules when this was recorded. No builder release follows.
@@ -126,7 +192,7 @@ The owner approved the ten rules on the bank's books, day and money for an ordin
 
 The owner was told of these effects, and that the first two carry a legal risk. The bank takes and sends orders although it has too little money at the service, so a payment can fail at 16:00 on the next open day, and the payer then gets the money back with the true reason. Money that arrives without its message waits until the message comes. Two people check the books of each day, and no check stops a payment. If a record is in doubt, the customer still gets a credit on time and the bank carries the amount. If too much was credited, nothing is taken back until a person decides. The service sends a daily statement and a notice of new money. The owner was also told that no law on bookkeeping or on how much money a bank must hold was searched. That search is the task `books-money-law` in the [work queue](../09-Research-Governance/Work-Queue.json).
 
-- Owner approved BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
 
 The line covers the ten rules and their prerequisites at that revision only. The entry approves no other rule, among them the earlier drafts in [[Bank-Own-Accounts]], [[Operating-Day]] and [[Settlement-Money]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
 
@@ -134,7 +200,7 @@ The line covers the ten rules and their prerequisites at that revision only. The
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined BOK-01 to BOK-10 in [[Bank-Day]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Day-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
 
 The line covers the ten rules and their prerequisites at that revision only. The owner had not approved the ten rules when this was recorded. No builder release follows.
 
@@ -144,7 +210,7 @@ The owner approved eight rules by choosing “Approve the 8 rules” on the ques
 
 The owner was told of these effects first. One person can set up an empty bank alone, and others confirm most steps before it opens, which carries a legal risk. One administrator can stop a bank at once, and restarting needs two people. A message signed with a wrong key is set aside and not rejected, so the payer's money stays bound until people settle it. The present French order on the content of the contract could not be read, so the list may be incomplete for FR. The rules also contain the suggestions of questions 70 and 71 in [[Owner-Choices]], so the approval accepts them. The message to the owner named the first one. It did not name the second one, two people chosen in advance who step in when administrators are missing.
 
-- Owner approved KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
 - Withdrawn 2026-12-30, because the text of INF-01 changed after the French order was read. Owner approved INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
 
 The owner then supplied the French order in force, and INF-01 was completed with it. Its approval no longer counts. The other seven rules stay approved through KEY-03. Each line covers the rule and its prerequisites at that revision only. The entry approves no other rule, among them the drafts in [[Bank-Installation]] and [[Bank-Keys]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
@@ -153,7 +219,7 @@ The owner then supplied the French order in force, and INF-01 was completed with
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Bank-Setup-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
 - Withdrawn 2026-12-30, because the text of INF-01 changed after the French order was read. Independent review passed INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
 
 Each line covers the rule and its prerequisites at that revision only. The owner had not approved the eight rules when this was recorded. No builder release follows.
@@ -164,9 +230,9 @@ The owner approved the 15 rules for the checks of names and signs of crime money
 
 The owner was told of these effects first, and that no law settles them and the first three carry a legal risk. An order that is not cleared by 16:00 on the next open day ends unpaid. If the authority stays silent after a report, BE normally refuses and FR normally sends, and two people decide. A possible name match is hidden from the customer, who reads only that the order was not executed. Received money stays usable until a suspicion is reported.
 
-- Owner approved CHK-01 b76c03777a2ec0044227e2170b6aed5697d06c1150a66973ae971dadfa4cd116
-- Owner approved CHK-11 39993ec6770fdcdf2e45e89c69d8de5dc7bc6207bbb2adfcabc8fadfb21ec24c
-- Owner approved CHK-12 ce24af75af6468d97844b25d13d275abafb2ff870f68b4947f700c443cdd11c9
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved CHK-01 b76c03777a2ec0044227e2170b6aed5697d06c1150a66973ae971dadfa4cd116
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved CHK-11 39993ec6770fdcdf2e45e89c69d8de5dc7bc6207bbb2adfcabc8fadfb21ec24c
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved CHK-12 ce24af75af6468d97844b25d13d275abafb2ff870f68b4947f700c443cdd11c9
 
 Each line covers the rule and its prerequisites at that revision only. The entry approves no other rule, among them the rules for instant payments and for payments with MA in [[Stopped-Payments]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
 
@@ -174,9 +240,9 @@ Each line covers the rule and its prerequisites at that revision only. The entry
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 15 rules for the checks of names and signs of crime money on an ordinary euro payment. They are CHK-01 to CHK-12, SUS-01, SUS-03 and SUS-08 in [[Payment-Checks]]. The last readings found nothing that must be fixed first. [[Payment-Checks-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed CHK-01 b76c03777a2ec0044227e2170b6aed5697d06c1150a66973ae971dadfa4cd116
-- Independent review passed CHK-11 39993ec6770fdcdf2e45e89c69d8de5dc7bc6207bbb2adfcabc8fadfb21ec24c
-- Independent review passed CHK-12 ce24af75af6468d97844b25d13d275abafb2ff870f68b4947f700c443cdd11c9
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed CHK-01 b76c03777a2ec0044227e2170b6aed5697d06c1150a66973ae971dadfa4cd116
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed CHK-11 39993ec6770fdcdf2e45e89c69d8de5dc7bc6207bbb2adfcabc8fadfb21ec24c
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed CHK-12 ce24af75af6468d97844b25d13d275abafb2ff870f68b4947f700c443cdd11c9
 
 Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 15 rules when this was recorded. No builder release follows.
 
@@ -202,8 +268,8 @@ The owner approved the 28 rules for an ordinary euro payment from the hold to it
 
 The owner was told of these effects first and that they are choices which the sources leave open. An order is sent at once when all checks pass, so the payer can hardly withdraw it. An order that is not sent in time ends after 16:00 on the open day after it counts as received, and the bank reviews what it owes. If nothing is proven by the deadline, a person decides about a refund. If the payment turns out to have settled after a refund, the payer keeps the money and the bank carries the loss. The last thing that the payer sees is that the bank of the payee has the money. The owner was also told that nothing can be built from this set alone, that approvals now cover only the rule set itself and the checks that test its rules, that this change moved the three older revisions without a change of words, and was pointed to [[Ordinary-Payment-Review]] for all effects.
 
-- Owner approved SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
-- Owner approved SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Owner approved SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
 - Owner approved MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
 - Owner approved CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
 - Owner approved EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
@@ -214,8 +280,8 @@ Each line covers the rule and its prerequisites at that revision only. SCT-06 in
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined the 28 rules for an ordinary euro payment from the hold to its end. The last readings found nothing that must be fixed first. They also found that no word of the message rules, the clearing rules and EXC-01 changed, although a correction of the script moved their revisions. [[Ordinary-Payment-Review]] owns the scope, the findings, the reason for the new revisions, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
-- Independent review passed SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SCT-21 d184ebf29abc290e5244b0028269e6ee680eb28af526f4fba66b9350b9bcb799
+- Withdrawn 2026-12-31, replaced by the renewal after the correction of the refund limit. Independent review passed SCT-06 f25f995a00835c98dad21aa38fefee9cea1a9b51bd5d4de9d0cdbf8b9d232c64
 - Independent review passed MSG-09 1c4e49488e826c9785ab0611f5149485f314698af6a2b168c3dd022ac6165eee
 - Independent review passed CLR-08 8417532b26bb2ff08746a2e51eb25ef38bca96f7a66dbb9ed2f09a5a5934ae20
 - Independent review passed EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb

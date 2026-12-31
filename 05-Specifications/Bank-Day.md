@@ -51,7 +51,7 @@ Each bank has these accounts, in EUR. Debits and credits stand as [[Customer-Acc
 | Money leaves suspense because its rule can now be applied (CHK-10, SCT-06, EXC-01) | Suspense | Customer or owed to former holders. A Return first ends an exposure for this payment |
 | Rejection or cancellation (SCT-04) | Payable | Customer or owed to former holders |
 | The payer gets the money back while the result is open, or for a payment that was not authorised (SCT-18, EXC-07) | Exposure | Customer or owed to former holders |
-| A rejection is proven after that (SCT-18) | Payable | Exposure |
+| A rejection is proven after that, or that the instruction never left and can no longer leave (SCT-18) | Payable | Exposure |
 | A Return settles, at the bank that sent it (SCT-06) | Suspense | Settlement account |
 | A Return settles, at the payer's bank (SCT-06) | Settlement account | Exposure for this payment first, then customer or owed to former holders. What no rule can apply goes to suspense |
 | A rejection was false and the item settled (SCT-18) | Exposure | Settlement account |
