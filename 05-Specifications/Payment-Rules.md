@@ -10,7 +10,7 @@ See [[Business-Specifications]] for the eleven-domain review, common evidence re
 
 ## Which route is eligible?
 
-First proposed slice covers immediate, single, fee-free customer orders. BE and FR accounts are in EUR. MA accounts are in MAD. All interbank instructions use EUR. For interbank orders the customer specifies the EUR principal. MA quotes the MAD equivalent on R3 and R4. Local orders use the account currency without conversion. Other currencies, MA foreign-currency accounts, bulk files and scheduled orders are outside this slice. Country means the account-serving bank's location.
+First proposed slice covers immediate, single, fee-free customer orders. BE and FR accounts are in EUR. MA accounts are in MAD. All interbank instructions use EUR. For interbank orders the customer specifies the EUR principal. MA quotes the MAD equivalent on R3 and R4. Local orders use the account currency without conversion. Other currencies, MA foreign-currency accounts, bulk files and scheduled orders are outside this slice. [[Moving-Abroad]] drafts one transfer of the whole free balance on a named day. It has its own conditions there for the amount, the payee check and the authorisation. The routes and limits of this note apply to it. Country means the account-serving bank's location.
 
 | ID | Source and destination | Requested service | Required condition | Candidate result |
 |---|---|---|---|---|
