@@ -29,7 +29,7 @@ The owner had a message with 16 risks that four independent agents named. Among 
 
 It allows neither the rest of the release nor the judge, approves no rule and does not accept [[First-Release-Checks]]. After the report the owner is asked again. [[Trial-Package]] is the hand-over.
 
-After this answer the owner asked for six design roles and their review first, see the entry above. The package goes to the builders only when that review allows it.
+After this answer the owner asked for six design roles and their review first, see the entry above. The package goes to the builders only when that review allows it. At 16:29:16 UTC the owner gave new principles that change the technical design. The package rests on the earlier design and is outdated. Whether the trial changes with the new one goes back to the owner.
 
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 

@@ -2,7 +2,7 @@
 
 Work order for the builders of the small trial · 31 December 2026. The owner allowed the trial on that day, see [[Decision-Log]]. [[First-Build]] holds its conditions, and this note says what the builders get. It allows nothing beyond the trial.
 
-**Not handed over yet.** After allowing the trial the owner asked for six design roles and their review of the design first, see [[Design-Review]]. The review starts when the owner has given the principles, or says that it starts without them. The trial starts only when the findings are settled that this note asks to settle before the next step. The owner need not open the repository before that, because its 14 days would run. Then this paragraph goes.
+**Outdated and not handed over.** On 31 December 2026 at 16:29:16 UTC, after allowing the trial, the owner gave new principles for the design: a backend in Rust, an SDK and a command line in JavaScript, and containers and packages that a bank cannot change. They change the accepted technical design on which this package rests. Nobody builds from it. When the new design stands, the project proposes whether the trial changes with it, and this note is written again. The owner need not open the repository before that, because its 14 days would run.
 
 ## Get the package
 
