@@ -51,7 +51,7 @@ No ruling read here says that a bank may keep quiet. SCT-07 asks the service and
 
 ## Two careful results for the lab
 
-The search ended on 31 December 2026 without an answer. Under [[Careful-Results]] the owner can pick one of two texts for private customers of BE and FR, number 164 in [[Owner-Choices]]. Other customers can agree on different terms with their bank in both countries (L133-2 in France, VII.29 in Belgium), and their case was not researched. Both answer the three questions of SCT-22 in [[Transfer-Recovery]] in the same way for withdrawal and later proof. They differ on one point: does the bank act on its own knowledge, or only after a report?
+The search ended on 31 December 2026 without an answer. Under [[Careful-Results]] the owner had two texts for private customers of BE and FR and chose the first on 31 December 2026, see [[Decision-Log]]. Other customers can agree on different terms with their bank in both countries (L133-2 in France, VII.29 in Belgium), and their case was not researched. Both answer the three questions of SCT-22 in [[Transfer-Recovery]] in the same way for withdrawal and later proof. They differ on one point: does the bank act on its own knowledge, or only after a report?
 
 | Point | On its own (suggested) | After a report |
 |---|---|---|
