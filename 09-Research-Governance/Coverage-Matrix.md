@@ -595,9 +595,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACS-02 | [[Accessible-Service]] | mixed | S585 S442 S580 | ACS-01 BRO-01 BRO-03 OPN-11 | [[Accessible-Service-Cases]] |
 | ACS-03 | [[Accessible-Service]] | mixed | S585 S740 S484 | ACS-01 VOP-03 INF-10 BRO-04 | [[Accessible-Service-Cases]] |
 | ACS-04 | [[Accessible-Service]] | mixed | S585 | ACS-01 FX-03 INF-09 INF-10 PER-03 | [[Accessible-Service-Cases]] |
-| ACS-05 | [[Accessible-Service]] | mixed | S585 | LGN-01 LGN-06 FLG-02 MND-01 EXC-07 EXC-08 EXC-11 BRO-06 | [[Accessible-Service-Cases]] |
+| ACS-05 | [[Accessible-Service]] | mixed | S585 S484 | LGN-01 LGN-06 FLG-02 MND-01 EXC-07 EXC-08 EXC-11 BRO-06 | [[Accessible-Service-Cases]] |
 | ACS-06 | [[Accessible-Service]] | mixed | S442 | ACS-01 OPN-02 OPN-04 BRO-02 | [[Accessible-Service-Cases]] |
-| ACS-07 | [[Accessible-Service]] | mixed | S585 | INF-09 INF-10 | [[Accessible-Service-Cases]] |
+| ACS-07 | [[Accessible-Service]] | mixed | S585 S484 S234 | INF-09 INF-10 | [[Accessible-Service-Cases]] |
 | ACS-08 | [[Accessible-Service]] | mixed | S740 S484 S442 | ACS-02 CPL-01 BRO-06 | [[Accessible-Service-Cases]] |
 | HND-01 | [[Handed-Over-Cases]] | policy | S077 | CFG-05 OPS-01 OPS-03 ENT-10 SCT-03 CLR-07 ACC-01 ACC-25 ACC-26 ACC-27 CHK-03 SCT-13 SCT-02 SCT-12 EXC-01 EXC-07 EXC-08 BOK-02 BOK-07 BOK-10 REC-07 | [[Handed-Over-Examples]] |
 | HND-02 | [[Handed-Over-Cases]] | policy | S077 S160 S051 | HND-01 CLR-05 REC-08 SCT-04 SCT-05 SCT-06 SCT-07 SCT-14 SCT-18 SCT-21 PRF-03 OPS-09 | [[Handed-Over-Examples]] |
