@@ -2,7 +2,7 @@
 
 Proposal · 2026-12-31. This is the list for step 6 of [[First-Run-Plan]]. The four runs, the rehearsal and the two variants show the usual way of a payment. Many rules of [[First-Release]] speak only when something else happens, and their public cases say what must be true then. This note says which of these cases are played, from which state, and which are not. Nothing here has been run, and it lets nobody build.
 
-**What the owner is asked later.** To approve this list together with the start states and the four new cases below. That comes after the technical design is accepted and apart from the plan of the runs. The release has passed only if every played case has passed, so a case that is left out here is one that the release never shows.
+**What the owner is asked.** To approve this list together with the start states and the four new cases below. The question is OQ005 in [[Owner-Questions]]. It also holds the plan of the runs and its values. The release has passed only if every played case has passed, so a case that is left out here is one that the release never shows.
 
 ## The result
 
@@ -68,7 +68,7 @@ For the other rows the lab needs only what the run may declare already: messages
 
 ## What the design had to add
 
-Reading the cases against the functions of the design showed that some could not begin. [[First-Release-Interface]] now has these functions under **States that only the case runs need**. They are a proposal like the rest of the design, and 36 rows need one. If the owner does not accept one of them, its rows cannot be played, and the owner is asked about each rule that would then not be shown.
+Reading the cases against the functions of the design showed that some could not begin. [[First-Release-Interface]] now has these functions under **States that only the case runs need**. The owner accepted them with the technical design on 31 December 2026, see [[Decision-Log]]. 36 rows need one of them.
 
 | Function | What could not begin without it |
 |---|---|
