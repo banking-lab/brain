@@ -16,7 +16,7 @@ The trial below needs all of these except the two marked rows.
 | The plan of the runs and its values are approved | Yes, see [[Decision-Log]] |
 | The list of case runs is approved (whole release only) | Yes, see [[Decision-Log]] |
 | There is one line for each check of the judge (whole release only) | Drafted in [[First-Release-Checks]]. The owner has not accepted it |
-| [[Definition-Of-Ready]] is met for exactly what is to be built | For the rules yes: on 31 December `research.py --ready` passed for each of the 35 sets of rules that the owner approved, and they hold every rule of the trial. The hand-over itself needs the answer of the owner |
+| [[Definition-Of-Ready]] is met for exactly what is to be built | For the rules yes: on 31 December `research.py --ready` passed for each of the 35 sets of rules that the owner approved, and they hold every rule of the trial. The owner allowed the trial. The hand-over waits until six roles have reviewed the design, see [[Decision-Log]] |
 | It is decided where the programs lie, who can read them and who writes them | For the trial yes, see [[Decision-Log]]. For the rest no |
 
 ## What is built

@@ -2,7 +2,7 @@
 
 Work order for the builders of the small trial · 31 December 2026. The owner allowed the trial on that day, see [[Decision-Log]]. [[First-Build]] holds its conditions, and this note says what the builders get. It allows nothing beyond the trial.
 
-**Not handed over yet.** The owner wants six roles to review the design first: a solution, a technical, a security, a backend and a frontend architect, and an expert for the experience of developers. Until their findings are settled nobody starts. Then this paragraph goes.
+**Not handed over yet.** The owner wants roles such as a solution, a technical, a security, a backend and a frontend architect, and an expert for the experience of developers, before the building begins. This project understands that as a review of the design by these six. Until their findings are settled nobody starts, and the owner need not open the repository, because its 14 days would run. Then this paragraph goes.
 
 ## Get the package
 
@@ -12,11 +12,11 @@ Take this vault at the commit that the hand-over names, and run this from its ro
 python3 -B scripts/trial_package.py ../trial-package
 ```
 
-It copies the parts listed at the end, prints the check value of each file and one value for the whole list. That last value must be the one in the hand-over. Put the folder into the repository of the trial and build from it alone. The rest of this vault is public and holds drafts, which do not count.
+It needs a clean copy of that commit. It copies the parts listed at the end, notes the commit, prints the check value of each file and one value for the whole list. That last value must be the one in the hand-over. Put the folder into the repository of the trial and build from it alone. The rest of this vault is public and holds drafts, which do not count.
 
 ## What to build
 
-Two banks, BE and FR, one clearing service, and as much of the lab as they need. One writer makes the software and another the lab. Neither changes the work of the other. The writer of the software names in words what it needs from the lab.
+Two banks, BE and FR, one clearing service, and as much of the lab as they need. All of it runs in the cloud session of the builders. The owner allowed this for the trial, although the design says one ordinary computer and no cloud. One writer makes the software and another the lab. Neither changes the work of the other. The writer of the software names in words what it needs from the lab.
 
 | Step | Writer | Done when |
 |---|---|---|
@@ -56,7 +56,8 @@ The public cases in the package show how a rule is meant. The trial has to pass 
 
 ## Rules of the work
 
-- **A rule comes first**, then the accepted design, then the plan. A program that differs from a rule is wrong.
+- **A rule comes first**, then the accepted design, then the plan. The exceptions in this note come before the design. Some tables still have the heading *Proposed decision* or *Required decision*. Every rule in the package is approved.
+- **Days.** D is the day on which an order counts as received. D+1 is the next open day. B is the first instant after D+1. A program that differs from a rule is wrong.
 - **A gap or a contradiction.** Do not fill it. Write the rule, the place and what you tried into `GAPS.md`, go on with other parts, and say which part waits. The project that owns this vault reads the file and answers there. If a small assumption lets the work go on without touching a rule, name it in the same file and mark it in the program.
 - **Data.** Only the invented data of the package. No real person, bank, account, key or address.
 - **Cost.** Only the AI usage that the owner already pays for, free programs, and the session itself. Run the checks in the session and not in GitHub Actions. If the database or the containers of the design do not run there, stop, save what exists and report it.
@@ -111,6 +112,7 @@ The script reads this table. *Cases* counts the rows of the tables of a note tha
 | [[First-Run-Values]] | section: The four runs |
 | [[First-Run-Values]] | section: Names, contacts and small times |
 | [[Bank-Configuration]] | rules: CFG-02 |
+| [[Bank-Day]] | passage: Words. |
 | [[Bank-Day]] | section: The accounts |
 | [[Bank-Day]] | rules: BOK-01, BOK-02, BOK-03 |
 | [[Bank-Day]] | section: Items and corrections |
@@ -118,6 +120,7 @@ The script reads this table. *Cases* counts the rows of the tables of a note tha
 | [[Customer-Accounts]] | rules: ACC-02, ACC-03 |
 | [[Payment-Entry]] | rules: ENT-08 |
 | [[Payment-Entry]] | section: The eight gates |
+| [[Ordinary-Transfers]] | passage: Words. |
 | [[Ordinary-Transfers]] | rules: ENT-10, SCT-01, SCT-03, SCT-05, SCT-08, SCT-09, SCT-10, SCT-21 |
 | [[Ordinary-Transfers]] | section: From the order to the sending |
 | [[Ordinary-Transfers]] | section: From the sending to the end |
@@ -129,11 +132,16 @@ The script reads this table. *Cases* counts the rows of the tables of a note tha
 | [[Message-Contracts]] | section: Local semantic records |
 | [[Message-Contracts]] | section: Shared identity sequence |
 | [[Message-Contracts]] | section: Outgoing inquiry sequence |
+| [[Signing-Keys]] | passage: Words used here. |
 | [[Signing-Keys]] | rules: KEY-03 |
 | [[Signing-Keys]] | section: Signing and checking |
+| [[Clearing-Settlement]] | passage: Words used here. |
+| [[Clearing-Settlement]] | passage: Opening money and funding. |
+| [[Clearing-Settlement]] | passage: Which items are accepted. |
 | [[Clearing-Settlement]] | rules: CLR-01, CLR-04, CLR-06, CLR-07 |
 | [[Clearing-Settlement]] | section: Ordinary service |
 | [[Clearing-Settlement]] | section: Both services |
+| [[Bank-Start]] | passage: Words used here. |
 | [[Bank-Start]] | rules: LAU-06 |
 | [[Bank-Start]] | section: Starting again |
 | [[Operational-Evidence]] | rules: OPS-01, OPS-04 |

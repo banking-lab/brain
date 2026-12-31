@@ -23,7 +23,7 @@ The owner had a message with 16 risks that four independent agents named. Among 
 
 It allows neither the rest of the release nor the judge, approves no rule and does not accept [[First-Release-Checks]]. After the report the owner is asked again. [[Trial-Package]] is the hand-over.
 
-At 15:45:44 UTC the owner added: “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”. The accepted design is therefore reviewed from these six sides first. The package goes to the builders only after their findings are settled. A finding that changes what the owner accepted goes back to the owner.
+At 15:45:44 UTC the owner added: “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”. This project understands the message as a review of the accepted design from these six sides before the building begins, and told the owner so. The package goes to the builders only after the findings are settled. A finding that changes what the owner accepted goes back to the owner.
 
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 
