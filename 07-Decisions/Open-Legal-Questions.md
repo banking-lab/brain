@@ -1,6 +1,6 @@
 # Open legal questions
 
-As of 31 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach on 30 December. On 31 December the owner also chose the result for L7. [[Decision-Log]] records both.
+As of 31 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach on 30 December. On 31 December the owner also chose the results for L6 and L7. [[Decision-Log]] records both.
 
 A careful result is a choice for a lab with made-up customers and no legal advice. A lawyer checks it before any real use. Where the law is clear, the rules are meant to follow it.
 
@@ -8,11 +8,11 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 
 - 19 legal questions are open, most of them in more than one country. On 30 December there were 18. Three on payments with Morocco have since dropped out, because the law answers them or they are no question of law. That search left four narrower ones.
 - 13 of them wait for a direction. Many have the same careful answer, so there are six choices, L1 to L5 and L8.
-- Four are with the owner in exact words, as numbers 142 and 146 to 148 in [[Owner-Choices]], see L6. For the last two the owner has chosen a careful result, see L7.
-- 22 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
+- For the other six the owner has chosen a careful result, see L6 and L7.
+- 24 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
 - In most cases the drafts already contain a careful result. A yes then keeps that direction. **New** marks a result that would change a draft.
 - The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
-- A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L7 is the first that has come as far as the pick.
+- A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L6 and L7 have come as far as the pick.
 
 **How to answer.** Nothing has to be chosen now in L1 to L5 and L8. An answer such as “as suggested, L2 the other way” shows which direction you want, and the exact texts are then prepared that way. It is not the final pick for any of the six. You will be asked again with the exact words for each question and country.
 
@@ -23,7 +23,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 | L3 | Money that arrives or stays on such an account | G015, G016, G017 | the same 13 |
 | L4 | The bank wants money for itself or corrects its mistake | G015, G017 | 9 of the 13 |
 | L5 | An order with a dead person's login | G016 | 4 of the 13 |
-| L6, with the owner | A payment between Europe and Morocco | G018, G019 | 3. Six more hold G003, which the law and a choice of the owner have settled in the main |
+| L6, chosen | A payment between Europe and Morocco | G018, G019 | 5. Six more hold G003, which the law and a choice of the owner have settled in the main |
 | L7, chosen | An instant payment without a result and the daily limit | G002 | 5 |
 | L8 | An ordinary payment without proof of arrival | G014 | 1, SCT-22 |
 
@@ -148,18 +148,18 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 ### L6. A payment between Europe and Morocco
 
-**Mostly answered.** [[Morocco-Payment-Law]] gives the texts. A bank may keep money that has arrived while it asks for missing data. At BE and FR a payer can withdraw until the bank has received the order. At MA a payer can withdraw an order on paper until the debit. For an online order that is open, see 146 below. No text sets a number of days for the wait. The owner chose at most three working days at all banks on 31 December 2026, and UNF-08 in [[Unfinished-Payments]] drafts it.
+**Mostly answered.** [[Morocco-Payment-Law]] gives the texts. A bank may keep money that has arrived while it asks for missing data. At BE and FR a payer can withdraw until the bank has received the order. At MA a payer can withdraw an order on paper until the debit. For an online order the law is open, see 146 below. No text sets a number of days for the wait. The owner chose at most three working days at all banks on 31 December 2026, and UNF-08 in [[Unfinished-Payments]] drafts it.
 
-**What is left.** Four questions have no clear answer. The owner has them in exact words since 31 December 2026.
+**What is left.** Four questions have no clear answer in the law. The owner chose a careful result for each on 31 December 2026. [[Decision-Log]] holds the exact words, and UNF-09 and UNF-10 in [[Morocco-Lab-Choices]] draft them. The two rules are not approved yet.
 
-| No. | Question | Suggested there |
+| No. | Question | Chosen for the lab |
 |---|---|---|
 | 142 | A payment with Morocco never arrives, and nobody shows a mistake. Does the payer's bank pay from its own money? | Yes. After 15 business days and up to five more for a decision, the bank offers the debited amount against a written promise to give back what arrives twice. Not while the other bank shows that it keeps the money for a missing document or an authority |
 | 146 | Can a customer of MA withdraw an online order for a payment abroad after it was sent? | Yes, until the debit |
 | 147 | When does a customer of MA have the dirhams once the euros are sold? | On the day of the sale |
 | 148 | What does MA do with money that it has to reject because data about the payer are missing? | It asks the exchange office first, unless another listed ground is proven |
 
-**Who can lose.** Each row in [[Owner-Choices]] says it for its own choice. One point stays with every choice. If papers or data are missing for more than three working days, MA sells the euros later than the law allows.
+**Who can lose.** [[Morocco-Lab-Choices]] says it for each choice. One point stays with every choice. If papers or data are missing for more than three working days, MA sells the euros later than the law allows.
 
 **Another way.** Leave payments with Morocco out until a lawyer has answered. The first release does not need them.
 
