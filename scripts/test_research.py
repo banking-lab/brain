@@ -1,6 +1,6 @@
 """Public infrastructure tests using only temporary synthetic notes."""
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, timedelta
 from io import StringIO
 from unittest.mock import patch
 import research
@@ -89,6 +89,28 @@ class HarnessTests(unittest.TestCase):
     def audit(self, day=1):
         return Audit(self.root, date(2026, 1, day))
 
+    def test_report_counts_rules_that_wait_through_others(self):
+        def report():
+            with patch("research.ROOT", self.root), redirect_stdout(StringIO()) as output:
+                research.main(["--as-of", "2026-01-01"])
+            return output.getvalue()
+
+        self.assertIn("\nRules named by an open gap: 0. Rules that wait only because they depend on one of these: 0.\n", report())
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |\n| G002 | ZZ-02 | Which day? | Verify day |")
+        text = report()
+        self.assertRegex(text, r"G001 .*\| rules: 1 and 0 through them")
+        self.assertIn("\nRules named by an open gap: 2. Rules that wait only because they depend on one of these: 0.", text)
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
+        # Another problem of a rule is no gap, and another gap has no part in what waits here.
+        self.gov("Coverage-Matrix", self.matrix + "\n| R1 | [[Example]] | policy | - | - | - |")
+        self.write("05-Specifications/Example.md", "| ZZ-01 | Input | Outcome |\n| ZZ-02 | Other | Effect |\n| R1 | Third | Effect |")
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |\n| G002 | R1 | Which day? | Verify day |")
+        self.assertRegex(report(), r"G001 .*\| rules: 1 and 1 through them(.|\n)*G002 .*\| rules: 1 and 0 through them")
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
+        text = report()
+        self.assertRegex(text, r"G001 .*\| rules: 1 and 1 through them")
+        self.assertIn("\nRules named by an open gap: 1. Rules that wait only because they depend on one of these: 1. Most depend on ZZ-01 (1).\n", text)
+
     def decision_fixture(self):
         self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
         self.register()
@@ -127,6 +149,92 @@ class HarnessTests(unittest.TestCase):
     def decision_status(self):
         with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
             return research.main(["--as-of", "2026-01-01", "--decision", "G001"])
+
+    def recheck(self, *records):
+        self.gov("Source-Rechecks", "| Recheck | Reader | Result | Revision | Passages compared | Finding |\n|---|---|---|---|---|---|\n"
+                 + "\n".join(records))
+
+    def test_a_recheck_starts_the_interval_again_and_moves_no_revision(self):
+        day = lambda n: Audit(self.root, date(2026, 1, 1) + timedelta(n))
+        first = day(0)
+        row = first.source_revision("S001")
+        record = "| S001 2026-01-{} | Reader | {} | {} | Section 1 | Same edition |".format
+        self.assertIn("S001", day(30).source_issues)
+        self.recheck(record(21, "unchanged", row))
+        for n, issue in ((30, None), (49, None), (50, "review due 2026-02-20")):
+            audit = day(n)
+            self.assertFalse(audit.errors)
+            self.assertEqual(audit.source_issues.get("S001"), issue)
+            self.assertEqual(audit.revision("ZZ-02"), first.revision("ZZ-02"))
+        self.assertEqual(audit.due["S001"], "2026-02-20, last recheck 2026-01-21")
+        for result, text in (("unavailable", row), ("withdrawn", row), ("unchanged", "a" * 64)):
+            self.recheck(record(21, result, text))
+            self.assertFalse(day(30).errors)
+            self.assertEqual(day(30).source_issues["S001"], "review due 2026-01-31")
+        self.assertEqual(day(30).old_rechecks, ["S001 2026-01-21"])
+        # An older look cannot shorten the interval, and one from before the row's own date does nothing.
+        self.recheck(record(21, "unchanged", row), record(11, "unchanged", row))
+        self.assertNotIn("S001", day(49).source_issues)
+        self.recheck(record(21, "unchanged", row).replace("2026-01-21", "2025-12-01"))
+        self.assertEqual(day(29).source_issues, {})
+
+    def test_an_edited_row_ends_its_rechecks(self):
+        row = self.audit().source_revision("S001")
+        self.recheck(f"| S001 2026-01-21 | Reader | unchanged | {row} | Section 1 | Same edition |")
+        for old, new in (("Section 1", "Section 2"), ("[Sample]", "[Sample, second edition]"), ("2026-01-01", "2026-01-02"), ("| 30 |", "| 29 |")):
+            self.gov("Source-Registry", self.source.replace(old, new))
+            audit = self.audit(31)
+            self.assertNotEqual(audit.source_revision("S001"), row)
+            self.assertEqual(audit.old_rechecks, ["S001 2026-01-21"])
+            self.assertIn("review due", Audit(self.root, date(2026, 2, 2)).source_issues["S001"])
+        # A look at the text does not verify a source that was never verified.
+        for state in ("imported", "superseded", "unavailable"):
+            self.gov("Source-Registry", self.source.replace("verified", state))
+            row = self.audit().source_revision("S001")
+            self.recheck(f"| S001 2026-01-21 | Reader | unchanged | {row} | Section 1 | Same edition |")
+            self.assertEqual(self.audit(30).source_issues["S001"], state)
+
+    def test_a_changed_source_blocks_until_its_row_is_new(self):
+        day = lambda n: Audit(self.root, date(2026, 1, n))
+        row = day(1).source_revision("S001")
+        record = "| S001 2026-01-{} | Reader | {} | {} | Section 1 | New edition |".format
+        issue = "content changed, found 2026-01-11"
+        # A wrongly copied revision and a later look that finds nothing new leave the block in place.
+        for records in ([record(11, "changed", row)], [record(11, "changed", "a" * 64)],
+                        [record(11, "changed", row), record(21, "unchanged", row)]):
+            self.recheck(*records)
+            self.assertFalse(day(22).errors)
+            self.assertEqual(day(22).source_issues["S001"], issue)
+            self.assertIn("S001 " + issue, day(22).blocks["ZZ-01"])
+        for edit, blocked in ((("Section 1", "Section 2"), True), (("2026-01-01", "2026-01-11"), False)):
+            self.gov("Source-Registry", self.source.replace(*edit))
+            self.assertEqual("S001" in day(22).source_issues, blocked)
+        self.gov("Source-Registry", self.source)
+        # On the row's own day only the exact row can be told from one that was renewed that day.
+        self.recheck(record("01", "changed", row))
+        self.assertEqual(day(22).source_issues["S001"], "content changed, found 2026-01-01")
+        self.recheck(record(11, "withdrawn", row))
+        self.assertNotIn("S001", day(22).source_issues)
+
+    def test_a_recheck_needs_its_facts(self):
+        second = self.source.replace("S001", "S002").replace("example.org/document", "example.org/second")
+        self.gov("Source-Registry", self.source + "\n" + second)
+        row, other = self.audit().source_revision("S001"), self.audit().source_revision("S002")
+        good = f"| S001 2026-01-02 | Reader | unchanged | {row} | Section 1 | Same edition |"
+        self.recheck(good)
+        self.assertFalse(self.audit(2).errors)
+        for old, new in (("S001", "S999"), ("2026-01-02", "2026-01-03"), ("2026-01-02", "20260102"), (" 2026-01-02", ""),
+                         ("unchanged", "same"), (row, row[:-1]), (row, other), ("Reader", "-"), ("Section 1", "-"), ("Same edition", "-"),
+                         (" Same edition |", ""), ("| S001", " | S001"), ("| S001", "S001"), ("S001 2026-01-02", "-")):
+            self.recheck(good.replace(old, new, 1))
+            self.assertTrue(self.audit(2).errors, new)
+        self.recheck(good, good)
+        self.assertTrue(self.audit(2).errors)
+        # A second slip in the same line, or a good row of that day, must not hide a line that the table does not hold.
+        for bad in (good.replace("| S001", " | S001"), good.replace("| S001", "S001"), good.replace("| S001", "- S001")):
+            for line in (bad.replace(row, row[:-1]), bad.replace(row, row.upper()), bad.replace("unchanged", "changed")):
+                self.recheck(good, line)
+                self.assertTrue(self.audit(2).errors, line)
 
     def test_source_form_marks(self):
         for mark, form in (("", None), (". Form: scan", {"scan"}), (". Form: scan amending", {"scan", "amending"}),
