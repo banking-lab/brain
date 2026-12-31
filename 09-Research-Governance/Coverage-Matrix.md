@@ -589,9 +589,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SVC-07 | [[Service-Setup]] | policy | S077 | SVC-06 SCT-05 SCT-06 SCT-10 SCT-14 REC-07 MSG-05 MSG-08 MSG-09 CLR-06 SCT-21 EXC-01 BOK-07 HND-02 | [[Service-Setup-Cases]] |
 | SVC-08 | [[Service-Setup]] | policy | S077 S176 S356 | SVC-01 LAU-02 LAU-03 PRF-03 MSG-04 SCT-04 CLR-05 CFG-02 | [[Service-Setup-Cases]] |
 | CHG-01 | [[Outside-Changes]] | policy | S160 | SYS-02 KEY-02 DAY-04 | [[Outside-Change-Cases]] |
-| CHG-02 | [[Outside-Changes]] | policy | S160 S613 S614 S703 | CHG-01 CHG-04 INF-02 SYS-02 SYS-06 KEY-07 LAU-02 LAU-03 LAU-04 DAY-04 PER-04 | [[Outside-Change-Cases]] |
+| CHG-02 | [[Outside-Changes]] | policy | S160 S613 S614 S703 | CHG-01 CHG-04 INF-02 SYS-02 SYS-06 KEY-07 LAU-02 LAU-03 LAU-04 COE-02 DAY-04 PER-04 | [[Outside-Change-Cases]] |
 | CHG-03 | [[Outside-Changes]] | policy | S703 S704 | CHG-02 SYS-02 CFG-02 LAU-02 PRD-06 SCT-03 OPS-03 DAY-04 EXC-01 | [[Outside-Change-Cases]] |
-| CHG-04 | [[Outside-Changes]] | policy | S160 S703 S706 | CFG-01 CFG-04 INF-02 SCT-02 SCT-03 SCT-12 SCT-15 SCT-19 SCT-21 CLR-01 MSG-05 MSG-07 EXC-04 PER-04 | [[Outside-Change-Cases]] |
+| CHG-04 | [[Outside-Changes]] | policy | S160 S703 S706 | CFG-01 CFG-04 INF-02 SCT-02 SCT-03 SCT-12 SCT-15 SCT-19 SCT-21 CLR-01 MSG-05 MSG-07 ENT-05 EXC-04 PER-04 | [[Outside-Change-Cases]] |
 | CHG-05 | [[Outside-Changes]] | policy | S160 S704 S705 | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 LAU-02 | [[Outside-Change-Cases]] |
 | CHG-06 | [[Outside-Changes]] | policy | - | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 SCT-21 EXC-01 | [[Outside-Change-Cases]] |
 | CHG-07 | [[Outside-Changes]] | policy | S703 | CHG-04 SYS-08 LAU-06 OPS-05 SCT-15 EXC-04 DAY-04 | [[Outside-Change-Cases]] |
