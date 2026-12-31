@@ -283,7 +283,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-16 MAD-17 EXC-11 CPL-04 CPL-05 UNF-07 | [[Wrong-Account-Cases]] |
 | WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-28 UNF-06 | [[Wrong-Account-Cases]] |
 | OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | ACC-15 ACC-30 | [[Account-Opening-Cases]] |
-| OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 S624 S626 | OPN-01 DAT-06 | [[Account-Opening-Cases]] |
+| OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S251 S253 S250 S624 S626 | OPN-01 DAT-06 | [[Account-Opening-Cases]] |
 | OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-04 | [[Account-Opening]] | mixed | S371 S520 S521 S522 S335 S253 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
 | OPN-05 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
@@ -348,7 +348,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-04 | [[Unfinished-Payments]] | policy | S250 S470 | UNF-01 UNF-05 REC-05 REC-06 COR-08 CFG-05 | [[Unfinished-Payment-Cases]] |
 | UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-27 COR-08 EXC-01 MAD-16 MAD-05 MAD-17 OPN-09 | [[Unfinished-Payment-Cases]] |
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-19 SCT-18 UNF-03 ACC-26 CFG-05 ACC-34 EXC-09 | [[Unfinished-Payment-Cases]] |
-| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 | [[Unfinished-Payment-Cases]] |
+| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 UNF-03 UNF-06 | [[Unfinished-Payment-Cases]] |
+| UNF-08 | [[Unfinished-Payments]] | mixed | S776 S271 S258 S066 | UNF-01 UNF-03 UNF-05 COR-07 MAD-16 MAD-17 SUS-09 EXC-01 | [[Unfinished-Payment-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-26 ACC-32 ACC-33 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-31 OPN-09 OPN-11 DRM-01 ACC-33 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
@@ -422,11 +423,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FHM-06 | [[Former-Holder-Money]] | mixed | S529 S335 | FHM-05 DRM-06 | [[Former-Holder-Cases]] |
 | BUS-01 | [[Business-Account-Opening]] | mixed | S377 S543 S544 S590 S592 S258 S520 S335 | MND-01 | [[Business-Account-Cases]] |
 | BUS-02 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S377 S542 S543 S544 S545 S590 | BUS-01 BUS-03 MND-01 MND-05 | [[Business-Account-Cases]] |
-| BUS-03 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S593 | BUS-01 | [[Business-Account-Cases]] |
-| BUS-04 | [[Business-Account-Opening]] | mixed | S520 S335 S592 S593 | BUS-03 | [[Business-Account-Cases]] |
+| BUS-03 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S251 S593 | BUS-01 | [[Business-Account-Cases]] |
+| BUS-04 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S592 S593 S251 | BUS-03 | [[Business-Account-Cases]] |
 | BUS-05 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 S590 S591 S592 | BUS-02 BUS-03 BUS-04 ACC-08 | [[Business-Account-Cases]] |
 | BUS-06 | [[Business-Account-Opening]] | mixed | S590 S591 S335 S258 S520 S592 S594 | BUS-01 BUS-05 | [[Business-Account-Cases]] |
-| BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
+| BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 S775 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
 | BUS-08 | [[Business-Account-Opening]] | mixed | S258 S520 S335 S524 S526 | BUS-02 BUS-05 OPN-08 OPN-09 OPN-12 MND-01 MND-08 MAD-16 MAD-05 | [[Business-Account-Cases]] |
 | BUS-09 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 | BUS-03 BUS-04 OPN-11 MND-05 ACC-08 | [[Business-Account-Cases]] |
 | BUS-10 | [[Business-Account-Opening]] | mixed | S592 S377 S378 S543 S596 | MND-05 BUS-09 ACC-26 ACC-15 FHM-03 | [[Business-Account-Cases]] |
@@ -474,8 +475,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PAU-01 | [[Stopped-For-A-Time]] | policy | S830 S831 S832 S833 S442 S160 S077 S683 S335 | FBK-01 CFG-02 SVC-02 SYS-09 | [[Stopped-For-A-Time-Cases]] |
 | PAU-02 | [[Stopped-For-A-Time]] | policy | S077 S683 S335 | PAU-01 SCT-03 CFG-04 INF-06 UNF-02 SYS-02 | [[Stopped-For-A-Time-Cases]] |
 | PAU-03 | [[Stopped-For-A-Time]] | policy | S830 S831 S442 | PAU-01 CLR-01 CLR-04 CLR-05 SCT-04 SCT-05 SCT-21 INS-17 | [[Stopped-For-A-Time-Cases]] |
-| PAU-04 | [[Stopped-For-A-Time]] | policy | S681 S683 S335 S160 | PAU-01 CLR-08 SCT-06 EXC-02 EXC-03 EXC-06 UNF-05 | [[Stopped-For-A-Time-Cases]] |
-| PAU-05 | [[Stopped-For-A-Time]] | policy | S442 S683 S335 | PAU-01 FBK-05 COR-01 CFG-03 UNF-03 | [[Stopped-For-A-Time-Cases]] |
+| PAU-04 | [[Stopped-For-A-Time]] | policy | S681 S683 S335 S160 | PAU-01 CLR-08 SCT-06 EXC-02 EXC-03 EXC-06 UNF-05 UNF-08 | [[Stopped-For-A-Time-Cases]] |
+| PAU-05 | [[Stopped-For-A-Time]] | policy | S442 S683 S335 | PAU-01 FBK-05 COR-01 CFG-03 UNF-03 UNF-05 UNF-08 | [[Stopped-For-A-Time-Cases]] |
 | PAU-06 | [[Stopped-For-A-Time]] | policy | S683 S335 S077 | PAU-02 SCT-13 LAU-05 INF-09 | [[Stopped-For-A-Time-Cases]] |
 | PAU-07 | [[Stopped-For-A-Time]] | policy | S830 S832 S833 S442 S681 | PAU-01 PAU-08 FBK-01 | [[Stopped-For-A-Time-Cases]] |
 | PAU-08 | [[Stopped-For-A-Time]] | policy | S830 S442 S683 | PAU-02 PAU-04 FBK-09 LAU-04 KEY-07 SYS-08 SVC-02 INF-09 | [[Stopped-For-A-Time-Cases]] |
@@ -557,8 +558,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
 | ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 S672 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
 | ASC-03 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 S609 | ASC-02 MND-01 MND-05 | [[Association-Cases]] |
-| ASC-04 | [[Association-Accounts]] | mixed | S520 S335 S258 S593 S610 S671 S673 | ASC-02 OPN-02 BUS-03 BUS-04 | [[Association-Cases]] |
-| ASC-05 | [[Association-Accounts]] | mixed | S590 S258 S371 S335 S611 S520 S349 S584 | ASC-02 ASC-03 ASC-04 BUS-05 BUS-06 BUS-07 BUS-08 BUS-09 BUS-11 ACC-08 SUS-11 | [[Association-Cases]] |
+| ASC-04 | [[Association-Accounts]] | mixed | S520 S335 S258 S251 S593 S610 S671 S673 | ASC-02 OPN-02 BUS-03 BUS-04 | [[Association-Cases]] |
+| ASC-05 | [[Association-Accounts]] | mixed | S590 S258 S251 S371 S335 S611 S520 S349 S584 | ASC-02 ASC-03 ASC-04 BUS-05 BUS-06 BUS-07 BUS-08 BUS-09 BUS-11 ACC-08 SUS-11 | [[Association-Cases]] |
 | ASC-06 | [[Association-Accounts]] | mixed | S605 S542 S606 S608 S671 | ASC-03 ASC-04 MND-05 BUS-09 | [[Association-Cases]] |
 | ASC-07 | [[Association-Accounts]] | policy | S605 | ASC-03 ASC-06 MND-05 MND-07 | [[Association-Cases]] |
 | ASC-08 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 | ASC-03 ASC-07 BUS-10 BUS-12 ACC-26 ACC-15 FHM-03 | [[Association-Cases]] |

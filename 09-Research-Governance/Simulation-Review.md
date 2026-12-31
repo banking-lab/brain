@@ -6,6 +6,7 @@ After documentary convergence, run `python3 -B scripts/research.py --simulation 
 |---|---|---|---|---|---|---|---|---|---|
 | G002 | K001 | EXPERIMENTAL_CONFIGURABLE | LIM-01 | X001 | RETAIN=H001 RELEASE=H002 | K004 K005 K006 | Isolate the pending daily amount in fictional payer profiles. Compare both variants within each scope. | Live use, fallback selection, re-reserving cash, automatic collection or a compliance verdict | Missing payer version, identity, bucket, bank result timing or journal history |
 | G007 | K019 | DEFER | - | - | - | - | A fictional winner cannot establish a deployed capability. Compare immutable witnesses only | No unsafe mode or operational fallback | No versioned independent observation |
+| G018 | K042 | DEFER | - | - | - | - | Made-up banks, a sandbox, open programs or an integration test cannot show who bears a loss under the law of three countries, so none was searched. The owner can pick a careful result instead | No comparison that presents a choice as the law | No ruling or answer of an authority |
 
 ## Decision rights and simulation
 
