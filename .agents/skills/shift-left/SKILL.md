@@ -1,6 +1,6 @@
 ---
 name: shift-left
-description: Use before an audit, after a missed finding or owner correction, before handoff, and before you give a person a page, list, report or question that binds the owner. Test whether the result answers what the person asked and whether the method would catch the same mistake elsewhere.
+description: Use before an audit, after a missed finding or owner correction, before handoff, and before you give a person a page, list or report, or ask the owner a question whose answer binds them. Test whether the result answers what the person asked and whether the method would catch the same mistake elsewhere.
 ---
 
 # Shift left

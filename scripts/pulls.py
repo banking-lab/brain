@@ -14,9 +14,10 @@ RULES, APPROVAL, DESIGN, METHOD, LATER = ("banking rules", "approval", "design",
 KINDS = {RULES, APPROVAL, DESIGN, METHOD}
 # What the product should be, its parts, how it is judged and in which order it comes.
 DESIGN_FOLDERS = ("00-", "04-", "06-", "08-")
-TOOL_FOLDERS = ("scripts/", ".agents/", ".github/")
-# These notes stand beside the method and hold results on the rules.
-RESULTS = tuple(f"09-Research-Governance/{n}.md" for n in ("Independent-Challenges", "Legal-Findings", "Legal-Opinions"))
+TOOL_FOLDERS = ("scripts/", ".agents/", ".github/", ".githooks/", "AGENTS.md")
+# These notes hold results on the rules, although their folders do not.
+RESULTS = ("07-Decisions/Owner-Choices.md", "09-Research-Governance/Independent-Challenges.md",
+           "09-Research-Governance/Legal-Findings.md", "09-Research-Governance/Legal-Opinions.md")
 
 
 def git(*args):
@@ -63,8 +64,9 @@ def change(pull, fact, milestones, issues, kinds):
     if not labels & KINDS:
         new.add(kind(fact, kinds))
     if not pull["milestone"] and not labels & {LATER, METHOD}:
-        # Work on the method has a place only if its task has one.
-        sources = fact["finished"] if METHOD in new else [*fact["finished"], *fact["files"]]
+        # The task decides alone. Work on the method has a place only if its task has one.
+        known = any(t in kinds for t in fact["finished"])
+        sources = fact["finished"] if known or METHOD in new else fact["files"]
         stage = next((milestones[t] for t in sources if milestones.get(t)), None)
         if stage:
             result["milestone"] = stage

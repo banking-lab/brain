@@ -31,10 +31,21 @@ class SortTests(unittest.TestCase):
 
     def test_place(self):
         rules, stages = fact("05-Specifications/A.md", finished=["one", "two"]), {"two": "First"}
-        self.assertEqual(pulls.change(pull(), rules, stages, {}, {}), {"milestone": "First", "labels": [pulls.RULES]})
+        self.assertEqual(pulls.change(pull(), rules, stages, {}, {"two": pulls.RULES}), {"milestone": "First", "labels": [pulls.RULES]})
         self.assertEqual(pulls.change(pull(), rules, {}, {}, {}), {"labels": [pulls.RULES, pulls.LATER]})
         self.assertEqual(pulls.change(pull(), fact("scripts/a.py", finished=["one"]), stages, {}, {}), {"labels": [pulls.METHOD]})
         self.assertEqual(pulls.change(pull(state="closed"), rules, {}, {}, {}), {"labels": [pulls.RULES]})
+
+    def test_each_place_has_its_kind(self):
+        for kind, names in ((pulls.RULES, ("01-Research/A.md", "02-Domain-Knowledge/A.md", "03-Product-Requirements/A.md", *pulls.RESULTS)),
+                            (pulls.DESIGN, ("00-Vision/A.md", "04-Architecture/A.md", "06-Evaluation-Strategy/A.md", "08-Roadmap/A.md")),
+                            (pulls.METHOD, ("README.md", "09-Research-Governance/A.md"))):
+            for name in names:
+                self.assertEqual(pulls.kind(fact(name), {}), kind, name)
+        for tool in ("scripts/a.py", ".agents/skills/a/SKILL.md", ".github/workflows/a.yml", ".githooks/pre-commit", "AGENTS.md"):
+            self.assertEqual(pulls.kind(fact(tool, "08-Roadmap/Roadmap.md"), {}), pulls.METHOD, tool)
+        root = Path(pulls.__file__).resolve().parents[1]
+        self.assertEqual([n for n in pulls.RESULTS if not (root / n).is_file()], [])
 
     def test_the_finished_task_decides_before_the_files(self):
         kinds, stages = {"design": pulls.DESIGN, "rules": pulls.RULES, "method": pulls.METHOD}, {"design": "Third", "method": "First", "list": "First"}
@@ -44,6 +55,8 @@ class SortTests(unittest.TestCase):
                 (["04-Architecture/A.md"], ["rules", "design"], {"milestone": "Third", "labels": [pulls.DESIGN]}),
                 (["04-Architecture/A.md"], ["rules"], {"labels": [pulls.RULES, pulls.LATER]}),
                 (["scripts/a.py"], ["method"], {"milestone": "First", "labels": [pulls.METHOD]}),
+                (["04-Architecture/A.md", "list"], ["rules"], {"labels": [pulls.RULES, pulls.LATER]}),
+                (["04-Architecture/A.md", "list"], ["not-on-main"], {"milestone": "First", "labels": [pulls.DESIGN]}),
                 (["list"], [], {"labels": [pulls.METHOD]}), (["04-Architecture/A.md", "list"], [], {"milestone": "First", "labels": [pulls.DESIGN]}),
                 (["04-Architecture/A.md"], [], {"labels": [pulls.DESIGN, pulls.LATER]})):
             with self.subTest(files=files, finished=finished):
