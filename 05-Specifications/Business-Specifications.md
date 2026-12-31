@@ -68,6 +68,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
 | [[Name-Check-Link]] | NCK | How the bank of the payer asks the other bank whether name and account number belong together, with [[Name-Check-Cases]] |
 | [[Service-Setup]] | SVC | How the clearing service starts, who takes part, its store, people and statements, and how banks rehearse, with [[Service-Setup-Cases]] |
+| [[Stolen-Key-Stop]] | STK | What the clearing service does when a signing key is reported as stolen, and what becomes of messages from before the report, with [[Stolen-Key-Cases]] |
 | [[Signing-Keys]] | KEY | How a signing key is created, made known, used and checked, with [[Bank-Setup-Cases]] |
 | [[Bank-Keys]] | KEY | Signing keys of banks and services: change, theft and restore, and what shows that a new link works, with [[Bank-Keys-Cases]] |
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
