@@ -1,6 +1,6 @@
 # Architecture of the first release
 
-Proposal · 2026-12-31 · Second part of the technical design of [[First-Release]]. It builds on [[First-Release-Design-Choices]], lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Second part of the technical design of [[First-Release]]. It builds on [[First-Release-Design-Choices]], lets nobody build, and nothing here has been tried.
 
 This note says which programs there are, what each may reach, how one payment passes through them, and how each party starts and stops. [[First-Release-Parts]] says what each part must do. A rule comes before both.
 

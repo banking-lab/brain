@@ -1,6 +1,6 @@
 # Trace of the first release
 
-Proposal · 2026-12-31 · Last part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Last part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
 This note follows each of the 131 rules that the release needs in full to the part that carries it out, to the check of the judge and to the place where it can be seen.
 

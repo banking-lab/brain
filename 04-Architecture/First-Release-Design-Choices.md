@@ -1,6 +1,6 @@
 # Design choices of the first release
 
-Proposal · 2026-12-31 · Opening page of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Opening page of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
 The choices below shape everything else. Each has a recommendation, the alternatives that were compared and what would change it. Six more notes complete the design. They are listed at the end. The design carries out what [[First-Release-Parts]] asks for and adds no duty, apart from what **What came first**, **What the design adds for the staff** and **One difference from the accepted specification** below name.
 
@@ -8,7 +8,7 @@ The choices below shape everything else. Each has a recommendation, the alternat
 
 The bank software runs twice, once for BE and once for FR. The clearing service runs beside them. Each of the three has its own stores, keys and people, and they send each other signed messages. A lab program stands around them. It holds the clock, plays the outside world and loses or delays messages as declared. The judge is a separate program that only reads.
 
-The owner is asked to accept the technical design with the first four choices below, or to name a row that should change. The fifth can be left to the builder. The sixth comes later.
+The owner accepted the technical design with the first five choices below. The sixth comes later.
 
 | Choice | Recommended | What it means | Another way | Changing it later |
 |---|---|---|---|---|

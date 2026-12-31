@@ -1,6 +1,6 @@
 # Lab and judge of the first release
 
-Proposal · 2026-12-31 · Sixth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Sixth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
 This note says how a run goes, what the judge reads and compares, and how the judge itself is tested. It carries out what [[Independent-Judge]] proposes and uses only public cases. Private cases stay outside this vault.
 

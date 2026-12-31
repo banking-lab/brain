@@ -1,6 +1,6 @@
 # Interface of the first release
 
-Proposal · 2026-12-31 · Fifth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Fifth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
 This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. [[First-Release-Supplement]] adds the rows for a reported key, a cancellation, a denied payment and four more texts. [[First-Release-Design-Choices]] names the actions that this design adds. In every other difference those two count.
 

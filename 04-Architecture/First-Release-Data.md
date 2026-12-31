@@ -1,6 +1,6 @@
 # Data of the first release
 
-Proposal · 2026-12-31 · Third part of the technical design of [[First-Release]]. It follows [[First-Release-Architecture]], lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Third part of the technical design of [[First-Release]]. It follows [[First-Release-Architecture]], lets nobody build, and nothing here has been tried.
 
 This note says what each store holds, which states a thing can have, and which changes count together. A rule comes before it. Field names are plain words here, and the builder can shorten them.
 

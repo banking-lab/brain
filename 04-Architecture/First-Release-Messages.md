@@ -1,6 +1,6 @@
 # Messages of the first release
 
-Proposal · 2026-12-31 · Fourth part of the technical design of [[First-Release]]. It follows [[First-Release-Data]], lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Fourth part of the technical design of [[First-Release]]. It follows [[First-Release-Data]], lets nobody build, and nothing here has been tried.
 
 This note says what the messages between BE, FR and the clearing service look like, how they are signed, confirmed and checked, and which words go over the second path. [[Message-Contracts]] and the notes named in the tables decide what a message means. This is a form of the lab. It names the type of the bank standard that it stands for and does not claim to follow its XML.
 
