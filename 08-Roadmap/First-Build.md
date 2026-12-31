@@ -1,6 +1,6 @@
 # Start of building
 
-Proposal · 2026-12-31. This note prepares the question whether the first release may be built. OQ006 in [[Owner-Questions]] asks it. This note allows nothing by itself: no program, no new repository, no access and no cost.
+31 December 2026. The owner allowed the small trial on this day, on the conditions below, see [[Decision-Log]]. [[Trial-Package]] is the work order. Everything else here stays a proposal, above all the whole first release and the judge. This note allows nothing by itself: no program, no new repository, no access and no cost.
 
 The project that owns this vault writes the specification and does not build. Whoever builds gets the texts below and works in other repositories.
 
@@ -17,7 +17,7 @@ The trial below needs all of these except the two marked rows.
 | The list of case runs is approved (whole release only) | Yes, see [[Decision-Log]] |
 | There is one line for each check of the judge (whole release only) | Drafted in [[First-Release-Checks]]. The owner has not accepted it |
 | [[Definition-Of-Ready]] is met for exactly what is to be built | For the rules yes: on 31 December `research.py --ready` passed for each of the 35 sets of rules that the owner approved, and they hold every rule of the trial. The hand-over itself needs the answer of the owner |
-| It is decided where the programs lie, who can read them and who writes them | No. The owner decides this with the question, see below |
+| It is decided where the programs lie, who can read them and who writes them | For the trial yes, see [[Decision-Log]]. For the rest no |
 
 ## What is built
 

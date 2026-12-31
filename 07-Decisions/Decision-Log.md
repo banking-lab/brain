@@ -1,5 +1,28 @@
 # Decision log
 
+## 2026-12-31 — A small trial of the first release may be built
+
+The owner chose “Allow the small trial” on the question “May a small trial of the first release be built?”, on 31 December 2026 at 15:42:53 UTC. It is OQ006 in [[Owner-Questions]]. The text is that of commit bbe237281e30cb2dd944635e75d3a81e8808fe95 in [[First-Build]], with the text revision that the rows there name. The other answers on offer were to allow the whole first release, not yet, and to change something first.
+
+This allows, for the trial only:
+
+- *What.* Two banks and the clearing service, one payment of €50, one restart and one lost confirmation, with made-up data. No screens, no staff and no sign-in. It is no part of a run of the first release.
+- *Who and where.* AI agents write it in a project of its own, in a new private repository that the owner creates. This project does not build. It hands over the approved texts and checks the result, so it may read that repository.
+- *An exception from the accepted design.* The trial runs in the cloud session of the agents and not on one ordinary computer.
+- *Limit.* At the latest 14 days after the repository is open. The AI usage that the owner already pays for, and no other paid service.
+- *Stop.* One message of the owner is enough. Nothing is deleted without the word of the owner, who also ends the access.
+
+The owner had a message with 16 risks that four independent agents named. Among them:
+
+- The trial leaves out what may cost most, so the real work can be much larger. A good trial does not show that the whole release will work, how long it takes or what it costs. Parts of it may be written again.
+- It does not show whether one ordinary computer is enough, and it ends early if the cloud session cannot run the database. Nobody has measured how much AI usage it takes.
+- AI agents write it and check it, and the lab and the banks share a repository. An error can stay hidden, and the result is no verdict.
+- Whoever could read the programs can no longer write the judge or its controls.
+- Whoever controls the account on GitHub can read and change everything. What an agent reads leaves the computer of the owner.
+- Building will find gaps that need new decisions, also on the accepted design.
+
+It allows neither the rest of the release nor the judge, approves no rule and does not accept [[First-Release-Checks]]. After the report the owner is asked again. [[Trial-Package]] is the hand-over.
+
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 
 The owner chose “Approve all three” on the question “Approve the plan of the first runs, its values and the list of case runs?”, on 31 December 2026 at 13:13:19 UTC. It is OQ005 in [[Owner-Questions]]. The text is that of commit 2dfd680afff2141c2a0b0fd3eef5f13c52d9c515 in [[First-Run-Plan]], [[First-Run-Values]] and [[First-Case-Runs]], with the text revision that the rows there name. The other two answers on offer were to approve the plan and the values but not the list, and to change something first, for example to a shorter list.
