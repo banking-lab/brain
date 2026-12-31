@@ -60,4 +60,6 @@ Places that somebody read against the newer text and found unchanged, in notes t
 
 | Note | Newer text | What was compared |
 |---|---|---|
-| [[Lifecycle-Evidence]] | S758 | The note uses Article 6b(5h) and (5i). S758 changes only paragraph 5e of Article 6b, see [[Official-Law-Check]] |
+| [[Lifecycle-Evidence]] | S758 | The note uses Article 6b(5h) and (5i). S758 changes only paragraph 5e of Article 6b, see [[Official-Law-Check]]. It also adds exceptions to the freeze of Article 2, for named persons and bodies and one electricity provider. The note states the general rule and names none of them |
+| [[First-Customers]] | S330 | The note says that many people have a right to an account and that a refused person learns the reason and where to turn. Articles 8 to 10 of S330 leave that true. They widen the right and ask for the notice in writing and free of charge. The note leaves a real request to [[Account-Opening]] |
+| [[Holder-Event-Evidence]] | S330 | The note says that a basic account can be ended only on listed grounds. Article 9 of S330 takes one ground away, a high balance, and adds none |

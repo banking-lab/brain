@@ -35,7 +35,7 @@ def cited(line, source, forms):
     for piece in re.split(r"(?=\bS\d{3,}\b)", line):
         if not re.match(rf"{source}\b", piece):
             continue
-        starts = [m.start() for form in forms for m in re.finditer(re.escape(form), piece)] if forms else [0]
+        starts = [m.start() for form in forms for m in re.finditer(re.escape(form), piece, re.I)] if forms else [0]
         for start in starts:
             text = piece[start:]
             if forms:
@@ -76,6 +76,8 @@ class Citations:
         path = root / NOTE
         changes, settled, self.problems = table(path.read_text(encoding="utf-8") if path.is_file() else "", audit.sources)
         self.pairs = {(newer, row[0]) for newer, rows in changes.items() for row in rows}
+        notes = {path.stem for path in root.glob("0[1-8]*/**/*.md")}
+        self.problems += [f"Source-Changes settles a place in {note}, which is no note" for note, _ in sorted(settled) if note not in notes]
         self.unsorted = sorted(key for key, form in audit.forms.items() if "amending" in form and key not in changes)
         self.found = defaultdict(list)
         for path in sorted(root.glob("0[1-8]*/**/*.md")):

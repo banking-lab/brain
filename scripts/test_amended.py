@@ -66,7 +66,8 @@ class AmendedTests(TestCase):
 
     def test_a_settled_place_leaves_the_note_alone(self):
         row = "| S002 | S001 | - | 4 | - |"
-        for line, listed, wrong in (("| [[Owner]] | S002 | Only a date changes |", False, 0), ("| [[Other]] | S002 | Only a date changes |", True, 0),
+        for line, listed, wrong in (("| [[Owner]] | S002 | Only a date changes |", False, 0), ("| [[Example]] | S002 | Only a date changes |", True, 0),
+                                    ("| [[Other]] | S002 | Only a date changes |", True, 1),
                                     ("| [[Owner]] | S001 | Only a date changes |", True, 0), ("| [[Owner]] | S002 | Fine |", True, 1),
                                     ("| Owner | S002 | Only a date changes |", True, 1)):
             self.changes(row, "", "| Note | Newer text | What was compared |", "|---|---|---|", line)
@@ -75,7 +76,7 @@ class AmendedTests(TestCase):
 
     def test_one_text_of_a_collection(self):
         self.changes("| S002 | S001 | 5/W/2017 or circular Art | 7 | - |")
-        for text, listed in (("S001 circular 5/W/2017 Article 7", True), ("S001 law 103 Article 7", False), ("S001 circular Art 7", True),
+        for text, listed in (("S001 circular 5/W/2017 Article 7", True), ("S001 law 103 Article 7", False), ("S001 circular Art 7", True), ("S001 Circular article 7", True),
                              ("S001 circular 5/W/2017 Article 2 and circular Article 7", True),
                              ("S001 circular 5/W/2017 Article 2, and directive 2/W/2019, Article 7", False),
                              ("S001 law 103 Article 7 and circular 5/W/2017 Article 2", False)):
