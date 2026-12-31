@@ -2,7 +2,7 @@
 
 30 December 2026. This note records one more search for the questions in [[Open-Legal-Questions]]. It adds to [[Lifecycle-Evidence]], [[Holder-Event-Evidence]], [[Joint-Account-Evidence]] and [[Restriction-After-Sending-Evidence]] and repeats nothing from them. It records no legal conclusion. The evidence rows and opinions of the gaps are not changed yet. That happens when each gap is next worked on, together with a new check.
 
-**How it was read.** A page reader summarised each document and gave short quotes. Only the two rulings of Luxembourg, S744 and S745, were read in full, on 31 December 2026. Their files now lie in the archive for 2026 on the linked pages, as case 2024-00426 and case 2025-00167. Before one of the other four sources carries an evidence row, somebody must read the named pages.
+**How it was read.** A page reader summarised each document and gave short quotes. Only the two rulings of Luxembourg, S744 and S745, and the note S743 were read in full, on 31 December 2026. The files of the rulings now lie in the archive for 2026 on the linked pages, as case 2024-00426 and case 2025-00167. Before one of the other three sources carries an evidence row, somebody must read the named pages.
 
 ## What is new
 

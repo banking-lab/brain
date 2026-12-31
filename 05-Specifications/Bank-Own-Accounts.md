@@ -61,6 +61,8 @@ The rules named are examples. The two optional experiments add accounts of their
 | OWN-04 | A cut of the books is taken under BKS-06 | Make the comparisons in **At a cut**. Never book a line only to make two numbers equal. |
 | OWN-05 | Somebody has decided that the bank bears an amount | Move the amount from the exposure to losses once, as **Losses** says. Time alone never does this. |
 
+The deadline that OWN-01 keeps comes from the rule of the duty. For a payment that was not ordered it is that of EXC-07 at BE and FR (S371 VII.43, S335 L133‑18).
+
 ## Items
 
 - The balance of each account in OWN-02 is the sum of its open items. The bank can list them at any time with payment, amount, age and owner.
