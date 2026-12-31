@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
-SKILLS = "ingest-directive manage-product shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+SKILLS = "ingest-directive manage-product shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology solution-architect technical-architect security-architect backend-architect frontend-architect developer-experience research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
 
 # Shaped like rule IDs in these notes but naming something else.
 NON_RULES = {

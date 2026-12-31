@@ -21,7 +21,7 @@ NOTE = "09-Research-Governance/Owner-Questions.md"
 CHOICES = "07-Decisions/Owner-Choices.md"
 CLOSED = ("## Already answered", "## Asked and waiting")
 LIMIT = 200
-RESULTS = {"pending", "objected", "passed"}
+RESULT = re.compile(r"[*_`]*(pending|objected|passed)\b", re.I)
 # These change with every delivery and say nothing about one choice.
 MOVING = {"Decision-Log", "Harness-Findings", "Owner-Choices", "Owner-Questions", "START"}
 KEY = r"OQ[0-9]{3,}"
@@ -194,11 +194,12 @@ def loose(text):
         if "|" not in line or tuple(cells) in good or cells[0] == "Question" or not set(line) - set("|-: \t"):
             continue
         key = re.search(KEY, cells[0])
-        result = next((c.casefold() for c in cells if c.casefold() in RESULTS), None)
+        result = next((m[1].casefold() for c in cells[1:] if (m := RESULT.match(c))), None)
         if result:
             # The cell of the ID can be missing altogether.
             name = cells[1] if key or not cells[0] or len(cells) > 6 else cells[0]
-            readings[key[0] if key else ""].append(Reading(name, "", "", "", result, ""))
+            if not re.fullmatch("[0-9a-f]{7,64}|-", name):  # Then the name itself is missing, and nobody can be asked for.
+                readings[key[0] if key else ""].append(Reading(name, "", "", "", result, ""))
         elif key and len(cells) > 1:
             questions.setdefault(key[0], Question(cells[1], "", ""))
     for key in readings.keys() - questions.keys() - {""}:
@@ -276,6 +277,9 @@ def check(root, base, staged):
         root, "rev-list", "--first-parent", base, "--", NOTE).split()[:LIMIT]))
     texts = list(dict.fromkeys(show(commit, NOTE) for commit in commits))
     if show(now, NOTE) not in (show(base, NOTE), show(fork, NOTE)):
+        errors = tables(show(now, NOTE))[2]
+        if errors:
+            raise ValueError(f"{NOTE} has damaged rows, so a reader could be overlooked: {'; '.join(errors)}")
         # What main got after this branch started is not lost here.
         own = parallel.git(root, "rev-list", "HEAD", "--not", fork).split()[:LIMIT] + [fork] + parallel.git(
             root, "rev-list", "--first-parent", fork, "--", NOTE).split()[:LIMIT]

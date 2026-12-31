@@ -197,7 +197,7 @@ class AnswerTests(test_approvals.ApprovalTests):
             with self.subTest(row):
                 self.back("ready")
                 self.commit((asking.NOTE, self.question() + row))
-                self.passes()
+                self.refused("damaged rows, so a reader could be overlooked")
                 self.approve(new)
                 self.refused("damaged rows")
         # Repaired before the answer, it does no harm.
@@ -256,7 +256,7 @@ class AnswerTests(test_approvals.ApprovalTests):
         for damaged in (whole.replace("| objected | none found", "| objected | none | found"), good + objection.replace("| OQ001", "| OQ1"),
                         good + objection.replace("| OQ001 |", "|"), good + objection.replace("| OQ001 |", "| |"),
                         whole.replace(question, question.replace("Approve it?", "Approve | it?")), good + objection.replace("| objected", "| **OQ001** | objected"),
-                        whole.replace(question + "\n", "")):
+                        whole.replace(question + "\n", ""), whole.replace("| objected | none found", "| **Objected** again | none | found")):
             with self.subTest(damaged):
                 self.assertTrue(asking.tables(damaged)[2])
                 self.back()
@@ -269,6 +269,16 @@ class AnswerTests(test_approvals.ApprovalTests):
                 self.passes()
         self.approve(new)
         self.passes()
+
+    def test_an_objection_in_a_damaged_row_counts_for_a_second_question(self):
+        new = self.start()
+        first = self.question(GOOD, ("Second", None, "objected", "none found"))
+        self.commit((asking.NOTE, first.replace("none found", "none | found")))
+        # The reader stays, but the repair turns the objection into a pass of another question.
+        self.commit((asking.NOTE, self.question(key="OQ002") + self.question(("Second", *GOOD[1:]), covers="ZZ-01", key="OQ003")
+                     + self.question(("Second", None, "passed", "none found"), covers="ZZ-01", key="OQ001")))
+        self.approve(new)
+        self.refused("OQ002 leaves out Second on OQ001 .objected.")
 
     def test_a_branch_behind_main_loses_nobody(self):
         self.start()
