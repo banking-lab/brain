@@ -102,7 +102,7 @@ Each run has a number of its own and empty stores, and starts from the same stat
 
 1. The item settles at 12:00. BE learns nothing of it.
 2. At 12:30 BE asks two questions, one for the item under SCT-21 and one for the statement under SVC-07, and alerts operations about the statement. Both questions arrive, and BE gets the receipts. The answers are lost.
-3. At 16:30 no answer has come. The operator gets the task to request one linked question for the item. Here the operator task of [[First-Release]] begins. At the same time BE asks for the statement of 16:00, with an alert. The alert of 12:30 goes to the second operator four hours after its confirmation, because the statement is still missing. The service has no proof that its advice and its statement of 12:00 reached BE. At 16:00, after four hours, it alerts its own people, and this alert is expected.
+3. At 16:30 no answer has come. The operator gets the task to request one linked question for the item. Here the operator task of [[First-Release]] begins. At the same time BE asks for the statement of 16:00, with an alert. The alert of 12:30 goes to the second operator four hours after its confirmation, because the statement is still missing. The service has no proof that its advice and its statement of 12:00 reached BE. At 16:00, after four hours, it alerts its own people twice, once for each, and both alerts are expected.
 4. A linked question that is sent from 17:00 on gets its answer at once. One that was sent before gets it at 17:00.
 5. The proof comes long before the end of Wednesday, so SCT-07 never begins.
 
@@ -112,7 +112,7 @@ The report of the operator is due at 17:30 in the second run and in both variant
 
 **Alerts.** In every run and in the rehearsal whoever gets an alert confirms it at once, with one exception. The operator who is tested is told nothing about this, because it is no part of the task. If this operator does not confirm the alert of 16:30, it goes to the second operator at 16:45, which is expected too.
 
-In the second run and both variants the alert of 12:30 goes to the second operator at 16:30, and the one about the statement of 16:00 goes to the first operator at 16:30. At the service the first of its people gets the alert of 16:00. In the first variant the notice of the rejection leaves at 10:06 without a proof of its arrival, so the service alerts its people at 14:06. All of these are expected.
+In the second run and both variants the alert of 12:30 goes to the second operator at 16:30, and the one about the statement of 16:00 goes to the first operator at 16:30. At the service the first of its people gets the two alerts of 16:00, one for the advice and one for the statement. In the first variant there is no advice, so it is one. In the first variant the notice of the rejection leaves at 10:06 without a proof of its arrival, so the service alerts its people at 14:06. All of these are expected.
 
 **The fourth run.** After the attempt of Marc the test caller sends three calls to BE at 10:05 with a session of FR: a question for the account of Anna, one for BE58 9990 0000 0979, which nobody holds, and an order of €50 from the account of Anna. All three get the same words.
 
