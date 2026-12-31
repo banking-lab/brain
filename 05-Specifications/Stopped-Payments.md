@@ -66,7 +66,7 @@ If the match is disproved and no other ground is open, credited money is free at
 
 For an ordinary payment between BE and FR, CHK-01 to CHK-12 in [[Payment-Checks]] come first. This part serves every other payment, and what those rules leave open.
 
-SUS-02 is about a bank's own customer. This part is about the payee of an order or the payer of money that arrives, if another bank holds that person's account.
+[[Freeze-Lists]] says which lists each bank uses and from when a new name counts. SUS-02 is about a bank's own customer. This part is about the payee of an order or the payer of money that arrives, if another bank holds that person's account.
 
 1. *Which payments.* Every bank compares both names of an ordinary payment to or from another country and of every international payment, before it sends, credits or passes on the money. For an instant transfer inside the Union neither name is compared with the EU lists meanwhile, as SUS-01 says. FR still compares a cross-border one with the French list within `INSTANT_CHECK_MS`. If the names resemble each other, or the comparison is not finished then, FR refuses the order or answers that the payment cannot be executed.
 2. *An order that is not sent.* Send nothing and keep the hold while the names are compared. The bank can ask its customer or the other bank for a date of birth, an address or another detail, in the words that **What people are told** allows. If the match is disproved, the order goes on. If the alert is still open at the time limit, refuse the order under SUS-08 and lift the hold once.
@@ -216,7 +216,7 @@ The text says nothing about a report or a suspicion. If the authority or the law
 - The money is usable at once, in the same step, unless another restriction, stop or holder event holds it.
 - If the customer's debit for a sent payment waits because of the freeze, **When a restriction ends or narrows** in [[Account-Lifecycle]] decides it. An order that was refused or ended does not come back. The holder can give a new one.
 - MA credits money that waited in restricted suspense once MAD-16 allows it.
-- The bank records which features showed the mistake, so that the same entry does not stop this holder again. The holder is still compared when the entry, the list or the holder's data change.
+- The bank records which features showed the mistake, so that the same entry does not stop this holder again. The holder is still compared when the entry or the holder's data change.
 - The holder gets a letter that says that the freeze has ended and from which day, and that a mistake in the match was the reason. It does not promise that all the money can be used. If another stop still holds a part, the letter says of that part only what SUS-09 allows. If the holder asks for damages, REVIEW decides under *Compensation* in [[Customer-Information]]. European law frees a bank that froze in good faith and without negligence. In France the state answers for damage from a national freeze that a bank carried out in good faith. Whether the comparison was careful is therefore the question.
 
 ## Postings
