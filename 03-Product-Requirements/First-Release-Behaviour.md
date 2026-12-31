@@ -10,7 +10,7 @@ Proposal · 2026-12-31 · Functional specification of [[First-Release]]. The own
 
 | Who | Uses | For |
 |---|---|---|
-| Anna at BE and Marc at FR, the two customers | The screens of their own bank | See the account, pay, read notices and statements |
+| Anna at BE and Marc at FR, the two customers | The screens of their own bank | See the account, pay, read notices and the contract |
 | The staff of each bank | The screens of their bank, or a program interface with the same rights | Set the bank up, admit customers, follow open payments, check the books each day |
 | Three people of the clearing service | A few screens of the service | Let the banks join, keep its settings, watch its passes |
 | An AI agent, in one task | The program interface, under the login of one member of staff | Find out what happened to a payment and report it |
@@ -23,27 +23,27 @@ Proposal · 2026-12-31 · Functional specification of [[First-Release]]. The own
 3. *A rejection.* The bank of Marc stops receiving payments for the day. The payment is rejected, and Anna has her €50 back once and is told so.
 4. *A denied access.* Marc tries his login at the bank of Anna. It lets nobody in and shows nothing about any account.
 
-**What is left out.** Morocco, instant and international payments, standing orders, cards, cash, overdrafts, businesses and joint accounts. No run shows a late order, a frozen account, a death or a payment that somebody denies.
+**What is left out.** Morocco (MA), instant and international payments, standing orders, cards, cash, overdrafts, businesses and joint accounts. No run shows a late order, a frozen account, a death or a payment that somebody denies. The release only recognises such events. It then stops what the rules name and hands the case to a person.
 
 ## For the owner
 
 **Where this stands.** The owner has approved all 130 rules that the first release needs in full. This text puts them together: what each person sees and does, and what the software must do. It is the last piece before the technical design. [[First-Release-Screens]] has the screens, [[First-Release-Parts]] the duties of the software, and this note the four runs.
 
-**What the runs do not show.** Every order comes on an open day before 16:00. No check of a name or a sign of crime raises an alert. No account is frozen, nobody dies and nobody denies a payment. There is no bank MA and no instant payment. If an account is frozen or one of the other events happens all the same, the software stops only what the rules name and gives the case to a person. A later order is taken for the next open day. A payment to MA or an instant one is not offered. The screens for all this are part of the release, although no run shows them.
+**What the runs do not show.** Every order comes on an open day before 16:00. No check of a name or a sign of crime raises an alert. No account is frozen, nobody dies and nobody denies a payment. There is no bank MA and no instant payment. If an account is frozen or one of the other events happens all the same, the software stops only what the rules name and gives the case to a person. A later order is taken for the next open day. A payment to MA or an instant one is not offered. The screens for late orders, alerts and cases for a person are part of the release, although no run shows them.
 
-**What accepting means.** The technical design can begin on this text. It approves no building and no rule. The values in [[First-Run-Values]] are approved later, with the plan of a run. No rule makes the eleven additions in **What this text adds**, so they are accepted with the text. These matter most:
+**What accepting means.** The technical design can begin on this text. It approves no building and no rule. The values in [[First-Run-Values]] are approved later, with the plan of a run. No rule makes the eleven additions in **What this text adds**, so they are accepted with the text. The owner can accept everything or name the rows that should change. These matter most:
 
 | Choice | Why | If the owner says no |
 |---|---|---|
-| An AI agent works under the login of one operator, and the record marks each of its actions as made by a program | It gets the rights of that operator and no others, and nobody confuses the two later | It needs a role of its own, and a rule for it |
-| The judge may read everything of one run except keys and secrets, and change nothing | Otherwise nobody can compare the books, the messages and the records | The judge can only see what the parties hand over |
+| An AI agent works under the login of one operator, and the record marks each of its actions as made by a program | A person has to sign in for it. It is used for one task, but it could do everything that this operator can, for example admit a customer. The record shows that a program acted | It needs a role of its own, and a rule for it |
+| The judge may read everything of one run except keys and secrets, and change nothing | Otherwise the judge cannot compare the books, the messages and the records | The judge can only see what the parties hand over |
 | The payer cannot add a text for the payee | No approved rule gives the payer such a field, although one rule tells the payee “the text sent along” | A short rule for the field comes first |
-| After the rejection in run 3 the bank looks at once at whether it owes Anna anything more | The payment can no longer be carried out, and no second one is sent | The review would start only when the time for the payment has passed |
-| The program interface covers all the work of the staff, also at the service, and not only the operator task | Every step of a run can then be tried and checked in the same way | It holds the operator task only |
+| After the rejection in run 3 the bank looks at once at whether it owes Anna anything more | This release does not send a rejected payment again | The review would start only when the time for the payment has passed |
+| The program interface covers the work of the staff, also at the service, except the check of who was appointed first | Every step of a run can then be tried and checked in the same way. It means more to build and test | It holds the operator task only |
 | An operator writes a report on a payment, and the decision maker sees the case | No rule names either, and the operator task ends with this report | The answer to the task needs another form |
 | The words of the warnings about a name, in **What this text adds** | The rules say what they hold and not how they sound. Nobody has confirmed them legally | Other words, or advice of a lawyer first |
 
-**What follows.** The exact wording of the contracts and notices is still missing. The rules already fix what each one holds, so the wording cannot change a step here. It is written before the technical design is accepted. The design also describes the judge and the faulty banks that it must recognise, see **What it is meant to show** in [[First-Release]].
+**What follows.** The exact wording of the contracts and notices is still missing. The rules already fix what each one holds, so the wording should not change a step here. If it does, this text comes back to the owner. It is written before the technical design is accepted. The design also describes the judge and the faulty banks that it must recognise, see **What it is meant to show** in [[First-Release]].
 
 ## Words
 
