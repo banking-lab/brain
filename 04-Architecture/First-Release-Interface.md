@@ -2,7 +2,7 @@
 
 Proposal · 2026-12-31 · Fifth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
-This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. The supplement to the specification that is being written has to add the actions for three functions here: record what a payer says about a payment, hold back a refund, and write both sentences of N23.
+This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. [[First-Release-Supplement]] adds the rows for a reported key, a cancellation, a denied payment and four more texts. [[First-Release-Design-Choices]] names four actions that this design adds. In every other difference those two count.
 
 ## The form of a call
 
@@ -38,7 +38,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Login blocked | The sign-in, or a session that ended because of a block. It says only that the login is blocked and how to reach the bank (CUS-05, CUS-06) |
 | Not possible at the moment | The call needs a record that cannot be written now |
 
-A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06 and the words to the others work. Both are done at the desk, which also takes reports of customers and of the other side, blocks of a login and denials of a payment.
+A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06, the words to the others and N28 and N29 work. They are done at the desk, which also takes reports of customers and of the other side, blocks of a login and denials of a payment.
 
 Each call that shows or changes something, and each refusal, is an event with the login, the time and the mark *by program* if it is one (CFG-05, OPS-01, OPS-05).
 
@@ -148,26 +148,28 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Read the record of the holder, start an activation, or end the visit with a doubt | Operator with the right to admit | | CUS-03, CUS-04 |
 | Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers with the time of the report and a case number. It never says whether such a login exists. Reports, wrong attempts and blocks are kept by the identifier as it was entered, also if no login has it, so that a later sign-in or report gets the same answers in both cases | | CUS-06 |
 | Read a block and its ground, record which waiting orders are the holder's | Operator, assigned | | CUS-06 |
-| Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. After *has proved* the software tests the **ground for a refund** below. A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people ask for the cancellation with W14 of [[First-Release-Agreements]] over the second path | Operator, assigned | | EXC-07, HND-02 |
+| Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. After *has proved* the software ends an order that was denied and not sent, or tests the **ground for a refund** below. A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people ask for the cancellation with W14 of [[First-Release-Agreements]] over the second path | Operator, assigned | | EXC-07, HND-02 |
 | End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
 | End the block of an employee | Operator | Another | CUS-05 |
 | Record what the person says about the payment, at first and each later time: not ordered, ordered or unclear. Each statement makes the software test the **ground for a refund** below | Operator, assigned | | EXC-07, **What the payer says** |
 | Record that the bank itself found that nobody with authority ordered a payment | Operator, assigned | Another, assigned | EXC-07 |
-| Hold back a refund, because the bank reported a suspicion of fraud by the payer in writing. The function needs an owner and the date of the next check. The proof that the authority received it can follow until the deadline. Without this proof by then the refund runs | Compliance | | EXC-07, **A refund that is held back** |
-| Record at a check of a refund that is held back that the grounds still hold, with the next date, or that they no longer hold. The refund is then due at once | Compliance | | EXC-07 |
-| Write the reason that N04 or N20 leaves to a person | Whoever decided the case | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
+| Write the reason that N04, N20 or N27 leaves to a person | Whoever decided the case, for N27 its operator | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
 | Correct a wrong notice with N23. Whoever found the mistake writes the wrong and the right sentence, and the software adds the rest | Operator | Another reads both sentences | NTC-06 |
 | Send a missing notice late. It keeps its line and its number, and the software makes its own text with the line *late* | Operator, assigned | | NTC-06 |
+| Give the holder on request the proof L07 of a report about a login, with the same time and case number | Operator | | CUS-06 |
 | Record which words were read out on the telephone, to whom and when | Operator | | CUS-06 |
+| Read N26 to the customer by telephone, enter the answer and add papers. The operator sees the order and the four questions, not the reason. The answer goes to compliance at once | Operator, assigned | | CHK-05 |
+| Enter the value that a text lacks, with the record from which it comes | Operator, assigned | | NTC-05 |
+| Record a new address, e-mail address or telephone number that a customer names, or that a text reached somebody else. The software keeps it with its time and does not use it. If the old address is reported as wrong, or a text reached somebody else there, nothing more goes there until a person has decided | Operator | | NTC-06, HND-02 |
 | Record an event, with what the reporter names | Any operator | | HND-01, EXC-07 |
 
 **Ground for a refund (EXC-07).** One of three is enough for a payment that was debited:
 
 1. A denial by the payer is open and in time, and the bank has verified who made it.
-2. A statement of the verified payer is still unclear when its refund deadline ends.
+2. A statement of the verified payer is still unclear at 23:00 on the last day of its deadline or later.
 3. The bank itself found that nobody with authority ordered the payment.
 
-The software tests this after each statement, after the check of the person, after a finding of the bank and in good time before each deadline ends, whichever comes last. If there is a ground, the refund is due and waits for no decision. It runs at once, unless compliance has recorded that it reports a suspicion of fraud in writing. Then it waits for the proof of receipt, at most until its deadline.
+The software tests this after each statement, after the check of the person, after a finding of the bank and at the time before the end of each deadline that [[First-Run-Values]] names, whichever comes last. If there is a ground, the refund is due and waits for no decision. It runs at once, unless compliance has recorded that it sent a written report of a suspicion of fraud. Then it waits for the proof of receipt, at most until 23:00 on the last day of its deadline. In every test from then on, a hold without this proof no longer counts. EXC-07 allows a hold only for grounds that were reported in writing and asks for the proof before the deadline. That the refund already waits between the two is a choice of this design.
 
 The deadline is the end of the next business day after the first statement that denied the payment or was unclear. If the verified payer said in between that the payment was knowingly ordered, only statements after that count. For a finding of the bank it is the end of the next business day after the first of the two people recorded it. It does not wait for the check of the person. If this check ends later, the refund is made on that day and recorded as late. A denial ends only if the verified person who made it says before the refund that the payment was knowingly ordered. That ends the duty only if no other ground is left. A report after 13 months goes to REVIEW, apart from what **After 13 months** in [[Payment-Exception-Basics]] says.
 
@@ -199,18 +201,23 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 | Escalate | Operator, assigned | | CFG-05, HND-02 |
 | Confirm that an own isolated instruction is genuine. The function refuses everybody whom a report about its key suspects | Operator, assigned | Another, assigned | KEY-03 |
 | Read an isolated message, propose its finding | Operator, assigned | Another, assigned | MSG-09, KEY-03 |
-| Compare the list of a reported key with the stored instructions or with what was booked, and record for each line *genuine*, *forged* or *cannot say*. Add what the list lacks. If nobody else is there, somebody whom the report suspects can record *forged* or *cannot say*, but never *genuine* | Operator, assigned | Another, assigned | STK-01 |
-| Enter each line of the list, each result or the statement of midnight while the service reads it out over the second path | Operator, assigned | Another, assigned, who hears the same words | STK-01 |
-| Ask the service for a result over the second path while a key is stopped. The due question becomes a task | Operator, assigned | Another, assigned | STK-01, SCT-21 |
-| Ask the other bank once for the money of a forged item, record such a request and its answer | Operator, assigned | Another, assigned | STK-01, HND-02 |
+| Enter each line of the list, each result, funding event or statement of midnight while the service reads it out over the second path. Each of the two enters it alone. A line counts only if both entries are equal, and then the software books a result once under its own rule | Operator, assigned | Another, assigned, with an entry of the own | STK-01 |
+| Compare the list of an own reported key with the stored instructions, and record for each line *genuine*, *forged* or *cannot say*. Add what the list lacks. *Genuine* from somebody whom the report suspects counts as *cannot say* | Operator, assigned | Another, assigned | STK-01 |
+| Compare the list of a reported key of the service with what arrived and what was booked, and record for each line *the same*, *never given by the service* or *not received here*. The same limit holds for *the same* | Operator, assigned | Another, assigned | STK-01, REC-07 |
+| Ask for the cancellation of an own item, with its ground and the evidence. The software does it by itself after a verified denial, a second sending that it finds, an item without an order, or money that was given back on a false result. If a key of the link was reported, two operators ask over the second path | Operator, assigned | | HND-02, STK-01 |
+| Ask the service for a result over the second path while a key is stopped. The due question becomes a task. *Waits*, *is set apart* and *is not known* book nothing | Operator, assigned | Another, assigned | STK-01, SCT-21 |
+| Ask the other bank once for the money of a forged item, record such a request and its answer. At the bank that hears it the word goes to compliance at once | Operator, assigned | Another, assigned | STK-01, HND-02 |
 
 **Checks (B7),** only for compliance
 
 | Function | Approver | Rules |
 |---|---|---|
 | Read the daily comparison, settle its alerts | | SUS-01 |
+| Hold back a refund, because the bank has sent a written report of a suspicion of fraud by the payer. The function needs the time at which the report was sent, an owner and the date of the next check. The proof that the authority received it can follow until 23:00 on the last day of the deadline. Without this proof the refund runs | | EXC-07, **A refund that is held back** |
+| Record at a check of a refund that is held back that the grounds still hold, with the next date, or that they no longer hold. The refund is then due at once | | EXC-07 |
 | Read an assigned check, disprove or confirm the match | | SEE-01, CHK-03, CHK-04, CHK-10, CHK-11 |
-| Record a suspicion or that there is none, ask the customer at FR | | CHK-05, CHK-12 |
+| Record a suspicion or that there is none. After the word of the other bank about a forged item this is due by the end of the next business day | | CHK-05, CHK-12, STK-01 |
+| Ask the customer at FR with N26, read the answer and decide | | CHK-05 |
 | Record that a report was sent and that it arrived | | CHK-06, CHK-12 |
 | Send or refuse after a silent unit | A second one | CHK-06, CHK-08 |
 | Enter an opposition or an instruction of the unit | | CHK-07 |
@@ -229,6 +236,7 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 | Set the mark | The two people whom the run names | The second of them | BOK-10 |
 | Read the record of a handed-over case, decide it | Its decision maker or the deputy, never in an own case | A second one if money is taken from a customer | HND-01 to HND-03, SCT-07 |
 | Read a long closing, record what follows | Last decision maker or deputy | | LAU-05 |
+| Enter the time of the closing and the expected opening, or that none is known, and send N28 to all customers. Send it anew if a fact of it changes, and N29 after the opening. The software says whether the records can be used | Last decision maker or deputy | | LAU-05 |
 | Read a late cut, record its cause and what is done | Last decision maker or deputy | | BOK-07 |
 
 **Records (B10).** The auditor reads the alerts that a rule names, only on a screen (OPS-04).
@@ -250,7 +258,7 @@ The check of who was appointed first has no function. The last decision maker wr
 | Read an isolated message, propose its finding | Yes | V3 | SVC-04, CLR-05 |
 | Record a report about a key and whom it suspects. The key stops at once. While the service is closed this works at its desk | | V3 | STK-01 |
 | Read the list of a reported key and record that it was given | Yes | V3 | STK-01 |
-| Record what the operators of a bank say about an item: genuine, forged, please cancel, or a question | Yes, after a call back to the recorded contact | V3 | STK-01, HND-02 |
+| Record what the operators of a bank say about a line: genuine, forged or cannot say, the same or not received, what the list lacks, please cancel, or a question | Yes, after a call back to the recorded contact. The word counts from the confirmation of the second person | V3 | STK-01, HND-02 |
 | Read out a result or the position of midnight while the own key is stopped, answer a question of a bank | Yes | V3 | STK-01 |
 | Record why the own key was in nobody else's hands. The functions refuse everybody whom a report suspects | Yes | V3 | STK-01 |
 | End the stop of a key | Yes, and only with both proofs | V3 | STK-01 |

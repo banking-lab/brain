@@ -110,7 +110,7 @@ The service does not reject because of a fault in its own test. It isolates.
 - *The interval* is five minutes for what the service sends by itself: an item, an advice, a rejection, a cancellation, a statement, an opening position, a funding event and a confirmation. [[First-Run-Values]] holds this value. It ends with the receipt.
 - *An answer* is sent once for each question or repeat of it, and never again by itself. If it is lost, the next question brings a new one.
 - *A word of a bank* is repeated every five minutes until its confirmation, and people say it over the second path as well.
-- *A request to cancel* is repeated with the same ID at the times of a question and never under a new ID. The bank sends one in the three cases of **What goes on** in [[Handed-Over-Cases]] and in one of [[Stolen-Key-Stop]]: a verified payer denied the payment, the bank sent it twice, the item carries the key of the bank and the bank has no order for it, or the bank gave money back on a false rejection and the item still waits. For a second item with the ID of the first it sends none. If the key was reported, two people say it over the second path instead.
+- *A request to cancel* is repeated with the same ID at the times of a question and never under a new ID. The bank sends one in the three cases of **What goes on** in [[Handed-Over-Cases]] and in one of [[Stolen-Key-Stop]]: a verified payer denied the payment, the bank sent it twice, the item carries the key of the bank and the bank has no order for it, or the bank gave money back on a false rejection or cancellation and the item still waits. For a second item with the ID of the first it sends none. If the key was reported, two people say it over the second path instead.
 
 ## The second path
 
@@ -135,7 +135,7 @@ The exact words, W01 to W30, stand in [[First-Release-Agreements]]. This table s
 | The list of what a reported key signed, or of what the service sent with its own | W21 | Service to the owner of the key, or to the bank on the link | STK-01 |
 | What two operators found for each line | W22 | Bank to service | STK-01 |
 | Why the key was in nobody else's hands, and that the stop ends | W23, W24 | The owner to the service, the service to both sides of the link | STK-01 |
-| The question of a bank whose key, or whose link, is stopped, and its answer with one of the six states | W27, W28 | Bank and service | STK-01, SCT-21, SVC-07 |
+| The question of a bank whose key, or whose link, is stopped, and its answer with the words of W25 or W26, or *waits*, *is set apart* or *is not known* | W27, W28 | Bank and service | STK-01, SCT-21, SVC-07 |
 | The one request for the money of a forged item, and the answer | W29, W30 | BE and FR | STK-01, HND-02 |
 | Results after a pass, and the position and lines of midnight, while the key of the service is stopped | W25, W26 | Service to the bank on the link | STK-01 |
 | Please cancel an item, if the key of the bank or of the service was reported | W14 | Bank to service | HND-02 |

@@ -19,7 +19,7 @@ This note says how a run goes, what the judge reads and compares, and how the ju
 
 The rehearsal is a run of its own with its own keys, stores and number. The lab keeps its report with every try, side, direction, release and version of the messages. Before the opening of a real run two people of each side confirm this report. The judge compares it with its own verdict on the rehearsal.
 
-**Case runs.** Many rules arise in none of these runs. For each of their public cases there is a short run of its own: the start state of the case, fresh stores, the steps of the case through the director as test caller, and the same readers. The judge compares the end with what the case expects and forbids. Each case gets its own verdict. For NTC-03 the case runs hold at least one refusal that says how to correct it and one without a reason.
+**Case runs.** Many rules arise in none of these runs. For each of their public cases there is a short run of its own: the start state of the case, fresh stores, the steps of the case through the director as test caller, and the same readers. The judge compares the end with what the case expects and forbids. Each case gets its own verdict. For NTC-03 the case runs hold at least one refusal that says how to correct it and one without a reason. Four more cases must be among them, because a wrong bank could pass all four runs without them: a payer whose name is on the list, a payment without any proof until the end of the next business day, a statement that arrives without an answer, and an answer that contradicts the position.
 
 The plan never tells a bank or an operator what will fail. The service knows it only in the rehearsal, where it holds back or doubles something as declared. The director gives an agent only its task.
 
