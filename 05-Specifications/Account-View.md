@@ -70,7 +70,8 @@ The view shows two things apart: what is proven about the payment, and what happ
 | Sent, no result, also after a hold has ended or the money was given back | “Sent. The result is not known yet” |
 | Withdrawn at MA after the sending, no result | “Withdrawn. We do not know yet whether the payment was stopped” |
 | Settled as an ordinary payment, or booked for the payee's bank as an international one | “The bank of the payee has the money”, with the time. For an international one also “We do not know yet whether the payee was credited” |
-| The credit of the payee is proven, or the payment was booked inside one bank | “The payee has been credited”, with the time |
+| Booked inside MA, but the money of the payee stands in restricted suspense | “The payment has been debited. We cannot confirm that the payee has the money”, without a reason |
+| The credit of the payee is proven, or the payment was booked inside one bank to the payee's account | “The payee has been credited”, with the time |
 | Cancelled at the service after the sending and before the settlement | “Sent and then cancelled. The payment did not take place”, with the time |
 | Rejected after sending | “Did not arrive”, with the words of the notice |
 | Came back, wholly or in part | “Came back on” the day, with the amount |

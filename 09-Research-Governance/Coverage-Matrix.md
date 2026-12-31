@@ -85,10 +85,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LIM-02 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | ENT-03 ENT-05 | [[Open-Payment-Limit-Cases]] |
 | LIM-03 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | LIM-02 INS-18 INS-19 UNF-06 | [[Open-Payment-Limit-Cases]] |
 | LOC-01 | [[Same-Bank-Payments]] | policy | S051 S077 S889 | LOC-02 LOC-03 ENT-09 | [[Same-Bank-Payment-Cases]] |
-| LOC-02 | [[Same-Bank-Payments]] | policy | S051 S077 S889 | ENT-08 ENT-09 ACC-02 ACC-03 ACC-04 ACC-05 ACC-07 ACC-27 LOC-04 SUS-01 SUS-02 SUS-04 SUS-08 SUS-10 | [[Same-Bank-Payment-Cases]] |
+| LOC-02 | [[Same-Bank-Payments]] | policy | S051 S077 S889 | ENT-08 ENT-09 ACC-02 ACC-03 ACC-04 ACC-05 ACC-07 ACC-27 ACC-09 ACC-29 LOC-04 SUS-01 SUS-02 SUS-04 SUS-07 SUS-08 SUS-10 | [[Same-Bank-Payment-Cases]] |
 | LOC-03 | [[Same-Bank-Payments]] | policy | S051 S077 S889 | ACC-04 ACC-27 ACC-30 | [[Same-Bank-Payment-Cases]] |
 | LOC-04 | [[Same-Bank-Payments]] | policy | S051 S160 | ENT-05 LIM-02 | [[Same-Bank-Payment-Cases]] |
-| LOC-05 | [[Same-Bank-Payments]] | policy | S250 S856 | R5 LOC-03 ACC-02 ACC-04 MAD-05 MSG-02 SUS-02 SUS-04 SUS-10 | [[Same-Bank-Payment-Cases]] |
+| LOC-05 | [[Same-Bank-Payments]] | policy | S250 S856 | R5 LOC-03 ACC-01 ACC-02 ACC-04 ACC-07 ACC-27 MAD-05 MSG-02 SUS-02 SUS-04 SUS-10 UNF-07 WAP-07 | [[Same-Bank-Payment-Cases]] |
 | LOC-06 | [[Same-Bank-Payments]] | policy | S050 S051 | LOC-02 LOC-05 ACC-05 | [[Same-Bank-Payment-Cases]] |
 | DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | [[Ledger-Cases]] |
 | DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
