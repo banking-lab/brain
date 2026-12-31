@@ -16,6 +16,16 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 
 Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. They build on INF-01, and NCK-03 and SVC-07 also on HND-01 and HND-02. The owner had not approved these three or the 19 rules when this was recorded. No builder release follows.
 
+## 2026-12-30 — Rules for events handed to a person approved
+
+The owner approved the three rules for events that a person must handle in the first release by choosing “Approve the 3 rules”. They are HND-01 to HND-03 in [[Handed-Over-Cases]]. They had passed the independent review recorded below.
+
+The owner was told of these effects, and that the first five carry a legal risk. After the report of a death nobody can order from the account until the bank has checked the report, even if it was false. A payment that waits because of such a report, a stolen login or a stolen key can end unpaid, and the bank answers for it. A stolen login stays blocked even after a false report, until a rule for giving out a new one is approved. If another bank asks for money back, the answer is always no, even if the payee agrees. After a report about the key of the clearing service, a payee gets the money only once the service has confirmed it another way. If a payer reports a wrong payee before the payment is sent, it still goes out. An open case, such as the money of a dead holder, stays where it is until the full rule is approved. CUS-06 in [[First-Customers]], approved the same day, is a rule for giving out a new login.
+
+- Owner approved HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
+
+The line covers the three rules and their prerequisites at that revision only. The entry approves no other rule, among them the longer drafts that [[First-Release]] lists for each event, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
 ## 2026-12-30 — Independent review of the rules for events handed to a person
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined HND-01 to HND-03 in [[Handed-Over-Cases]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Handed-Over-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
@@ -23,6 +33,21 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 - Independent review passed HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
 
 The line covers the three rules and their prerequisites at that revision only. The owner had not approved the three rules when this was recorded. No builder release follows.
+
+## 2026-12-30 — Rules for the customer side approved
+
+The owner approved 19 rules by choosing “Approve all 19 rules” on the question “Approve the 18 customer rules and the completed contract rule?”. They are NTC-01 to NTC-06 in [[Payment-Notices]], SEE-01 to SEE-06 in [[Payment-View]], CUS-01 to CUS-06 in [[First-Customers]] and INF-01 in [[Account-Contract]], completed with the French order. They had passed the independent review recorded below.
+
+The owner was told of these effects first, and that the first four carry a legal risk. A customer whose order or account is blocked reads the same neutral text and not the true reason. The bank names the payee as the payer typed the name. After a report of a stolen login the orders given with it since then wait, and the bank may owe the loss if one was real and misses its deadline. Only made-up people can get an account, and no other provider can look at an account or start a payment. The payer reads that the bank of the payee has the money and never that the payee was credited. A login is handed over only at the bank, and a customer who is locked out cannot order until the next visit. Five wrong attempts block a login for one hour, and five more until a visit.
+
+- Owner approved NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
+- Owner approved NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
+- Owner approved NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
+- Owner approved SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
+- Owner approved SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
+- Owner approved INF-01 031822b3a6911ca5761320ffb49e05c53ba4aebe6ffcff1db8d28fc556a8ce13
+
+Each line covers the rule and its prerequisites at that revision only. The first five cover the 18 new rules. The entry approves no other rule, among them the longer drafts in [[Customer-Information]], [[Account-View]], [[Account-Opening]], [[First-Logins]] and [[Lost-Logins]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
 
 ## 2026-12-30 — Independent review of the rules for the customer side
 

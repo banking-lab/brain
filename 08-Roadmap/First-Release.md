@@ -91,14 +91,14 @@ So the release needs no new legal answer as long as it stays inside these limits
 
 | Step | Rules | What is needed |
 |---|---|---|
-| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. INF-01 has changed since, because the French order could then be read. It passed a new review and goes to the owner with step 4. The other seven stay approved. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
+| 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. INF-01 was completed with the French order later that day, and the owner approved it again with step 4. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
-| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from SYS-08 in step 8, ACC-28, where BOK-02 and REC-07 decide, and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
-| 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Drafted in [[Payment-Notices]] and [[Payment-View]] as short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. They passed the review in [[Customer-Side-Review]] and wait for the owner. Steps 4 to 6 go to the owner together, because their rules name each other |
-| 5 | CUS-01 CUS-02 | Drafted in [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
-| 6 | CUS-03 to CUS-06 | Drafted in [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
+| 3 | HND-01 HND-02 HND-03 | Approved on 30 December, see [[Decision-Log]]. [[Handed-Over-Cases]] stands in for the rest of the right-hand column, apart from ACC-28, where BOK-02 and REC-07 decide, and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
+| 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Done. The owner approved them on 30 December 2026 as [[Payment-Notices]] and [[Payment-View]], short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. [[Customer-Side-Review]] holds the review of steps 4 to 6 |
+| 5 | CUS-01 CUS-02 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
+| 6 | CUS-03 to CUS-06 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
 | 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
-| 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | The first six are drafted in [[Bank-Start]] as short rules for this payment. They stand in for SYS-03, SYS-08, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on them. All 19 passed the reviews in [[Bank-Start-Review]] and [[Name-Check-Service-Review]] and wait for the owner. They also build on the new text of INF-01, and NCK-03 and SVC-07 on HND-01 and HND-02. Those are decided first or together with them |
+| 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | The first six are drafted in [[Bank-Start]] as short rules for this payment. They stand in for SYS-03, SYS-08, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on them. All 19 passed the reviews in [[Bank-Start-Review]] and [[Name-Check-Service-Review]] and wait for the owner. |
 
 These drafts would handle the events of [[Handed-Over-Cases]] to their end. The note itself does not name them, so that a later change of a draft does not undo an approval.
 
@@ -106,7 +106,7 @@ These drafts would handle the events of [[Handed-Over-Cases]] to their end. The 
 |---|---|
 | Death, loss of control, insolvency or a doubt about the identity | ACC-15, ACC-29, ACC-30, OPN-11 |
 | End of an account | ACC-31, ACC-32 |
-| Lost or stolen login, or none that works | CUS-06 for the block and the new login, once it is approved. Otherwise LGN-01 to LGN-04, FLG-04, FLG-05, FLG-07 |
+| Lost or stolen login, or none that works | CUS-06 has the block and the new login and is approved. LGN-01 to LGN-04, FLG-04, FLG-05 and FLG-07 have the rest |
 | Request or question of another bank or the customer | SCT-15 to SCT-17, SCT-19 |
 | Wrong payee | WAP-02, WAP-04 |
 | Fear that the payer is deceived, freeze on the wrong person | SUS-07, SUS-11 |

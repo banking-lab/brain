@@ -187,7 +187,7 @@ No law that was read sets these values, except where the row says so. Some follo
 ## Not in this list
 
 - Choices that the owner has already made, see [[Decision-Log]]. Numbers 4 and 6 were answered on 30 December 2026 and are not used again.
-- Approvals. The 18 rules for the customer side and the completed INF-01 are waiting, see [[Customer-Side-Review]]. HND-01 to HND-03 are waiting too, see [[Handed-Over-Review]], and so are the 19 rules for opening a bank, the name check and the service, see [[Bank-Start-Review]] and [[Name-Check-Service-Review]].
+- Approvals. The 19 rules for opening a bank, the name check and the service are waiting, see [[Bank-Start-Review]] and [[Name-Check-Service-Review]].
 - The settings of a run in [[Operational-Evidence]]. They are chosen when a run is planned.
 - Legal questions. They stay with the researcher or with counsel, see [[Knowledge-Gaps]].
 - Local choices that the text marks as cautious and that no note offers as a question. A reader who wants another result can ask for it at any time.

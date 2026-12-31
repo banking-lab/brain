@@ -72,7 +72,7 @@ Anna looks at the account on Tuesday at 11:00, 13:00 and 17:30 and on Wednesday 
 | Session of an employee | Ends after 15 minutes without activity | CFG-05 |
 | Look through all rights | Every 30 days, first at the set-up | SYS-02 |
 | Longest closing without a decision | Four hours | LAU-05 |
-| Full rules for the events of HND-01 | None for any line of its table, with one exception. For a key of the check link it is NCK-03. For a lost login CUS-06 is the full rule for the block and the new login, once it is approved | HND-01 |
+| Full rules for the events of HND-01 | None for any line of its table, with one exception. For a key of the check link it is NCK-03. For a lost login CUS-06 is the full rule for the block and the new login | HND-01 |
 
 ## Checks
 
