@@ -1,5 +1,28 @@
 # Decision log
 
+## 2026-12-31 — Technical design of the first release accepted
+
+The owner chose “Accept the design as proposed” on the question “Accept the technical design of the first release, or discuss single choices first?”, which is OQ002 in [[Owner-Questions]]. The text is that of commit 9836394c982dc005173318dd780eae6345bb5dad in [[First-Release-Design-Choices]], [[First-Release-Architecture]], [[First-Release-Data]], [[First-Release-Messages]], [[First-Release-Interface]], [[First-Release-Trace]] and [[First-Release-Judge]]. The owner also had a short overview. The other two answers on offer were to discuss single choices first, and to leave the programming languages to the builder.
+
+This fixes five things for the builder: one ordinary computer with free programs, a made-up clock, a made-up sign-in, a message form of the lab, and the programming languages. It also fixes the actions for the staff that the design adds, and one difference from [[First-Release-Supplement]]: a refund after a written report of suspected fraud can wait until 23:00 on its last day for the proof that the authority received the report.
+
+The card carried a shorter wording than OQ002. The message below it named these risks, merged from all five readers:
+
+- One computer means that whoever controls it controls all parties. The effort, the speed, the real message format and a real sign-in are unproven.
+- If the store of a bank stops, payments can end unpaid. If it is lost without a good copy, the bank stays closed for the rest of the run.
+- A refund that waits for the proof is a legal risk for a real bank.
+- A bank can be short of money after it refunds a payment that settles anyway, also when it alone finds that nobody authorised the order, or when one person decides to pay back before the result is proven.
+- One report about a key, even a false one, stops the payments of a bank. Money that should go back can come late, a forged payment received before can settle, who bears that loss is open, and a genuine payment can end unpaid.
+- Account numbers and names are read out by telephone, and addresses lie in a second place. Nobody compared this with the law on personal data.
+- One operator, or an AI agent in that session, can stop an account at once. The software does not check whether the bank may do it, and the functions for the case runs work in any run.
+- Nobody can pay out the money left on a closed account, and the design does not say that the holder first gets a copy of the notices.
+- The judge can misread a rule like the banks, and the four runs alone would not show every wrong bank.
+- Other languages later mean writing the programs again, and the work named for later changes is a judgement. A change of the supplement would mean writing parts of the design again.
+
+Five independent agents had read this version and passed it, on paper only. Nothing has been built or tried. Afterwards only lines on the state changed: the first line of each note, one sentence above the choices, and in [[First-Release-Design-Choices]] and [[First-Release-Messages]] the three places that still called the supplement and some of its words open. The owner accepted the supplement on the same day, see the entry below.
+
+The acceptance approves no rule, no value in [[First-Run-Values]], no building, no new repository and no cost. If the design differs from a rule, the rule decides.
+
 ## 2026-12-31 — Supplement accepted and the second stage of the first release closed
 
 The owner chose “Accept and close the second stage” on the question “Accept the missing screens and texts and close the second stage, the functional specification?”, OQ001 in [[Owner-Questions]]. The answer covers [[First-Release-Supplement]] and [[First-Release-Agreements]] at text revision 7323d1e0842ed8dc37a20a1b663e63698fa1130d6e1a1cc2f75abc3970ff71da, read at commit 7a7185d4bc617e8537f8feaf24afb792683d1cf8. In the agreements it includes all sentences that were added after the owner had accepted the first version: W17 to W30, the changed words of W08 and W14 and the added lines of V01. The functional specification of the first release is complete with this.
