@@ -105,7 +105,7 @@ The vendor writes that the release in use has booked some Returns wrongly for th
 ## What stays open
 
 - *Approved rules would change.* SYS-02 knows no stop of a single function. SCT-04 to SCT-06, SCT-18, EXC-07 and BOK-07 know no booking that waits for two people, and CFG-05 no step that operators prepare. SCT-03 has no check for a stopped function or for an order that could have used a hole, and **After a crash** none for a fault in the sending. The owner must first approve new text for these.
-- *A fault in the clearing service itself* is not covered. SVC-05 in [[Service-Setup]] allows it no new release within a run.
+- *A fault in the clearing service itself* is not covered. SVC-05 in [[Service-Setup]] allows it no new release within a run. For a run that declares it, [[Release-Origin]] drafts how a service changes its release, also in a hurry. A release that is itself false falls under REL-05 there.
 - Question 79 in [[Owner-Choices]] on taking back a wrong credit.
 - Question 77 there decides whether the reports on the failure of a whole system stay in the lab.
 - *Payment law.* The law can ask for money earlier than the proof. S077, Article 87(2) asks for a credit immediately after the receipt, and Article 89(1) for an immediate credit or for a refund without undue delay. The days of the search are proposals and no legal time limit. Whether a Return booked wrongly inside the bank falls under these articles was not settled. It can change who bears a harm.

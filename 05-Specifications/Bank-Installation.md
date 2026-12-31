@@ -29,6 +29,7 @@ SYS-01, SYS-02 and SYS-05 stand in [[Bank-Administrators]], with the parts **Fir
 The bank opens only if all of these are recorded:
 
 - one configuration version in force, with the bank's own name, country, currency and time zone. It also holds every value without which an order goes to REVIEW: the limit of the bank for one order, or the statement that there is none, the calendar of open days, and for each product that is on the entry in the directory and the flags for sending and receiving
+- the check of the installed release under REL-02 in [[Release-Origin]], made before anything of it ran
 - the link to its identity provider, tested with one accepted and one refused sign-in
 - two administrators, and two reserve approvers whose identifiers the last decision maker has confirmed
 - an internal auditor, who receives the alerts that this note names. What the auditor may read is in STF-06 of [[Bank-People]]
@@ -72,7 +73,7 @@ Every closing is a case with an owner and an alert under OPS-03. If it lasts bey
 
 ## Upgrade
 
-1. **Before.** The change is proposed and approved under SYS-02. The bank checks that the release is the one that the vendor published. It checks that the release can read the bank's store and still speaks a message version that each other bank and service has agreed, see **Across releases** in [[Message-Contracts]]. If one check fails, the new release does not start, and the old one goes on.
+1. **Before.** The change is proposed and approved under SYS-02. The bank checks that the release is the one that the vendor published. REL-02 in [[Release-Origin]] says what proves this, and REL-04 what happens without the proof. It checks that the release can read the bank's store and still speaks a message version that each other bank and service has agreed, see **Across releases** in [[Message-Contracts]]. If one check fails, the new release does not start, and the old one goes on.
 2. **Cut.** The bank closes. The old release finishes or records what it began. The bank takes a backup and a list of all balances, holds, suspense items, restrictions, limits used, orders and messages with their state and keys, open cases, alerts and losses, rights and the next numbers.
 3. **One generation acts.** From the cut until the end only the newest generation can book or send. Every exit for money or messages refuses an older one, also if an old process wakes up later.
 4. **After.** The new release makes the same list before it books or enters anything else. The link checks of KEY-07 follow and count as a step of the upgrade. The bank opens only if both lists agree and every difference that the release announced is explained. A missing value is never read as zero, none or unlimited.
@@ -137,5 +138,5 @@ Money at a clearing service follows the opening position and the funding events 
 - **A list for an interval.** No approved rule lets a bank ask a service or FR for all its items in a period. Without it SYS-08 often ends inconclusive. The list needs a change to approved clearing and message rules, so it is its own task in the [work queue](../09-Research-Governance/Work-Queue.json).
 - **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service and stay. [[Account-At-FR-Ends]] drafts the end of its account at FR. Its money, open items, debts to customers and evidence would need rules first.
 - **Values.** The limit for a session, the end of an unused proof, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. Only after the loss of a site does [[Site-Loss]] propose times. A test that needs one is inconclusive until the bank declares it.
-- **An upgrade of the simulated services.** Only the banks are covered here.
+- **An upgrade of the simulated services.** Only the banks are covered here. REL-07 to REL-10 in [[Release-Origin]] draft it for a service.
 - **MA.** The duties on information systems that the Moroccan supervisor sets have been read only in part, see [[Site-Loss-Evidence]]. The rules here are lab choices at all three banks.
