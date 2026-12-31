@@ -1,6 +1,6 @@
 # Design review
 
-This note says how a design is reviewed before the owner accepts it and before anybody builds from it. The owner asked for the six roles and for this workflow on 31 December 2026, see [[Decision-Log]].
+This note says how a design is reviewed before the owner accepts it and before anybody builds from it. The owner asked for the roles and for this workflow on 31 December 2026, and for the data architect later on that day, see [[Decision-Log]].
 
 It covers architecture, data, interfaces, screens and what a builder gets. Rules and their cases go through [review-specification](../.agents/skills/review-specification/SKILL.md), and rules stand above every design. The checks in [[Definition-Of-Ready]] stay as they are. A row of the [work queue](Work-Queue.json) says when a review must come before a next step.
 
@@ -12,6 +12,7 @@ It covers architecture, data, interfaces, screens and what a builder gets. Rules
 | [Technical architect](../.agents/skills/technical-architect/SKILL.md) | Could it run as written, and would somebody notice when it does not? |
 | [Security architect](../.agents/skills/security-architect/SKILL.md) | What can somebody do who should not, and would it be seen? |
 | [Backend architect](../.agents/skills/backend-architect/SKILL.md) | Do data, states and functions carry out the rules, also when things come twice, late or not at all? |
+| [Data architect](../.agents/skills/data-architect/SKILL.md) | Does each fact have one home, one meaning and one owner until it is removed? |
 | [Frontend architect](../.agents/skills/frontend-architect/SKILL.md) | Can each person do the task without being misled, and can the screens be built from the text? |
 | [Developer experience expert](../.agents/skills/developer-experience/SKILL.md) | How soon can a builder or a caller do the right thing, and notice the wrong one? |
 
@@ -19,12 +20,15 @@ It covers architecture, data, interfaces, screens and what a builder gets. Rules
 
 | What is new or changed | Roles |
 |---|---|
-| A release, its scope, a new party or a new product | All six |
+| A release, its scope, a new party or a new product | All seven |
 | Programs, connections, start and stop, a chosen product, the clock | Technical, security |
-| Tables, states, bookings, messages | Backend. Security too if a right, a key or personal data is touched |
+| Logs, measurements, traces and alerts | Technical, data, security |
+| A batch job or a file | Data, backend, technical |
+| Tables, states, bookings, messages | Backend, data. Security too if a right, a key or personal data is touched |
 | Functions of the interface | Backend, developer experience. Frontend too if a screen uses them |
 | Screens and their texts | Frontend. Security too for sign-in, consent and sessions |
-| What a builder gets, a command line, an SDK | Developer experience, solution |
+| A command line or an SDK | Developer experience, frontend, security, backend |
+| What a builder gets | Developer experience, solution |
 | The judge, its checks, the lab around a run, the plan of the runs | Technical, security, solution |
 | Sign-in, rights, keys, an AI agent as a user | Security, backend |
 | A design principle, new or changed | The roles whose question it touches, for every design that is accepted and not yet built |
@@ -34,7 +38,7 @@ If a change fits two rows, both count. When in doubt ask one role more.
 
 ## The steps
 
-1. **Set the frame.** Whoever runs the review names the commit, the notes to read, what the owner has already accepted and what happens next, such as a trial. It gives each of the [[Design-Principles]] to the roles that must judge it, or says why it does not apply here. If none is recorded, it says so, and the review goes on unless its task waits for them. The author of a design neither reviews it nor runs its review.
+1. **Set the frame.** Whoever runs the review names the commit, the notes to read, what the owner has already accepted and what happens next, such as a trial. It gives each of the [[Design-Principles]] to the roles that must judge it, or says why it does not apply here. If none is recorded, it says so, and the review goes on unless its task waits for them. The author of a design neither reviews it nor runs its review. A role may advise the author while the text is written. Its reading of that part then does not count, and a fresh session of the same role reads it.
 2. **Read apart.** Each role works in a fresh session that only reads. It gets the frame and its skill, and neither the reasons of the author nor the findings of another role. Before it opens the design it writes from the rules and the decisions what it expects to find. Then it does the walks of its skill and goes through the design principles one by one. For each it says *kept* with the place, *broken* with a finding, or *not my question*. It may not give the last answer for a principle that the frame gave to it.
 3. **Report.** Each role returns its findings in the form below, what it did not read, and each risk that the owner should know. *Nothing found* is a good result if it says what was tried.
 4. **Check each finding.** Whoever runs the review opens the place that is named and marks the finding *confirmed*, *wrong*, *already accepted* or *same as another*. A finding counts by its evidence and not by the number of roles that share it. The role that made it sees the reason if it is refused. If the role still disagrees, a second reader who knows neither side decides.
@@ -69,4 +73,4 @@ A later change reopens only the roles that the table names for it. The review ap
 
 ## Does it help?
 
-Nobody knows yet whether six roles find more than one good reader. The first use therefore sets a reader without a role beside them on the same commit. The record says which confirmed findings only a role made, which only the plain reader made, and how many were wrong. If a role brings nothing in two releases, drop it.
+Nobody knows yet whether these roles find more than one good reader. The first use therefore sets a reader without a role beside them on the same commit. The record says which confirmed findings only a role made, which only the plain reader made, and how many were wrong. If a role brings nothing in two releases, drop it.

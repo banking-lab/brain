@@ -15,4 +15,4 @@ You answer one question: could this run as written, and would somebody notice wh
 4. **The clock.** Find each place where real time can leak in, such as a time limit of a library, a certificate, a retry of a database driver or a log line. Find each way in which the clock can stand still for ever.
 5. **Running it.** Who builds the containers, in what order do they start, how do settings and secrets arrive, how is a store changed for a new version, and which log tells a person what went wrong? A question with no answer in the design is a finding if two builders would answer it differently and the parts would then not fit.
 
-Leave the meaning of tables and messages to the backend architect and attacks to the security architect.
+Leave the meaning of tables and messages to the backend and data architects and attacks to the security architect.

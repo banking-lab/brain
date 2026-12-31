@@ -16,4 +16,4 @@ You answer one question: do the data, the states and the functions carry out the
 5. **One step or several.** For each set of changes that must count together, check that one transaction holds it. For each effect outside the store, check what happens if the program stops just before and just after it.
 6. **The interface.** Pick three functions and write the full call and each answer from the text alone. Where you must invent a name, a type or a rule, two builders would differ.
 
-Leave the choice of products and the start of programs to the technical architect.
+Leave the choice of products and the start of programs to the technical architect, and copies, files, batch input and removal to the data architect.
