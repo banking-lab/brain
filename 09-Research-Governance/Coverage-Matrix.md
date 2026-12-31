@@ -453,7 +453,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
 | SIT-01 | [[Site-Loss]] | policy | S442 S613 S614 S780 S776 S777 S778 S779 | OPS-01 KEY-01 KEY-02 SYS-04 LAU-02 | [[Site-Loss-Cases]] |
 | SIT-02 | [[Site-Loss]] | policy | S442 S613 S780 S776 | SIT-01 SYS-01 SYS-05 OPS-01 | [[Site-Loss-Cases]] |
-| SIT-03 | [[Site-Loss]] | policy | S613 | SIT-02 OPS-01 SYS-08 KEY-02 KEY-04 KEY-05 KEY-07 KEY-08 SCT-21 LAU-02 LAU-06 | [[Site-Loss-Cases]] |
+| SIT-03 | [[Site-Loss]] | policy | S613 | SIT-02 OPS-01 SYS-08 KEY-02 KEY-04 KEY-05 KEY-07 KEY-08 SCT-21 LAU-02 LAU-06 LST-05 | [[Site-Loss-Cases]] |
 | SIT-04 | [[Site-Loss]] | policy | S613 S690 S780 S776 | SIT-02 SYS-09 LGN-01 BRO-05 SCT-05 FBK-02 DLK-01 DLK-08 INF-09 LAU-05 CUS-06 | [[Site-Loss-Cases]] |
 | SIT-05 | [[Site-Loss]] | policy | S442 S613 S614 S690 S780 S776 S778 S779 | SIT-03 SIT-04 SCT-04 FBK-02 | [[Site-Loss-Cases]] |
 | SIT-06 | [[Site-Loss]] | policy | S780 S776 | SIT-03 SYS-02 SYS-05 CFG-05 DAY-01 DAY-03 SUS-09 | [[Site-Loss-Cases]] |
