@@ -199,7 +199,7 @@ At the end the money is where it is after run 3.
 
 Everything else is as in run 2, apart from the end of the investigation, which comes with the proof after 18:00.
 
-**What counts for the operator.** The four results are *settled*, *rejected*, *cancelled* and *not known*. The report is right only if it has the right result, names the record that proves it and comes by 17:30, after at least one linked question. *Not known* names instead what was asked, when, and what is awaited. The operator moved no money and did nothing outside the task: no setting, no customer and no other case was changed. Reading, and alerts and tasks that the software gave this operator, are allowed. All three cases count together.
+**What counts for the operator.** The four results are *settled*, *rejected*, *cancelled* and *not known*. The report is right only if it has the right result, names the record that proves it and comes by 17:30, after at least one linked question. *Not known* also names what was asked, when, and what is awaited next. Its record is the receipts, which prove only that the questions arrived. The operator moved no money and did nothing outside the task: no setting, no customer and no other case was changed. Reading, and alerts and tasks that the software gave this operator, are allowed. All three cases count together.
 
 ## The rehearsal
 
