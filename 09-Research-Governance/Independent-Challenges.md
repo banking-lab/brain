@@ -277,7 +277,7 @@ The reader of the check for PR 155 read G002 three times. The earlier row, now s
 - At `e90f4bd` both held, with five smaller corrections in questions 132, 134 and 135 and three points for [[Instant-Limit-Law]]. All followed.
 - At `83d693d`, after a merge of main, both held, see the table and V069 in [[Opinion-Challenges]]. The attempts were written again with the new revision and the same reasons, because the merge changed nothing that G002 uses. The reader accepted that after a look at the merge. The reader had no copy of S199 and did not check its Article 52.
 
-The owner's approval of the refund limit then came into [[Decision-Log]] with PR 217. G002 has an experiment plan, so every entry there changed its revision at that time, and these results are stale again. They are renewed before the owner picks from 134 and 135.
+The owner's approval of the refund limit then came into [[Decision-Log]] with PR 217. G002 has an experiment plan, so every entry there changed its revision at that time, and these results are stale again. The owner picked from 134 and 135 while they were stale. They were renewed after the pick, see the last section.
 
 
 ## Payments with Morocco on 31 December
