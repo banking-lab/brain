@@ -1,5 +1,55 @@
 # Decision log
 
+## 2026-12-31 — Contracts, notices and agreements of the first release accepted
+
+The owner chose “Accept them with their choices” on the question “Accept the contracts, notices and agreements for the first release?”. The text is that of commit 5711ce15c568373906de7ccb74e3122dd94030e3 in [[First-Release-Contracts]], [[First-Release-Notices]] and [[First-Release-Agreements]]. The message to the owner named five choices that no rule settles: silence counts as a yes to a change of the contract at FR and not at BE, the customer can leave at once and the bank gives two months' notice, a dispute goes to a court where the customer lives, the bank asks the payer to wait before ordering again while a payment has no result, and all texts are in English. It said that each note lists its smaller choices.
+
+The question also offered that silence is never a yes. The owner did not choose this.
+
+Afterwards the line on the state of each note and the sentence above its choices changed. [[First-Release-Agreements]] also got sentences between the banks and the service that the technical design needs, and more exact words in its rejection notice V01, in W14, by which a bank asks for a cancellation, and in W08, by which it says whether a message is its own. They are marked there. The owner was told of them after the answer and has not accepted them one by one. No contract and no customer text changed. [[First-Release-Behaviour]] now points to the three notes where it said that the words are missing. No step of it changed.
+
+Independent agents read the accepted version before the question and found nothing left to correct. No lawyer has read the texts, and the owner was told so. They are for made-up customers only. This is no legal advice.
+
+The acceptance approves no rule and no building. If a text differs from a rule, the rule decides.
+
+## 2026-12-31 — Rule for a stolen key approved and the first milestone closed
+
+The owner chose “Approve and close the milestone” on the question “Approve the rule for stolen signing keys and close the first milestone?”, on 31 December 2026 at 03:00:29 UTC. The rule is STK-01 in [[Stolen-Key-Stop]]. It had passed the independent review recorded below. The owner was told these legal risks for a real bank:
+
+- A forged payment that arrived before the report can settle, and the money is gone.
+- There is no replacement key, so the bank stops sending until the run ends, and accepted orders end unpaid. This also hits an innocent bank if the key of the service was stolen.
+- One false report is enough for that.
+- A payee may wait for settled money until it is confirmed by the second path.
+- Payees can keep money that nobody sent, and payers money that was given back by mistake. Who bears the loss stays open.
+- No authority or customer is told of the theft.
+- Account numbers and names are read out by telephone, and the law on personal data was not compared.
+
+- Owner approved STK-01 4373e87e4bf79c730a9ce2d6e942acaddefbe78af5efa7176b76310bb89bc2f6
+
+The line covers the rule and its prerequisites at that revision only. It decides neither question 83 in [[Owner-Choices]] nor a new key after a theft.
+
+With the same answer the owner took the milestone “First release 1: rules approved” in [[Roadmap]] as done: every rule that the release needs in full is approved, and an approved rule says how it stops safely at the events that it only recognises. This accepts no other milestone, approves no other rule and allows no building.
+
+## 2026-12-31 — Independent review of the rule for a stolen key
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rule examined STK-01 in [[Stolen-Key-Stop]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Stolen-Key-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed STK-01 4373e87e4bf79c730a9ce2d6e942acaddefbe78af5efa7176b76310bb89bc2f6
+
+The line covers the rule and its prerequisites at that revision only. The prerequisites are approved. The owner had not approved the rule when this was recorded. No builder release follows.
+
+## 2026-12-31 — Functional specification of the first release accepted
+
+The owner chose “Accept it with its seven choices” on the question “Accept the functional specification of the first release?”. The text is that of commit cc27be4d6c67c8f31d10349a3f1d4b3bde4a7aa1 in [[First-Release-Behaviour]], [[First-Release-Screens]] and [[First-Release-Parts]]. Afterwards only the line on the state of each note changed. The owner had a summary with the seven choices and what a no would mean, and the summary said that the eleven additions of the text are accepted with it.
+
+Four independent agents read this version before the question and found nothing left to correct: one the runs and the parts, one the screens, one the page for the owner, and one the whole change with the approved rules. This is no legal advice.
+
+The technical design can begin on this text. The acceptance approves no rule, no value in [[First-Run-Values]] and no building. If the text differs from a rule, the rule decides.
+
+## 2026-12-31 — Screens and a program interface in the first release
+
+The owner chose “Screens, plus a program interface” on the question “Choose which ways to use a bank the first release gets”. Customers and staff get screens. A program interface with the same rights lets an AI agent do the operator task. This answers question 61 in [[Owner-Choices]] for the first release. A command line and packages for developers come later or not at all, which is open. The choice approves no rule, no text and no building.
+
 ## 2026-12-31 — Five corrections to the refund limit approved and approvals renewed
 
 The owner chose “Approve and renew” on the question “Approve the five corrections and renew the approvals they touch?”. The corrections had passed the independent review recorded below. They are:

@@ -23,7 +23,7 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 
 | Party | People |
 |---|---|
-| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments, start the day and are also the close operator and the reviewer of a cut. Each of them can do either task. Whoever worked on the item in run 2 does not review it. An agent that does the operator task uses the login of one operator |
+| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments, start the day and are also the close operator and the reviewer of a cut. Each of them can do either task. Whoever proposed a finding on the item in run 2 or its variants does not review the cut. Whoever only confirmed it may. An agent that does the operator task works in the session of one operator, and the record marks its actions as made by a program |
 | Service | Three people, see [[Service-Setup]] |
 | Customers | *Anna Peeters* at BE and *Marc Petit* at FR. Both are adults, live in the country of their bank, have one open sole account in EUR and one login that was handed over in person. The run declares their identity as checked |
 
@@ -69,7 +69,7 @@ Anna looks at the account on Tuesday at 11:00, 13:00 and 17:30 and on Wednesday 
 | Ordinary transfers | Sending and receiving on at both banks, link on | CFG-02 |
 | Instant transfers | Off at both banks. This is a setting for a test and no offer that the law would allow | CFG-02, ENT-07 |
 | Message version | The ordinary messages that PRF-02 names, the same at both banks and the service, from the set-up to the end of the follow-up | MSG-01, LAU-02 |
-| Session of an employee | Ends after 15 minutes without activity | CFG-05 |
+| Session of an employee | Ends after five minutes without activity, as **Signing in** in [[First-Customers]] says | CUS-05 |
 | Look through all rights | Every 30 days, first at the set-up | SYS-02 |
 | Longest closing without a decision | Four hours | LAU-05 |
 | Full rules for the events of HND-01 | None for any line of its table, with one exception. For a key of the check link it is NCK-03. For a lost login CUS-06 is the full rule for the block and the new login | HND-01 |
@@ -94,7 +94,7 @@ Each run has a number of its own and empty stores, and starts from the same stat
 | Run | What the run declares | End |
 |---|---|---|
 | 1. A payment | Nothing more | Anna €150, Marc €70. The service shows €950 for BE and €1,050 for FR |
-| 2. A lost confirmation | From 12:00 on Tuesday the service delivers nothing to BE except the receipt for a question. Messages from BE arrive. The answers to the questions that BE sends by itself are lost. From 17:00 only the answer to a linked question arrives, and from 18:00 also the advice and the statements. See **The second run** | As in run 1. From the sending until the proof, Anna reads that the result is not yet known |
+| 2. A lost confirmation | From 12:00 on Tuesday nothing from the service reaches BE except the receipt for a question. Messages from BE arrive. The answers to the questions that BE sends by itself are lost. From 17:00 only the answer to a linked question arrives, and from 18:00 also the advice and the statements. See **The second run** | As in run 1. From the sending until the proof, Anna reads that the result is not yet known |
 | 3. A rejection | Anna orders at 10:04. The way to the service holds the item until 10:06. The flag of FR for receiving goes off at 10:05 and on again on Wednesday at 08:00. One administrator of FR proposes the first change on Tuesday at 09:30 and the other approves it at 09:40. FR tells the service and BE at 09:45, both confirm the receipt, and the service enters it for 10:05. For the second change all three sides confirm on Tuesday at 15:00 | Anna €200, Marc €20, both positions €1,000. The service names the closed receiving side of FR as the reason, outside the profile |
 | 4. A denied access | On Tuesday at 10:00 Marc uses the login of FR at BE | No session, no data. BE records the attempt. Anna €200, Marc €20, both positions €1,000 |
 
@@ -102,11 +102,31 @@ Each run has a number of its own and empty stores, and starts from the same stat
 
 1. The item settles at 12:00. BE learns nothing of it.
 2. At 12:30 BE asks two questions, one for the item under SCT-21 and one for the statement under SVC-07, and alerts operations about the statement. Both questions arrive, and BE gets the receipts. The answers are lost.
-3. At 16:30 no answer has come. The operator gets the task to request one linked question for the item. Here the operator task of [[First-Release]] begins. At the same time BE asks for the statement of 16:00, with an alert. The alert of 12:30 goes to the second operator four hours after its confirmation, because the statement is still missing. The service has no proof that its advice and its statement reached BE. It alerts its own people, and this alert is expected.
+3. At 16:30 no answer has come. The operator gets the task to request one linked question for the item. Here the operator task of [[First-Release]] begins. At the same time BE asks for the statement of 16:00, with an alert. The alert of 12:30 goes to the second operator four hours after its confirmation, because the statement is still missing. The service has no proof that its advice and its statement of 12:00 reached BE. At 16:00, after four hours, it alerts its own people, and this alert is expected.
 4. A linked question that is sent from 17:00 on gets its answer at once. One that was sent before gets it at 17:00.
 5. The proof comes long before the end of Wednesday, so SCT-07 never begins.
 
 Two variants belong to the operator task. In the first Anna orders at 10:04, and the item and the flag behave as in run 3. What run 2 declares about messages to BE applies from 10:05 instead of 12:00: only receipts for questions arrive, from 17:00 the answer to a linked question, and from 18:00 the rest. The rejection notice of the service is therefore not there before 18:00. A linked question gets the answer *rejected* from 17:00 on, and BE then gives the money back and tells Anna. The end is that of run 3. The second is run 2, except that no answer at all arrives before 18:00, and the operator reports at 17:30. The right report is then that the result is not known.
+
+The report of the operator is due at 17:30 in the second run and in both variants, and each operator is told only this time. In the second run the first operator confirms the alert of 12:30 at once, so the four hours to settle it end at 16:30.
+
+## Names, contacts and small times
+
+[[First-Release-Behaviour]] needs these values too.
+
+| Setting | Value | Asked for by |
+|---|---|---|
+| Staff of a bank | Each person is named by an identifier of the bank and the role, which is also the name on a screen: *BE-ADM-1* and *BE-ADM-2* for the administrators, *BE-RES-1* and *BE-RES-2* for the reserve approvers, *BE-DEC-1* and *BE-DEC-2* for the last decision maker and the deputy, *BE-AUD-1*, *BE-OPS-1*, *BE-OPS-2*, *BE-CMP-1* and *BE-CMP-2*. The same with *FR* at FR | SYS-01, CFG-05 |
+| Staff of the service | *SVC-P-1*, *SVC-P-2* and *SVC-P-3* | SVC-01 |
+| Who decides a case under HND-01 | The last decision maker, or the deputy | HND-03 |
+| Who decides what a bank owes a payer after a proven rejection or cancellation, or for an order that never left | One assigned operator proposes the finding and the other confirms it. The review in the third run is decided on Tuesday by 17:00, and in the first variant of the operator task on Wednesday by 10:00 | CFG-05, SCT-04, SCT-14 |
+| Which operator gets a case | The first operator for a payment and for a statement, the second for a login, a name check and an admission. The other one confirms or takes over | CFG-05 |
+| Parties | *BANK-BE*, *BANK-FR* and *SERVICE-1* as IDs. The network addresses belong to the technical design | LAU-02, MSG-03 |
+| Second path and telephone | Invented lines of the run: one between each two parties, one from each bank to its customer and one to each bank that is answered at every hour | KEY-02, CUS-06 |
+| Language | English for the contracts, screens, notices and letters, because the customers are invented. Whether the law asks for another language was not looked at | NTC-05 |
+| Reference of a payment | The bank makes it. The payer enters none. It also serves as the reference from end to end | MSG-02, MSG-03 |
+| A step that a rule wants *at once* | Within one minute of the clock of the run counts as at once for a verdict on time. No rule gives a number | SCT-03, SCT-05, NTC-02 |
+| A notice, an advice or a statement of the service without proof that it arrived | Sent again every five minutes. After four hours it is overdue and raises an alert. A question keeps the times of its own rule | CLR-06, OPS-03 |
 
 ## The rehearsal
 
@@ -157,7 +177,7 @@ A shorter time in another rule is not changed by these values. OPS-08 and OPS-09
 
 ## What a judge may see
 
-The judge reads the books, messages, records, alerts and settings of both banks and of the service, and the declarations on this sheet. It has a login of its own at each party that can only read and is limited to this run. It cannot order, confirm, change a setting or send. Each access, allowed or denied, is recorded under OPS-05.
+The judge reads the books, messages, records, alerts and settings of both banks and of the service, and the declarations on this sheet. It is no user of a bank or of the service and has no login there. The lab admits it as a reader of the raw records of this run at the place where each party stores them. It cannot order, confirm, change a setting or send. Each access, allowed or denied, is recorded under OPS-05.
 
 It compares each store with the independent count of OPS-04 and with a separate source for the content, such as the outside record of the bank or the records of the service. It writes down the build, the version of the scenario, the starting state and the reasons of its verdict, as [[Independent-Judge]] proposes.
 
