@@ -345,6 +345,10 @@
         "transactionId",
         "endToEnd"
        ]
+      },
+      "returnId": {
+       "$ref": "#/$defs/id",
+       "description": "Only if the item is a Return: its own ID. The field original then names the first payment."
       }
      },
      "required": [
@@ -446,6 +450,10 @@
       },
       "earlierQuestion": {
        "$ref": "#/$defs/id"
+      },
+      "returnId": {
+       "$ref": "#/$defs/id",
+       "description": "Only if the item is a Return: its own ID. The field original then names the first payment."
       }
      },
      "required": [
@@ -537,6 +545,18 @@
      "required": [
       "questionId",
       "purpose"
+     ],
+     "oneOf": [
+      {
+       "required": [
+        "statementNumber"
+       ]
+      },
+      {
+       "required": [
+        "settlementId"
+       ]
+      }
      ]
     }
    },
@@ -1073,6 +1093,10 @@
       },
       "positionAfter": {
        "$ref": "#/$defs/cents"
+      },
+      "returnId": {
+       "$ref": "#/$defs/id",
+       "description": "Only if the item is a Return: its own ID. The field original then names the first payment."
       }
      },
      "required": [
@@ -1190,6 +1214,10 @@
       "code": {
        "type": "string",
        "pattern": "^[A-Z0-9]{4}$"
+      },
+      "returnId": {
+       "$ref": "#/$defs/id",
+       "description": "Only if the item is a Return: its own ID. The field original then names the first payment."
       }
      },
      "required": [
@@ -1305,6 +1333,10 @@
       },
       "closing": {
        "type": "string"
+      },
+      "returnId": {
+       "$ref": "#/$defs/id",
+       "description": "Only if the item is a Return: its own ID. The field original then names the first payment."
       }
      },
      "required": [
@@ -1417,6 +1449,10 @@
       },
       "nothingSettled": {
        "const": true
+      },
+      "returnId": {
+       "$ref": "#/$defs/id",
+       "description": "Only if the item is a Return: its own ID. The field original then names the first payment."
       }
      },
      "required": [
@@ -1541,12 +1577,49 @@
           },
           "endToEnd": {
            "$ref": "#/$defs/id"
+          },
+          "returnId": {
+           "$ref": "#/$defs/id"
           }
          },
          "required": [
-          "messageId",
-          "transactionId",
-          "endToEnd"
+          "messageId"
+         ],
+         "oneOf": [
+          {
+           "required": [
+            "returnId"
+           ],
+           "not": {
+            "anyOf": [
+             {
+              "required": [
+               "transactionId"
+              ]
+             },
+             {
+              "required": [
+               "endToEnd"
+              ]
+             }
+            ]
+           }
+          },
+          {
+           "required": [
+            "transactionId",
+            "endToEnd"
+           ],
+           "not": {
+            "anyOf": [
+             {
+              "required": [
+               "returnId"
+              ]
+             }
+            ]
+           }
+          }
          ]
         },
         "original": {
@@ -1585,6 +1658,10 @@
       },
       "at": {
        "$ref": "#/$defs/instant"
+      },
+      "returnId": {
+       "$ref": "#/$defs/id",
+       "description": "Only if the item is a Return: its own ID."
       }
      },
      "required": [
@@ -1592,6 +1669,108 @@
       "to",
       "state",
       "at"
+     ],
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "state": {
+          "enum": [
+           "settled"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ]
+       },
+       "then": {
+        "required": [
+         "entry"
+        ],
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "reason"
+           ]
+          },
+          {
+           "required": [
+            "nothingSettled"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "state": {
+          "enum": [
+           "rejected",
+           "cancelled"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ]
+       },
+       "then": {
+        "required": [
+         "reason",
+         "nothingSettled"
+        ],
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "entry"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "state": {
+          "enum": [
+           "waiting",
+           "isolated",
+           "no-such-item"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ]
+       },
+       "then": {
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "entry"
+           ]
+          },
+          {
+           "required": [
+            "reason"
+           ]
+          },
+          {
+           "required": [
+            "nothingSettled"
+           ]
+          }
+         ]
+        }
+       }
+      }
      ]
     }
    },
@@ -1791,12 +1970,49 @@
            },
            "endToEnd": {
             "$ref": "#/$defs/id"
+           },
+           "returnId": {
+            "$ref": "#/$defs/id"
            }
           },
           "required": [
-           "messageId",
-           "transactionId",
-           "endToEnd"
+           "messageId"
+          ],
+          "oneOf": [
+           {
+            "required": [
+             "returnId"
+            ],
+            "not": {
+             "anyOf": [
+              {
+               "required": [
+                "transactionId"
+               ]
+              },
+              {
+               "required": [
+                "endToEnd"
+               ]
+              }
+             ]
+            }
+           },
+           {
+            "required": [
+             "transactionId",
+             "endToEnd"
+            ],
+            "not": {
+             "anyOf": [
+              {
+               "required": [
+                "returnId"
+               ]
+              }
+             ]
+            }
+           }
           ]
          },
          "original": {
@@ -2004,7 +2220,9 @@
        ]
       },
       "name": {
-       "type": "string"
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 140
       },
       "reason": {
        "type": "string"
@@ -2013,6 +2231,88 @@
      "required": [
       "checkId",
       "result"
+     ],
+     "allOf": [
+      {
+       "if": {
+        "properties": {
+         "result": {
+          "const": "almost"
+         }
+        },
+        "required": [
+         "result"
+        ]
+       },
+       "then": {
+        "required": [
+         "name"
+        ],
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "reason"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "result": {
+          "enum": [
+           "match",
+           "no-match"
+          ]
+         }
+        },
+        "required": [
+         "result"
+        ]
+       },
+       "then": {
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "name"
+           ]
+          },
+          {
+           "required": [
+            "reason"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      {
+       "if": {
+        "properties": {
+         "result": {
+          "const": "cannot-check"
+         }
+        },
+        "required": [
+         "result"
+        ]
+       },
+       "then": {
+        "not": {
+         "anyOf": [
+          {
+           "required": [
+            "name"
+           ]
+          }
+         ]
+        }
+       }
+      }
      ]
     }
    },

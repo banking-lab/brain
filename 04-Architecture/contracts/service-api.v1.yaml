@@ -23,18 +23,20 @@ paths:
       tags:
       - session
       summary: Open the sign-in in a browser
-      description: A page for a browser and no call of the SDK. It leads to the provider. For a program the browser
-        then goes to the loopback address with a code that works once.
+      description: An address for a browser and no call of the SDK. For a screen it leads to the provider. For a
+        program it stores the request and leads to the page that shows it. A short-lived cookie binds what follows
+        to this browser. A state from another browser is refused.
       x-person:
       - everybody
       x-session:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CUS-05
       x-screen:
-      - C1
+      - V1
       parameters:
       - name: for
         in: query
@@ -48,7 +50,7 @@ paths:
       - name: returnTo
         in: query
         required: false
-        description: 'For a screen: a path on this bank.'
+        description: 'For a screen: a path on this address.'
         schema:
           type: string
       - name: redirectUri
@@ -60,13 +62,13 @@ paths:
       - name: codeChallenge
         in: query
         required: false
-        description: 'For a program: SHA-256 of the code verifier, base64url.'
+        description: 'For a program: SHA256 of the code verifier, base64url.'
         schema:
           type: string
       - name: state
         in: query
         required: false
-        description: Comes back unchanged.
+        description: Comes back to the program unchanged.
         schema:
           type: string
       - name: level
@@ -78,7 +80,7 @@ paths:
       - name: agent
         in: query
         required: false
-        description: True if an AI agent will use the session.
+        description: True if the program says that an AI agent will use the session.
         schema:
           type: boolean
       - $ref: '#/components/parameters/Trace'
@@ -96,19 +98,114 @@ paths:
         '503':
           $ref: '#/components/responses/NotNow'
       security: []
+  /sign-in-requests/{requestId}:
+    get:
+      operationId: readSignInRequest
+      tags:
+      - session
+      summary: Read what a program asks for
+      description: Works only in the browser that began the sign-in, by its cookie. Anybody else gets not-found.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignInRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+  /sign-in-requests/{requestId}/choice:
+    put:
+      operationId: chooseSignIn
+      tags:
+      - session
+      summary: Choose what the program may do, and go on to the provider
+      description: Works only in the browser that began the sign-in. The session then has this level and this mark
+        and no other.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      x-level: read
+      x-agent: refused
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignInChoice'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignInWay'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
   /sign-in/return:
     get:
       operationId: finishSignIn
       tags:
       - session
       summary: Come back from the provider
-      description: Only the provider leads here. The bank opens the session, or shows one of the fixed texts.
+      description: Only the provider leads here. The backend trades the code for the proof, tests that the state
+        belongs to this browser, and opens the session. Otherwise it shows one of the fixed texts.
       x-person:
       - everybody
       x-session:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CUS-05
       parameters:
@@ -121,7 +218,7 @@ paths:
       - name: state
         in: query
         required: false
-        description: From the bank.
+        description: From this address.
         schema:
           type: string
       - $ref: '#/components/parameters/Trace'
@@ -151,9 +248,10 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CUS-05
-      x-cli: sign-in
+      x-cli: service sign-in
       parameters:
       - $ref: '#/components/parameters/Trace'
       requestBody:
@@ -181,22 +279,86 @@ paths:
         '503':
           $ref: '#/components/responses/NotNow'
       security: []
+    get:
+      operationId: listSessions
+      tags:
+      - session
+      summary: List the own open sessions
+      x-person:
+      - staff
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      x-cli: service sessions list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Session'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
   /session:
     get:
       operationId: readSession
       tags:
       - session
       summary: Who is signed in, and what this session can do
+      description: Without the mark Bank-Background this call counts as activity. The page uses it for "stay signed
+        in".
       x-person:
-      - customer
       - staff
       x-session:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CUS-05
-      x-cli: whoami
+      x-cli: service whoami
       parameters:
       - $ref: '#/components/parameters/Background'
       - $ref: '#/components/parameters/Trace'
@@ -230,18 +392,64 @@ paths:
       - session
       summary: Sign out
       x-person:
-      - customer
       - staff
       x-session:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CUS-05
       x-screen:
-      - C1
-      x-cli: sign-out
+      - V1
+      x-cli: service sign-out
       parameters:
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /sessions/{sessionId}:
+    delete:
+      operationId: endOtherSession
+      tags:
+      - session
+      summary: End one of the own sessions
+      description: Works at once, also for a session that is in use.
+      x-person:
+      - staff
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      x-cli: service sessions end
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
       - $ref: '#/components/parameters/Trace'
       responses:
         '204':
@@ -268,14 +476,15 @@ paths:
       operationId: readRelease
       tags:
       - session
-      summary: Which release and which API versions this bank offers
+      summary: Which release and which API versions are offered here
       x-person:
       - everybody
       x-session:
       - screen
       - program
       x-level: read
-      x-cli: version
+      x-agent: allowed
+      x-cli: service release
       parameters:
       - $ref: '#/components/parameters/Trace'
       responses:
@@ -297,6 +506,48 @@ paths:
         '503':
           $ref: '#/components/responses/NotNow'
       security: []
+  /public-info:
+    get:
+      operationId: readPublicInfo
+      tags:
+      - session
+      summary: Name, contacts and the texts for the time without a session
+      description: A page loads this with itself, so that it has the words when no answer comes. The values come
+        from the settings and not from the brand.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      - MSG-02
+      x-screen:
+      - V1
+      x-cli: service info
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicInfo'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
   /proposals:
     get:
       operationId: listProposals
@@ -309,6 +560,7 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - SVC-01
       - SVC-02
@@ -316,7 +568,7 @@ paths:
       - V1
       - V3
       - V4
-      x-cli: proposals list
+      x-cli: service proposals list
       parameters:
       - name: state
         in: query
@@ -385,6 +637,7 @@ paths:
       - screen
       - program
       x-level: act
+      x-agent: allowed
       x-rules:
       - SVC-01
       - SVC-02
@@ -394,7 +647,7 @@ paths:
       - V1
       - V3
       - V4
-      x-cli: proposals create
+      x-cli: service proposals create
       parameters:
       - $ref: '#/components/parameters/CallId'
       - $ref: '#/components/parameters/Trace'
@@ -448,13 +701,14 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - SVC-01
       x-screen:
       - V1
       - V3
       - V4
-      x-cli: proposals show
+      x-cli: service proposals show
       parameters:
       - name: proposalId
         in: path
@@ -495,13 +749,14 @@ paths:
       tags:
       - proposal
       summary: Approve a proposal
-      description: Refused to the person who proposed and to a session that an AI agent uses.
+      description: Refused to the person who proposed.
       x-person:
       - person of the service
       x-session:
       - screen
       - program
       x-level: act
+      x-agent: refused
       x-rules:
       - SVC-01
       - SVC-02
@@ -510,7 +765,7 @@ paths:
       - V1
       - V3
       - V4
-      x-cli: proposals approve
+      x-cli: service proposals approve
       parameters:
       - name: proposalId
         in: path
@@ -574,13 +829,14 @@ paths:
       - screen
       - program
       x-level: act
+      x-agent: allowed
       x-rules:
       - SVC-01
       x-screen:
       - V1
       - V3
       - V4
-      x-cli: proposals refuse
+      x-cli: service proposals refuse
       parameters:
       - name: proposalId
         in: path
@@ -644,6 +900,7 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - SVC-01
       - SVC-03
@@ -691,12 +948,13 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - SVC-02
       - CFG-02
       x-screen:
       - V1
-      x-cli: members list
+      x-cli: service members list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -754,6 +1012,7 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CLR-01
       - CLR-02
@@ -761,7 +1020,7 @@ paths:
       - CLR-05
       x-screen:
       - V2
-      x-cli: items list
+      x-cli: service items list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -819,13 +1078,14 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CLR-01
       - CLR-02
       - CLR-05
       x-screen:
       - V2
-      x-cli: items show
+      x-cli: service items show
       parameters:
       - name: itemId
         in: path
@@ -870,11 +1130,12 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CLR-07
       x-screen:
       - V2
-      x-cli: passes list
+      x-cli: service passes list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -932,12 +1193,13 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - CLR-04
       - CLR-08
       x-screen:
       - V2
-      x-cli: positions list
+      x-cli: service positions list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -995,12 +1257,13 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - SVC-04
       - CLR-05
       x-screen:
       - V3
-      x-cli: isolated list
+      x-cli: service isolated list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -1058,12 +1321,13 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - SVC-04
       - CLR-05
       x-screen:
       - V3
-      x-cli: isolated show
+      x-cli: service isolated show
       parameters:
       - name: messageId
         in: path
@@ -1108,11 +1372,12 @@ paths:
       - screen
       - program
       x-level: act
+      x-agent: allowed
       x-rules:
       - STK-01
       x-screen:
       - V3
-      x-cli: key-reports create
+      x-cli: service key-reports create
       parameters:
       - $ref: '#/components/parameters/CallId'
       - $ref: '#/components/parameters/Trace'
@@ -1163,11 +1428,12 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - STK-01
       x-screen:
       - V3
-      x-cli: key-reports list
+      x-cli: service key-reports list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -1225,12 +1491,13 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - KEY-01
       - KEY-02
       x-screen:
       - V1
-      x-cli: keys list
+      x-cli: service keys list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -1288,6 +1555,7 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - LAU-02
       - LAU-05
@@ -1298,7 +1566,7 @@ paths:
       - V1
       - V3
       - V4
-      x-cli: words list
+      x-cli: service words list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -1355,6 +1623,7 @@ paths:
       - screen
       - program
       x-level: act
+      x-agent: allowed
       x-rules:
       - LAU-02
       - LAU-05
@@ -1365,7 +1634,7 @@ paths:
       - V1
       - V3
       - V4
-      x-cli: words record
+      x-cli: service words record
       parameters:
       - $ref: '#/components/parameters/CallId'
       - $ref: '#/components/parameters/Trace'
@@ -1417,11 +1686,12 @@ paths:
       - screen
       - program
       x-level: read
+      x-agent: allowed
       x-rules:
       - OPS-03
       x-screen:
       - V5
-      x-cli: alerts list
+      x-cli: service alerts list
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -1479,11 +1749,12 @@ paths:
       - screen
       - program
       x-level: act
+      x-agent: allowed
       x-rules:
       - OPS-03
       x-screen:
       - V5
-      x-cli: alerts step
+      x-cli: service alerts step
       parameters:
       - name: alertId
         in: path
@@ -1563,7 +1834,8 @@ components:
       name: If-Match
       in: header
       required: true
-      description: The state number that the caller saw, as it came in ETag.
+      description: The state number that the caller saw, as it came in ETag or in the field etag. It is that of
+        the thing at the end of the address. If a call adds something to a thing, it is that of the thing.
       schema:
         type: string
     Trace:
@@ -1662,7 +1934,8 @@ components:
             retry: after-sign-in
             requestId: req_01
     Forbidden:
-      description: Only a session of a screen may do this, or the session was opened for less.
+      description: Only a session of a screen may do this, the session was opened for less, or an AI agent uses
+        it and a person must do this.
       headers:
         Request-Id:
           $ref: '#/components/headers/RequestId'
@@ -1675,7 +1948,7 @@ components:
             title: Only the person can do this on a page of the bank
             status: 403
             code: screen-only
-            nextStep: Give the person the link that came with the terms.
+            nextStep: Give the person the confirmLink of the prepared payment.
             retry: never
             requestId: req_01
     NotFound:
@@ -1731,7 +2004,9 @@ components:
             retry: new-call
             requestId: req_01
     Refused:
-      description: A rule refuses, or the call ID was used for other content (code used-before). Nothing was done.
+      description: A rule refuses, the call ID was used for other content (used-before), or this prepared payment
+        was ordered already (already-ordered). This call did nothing. An order that the bank decides to refuse is
+        no problem and comes with 200.
       headers:
         Request-Id:
           $ref: '#/components/headers/RequestId'
@@ -1741,11 +2016,11 @@ components:
             $ref: '#/components/schemas/Problem'
           example:
             type: urn:bank:problem:refused
-            title: The order was refused
+            title: A rule refuses this step
             status: 422
             code: refused
-            reason: INSUFFICIENT_FUNDS
-            nextStep: Read the text. A corrected order is a new order.
+            reason: PROPOSER_CANNOT_APPROVE
+            nextStep: Read the text and decide what to change.
             retry: new-call
             requestId: req_01
     StateMissing:
@@ -1766,7 +2041,10 @@ components:
             retry: new-call
             requestId: req_01
     NotNow:
-      description: A record that the call needs cannot be read or written now, or the bank is closed for this.
+      description: 'Three codes. not-possible-now and bank-closed: it is proven that nothing was stored, and the
+        call ID was not used up. may-still-count: the change was stored or may have been, but the bank cannot prove
+        it in the outside record or cannot read its records. Then the caller treats it like a lost answer and never
+        makes a new call ID.'
       headers:
         Request-Id:
           $ref: '#/components/headers/RequestId'
@@ -1775,11 +2053,11 @@ components:
           schema:
             $ref: '#/components/schemas/Problem'
           example:
-            type: urn:bank:problem:not-possible-now
-            title: Not possible at the moment
+            type: urn:bank:problem:may-still-count
+            title: It is not known yet whether this counted
             status: 503
-            code: not-possible-now
-            nextStep: Send the same call again later. The call ID was not used up.
+            code: may-still-count
+            nextStep: Look it up, or send the same call again with the same call ID. Do not start anew.
             retry: same-call
             requestId: req_01
     Internal:
@@ -1829,12 +2107,16 @@ components:
             $ref: '#/components/schemas/Id'
         resolution:
           type: string
+        etag:
+          type: string
+          description: The state number of this thing, as in ETag. Send it in If-Match to change the thing.
       required:
       - id
       - fault
       - stage
       - sentAt
       - recipients
+      - etag
     AlertStep:
       type: object
       properties:
@@ -2095,7 +2377,7 @@ components:
       - prepare
       - act
       description: What the person allowed this session to do. read only shows. prepare also stores drafts and asks
-        for checks. act does everything that the rights of the person and the kind of the session allow.
+        for checks. act does everything that the rights of the person, the kind of the session and x-agent allow.
     Member:
       type: object
       properties:
@@ -2299,6 +2581,12 @@ components:
         currentState:
           type: string
           description: The state number that counts now, for state-changed.
+        paymentId:
+          $ref: '#/components/schemas/Id'
+          description: 'For already-ordered: the payment of the first order.'
+        install:
+          type: string
+          description: 'For wrong-release: the lowest version of the SDK or command line that fits.'
         requestId:
           $ref: '#/components/schemas/Id'
       required:
@@ -2317,7 +2605,10 @@ components:
       - not-found
       - screen-only
       - level-too-low
+      - not-by-agent
       - used-before
+      - already-ordered
+      - may-still-count
       - still-being-decided
       - state-missing
       - state-changed
@@ -2327,7 +2618,29 @@ components:
       - bank-closed
       - wrong-release
       - internal
-      description: The kind of answer that is not a success. A client decides by this value and never by the words.
+      description: 'The kind of answer that is not a success. A client decides by this value and never by the words.
+        may-still-count: something was stored or may have been, so the first call may still count. already-ordered:
+        this prepared payment has an accepted or recorded order. not-by-agent: a person must do this without an
+        agent.'
+      x-exit-codes:
+        invalid-request: 2
+        call-id-missing: 2
+        state-missing: 2
+        wrong-release: 2
+        sign-in-again: 3
+        screen-only: 1
+        level-too-low: 1
+        not-by-agent: 1
+        refused: 1
+        used-before: 1
+        already-ordered: 1
+        not-found: 4
+        state-changed: 5
+        not-possible-now: 6
+        bank-closed: 6
+        may-still-count: 7
+        still-being-decided: 7
+        internal: 7
     Proposal:
       type: object
       description: A step that needs two people. The backend compares people and not logins.
@@ -2358,6 +2671,9 @@ components:
           description: Who can decide, in words.
         endedReason:
           type: string
+        etag:
+          type: string
+          description: The state number of this thing, as in ETag. Send it in If-Match to change the thing.
       required:
       - id
       - content
@@ -2365,6 +2681,7 @@ components:
       - proposedBy
       - doneAlone
       - canDecide
+      - etag
     ProposalContent:
       description: What is proposed. The field kind says which form counts.
       oneOf:
@@ -2863,6 +3180,26 @@ components:
       - at
       - byProgram
       - byAgent
+    PublicInfo:
+      type: object
+      properties:
+        serviceName:
+          type: string
+        customerLine:
+          type: string
+        address:
+          type: string
+        texts:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShownText'
+          description: 'The fixed texts that a page needs when it cannot reach the backend or nobody is signed in:
+            S09, S11, S12, S15 and S16.'
+      required:
+      - serviceName
+      - customerLine
+      - address
+      - texts
     Release:
       type: object
       properties:
@@ -2935,18 +3272,32 @@ components:
           - program
         byAgent:
           type: boolean
+          description: The person said at the sign-in that an AI agent uses this session.
         level:
           $ref: '#/components/schemas/Level'
         serviceName:
           type: string
+        asOf:
+          $ref: '#/components/schemas/Instant'
+          description: The time of this answer. A client counts from here and never from the clock of its computer.
         startedAt:
+          $ref: '#/components/schemas/Instant'
+        lastUsedAt:
           $ref: '#/components/schemas/Instant'
         endsWithoutActivityAt:
           $ref: '#/components/schemas/Instant'
+          description: Five minutes after the last call that was not marked Bank-Background.
+        endsAtLatest:
+          $ref: '#/components/schemas/Instant'
+          description: 'For a session of a program: it ends then, also if it is in use.'
+        current:
+          type: boolean
+          description: Whether this call came from it.
         functions:
           type: array
           items:
             type: string
+          description: The operationId of each function that this session can use at this moment.
       required:
       - id
       - person
@@ -2955,8 +3306,11 @@ components:
       - byAgent
       - level
       - serviceName
+      - asOf
       - startedAt
+      - lastUsedAt
       - endsWithoutActivityAt
+      - current
       - functions
     SessionRequest:
       type: object
@@ -2994,6 +3348,45 @@ components:
       - version
       - language
       - paragraphs
+    SignInChoice:
+      type: object
+      properties:
+        level:
+          $ref: '#/components/schemas/Level'
+        byAgent:
+          type: boolean
+          description: The person can say that an agent uses the session, also if the program did not.
+      required:
+      - level
+      - byAgent
+    SignInRequest:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        serviceName:
+          type: string
+        wishedLevel:
+          $ref: '#/components/schemas/Level'
+        saysAgent:
+          type: boolean
+          description: Whether the program said that an AI agent uses it. Nobody can prove it.
+        endsAt:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - id
+      - serviceName
+      - wishedLevel
+      - saysAgent
+      - endsAt
+    SignInWay:
+      type: object
+      properties:
+        redirectTo:
+          type: string
+          description: The page of the provider, where the person proves both elements.
+      required:
+      - redirectTo
     Word:
       type: object
       properties:

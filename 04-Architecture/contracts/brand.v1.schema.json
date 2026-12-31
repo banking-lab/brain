@@ -2,10 +2,10 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "urn:bank:brand:v1",
  "title": "Brand of a bank, form 1",
- "description": "Draft of 31 December 2026. Frontend-Architecture says what is tested beside this form.",
+ "description": "Draft of 31 December 2026. Frontend-Architecture says what is tested beside this form. The name of the bank, its customer line and the alternative text of the logo come from the settings.",
  "type": "object",
  "additionalProperties": false,
- "required": ["form", "colours", "logo", "helpLine"],
+ "required": ["form", "colours", "logo"],
  "properties": {
   "form": {"const": 1},
   "colours": {
@@ -20,10 +20,9 @@
   "logo": {
    "type": "object",
    "additionalProperties": false,
-   "required": ["light", "alternativeText"],
+   "required": ["light"],
    "properties": {
-    "light": {"$ref": "#/$defs/picture"}, "dark": {"$ref": "#/$defs/picture"},
-    "alternativeText": {"type": "string", "minLength": 1, "maxLength": 80}
+    "light": {"$ref": "#/$defs/picture"}, "dark": {"$ref": "#/$defs/picture"}
    }
   },
   "font": {
@@ -32,7 +31,6 @@
    "required": ["file", "licence"],
    "properties": {"file": {"type": "string", "pattern": "^[a-z0-9-]+\\.woff2$"}, "licence": {"type": "string", "minLength": 1}}
   },
-  "helpLine": {"type": "string", "minLength": 1, "maxLength": 80},
   "helpPage": {"type": "string", "pattern": "^https://[^\\s]+$"}
  },
  "$defs": {

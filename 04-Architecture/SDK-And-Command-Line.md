@@ -15,7 +15,7 @@ One npm package, `@banking-lab/sdk`. The name is a placeholder until the vendor 
 | Small | ES modules only, one function for each operation, no class with all functions, `sideEffects: false`, no code that runs on import |
 | Typed | Written in TypeScript with the strictest settings. The package carries its types, and a check tests that they load in both kinds of projects |
 | Dependencies | None at run time |
-| Origin | The operations and types are made from the API files by a program and never edited. The part written by hand is only what the next table lists |
+| Origin | Made from the API files and never edited: the types by Orval, and one function for each operation by a small generator of our own over these types. The rest is written by hand and listed below |
 
 | Entry | Holds |
 |---|---|
@@ -23,8 +23,9 @@ One npm package, `@banking-lab/sdk`. The name is a placeholder until the vendor 
 | `@banking-lab/sdk/customer` | The operations of a customer |
 | `@banking-lab/sdk/staff` | Those of the staff |
 | `@banking-lab/sdk/desk` | Those of the desk |
-| `@banking-lab/sdk/service` | Those of the clearing service, only in the lab |
-| `@banking-lab/sdk/testing` | A `fetch` that answers from recorded examples, for tests without a bank |
+| `@banking-lab/sdk/testing` | A `fetch` that answers from the examples in the API files, for tests without a bank |
+
+The functions and commands of the clearing service come from the same generator and lie in a package of the lab. A bank does not get them.
 
 ```ts
 import { createClient, newCallId } from "@banking-lab/sdk";
@@ -34,13 +35,18 @@ const client = createClient({ baseUrl: "https://be.bank.test", token: () => sess
 
 const prepared = await preparePayment(client, {
   callId: newCallId(),
-  body: { accountId, payeeName: "Marc Dupont", payeeNumber: "FR7630006000011234567890189", amount: "50.00" },
+  body: { accountId, payeeName: "Marc Petit", payeeNumber: "FR7699999000010000000000115", amount: "50.00" },
 });
 
 if (prepared.kind === "problem") {
   console.error(prepared.problem.nextStep);
-} else if (prepared.kind === "done") {
-  console.log(prepared.data.confirmLink?.href);
+} else if (prepared.kind === "unknown") {
+  console.error("Send it again with", prepared.callId);
+} else if (!prepared.data.ready) {
+  for (const field of prepared.data.fields) console.error(field.field, field.message);
+  console.error(prepared.data.nameCheck?.text?.paragraphs.join("\n"));
+} else {
+  console.log(prepared.data.confirmLink.href);
 }
 ```
 
@@ -49,8 +55,8 @@ if (prepared.kind === "problem") {
 | `kind` | Means | Holds |
 |---|---|---|
 | `done` | The bank answered with a success | `data`, `state` for the next change, `requestId`, `outsideRecord` |
-| `problem` | The bank answered that it did not do it | `problem` with code, next step and whether to try again |
-| `unknown` | No answer came, or one that cannot be read | For a change: that it may have counted, and the call ID to send again |
+| `problem` | The bank answered that this call did nothing | `problem` with code, next step and whether to try again |
+| `unknown` | No answer came, or one that cannot be read, or the bank says that the call may still count (`may-still-count`, `still-being-decided`, `internal`) | The call ID to send again, and the problem if one came |
 
 The SDK throws only if the caller made a mistake in the program, such as a missing address. A lost answer is no exception, because for a payment it is a normal case with its own words (MSG-02).
 
@@ -59,9 +65,10 @@ What the hand-written part does:
 - *Session.* In a page it uses the cookie of the browser and holds nothing. In Node.js the caller gives a function that returns the token. The SDK never stores a token and never writes one into an error.
 - *Call IDs.* The caller makes one for each intention. The SDK sends it unchanged in every repeat. It never makes one in secret, because a repeat with a new ID would be a second order.
 - *Repeats.* A read is repeated at most twice after a lost connection. A change is repeated only if the caller asks for it, and always with the same ID.
-- *State.* `state` from an answer goes into the next change. The caller does not handle `ETag`.
+- *State.* `state` from an answer goes into the next change. The caller does not handle `ETag`. The compiler asks for it where the API does.
 - *Tracing.* The caller may give a function that adds `traceparent`. The SDK itself has no telemetry and sends nothing home.
-- *Versions.* If the backend says that it does not offer this version of the API, the answer is a problem with the version to install.
+- *Versions.* The SDK carries the lowest release of the backend that it needs and compares it with `Bank-Release` in each answer. The backend answers a version of the API that it no longer offers with `wrong-release`, and the field `install` names the lowest version of the package that fits.
+- *Trust.* The SDK has no switch that turns off the test of a certificate. A program that needs another root gives it to its own runtime.
 
 It holds no rule of the bank. It does not judge an amount, a limit, a day or an account number beyond the form in the API file.
 
@@ -72,31 +79,44 @@ One npm package, `@banking-lab/cli`, with the command `bank`. It runs on Node.js
 ```text
 bank sign-in --url https://be.bank.test --level prepare --agent
 bank accounts list
-bank payments prepare --account acc_01 --name "Marc Dupont" --number FR7630006000011234567890189 --amount 50.00
+bank payments prepare --account-id acc_01 --payee-name "Marc Petit" --payee-number FR7699999000010000000000115 --amount 50.00
 bank payments prepared prp_01
 bank payments show pay_01 --output json
 ```
 
 The third command prints the result of the name check, the text that the payer has to read, and the link on which the payer confirms.
 
-**The commands come from the API.** Each operation names its command in `x-cli`, such as `payments list`. Fields of the call become options, or `--input file.json` holds the whole call. 105 of the 110 operations of a bank have a command. Five have none: the two pages of the sign-in, the two steps of the confirmation that belong to a page, and the report of a fault, which `bank` sends by itself only if the person allowed it. A check fails if an operation has neither a command nor a reason here.
+**The commands come from the API.** Each operation names its command in `x-cli`, such as `payments list`. Commands of the desk begin with `desk`, those of the service with `service`, so none stands for two operations. 110 of the 119 operations of a bank have a command. Nine have none: four of the sign-in in the browser, four that open, confirm and order a payment on a page, and the report of a fault, which `bank` sends by itself only if the person allowed it. A check fails if an operation has neither a command nor a reason here.
+
+| Part of a call | On the command line |
+|---|---|
+| ID in the address | A value without a name, in the order of the address |
+| Field of the call or of the query | `--` and its name with small letters and dashes: `payeeName` is `--payee-name` |
+| Field inside a field | With a point: `--amount.cents 5000` |
+| List | The option once for each entry |
+| Call with a kind | The kind first: `bank proposals create right.remove --right-id ...` |
+| Call ID, expected state | `--call-id`, `--state` |
+| Everything at once | `--input file.json`, or `--input -` |
 
 **For agents and scripts:**
 
 | Need | How |
 |---|---|
-| Output that a program can read | `--output json` gives exactly the data of the API. Without a terminal this is the default. Data goes to *stdout*, everything else to *stderr* |
-| Errors that say what next | The problem of the API as JSON, with `nextStep` and `retry` |
+| Output that a program can read | `--output json` gives one object with `data`, `state`, `requestId` and `outsideRecord`. Without a terminal this is the default. It goes to *stdout*, everything else to *stderr* |
+| Nobody approves what nobody read | A change that needs the state of a thing asks for `--state`. Without it the command fails and names the command that shows the thing. It never reads the state by itself |
+| Errors that say what next | The problem of the API as JSON, with `nextStep` and `retry`. If it is not known whether a change counted, it says so and gives the call ID |
 | No surprise | It never asks a question and never waits for a key. What is missing is an error that names the option. The one wait is `sign-in`, which waits at most five minutes for the browser and says so |
-| Exit codes | 0 done, 1 refused by a rule, 2 wrong use, 3 sign in again, 4 not found, 5 changed meanwhile, 6 not possible now, 7 unknown whether it counted |
+| Exit codes | 0 done, 1 refused by a rule, 2 wrong use, 3 sign in again, 4 not found, 5 changed meanwhile, 6 not possible now, 7 unknown whether it counted. `x-exit-codes` in the API file gives each problem code its number |
 | Safe repeats | `--call-id` for every change. Without it the command makes one and prints it before it calls, so that a repeat after a break can use the same |
 | What can I do | `bank whoami` lists the commands that this session can use at this moment |
 | Try before it counts | `--dry-run` prints the call and sends nothing |
-| Practice | `bank --practice` answers from recorded examples in the package, without a bank and without a sign-in. Every line of it is marked *practice* |
+| Practice | `bank --practice` answers from the examples in the package, without a bank and without a sign-in. Every answer is marked *practice*. An operation without an example says so |
 
 **Documents in the package.** `bank docs` lists the topics, `bank docs payments` shows one, and `bank docs --search refund` finds one. `bank help payments prepare --output json` gives options, allowed values, rules, answers and an example. The files are plain Markdown in the package, with an `AGENTS.md` as the first page for an agent. They are made from the same commit as the program, so they are those of the installed version. No document is loaded from the internet.
 
-**The session.** After `sign-in` the token lies in a file that only this user of the computer can read. It ends after five minutes without a call (CUS-05), so a stolen file is of use only for a short time. `--session` names another file, so that two agents do not share one. The token never appears in an output, a log or an error. Whoever is the same user on the same computer can read the file. A key store of the operating system would protect it better, but each system has another one, and it does not exist in a container.
+**The session.** After `sign-in` the token lies in a file that only this user of the computer can read. It ends after five minutes without a call (CUS-05), and at the latest after one hour for a customer or eight hours for the staff. Until then a stolen file can be used, within the level of the session. The person can end it from page C9. `--session` names another file, so that two agents do not share one. The token never appears in an output, a log or an error. Whoever is the same user on the same computer can read the file. A key store of the operating system would protect it better, but each system has another one, and it does not exist in a container.
+
+**The certificate of a bank in the lab.** `setup` makes a root certificate for each party and writes its public part to a file. `bank --ca-file be-root.pem` adds it for this program only, and `sign-in` remembers the path. Without it the error names the option. A browser needs the same file once, and the computer needs the name of the bank in its list of hosts. The guide in the package has both steps for each system. No option turns the test off.
 
 **What the command line refuses to do.** It takes no element of a login, not even as a hidden input. It does not hide a warning of the bank. It does not keep an account number or a name on the disk.
 
@@ -122,4 +142,4 @@ The SDK and the command line have the version of the product. Each says which ve
 
 ## What was tried
 
-[[API-Contract]] names the test of the generated code. The hand-written part, the packages and the command line do not exist yet.
+[[API-Contract]] names what was tried: the generated types, the functions over them and the three forms of an answer, in a trial of about 100 lines that is no part of the product. The packages, the documents in them and the command line do not exist yet. Practice was not tried.

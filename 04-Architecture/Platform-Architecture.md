@@ -55,9 +55,11 @@ BE and FR install the same delivery. The clearing service, the lab and the judge
 *They cannot change the code.* Nobody can stop the owner of a computer from changing a file on it. The design does four other things:
 
 1. An image is started by its check value and never by a name such as *latest*. Its files are read-only, and its programs do not run as the administrator of the container.
-2. The program `setup verify` tests every item against the signed list before the first start and at each start. If one differs, the bank program does not start and says which.
+2. A small script in the delivery tests every item against the signed list, on the computer of the bank and before anything starts. It needs only the tools of the operating system, so it does not lie inside what it tests. The Compose file names each image by its check value, and Docker refuses another one.
 3. Every program tells its release and commit when it connects. The bank program refuses another release.
 4. The backend trusts no client. A changed SDK is only another client.
+
+This finds a mistake and a delivery that was changed on its way. It does not stop somebody who controls the computer. Two things have to be settled before a delivery leaves the lab, and not for a trial: the bank must get the public key by another way than the delivery, and somebody must hold the secret key that signs. Both are open, see step 7 in [[Build-Quality]].
 
 The packages and images are given to the lab as files. Nothing is published on npm or in a public registry unless the owner allows it. Before anything is published, the vendor must own the name of the npm scope. Otherwise a stranger could publish a package with the same name.
 
@@ -75,9 +77,17 @@ A bank runs these. Every program in Rust comes from the one image `backend`, and
 | `signer` | `backend` | Always | Holds the secret keys and signs |
 | `desk` | `backend` | Always | Works without the store, and sends the alerts when another program stops |
 | `remover`, three of them | `backend` | When due | Deletes in one place what has expired |
-| `setup` | `backend` | Once | Tests the delivery, makes certificates, and brings the tables of a store to this release |
+| `setup`, three commands | `backend` | Once each, in this order | See below |
 | `store-db`, `record-db`, `desk-db` | PostgreSQL | Always | The three places of [[First-Release-Architecture]], each with its own keeper |
 | `telemetry` | OpenTelemetry Collector | Always | Takes measurements, traces and logs, removes what must not leave, and passes them on |
+
+**The set-up in order:**
+
+1. `setup secrets`, before any database: makes the passwords and certificates, and writes the root certificate of the party to a file that people can take. Each file belongs to the user of its one reader.
+2. The three databases start for the first time and take the password of their keeper from its file.
+3. `setup stores`, as the keeper: makes the users of [[Data-Architecture]] with their passwords and brings the tables to this release.
+4. `setup files`: tests the technical settings and the brand folder, and writes what `edge` serves.
+5. The other containers start. After a change of the settings, the brand or the release the command that belongs to it runs again while the bank stands still.
 
 There is no cache. SEE-06 lets a figure be at most 60 seconds old, two customers cause no load, and a cache would be one more place that can disagree with the books. A measurement that misses a stated limit would be the reason to add one.
 
@@ -85,7 +95,7 @@ There is no message broker, as before. There is no program *cron* either, see th
 
 *If `edge` fails,* people reach neither pages nor the API. `desk` therefore also has an address of its own, so that staff can still record a report with the command line. A report by telephone does not wait for the page.
 
-*The service* has the same containers without `worker` for customers' work, with an image of its own. *The lab* has one image with the clock, the network, the second path, the post, the count, the provider, the readers and the director. Both are written in Rust, and their pages in TypeScript, so that the builders use two languages and not four. The judge stays in Python, because it shall share no program text with what it judges. The owner has not named a language for these three. This is a proposal.
+*The service* has the same containers without `worker`, with an image of its own. *The lab* has one image with the clock, the network, the second path, the post, the count, the provider, the readers and the director. Both are written in Rust, and their pages in TypeScript, so that the builders use two languages and not four. The judge stays in Python, because it shall share no program text with what it judges. The owner has not named a language for these three. This is a proposal.
 
 ## Batch jobs
 
@@ -101,13 +111,11 @@ If `worker` stops in the middle, nothing is half done. The job is given out agai
 | Job | When | Rules |
 |---|---|---|
 | Start of the day | Before the business day, as [[Bank-Day]] says | BOK-05 |
-| Cut of the books and its three comparisons | At the end of the business day | BOK-04, BOK-06, BOK-07 |
-| Comparison of all customers with a new freeze list | When a version comes into use | SUS-01 |
-| Search for missing statements and questions that are due | At their times | SVC-07, SCT-21 |
-| Overdue items, the health of each part and the count of events | At each evaluation | OPS-03, OPS-04, OPS-07 |
+| Comparison of the books | For each calendar day, once the statement of the service is there or late. `bank` freezes the cut at midnight by itself | BOK-04, BOK-06, BOK-07 |
+| Comparison of all customers with the freeze list | Every day, and when a version comes into use | SUS-01 |
 | What has expired | After the end of the retention | OPS-05 |
 
-The last one is done by the three removers, each in its own place.
+Work of each minute stays in `bank`: overdue items, signs of life, gaps in the events, missing statements and questions that are due (OPS-03, OPS-04, OPS-07, SVC-07, SCT-21). A worker that hangs must be noticed by somebody else. The deleting itself is done by the three removers, each in its own place.
 
 **Files of payments** between a bank and the service are not in this release. Each payment is a message of its own, and no approved rule says what a file may hold, when it leaves, or what happens if one line of it is wrong. The way is ready: a job with a kind of its own makes the bytes, `bank` stores them as an outgoing message, and `courier` delivers them. Rules come first.
 
@@ -117,11 +125,11 @@ The last one is done by the three removers, each in its own place.
 |---|---|---|---|---|
 | Settings of the bank | Name, products, calendar, people, rights, flags, keys, values of the rules | In the store, by version and time | Two administrators, through the API | The rules decide, above all CFG-01 and SYS-02 |
 | Technical settings | Addresses, the place of a secret file, limits of memory, how much the logs say | One file, read at the start | Whoever runs the computers of the bank | A schema. An unknown key, a missing one or a value outside its range stops the start and names the key |
-| Brand | Logo, colours, a font, contact lines, the address of the bank's own help page | One folder, read by `edge` at the start | The bank | `bank brand check`, and the same test at the start |
+| Brand | Logo, colours, a font, the address of the bank's own help page | One folder | The bank | `bank brand check`, and the same test in `setup files`, which writes what `edge` serves |
 
 - A secret is a file that only its program can read. It never stands in the technical settings, in a variable of the environment or in the image.
 - A technical setting never changes what a rule decides. If a value of a rule could be set in both places, two people could be bypassed.
-- The brand cannot change a text of a notice, a warning or a contract, hide a line, or add a script. The name on every page comes from the settings of the bank and not from the brand, so a page cannot name another bank than its contract.
+- The brand cannot change a text of a notice, a warning or a contract, hide a line, or add a script. The name and the contact lines on every page come from the settings of the bank and not from the brand, so a page cannot name another bank than its contract.
 - A missing or wrong brand never closes a bank. The pages then use a plain look, and an alert says so.
 
 [[Frontend-Architecture]] has the fields of the brand.
@@ -130,17 +138,25 @@ The last one is done by the three removers, each in its own place.
 
 The product has one version for all its items, such as 1.4.2, in the sense of [Semantic Versioning](https://semver.org/). The API has a version of its own, the *1* in `/v1`. [[API-Contract]] says when it changes.
 
-An update within this release is not offered during a run. LAU-01 and LAU-03 tie the opening of a bank to the release that passed the rehearsal. A new version therefore starts with a new installation and a new rehearsal. An update of a bank that is open needs rules that nobody has written: who allows it, whether customers are told, and which rehearsal is enough.
+An update within this release is not offered during a run. LAU-01 and LAU-03 tie the opening of a bank to the release that passed the rehearsal. A new version therefore starts with a new installation and a new rehearsal. For the update of a bank that is open, part of the rules exists:
+
+| Rule | State | Says |
+|---|---|---|
+| SYS-02 in [[Bank-Administrators]] | Approved | One person proposes an upgrade and another approves it |
+| The rehearsal in [[Bank-Start]], point 3 | Approved with its rules | The steps that a change can touch are rehearsed again before it is used |
+| SYS-06 and SYS-07 in [[Bank-Installation]] | Drafts, outside this release | How a release is installed, and when a bank may go back |
+
+Whether customers are told, and how long the bank may stand still, is written nowhere. This release needs none of it.
 
 Three things are built from the start all the same, because adding them later would be dear:
 
 - Each change of the tables is a numbered step that `setup` runs once and records. A step is never edited after its release.
-- A release can read the messages and records of the release before it.
+- A release can read the messages and records of the release before it, and names the lowest and highest version of the store with which it works.
 - The SDK and the command line say which version of the API they need, and the backend says which it offers. If they do not fit, the caller gets an error with the version to install.
 
 ## What the lab gets on one computer
 
-About 14 containers for each bank, a few less for the service, and six to nine for the lab run on one computer. One container with Grafana and its stores shows the telemetry of all parties. It is made for tests and not for a real bank, see [[Observability-Architecture]]. Nobody has measured whether an ordinary computer carries this. The first thing that is built therefore measures it, see **What happens next** below.
+About 14 containers for each bank, a few less for the service, and six to nine for the lab run on one computer. One container with Grafana and its stores shows the telemetry of all parties. It is made for tests and not for a real bank, see [[Observability-Architecture]]. Nobody has measured whether an ordinary computer carries this. Step 0 of [[Build-Quality]] measures a first part of it and step 3 the rest.
 
 ## How later releases grow
 
@@ -149,9 +165,11 @@ About 14 containers for each bank, a few less for the service, and six to nine f
 | Bank MA and payments with Morocco | Rules, a currency, a kind of link, message types | Images, API style, SDK, command line, jobs |
 | Instant payments | A path in `bank` and `courier` with its own time limits | The list of due steps and the event with each step |
 | Files, direct debits, salaries | Job kinds and message kinds | `worker` and `courier` |
+| A real identity provider | Another program behind the same border: a page for the browser, and a proof for a code. The rules on it are SYS-04 and drafts | Sessions, levels, pages |
+| A ledger of the bank itself | A program that takes the bookings from the events, as [[Ledger-Integration]] describes. That is an early proposal and no decision | The books in `bank`, unless the owner decides otherwise |
 | Many customers | A second `bank` container is not possible while the events of a party are counted one after another. The part *One after the other* in [[First-Release-Design-Choices]] would be designed anew | The API and everything outside it |
 
-The fourth row is the dearest limit of this design. It is kept because OPS-01 asks for numbers without a gap, and because the first release has two customers. It decides nothing for a real bank.
+The last row is the dearest limit of this design. It is kept because OPS-01 asks for numbers without a gap, and because the first release has two customers. It decides nothing for a real bank.
 
 ## What this changes for the owner
 
@@ -161,4 +179,4 @@ The fourth row is the dearest limit of this design. It is kept because OPS-01 as
 
 The parts of this version come one by one: [[Platform-Stack]], [[API-Contract]] with the SDK and the command line in [[SDK-And-Command-Line]], [[Data-Architecture]], [[Backend-Architecture]], [[Observability-Architecture]], [[Frontend-Architecture]], [[Security-Architecture]], and [[Build-Quality]] for tests and the way to a release. The roles of [[Design-Review]] read each part. Then the owner decides on the whole.
 
-**What nobody knows yet.** How much memory these containers need together, how long a run of eight days takes, and how much work building is. The first step of the builders should answer the first two, before anything else is built.
+**What nobody knows yet.** How much memory these containers need together, how long a run of eight days takes, and how much work building is. Step 0 of [[Build-Quality]] gives the memory of empty containers and the speed of the smallest loop from an event to the clock. The real figures come with the last steps.

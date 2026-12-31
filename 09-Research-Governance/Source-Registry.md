@@ -795,3 +795,8 @@ The review interval is a local reminder, independent of legal effective dates. F
 | S937 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Contrast |
 | S938 | [GitHub Docs, Secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use) | 2026-11-29 | 90 | verified | [[Platform-Stack]] Steps of CI by full commit, least rights. Stored copy of that date |
 | S939 | [Semantic Versioning 2.0.0](https://semver.org/) | 2026-12-31 | 90 | verified | [[Platform-Architecture]] Meaning of the three numbers |
+| S940 | [Node.js, schedule of releases](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) | 2026-12-31 | 90 | verified | [[Platform-Stack]] End of support of Node.js |
+| S941 | [Debian, trixie](https://www.debian.org/releases/trixie/) | 2026-12-31 | 90 | verified | [[Platform-Stack]] End of support of Debian 13 |
+| S942 | [nginx, download](https://nginx.org/en/download.html) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Version of nginx |
+| S943 | [Docker, release notes](https://docs.docker.com/engine/release-notes/) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Version of Docker Engine |
+| S944 | [OpenTelemetry Collector Contrib 0.167.0, receiver for PostgreSQL](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/v0.167.0/receiver/postgresqlreceiver/README.md) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Receivers of the build *contrib* |

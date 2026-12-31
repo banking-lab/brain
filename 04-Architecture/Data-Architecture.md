@@ -25,7 +25,7 @@ No fact has two owners. A copy says from where it comes and how far it reaches.
 
 | Store | Users of the database | Holds | Other ways in |
 |---|---|---|---|
-| `store-db` | `bank_app` writes. `bank_read` reads, for the recorder, the worker and the reader. `bank_remove` deletes what has expired. `bank_change` changes tables, only while the bank stands still | Everything of [[First-Release-Data]] | None |
+| `store-db` | `bank_app` writes. `bank_record`, for the recorder, reads the events. `bank_job`, for the worker, reads what a job needs, and no session, call or consent. `bank_judge`, for the reader of the judge, reads everything except what proves a login. `bank_remove` reads the periods and calls the functions that delete. `bank_change` changes tables, only while the bank stands still | Everything of [[First-Release-Data]] | None |
 | `record-db` | `recorder` adds. `record_read` reads. `record_remove` deletes | Events, numbers of the starts, the result of the first check of people | None |
 | `desk-db` | `desk_app` writes. `desk_read` and `desk_remove` as above | Lines of the desk, the outage record, the list for the removers | None |
 
@@ -42,31 +42,73 @@ Each is a PostgreSQL server of its own with its own files, passwords and keeper.
 | What was entered | Text exactly as typed, beside the understood value | A refusal has to be given again |
 | Message | Its bytes as they were signed | A text that is written anew has another signature |
 | State | Text with a list of allowed values | A person can read it, and the database refuses another word |
-| Full values of an event | JSON | Each table must be made again from the events alone |
+| Event | Its exact text in JSON, as bytes. The columns beside it only help to find it | Each table must be made again from the events alone, and a text that is written anew could have another check value |
+| Token, code, cookie, value that has to come back | Only its SHA256 | Whoever reads the store cannot use it |
 
-Tables lie in schemas by subject: `books`, `payments`, `messages`, `evidence`, `work`, and then `people`, `customers`, `checks`, `cases`, `notices`, `settings` and `keys`. A table marked **A** in [[First-Release-Data]] has no right to change for `bank_app`. In a table marked **S** only the named columns can change, and each row counts its states in `state_number`, which is the `ETag` of the API.
+Tables lie in schemas by subject: `books`, `payments`, `messages`, `evidence`, `work`, `people`, and then `customers`, `checks`, `cases`, `notices`, `settings` and `keys`. A table marked **A** in [[First-Release-Data]] has no right to change for `bank_app`. In a table marked **S** only the named columns can change, and each row counts its states in `state_number`, which is the `ETag` of the API.
+
+## What comes in addition to First-Release-Data
+
+The accepted note does not know a program of a customer. These tables are new, stand in the core below, and go to the owner with [[Platform-Changes]]:
+
+| Table | Holds | Ends |
+|---|---|---|
+| Prepared payments | The draft as entered, who prepared it, the order key, the session in which the person opened it, the check that counts | 24 hours after the last change, unless it was ordered. That is a value for the owner |
+| Terms | What the page showed, with its check value | With its prepared payment, or with the order |
+| Consents | The terms, the session, what came back, the ID of the proof | The same |
+| Received payments | Amount, settlement ID, both parties of a payment that arrived | With the payment |
+| Calls | For each person and call ID the content as a check value, and the answer | With the event of the call |
+| Sign-ins | What a program asked for, the choice of the person, the code for one use | With the session. An unused one after 15 minutes |
+| Sessions, new columns | Level, *by agent*, the latest end | As before |
+
+*Ends* means that the content may go. The records of a run are then kept as [[First-Run-Values]] says for every record.
+
+## The check value of an event
+
+The form has a number, so that it can change later. Form 1 is SHA256 over these bytes, one after another:
+
+1. the form as one byte, `01`
+2. the 32 bytes of the check value before it, or 32 zero bytes for the first event
+3. the number as eight bytes, the highest first
+4. SHA256 of the event ID in UTF-8
+5. SHA256 of the content, which is the exact stored text in UTF-8
+
+An example, worked out alike by a program in Python and by the database: the first event has the ID `evt_1` and the content `{"number":1,"eventId":"evt_1","kind":"bank-opened"}`. SHA256 of the content is `9666b514a9d3bbfba3c4abb835e89a0915584ee04bfd6a47a45391c92ee62e05`, and the check value is `0c683d1c1a60f79bd2d4da58943d19cbd4f2d860114edc8d55db239bcb2feb8c`.
+
+The recorder copies the bytes and works out the value again. When the content is removed, number, ID, form and the check values stay, so the chain can still be tested.
 
 ## What the database refuses, tried
 
-[bank-store.core.v1.sql](contracts/bank-store.core.v1.sql) holds the tables of one payment with these guards. The builders take it as it is, and write the other tables in the same form.
+[bank-store.core.v1.sql](contracts/bank-store.core.v1.sql) holds the tables of one payment with these guards. Its head lists what is left out on purpose. The builders take it as it is, and write the other tables in the same form. [bank-store.core.v1.test.sql](contracts/bank-store.core.v1.test.sql) holds the tries. The builders run them at each change and add to them.
 
-On 31 December 2026 it was loaded into PostgreSQL 16, because no server of version 18 was at hand. It uses nothing that is new in 17 or 18, but the test has to run again on 18. As the user `bank_app`, five right steps passed: accounts, first money, an order with its hold, the sending, and the money back after a rejection. 19 wrong ones were refused, each for its own reason:
+On 31 December 2026 both ran on PostgreSQL 16, because no server of version 18 was at hand. The file uses nothing that is new in 17 or 18, but the test has to run again on 18. 17 right steps passed, from the opening position to a payment that was sent, settled and refunded, one that arrived over suspense, a corrected booking and the removal of an event. 51 wrong ones were refused, each with the code of its own reason:
 
-- an order key or a proof used twice, a second first money for one ID, a second debit, a second instruction for one order
-- a booking whose lines do not add up or are missing, more money back than was debited, a customer account or a payable below zero
-- an event number that skips one or was used, an event that breaks the chain of check values
-- changing a booking, an event, the amount of an order or a message, deleting an event, and moving the last number by hand
+- *Once.* A second first money, debit, settlement of a payment, arrival of a payment, hold, instruction or booking of one ID from outside. A booking that a correction names no longer counts, so the right one can follow.
+- *One entry, one order.* A second order from one prepared payment, an order key used again, a consent that would count twice. Such an order can be recorded as refused.
+- *Complete.* A step without the payment or the ID from outside that it needs, a line on the payable, suspense, exposure or a former holder without its item, a booking whose lines are missing or do not add up, money for an unknown payment.
+- *Never below zero.* A customer, the settlement account and every single item, also if its account as a whole is above zero.
+- *Not too much.* For one payment the payer never gets back more than was debited, and the payee never more than arrived, whatever the booking is called and also if it goes to a former holder.
+- *Events.* A number that skips one or was used, a broken chain, a wrong check value, a content that names another number.
+- *Unchanged.* A booking, an event, the amount of an order, a message, the last number.
+- *Messages and sessions.* A delivery without a signature, an isolated message without a reason, an agent in a session of a screen, a session of a program without a latest end.
+- *Users.* The worker at a session, the recorder at an order, the judge at a proof.
+- *Removal.* Before its end, during a hold, with a list that is too old, or by the bank program.
+
+The guards do not test whether a step uses the accounts that **Usual bookings** in [[Bank-Day]] names. The tests of `domain` do.
 
 The guards read all lines of an account each time. With two customers that costs nothing. With many it would, and a stored balance with its own proof would take its place.
 
 ## How a change is written
 
-1. The bank program opens a transaction in the mode *serializable* and locks the one row of numbers. From here on the steps of the party run one after another.
-2. It reads what it needs, decides in the program, and writes the change, the event with the next number, the messages and the due steps.
-3. It commits. If PostgreSQL asks to repeat the transaction, it starts again from step 1, at most five times. Nothing left the program before.
-4. It waits until the recorder says that the event stands outside, and only then answers, shows or sends.
+1. The step waits in one queue inside the bank program, before it opens a transaction. One step of a party runs at a time. In the review of this design steps that began together and waited in PostgreSQL failed about half the time under full load, because a *serializable* transaction that waited for a row is rolled back when the other one changes it.
+2. The program opens a transaction in the mode *serializable* and locks the one row with the last number.
+3. It reads what it needs, decides, and writes the change, the event with the next number, the messages and the due steps.
+4. It commits. If PostgreSQL still asks to repeat the transaction, it starts again from step 2, at most five times. Nothing left the program before.
+5. It leaves the queue, waits until the recorder says that the event stands outside, and only then answers, shows or sends. How far the outside record is stands in a row of its own, so this wait blocks nobody.
 
-A read uses a transaction that only reads and sees one state of the store. An amount and the held amounts beside it therefore always fit.
+**What a person reads is a step too.** [[First-Release-Interface]] asks for an event for each call that shows something and for each refusal. Such a call goes through the same five steps. It reads and writes its event in one transaction, so an amount and the held amounts beside it always fit. A call that cannot be read as a call, and one of a program inside the party, is no event.
+
+*Proposed exception.* An open page asks again every few seconds. A call with `Bank-Background: true` is an event only if it shows something that this session has not been shown yet. Otherwise the record would fill with repeats, and two equal runs would differ. This changes an accepted sentence and goes to the owner in [[Platform-Changes]].
 
 ## Batch jobs
 
@@ -76,9 +118,9 @@ A read uses a transaction that only reads and sees one state of the store. An am
 |---|---|---|
 | 1 | `bank` | At its time it takes the due step, freezes the number of the last event that the job covers, and gives it the state *given to the worker* |
 | 2 | `worker` | Asks for a job, gets kind, ID, day, that number and the version of the settings |
-| 3 | `worker` | Reads through `bank_read`, only what the events up to that number made |
+| 3 | `worker` | Reads through `bank_job`, only what the events up to that number made |
 | 4 | `worker` | Returns the result with the job ID and a check value |
-| 5 | `bank` | Tests the form, that the job is still open and that the rule allows the result. Stores result, event and what follows from it, such as an alert or an item with an owner, in one transaction |
+| 5 | `bank` | Tests the form, that the job is still open and that the rule allows the result. For a comparison of the books it works out the totals again itself, because a wrong *agrees* passes a test of the form. Stores result, event and what follows from it, such as an alert or an item with an owner, in one transaction |
 
 - *Twice.* The same result again gets the recorded answer. Another result for a job that is done is refused, with an alert.
 - *Stopped in the middle.* The job is given out again after the worker connects anew, or after a declared real time without an answer. The clock treats this as a program that hangs ([[First-Release-Architecture]]).
@@ -89,11 +131,13 @@ A read uses a transaction that only reads and sees one state of the store. An am
 | Job | Reads | Returns |
 |---|---|---|
 | Start of the day (BOK-05) | Open cuts, items, due steps, health | The facts for the eight questions. People still answer them |
-| Cut (BOK-04, BOK-06) | Bookings, items, the statement of the service | Balances, comparisons, each line without a partner |
-| Comparison of customers (SUS-01) | Customers and one version of a freeze list | Each possible match, the count, whether all were compared |
-| Missing answers (SVC-07, SCT-21) | Questions, statements | What is due. `bank` asks, the worker does not |
-| Health (OPS-03, OPS-04, OPS-07) | Events, alerts, queues, the count of the lab | Overdue items, gaps, the oldest age |
+| Comparison of a cut (BOK-04, BOK-06, BOK-07) | The frozen cut, bookings, items, the statement of the service | Each comparison of **What must agree** in [[Bank-Day]], each line without a partner |
+| Comparison of customers (SUS-01) | Customers and one version of a freeze list, every day | Each possible match, the count, whether all were compared |
 | Retention (OPS-05) | Periods and holds | The list for the removers. It deletes nothing |
+
+**A cut has two moments.** At midnight of every calendar day `bank` itself freezes it in one transaction: the number of the last event of the day, the balances and the open items. The comparison is a job of its own that starts when the statement of the service is there, or when it is late. It has its own last event, because the statement arrives after the freeze.
+
+**What stays in the bank program.** Work of each minute does not go to the worker: overdue items, signs of life, gaps in the events and missing answers (OPS-03, OPS-04, OPS-07, SVC-07, SCT-21). If the worker hangs, `bank` must notice it, so it cannot rest on the worker.
 
 **Files of payments** come with a later release. Then a job kind makes the bytes of the file from stored payments, `bank` tests that each payment is in exactly one file, and the file leaves as a message with its own ID. The rules for it do not exist yet, see [[Platform-Architecture]].
 
@@ -103,14 +147,21 @@ A read uses a transaction that only reads and sees one state of the store. An am
 |---|---|---|---|
 | Secret | Keys, passwords, tokens, elements and codes of a sign-in | Signer, provider, secret files, the memory of a program | In a store, an event, a log, an address |
 | Restricted | Grounds of a check, reports to an authority | The tables of compliance and the same part of the outside record | In a case, a notice, telemetry |
-| Personal | Names, account numbers, addresses, amounts with a person, texts that somebody wrote | Store, outside record, desk, messages, screens | In telemetry, addresses of the API, file names |
+| Personal | Names, account numbers, addresses, amounts with a person, texts that somebody wrote | Store, outside record, desk, messages, screens | In telemetry, addresses of the API, file names, the logs of PostgreSQL and nginx |
 | Technical | Opaque IDs, event numbers, kinds, times, counts | Everywhere | |
 
 Everything in a run is made up. The classes are kept all the same, because a design that leaks made-up names would leak real ones.
 
 ## The end of data
 
-[[First-Run-Values]] and **Removal** in [[First-Release-Data]] say when. In the form of this note: the job *retention* makes the list, the removers delete in their own place, and each leaves a line at the desk. The rows of an event keep number, ID and check value, and lose their content.
+[[First-Run-Values]] and **Removal** in [[First-Release-Data]] say when. In the form of this note:
+
+1. The job *retention* works out what has expired. `bank` stores the list with an event of its own, and the list carries the number of this event. So it reaches the last event, although storing it makes one. `bank` gives it to the desk.
+2. A remover reads the list there. In the store it calls one function for each kind of record. The function tests that no event has come since, that the period has ended and that nothing holds the record. Otherwise it refuses, and a new list is made.
+3. The function empties the content. Of an event the number, ID, form and check values stay. The remover has no other right to change anything.
+4. It leaves its line at the desk.
+
+The function for events was tried. Those for the other kinds of records follow its form.
 
 ## Copies
 
@@ -119,14 +170,14 @@ A copy of a store is made by its keeper with the tools of PostgreSQL, at the tim
 ## Changing the tables
 
 - Each change is a numbered file that `setup` runs once, as `bank_change`, and records with its check value. A file that was released is never edited.
-- The bank program tests at its start that the store has exactly the version it needs, and otherwise does not start.
-- After the first release a change comes in two steps: first add what is new, and take away what is old only in a later release. So one release back can still read the store.
+- After the first release a change comes in two steps: first add what is new, and take away what is old only in a later release.
+- Each release names the lowest and the highest version of the store with which it works. The bank program does not start with any other. Going back is allowed only within these, and only as SYS-07 in [[Bank-Installation]] says, which is a draft. The first release has no earlier one, so nothing goes back in it.
 - `setup` and the tests build the tables from nothing and also from the last release, and compare both.
 
 ## Contracts for data
 
 | Contract | Form | State |
 |---|---|---|
-| Core of the store of a bank | [bank-store.core.v1.sql](contracts/bank-store.core.v1.sql) | Tried as said above |
-| Messages between the parties | [messages.v1.schema.json](contracts/messages.v1.schema.json), made from [[First-Release-Messages]] | Tried with the three examples there |
+| Core of the store of a bank | [bank-store.core.v1.sql](contracts/bank-store.core.v1.sql) | Tried as said above, with [its tries](contracts/bank-store.core.v1.test.sql) |
+| Messages between the parties | [messages.v1.schema.json](contracts/messages.v1.schema.json), made from [[First-Release-Messages]] | Tried with the three examples there, and with 8 right and 11 wrong messages: a name in an answer that is no *almost*, an *almost* without a name, a state without its proof |
 | Kinds of events and their values | The builders write it, as [[First-Release-Interface]] says, as one JSON schema for each kind | To be made. The judge reads it but writes its own reader |

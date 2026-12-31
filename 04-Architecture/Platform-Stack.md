@@ -2,9 +2,24 @@
 
 Proposed on 31 December 2026 · Part of the new version of the technical design of [[First-Release]]. It goes with [[Platform-Architecture]] and lets nobody build.
 
-This note names each tool and library with its version, the reason, and what was compared (DP11 in [[Design-Principles]]). The versions are the newest stable ones that the public registers showed on 31 December 2026, unless a line says otherwise. What a register does not say, above all *better* and *faster*, is a judgement and not a measurement. Nothing here was measured for this product.
+This note names each tool and library with its version, the reason, and what was compared (DP11 in [[Design-Principles]]). The versions are the newest stable ones that the public registers showed on 31 December 2026, unless a line says otherwise. [[Security-Architecture]] lets a version in at the earliest seven days after it came out, also for the first lock file. Three were younger on that day: Orval 8.57.0 (27 December, before it 8.55.0), typescript-eslint 8.79.0 (28 December, before it 8.77.0) and tsdown 0.23.13 (26 December, before it 0.23.12). Whoever makes the first lock file takes the newest ones that are old enough then, and tries the API files again. What a register does not say, above all *better* and *faster*, is a judgement and not a measurement. Nothing here was measured for this product.
 
 A builder takes these versions into the lock files. A newer one is allowed by the way in [[Build-Quality]]. Another tool is a change of this note.
+
+## How long it is supported
+
+| Product | Supported until | What follows |
+|---|---|---|
+| PostgreSQL 18 | 14 November 2030 | A new main version is a change of the store with a rehearsal |
+| Node.js 26 | 30 April 2029 | Only the command line and the build need it |
+| Node.js 24 | 30 April 2028 | The packages are tested with it until then |
+| Debian 13 | 9 August 2028, then two years with fewer repairs | The images are built anew at least once a month |
+| nginx 1.30 | No date is given. The makers repair the newest stable line, and a new one comes about once a year | A change once a year |
+| Rust | Only the newest stable version is repaired, and one comes every six weeks | The build moves on within one version |
+| React, TypeScript, Vite, the libraries | No date was looked up or found | The weekly change of [[Build-Quality]] keeps them new |
+| Docker Engine 29 | No date was found | See the next line |
+
+*Docker.* The newest version in the notes of its makers was 29.10.2. Which Docker runs on the computer of a bank is the choice of the bank. The delivery is tested with this one and names it.
 
 ## Backend, in Rust
 
@@ -32,7 +47,7 @@ On 31 December these versions were built together with Rust 1.100.1, with one ve
 | Language | TypeScript 7.1.2 as compiler, 6.0 beside it for ESLint | Version 7 is the new compiler. typescript-eslint 8.79.0 accepts only versions below 6.1 | Version 6 alone, which gets repairs only |
 | Runtime | Node.js 26.15.1. The packages are also tested with 24.24.0 | Both are supported for a long time | Version 25, whose time is over |
 | Packages | pnpm 12.31.0 | One store for all, strict on what a package may use | npm 12.2.3, enough for a bank that installs the packages |
-| SDK code from the API file | Orval 8.57.0 with its `fetch` client | Made code from all four files, and the code passed the strictest type settings | `@hey-api/openapi-ts` 0.99.0: its code had 11 type errors under the same settings, and there was no release since June. openapi-typescript 7.13.0 makes types only |
+| SDK code from the API file | Orval 8.57.0 with its `fetch` client | Made code from all four files, and with a small generator of our own over them the example of the SDK compiled under the strictest settings, see [[API-Contract]]. It brings js-yaml 4.3.2, which has a known weakness. The lock file forces 4.3.3. With it Orval made the same types, byte by byte | `@hey-api/openapi-ts` 0.99.0: its code had 11 type errors under the same settings, and there was no release since June. openapi-typescript 7.13.0 makes types only |
 | Building packages | tsdown 0.23.13 | Makes ES modules with their types | tsup and Rollup by hand |
 | Testing packages | publint 0.3.25, `@arethetypeswrong/cli` 0.18.6, size-limit 14.3.0 | Files, types and size as a user gets them | |
 | Command line | commander 15.1.0 | No libraries of its own | yargs 18.2.1 with six. The parser of Node.js alone, which makes no help texts |
@@ -67,10 +82,10 @@ eslint-plugin-jsx-a11y is left out, because its last version accepts ESLint only
 | Use | Choice | Why | Compared |
 |---|---|---|---|
 | Database | PostgreSQL 18.7 | Supported until 14 November 2030 | 19.0, out since 19 November 2026. It has had no repair version yet, and nothing here needs what is new in it |
-| Web server of `edge` | nginx 1.30, the image without rights of an administrator | Files, a way to the backend and limits, with settings that everybody knows | Caddy 2.11.9, simpler, with certificates from the internet that nobody needs here |
+| Web server of `edge` | nginx 1.30.9 from the official image, set up to run without rights of an administrator | Files, a way to the backend and limits, with settings that everybody knows | The ready image without these rights, which had only 1.30.6 on that day. Caddy 2.11.9, simpler, with certificates from the internet that nobody needs here |
 | Base of the images | Debian 13 *slim* to build. For the Rust programs an image with nothing but the program and its certificates | Little to attack | Alpine, with another C library |
 | Starting containers | Docker Compose | One computer | Kubernetes, made for many computers |
-| Telemetry | OpenTelemetry Collector 0.167.0 | Takes OTLP and can drop fields | A collector of one maker |
+| Telemetry | OpenTelemetry Collector 0.167.0, the build *contrib* | Takes OTLP, can drop fields, and has receivers for PostgreSQL and nginx. It holds far more than is used, so the settings switch on only what [[Observability-Architecture]] names | The plain build, which lacks these receivers. A build of our own, smaller, with more work |
 | Pictures in the lab | `grafana/otel-lgtm` 0.44.0 | One container in place of five. Made for tests | Prometheus, Loki, Tempo and Grafana one by one, for a real bank |
 | Cache, broker, search | None | No need is known, see [[Platform-Architecture]] | Redis and Valkey, Kafka and NATS |
 
@@ -88,6 +103,11 @@ Read on 31 December 2026. Where the day of a stored copy was known, it stands he
 | The same for Rust | [crates.io](https://crates.io/api/v1/crates/axum), one address for each crate | The same |
 | Version of Rust and its day | [Rust, stable channel](https://static.rust-lang.org/dist/channel-rust-stable.toml) | |
 | Versions of Node.js | [Node.js, list of releases](https://nodejs.org/dist/index.json) | |
+| End of support of Node.js | [Node.js, schedule of releases](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) | A plan that can change |
+| End of support of Debian 13 | [Debian, trixie](https://www.debian.org/releases/trixie/) | |
+| Version of nginx | [nginx, download](https://nginx.org/en/download.html) | It names no end of support |
+| Version of Docker Engine | [Docker, release notes](https://docs.docker.com/engine/release-notes/) | Only the version was read |
+| Receivers of the build *contrib* | [OpenTelemetry Collector Contrib 0.167.0, receiver for PostgreSQL](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/v0.167.0/receiver/postgresqlreceiver/README.md) | The one for nginx lies beside it. Neither was tried |
 | Versions of images | [Docker Hub, PostgreSQL](https://hub.docker.com/_/postgres), one address for each image | |
 | Version 7 without an interface for other programs, and version 6 beside it | [Microsoft, Announcing TypeScript 7.0, 8 July 2026](https://devblogs.microsoft.com/TypeScript/announcing-TypeScript-7-0/) | Written before 7.1. Copy of 30 December |
 | typescript-eslint and version 7 | [typescript-eslint, issue 12518](https://github.com/typescript-eslint/typescript-eslint/issues/12518) | A word of a maintainer of 8 July. The register confirms the limit for 8.79.0. Copy of 28 December |

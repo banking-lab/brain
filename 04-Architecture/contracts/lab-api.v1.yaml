@@ -33,6 +33,7 @@ paths:
       tags:
       - clock
       summary: Which time is it
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Trace'
       responses:
@@ -67,6 +68,7 @@ paths:
       summary: Wait for the next tick
       description: Answers as soon as a tick with a higher number exists, or after 20 real seconds with the present
         one.
+      x-agent: allowed
       parameters:
       - name: after
         in: query
@@ -108,6 +110,7 @@ paths:
       summary: Say whether the clock may move on
       description: A program answers each tick. It can go back from ready to working when something arrives in the
         same instant.
+      x-agent: allowed
       parameters:
       - name: programId
         in: path
@@ -149,6 +152,7 @@ paths:
       summary: Give the number of a new start
       description: Network, post and count then refuse every lower number of this party. A number that is not higher
         than the highest is not taken, and highest says which one is.
+      x-agent: allowed
       parameters:
       - name: partyId
         in: path
@@ -192,6 +196,7 @@ paths:
       tags:
       - network
       summary: Give a message to the network, once
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Trace'
       requestBody:
@@ -232,6 +237,7 @@ paths:
       summary: Ask whether the network ever took a try
       description: Only after a new start. False proves that the message never left. What became of a message that
         was taken is never said.
+      x-agent: allowed
       parameters:
       - name: messageId
         in: path
@@ -274,6 +280,7 @@ paths:
       tags:
       - network
       summary: Take what arrives for this party
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -324,6 +331,7 @@ paths:
       tags:
       - network
       summary: Say what became of an arrival
+      x-agent: allowed
       parameters:
       - name: arrivalId
         in: path
@@ -363,6 +371,7 @@ paths:
       tags:
       - post
       summary: Give an e-mail, a letter or an alert call to the post
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Trace'
       requestBody:
@@ -401,6 +410,7 @@ paths:
       tags:
       - post
       summary: Read what became of it
+      x-agent: allowed
       parameters:
       - name: postId
         in: path
@@ -439,6 +449,7 @@ paths:
       - count
       summary: Report the number of an event
       description: The same number with another event ID is a conflict and is recorded. No content is given.
+      x-agent: allowed
       parameters:
       - name: partyId
         in: path
@@ -487,6 +498,7 @@ paths:
       tags:
       - count
       summary: Read the highest number and the count
+      x-agent: allowed
       parameters:
       - name: partyId
         in: path
@@ -526,6 +538,7 @@ paths:
       summary: Trade the code of a sign-in or a consent for its proof
       description: Works once. The person was led to /provider/authorize in a browser, a page of the lab with the
         made-up device and secret.
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Trace'
       requestBody:
@@ -564,6 +577,7 @@ paths:
       tags:
       - provider
       summary: Block a login, or end the block
+      x-agent: allowed
       parameters:
       - name: identifierHash
         in: path
@@ -603,6 +617,7 @@ paths:
       tags:
       - second path
       summary: Say a text to a person of another party
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Trace'
       requestBody:
@@ -640,6 +655,7 @@ paths:
       tags:
       - second path
       summary: Hear what was said to this person
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Cursor'
       - $ref: '#/components/parameters/Limit'
@@ -691,6 +707,7 @@ paths:
       - director
       summary: Ask the lab to go on until a time
       description: An agent waits with this call and never in the bank.
+      x-agent: allowed
       parameters:
       - $ref: '#/components/parameters/Trace'
       requestBody:
@@ -730,6 +747,7 @@ paths:
       - director
       summary: Read what the run declares to this party
       description: It never says what will fail, except for a named step of a case run.
+      x-agent: allowed
       parameters:
       - name: partyId
         in: path
@@ -800,7 +818,8 @@ components:
       name: If-Match
       in: header
       required: true
-      description: The state number that the caller saw, as it came in ETag.
+      description: The state number that the caller saw, as it came in ETag or in the field etag. It is that of
+        the thing at the end of the address. If a call adds something to a thing, it is that of the thing.
       schema:
         type: string
     Trace:
@@ -890,7 +909,8 @@ components:
             retry: after-sign-in
             requestId: req_01
     Forbidden:
-      description: Only a session of a screen may do this, or the session was opened for less.
+      description: Only a session of a screen may do this, the session was opened for less, or an AI agent uses
+        it and a person must do this.
       headers:
         Request-Id:
           $ref: '#/components/headers/RequestId'
@@ -903,7 +923,7 @@ components:
             title: Only the person can do this on a page of the bank
             status: 403
             code: screen-only
-            nextStep: Give the person the link that came with the terms.
+            nextStep: Give the person the confirmLink of the prepared payment.
             retry: never
             requestId: req_01
     NotFound:
@@ -959,7 +979,9 @@ components:
             retry: new-call
             requestId: req_01
     Refused:
-      description: A rule refuses, or the call ID was used for other content (code used-before). Nothing was done.
+      description: A rule refuses, the call ID was used for other content (used-before), or this prepared payment
+        was ordered already (already-ordered). This call did nothing. An order that the bank decides to refuse is
+        no problem and comes with 200.
       headers:
         Request-Id:
           $ref: '#/components/headers/RequestId'
@@ -969,11 +991,11 @@ components:
             $ref: '#/components/schemas/Problem'
           example:
             type: urn:bank:problem:refused
-            title: The order was refused
+            title: A rule refuses this step
             status: 422
             code: refused
-            reason: INSUFFICIENT_FUNDS
-            nextStep: Read the text. A corrected order is a new order.
+            reason: PROPOSER_CANNOT_APPROVE
+            nextStep: Read the text and decide what to change.
             retry: new-call
             requestId: req_01
     StateMissing:
@@ -994,7 +1016,10 @@ components:
             retry: new-call
             requestId: req_01
     NotNow:
-      description: A record that the call needs cannot be read or written now, or the bank is closed for this.
+      description: 'Three codes. not-possible-now and bank-closed: it is proven that nothing was stored, and the
+        call ID was not used up. may-still-count: the change was stored or may have been, but the bank cannot prove
+        it in the outside record or cannot read its records. Then the caller treats it like a lost answer and never
+        makes a new call ID.'
       headers:
         Request-Id:
           $ref: '#/components/headers/RequestId'
@@ -1003,11 +1028,11 @@ components:
           schema:
             $ref: '#/components/schemas/Problem'
           example:
-            type: urn:bank:problem:not-possible-now
-            title: Not possible at the moment
+            type: urn:bank:problem:may-still-count
+            title: It is not known yet whether this counted
             status: 503
-            code: not-possible-now
-            nextStep: Send the same call again later. The call ID was not used up.
+            code: may-still-count
+            nextStep: Look it up, or send the same call again with the same call ID. Do not start anew.
             retry: same-call
             requestId: req_01
     Internal:
@@ -1266,6 +1291,12 @@ components:
         currentState:
           type: string
           description: The state number that counts now, for state-changed.
+        paymentId:
+          $ref: '#/components/schemas/Id'
+          description: 'For already-ordered: the payment of the first order.'
+        install:
+          type: string
+          description: 'For wrong-release: the lowest version of the SDK or command line that fits.'
         requestId:
           $ref: '#/components/schemas/Id'
       required:
@@ -1280,10 +1311,7 @@ components:
       type: string
       enum:
       - invalid-request
-      - sign-in-again
       - not-found
-      - screen-only
-      - level-too-low
       - used-before
       - still-being-decided
       - state-missing
