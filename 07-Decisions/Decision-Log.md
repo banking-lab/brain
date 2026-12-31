@@ -10,7 +10,7 @@ The owner had two messages with the risks that six independent agents named. Amo
 
 - Nothing has been run, some cases may turn out not to be playable, and nobody has estimated the work.
 - A pass shows that the software follows our rules in these cases. It does not show that the rules are lawful, or that the software is fast, safe or free of other faults. A mistake in the judge can hide a wrong bank.
-- 68 examples are left out, 21 are played without a part, and a few accepted texts appear in no run.
+- 68 examples are left out, 21 are played without a part, and a few accepted texts appear in no run. 34 rules are seen only in the case runs.
 - The builder can read every public case and makes the versions with one fault. Only private cases could surprise the builder.
 - One failed case keeps the release from passing, and a change of a program, a setting or a message format repeats the rehearsal and all runs.
 - Records last 90 days, although a real bank must by law keep most of them for years. The contract promises notices for five years and a proof about a lost login for 18 months.

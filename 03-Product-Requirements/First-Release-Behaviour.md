@@ -31,7 +31,7 @@ Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Functional sp
 
 **What the runs do not show.** Every order comes on an open day before 16:00. No check of a name or a sign of crime raises an alert. No account is frozen, nobody dies and nobody denies a payment. There is no bank MA and no instant payment. If an account is frozen or one of the other events happens all the same, the software stops only what the rules name and gives the case to a person. A later order is taken for the next open day. A payment to MA or an instant one is not offered. The screens for late orders, alerts and cases for a person are part of the release, although no run shows them.
 
-**What accepting means.** The technical design can begin on this text. It approves no building and no rule. The values in [[First-Run-Values]] are approved later, with the plan of a run. No rule makes the eleven additions in **What this text adds**, so they are accepted with the text. The owner can accept everything or name the rows that should change. These matter most:
+**What accepting means.** The technical design can begin on this text. It approves no building and no rule. The owner approved the values in [[First-Run-Values]] later, with the plan of the first runs, see [[Decision-Log]]. No rule makes the eleven additions in **What this text adds**, so they are accepted with the text. The owner can accept everything or name the rows that should change. These matter most:
 
 | Choice | Why | If the owner says no |
 |---|---|---|
