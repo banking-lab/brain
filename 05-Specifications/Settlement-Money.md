@@ -119,5 +119,5 @@ Examples in [[Payment-Rules]], [[Business-Specifications]] and [[Corridor-Cases]
 - **Euros that MA earns.** They stay at FR and pay for later payments in the lab. Whether a Moroccan bank must sell them on the market, and how it buys euros, was not settled. MAD-13 speaks of the exporter's sale.
 - **A part of a deposit that is blocked.** [[Correspondent-Operations]] knows money that is reserved at FR, but no rule says who may reserve it and until when. Such a part is not free money.
 - **A mistake of FR.** If FR books a payment twice, [[Bank-Own-Accounts]] corrects it after an independent check. Until then the money is missing, and the rules above apply to the orders that wait.
-- **A restored service.** What a service does about money after an older copy is not covered here or in [[Bank-Keys]].
+- **A restored service.** [[Service-Recovery]] drafts what a service does about its items and positions after it lost its records.
 - **The end of a place.** Money that is left when a bank leaves is question 75.
