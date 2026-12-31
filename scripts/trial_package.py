@@ -37,7 +37,7 @@ def headings(lines):
     """Yield the place, level and title of each heading, but of no line inside a block of code."""
     code = False
     for index, line in enumerate(lines):
-        if line.lstrip().startswith("```"):
+        if line.lstrip().startswith(("```", "~~~")):
             code = not code
         elif not code and (m := re.fullmatch(r"(#+) (.+?)\s*", line)):
             yield index, len(m[1]), m[2]
@@ -54,12 +54,13 @@ def section(lines, title):
 
 
 def passage(lines, title):
-    """Return a paragraph that begins with this title in bold, with its list, up to the next one or a heading."""
+    """Return a paragraph that begins with this title in bold, with its list, up to the next one, a table or a heading."""
     starts = [i for i, line in enumerate(lines) if line.startswith("**")]
     found = [i for i in starts if lines[i].startswith(f"**{title}**")]
     if len(found) != 1:
         raise ValueError(f"{len(found)} paragraphs begin with {title}")
-    ends = [i for i in starts + [i for i, _, _ in headings(lines)] if i > found[0]]
+    others = [i for i, line in enumerate(lines) if line.startswith("|")] + [i for i, _, _ in headings(lines)]
+    ends = [i for i in starts + others if i > found[0]]
     return "\n".join(lines[found[0]:min(ends, default=len(lines))]).strip()
 
 

@@ -56,8 +56,8 @@ The public cases in the package show how a rule is meant. The trial has to pass 
 
 ## Rules of the work
 
-- **A rule comes first**, then the accepted design, then the plan. The exceptions in this note come before the design. Some tables still have the heading *Proposed decision* or *Required decision*. Every rule in the package is approved.
-- **Days.** D is the day on which an order counts as received. D+1 is the next open day. B is the first instant after D+1. A program that differs from a rule is wrong.
+- **A rule comes first**, then the accepted design, then the plan. The exceptions in this note come before the design. Some tables still have the heading *Proposed decision* or *Required decision*. Every rule in the package is approved. A program that differs from a rule is wrong.
+- **Days.** D is the day on which an order counts as received. D+1 is the next open day. B is the first instant after D+1.
 - **A gap or a contradiction.** Do not fill it. Write the rule, the place and what you tried into `GAPS.md`, go on with other parts, and say which part waits. The project that owns this vault reads the file and answers there. If a small assumption lets the work go on without touching a rule, name it in the same file and mark it in the program.
 - **Data.** Only the invented data of the package. No real person, bank, account, key or address.
 - **Cost.** Only the AI usage that the owner already pays for, free programs, and the session itself. Run the checks in the session and not in GitHub Actions. If the database or the containers of the design do not run there, stop, save what exists and report it.

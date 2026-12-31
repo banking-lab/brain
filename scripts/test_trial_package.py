@@ -12,7 +12,13 @@ NOTE = """# Rules
 
 - Its list.
 
+| Rule | Must |
+|---|---|
+| AA-07 | seven |
+
 **Others.** Another draft.
+
+- Last.
 
 ## Kept
 
@@ -66,7 +72,11 @@ class PackageTests(unittest.TestCase):
     def test_a_passage_brings_its_list_and_stops(self):
         text = self.built(("Rules", "passage: Words."))["Rules.md"]
         self.assertIn("Its list.", text)
+        self.assertNotIn("AA-07", text)
         self.assertNotIn("Another draft", text)
+        text = self.built(("Rules", "passage: Others."))["Rules.md"]
+        self.assertIn("Last.", text)
+        self.assertNotIn("Kept", text)
 
     def test_reads_or_refuses_every_line_of_the_table(self):
         head = "| Note | Part |\n|---|---|\n| [[Rules]] | rules: AA-01 |\n"
@@ -91,6 +101,10 @@ class PackageTests(unittest.TestCase):
         listed = (root / "08-Roadmap" / "First-Build.md").read_text(encoding="utf-8").split("The trial follows these 30 approved rules")[1].split("Everything else")[0]
         names = set(re.findall(r"[A-Z]+-[0-9]+", listed.replace("MSG-01 to MSG-05", "MSG-01, MSG-02, MSG-03, MSG-04 and MSG-05")))
         taken = {n.strip() for _, part in package.wanted(files["Trial-Package.md"]) if part.startswith("rules: ") for n in part[7:].split(",")}
+        for name, part in package.wanted(files["Trial-Package.md"]):
+            if part.startswith("passage: "):
+                note = next(root.glob(f"0*/{name}.md")).read_text(encoding="utf-8")
+                self.assertNotIn("\n|", package.take(note, part), f"{name}, {part}")
         self.assertEqual(len(names), 30)
         self.assertEqual(taken, names | {"CFG-02"})
         text = "\n".join(files.values())
