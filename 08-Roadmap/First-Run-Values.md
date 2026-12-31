@@ -1,8 +1,8 @@
 # First run values
 
-Proposal · 2026-12-31. Many rules leave a value to the run: an opening amount, a time, a name that counts as a match. A verdict that needs a missing value is inconclusive. This sheet gives one value for each that the release in [[First-Release]] needs, so that a design and a judge start from the same facts.
+Approved by the owner on 31 December 2026, see [[Decision-Log]]. Many rules leave a value to the run: an opening amount, a time, a name that counts as a match. A verdict that needs a missing value is inconclusive. This sheet gives one value for each that the release in [[First-Release]] needs, so that a design and a judge start from the same facts.
 
-No value here is approved, and none is a rule. The owner approves them with the plan of a run. A rule that sets a value itself comes before this sheet. All people, names and lists are invented. A run for evaluation can use other values, and they stay outside this vault.
+No value here is a rule. The owner approved them together with [[First-Run-Plan]] for the runs of the first release. A rule that sets a value itself comes before this sheet. All people, names and lists are invented. A run for evaluation can use other values, and they stay outside this vault.
 
 ## Time
 
