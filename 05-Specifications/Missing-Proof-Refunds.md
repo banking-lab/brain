@@ -24,22 +24,23 @@ Draft for owner review · 2026-12-31 · This rule says when a private customer o
 
 ## A reason to keep the money
 
-- *Written down* means the reason, the fact that shows it, who decided and when, before the refund is due. A doubt, a wish to wait for the service or many cases at once is no reason.
+- *Written down* means the reason, the fact that shows it, who decided and when. It counts if it is written down by the end of the day for the refund. If nobody has decided by then, it still counts until the end of the last day for the last decision maker. A doubt, a wish to wait for the service or many cases at once is no reason.
 - *The proof has arrived.* It must show that the payee's bank got the money, also if it got it late. SCT-14 then says what the bank owes for the delay.
-- *A wrong account number.* The bank shows that the customer gave it. At BE it also shows whether an automatic check of the number was possible and what it showed.
+- *A wrong account number.* The bank shows that the customer gave it. At BE it also shows whether an automatic check of the number was possible and what it showed. If a check was possible and nobody made it, this reason does not hold until a person has settled who answers for the wrong number, see [[Ordinary-Liability]].
 - *An event that the bank could not avoid.* The bank shows the event, that it was outside the banks and the clearing service, and that it stopped this payment.
 - *Another law.* The record names it. A restriction on the account alone does not forbid the refund. ACC-26 credits the money, and the restriction then covers it.
 - *Tell the customer* on the day of the decision that the bank keeps the money, why, and how to complain, unless a law forbids it. The owner's words do not name this.
-- *A new fact* opens the decision again at once, as SCT-22 says. If the reason falls away, the money goes back at the latest on the next business day.
+- *A new fact* opens the decision again at once. If the reason falls away, the money goes back at the latest on the next business day.
 
 ## The refund and what follows
 
-1. *Book* as SCT-18 says: once, the whole debited amount, against an exposure of the bank, with the value date of the debit. A repeated decision or a restart books nothing more.
+1. *Book* as SCT-18 says: once, the whole debited amount, against an exposure of the bank, with the value date of the debit. A repeated decision or a restart books nothing more. If the customer already has the money of this payment back under any rule, no other rule pays it again. The employee looks for that before every refund. This holds in both directions between SCT-23 and EXC-07.
 2. *Tell the customer* on the same day that the money is back because nothing proves the arrival, that the search goes on, and that the bank may ask for the money if the payee was credited.
 3. *The search goes on.* The questions of SCT-21 and SCT-07 do not end with the refund.
-4. *The proof comes later.* The customer keeps the money, and the bank debits nothing by itself. If the payee was credited, the bank asks for the money as UNF-06 says. If only the payee's bank got it, the bank asks that bank and not the customer.
+4. *The proof comes later.* The customer keeps the money, and the bank debits nothing by itself. If the payee was credited, the bank asks for the money as UNF-06 says. If only the payee's bank got it, the bank asks that bank and not the customer. While nobody knows whether the payee was credited, the bank does not ask the customer either. It puts the question to the payee's bank under UNF-06.
 5. *The money comes back.* It first covers what the bank is still missing. The customer gets the rest.
-6. *The payment failed after all.* SCT-04 clears the exposure. The customer gets nothing more.
+6. *The payment failed after all.* SCT-18 clears the exposure with the money that comes back. The customer gets nothing more.
+7. *Nothing is ever proven.* The exposure stays, and EXC-13 gives it a day on which a person decides about it.
 
 ## Withdrawal of an order given late
 
@@ -51,23 +52,24 @@ Draft for owner review · 2026-12-31 · This rule says when a private customer o
 
 ## Who is not covered
 
-SCT-22 stays the rule for all others, and an employee decides without these days:
+A private customer is a person who ordered the payment for private purposes. SCT-22 stays the rule for these, and an employee decides without these days:
 
-- companies and other business customers, because they can agree on other terms
+- companies and other business customers, because they can agree on other terms, and a sole trader who pays for the business
 - a payment for which a restored copy of the books still shows a hold and no debit
-- customers of MA and payments with MA
+
+A payment with MA that never arrives follows UNF-09 in [[Unfinished-Payments]] with the days that the owner chose in [[Morocco-Lab-Choices]].
 
 A failure that is proven is not covered either. SCT-04 gives that money back at once.
 
 ## How this fits the other rules
 
-- **No approved rule or example changes now.** SCT-23 belongs to no release yet, and neither does SCT-22. A bank that does not use SCT-23 decides under SCT-22 as before.
-- *Four examples.* In [[First-Payment-Cases]] one run of the case with a complaint and the case with only an alert let the decision maker say that the money is not due yet. The two cases with a withdrawal leave open whether it counts. They describe a bank without SCT-23. A release that takes SCT-23 has to change them. The approved rules beside them then need a new review and the owner's approval.
+- **No approved rule or example changes now.** No release carries out SCT-22 or SCT-23. Both release lists name SCT-22 only as a case that the bank recognises and hands to a person. A bank that does not use SCT-23 leaves the decision to that person, as before.
+- *Four examples.* In [[First-Payment-Cases]] one run of the case with a complaint and the case with only an alert let the decision maker say that the money is not due yet. The two cases with a withdrawal leave open whether it counts. They describe a bank without SCT-23, and [[First-Case-Runs]] plays all four in the first release. There an employee may still decide otherwise than the owner chose for SCT-23. A release that takes SCT-23 has to change them. The approved rules beside them then need a new review and the owner's approval.
 - *The approved sentence* “A program never decides from a missing proof alone whether the bank must pay” stays true. The owner's choice sets the result, and an employee books it.
 
 ## What the owner was told
 
-The card and OQ008 in [[Owner-Questions]] named these risks. The bank pays twice if the money did arrive, and can lose it. After a fault at the service that can be many payments, and nobody has set a highest amount. The bank may pay earlier than the law asks, because the EU court has reasoned for a similar case that a customer must report first. After the last day a customer who gave a wrong account number can get money that the bank did not have to pay.
+The card and OQ008 in [[Owner-Questions]] named these risks among others. The bank pays twice if the money did arrive, and can lose it. After a fault at the service that can be many payments, and nobody has set a highest amount. The bank may pay earlier than the law asks, because the EU court has reasoned for a similar case that a customer must report first. After the last day a customer who gave a wrong account number can get money that the bank did not have to pay.
 
 ## What stays open
 

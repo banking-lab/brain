@@ -13,7 +13,8 @@ You answer one question: how soon can somebody who has only the hand-over packag
 2. **One source for each contract.** Functions, messages, events, tables and texts are used by several writers. For each look for one form that a machine can check, such as a schema. If it exists only as prose, say what two writers would do differently.
 3. **Fast answers.** How does a builder check one step without the whole run? Look for sample data, expected books, a way to start one party alone, and one command for each daily job.
 4. **Errors.** Take five mistakes that a caller will make. Say what comes back and whether it tells the caller what to do next without telling a stranger a secret.
-5. **Command line and SDK.** Read what the owner decided on them in the [decision log](../../../07-Decisions/Decision-Log.md). For each of the three users say what the task looks like without one. Recommend one only for a task that is really there, with the smallest form that serves it.
-6. **Change.** Say how a builder learns that the package changed, and how a caller learns that the interface did.
+5. **API, SDK and command line.** Take one task from the description of the interface to the generated SDK code, to a command and to a screen. Name each place where a person has to copy something by hand. Check that one SDK package serves Node.js and the browser, that unused parts fall away, and that its types say what can fail. Run the command line in your head as an agent: find the documents of this version, ask for output that a program can read, get an error, and try a payment without sending one.
+6. **Quality by machine.** Say which check stops a missing test, a loose type, a wrong format or an endpoint that differs from its description, and where that check runs.
+7. **Change.** Say how a builder learns that the package changed, and how a caller learns that the interface did.
 
 Do not add a tool because other products have one. Leave the content of the functions to the backend architect.
