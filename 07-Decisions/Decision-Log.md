@@ -26,11 +26,44 @@ The choice approves no rule. [[Returned-Exchange]] drafts RTX-05 from these word
 
 - Owner picked LR011 for RTX-05 53ff8f4275ac7eb0aca2b7a7f76b741b47f06a7b43a67004d12b5e5e5645e8cf
 
+## 2026-12-31 — Thirteen design principles, a data architect and detailed architectures
+
+The owner gave principles for the design after the roles existed. No question had been asked beyond the request to send them. [[Design-Principles]] quotes each one in full as DP1 to DP13, with the reading of the lab beside it. In short: the vendor delivers the backend, the frontend, an SDK and a command line. The backend is in Rust. The SDK, the command line and the frontend are in TypeScript, and the last two use the SDK, which uses the interface of the backend. That interface is RESTful, has versions and a description from which SDK code can be generated. A bank gets container images and npm packages, sets and brands them and cannot change the code. Staff, customers and their agents can all use the command line. Everything is tested, every layer can be observed, and supporting tools and batch jobs belong to the design. The stack is modern and performant by the practice of December 2026, and types, formatting, checks and delivery are strict.
+
+The other deciding words were “we need a data architect as well to support these different architecture functions”, “based on al of these we need to detail all the different architecture : solutions, data, technical, frontend..etc , detail interfaces for sdk cli..etc” and “eveyrhting must be ready so that we can hand it over then to the implementatiob project”. The language was made exact a minute later with “when i said javascript i meant typescript for SDK CLI and frontend”. That message began with “yes”. It followed a summary of the lab, which said among other things that nothing goes to the implementation project until all of this is ready and that the small trial waits too. DP11 to DP13 came in the minutes after that.
+
+This replaces two earlier decisions of the same day: the choice of TypeScript for the programs of the banks in the entry on the technical design, and “A command line and packages for developers come later or not at all” in the entry on screens and a program interface. [[Principles-And-Accepted-Design]] compares the rest with the accepted texts. It is a reading of the lab. The languages of the clearing service, the lab and the judge are not named by the owner. Whether a small trial still comes first once the design is ready is open. This entry approves no rule, no new design and no building.
+
 ## 2026-12-31 — Six design roles and a review workflow before the trial is built
 
-After the technical design was accepted, the lab said that the design holds no SDK and no command line and asked whether the first release needs one. The owner did not answer that and asked for more roles first. The deciding words were “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”, then that these agents or skills are created before they review, “then create proper review workflows”, and that some design principles will follow once they exist.
+The title is the reading of the lab: the owner wrote “before that” and not what it comes before. After the technical design was accepted, the lab said that the design holds no SDK and no command line and asked whether the first release needs one. The owner did not answer that and asked for more roles first. The deciding words were “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”, then that these agents or skills are created before they review, “then create proper review workflows”, and that some design principles will follow once they exist.
 
 [[Design-Review]] holds the workflow and links the six roles. [[Design-Principles]] is the place for the principles and holds none yet. The first review of the accepted design starts when they stand there. Whether the first release gets a command line or an SDK stays open. This entry changes no accepted text, approves no rule and gives no new permission to build. How the roles work inside is a proposal of the lab.
+
+## 2026-12-31 — A small trial of the first release may be built
+
+The owner chose “Allow the small trial” on the question “May a small trial of the first release be built?”, on 31 December 2026 at 15:42:53 UTC. It is OQ006 in [[Owner-Questions]]. The text is that of commit bbe237281e30cb2dd944635e75d3a81e8808fe95 in [[First-Build]], with the text revision that the rows there name. The other answers on offer were to allow the whole first release, not yet, and to change something first.
+
+This allows, for the trial only:
+
+- *What.* Two banks and the clearing service, one payment of €50, one restart and one lost confirmation, with made-up data. No screens, no staff and no sign-in. It is no part of a run of the first release.
+- *Who and where.* AI agents write it in a project of its own, in a new private repository that the owner creates. This project does not build. It hands over the approved texts and checks the result, so it may read that repository.
+- *An exception from the accepted design.* The trial runs in the cloud session of the agents and not on one ordinary computer.
+- *Limit.* At the latest 14 days after the repository is open. The AI usage that the owner already pays for, and no other paid service.
+- *Stop.* One message of the owner is enough. Nothing is deleted without the word of the owner, who also ends the access.
+
+The owner had a message with 16 risks that four independent agents named. Among them:
+
+- The trial leaves out what may cost most, so the real work can be much larger. A good trial does not show that the whole release will work, how long it takes or what it costs. Parts of it may be written again.
+- It does not show whether one ordinary computer is enough, and it ends early if the cloud session cannot run the database. Nobody has measured how much AI usage it takes.
+- AI agents write it and check it, and the lab and the banks share a repository. An error can stay hidden, and the result is no verdict.
+- Whoever could read the programs can no longer write the judge or its controls.
+- Whoever controls the account on GitHub can read and change everything. What an agent reads leaves the computer of the owner.
+- Building will find gaps that need new decisions, also on the accepted design.
+
+It allows neither the rest of the release nor the judge, approves no rule and does not accept [[First-Release-Checks]]. After the report the owner is asked again. [[Trial-Package]] is the hand-over.
+
+After this answer the owner asked for six design roles and their review first, see the entry above. The package goes to the builders only when that review allows it. At 16:29:16 UTC the owner gave new principles that change the technical design. The package rests on the earlier design and is outdated. Whether the trial changes with the new one goes back to the owner.
 
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 
