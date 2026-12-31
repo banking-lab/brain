@@ -73,7 +73,7 @@ Only a screen can call them. They work only on the own account.
 | Record the choice | *Go on*, *take over the returned name*, *correct* or *stop*, for one result of the check | C4 | VOP-01 to VOP-04, ENT-07 |
 | Show terms | Every item that NTC-01 names, with the result of the check. The page gets a number | C5 | NTC-01, ENT-10 |
 | Authorise the page | Leads to the provider for both elements. The provider returns a proof for one use, bound to account, payee, amount, currency, service and the number of the page | C5 | CFG-05, ENT-09, CUS-05 |
-| Order | Takes the key, the number of the page and the proof. It never takes the elements themselves. If a date on the page is no longer right, no order is taken and the new page is shown | C5 | ENT-08, ENT-10, MSG-02, SCT-01 |
+| Order | Takes the key, the number of the page and the proof. It never takes the elements themselves. If a date on the page is no longer right, no order is taken and the new page is shown. If the page rests on no check of this name and number, the order is refused with PAYEE_CHECK_MISSING. A screen never comes to this, but the test caller can, because it can ask for the terms without a check or after a changed name | C5 | ENT-08 to ENT-10, MSG-02, SCT-01, VOP-04 |
 | Read order by its key | One of the answers above | C5, C6 | MSG-02, SEE-03, SEE-04 |
 | Read payment | State, money, dates, parties, reference, and what can be done | C6 | SEE-04 |
 | Ask to withdraw | Records the request with its time | C6 | SCT-02, NTC-02 |
