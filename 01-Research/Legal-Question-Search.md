@@ -35,6 +35,8 @@ For the order with a dead holder's login, Q037. The open data of DILA hold the r
 | Under the general law on fault a French bank that nobody had told, and that could not know, made no mistake | Whether the bank must repay without any fault. The family asked for damages and not for a refund. The payments are from 2003, before the special rules on payments without consent |
 | The first judges, whose reasons were adopted, said that the transfers were made “sans l'accord du titulaire du compte”. That is the condition of today's refund rule, L133-18, which asks for no fault | Whether today's court would treat the heirs as the payer who reported |
 
+[[Holder-Event-Evidence]] was written before and still says that no such ruling was read in full. Approved rules rest on that note, so it stays as it is, and this section holds the ruling.
+
 So the ruling speaks for the bank on fault and for the heirs on consent. It makes the ruling of Bordeaux of 2023 the more important one, because it was given long after the present rules began. It is not among the open data. A law firm's page gives the address of each ruling at the court, but the court's site refuses automated reading.
 
 Two rulings came up that concern another question, the order that the holder gave before the death (Q030). Shares were moved by the bank only after the holder had died, on an order from before. The gift had not happened in time ([27 October 1993, 91-13.946](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007031344), and [6 March 1996, 94-14.222](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007035456)). They are about a gift and not about the duty of the bank. They have no evidence row yet and belong to the next work on G016.

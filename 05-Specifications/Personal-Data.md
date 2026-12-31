@@ -87,6 +87,8 @@ Every download, copy and answer under this note ends with the same sentences, fo
 
 *Listed names.* The laws above speak of checks on crime money. For comparisons with lists of frozen people and for a stopped payment no law that closes the data was read. Holding them back is a local choice with a legal risk at BE and FR, as [[Stopped-Payments]] also says. If somebody insists on such data, compliance and counsel decide within the ordinary time, in the same way whether or not there are any. The person hears only the sentences until then.
 
+*Reports of a wrong inside the bank.* The privacy officer cannot read them. Every answer also says: “We may hold reports about wrongs inside the bank. The person who takes these reports answers questions about them.” What that person then says stands in point 7 of **The person named** in [[Reporting-A-Wrong]]. These reports go on their last day, without the further month and the 90 days of **Erasure**. A request for data keeps none of them. Which other holds count stands in **How long it stays** there.
+
 1. *Nothing else speaks.* The bank adds no hint: no “at present”, no extra delay, no longer list for one person, no gap that one could count. The list of looks, the receivers and the periods are the same for everybody in the same situation.
 2. *Time.* A reason to answer later is never the control file. If compliance has to take something out, it does so within the ordinary time.
 3. *A direct question.* “Did you report me?” gets the text of AUQ-03 in [[Authority-Questions]], “The law does not let us say whether such a report exists.”, then the same sentences and no other word. That is so on the telephone too. The two sentences on authorities are the text of AUQ-05. A customer who shows a paper of an authority gets the answer of that rule.
@@ -130,6 +132,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Recorded calls and messages that belong to nothing above | Six months, as a proposal | The same | The same |
 | The record of a leak under [[Data-Leaks]] | Five years after the case ends, as a proposal | The same | The same |
 | A tip under [[Outside-Requests]] that led to no check of a customer or payment, also about somebody who is no customer. After a check the first line of this table applies | One year after the decision, as a proposal | The same | The same |
+| A report of a wrong inside the bank | As long as the writer works for the bank, and the names until the breach is time-barred. See **How long it stays** in [[Reporting-A-Wrong]] | One year after the end of the look, as a proposal | Two months after the end of the look (S884) |
 | A confirmation and its number under [[Outside-Requests]] | Five years after its issue, as a proposal | The same | The same |
 | A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
 | The way in which the person wants texts and talks, without a reason | Until the person ends it. What proves how a text was given stays with that text, see [[Accessible-Service]] | The same | The same |
