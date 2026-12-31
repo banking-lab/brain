@@ -41,7 +41,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Moroccan-Exchange-Controls]] | MAD | Service imports, exports, restrictions and recovery in [[Corridor-Cases]] |
 | [[Clearing-Settlement]] | CLR | Windows, queue order, cover, finality, lost notices and money going back, with [[Clearing-Cases]] |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
-| [[Unfinished-Payments]] | UNF | International payments without a result or that cannot be credited, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
+| [[Unfinished-Payments]] | UNF | International payments without a result, that cannot be credited or that lack data about the payer, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
 | [[Ending-Accounts]] | END | Who may end an account, for which reason, with how much notice and in which form, with [[Ending-Account-Cases]] |
 | [[Moving-Abroad]] | MOV | Help for a private person who wants an account in another country: the list, the day, the balance and what can stand in the way, with [[Moving-Cases]] |
 | [[Bank-People]] | STF | The roles of the staff of a bank, joining, absence, leaving and conflicts, and what an auditor or an inspector may see, with [[Bank-People-Cases]] |

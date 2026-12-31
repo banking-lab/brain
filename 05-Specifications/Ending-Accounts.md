@@ -70,19 +70,19 @@ Otherwise an unused account ends only under [[Dormant-Accounts]]. A low balance,
 
 ## The bank ends a basic account
 
-| Ground | BE (S371 VII.59 §2) | FR (S335 L. 312‑1 IV) | Notice |
+| Ground | BE (S371 VII.59 §2, changed by S330 Art 9) | FR (S335 L. 312‑1 IV) | Notice |
 |---|---|---|---|
 | Illegal use | The holder used the account on purpose for illegal ends | The holder used it on purpose for operations that the bank has reasons to suspect of illegal ends | None needed |
 | Conviction | For fraud, breach of trust, fraudulent bankruptcy or forgery in the last five years. The bank does not use one that it knew at the opening, see [[Account-Opening]] | No ground | None. The ending takes effect at once at BE |
 | Wrong information | Only if right information would have shown that there was no right to the account | Any inaccurate information. The draft uses it only if it mattered for the right, as at BE | None needed |
 | No longer resident | The holder no longer meets the condition on residence in **Who has a right to an account** of [[Account-Opening]]. A move inside the European Union is not enough | The holder no longer meets the condition on domicile or residence there. A French national who moves abroad still does. DAT-05 in [[Customer-Data]] asks for an offer first at both banks | Two months |
-| Another account | An account in Belgium with the same services, or one with an average yearly balance above the limit that the law adjusts each year. An account that the holder declares will be closed does not count | A second account opened later in France that gives the same basic services | Two months |
+| Another account | An account in Belgium with the same services. An account that the holder declares will be closed does not count | A second account opened later in France that gives the same basic services | Two months |
 | Not used | No payment for more than 24 months in a row. The draft does not use this ground unless the owner chooses it in [[Dormant-Accounts]] | No ground | Two months |
 | Abuse of staff | No ground | Repeated incivility toward staff | Two months |
 | Duties against money laundering | Not in the list. See below | The bank is in a case of S335 L. 561‑8 | Two months, during which the bank carries out no operation that L. 561‑8 forbids |
 
 1. *Facts first.* Two operators record the fact and its proof. Except for illegal use and where the text of SUS-09 applies, the bank asks the holder first and gives 10 business days to answer or to put things right. This step is a local choice.
-2. *Never a ground.* At BE a debt settlement or a credit agreement (S371 VII.59 §3). At FR an entry in the payment incident files.
+2. *Never a ground.* At BE a debt settlement or a credit agreement (S371 VII.59 §3), and since 24 December 2026 a high balance (S330 Art 9). At FR an entry in the payment incident files.
 3. *BE and money laundering.* S520 orders the bank to end a relationship if it cannot do its checks, unless a rule of the supervisor allows other limits. The list for basic accounts does not name this case. The block of OPN-11 stays, and REVIEW decides which text prevails. The bank does not present it as one of the listed grounds.
 
 ## What the letter says

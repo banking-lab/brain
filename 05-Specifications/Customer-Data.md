@@ -101,7 +101,7 @@ At all three banks the law asks for this fact, so it belongs to the first versio
    - A fact that the law requires is known to be wrong or missing, and it leaves open who the person is. **Doubt about the holder** begins with its first step.
    - Purpose, origin of the money, public office or, at MA, the address can no longer be established, and the risk cannot be controlled without it. **The law forbids to go on** below applies. That only a fact of this weight counts is a reading. The laws name the facts and not this limit.
    - In every other case the look ends without an answer. The account works, and the person becomes yearly.
-4. *Suspicion.* Silence alone is none. In the first two lines compliance also decides the same day whether to report one. MA reports at once if it ends the relationship for this reason (S258 circular 5/W/2017 Art 26).
+4. *Suspicion.* Silence alone is none. In the first two lines compliance also decides the same day whether to report one. MA reports at once if it ends the relationship for this reason (S258 circular 5/W/2017 Art 26). S251 would change only the name of the authority that gets the report.
 5. *Not delivered.* INF-09 says how the bank tries again. The person's time does not run. If no way is left, compliance decides as in point 3 within ten business days after the last failure.
 6. *One of several.* Silence of one joint holder changes nothing for the others in the third line of point 3. In the first two, point 5 of **Doubt about the holder** applies. Silence of an agent touches only the power of that agent, and **End by the bank** in [[Account-Mandates]] applies in place of point 3.
 
