@@ -187,7 +187,7 @@ The view shows nothing about the other customer, a check or a loss of the bank. 
 
 3. *What the run declares.* The faults that it puts in, with their time. The decision maker and the deputy of each bank. Who plays the outside body for complaints, and its address. Two people or roles for each dispute contact. A follow-up that lasts until every period of a dispute that starts on the last day has ended. A declared clock can run faster.
 4. A run that has not shown a step has no disputes of that kind. This is a limit for the lab and not for a real bank, whose duties do not wait for a rehearsal.
-5. *Not together with a recovered service.* A run with disputes does not declare the recovery of a service in [[Service-Recovery]]. If it declares both, it does not start. The two would act differently on a stored positive answer after a loss, because here the payee gets the money back and there the item is sent again. The lists of the banks there also name no dispute message, so a recovered service could pass on the same request twice. Both together need rules of their own.
+5. *Not together with a recovered service.* A run with disputes does not declare the recovery of a service in [[Service-Recovery]]. If it declares both, it does not start. The two would act differently on a stored positive answer after a loss, because here the payee gets the money back or the result stays unknown, and there the item can wait at the service again and still settle. The lists of the banks there also name no dispute message. After a rebuilding from the banks the service could therefore pass on the same request twice. Both together need rules of their own.
 
 ## Checks on money that goes back
 

@@ -100,7 +100,7 @@ Questions about a name have a table of their own (NCK-02). A question that is cl
 
 An asking bank that gets a second answer with other content within the five seconds counts none of them (NCK-03).
 
-The service does not reject because of a fault in its own test. It isolates. Every isolation opens a case and raises an alert, as MSG-09 says, also where the table names only the isolation.
+The service does not reject because of a fault in its own test. It isolates. On the links with the service every isolation opens a case and raises an alert, as MSG-09 says, also where the table names only the isolation.
 
 ## What is repeated, and what a repeat gets
 
