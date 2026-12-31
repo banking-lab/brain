@@ -37,7 +37,7 @@ A person who works for the bank and also has an account there has two separate r
 | Last decision maker, with a substitute | Decides what [[Account-Lifecycle]] and other notes send there, and confirms who the administrators are | Administrator, reserve approver, operator, compliance or internal auditor |
 | Operator, four | Works on cases, proposes and confirms findings, prepares and reviews the cut of the books | Administrator, reserve approver, last decision maker, compliance or internal auditor |
 | Clerk | Serves a person at a branch under [[Branch-Orders]] | The same as an operator. A clerk may be an operator, but not for a case about an order that they took |
-| Compliance, five, one of them the head | Suspicions, names on lists, freezes, secret grounds | Administrator, reserve approver, last decision maker, operator, clerk or internal auditor |
+| Compliance, five, one of them the head | Suspicions, names on lists, freezes, secret grounds, the risk level of customers | Administrator, reserve approver, last decision maker, operator, clerk or internal auditor |
 | Desk for authorities, two at a time | Answers under [[Authority-Questions]] | Only people from compliance work there |
 | Privacy officer, with a substitute | Requests under [[Personal-Data]] | Administrator, operator, clerk, internal auditor or head of compliance |
 | Internal auditor, with a substitute | Checks all the others | Anything else in this table |
