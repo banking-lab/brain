@@ -17,7 +17,7 @@ The trial below needs all of these except the two marked rows.
 | The list of case runs is approved (whole release only) | No. OQ005 asks for it as well |
 | There is one line for each check of the judge (whole release only) | Drafted in [[First-Release-Checks]]. The owner has not accepted it |
 | [[Definition-Of-Ready]] is met for exactly what is to be built | Not checked yet. The project does this before it asks |
-| It is decided where the programs lie, who can read them and who writes them | No, see below |
+| It is decided where the programs lie, who can read them and who writes them | No. The owner decides this with the question, see below |
 
 ## What is built
 
@@ -28,9 +28,9 @@ Four things by four writers, as **Who may know what** in [[First-Release-Judge]]
 | Software | The bank with its screens, the clearing service, and the versions with one fault that [[First-Case-Runs]] lists | The program of the judge, its controls |
 | Lab | Clock, network, post, provider of logins, director | The program of the judge |
 | Judge | The program that reads the records and gives the verdict | The program of the software, the records of the controls |
-| Controls | Sets of records with a known right verdict, a correct small program and the two faulty banks of [[First-Release]] on which the judge is tried | The programs of the judge and of the software |
+| Controls | Sets of records with a known right verdict | The programs of the judge and of the software |
 
-Two checks need further people. Somebody who writes neither software nor judge checks each version with one fault, and a second person checks the controls against the rules.
+Two checks need further people. Somebody who writes neither software nor judge checks each version with one fault, and a second person checks the controls against the rules. The judge is also tried on a correct program and on the two faulty banks of [[First-Release]]. Who makes these is still open, and it is settled before the judge is built.
 
 An AI agent can take a role. Then its session gets only the repositories of this role. Two sessions of the same account are separate only if each is given its own access. A text that asks an agent not to look is no separation.
 
@@ -75,6 +75,8 @@ The owner also names three things:
 - *The computer.* One ordinary computer on which the trial runs. A cloud session of an agent can build and test, but only that computer shows whether one is enough.
 - *Who gives and ends access.* The owner or somebody whom the owner names.
 - *The limit.* A last day and a highest cost. If the owner names no cost, no extra paid service is used. No number is proposed here, because nobody has measured anything.
+
+Without a computer and a last day the trial does not start.
 
 ### How to stop
 

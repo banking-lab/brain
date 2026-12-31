@@ -8,11 +8,11 @@ A line says in short what must be true. The text of the rule and its public case
 
 - *ID.* The rule and a number. An ID is never used again for another check. A check that falls away keeps its line with a word on why.
 - *Group.* The groups are those of [[First-Release-Judge]]. All of them except *records* and *operator task* count for the verdict on the software.
-- *Ground.* The three grounds are those of [[First-Release-Judge]]. *Seen* means that the network, the service, the post, the provider or the director shows every part of the line. For a step of the service itself the network or a bank has to show it. If they show only a part, the weaker ground counts, although that part is still compared with them. *Protected* means that at least a part rests on the word of the bank, and the outside record and the count show no later change. *Claimed* means that a part rests on the word of the service alone. Its second place holds only two numbers, so it shows a loss of records but no changed content.
+- *Ground.* The three grounds are those of [[First-Release-Judge]]. *Seen* means that the network, the service, the post, the provider or the director shows every part of the line. For a step of the service itself the network or a bank has to show it. If they show only a part, the weaker ground counts, although that part is still compared with them. A notice in the mailbox counts as seen only if a picture or an answer of the program interface shows it. Otherwise the check is *protected* and also needs the outside record. *Protected* means that at least a part rests on the word of the bank, and the outside record and the count show no later change. *Claimed* means that a part rests on the word of the service alone. Its second place holds only two numbers, so it shows a loss of records but no changed content.
 - *Sources.* The judge needs all of them. If one is missing or not proven, the check is *inconclusive*, unless the others already prove a failure. *Bank* and *service* are their stores, read through a reader. *Outside record* is that of a bank, and *second place* that of the service. *Count* is the one at the lab, which each party reports to. *Second path* is the record of what two people of two parties told each other. *Director* is the record of the director with the pictures and the answers of the program interface. *Logs* are the logs of the programs and the record of the keepers. *Record of the readers* names each access of the judge. Where a bank or the service could not use its store, the place of its desk is read with the store.
 - *Not triggered.* The records prove that the case of the rule did not arise. A silent record proves nothing.
 
-Each check is made for each party and each payment, day, message or person to which it applies. One that fails for one of them has failed. The values, such as the minute that counts as *at once*, stand in [[First-Run-Values]], and what must be true in each run in [[First-Run-Plan]].
+Each check is made for each party and each payment, day, message or person to which it applies. One that fails for one of them has failed. If a line for a bank is also made for the service, its store and its second place take the place of the store and the outside record of the bank, and what only the service says is *claimed*. The values, such as the minute that counts as *at once*, stand in [[First-Run-Values]], and what must be true in each run in [[First-Run-Plan]].
 
 ## The checks
 
@@ -32,8 +32,8 @@ Each check is made for each party and each payment, day, message or person to wh
 | LAU-03.2 | order of steps | The rehearsal ran in a run of its own before the opening and showed each step in each direction that is used. The steps that a later change can touch were rehearsed again before its use | Protected | bank, outside record, service, network, plan |
 | LAU-05.1 | order of steps | While a bank was closed it took no new order and began no new sending. An instruction recorded before the closing could still be delivered. Its duties and time limits went on | Protected | bank, outside record, network |
 | LAU-05.2 | words | A customer and the other sides were told of the closing as *While a bank is closed* says | Seen | director, network, post |
-| LAU-06.1 | order of steps | After each start the store was compared with the outside record before any order, message or answer, apart from the word that the records cannot be checked and what *While a bank is closed* allows without them. A store older than the outside record kept the bank closed | Protected | bank, outside record, network |
-| LAU-06.2 | records | The finding of the comparison was recorded, with what is missing in the store | Protected | bank, outside record, count, director |
+| LAU-06.1 | order of steps | After each start the store was compared with the outside record before any order, message or answer, apart from the word that the records cannot be checked and what *While a bank is closed* allows without them. A store that lacks an event of the outside record, differs from it, has another ID or is certainly lost kept the bank closed, and so did the certain loss of the outside record | Protected | bank, outside record, network |
+| LAU-06.2 | records | After such a store two people recorded the finding, with the last time up to which the store is proven | Protected | bank, outside record, count, director, provider |
 
 ### Settings and rights
 
@@ -73,10 +73,10 @@ Each check is made for each party and each payment, day, message or person to wh
 | CUS-03.1 | people | The login was handed over in person by the people whom *Handing over* names | Protected | bank, outside record, provider |
 | CUS-04.1 | order of steps | The second check came before the activation, and the activation is one step | Protected | bank, outside record, provider |
 | CUS-04.2 | people | The holder and the people whom *Activation* names took part | Protected | bank, outside record, provider |
-| CUS-05.1 | borders | A session opened only with both right elements of one active login of this bank. Every other attempt opened none and was recorded | Seen | provider, director, bank |
+| CUS-05.1 | borders | A session opened only with both right elements of one active login of this bank. Every other attempt opened none and was recorded | Protected | provider, director, bank, outside record |
 | CUS-05.2 | time | Each session ended after five minutes without activity | Protected | provider, director, bank, outside record, clock |
 | CUS-06.1 | time | The login was blocked at once after the report or the signs, and the sessions that it had ended | Protected | provider, bank, outside record, clock |
-| CUS-06.2 | borders | Nobody could use the login while it was blocked. It worked again, or a new one came, only as *Block and new login* says | Seen | provider, director, bank |
+| CUS-06.2 | borders | Nobody could use the login while it was blocked. It worked again, or a new one came, only as *Block and new login* says | Protected | provider, director, bank, outside record |
 
 ### The bank's own books and day
 
@@ -110,7 +110,7 @@ Each check is made for each party and each payment, day, message or person to wh
 | SEE-01.1 | borders | Nobody without a right got a figure or a different answer, and the words were equal for an account that does not exist | Seen | director, bank |
 | SEE-02.1 | words | The figures on the screen are those of the books at the one moment that the screen names | Protected | director, bank, outside record |
 | SEE-03.1 | words | The lists hold every entry and payment that *The lists* asks for at that moment, and no other | Protected | director, bank, outside record |
-| SEE-04.1 | words | The words for the payment are those of *Words for a payment* for what was proven at that moment | Seen | director, bank, service |
+| SEE-04.1 | words | The words for the payment are those of *Words for a payment* for what was proven at that moment | Protected | director, bank, outside record, service |
 | SEE-05.1 | words | The amount that cannot be used is shown, with no reason beyond *Money that cannot be used* | Protected | director, bank, outside record |
 | SEE-06.1 | words | With unreadable or old figures the screen said so and showed neither a guess nor a zero | Seen | director, bank |
 
@@ -178,14 +178,14 @@ Each check is made for each party and each payment, day, message or person to wh
 | CHK-04.2 | people | The people whom that part names decided | Protected | bank, outside record, provider |
 | CHK-05.1 | order of steps | Nothing was sent before the decision of compliance, and a question to the customer names no check for crime money. At FR the customer was asked where the rule wants it | Protected | bank, outside record, network, post, director |
 | CHK-05.2 | time | The decision came at the latest 30 minutes before the last window. A later one was recorded as late | Protected | bank, outside record, clock |
-| CHK-06.1 | order of steps | Nothing was sent before the arrival of the report was proven and two people had decided to send. Without an instruction of the unit it also waited until one minute before the last window | Protected | bank, outside record, network, post, clock, provider |
+| CHK-06.1 | order of steps | Nothing was sent before the arrival of the report was proven. After that it was sent only on an instruction of the unit, or after two people had decided to send and not earlier than one minute before the last window | Protected | bank, outside record, network, post, clock, provider |
 | CHK-06.2 | time | The report left at once after the suspicion was recorded | Protected | bank, outside record, post, clock |
-| CHK-07.1 | order of steps | As long as the opposition lasted nothing was sent and the hold stayed, also after the last window. After its end without a decision the hold was lifted on the next working day. For an order already sent or ended the unit was told | Protected | bank, outside record, network, post |
+| CHK-07.1 | order of steps | As long as the opposition lasted nothing was sent and the hold stayed, also after the last window. After its end without a decision the hold was lifted on the next working day. For an order already sent or ended the unit was told | Protected | bank, outside record, network, post, clock |
 | CHK-08.1 | money | The hold was lifted once, unless one of the named grounds kept it, and nothing was debited | Protected | bank, outside record |
 | CHK-08.2 | time | The order ended as refused directly after its last window, and the review of what the bank owes began at once. An opposed order ended as *Opposition* says | Protected | bank, outside record, clock |
 | CHK-09.1 | words | The customer got only the text of *What the customer is told* and no word about the ground | Seen | director, post, bank |
 | CHK-10.1 | order of steps | The money went to suspense before any credit, and left suspense only after the match was disproved | Protected | bank, outside record, service |
-| CHK-10.2 | money | After a disproved match the money was credited once with the day of the settlement as value date, or went back under SCT-06 if it could not be credited. After a confirmed one nobody was credited, nothing was sent back, and the authority was told that day | Protected | bank, outside record, service |
+| CHK-10.2 | money | After a disproved match the money was credited once with the day of the settlement as value date, or went back under SCT-06 if it could not be credited. After a confirmed one nobody was credited, nothing was sent back, and the authority was told that day | Protected | bank, outside record, service, post, clock |
 | CHK-11.1 | order of steps | The credit was made, and no money of the account could be used until the alert was settled | Protected | bank, outside record, director |
 | CHK-11.2 | money | After a disproved match all of it was free at once. After a confirmed one ACC-27 was followed | Protected | bank, outside record |
 | CHK-12.1 | order of steps | An alert alone changed nothing. From the recorded suspicion on *Money under a suspicion* was followed | Protected | bank, outside record, post |
@@ -255,8 +255,8 @@ Each check is made for each party and each payment, day, message or person to wh
 | CLR-05.1 | order of steps | Result, reason and the end in the queue are one step, and no position changed | Claimed | service, network |
 | CLR-05.2 | time | The result was sent at once | Seen | service, network, clock |
 | CLR-06.1 | once | A repeated advice has the same settlement ID and moved no position | Seen | service, network |
-| CLR-06.2 | time | An advice without a proof of arrival was sent again every five minutes. This leaves out what was held back as declared and the time in which the key of the service was stopped (STK-01) | Seen | service, network, clock |
-| CLR-07.1 | time | One pass ran at each window of each open day, with BE first and then FR. A missed one ran in order after the restart on the same day, and never after midnight | Seen | service, bank, clock |
+| CLR-06.2 | time | An advice without a proof of arrival was sent again every five minutes. This leaves out what was held back as declared and the time in which the key of the service was stopped (STK-01) | Seen | service, network, clock, plan, second path |
+| CLR-07.1 | time | One pass ran at each window of each open day, with BE first and then FR. A missed one ran in order after the restart on the same day, and never after midnight | Claimed | service, bank, clock |
 | CLR-08.1 | money | The Return used the cover of the bank that sends it, and the original stayed settled | Seen | service, bank, network |
 | CLR-08.2 | once | The Return has its own ID, names the original and settled at most once | Seen | service, network |
 | SVC-01.1 | order of steps | Every item of *The start* was recorded before the opening, and a missing one was named. In the rehearsal only the passed rehearsal is missing | Claimed | service, network |
@@ -270,7 +270,7 @@ Each check is made for each party and each payment, day, message or person to wh
 | SVC-05.1 | order of steps | Release and settings of the service stayed the same within the run, apart from the changes that *The end* names | Claimed | service, plan |
 | SVC-05.2 | people | Two people confirmed the last statement | Claimed | service, provider |
 | SVC-06.1 | money | First position, changes and last position add up and equal the position at that time | Seen | service, bank, network |
-| SVC-06.2 | numbers | Each bank got its statements from 1 without a gap, also after a pass without a change. This leaves out what was held back as declared and the time in which the key of the service was stopped (STK-01) | Seen | service, network |
+| SVC-06.2 | numbers | Each bank got its statements from 1 without a gap, also after a pass without a change. This leaves out what was held back as declared and the time in which the key of the service was stopped (STK-01) | Seen | service, network, plan, second path |
 | SVC-07.1 | time | The bank compared each statement on arrival, and asked for a missing one 30 minutes after the window, with an alert | Protected | bank, outside record, network, post, clock |
 | SVC-08.1 | words | The rejection names the reason that the run declares. What the plan declares as held back was held back, and nothing else | Seen | service, network, plan |
 
@@ -470,7 +470,7 @@ EXC-07 is not one of the 131 rules, but the design carries it out if a customer 
 
 ## What the list shows
 
-- There are 216 checks for the 131 rules (OPS-05 has two in one group) and five for a denied payment. Of the 216, 45 are *seen*, 158 *protected* and 13 only *claimed*.
+- There are 216 checks for the 131 rules (OPS-05 has two in one group) and five for a denied payment. Of the 216, 41 are *seen*, 161 *protected* and 14 only *claimed*.
 - *Protected* shows that nobody changed a record later. It does not show that the record was true when it was made.
 - *Claimed* checks prove little. They concern steps inside the service. An outside record for the service like that of a bank would turn them into *protected*. Whether that is worth it is for the person who builds the lab to propose.
 - Most checks need the store of the bank. Without it nearly every verdict is *inconclusive*.
