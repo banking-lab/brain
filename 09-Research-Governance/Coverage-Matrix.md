@@ -479,6 +479,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PAU-06 | [[Stopped-For-A-Time]] | policy | S683 S335 S077 | PAU-02 SCT-13 LAU-05 INF-09 | [[Stopped-For-A-Time-Cases]] |
 | PAU-07 | [[Stopped-For-A-Time]] | policy | S830 S832 S833 S442 S681 | PAU-01 PAU-08 FBK-01 | [[Stopped-For-A-Time-Cases]] |
 | PAU-08 | [[Stopped-For-A-Time]] | policy | S830 S442 S683 | PAU-02 PAU-04 FBK-09 LAU-04 KEY-07 SYS-08 SVC-02 INF-09 | [[Stopped-For-A-Time-Cases]] |
+| COE-01 | [[Account-At-FR-Ends]] | policy | S258 S776 S271 S335 | MSG-03 SYS-09 | [[Account-At-FR-Ends-Cases]] |
+| COE-02 | [[Account-At-FR-Ends]] | policy | S834 S258 S776 S271 | COE-01 SYS-09 INF-02 | [[Account-At-FR-Ends-Cases]] |
+| COE-03 | [[Account-At-FR-Ends]] | policy | S077 S335 | COE-02 CFG-03 COR-07 INF-02 UNF-01 UNF-02 UNF-03 | [[Account-At-FR-Ends-Cases]] |
+| COE-04 | [[Account-At-FR-Ends]] | policy | S258 | COE-02 UNF-03 UNF-05 COR-08 | [[Account-At-FR-Ends-Cases]] |
+| COE-05 | [[Account-At-FR-Ends]] | policy | S834 S066 | COE-04 LIQ-05 OWN-02 OWN-03 COR-02 DAY-02 | [[Account-At-FR-Ends-Cases]] |
+| COE-06 | [[Account-At-FR-Ends]] | policy | S834 | COE-04 OWN-02 OWN-03 UNF-04 UNF-06 | [[Account-At-FR-Ends-Cases]] |
+| COE-07 | [[Account-At-FR-Ends]] | policy | S258 | COE-05 COE-06 SYS-02 SYS-09 KEY-07 DAY-02 OPS-05 | [[Account-At-FR-Ends-Cases]] |
 | PRD-01 | [[Withdrawn-Products]] | policy | S051 S356 S371 S335 | INF-02 CFG-02 SYS-02 OPN-09 | [[Withdrawn-Product-Cases]] |
 | PRD-02 | [[Withdrawn-Products]] | policy | S077 S371 S335 | PRD-01 INF-02 INF-09 SYS-09 MAD-13 MND-02 | [[Withdrawn-Product-Cases]] |
 | PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S335 S511 S684 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
