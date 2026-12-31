@@ -69,7 +69,7 @@ If a bank wants to use data for a new purpose, it says so first. Data collected 
 4. *Data, not always papers.* The person gets the data complete and unchanged. They get the whole document if the data cannot be understood without it. A recorded call comes as sound or as a complete text.
 5. *Who looked at the file.* If asked, the bank gives the day and the purpose of each look into the service file. It gives no name of an employee. If the person needs the name to defend a right, the privacy officer weighs that. Everybody is told that looks for the checks of **What the bank does not show** are not listed.
 6. *Data about others.* A payment shows the other side as a statement does. A holder of a joint account sees the whole account and who gave each order. Papers, address, sign-ins, letters and other accounts of the other holder are left out. If something is left out for another person, the answer says that and gives the rest.
-7. *Notes about fraud.* They are in the service file. The bank leaves out only what would show another person or how the check works, and says so. A note that speaks of crime money, a report or a listed name belongs in the control file. If the person who prepares the copy finds one in the service file, compliance takes it out before the copy leaves.
+7. *Notes about fraud.* They are in the service file. The bank leaves out only what would show another person or how the check works, and says so. A note that speaks of crime money, a report or a listed name belongs in the control file. If the person who prepares the copy finds one in the service file, compliance takes it out before the copy leaves. For an entry in the French national file of accounts point 4 of **A tip** in [[Outside-Requests]] applies.
 8. *Free.* The copy costs nothing, also a second one and also on paper. This is a local choice beyond the first copy.
 9. *On the way.* The file goes through the mailbox, over the counter or by registered letter, never by open e-mail.
 
@@ -129,6 +129,8 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Looks into a file, sign-ins and technical data | 18 months, as a proposal, because a payment can be denied for 13 months. Data that prove a payment stay with the payment | The same | The same |
 | Recorded calls and messages that belong to nothing above | Six months, as a proposal | The same | The same |
 | The record of a leak under [[Data-Leaks]] | Five years after the case ends, as a proposal | The same | The same |
+| A tip under [[Outside-Requests]] that led to no check of a customer or payment, also about somebody who is no customer. After a check the first line of this table applies | One year after the decision, as a proposal | The same | The same |
+| A confirmation and its number under [[Outside-Requests]] | Five years after its issue, as a proposal | The same | The same |
 | A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
 | An objection to advertising | As long as the bank holds anything about the person | The same | The same |
 
@@ -160,7 +162,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Sole trader | They are a person. All data of the business account are own data too |
 | Company or association | No right under this note, because its data are not personal data. The contract and [[Customer-Information]] say what it gets. Its director, board member, agent and owner each get own data and nothing about the others |
 | Person behind the money of a group (ASC-09) | Own data that the bank holds because of the group. Nothing about the account or the other persons |
-| Payer or payee without an account here | The data of the payment that concern them, if they name day, amount and account number. If that leaves a doubt, they show who they are. Nothing about the account or person of the customer beyond what the payment itself showed them |
+| Payer or payee without an account here | The data of the payment that concern them, if they name day, amount and account number. If that leaves a doubt, they show who they are. Nothing about the account or person of the customer beyond what the payment itself showed them. *Own data* under **Where is my money** in [[Outside-Requests]] adds a sentence on orders and sets the day of the answer |
 | Person whose request for an account was refused | Own data, and the reason as OPN-05 allows. The sentences of **What the bank does not show** are the same as for all |
 | Somebody in whose name another person opened an account | **Somebody else activated it** in [[First-Logins]] comes first. Once it is established that the identity was false and the person has proved who they are: the data in their own name, that an account was opened in it and when, and who was told, except a receiver that a law keeps secret. Nothing else about the account or the other person. REVIEW decides a doubt |
 | Former customer | Own data. That is so as long as the bank holds them, also after the periods, for example for an open request, a claim or money that is still owed or lies at a public fund. Point 5 of **Erasure** says what is left out. If nothing else is left: “Apart from what these sentences speak of, we hold nothing about you”, with the sentences. The words are the same for everybody |
@@ -179,6 +181,7 @@ A wish of a customer at FR for the time after death can be left with the bank in
 
 - If the bank asks who the person is or what they mean, the period stops with its question and goes on with the answer. It asks within two business days. Later questions stop nothing.
 - A period that ends without a complete answer opens a case. The person gets what is ready, the true reason and the way to complain. Nothing counts as refused by silence.
+- An answer on a payment that no own account of the person shows leaves on business day 5, see [[Outside-Requests]].
 - A request that arrives at the wrong bank gets the answer that it has to go to the other bank. BE, FR and MA do not pass it on, because each keeps its own data.
 
 ## Refusing

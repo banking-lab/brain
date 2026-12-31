@@ -17,8 +17,13 @@ import research
 from review import example_notes
 
 LOG = "07-Decisions/Decision-Log.md"
+RECHECKS = "09-Research-Governance/Source-Rechecks.md"
 KINDS = {"Owner approved": "owner approval", "Independent review passed": "independent review"}
 RECORDED = re.compile(r"^- (" + "|".join(KINDS) + ") (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
+
+
+# Only these two say which rules a gap names and which rules depend on others.
+HOLDS = ["09-Research-Governance/Coverage-Matrix.md", "09-Research-Governance/Knowledge-Gaps.md"]
 
 
 def load(root, tree, strict=True):
@@ -148,6 +153,9 @@ READS = {
                               "Account-Lifecycle": ("**Returned payments.**",), "Joint-Account-Events": ("## Objection",), "Stopped-Payments": ("## How a stop ends",)},
     "Bank-Day": {**COMMON},
     "Handed-Over-Cases": {**COMMON},
+    "Bank-Start": {**COMMON, "Data-Leaks": ("## Telling the supervisor", "## Telling the person")},
+    "Name-Check-Link": {**COMMON, "Data-Leaks": ("## Telling the person",)},
+    "Service-Setup": {**COMMON},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
@@ -374,11 +382,27 @@ def revived(before, after):
                    "so that they cannot count again if the old text returns.")
 
 
+def rechecks_stay(root, base, tree):
+    """Refuse the silent loss of a record that a source changed. It would bring approvals back that rest on the old text."""
+    def changed(name):
+        if not git(root, "ls-tree", name, "--", RECHECKS):
+            return {}
+        rows = (cells for _, cells in research.rows(git(root, "show", f"{name}:{RECHECKS}")))
+        return {cells[0]: cells[2] for cells in rows if len(cells) > 2}
+
+    now = changed(tree)
+    lost = sorted(key for key, result in changed(base).items() if result == "changed" and now.get(key) not in {"changed", "withdrawn"})
+    if lost:
+        raise ValueError(f"This change drops the record that a source changed: {', '.join(lost)}. Keep the row. If the record was wrong, "
+                         "set its result to withdrawn and give the reason under Finding.")
+
+
 def keep(root, base, staged):
     """Refuse a change that ends an approval which counts on main, unless the log says so or holds the owner's new answer.
 
     An approval counts while the log holds its line and the line of the review for the present revision."""
     tree = git(root, "write-tree").strip() if staged else "HEAD"
+    rechecks_stay(root, base, tree)
     log, was = read_log(root, tree), read_log(root, base)
     problems = list(revived(was, log))
     if problems:
@@ -428,8 +452,32 @@ def keep(root, base, staged):
         + ". ".join(f"{', '.join(rules)} ({cause})" for cause, rules in sorted(why.items(), key=lambda item: item[1])) + ".")
 
 
+def held_up(root, base, tree):
+    """Name the rules that start to wait for an open question only through another rule.
+
+    A new draft, a new dependency and a new gap can all cause it, and none of them shows it in its own text.
+    A rule that was blocked before is left out, also when it now has a second cause or another one."""
+    if not git(root, "diff", "--name-only", base, tree, "--", *HOLDS).strip():
+        return
+    old, now = load(root, base, strict=False), load(root, tree, strict=False).waiting()
+    blocked = old.waiting().keys() | {rule for rule in old.defs if old.blocks[rule] & old.gaps.keys()}
+    new = {rule: roots for rule, roots in now.items() if rule not in blocked}
+    if new:
+        names = sorted(new)
+        start = "1 more rule now waits for an open question only because it depends" if len(new) == 1 else \
+            f"{len(new)} more rules now wait for an open question only because they depend"
+        yield (f"{start} on another rule: "
+               f"{', '.join(names[:12])}{' and others' if len(names) > 12 else ''}.{research.widest(new.values())} "
+               f"In all {len(now)} wait this way. Do they need the open part? If not, depend on the rule that holds only the settled part, or split it off if there is none yet.")
+
+
 def warn(root, base, staged):
     """Print warnings. This is advice, so no failure here may stop a delivery."""
+    try:
+        found = list(held_up(root, base, git(root, "write-tree").strip() if staged else "HEAD"))
+    except Exception as error:
+        found = [f"Rules that wait through others were not checked: {error}"]
+    show_warnings(found, "Waiting through another rule")
     try:
         found = warnings(root, base, git(root, "write-tree").strip() if staged else "HEAD")
     except Exception as error:

@@ -47,7 +47,7 @@ A current limited attempt for a behavior question can move that search to the de
 
 ## 1. Classify before searching
 
-Use [classify uncertainty](../.agents/skills/classify-uncertainty/SKILL.md). Add a row in [[Blocker-Register]] for each new gap. Record one class and separate questions when the proof would differ.
+Use [classify uncertainty](../.agents/skills/classify-uncertainty/SKILL.md). Add a row in [[Blocker-Register]] for each new gap. Record one class and separate questions when the proof would differ. Every rule that depends on a named rule waits too. If only a part of the rule is open, separate it so that the settled part keeps a rule that no gap names. If others depend on a rule whose text must stay, write a new rule with the settled part and point them to it.
 
 | Class | Decisive evidence |
 |---|---|
