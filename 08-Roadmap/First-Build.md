@@ -1,6 +1,6 @@
 # Start of building
 
-Proposal · 2026-12-31. This note prepares the question whether the first release may be built. OQ006 in [[Owner-Questions]] asks it. This note allows nothing by itself: no program, no new repository, no access and no cost.
+31 December 2026. The owner allowed the small trial on this day, on the conditions below, see [[Decision-Log]]. The trial has not started. [[Trial-Package]] is the work order. Everything else here stays a proposal, above all the whole first release and the judge. This note allows nothing by itself: no program, no new repository, no access and no cost.
 
 The project that owns this vault writes the specification and does not build. Whoever builds gets the texts below and works in other repositories.
 
@@ -12,12 +12,13 @@ The trial below needs all of these except the two marked rows.
 |---|---|
 | Every rule that the release needs in full is approved | Yes, 131 of 131. Run `python3 -B scripts/release.py` |
 | The functional specification and its supplement are accepted | Yes, see [[Decision-Log]] |
-| The technical design is accepted | Yes, see [[Decision-Log]] |
+| The technical design is accepted | It was, see [[Decision-Log]]. New principles of the owner change it, so the new version needs a decision of its own |
 | The plan of the runs and its values are approved | Yes, see [[Decision-Log]] |
 | The list of case runs is approved (whole release only) | Yes, see [[Decision-Log]] |
 | There is one line for each check of the judge (whole release only) | Drafted in [[First-Release-Checks]]. The owner has not accepted it |
-| [[Definition-Of-Ready]] is met for exactly what is to be built | For the rules yes: on 31 December `research.py --ready` passed for each of the 35 sets of rules that the owner approved, and they hold every rule of the trial. The hand-over itself needs the answer of the owner |
-| It is decided where the programs lie, who can read them and who writes them | No. The owner decides this with the question, see below |
+| [[Definition-Of-Ready]] is met for exactly what is to be built | For the rules yes: on 31 December `research.py --ready` passed for each of the 35 sets of rules that the owner approved, and they hold every rule of the trial. The owner allowed the trial. The hand-over waits for the review in the next row |
+| The six roles of [[Design-Review]] have reviewed the design, and what has to be settled before the next step is settled | No. The small trial starts only after this, which is the task `first-release-design-review`. The owner asked for the roles after allowing the trial, see [[Decision-Log]]. Then the owner gave new principles, so the design is written again first |
+| It is decided where the programs lie, who can read them and who writes them | For the trial yes, see [[Decision-Log]]. For the rest no |
 
 ## What is built
 

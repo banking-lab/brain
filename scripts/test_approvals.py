@@ -376,6 +376,24 @@ class ApprovalTests(TestCase):
             approvals.warn(self.root, "main", False)
         self.assertIn("WARNING: Rules that wait through others were not checked", out.getvalue())
 
+    def test_a_rule_that_starts_to_lack_an_example_is_named(self):
+        cases = "05-Specifications/Cases.md"
+        lacks = lambda: list(approvals.without_example(self.root, "main", "HEAD"))
+        self.assertFalse(any(approvals.load(self.root, "HEAD").missing.values()))
+        self.commit(("README.md", "x"), (STUDY, (self.root / STUDY).read_text(encoding="utf-8") + "\nMore."))
+        self.assertEqual(lacks(), [])
+        # A case that goes away.
+        self.edit(cases, "outcome authority", "outcome")
+        self.assertRegex(lacks()[0], r"this change adds the lack: ZZ-01 \(authority\)")
+        with redirect_stdout(StringIO()) as out:
+            approvals.warn(self.root, "main", False)
+        self.assertIn("WARNING: By their own words", out.getvalue())
+        # What main lacks already is not blamed on the next change, but a wording that asks for another kind is.
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.assertEqual(lacks(), [])
+        self.edit(NOTE, "Other", "Refuse it after the deadline. Other")
+        self.assertRegex(lacks()[0], r"this change adds the lack: ZZ-02 \(deadline\)\. Add")
+
     def test_a_changed_source_is_not_forgotten(self):
         row = "| S001 2026-01-02 | Reader | {} | " + approvals.load(self.root, "HEAD").source_revision("S001") + " | Section 1 | New edition |"
         self.git("checkout", "-q", "main")

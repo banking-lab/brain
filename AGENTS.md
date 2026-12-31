@@ -14,7 +14,7 @@ Read [README.md](README.md), the [current handoff](START.md), the [decision log]
 
 - For lasting owner decisions and corrections, follow [ingest-directive](.agents/skills/ingest-directive/SKILL.md). Carry the decision forward in the repository so a fresh checkout suffices. Keep temporary instructions and unapproved suggestions separate.
 - For product work start with [product coverage](03-Product-Requirements/Product-Coverage.md). Revisit the affected journeys and bank boundaries when scope changes. Follow the [coverage method](09-Research-Governance/Product-Coverage-Review.md) and continue eligible work within the assignment. Respect explicit review-only and PR-only requests.
-- To review architecture, data, interfaces, screens or a builder package, follow [design review](09-Research-Governance/Design-Review.md). It names six roles and says which of them read what. Rules and their cases keep their own review.
+- To review architecture, data, interfaces, screens or a builder package, follow [design review](09-Research-Governance/Design-Review.md). It names seven roles and says which of them read what. Rules and their cases keep their own review.
 - To plan or review a release, milestone or task order, or to report progress on the product, follow [manage-product](.agents/skills/manage-product/SKILL.md). The owner decides the vision, what a release contains, the order of releases and whether a milestone is accepted.
 
 ## Portable workflow
