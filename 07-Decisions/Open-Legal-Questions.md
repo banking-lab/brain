@@ -9,9 +9,9 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 - 19 legal questions are open, most of them in more than one country. On 30 December there were 18. Three on payments with Morocco have since dropped out, because the law answers them or they are no question of law. That search left four narrower ones.
 - 12 of them wait for a direction. Many have the same careful answer, so there are five choices, L1 to L5.
 - For the other seven the owner has chosen a careful result, see L6 to L8.
-- 24 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
+- 25 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
 - In most cases the drafts already contain a careful result. A yes then keeps that direction. **New** marks a result that would change a draft.
-- The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. The owner has chosen, and until a rule holds that choice a person decides. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
+- The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. The owner has chosen, and SCT-23 drafts it. Until a release takes that rule a person decides. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
 - A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L6 to L8 have come as far as the pick.
 
 **How to answer.** Nothing has to be chosen now in L1 to L5. An answer such as “as suggested, L2 the other way” shows which direction you want, and the exact texts are then prepared that way. It is not the final pick for any of the five. You will be asked again with the exact words for each question and country.
@@ -25,7 +25,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 | L5 | An order with a dead person's login | G016 | 4 of the 13 |
 | L6, chosen | A payment between Europe and Morocco | G018, G019 | 5. Six more hold G003, which the law and a choice of the owner have settled in the main |
 | L7, chosen | An instant payment without a result and the daily limit | G002 | 5 |
-| L8, chosen | An ordinary payment without proof of arrival | G014 | 1, SCT-22 |
+| L8, chosen | An ordinary payment without proof of arrival | G014 | 2, SCT-22 and SCT-23 |
 
 ## The choices
 
@@ -185,7 +185,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Example.** €50 was debited. The next business day ends, and nothing shows that the other bank received it. Two weeks later proof arrives that it did.
 
-**Answered on 31 December 2026.** The owner chose the suggested text, see [[Decision-Log]]. No rule holds it yet.
+**Answered on 31 December 2026.** The owner chose the suggested text, see [[Decision-Log]]. SCT-23 in [[Missing-Proof-Refunds]] drafts it and is not approved.
 
 **What it says.** A person still decides, but with a fixed starting point. When the next business day has ended without proof, the bank gives the €50 back once, at the latest one business day later, also if the payer has not complained. The person keeps it back only for a reason that is written down, for example a proof that has just arrived. If nobody decides, the case goes at once to the last decision maker, who has five business days. After that an employee gives the money back without looking for a reason, unless the proof has arrived by then or another law forbids it. No money moves by itself. The question to the service goes on beside that. If the proof comes later, the payer keeps the money, and the bank only asks for it. A withdrawal counts if it reaches the bank before the order counts as received. This matters for an order after 16:00 or on a closed day. The research on this choice ended on 31 December 2026, and [[Decision-Log]] holds the exact words of both ways.
 
@@ -193,7 +193,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Another way.** Give it back only when the payer reports it, and tell the payer at once that the proof is missing. Fewer payments are then paid twice, and a payer who does not react waits.
 
-**What it changes.** SCT-22, a draft that today gives the person no starting point. The approved rules for ordinary payments keep their words, because they only forbid that a program decides from a missing proof alone. Examples in [[First-Payment-Cases]] change, so the rules whose examples stand there need a new review and your approval again. A refund without any person would change them, so they would need a new review and your approval again.
+**What it changes.** SCT-23 gives the person a starting point for private customers. SCT-22 stays for everybody else. The approved rules for ordinary payments keep their words, because they only forbid that a program decides from a missing proof alone. Once a release takes SCT-23, examples in [[First-Payment-Cases]] change, and the rules whose examples stand there then need a new review and your approval again. A refund without any person would change them, so they would need a new review and your approval again.
 
 **What the sources show, at BE and FR.** EU law and the Belgian text make the payer's bank answer for the payment unless it proves that the money arrived in time. The French text makes it answer until the money has arrived and does not say who must prove that. No text gives the bank extra time to look. The EU court decided in 2021, for payments without consent, that the customer must report first, and its reasoning extends that to payments that were not carried out. That speaks for the other way. Against it, the present directive lets the bank's own knowledge start the refund of a payment without consent. The court decided nothing on a payment without proof of arrival. The French refund rule names only a payment that was carried out badly. Other parts of the same article speak for counting a payment that never arrived as one of these, and no ruling says so. [[Report-And-Refund-Law]] holds the texts. The question does not arise at MA under these rules.
 

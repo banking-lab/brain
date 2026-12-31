@@ -38,6 +38,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Operational-Evidence]] | OPS | Logging, monitoring, tracing, audit, privacy and independent proof |
 | [[Ordinary-Transfers]] | ENT-10, SCT-01 to SCT-14, SCT-18, SCT-21 | Hold, sending, credit, rejection, Return and missing result, with [[Ordinary-Payment-Cases]] and [[Ordinary-Cases]]. [[First-Payment]] follows one payment through all rules, with [[First-Payment-Cases]] |
 | [[Transfer-Recovery]] | SCT-15 to SCT-17, SCT-19, SCT-20, SCT-22 | Recall, inquiry, reconciliation and the questions that the law leaves open |
+| [[Missing-Proof-Refunds]] | SCT | When a private customer gets the money back if nothing proves that an ordinary payment arrived, as the owner chose for the lab, with [[Missing-Proof-Cases]] |
 | [[Instant-Transfers]] | INS | Boundary ordering, restoration, unresolved daily capacity and late-success exposure |
 | [[Correspondent-Operations]] | COR | Funding, direct and serial messages and missing advice |
 | [[Foreign-Exchange]] | FX | Rate source, duration, rounding and two-currency journals |
