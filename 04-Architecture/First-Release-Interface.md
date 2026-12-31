@@ -28,7 +28,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Answer | When |
 |---|---|
 | Done, with the new state | The change and its event are stored, and the event stands outside |
-| Done, the outside record follows | While the outside record cannot be written, only for what stops something: a suspension, a block of a login and the report about it, a freeze, an opposition, an event of HND-01 that stops an account, and a denied payment with all that the **ground for a refund** reads (SYS-02, OPS-01, LAU-05). The event is stored and waits for its place outside |
+| Done, the outside record follows | While the outside record cannot be written, only for what stops something: a suspension, a block of a login and the report about it, a restriction of an account, a freeze, an opposition, an event of HND-01 that stops an account, and a denied payment with all that the **ground for a refund** reads (SYS-02, OPS-01, LAU-05). The event is stored and waits for its place outside |
 | Waiting for a second person | A proposal is stored. Nothing else has changed |
 | Refused, with a reason | A rule refuses. The reason is one that this person may read |
 | Used before | The call ID or key belongs to other content. This call did nothing |
@@ -38,7 +38,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Login blocked | The sign-in, or a session that ended because of a block. It says only that the login is blocked and how to reach the bank (CUS-05, CUS-06) |
 | Not possible at the moment | The call needs a record that cannot be written now |
 
-A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06, the words to the others and N28 work. They are done at the desk, which also takes reports of customers and of the other side, blocks of a login and denials of a payment.
+A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06, the words to the others and N28 work. They are done at the desk, which also takes reports of customers and of the other side, blocks of a login, restrictions of an account and denials of a payment.
 
 Each call that shows or changes something, and each refusal, is an event with the login, the time and the mark *by program* if it is one (CFG-05, OPS-01, OPS-05).
 
@@ -245,16 +245,18 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 
 The check of who was appointed first has no function. The last decision maker writes its result with the keeper into a part of the outside record that holds no events, and B1 only shows it. A decision maker sees no account and no payment, only what an assigned operator put in the case.
 
-**States that only the case runs need.** Approved rules name these states, and no screen has an action for them. The four runs do not use them. Each function records what is said to have happened, with its document. It does not decide whether a bank may do it.
+**States that only the case runs need.** Approved rules name these states, and no screen has an action for them. The four runs do not use them. Each function records what is said to have happened, with its document. It does not decide whether a bank may do it. The functions are part of the normal program, so staff with the right could use them in any run.
 
-| Function | Who | Approver | Rules |
+| Function | Who | Second person | Rules |
 |---|---|---|---|
-| Record an attachment with its amount, a seizure, another legal restriction, a bank block or a block of debits, with its source, start and end | Operator, assigned | Another, assigned | ACC-01 to ACC-03, ACC-25, CHK-07, HND-01 |
-| Record the time at which the closing of an account takes effect, after the decision of the case. The rest becomes a debt to the former holder. This release has no function to pay it out | Operator, assigned | Another, assigned | ACC-01, ACC-26, SCT-06, HND-01 |
-| Record that it is established that the bank must give the money of a sent payment back, although nobody denied it and no result is proven | Operator, assigned | Another, assigned | SCT-18 |
-| End the assignment of a person to a case or a check. It works at once, also in an open session | The owner of the case | | CFG-05 |
-| Place or release a hold on the evidence of a case | Last decision maker or deputy, who see none of it | | OPS-05 |
-| Hand out a copy of the evidence of a case to a named person for a purpose and a period. The software makes the copy, and the remover deletes it with the rest | Last decision maker or deputy, who see none of it | The other of the two | OPS-05 |
+| Record an attachment with its amount or that it is not known yet, a seizure, another legal restriction, a bank block or a block of debits, with its source and start. It stops at once. While the amount is not known, an order goes to REVIEW and holds nothing. While the bank program cannot take it, the desk does | Any operator | Another operator confirms it afterwards. The stop does not wait for this | ACC-01 to ACC-03, ACC-25, HND-01 |
+| End such a restriction, or free an amount | Operator, assigned | Another, assigned, before it counts | ACC-01 to ACC-03, ACC-25 |
+| Record or end a restriction that follows a freeze, an opposition or a sign of crime money. No operator sees its ground | Compliance | A second one to end it | CHK-07, CHK-08 |
+| Record the time at which the closing of an account takes effect, after the decision of the case. The rest becomes a debt to the former holder. This release has no function to pay it out | Operator, assigned | Another, assigned, before it counts | ACC-01, ACC-26, SCT-06, HND-01 |
+| Decide that the bank must give the money of a sent payment back, although nobody denied it and no result is proven | Last decision maker or deputy, never in an own case | | SCT-18, HND-03 |
+| End the assignment of a person to a case or a check, by case number and person, without seeing the case. It works at once, also in an open session. The owner of the case cannot add this person again, and a new alert does not either. What this person proposed or entered alone and nobody has confirmed yet lapses | Administrator | | CFG-05 |
+| Place or release a hold on the evidence of a payment or a case | Last decision maker or deputy, who see none of it | | OPS-05 |
+| Hand out a copy of the evidence of a payment or a case to a named person for a purpose and a period. The software tests the right of this person again, makes a sanitized copy and records it. Without a readable plan, right or state of the holds it makes none and records the refusal. The remover deletes the copy with the rest | Last decision maker or deputy, who see none of it | The other of the two, before it counts | OPS-05 |
 
 ## Functions for the people of the service
 
