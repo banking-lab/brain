@@ -234,3 +234,6 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E594 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
 | E595 | G018 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
 | E596 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
+| E597 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E598 | G019 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
+| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of January 2026 was not read for these two articles |
