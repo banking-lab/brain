@@ -66,7 +66,7 @@ The owner's words do not cover four situations. The text decides them as proposa
 1. *The payee's bank fails* before the offer. Then the payer's bank offers nothing, because the rules on insolvency come first. The payer waits for the office holder and can lose the money.
 2. *A creditor of the payee's bank attaches its account at FR*, so the money cannot come back. The payer's bank makes its offer all the same, see step 6 of the first part.
 3. *The payer's bank made a mistake that did not cause the loss of the amount.* It offers the amount all the same, see step 2 there.
-4. *At MA the rate falls* before the euros come back. The owner's words let the bank keep the money only up to the amount that it paid, so a lower result is the bank's loss. Nobody told the owner so when the choice was made.
+4. *At MA the rate falls* before the euros come back. The owner's words let the bank keep the money only up to the amount that it paid, so a lower result is the bank's loss. The card for the choice did not say so. A reader had named the risk beforehand.
 
 ## How this fits the other rules
 
