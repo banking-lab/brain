@@ -435,31 +435,31 @@ def keep(root, base, staged):
 def held_up(root, base, tree):
     """Name the rules that start to wait for an open question only through another rule.
 
-    A new draft, a new dependency and a new gap can all cause it, and none of them shows it in its own text."""
+    A new draft, a new dependency and a new gap can all cause it, and none of them shows it in its own text.
+    A rule that was blocked before is left out, also when it now has a second cause or another one."""
     if not git(root, "diff", "--name-only", base, tree, "--", *HOLDS).strip():
         return
-    was, now = load(root, base, strict=False).waiting(), load(root, tree, strict=False).waiting()
-    new = {rule: roots for rule, roots in now.items() if rule not in was}
+    old, now = load(root, base, strict=False), load(root, tree, strict=False).waiting()
+    blocked = old.waiting().keys() | {rule for rule in old.defs if old.blocks[rule] & old.gaps.keys()}
+    new = {rule: roots for rule, roots in now.items() if rule not in blocked}
     if new:
         names = sorted(new)
         start = "1 more rule now waits for an open question only because it depends" if len(new) == 1 else \
             f"{len(new)} more rules now wait for an open question only because they depend"
         yield (f"{start} on another rule: "
                f"{', '.join(names[:12])}{' and others' if len(names) > 12 else ''}.{research.widest(new.values())} "
-               f"In all {len(now)} wait this way. Is the open part needed? If not, move the settled part to a rule of its own and depend on that.")
+               f"In all {len(now)} wait this way. Do they need the open part? If not, depend on the rule that holds only the settled part, or split it off if there is none yet.")
 
 
 def warn(root, base, staged):
     """Print warnings. This is advice, so no failure here may stop a delivery."""
-    tree = "HEAD"
     try:
-        tree = git(root, "write-tree").strip() if staged else "HEAD"
-        found = list(held_up(root, base, tree))
+        found = list(held_up(root, base, git(root, "write-tree").strip() if staged else "HEAD"))
     except Exception as error:
         found = [f"Rules that wait through others were not checked: {error}"]
     show_warnings(found, "Waiting through another rule")
     try:
-        found = warnings(root, base, tree)
+        found = warnings(root, base, git(root, "write-tree").strip() if staged else "HEAD")
     except Exception as error:
         found = [f"Approvals and reviews were not checked: {error}"]
     show_warnings(found, "Approval or review")

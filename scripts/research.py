@@ -45,10 +45,10 @@ def items(cell):
 
 
 def widest(roots):
-    """Name the rules that hold up the most others. Splitting off their settled part frees the most."""
+    """Name the rules that most others depend on. A rule can wait for several, so freeing one of them may free nothing."""
     count = Counter(rule for group in roots for rule in group)
     top = sorted(count, key=lambda rule: (-count[rule], rule))[:3]
-    return f" Most wait for {', '.join(f'{rule} ({count[rule]})' for rule in top)}." if top else ""
+    return f" Most depend on {', '.join(f'{rule} ({count[rule]})' for rule in top)}." if top else ""
 
 
 def closure(seeds, edges):

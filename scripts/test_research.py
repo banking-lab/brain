@@ -101,9 +101,15 @@ class HarnessTests(unittest.TestCase):
         self.assertRegex(text, r"G001 .*\| rules: 1 and 0 through them")
         self.assertIn("\nRules named by an open gap: 2. Rules that wait only because they depend on one of these: 0.", text)
         self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
+        # Another problem of a rule is no gap, and another gap has no part in what waits here.
+        self.gov("Coverage-Matrix", self.matrix + "\n| R1 | [[Example]] | policy | - | - | - |")
+        self.write("05-Specifications/Example.md", "| ZZ-01 | Input | Outcome |\n| ZZ-02 | Other | Effect |\n| R1 | Third | Effect |")
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |\n| G002 | R1 | Which day? | Verify day |")
+        self.assertRegex(report(), r"G001 .*\| rules: 1 and 1 through them(.|\n)*G002 .*\| rules: 1 and 0 through them")
+        self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
         text = report()
         self.assertRegex(text, r"G001 .*\| rules: 1 and 1 through them")
-        self.assertIn("\nRules named by an open gap: 1. Rules that wait only because they depend on one of these: 1. Most wait for ZZ-01 (1).\n", text)
+        self.assertIn("\nRules named by an open gap: 1. Rules that wait only because they depend on one of these: 1. Most depend on ZZ-01 (1).\n", text)
 
     def decision_fixture(self):
         self.gov("Knowledge-Gaps", "| G001 | ZZ-01 | Which policy? | Verify scope |")
