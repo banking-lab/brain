@@ -124,7 +124,7 @@ Money that the bank already owes to a former holder after another kind of closin
 |---|---|---|
 | Message below the Belgian and Moroccan limits | Send one | Send none, as the law allows. The holder then loses the money without a warning |
 | MA time from closing to transfer | One month | Another period |
-| End of a basic account at BE after 24 months without a payment, which S371 VII.59 allows | Do not use it | End it with two months' notice under ACC-31 |
+| End of a basic account at BE after 24 months without a payment, which S371 VII.59 allows and S330 leaves as it was | Do not use it | End it with two months' notice under ACC-31 |
 | When BE sends the first letter and the money | One month each | Other times within the sixth year |
 | Login without an order | Counts as a sign | Do not count it. More people lose access although they were in contact |
 

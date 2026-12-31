@@ -19,9 +19,21 @@ The card carried a shorter wording than OQ002. The message below it named these 
 - The judge can misread a rule like the banks, and the four runs alone would not show every wrong bank.
 - Other languages later mean writing the programs again, and the work named for later changes is a judgement. A change of the supplement would mean writing parts of the design again.
 
-Five independent agents had read this version and passed it, on paper only. Nothing has been built or tried. Afterwards only the line on the state of each note and one sentence above the choices changed.
+Five independent agents had read this version and passed it, on paper only. Nothing has been built or tried. Afterwards only lines on the state changed: the first line of each note, one sentence above the choices, and in [[First-Release-Design-Choices]] and [[First-Release-Messages]] the three places that still called the supplement and some of its words open. The owner accepted the supplement on the same day, see the entry below.
 
 The acceptance approves no rule, no value in [[First-Run-Values]], no building, no new repository and no cost. If the design differs from a rule, the rule decides.
+
+## 2026-12-31 — Supplement accepted and the second stage of the first release closed
+
+The owner chose “Accept and close the second stage” on the question “Accept the missing screens and texts and close the second stage, the functional specification?”, OQ001 in [[Owner-Questions]]. The answer covers [[First-Release-Supplement]] and [[First-Release-Agreements]] at text revision 7323d1e0842ed8dc37a20a1b663e63698fa1130d6e1a1cc2f75abc3970ff71da, read at commit 7a7185d4bc617e8537f8feaf24afb792683d1cf8. In the agreements it includes all sentences that were added after the owner had accepted the first version: W17 to W30, the changed words of W08 and W14 and the added lines of V01. The functional specification of the first release is complete with this.
+
+The owner did not choose to add a monthly statement and a yearly overview of charges, and did not ask for a change. The contracts of this release therefore stay without them.
+
+Four independent agents had read the text and passed it. The question was shown to the owner with a link to their list of ten risks. It names these: after one report about a stolen key, even a false one, that bank sends no payment for the rest of the run unless both proofs show that the key was safe. A forged payment that waits can settle, and nobody has decided who bears the loss. A real bank at BE or FR would break the law without a monthly statement, a yearly overview and a separate document on charges. A bank can end an account with two months' notice and without a reason. New contact data are only noted. A closed bank refuses orders, and refunds or credits can come late. Account numbers and names are read out by telephone, and nobody compared this with the law on personal data. A late answer to a question about an order in France can leave a valid order unpaid. A case can stay open if nobody decides. No run has tried any of these screens or texts. OQ001 has the full words.
+
+Three questions stay out of this release and open for the lab: who decides if neither the last decision maker nor the deputy acts, who bears the loss after a stolen key, and whether a payee sees the payer's account number. They stand as A2, 83 and 115 in [[Owner-Choices]]. Numbers 20 and 36 there, on the end of an account and on statements, stay open too.
+
+Afterwards only the lines on the state of the two notes and the paragraph on the additions changed. The acceptance approves no rule and no building. If a text differs from a rule, the rule decides. This is no legal advice.
 
 ## 2026-12-31 — Contracts, notices and agreements of the first release accepted
 
@@ -45,7 +57,7 @@ The other choices were five working days at BE and FR with three at MA, and to p
 
 The card was shown before the last check of its words was finished. That check found the chosen text unchanged and the other two options too loose. The card said “Five days” without “working”. It left out that a bank pays first only if payer and payee are clearly known, and that it must explain missing data to its supervisor. It named the permission at MA only beside the chosen option, although it applies to all three. The owner was told this right after the choice and asked to say so if it changes the answer.
 
-The law leaves the number open, see [[Morocco-Payment-Law]]. The choice approves no rule. UNF-05 still lets the bank at MA wait until day 10 and must follow it.
+The law leaves the number open, see [[Morocco-Payment-Law]]. The choice approves no rule. When it was made, UNF-05 let the bank at MA wait until day 10. UNF-08 now drafts the choice.
 
 ## 2026-12-31 — An instant payment without a result: it counts, and no new hold
 

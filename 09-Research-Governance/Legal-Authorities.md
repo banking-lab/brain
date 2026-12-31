@@ -1,6 +1,6 @@
 # Legal Authorities
 
-Map every law entry in [[Evidence-Search]] for a scoped gap to one jurisdiction or shared layer. Use official, reproduction, index or unavailable. For applicable texts enter the exact scenario date confirmed against commencement, amendments, transition and repeal. Otherwise enter historical or unconfirmed with the edition limit. Record the actual route and a distinct alternative with its result for any unusable item. Allow a foreign comparator outside the declared areas only as excluded law. Separate the authenticity of a publication from its current legal effect. For judgments check court, date, holding, appeal status and factual fit. See [[Ordinary-Liability]] for the search limits.
+Map every law entry in [[Evidence-Search]] for a scoped gap to one jurisdiction or shared layer. Use official, reproduction, index or unavailable. For applicable texts enter the exact scenario date confirmed against commencement, amendments, transition and repeal. Otherwise enter historical or unconfirmed with the edition limit. Record the actual route and a distinct alternative with its result for any unusable item. Allow a foreign comparator outside the declared areas only as excluded law. Separate the authenticity of a publication from its current legal effect. For judgments check court, date, holding, appeal status and factual fit. Before setting a judgment aside because its facts differ, read its passages on the system of the law and open the earlier rulings that it cites on the same articles. A search for a ruling on the exact facts can miss them. Register one that changes an answer and say whether the passage decides or only reasons. See [[Ordinary-Liability]] for the search limits.
 
 When a clause leaves the trigger unclear, read the original instrument’s recitals, explanatory memorandum, transposition tables and referenced predecessor provisions. Follow the issuer’s own terms for uncertainty in each language. Compare decisions on the same facts and record why adjacent decisions do or do not apply. Distinguish operative text, interpretive support, a pending case and a holding. If the consolidated portal fails, try official gazettes, bulk data with updates, other official languages and supplied copies. Check the edition cutoff independently of the file creation date. Record what each route changed.
 
@@ -56,7 +56,20 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E222 | G002 | BE | reproduction | unconfirmed | Published 24 December 2026 | S330 private copy | Official issue PDF refused. S327 index lists the same number and date |
 | E443 | G002 | BE | official | unconfirmed | Adopted texts of laws published through 29 December 2026 | S451 | The list of laws comes from the private index S327. Official issue pages were not requested |
 | E444 | G014 | BE | official | unconfirmed | Adopted texts of laws published through 29 December 2026 | S451 | The list of laws comes from the private index S327. Official issue pages were not requested |
-| E445 | G014 | BE | official | historical | 28 June 2018 adoption | S185 | S186 has the French wording and the unofficial S328 the Dutch wording. The published Dutch text was not read |
+| E445 | G014 | BE | official | historical | 28 June 2018 adoption | S185 | S186 has the French wording and the unofficial S328 the Dutch wording. The law as published on 30 July 2018 has the same difference in a private copy, S765 |
+| E576 | G014 | BE | reproduction | historical | Published 30 July 2018 | S765 private copy of the official gazette | S185 shows the same difference in VII.41 as adopted, and S328 has the same words in December 2026 |
+| E577 | G014 | EU | official | historical | Judgment of 2 September 2021 under Directive 2007/64 | S763 CJEU, fourth chamber, final. Payments without consent, other facts than here | S764 point 15 matches the articles with those of the present directive |
+| E578 | G014 | EU | official | historical | Opinion of 8 July 2021 under Directive 2007/64 | S764, not binding | S763 agrees on the duty to report in paragraphs 35 and 38 and does not repeat point 53 for payments not carried out |
+| E651 | G014 | FR | official | historical | Judgment of 27 March 2024 under the articles that carried out Directive 2007/64 | S840 Court of Cassation, commercial chamber, final on this point. Orders that the customer denied, other facts than here | Paragraph 11 names L133-18 to L133-24. L133-22 as in force today was read in S762 |
+| E652 | G015 | EU | official | applicable | 2026-12-29 | S680, consolidated 8 April 2024 | - |
+| E653 | G015 | BE | reproduction | unconfirmed | Updated to 6 October 2025 | S867, private copy | A second private copy, S383, has the same words. The official site refused automatic access |
+| E654 | G015 | FR | official | applicable | 2026-12-29 | S868 DILA LEGI | - |
+| E655 | G015 | FR | reproduction | unconfirmed | 2016 ruling, later rulings not searched fully | S869, public case law site | S334 gives the code text it applies. The official copy was not opened |
+| E657 | G015 | EU | official | unconfirmed | Draft of 30 October 2026, not in force | S870, text of the Council | Not in force for this case |
+| E658 | G016 | LU | official | unconfirmed | Ruling of 2026 for comparison | S744, open data of the state | Luxembourg law outside the three countries |
+| E659 | G017 | LU | official | unconfirmed | Ruling of 2026 for comparison | S745, open data of the state | Luxembourg law outside the three countries |
+| E660 | G015 | EU | official | applicable | 2026-12-29 | S871, original directive | - |
+| E661 | G016 | FR | official | applicable | 2026-12-29 | S868 DILA LEGI | - |
 | E223 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E224 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E225 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
@@ -236,6 +249,24 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E596 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
 | E597 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E598 | G019 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
-| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of January 2026 was not read for these two articles |
+| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of 2026 in E632 agrees |
 | E600 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E601 | G019 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |
+| E602 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
+| E603 | G018 | BE | reproduction | unconfirmed | Read on 31 December 2026 | S800 private copy | The official site refused automatic access. A second private copy was not compared |
+| E604 | G018 | BE | official | unconfirmed | From 1 September 2027 | S801, text of the Chamber | Not in force for this case |
+| E605 | G018 | MA | reproduction | unconfirmed | Copy of 2026 | S580 private copy | The ministry's site reset the connection |
+| E606 | G018 | EU | official | unconfirmed | Signed on 16 December 2026, not yet in force | S199, text of the Council | Not in force for this case |
+| E622 | G018 | BE | reproduction | unconfirmed | Text updated to 4 August 2026 | S371 private copy | S186 is the official edition. This article was not compared with it |
+| E623 | G018 | FR | official | applicable | 2026-12-29 | S762, article in force since 13 January 2018 | - |
+| E624 | G018 | BE | reproduction | unconfirmed | Read on 31 December 2026 | S814 private copy | The official site refused automatic access |
+| E625 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force since 1 October 2016 | - |
+| E626 | G018 | MA | reproduction | unconfirmed | Copy of 2026 | S580 private copy | The ministry's site reset the connection |
+| E630 | G019 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-art5 | The central bank's collection S258 has the same words at the end of 2023. Changes after that were not found and are not excluded |
+| E632 | G019 | MA | reproduction | applicable | 2026-12-29 | S851, edition of February 2026 with the changes up to law 71.24. E582 shows no later title that names the Code | The official S276 of January 2026 reset the connection on 31 December. The office's own edition of 2020 has the same words, see E644 |
+| E633 | G019 | MA | official | applicable | 2026-12-29 | S258, collection of the central bank | - |
+| E644 | G019 | MA | official | historical | January 2020 edition | S852 Articles 329, 330 and 521 | The edition of 2026 in E632 has the same words |
+| E645 | G019 | MA | reproduction | applicable | 2026-12-29 | S851, edition of February 2026 | The central bank quotes the same definition on its page S850 |
+| E646 | G019 | MA | official | historical | Consolidated on 18 March 2021 | S380, official copy | A private copy that says it is of 2026 was not compared. No later change of the two articles was looked for |
+| E647 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E648 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |

@@ -255,4 +255,4 @@ Each of the 130 rules that [[First-Release]] needs in full stands in a table of 
 
 The cases are written examples. None has been run. The public case that names MSG-03 is about an instant payment. For an ordinary one the case of MSG-09 in [[Message-Trials]] sends an instruction with a field missing.
 
-STK-01 in [[Stolen-Key-Stop]] was approved after this specification and is the 131st rule. [[First-Release-Supplement]] proposes what it and some small gaps need. The owner has not accepted it yet.
+STK-01 in [[Stolen-Key-Stop]] was approved after this specification and is the 131st rule. [[First-Release-Supplement]] adds what it and some small gaps need. The owner accepted it on 31 December 2026. Where it differs from this note, it counts.

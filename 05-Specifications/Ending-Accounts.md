@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 ACC-31 and ACC-32 say what happens to open payments and to the balance when an account ends. This note says who may end it, for which reason, with how much notice and in which form. Sources and limits are in [[Ending-Account-Evidence]]. Public cases are in [[Ending-Account-Cases]].
 
-**Which rule comes first.** The death, incapacity or insolvency of a holder follows [[Account-Holder-Events]] and [[Joint-Account-Events]]. A restriction and open payments follow [[Account-Lifecycle]], the money of an account without a sign of life [[Dormant-Accounts]], and a doubt about who the holder is OPN-11 in [[Account-Opening]].
+**Which rule comes first.** The death, incapacity or insolvency of a holder follows [[Account-Holder-Events]] and [[Joint-Account-Events]]. A restriction and open payments follow [[Account-Lifecycle]], the money of an account without a sign of life [[Dormant-Accounts]], and a doubt about who the holder is OPN-11 in [[Account-Opening]]. If a private person wants an account in another country, [[Moving-Abroad]] adds a list, a day and a check of the new account to END-01.
 
 **Words.** A *basic account* at BE is one opened as a basic banking service. At FR it is one opened because the Banque de France named the bank. MA has no such account, so the rules for other accounts apply there. The *body for complaints* is the one that S371 names for basic accounts. For this lab that is Ombudsfin. Months are counted as [[Dormant-Accounts]] says under **Counting**. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. For a step that the bank at MA must take within a month, *Months at MA* there applies too.
 
@@ -70,19 +70,19 @@ Otherwise an unused account ends only under [[Dormant-Accounts]]. A low balance,
 
 ## The bank ends a basic account
 
-| Ground | BE (S371 VII.59 §2) | FR (S335 L. 312‑1 IV) | Notice |
+| Ground | BE (S371 VII.59 §2, changed by S330 Art 9) | FR (S335 L. 312‑1 IV) | Notice |
 |---|---|---|---|
 | Illegal use | The holder used the account on purpose for illegal ends | The holder used it on purpose for operations that the bank has reasons to suspect of illegal ends | None needed |
 | Conviction | For fraud, breach of trust, fraudulent bankruptcy or forgery in the last five years. The bank does not use one that it knew at the opening, see [[Account-Opening]] | No ground | None. The ending takes effect at once at BE |
 | Wrong information | Only if right information would have shown that there was no right to the account | Any inaccurate information. The draft uses it only if it mattered for the right, as at BE | None needed |
 | No longer resident | The holder no longer meets the condition on residence in **Who has a right to an account** of [[Account-Opening]]. A move inside the European Union is not enough | The holder no longer meets the condition on domicile or residence there. A French national who moves abroad still does. DAT-05 in [[Customer-Data]] asks for an offer first at both banks | Two months |
-| Another account | An account in Belgium with the same services, or one with an average yearly balance above the limit that the law adjusts each year. An account that the holder declares will be closed does not count | A second account opened later in France that gives the same basic services | Two months |
+| Another account | An account in Belgium with the same services. An account that the holder declares will be closed does not count | A second account opened later in France that gives the same basic services | Two months |
 | Not used | No payment for more than 24 months in a row. The draft does not use this ground unless the owner chooses it in [[Dormant-Accounts]] | No ground | Two months |
 | Abuse of staff | No ground | Repeated incivility toward staff | Two months |
 | Duties against money laundering | Not in the list. See below | The bank is in a case of S335 L. 561‑8 | Two months, during which the bank carries out no operation that L. 561‑8 forbids |
 
 1. *Facts first.* Two operators record the fact and its proof. Except for illegal use and where the text of SUS-09 applies, the bank asks the holder first and gives 10 business days to answer or to put things right. This step is a local choice.
-2. *Never a ground.* At BE a debt settlement or a credit agreement (S371 VII.59 §3). At FR an entry in the payment incident files.
+2. *Never a ground.* At BE a debt settlement or a credit agreement (S371 VII.59 §3), and since 24 December 2026 a high balance (S330 Art 9). At FR an entry in the payment incident files.
 3. *BE and money laundering.* S520 orders the bank to end a relationship if it cannot do its checks, unless a rule of the supervisor allows other limits. The list for basic accounts does not name this case. The block of OPN-11 stays, and REVIEW decides which text prevails. The bank does not present it as one of the listed grounds.
 
 ## What the letter says

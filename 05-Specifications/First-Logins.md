@@ -41,8 +41,8 @@ This note says how a person gets a login for the first time and links a first de
 - *Two ways that are really one.* Two letters to one address are one way. So are an SMS and an e-mail that open on the same unlocked telephone. The bank looks at who could open both, not at the names of the ways.
 - *Not enough.* A telephone call alone, a letter alone, a parcel for several people, a secret that a company shares and a search in a directory by name are never enough.
 - *Companies and joint accounts.* The parts go to the person and never through the company, another signer or another holder. In way 3 one telephone number cannot serve two people of the same account.
-- *Without a smartphone.* The bank offers a small device that shows codes. It is free in the lab.
-- *At MA* way 1 is the only one. That is a lab choice, because no Moroccan rule on handing over a login was found. A person who cannot read or write gets no login that can order, see **What stays open**.
+- *Without a smartphone.* The bank offers a small device that shows codes. It is free in the lab. A person who cannot read the codes gets one that they can use alone, see **When a helper knows the code** in [[Accessible-Service]].
+- *At MA* way 1 is the only one. That is a lab choice, because no Moroccan rule on handing over a login was found. A person who never learned to read or write gets no login that can order, see **What stays open**. A person who cannot see does get one.
 
 ## Activation
 

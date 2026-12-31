@@ -118,3 +118,19 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M126 | G017 | K039 | E554 | French private bank accounts, Oddo BHF | different | different | documented | One general balance from individual and collective accounts |
 | M127 | G003 | K040 | E150 | Crelan terms, whole text | different | different | silent | Returns unclear orders of its own customer. Nothing on money that arrives without data about the payer |
 | M128 | G003 | K040 | E151 | SG consumer terms, whole text | different | different | silent | Money received from another bank is credited. Nothing on missing data about the payer |
+| M129 | G018 | K042 | E617 | Belgian terms, any country of the other bank | same | same | documented | Pays unless it proves receipt by the payee's bank. A second clause excludes mistakes of others |
+| M130 | G018 | K042 | E618 | Belgian terms | unclear | same | documented | Pays unless it proves receipt by the payee's bank. The part read names no third countries |
+| M131 | G018 | K042 | E619 | German terms, payment outside the European area | same | same | documented | Pays for its own mistake or a bad choice only |
+| M132 | G018 | K042 | E620 | German terms, payment outside the European area | same | same | documented | Pays for its own mistake or a bad choice only |
+| M133 | G018 | K042 | E621 | French consumer terms | unclear | unclear | silent | Pays when it is liable. When that is stays open for a third country |
+| M134 | G019 | K043 | E638 | Money from abroad to an account in dirhams | same | same | documented | Value two days after, with the value of the currency purchase |
+| M135 | G019 | K043 | E640 | Swift payment to a company | same | same | documented | Value on the date of the Swift message |
+| M136 | G019 | K043 | E639 | Income of an exporter | unclear | same | documented | Value two business days after the bank starts the currency purchase |
+| M137 | G019 | K044 | E635 | Online transfer of a private customer inside Morocco | different | same | documented | No cancelling after the password |
+| M138 | G019 | K044 | E636 | Online transfer of a company inside Morocco | different | same | documented | No cancelling after signing and sending |
+| M139 | G019 | K045 | E637 | Terms for companies on sanctions | different | unclear | silent | The bank may reject money received. The way back is not described |
+| M140 | G019 | K043 | E635 | Terms for remote banking of a private customer | different | different | silent | Nothing on money that arrives from abroad |
+| M141 | G019 | K043 | E636 | Guide for companies that send transfers | different | different | silent | Nothing on when money that arrives can be used |
+| M142 | G019 | K043 | E637 | Terms for companies on sanctions | different | unclear | silent | The bank may hold money received during a check. No time is named |
+| M143 | G019 | K044 | E650 | Order in the app of a payment institution | different | same | documented | Final once given |
+| M144 | G019 | K043 | E650 | Terms of a payment institution | different | different | silent | Nothing on money from abroad |

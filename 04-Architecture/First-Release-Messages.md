@@ -116,7 +116,7 @@ The service does not reject because of a fault in its own test. It isolates.
 
 A word over the second path is spoken or written between two named people. It uses no key. The lab carries it from the screen of one to the screen of the other, and each side records who said it, who heard it, when, and what a second person confirmed.
 
-The exact words, W01 to W30, stand in [[First-Release-Agreements]]. This table says between whom they pass. A word that is not in that note is a gap to report. That note says which of the words the owner has not accepted one by one.
+The exact words, W01 to W30, stand in [[First-Release-Agreements]]. This table says between whom they pass. A word that is not in that note is a gap to report. The owner has accepted all of them, see [[Decision-Log]].
 
 | Word | IDs | Between | Rules |
 |---|---|---|---|

@@ -31,7 +31,8 @@ The bank opens only if all of these are recorded:
 - one configuration version in force, with the bank's own name, country, currency and time zone. It also holds every value without which an order goes to REVIEW: the limit of the bank for one order, or the statement that there is none, the calendar of open days, and for each product that is on the entry in the directory and the flags for sending and receiving
 - the link to its identity provider, tested with one accepted and one refused sign-in
 - two administrators, and two reserve approvers whose identifiers the last decision maker has confirmed
-- an auditor, who receives the alerts that this note names and gets no other right by this
+- an internal auditor, who receives the alerts that this note names. What the auditor may read is in STF-06 of [[Bank-People]]
+- for every role in **Roles** of [[Bank-People]] the person, and the substitute where the table asks for one
 - for each kind of case that the bank declared, one operator to work on it and another to confirm findings, and the recipients of its alerts
 - the people whom daily work needs: somebody for compliance, a close operator and another person to review the cuts, and the last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]]
 - for each product that it offers to another bank, the confirmation under SYS-09 and what KEY-07 asks for
@@ -134,7 +135,7 @@ Money at a clearing service follows the opening position and the funding events 
 ## What stays open
 
 - **A list for an interval.** No approved rule lets a bank ask a service or FR for all its items in a period. Without it SYS-08 often ends inconclusive. The list needs a change to approved clearing and message rules, so it is its own task in the [work queue](../09-Research-Governance/Work-Queue.json).
-- **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service or its account at FR and stay. Its money, open items, debts to customers and evidence would need rules first.
+- **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service and stay. [[Account-At-FR-Ends]] drafts the end of its account at FR. Its money, open items, debts to customers and evidence would need rules first.
 - **Values.** The limit for a session, the end of an unused proof, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. Only after the loss of a site does [[Site-Loss]] propose times. A test that needs one is inconclusive until the bank declares it.
 - **An upgrade of the simulated services.** Only the banks are covered here.
 - **MA.** The duties on information systems that the Moroccan supervisor sets have been read only in part, see [[Site-Loss-Evidence]]. The rules here are lab choices at all three banks.

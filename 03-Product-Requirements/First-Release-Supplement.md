@@ -1,8 +1,8 @@
 # Supplement to the first release
 
-Proposal · 2026-12-31. This note adds to the functional specification that the owner accepted on 31 December 2026: [[First-Release-Behaviour]], [[First-Release-Screens]] and [[First-Release-Parts]], with the texts in [[First-Release-Contracts]], [[First-Release-Notices]] and [[First-Release-Agreements]]. It approves no rule and lets nobody build. A rule comes before this note. If the two differ, this note is wrong.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]]. This note adds to the functional specification that the owner accepted on 31 December 2026: [[First-Release-Behaviour]], [[First-Release-Screens]] and [[First-Release-Parts]], with the texts in [[First-Release-Contracts]], [[First-Release-Notices]] and [[First-Release-Agreements]]. It approves no rule and lets nobody build. A rule comes before this note. If the two differ, this note is wrong.
 
-**What the owner is asked to accept.** The added rows of the screens, the added duties of the parts and the texts N26 to N29 in this note. In [[First-Release-Agreements]] the sentences W17 to W30, the changed words of W08 and W14 and the added lines of V01. The choices and the legal risks at the end of this note belong to it. Three questions stay out of this release.
+**What the owner accepted.** The added rows of the screens, the added duties of the parts and the texts N26 to N29 in this note. In [[First-Release-Agreements]] the sentences W17 to W30, the changed words of W08 and W14 and the added lines of V01. The choices and the legal risks at the end of this note belong to it. Three questions stay out of this release.
 
 **Why it is needed.** STK-01 in [[Stolen-Key-Stop]] was approved after that text was written, so no screen and no part carried it out. A second reading also found that nobody asks the service for a cancellation, and that four texts and some small actions were missing. The four runs do not change. None of them has a stolen key, a cancellation or one of the new texts.
 
