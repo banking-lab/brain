@@ -28,7 +28,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Answer | When |
 |---|---|
 | Done, with the new state | The change and its event are stored, and the event stands outside |
-| Done, the outside record follows | While the outside record cannot be written, only for what stops something: a suspension, a block of a login and the report about it, a freeze, an opposition, an event of HND-01 that stops an account, and a denied payment (SYS-02, OPS-01, LAU-05). The event is stored and waits for its place outside |
+| Done, the outside record follows | While the outside record cannot be written, only for what stops something: a suspension, a block of a login and the report about it, a freeze, an opposition, an event of HND-01 that stops an account, and a denied payment with all that the **ground for a refund** reads (SYS-02, OPS-01, LAU-05). The event is stored and waits for its place outside |
 | Waiting for a second person | A proposal is stored. Nothing else has changed |
 | Refused, with a reason | A rule refuses. The reason is one that this person may read |
 | Used before | The call ID or key belongs to other content. This call did nothing |
@@ -148,7 +148,7 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Read the record of the holder, start an activation, or end the visit with a doubt | Operator with the right to admit | | CUS-03, CUS-04 |
 | Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers with the time of the report and a case number. It never says whether such a login exists. Reports, wrong attempts and blocks are kept by the identifier as it was entered, also if no login has it, so that a later sign-in or report gets the same answers in both cases | | CUS-06 |
 | Read a block and its ground, record which waiting orders are the holder's | Operator, assigned | | CUS-06 |
-| Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. After *has proved* the software tests the **ground for a refund** below. If the person denies the payment and no result of the item is proven, it also asks the service to cancel it (HND-02). A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
+| Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. After *has proved* the software tests the **ground for a refund** below. A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people ask for the cancellation with W14 of [[First-Release-Agreements]] over the second path | Operator, assigned | | EXC-07, HND-02 |
 | End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
 | End the block of an employee | Operator | Another | CUS-05 |
 | Record what the person says about the payment, at first and each later time: not ordered, ordered or unclear. Each statement makes the software test the **ground for a refund** below | Operator, assigned | | EXC-07, **What the payer says** |
@@ -167,7 +167,13 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 2. A statement of the verified payer is still unclear when its refund deadline ends.
 3. The bank itself found that nobody with authority ordered the payment.
 
-The software tests this after each statement, after the check of the person, after a finding of the bank and at each deadline, whichever comes last. If there is a ground, the refund is due and waits for no decision. The deadline is the end of the next business day after the first statement that denied the payment or was unclear, or after the finding of the bank. It does not wait for the check of the person. If this check ends later, the refund is made on that day and recorded as late. A denial ends only if the verified person who made it says before the refund that the payment was knowingly ordered. That ends the duty only if no other ground is left. A report after 13 months goes to REVIEW, apart from what **After 13 months** in [[Payment-Exception-Basics]] says.
+The software tests this after each statement, after the check of the person, after a finding of the bank and at each deadline, whichever comes last. If there is a ground, the refund is due and waits for no decision. It runs at once, unless compliance has recorded that it reports a suspicion of fraud in writing. Then it waits for the proof of receipt, at most until its deadline.
+
+The deadline is the end of the next business day after the first statement that denied the payment or was unclear. If the payer said in between that the payment was knowingly ordered, only statements after that count. For a finding of the bank it is the end of the next business day after the first of the two people recorded it. It does not wait for the check of the person. If this check ends later, the refund is made on that day and recorded as late. A denial ends only if the verified person who made it says before the refund that the payment was knowingly ordered. That ends the duty only if no other ground is left. A report after 13 months goes to REVIEW, apart from what **After 13 months** in [[Payment-Exception-Basics]] says.
+
+In the same test the software asks the service once to cancel the item, if a verified denial or a finding of the bank is there and no result of the item is proven (HND-02). It does not matter which came last.
+
+What this test reads can always be recorded: each statement, the check of the person, the finding of the bank, and what holds a refund back or lets it go. This holds also while the outside record cannot be written. If the store cannot be written, the desk takes it, and its list is entered before any refund runs.
 
 A closed or suspended bank makes a block itself. The desk stands in only while its records are lost or cannot be read or written (LAU-05).
 
