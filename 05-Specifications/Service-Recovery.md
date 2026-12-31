@@ -6,7 +6,7 @@ A payment service can lose its records or its place. SVC-03 in [[Service-Setup]]
 
 **No part of the first release.** These rules count only in a run that declares them, for the ordinary service, the instant service or both. In such a run they take the place of points 4 to 6 of **The store** in [[Service-Setup]] once SVR-02 has closed the service. The words of point 5 on the link and on new orders stay. Points 1 to 3 stay whole. In every other run a service that lost its store stays closed.
 
-**The main idea.** The dangerous mistake is a payment that settles twice or a settlement that is forgotten. Neither changes the sum of the two positions, so a correct sum proves nothing. A service therefore writes every result in two places before anybody hears of it. If both are gone, the banks still hold what the service signed. It opens only when each payment of the run has one known state.
+**The main idea.** The dangerous mistake is a payment that settles twice or a settlement that is forgotten. Neither changes the sum of the two positions, so a correct sum proves nothing. A service therefore writes every result in two places before anybody hears of it, and one good place is enough to go on. If neither is left or can be trusted, the banks still hold what the service signed. It opens only when each payment of the run has one known state.
 
 **Words.**
 
@@ -21,8 +21,8 @@ A payment service can lose its records or its place. SVC-03 in [[Service-Setup]]
 |---|---|---|
 | SVR-01 | A run declares that a service can recover | Have the means before the service opens for the first time. Follow **What must be ready**. |
 | SVR-02 | A store or the second place is lost, or somebody has a reason to think that its records are wrong | Close first and find out afterwards. Follow **Closing and choosing the way**. |
-| SVR-03 | The second place holds every record and nobody doubts it | Go on from it, at the same or at another place. Follow **From the second place**. |
-| SVR-04 | The second place is lost, has a gap or is in doubt | Rebuild the records from the banks. Follow **From the banks**. |
+| SVR-03 | The store or the second place holds every record, and nobody doubts it | Go on from it, at the same or at another place. Follow **From one good place**. |
+| SVR-04 | Neither the store nor the second place is there, complete and free of doubt | Rebuild the records from the banks. Follow **From the banks**. |
 | SVR-05 | The service has a rebuilt list, on either way | Prove that nothing is missing. Follow **What proves that it is complete**. Without that proof stay closed. |
 | SVR-06 | The rebuilt list holds an item without a result | Give each such item one state before opening. Follow **Items without a result**. |
 | SVR-07 | The proof of SVR-05 and every state of SVR-06 are there | Open for both banks at one agreed instant. Follow **Opening again**. |
@@ -34,36 +34,42 @@ A payment service can lose its records or its place. SVC-03 in [[Service-Setup]]
 
 1. *Every record twice.* The second place takes the whole content of each record, not only its number. The run declares that the one durable step of [[Clearing-Settlement]] is complete only when the store and the second place both hold the record. The store takes it first. A result that stands only in the store does not exist yet. So nobody is ever told a result that the loss of one place can take away.
 2. *Two places at a distance.* The store and the second place stand where no single event reaches both, as SIT-01 in [[Site-Loss]] asks of a bank. The software of the release in use and the means to run it are at both. A run can declare a third place that is prepared as the next second place.
-3. *Three people decide.* The run names exactly three people of the service who may decide where it goes on. Every decision needs two of them, and each of the three takes part in one decision only until the outage is over or the two who made it withdraw it. If a cut line leaves some of them on each side, only one side can have two.
-4. *A reserve key.* The second place has a key of its own for each bank, made known under KEY-02 and not started, as in point 3 of **What stands where** in [[Site-Loss]]. The key of the store never leaves its place.
+3. *Three people decide.* The run names exactly three people of the service who may decide where it goes on. Every decision needs two of them. If a cut line leaves some of them on each side, only one side can have two. A decision on the place stands until the outage is over or the two who made it withdraw it. Until then neither of them takes part in another decision on the place. If one of the two cannot act any more, the other one and the third person can withdraw it, but only once the chosen place is proven to have stopped or the second place refuses it. All other decisions need any two of the three. A substitute for each is named before the run and counts only once two of the three have recorded that the person cannot act.
+4. *A reserve key.* The second place has a key of its own for each bank, made known under KEY-02 and not started, as in point 3 of **What stands where** in [[Site-Loss]]. The key of the store never leaves its place. At least two of the three people, or their substitutes, did not propose this key, because step 5 of **One place acts** in [[Site-Loss]] needs two such people.
 5. *What each bank keeps.* A bank keeps every signed message of the run, and every item, request and answer that it sent, with their times, until the end of the follow-up. It keeps them in its store and in its outside record.
 6. *What both banks agree beforehand.* When a bank joins under LAU-02 it also confirms these three points: it sends its list within one hour of the request, a settlement that no source shows does not count (**Items without a result**), and after the opening the rebuilt list counts.
 7. *A test.* Before the first opening the rehearsal shows one recovery from the second place and one from the banks. Without both, the run cannot declare these rules.
 
 ## Closing and choosing the way
 
-1. *A short stop is no loss.* If the undamaged newest store starts again, points 1 to 3 of **The store** apply and nothing here. The store then first completes the second place.
-2. *Doubt is enough.* The service also closes if a bank or one of its own people shows a reason to think that a record is wrong, for example a settlement that the sending bank never ordered, two results for one item or a stranger in the system. A doubtful second place counts as lost, because a wrong record is copied there within the same step.
+1. *A short stop is no loss.* If the undamaged newest store starts again and the second place is there, points 1 to 3 of **The store** apply and nothing here. The store then first completes the second place.
+2. *Doubt is enough.* The service also closes if a bank or one of its own people shows a reason to think that a record is wrong, for example a settlement that the sending bank never ordered, two results for one item or a stranger in the system. A doubt about one place is a doubt about both, because a wrong record is copied within the same step. Only if the fault is proven to be in one place alone does the other stay good.
 3. *Close.* The service runs no pass, takes no item, answers no question and signs nothing. It keeps every store as it is and never repairs one in place.
 4. *Tell the banks* at once by the second path, with the time of the cut as far as it is known. Point 5 of **The store** says what the banks do from this word on. A payment that a bank has already sent keeps its deadlines, and SCT-07, SCT-18 and INS-18 apply without waiting for the service.
-5. *Choose within 30 minutes* of the discovery. Two of the three people record which way applies, SVR-03 or SVR-04, and at which place the service goes on. If they do not agree, or cannot tell whether the second place is complete, SVR-04 applies.
+5. *Choose within 30 minutes* of the discovery. Two of the three people record which way applies, SVR-03 or SVR-04, and at which place the service goes on. If they do not agree, or cannot tell whether a place is complete, SVR-04 applies. If SVR-03 turns out to be wrong, any two of them change to SVR-04.
 6. *If a stranger may have been in the system,* KEY-05 applies to the keys. The new start uses a clean copy of the release and never software from the old place. The time from which the records are in doubt is the earliest one that anybody can show, and if none can be shown, the start of the run.
 
-## From the second place
+## From one good place
+
+**The second place is left.** Steps 1 to 6 apply.
 
 1. *Shut out the old start.* The new start takes a higher number in the second place first, as point 2 of **The store** says. From then on the second place, the store and every exit refuse the old one. An old store that still runs behind a cut line cannot write its records twice any more, so it can produce no result.
 2. *A new second place.* If the old main place is gone, the service needs another second place before it opens, because it would otherwise work with one copy. A prepared third place takes minutes. Without one the service stays closed until it has one.
 3. *Build the store* from the records of the second place, in their order. The last number there is the last record. A record that stood only in the lost store never became a result, and nobody was told of it.
 4. *Change the key.* If the place has changed, the reserve key starts and the old key ends on each link, as step 5 of **One place acts** in [[Site-Loss]] says, with two people of the service and two of the bank. KEY-08 and the link check of KEY-07 come before the first other message.
-5. *Ask the banks all the same.* Each bank says which statement and which other signed message is its newest. If a bank holds one that the second place lacks, the second place has a gap, and SVR-04 applies.
+5. *Ask the banks all the same.* Each bank says which statement and which other signed message is its newest. If a bank holds one that the place lacks, the place has a gap, and SVR-04 applies.
+6. *Items that never arrived.* Each bank also names the items that it sent, with their number. An item that the place does not show was on its way at the loss. The bank hands over its content, as in **What each bank sends**, and the service takes it in as **Items without a result** says. The bank does not send it again.
+
+**Only the store is left.** The service stops at once under point 3 of **The store**. It must be the store that ran until then and no copy. Two of the three people decide that it goes on. A new second place takes all its records and numbers, and two people compare both. Only then does a record count that had stood in the store alone. Then steps 5 and 6 apply, and the service starts again with a number above the last one.
 
 ## From the banks
 
-1. *A new number.* The new start needs a number above every number that any place, person or signed message shows. Two people of the service record how they found it.
-2. *Ask both banks at the same time.* The request names the service, the run and the cut. Before a bank makes its list it stores every message that has reached it, and it compares the list with its own books under BOK-04.
-3. *Ask the source of the money* for each opening position and funding event, with ID, bank, amount and time.
-4. *Ask for the facts of LAU-02* again. All three sides confirm the list of banks, the flags, the calendar and the version. The keys follow KEY-08.
-5. *Put the lists together.* For each item the service enters, in this order:
+1. *End the old start.* Before a bank makes its list, two people of the service and two of the bank name one instant at which the old key of the service ends on this link, whether or not anybody still has it. A new key follows under KEY-02. From this instant the bank isolates everything that the old start sends, even if it still runs somewhere, and books nothing from it.
+2. *A new number.* The new start needs a number above every number that any place, person or signed message shows. Two people of the service record how they found it.
+3. *Ask both banks at the same time.* The request names the service, the run and the cut. Before a bank makes its list it stores every message that reached it before the old key ended, and it compares the list with its own books under BOK-04. If it receives or finds anything of the old start after that and before the opening, it reports it at once, the list is corrected, and SVR-05 begins again.
+4. *Ask the source of the money* for each opening position and funding event, with ID, bank, amount and time.
+5. *Ask for the facts of LAU-02* again. All three sides confirm the list of banks, the flags, the calendar and the version. For the keys of the banks KEY-08 applies.
+6. *Put the lists together.* What is left of the old places helps the search and proves nothing. For each item the service enters, in this order:
 
 | What the sources show | What the rebuilt list says |
 |---|---|
@@ -73,8 +79,10 @@ A payment service can lose its records or its place. SVC-03 in [[Service-Setup]]
 | A bank sent the item, and no source shows a result | Without a result, see below |
 | Only a booking of a bank, or what a person remembers | No proof. The bank looks for the signed message on which it booked. As long as it finds none, SVR-05 is not met |
 
-6. *During a doubt about keys* a signed message of that time proves nothing alone. A settlement counts then only if the sending bank also shows that it sent this item and the receiving bank shows a signed message with the same settlement ID and amount.
-7. *No bank sees more than its own.* The service compares the lists. It tells a bank about an item only if the item is from it or for it, and never the position of the other bank.
+7. *During a doubt about keys or records* a signed message of that time proves nothing alone. A settlement counts then if the sending bank shows that it sent this item and the receiving bank shows a signed message with the same settlement ID and amount. It is false if the bank that should have sent the item says, with two operators, that it did not. In every other case it is a contradiction, and the third row applies.
+8. *A false change.* If a bank's statement has a change that is found to be false, the rebuilt list names it as false and does not count it. **A false change in a statement** says how it is taken out.
+9. *What the other bank still needs.* If an item has settled and the receiving bank does not have it, the service asks the sending bank for its content and delivers it after the opening. The receiving bank then goes on as in points 5 to 8 of **What a bank does with it** in [[Service-Setup]].
+10. *No bank sees more than its own.* The service compares the lists. It tells a bank about an item only if the item is from it or for it, and never the position of the other bank.
 
 ### What each bank sends
 
@@ -86,34 +94,40 @@ Each list is signed with the current key of the bank. If its key is in doubt, tw
 - each request to cancel, each answer and each isolated item that is still open
 - for each item without a result, whether the payer already has the money back, and whether the bank has recorded another reason for which it must not be paid any more, such as an order without valid consent
 
-It holds names and account numbers only inside the items that are open. The service needs nothing about customers for the others.
+- at the instant service, each proof of a credit that the bank gave (INS-23)
+
+It holds names and account numbers only inside the items without a result. For a settled item the service asks for them only if the other bank does not have the item.
 
 ## What proves that it is complete
 
 The service opens only if all of these hold. Two people of the service record each one.
 
-1. For each bank the statements run from number 1 to the newest without a gap. Each starts with the position with which the one before ended, and the changes add up.
+1. For each bank the statements run from number 1 to the newest without a gap. Each starts with the position with which the one before ended, and the changes add up. A change that was found to be false is named.
 2. Each settlement on one bank's side is on the other's too, with the same ID and amount, or a signed message at one bank proves it and the other bank has now been told.
 3. Each funding event of the source is there once, and no other money is.
-4. The position of each bank follows from its own changes. The two positions together equal the opening money and the funding. This last sum alone is never the proof, because it stays right if a payment is missing or is there twice.
+4. The position of each bank follows from its own true changes. In the order of the settlements it was never below zero, see **A position below zero**. The two positions together equal the opening money and the funding. This last sum alone is never the proof, because it stays right if a payment is missing or is there twice.
 5. Each item that a bank sent in this run has one state. The number of items on the list equals the number that the bank says it sent.
 6. Each bank has confirmed its own part: its position, its settled items, its rejected ones and the state of each open one. Two operators of the bank do this after a call back to the recorded contact.
 
 If one point fails, the service stays closed and looks for the missing part. A statement that one bank lost can be replaced by the statement of the other bank for the same pass, because there are only two banks and each payment is on both. If neither has it, the point is not met.
 
-**If the second place was complete,** points 1 to 5 are compared with its records, and point 6 needs only the position and the newest signed message of each bank.
+**If one place was complete,** points 1 to 5 are compared with its records, and point 6 needs only the position, the newest signed message and the number of items of each bank.
+
+**A position below zero.** No position can be negative at a service. If the list shows one, it lacks a settlement that brought the money in before. The service looks at the items without a result that the other bank had sent. It goes through the pass again in the order of [[Clearing-Settlement]], up to the settlement that needed the money. The items that this pass must have settled before then count as settled in it, although nobody was told. They get a new settlement ID with a mark that they were rebuilt, and both banks confirm them. If the receipts do not show the order, or the position stays below zero, the service stays closed. At the instant service the same holds with the order of the settlements.
+
+**A false change in a statement.** The first statement after the opening takes it out with a line of its own. The line has a correction ID, names the false ID and shows the opposite amount. For SVC-07 this ID counts like a settlement ID. The bank takes the false amount out of its settlement asset under this ID. If the change stood in suspense, it leaves suspense. If a customer was credited from it, the amount becomes a named item in REC-07, and the customer's account stays as it is until that case is decided.
 
 ## Items without a result
 
-This part is for a rebuilding from the banks. If the second place was complete, it shows which items the service had, and they go on as after a normal restart. An item that it does not show was never received, and the service says so when the bank asks.
+This part is for a rebuilding from the banks, and for an item that had not arrived when a complete place shows the others. The items that a complete place shows go on as after a normal restart.
 
-1. *Nobody was told.* If no source shows a result, no bank has booked one, and no customer was told one. The rebuilt list then says that the item has not settled, even if the lost store may have held a settlement. Both banks agreed to this when they joined. The positions leave it out as well, so no money is lost or made.
+1. *Nobody was told.* If no source shows a result, no bank has booked one, and no customer was told one. The rebuilt list then says that the item has not settled, even if the lost store may have held a settlement. Both banks agreed to this when they joined. The only exception is a settlement that **A position below zero** proves. The positions leave it out as well, so no money is lost or made.
 2. *The payer has the money back, or the bank names a reason against the payment.* The service rejects the item in the new store. The bank follows SCT-04, or the table **After the money was given back** in [[Ordinary-Transfers]]. Only the rebuilding allows this. A cancellation later follows **Cancelling** in [[Clearing-Settlement]].
 3. *Its last window was on a day that has ended.* The service rejects it, as **A window that the service missed** in [[Clearing-Settlement]] says.
 4. *Its last window is still to come, or was missed today.* It waits again, also a Return or another item of money going back. The service takes the content from the bank's list, with its first message ID. The bank sends nothing again. So the approved rule that an uncertain instruction is not sent a second time is kept. If the same item arrives later from the network, it is a repeat.
-5. *The order of the queue.* Items with a signed receipt come first, by the time of the receipt. The others follow in the order in which their bank sent them, with the time of the new start as receipt.
+5. *The order of the queue.* Items with a signed receipt come first, by the time of the receipt. The others follow in the order in which their bank sent them, with the time of the new start as receipt. If no window up to their last one is left then, they are rejected at once, as CLR-01 says.
 6. *Isolated items* are isolated again until two people have settled the finding. *Requests to cancel* are entered with the time that the signed receipt shows. Without one the bank says in its list whether it still asks.
-7. *Windows of the same day.* If the service opens before midnight, it runs each missed window of that day in order, also one that had begun, with the items that now wait. A pass is never made up after midnight.
+7. *Windows of the same day.* If the service opens before midnight, it runs each missed window of that day in order, also one that had begun. As [[Clearing-Settlement]] says, only the items and requests with a receipt up to the time of that window take part. An item without a signed receipt therefore waits for the next window after the new start. A pass is never made up after midnight.
 
 An item that was rejected here can be paid only by a new order of the customer. The bank tells the customer that this payment was not carried out, and that a new one is needed.
 
@@ -121,7 +135,7 @@ An item that was rejected here can be paid only by a new order of the customer. 
 
 1. Both banks and the service name one instant in UTC. Nothing opens for one bank alone, because the service has only two.
 2. At this instant the software tests the points of **What proves that it is complete** once more, and that both places take records, that the keys are confirmed and that the link checks have passed.
-3. The first message to each bank is a statement. If the second place was complete, the stored statements and notices that this bank has not confirmed come first, with their numbers and content and a signature of the new key. After a rebuilding from the banks the first statement has the number after the newest one that this bank holds, starts with the position of that one and shows every change that the bank had not heard of. It names the number of the new start and says that no other statement of an earlier start counts after the cut. A bank follows SVC-07 for each new line.
+3. The first message to each bank is a statement. If a place was complete, the stored statements and notices that this bank has not confirmed come first, with their numbers and content and a signature of the new key. After a rebuilding from the banks the first statement has the number after the newest one that this bank holds, starts with the position of that one and shows every change that the bank had not heard of. It names the number of the new start and says that no other statement of an earlier start counts after the cut. A bank follows SVC-07 for each new line. If the service was closed at midnight, no statement of that midnight is made later. This one covers the time, and the bank's cut follows BOK-07 until then.
 4. Then the bank gets a notice for each item that was rejected here.
 5. Funding that fell into the outage is added after the missed windows, as **Opening money and funding** in [[Clearing-Settlement]] says.
 6. New settlement IDs and record numbers carry the number of the new start, so none is ever used twice.
@@ -134,7 +148,7 @@ An item that was rejected here can be paid only by a new order of the customer. 
 2. *A stop at any hour.* The service works every day, so two of the three people can be reached at every hour. From the word that it is closed, both banks refuse new instant orders before a hold.
 3. *Every open item is too old.* Seven seconds after the payer's bank received the order, an item without a recorded acceptance can no longer settle. So after a loss nothing waits. Each original without a proven settlement is rejected, and no reservation comes back.
 4. *An acceptance without a confirmation.* The payee's bank credits only when it has the confirmation of the settlement (INS-23). If neither bank has one, nobody was credited, and the item is rejected although the payee's bank had accepted.
-5. *A confirmation at one bank only* proves the settlement. If only the payee's bank has it, the payer's bank has long lifted the hold under INS-18. It then follows INS-19 and takes nothing from the customer by itself.
+5. *A confirmation at one bank only* proves the settlement. If only the payee's bank has it, the payer's bank has long lifted the hold under INS-18. It then records its exposure under INS-18 and takes nothing from the customer by itself. The settlement does not prove that the payee can use the money. So the service also passes on the proof of the credit from the list of the payee's bank, even if it had done so before. Only with this proof does the payer's bank tell the customer under INS-19 that the money arrived.
 6. *Money going back* through this service has no deadline. If no source shows a result, it is rejected here, and the bank sends a new one with its own ID as **Money going back** in [[Clearing-Settlement]] allows.
 7. *No start at zero.* The service does not open with empty positions while the old ones are still being looked for. TIPS, the instant service of the Eurosystem, does this (S867). There the banks put new money in at once, and the central banks later pay the old balances in. In the lab only declared funding brings money, and nobody pays old balances in. Question 151 in [[Owner-Choices]] asks the owner.
 
