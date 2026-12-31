@@ -11,7 +11,7 @@ import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
-from careful import PICK
+from careful import PICK, WITHDRAWN
 from parallel import GOV, ROW, edited, git, linked, named_ids, show
 import research
 from review import example_notes
@@ -98,6 +98,9 @@ def log_warnings(before, after):
         if f"Owner picked {key} for {rules} {revision}" not in "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn")):
             yield (f"This change drops the owner's pick of {key} at {revision}. Restore the line, or start it with "
                    "'- Withdrawn' and give the reason.")
+    for reason, key, rules, _ in sorted(set(WITHDRAWN.findall(after)) - set(WITHDRAWN.findall(before))):
+        yield (f"This change withdraws the owner's pick of {key} for {rules}{reason.rstrip()} Read whether this law or ruling exists and "
+               "answers the question. If not, the rule still needs the pick.")
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
     for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
         if f"{kind} {rule} {revision}" not in withdrawn:
