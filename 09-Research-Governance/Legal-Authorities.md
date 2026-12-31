@@ -237,3 +237,5 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E597 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E598 | G019 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
 | E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of January 2026 was not read for these two articles |
+| E600 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E601 | G019 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |
