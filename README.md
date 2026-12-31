@@ -34,7 +34,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |
 | What is left for the owner to choose? | [Owner choices](07-Decisions/Owner-Choices.md) |
 | Which legal questions are open? | [Open legal questions](07-Decisions/Open-Legal-Questions.md) |
-| What does each person see and do in the first release, and what must the software do? | [Behaviour of the first release](03-Product-Requirements/First-Release-Behaviour.md), with its [screens](03-Product-Requirements/First-Release-Screens.md), [parts](03-Product-Requirements/First-Release-Parts.md) and a proposed [supplement](03-Product-Requirements/First-Release-Supplement.md) |
+| What does each person see and do in the first release, and what must the software do? | [Behaviour of the first release](03-Product-Requirements/First-Release-Behaviour.md), with its [screens](03-Product-Requirements/First-Release-Screens.md), [parts](03-Product-Requirements/First-Release-Parts.md) and [supplement](03-Product-Requirements/First-Release-Supplement.md) |
 | What exactly do the contracts, notices, letters and screens of the first release say? | [Contracts](03-Product-Requirements/First-Release-Contracts.md), [notices](03-Product-Requirements/First-Release-Notices.md) and [agreements between the banks and the service](03-Product-Requirements/First-Release-Agreements.md) |
 | What does the first release need? | [First release](08-Roadmap/First-Release.md), [first run values](08-Roadmap/First-Run-Values.md) and the proposed [plan of the first runs](08-Roadmap/First-Run-Plan.md). [Second release](08-Roadmap/Second-Release.md) proposes what could come next |
 | What comes next? | [Roadmap](08-Roadmap/Roadmap.md) |
