@@ -15,6 +15,8 @@ Draft for owner review · 2026-12-30 · These three rules say what the payer's b
 - *Law (S051, Article 5a(4)(e) and (5)).* Telling the payer at once and free of charge whether the money is available at the payee, and restoring the account at once if no confirmation has come within ten seconds.
 - *Scheme (S050, steps 7a to 8 and §4.2.3, unchanged in S039).* After a result that arrives within nine seconds, at once the debit or the lifted hold, and the message to the payer. If no result has come within ten seconds, at once the restored account and the message, as in the law. The message to the payer about a late result. The rule that silence is no failure, and that the bank keeps its money at the service reserved until a result comes.
 
+S160 on the row of INS-18 supports only the comparison with an ordinary payment in the public examples.
+
 These are choices of this lab:
 
 - A result after nine and up to ten seconds is handled like one in time. The scheme describes a result within nine seconds and no result within ten, but none in between.
