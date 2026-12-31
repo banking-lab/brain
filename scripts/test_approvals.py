@@ -835,7 +835,7 @@ class VerifiedRuleTests(TestCase):
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
                 *((r, "Business-Specifications", common) for r in (
-                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Handed-Over-Cases", "Bank-Start", "Name-Check-Link", "Service-Setup", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
+                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Handed-Over-Cases", "Bank-Start", "Name-Check-Link", "Service-Setup", "Stolen-Key-Stop", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
                     "Ordinary-Transfers", "Account-Contract", "Bank-Administrators", "First-Customers", "Payment-Notices", "Payment-View", "Signing-Keys", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
                 ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),
@@ -843,7 +843,7 @@ class VerifiedRuleTests(TestCase):
                 *((r, "Stopped-Payments", ("How a stop ends",)) for r in ("Account-Change-Basics", "Ordinary-Transfers")), ("Ordinary-Transfers", "Stopped-Payments", ("Before sending",)),
                 ("Customer-Accounts", "Account-Lifecycle", ("protected by law",)), ("Customer-Accounts", "Account-Mandates", ("Recording a power",)),
                 ("Customer-Accounts", "Correspondent-Operations", ("| BE → MA |",)), ("Customer-Accounts", "Instant-Transfers", ("Investigation and accounting",)), ("Customer-Accounts", "Payment-Recovery", ("Ordinary recovery",)),
-                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)), ("Bank-Start", "Data-Leaks", ("Telling the supervisor", "Telling the person")), ("Name-Check-Link", "Data-Leaks", ("Telling the person",)), ("Payment-Notices", "Payment-Checks", ("What the customer is told",)), ("First-Customers", "Lost-Logins", ("risky time", "telephone number")),
+                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)), *((r, "Data-Leaks", ("Telling the supervisor", "Telling the person")) for r in ("Bank-Start", "Stolen-Key-Stop")), ("Name-Check-Link", "Data-Leaks", ("Telling the person",)), ("Payment-Notices", "Payment-Checks", ("What the customer is told",)), ("First-Customers", "Lost-Logins", ("risky time", "telephone number")),
                 ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
                 ("Corridor-Cases", "Correspondent-Operations", ("| BE → MA |",)), ("Corridor-Cases", "Foreign-Exchange", ("| Into MA |",)),
                 ("Corridor-Cases", "Moroccan-Exchange-Controls", ("MAD-07", "Independent checks", "restricted EUR suspense")),

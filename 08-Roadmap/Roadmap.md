@@ -19,7 +19,7 @@ Use [[Product-Coverage]] to propose the smallest useful release. Start with two 
 
 ## Proposed stages of the first release
 
-The milestones on GitHub show these stages. The owner asked for milestones on 30 December 2026 and has not approved these stages or conditions. Building is not one of them, because the code belongs in another repository. A full progress bar only means that all known tasks are closed. [[Harness-Improvement]] says how tasks become issues.
+The milestones on GitHub show these stages. The owner asked for milestones on 30 December 2026 and has not approved these stages or conditions as a whole. On 31 December 2026 the owner took the first stage as done, see [[Decision-Log]]. Building is not one of them, because the code belongs in another repository. A full progress bar only means that all known tasks are closed. [[Harness-Improvement]] says how tasks become issues.
 
 | Stage | What it holds | Done when |
 |---|---|---|
