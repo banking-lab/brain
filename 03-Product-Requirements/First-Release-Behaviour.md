@@ -254,5 +254,3 @@ Each of the 130 rules that [[First-Release]] needs in full stands in a table of 
 | OPS | B5, B10, P16, P17 | [[Operational-Evidence]] |
 
 The cases are written examples. None has been run. The public case that names MSG-03 is about an instant payment. For an ordinary one the case of MSG-09 in [[Message-Trials]] sends an instruction with a field missing.
-
-STK-01 in [[Stolen-Key-Stop]], on messages that a stolen key signed, was approved after this specification and is the 131st rule. It stands in B6, V3, P16 and Q8, and its cases are in [[Stolen-Key-Cases]]. These lines only carry it over. The owner has not accepted them with the rest of this text and sees them with the technical design.

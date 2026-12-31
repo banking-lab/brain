@@ -27,7 +27,7 @@ This note says what each store holds, which states a thing can have, and which c
 | Settings | A | Each version with its parts and from when it counts | SYS-02, CFG-01 |
 | Flags and links | S | For each direction the own flag and that of the other bank, the word that it comes from and its time. For each link its state, the result of the link check, the facts that each side confirmed with its people and times, and the agreed start | CFG-02, LAU-02, LAU-04, LAU-05 |
 | People | S | Each person of the staff by provider and identifier, the role, each right with its start and end | SYS-01, SYS-02, CFG-05 |
-| Customers | S | The declared facts, the contract version, when it was handed over, and its acceptance | CUS-01, CUS-02, INF-01 |
+| Customers | S | The declared facts, the contract version, when it was handed over, and its acceptance. The contact data, each with the time of its last change, because some calls may use only data that were not changed since then. No screen changes them yet. Such a wish is an event for a person (HND-01) | CUS-01, CUS-02, INF-01 |
 | Accounts | S | The number, the holder, the state, the opening. Each block with its kind, begin and end: bank block, legal restriction, block of debits. Money that is set apart | CUS-02, ACC-01, ACC-02, ACC-25 |
 | Logins and sessions | S | The login with its state, the link to the provider, the activation with operator, device, time and place, wrong attempts, each block with its ground. Sessions with their kind, start, last use and end. No secret and no code | CUS-03 to CUS-06 |
 | Entries | A | Each preview and each try to order: what was shown, the warning, the choice of the payer, each gate with its result. Also if the payer stops | ENT-09, NTC-01, VOP-01 to VOP-04 |
@@ -48,7 +48,7 @@ This note says what each store holds, which states a thing can have, and which c
 | Statements | A | Each with its number and its lines | SVC-07 |
 | Cuts | A | The frozen cut, each comparison, each proposed and each accepted result. A later result is an addition that names the earlier one | BOK-04, BOK-06, BOK-07 |
 | Start of the day | A | Each question with its answer, person and time | BOK-05 |
-| Notices | S | The payment, or the login, the kind, the ID and version of the text, the text itself, the way, each try and its proof, the mark *repeat*, the number of a notice that it corrects | NTC-01 to NTC-06, CUS-04, CUS-05 |
+| Notices | S | The payment, or the login, the kind, the ID and version of each text that it holds, because two texts for one event become one notice, the text itself, the day on which it was due, the way, each try and its proof, the mark *repeat*, the number of a notice that it corrects | NTC-01 to NTC-06, CUS-04, CUS-05 |
 | Cases | S | The event, its source, what it stopped, the owner, the assigned people, each date, the findings | HND-01 to HND-03, CFG-05 |
 | Alerts | S | The fault or item, each stage with recipient, delivery, acknowledgement and resolution | OPS-03 |
 | Due steps | S | The rule, the item, the time, the owner, whether only compliance may see it, done or not | BOK-08 |
@@ -128,6 +128,7 @@ An instruction is not delivered any more once its last window has passed, once t
 | Notice | Due | *Tried by e-mail* or *tried by letter* |
 | | Tried | *Tried* again, *proven* or *came back*. After an e-mail that failed a letter follows |
 | | Came back | *Tried* on another way, or a case as NTC-05 says |
+| | Due, but a field has no value | *Cannot be made*, with an alert, and *due* again when the value is there. The step that caused the notice counts all the same |
 | Item at the service | Received | *Queued*, *isolated* or *rejected* |
 | | Queued | *Settled*, *rejected* or *cancelled*. *Isolated* only if a report is entered whose time is not later than the receipt of the item (STK-01) |
 | | Isolated | *Queued*, *rejected*, *cancelled* or *closed without effect* |
@@ -216,7 +217,9 @@ These tests do not replace the rules in the program. They catch a mistake in it.
 
 The start of each period and each hold lie in the table *Retention*. The bank program writes this list to the desk too, with the number of the last event that it covers. Every remover reads it there. If the list cannot be read or does not reach the last event, nothing is deleted (OPS-05). For each removal it adds a line at the desk with the event ID and number, the version of the plan, start and end of the period, the result of the test for holds, and the time. It can add such a line and never change one. The number, the event ID and the check value of an event stay, so that the chain can still be tested where a neighbour was held longer.
 
+The contract promises notices for five years and the proof of a report for 18 months. A run keeps them for 90 days only and then ends. That is a limit of the lab and no broken promise for the judge.
+
 ## What stands elsewhere
 
 - The kinds of events stand in [[First-Release-Interface]].
-- The text of each notice comes from [[First-Release-Notices]] and [[First-Release-Contracts]]. This store keeps its ID and version.
+- The text of each notice comes from [[First-Release-Notices]] and [[First-Release-Contracts]]. The software makes N25, the result of a trace, from the proven state. This store keeps its ID and version.

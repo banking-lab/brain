@@ -6,7 +6,7 @@ This note follows each of the 131 rules that the release needs in full to the pa
 
 ## How to read it
 
-- **Part.** The numbers are those of [[First-Release-Parts]]. [[First-Release-Architecture]] says which program holds each part, [[First-Release-Data]] where its facts are stored, and [[First-Release-Interface]] who may call it.
+- **Part.** The numbers are those of [[First-Release-Parts]]. For STK-01, which was approved later, they are a proposal, because a supplement to the specification is being written. [[First-Release-Architecture]] says which program holds each part, [[First-Release-Data]] where its facts are stored, and [[First-Release-Interface]] who may call it.
 - **Checks.** The groups are those of [[First-Release-Judge]]. A rule can need several checks. The list with one line for each check is written before the judge is built and starts from this table.
 - **Seen in.** The set-up, the rehearsal and the four runs are those of [[First-Run-Values]]. It names the place where the main case of the rule arises. *Its public cases* means that no run brings it about. 34 rules are of this kind. Case runs show them, as [[First-Release-Judge]] says. [[First-Release-Behaviour]] names the notes with these cases.
 

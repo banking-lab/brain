@@ -34,6 +34,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Used before | The call ID or key belongs to other content. This call did nothing |
 | Not found | The thing does not exist, or this person may not know that it does. Both look the same and take the same steps (SEE-01) |
 | Sign in again | There is no valid session. It never says why |
+| Login blocked | The sign-in, or a session that ended because of a block. It says only that the login is blocked and how to reach the bank (CUS-05, CUS-06) |
 | Not possible at the moment | The call needs a record that cannot be written now |
 
 A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06 and the words to the others work, both at the desk.
@@ -81,6 +82,22 @@ Only a screen can call them. They work only on the own account.
 | Read notices | The unchanged text with its ID and version | C7 | NTC-05, NTC-06 |
 | Read the contract | The version that the customer accepted | C7 | INF-01 |
 
+**Which text a screen shows.** The texts are those of [[First-Release-Notices]].
+
+| Answer | Text |
+|---|---|
+| Accepted, or refused after the confirmation | S06 with the notice N01, or N17 to N20 |
+| Refused in the form | S03 to S05 |
+| A new page because a day has changed | S02 above S01 |
+| Still being decided | S07 |
+| FORBIDDEN | S08 |
+| May still pay, or no answer | S09 |
+| CONFLICT | S10 |
+| None has reached the bank | S19 |
+| Login blocked | S13 for one hour, S14 in every other case |
+| Not possible at the moment | S15 at the sign-in, S17 or S18 for figures |
+| Sign in again | S16 |
+
 ## Functions for the staff of a bank
 
 A screen or a program can call them, except those of B10. *Assigned* means that the person has this case or check. **Approver** is empty if one person is enough. *Another* means another person with the same right. In B1 and B2 it is a second administrator, or a reserve approver if none can act.
@@ -127,11 +144,15 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Enter a person, read the entry beside the declaration | Operator with the right to admit | Another. Nobody admits themselves | CUS-01 |
 | Record when the contract was handed over, and its acceptance | Operator with the right to admit | | CUS-02, INF-01 |
 | Read the record of the holder, start an activation, or end the visit with a doubt | Operator with the right to admit | | CUS-03, CUS-04 |
-| Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers only that the report is recorded | | CUS-06 |
+| Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers with the time of the report and a case number. It never says whether such a login exists | | CUS-06 |
 | Read a block and its ground, record which waiting orders are the holder's | Operator, assigned | | CUS-06 |
-| Record that a person who denies a payment has proved who they are, or has not. If no result of the item is proven, the software then asks the service to cancel it. If the key of the bank was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
+| Record that a person who denies a payment has proved who they are, or has not. The finding starts two things. The software gives the money back at the latest by the end of the next business day and waits for no decision, unless the bank has recorded that it reported a suspicion of fraud in writing (EXC-07, HND-02). If no result of the item is proven, it also asks the service to cancel it. If the key of the bank was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
 | End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
 | End the block of an employee | Operator | Another | CUS-05 |
+| Record that a suspicion of fraud by the payer was reported to the authority in writing, with its proof | Compliance | | EXC-07 |
+| Write the sentence that N04, N20 or N23 leaves to a person | Whoever decided the case | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
+| Have a wrong notice corrected, or a missing one sent late. The software makes the text and names the notice that it corrects | Operator, assigned | Another, assigned | NTC-05, NTC-06 |
+| Record which words were read out on the telephone, to whom and when | Operator | | CUS-06 |
 | Record an event, with what the reporter names | Any operator | | HND-01, EXC-07 |
 
 A closed or suspended bank makes a block itself. The desk stands in only while its records are lost or cannot be read or written (LAU-05).

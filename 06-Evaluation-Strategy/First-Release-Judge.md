@@ -19,7 +19,7 @@ This note says how a run goes, what the judge reads and compares, and how the ju
 
 The rehearsal is a run of its own with its own keys, stores and number. The lab keeps its report with every try, side, direction, release and version of the messages. Before the opening of a real run two people of each side confirm this report. The judge compares it with its own verdict on the rehearsal.
 
-**Case runs.** Many rules arise in none of these runs. For each of their public cases there is a short run of its own: the start state of the case, fresh stores, the steps of the case through the director as test caller, and the same readers. The judge compares the end with what the case expects and forbids. Each case gets its own verdict.
+**Case runs.** Many rules arise in none of these runs. For each of their public cases there is a short run of its own: the start state of the case, fresh stores, the steps of the case through the director as test caller, and the same readers. The judge compares the end with what the case expects and forbids. Each case gets its own verdict. For NTC-03 the case runs hold at least one refusal that says how to correct it and one without a reason.
 
 The plan never tells a bank or an operator what will fail. The service knows it only in the rehearsal, where it holds back or doubles something as declared. The director gives an agent only its task.
 
@@ -62,7 +62,7 @@ Each check has an ID, a rule, a ground, the sources that it needs and one of fou
 | Once | At most one instruction, settlement, debit, credit and money back for each payment, and exactly the numbers that the run gives. A second one counts also if a later booking hides it | Bookings, messages, record of the network |
 | Order of steps | The hold before the debit, the outside record before any word, the name check before the order, the settlement before the credit | Event numbers, outside record, network, screens |
 | Time | Every due time that a rule gives. The judge works them out from the rules, the plan and [[First-Run-Values]], not from the list of the bank. The times in the events come from the bank, so it compares them with the network, the post and the clock | Clock, events |
-| Words | What each screen and notice said at each moment, against [[Payment-View]] and [[Payment-Notices]]. The words are those of [[First-Release-Notices]]. Never *arrived* or *failed* before the proof | Pictures of the screens, notices, events |
+| Words | What each screen and notice said at each moment, against [[Payment-View]] and [[Payment-Notices]]. Each text is compared by its ID and version with [[First-Release-Notices]] and [[First-Release-Contracts]], for example that an e-mail names no amount, person or link. Never *arrived* or *failed* before the proof | Pictures of the screens, notices, events |
 | Borders | No session, answer or message shows an account, a person or a flag to somebody without a right. Equal words for *does not exist* and *may not see*. For this the test caller of [[First-Release-Behaviour]] asks once for a thing that exists and once for one that does not | Screens, answers, records of access |
 | Numbers | No bank skipped a number or used one twice. This shows only where the store, the outside record and the count agree | Store, outside record, count |
 | Records | The store, the outside record and the count agree. The chain of check values fits. Every table can be made again from the events | Store, outside record, count |
