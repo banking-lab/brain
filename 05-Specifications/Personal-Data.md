@@ -10,7 +10,7 @@ A bank keeps data about its customers and about other people. This note says wha
 
 - *Own data* is what the bank holds about a living person, in any form. Letters, recorded calls and notes of the staff belong to it. Data about a company alone do not.
 - The *service file* holds what the bank needs for the account, the payments, the contract, complaints and advertising.
-- The *control file* holds what the bank keeps only because of the laws on crime money and listed names: alerts, results of comparisons, the risk level, analyses, reports and what follows from them. The desk of [[Authority-Questions]] keeps its record apart in the same way.
+- The *control file* holds what the bank keeps only because of the laws on crime money and listed names: alerts, results of comparisons, the level of [[Customer-Risk]], analyses, reports and what follows from them. The desk of [[Authority-Questions]] keeps its record apart in the same way.
 - What the person gave the bank, such as a name or a document, is in the service file, also if the control file uses it. That it stays open to the person at BE is a reading, because the bank needs it for the contract too.
 - The *privacy officer* is the person whom each bank names for these requests. No operator with an open case about the person takes this part. **Roles** in [[Bank-People]] says which other roles do not go with it.
 
