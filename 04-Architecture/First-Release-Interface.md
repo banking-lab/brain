@@ -2,7 +2,7 @@
 
 Proposal · 2026-12-31 · Fifth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
-This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. This note adds no action to it.
+This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. The supplement to the specification that is being written has to add the actions for three functions here: record what a payer says about a payment, hold back a refund, and write both sentences of N23.
 
 ## The form of a call
 
@@ -34,7 +34,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Used before | The call ID or key belongs to other content. This call did nothing |
 | Not found | The thing does not exist, or this person may not know that it does. Both look the same and take the same steps (SEE-01) |
 | Sign in again | There is no valid session. It never says why |
-| Sign-in did not work | A wrong device or secret, an unknown login, or a login of the other bank. The words are the same in every case (CUS-04) |
+| Sign-in did not work | A wrong device or secret, an unknown login, or a login of the other bank. The words are the same in every case (CUS-05) |
 | Login blocked | The sign-in, or a session that ended because of a block. It says only that the login is blocked and how to reach the bank (CUS-05, CUS-06) |
 | Not possible at the moment | The call needs a record that cannot be written now |
 
@@ -148,10 +148,11 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Read the record of the holder, start an activation, or end the visit with a doubt | Operator with the right to admit | | CUS-03, CUS-04 |
 | Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers with the time of the report and a case number. It never says whether such a login exists. Reports, wrong attempts and blocks are kept by the identifier as it was entered, also if no login has it, so that a later sign-in or report gets the same answers in both cases | | CUS-06 |
 | Read a block and its ground, record which waiting orders are the holder's | Operator, assigned | | CUS-06 |
-| Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. *Has proved* starts two things for a payment that was debited, if a denial under EXC-07 is open and in time. The software makes the refund due, at the latest by the end of the next business day, and waits for no decision (HND-02). If no result of the item is proven, it also asks the service to cancel it. A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
+| Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. After *has proved* the software tests the **ground for a refund** below. If the person denies the payment and no result of the item is proven, it also asks the service to cancel it (HND-02). A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
 | End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
 | End the block of an employee | Operator | Another | CUS-05 |
-| Record what the person says about the payment, at first and each later time: not ordered, ordered or unclear. A denial ends only if the verified person who made it says before the refund that the payment was knowingly ordered, and no other denial is open | Operator, assigned | | EXC-07, **What the payer says** |
+| Record what the person says about the payment, at first and each later time: not ordered, ordered or unclear. Each statement makes the software test the **ground for a refund** below | Operator, assigned | | EXC-07, **What the payer says** |
+| Record that the bank itself found that nobody with authority ordered a payment | Operator, assigned | Another, assigned | EXC-07 |
 | Hold back a refund, because the bank reported a suspicion of fraud by the payer in writing. The function needs an owner, the date of the next check and the proof that the authority received it before the deadline. Without this proof the refund runs | Compliance | | EXC-07, **A refund that is held back** |
 | Record at a check of a refund that is held back that the grounds still hold, with the next date, or that they no longer hold. The refund is then due at once | Compliance | | EXC-07 |
 | Write the reason that N04 or N20 leaves to a person | Whoever decided the case | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
@@ -159,6 +160,14 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Send a missing notice late. It keeps its line and its number, and the software makes its own text with the line *late* | Operator, assigned | | NTC-06 |
 | Record which words were read out on the telephone, to whom and when | Operator | | CUS-06 |
 | Record an event, with what the reporter names | Any operator | | HND-01, EXC-07 |
+
+**Ground for a refund (EXC-07).** One of three is enough for a payment that was debited:
+
+1. A denial by the payer is open and in time, and the bank has verified who made it.
+2. A statement of the verified payer is still unclear when its refund deadline ends.
+3. The bank itself found that nobody with authority ordered the payment.
+
+The software tests this after each statement, after the check of the person, after a finding of the bank and at each deadline, whichever comes last. If there is a ground, the refund is due and waits for no decision. The deadline is the end of the next business day after the first statement that denied the payment or was unclear, or after the finding of the bank. It does not wait for the check of the person. If this check ends later, the refund is made on that day and recorded as late. A denial ends only if the verified person who made it says before the refund that the payment was knowingly ordered. That ends the duty only if no other ground is left. A report after 13 months goes to REVIEW, apart from what **After 13 months** in [[Payment-Exception-Basics]] says.
 
 A closed or suspended bank makes a block itself. The desk stands in only while its records are lost or cannot be read or written (LAU-05).
 
@@ -182,11 +191,10 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 | Report the result of the task, as a proposed finding | Operator, assigned | None is needed. Another assigned operator may confirm or refuse it | CFG-05, OPS-04 |
 | Propose what more the bank owes | Operator, assigned | Another, assigned | CFG-05, SCT-04, SCT-14 |
 | Escalate | Operator, assigned | | CFG-05, HND-02 |
-| Confirm that an own isolated instruction is genuine | Operator, assigned | Another, assigned | KEY-03 |
+| Confirm that an own isolated instruction is genuine. The function refuses everybody whom a report about its key suspects | Operator, assigned | Another, assigned | KEY-03 |
 | Read an isolated message, propose its finding | Operator, assigned | Another, assigned | MSG-09, KEY-03 |
-| Compare the list of a reported key with the stored instructions or with what was booked, and record for each line *genuine*, *forged* or *cannot say*. Add what the list lacks. If nobody else is there, somebody whom the report suspects can record too, but this word does not count as proof for the end of the stop | Operator, assigned | Another, assigned | STK-01 |
+| Compare the list of a reported key with the stored instructions or with what was booked, and record for each line *genuine*, *forged* or *cannot say*. Add what the list lacks. If nobody else is there, somebody whom the report suspects can record *forged* or *cannot say*, but never *genuine* | Operator, assigned | Another, assigned | STK-01 |
 | Enter each line of the list, each result or the statement of midnight while the service reads it out over the second path | Operator, assigned | Another, assigned, who hears the same words | STK-01 |
-| Record a result that the service says over the second path while a key is stopped | Operator, assigned | Another, assigned | STK-01 |
 | Ask the service for a result over the second path while a key is stopped. The due question becomes a task | Operator, assigned | Another, assigned | STK-01, SCT-21 |
 | Ask the other bank once for the money of a forged item, record such a request and its answer | Operator, assigned | Another, assigned | STK-01, HND-02 |
 
