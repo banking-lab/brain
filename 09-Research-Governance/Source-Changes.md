@@ -28,6 +28,7 @@ Limits: The check reads article numbers after a source ID and the word article, 
 | S330 | S371 | - | VII.57, VII.59, VII.59/3, VII.89, VII.147/2, VII.148, VII.154/1 and VII.154/2 | From 24 December 2026, some later. Compared in [[Belgian-Update-Check]] |
 | S330 | S186 | - | VII.57, VII.59, VII.59/3, VII.89, VII.147/2, VII.148, VII.154/1 and VII.154/2 | Same code as S371 |
 | S330 | S328 | - | VII.57, VII.59, VII.59/3, VII.89, VII.147/2, VII.148, VII.154/1 and VII.154/2 | Same code as S371, Dutch text |
+| S801 | S800 | - | 1991 to 1994 | From 1 September 2027, see [[Lost-International-Payments]] |
 | S330 | S329 | - | VII.57, VII.59, VII.59/3, VII.89, VII.147/2, VII.148, VII.154/1 and VII.154/2 | Same code as S371, French text |
 | S330 | S590 | - | VII.57, VII.59, VII.59/3, VII.89, VII.147/2, VII.148, VII.154/1 and VII.154/2 | Same code as S371 |
 | S645 | S646 | - | 595-1, 595-2 and 595-4 | Law 03-23, official bulletin of 8 September 2025. Compared in [[Authority-Question-Evidence]] |
