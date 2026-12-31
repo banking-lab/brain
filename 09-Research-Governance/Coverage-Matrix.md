@@ -638,3 +638,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | RSK-07 | [[Customer-Risk]] | mixed | S520 S335 S258 S862 S865 S738 | RSK-06 SUS-03 SUS-05 SUS-09 DAT-07 STF-05 | [[Customer-Risk-Cases]] |
 | RSK-08 | [[Customer-Risk]] | mixed | S862 S864 S865 | RSK-06 SYS-02 STF-06 | [[Customer-Risk-Cases]] |
 | RSK-09 | [[Customer-Risk]] | mixed | S520 S335 S523 S660 S866 | PDA-03 PDA-04 AUQ-01 STF-06 STF-08 | [[Customer-Risk-Cases]] |
+| SVR-01 | [[Service-Recovery]] | policy | S873 S874 S875 | SVC-01 SVC-03 SVC-04 SIT-01 KEY-02 LAU-02 LAU-03 CLR-04 OPS-05 | [[Service-Recovery-Cases]] |
+| SVR-02 | [[Service-Recovery]] | policy | S872 | SVC-03 SVC-04 KEY-05 SCT-07 SCT-18 INS-18 CFG-02 | [[Service-Recovery-Cases]] |
+| SVR-03 | [[Service-Recovery]] | policy | S873 S874 | SVR-02 SVC-03 SIT-03 KEY-07 KEY-08 | [[Service-Recovery-Cases]] |
+| SVR-04 | [[Service-Recovery]] | policy | S872 S875 S830 | SVR-02 KEY-02 KEY-03 KEY-08 LAU-02 BOK-04 SVC-06 | [[Service-Recovery-Cases]] |
+| SVR-05 | [[Service-Recovery]] | policy | S872 S874 S875 | SVR-03 SVR-04 SVC-06 CLR-04 | [[Service-Recovery-Cases]] |
+| SVR-06 | [[Service-Recovery]] | policy | S874 S680 S830 | SVR-05 CLR-01 CLR-05 CLR-07 SCT-04 SCT-18 | [[Service-Recovery-Cases]] |
+| SVR-07 | [[Service-Recovery]] | policy | S872 | SVR-05 SVR-06 SVC-06 SVC-07 KEY-07 LAU-05 OPS-05 | [[Service-Recovery-Cases]] |
+| SVR-08 | [[Service-Recovery]] | policy | S872 | SVR-04 SVR-06 SVC-01 SVC-03 SVC-04 SVC-06 CLR-03 INS-18 INS-19 INS-23 | [[Service-Recovery-Cases]] |
+| SVR-09 | [[Service-Recovery]] | policy | - | SVR-02 SVR-07 REC-07 | [[Service-Recovery-Cases]] |
+| SVR-10 | [[Service-Recovery]] | policy | S873 S680 | SVR-04 SVR-05 SYS-08 FBK-07 SVC-03 | [[Service-Recovery-Cases]] |
