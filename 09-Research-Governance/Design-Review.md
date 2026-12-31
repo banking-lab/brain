@@ -22,8 +22,8 @@ It covers architecture, data, interfaces, screens and what a builder gets. Rules
 |---|---|
 | A release, its scope, a new party or a new product | All seven |
 | Programs, connections, start and stop, a chosen product, the clock | Technical, security |
-| Logs, measurements, traces and alerts | Technical, data, security |
-| A batch job or a file | Data, backend, technical |
+| Logs, measurements, traces and alerts | Technical, data, security, and whichever of frontend and developer experience owns the layer |
+| A batch job or a file | Data, backend, technical, security |
 | Tables, states, bookings, messages | Backend, data. Security too if a right, a key or personal data is touched |
 | Functions of the interface | Backend, developer experience. Frontend too if a screen uses them |
 | Screens and their texts | Frontend. Security too for sign-in, consent and sessions |
@@ -42,7 +42,7 @@ If a change fits two rows, both count. When in doubt ask one role more.
 2. **Read apart.** Each role works in a fresh session that only reads. It gets the frame and its skill, and neither the reasons of the author nor the findings of another role. Before it opens the design it writes from the rules and the decisions what it expects to find. Then it does the walks of its skill and goes through the design principles one by one. For each it says *kept* with the place, *broken* with a finding, or *not my question*. It may not give the last answer for a principle that the frame gave to it.
 3. **Report.** Each role returns its findings in the form below, what it did not read, and each risk that the owner should know. *Nothing found* is a good result if it says what was tried.
 4. **Check each finding.** Whoever runs the review opens the place that is named and marks the finding *confirmed*, *wrong*, *already accepted* or *same as another*. A finding counts by its evidence and not by the number of roles that share it. The role that made it sees the reason if it is refused. If the role still disagrees, a second reader who knows neither side decides.
-5. **Settle differences.** If two roles want different things, an approved rule decides first, then the latest decision or design principle of the owner on that point, then the accepted text, then the documents of the product. If a principle speaks against a design that the owner accepted, the owner chooses, because both are the owner's words. If none decides, write both ways with what each costs. The one that is easier to undo is taken, unless it changes what the owner accepted. Then the owner chooses. If only a trial can tell, the trial gets the question.
+5. **Settle differences.** If two roles want different things, an approved rule decides first, then the latest decision or design principle of the owner on that point, then the accepted text, then the documents of the product. If a principle speaks against a design that the owner accepted, the owner chooses, because both are the owner's words. The owner has already chosen if the principle came after the acceptance and names the point. If none decides, write both ways with what each costs. The one that is easier to undo is taken, unless it changes what the owner accepted. Then the owner chooses. If only a trial can tell, the trial gets the question.
 6. **Correct.** The author of the design changes it. A change that touches what the owner accepted goes to the owner first, as [Ask the owner](Definition-Of-Ready.md#ask-the-owner) says.
 7. **Read again.** The role that made a finding reads the corrected text at its new commit. A role whose area the correction touches reads that part too. Stop when a round brings no confirmed finding that must be settled before the next step. If the third round still brings one, stop and record *not reviewed*. The part is probably too complicated. Its author proposes a simpler one, and the owner decides if that changes an accepted text. It then starts as a new review.
 

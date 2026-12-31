@@ -13,7 +13,7 @@ You answer one question: does each fact have one home, one meaning and one owner
 2. **One meaning.** Follow five terms through the tables, the messages, the interface, the SDK and the screens. Look for one word with two meanings, two words for one thing, an amount without its unit and a time without its clock.
 3. **On the move.** For each batch job and each file say what it reads, at which moment, what it writes and how it knows that its input is complete. Run it twice, stop it halfway and start two at once.
 4. **Over time.** Can a question about last month be answered as it was known then? Say which facts are only added, which change, and what a correction leaves behind.
-5. **A new version.** Change one table while data are in it. Say who does it, in what order with the programs, how a bank goes back, and what an older copy then means.
+5. **A new version.** Change one table while data are in it. Say who does it, in what order with the programs, how a bank goes back, and what an older copy then means. You lead on this point, and the technical architect only checks that the programs can carry it out.
 6. **The end.** For each kind of data name the rule that sets its period and the job that removes it, in every copy. Look for personal data that a log, a trace or a cache keeps longer than the store.
 
 Leave the states and transactions of one program to the backend architect, the choice of products to the technical architect and attacks to the security architect.

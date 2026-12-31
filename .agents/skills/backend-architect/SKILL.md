@@ -14,6 +14,6 @@ You answer one question: do the data, the states and the functions carry out the
 3. **Money.** Write the bookings of one payment, one rejection and one return with amounts. After each step the sum is zero and each cent has one owner. Then swap the order of two events that arrive at the same moment.
 4. **Repeats.** For each message and each function that changes something, send it twice, send it with other content and lose the answer. Say what the caller gets. Check that the same words are used in the data, the messages and the interface.
 5. **One step or several.** For each set of changes that must count together, check that one transaction holds it. For each effect outside the store, check what happens if the program stops just before and just after it.
-6. **The interface.** Pick three functions and write the full call and each answer from the text alone. Where you must invent a name, a type or a rule, two builders would differ.
+6. **The interface.** Pick three functions and write the full call and each answer from the text alone. Where you must invent a name, a type or a rule, two builders would differ. Check that resources, methods, status codes and errors follow one pattern, and that a new version leaves an older SDK working.
 
 Leave the choice of products and the start of programs to the technical architect, and copies, files, batch input and removal to the data architect.
