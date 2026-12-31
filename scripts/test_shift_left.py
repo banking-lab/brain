@@ -621,10 +621,10 @@ class CommandTests(TestCase):
                     sl.main()
                 self.assertEqual(lookup.call_args.args, (sl.ROOT, ["ACC-01"], fresh))
                 self.assertIn("An empty list is not clearance", out.getvalue())
-            for extra, staged in ([], False), (["--staged"], True):
+            for extra, staged, push in ([], False, False), (["--staged"], True, False), (["--push"], False, True):
                 with patch.object(sys, "argv", ["x", "delivery", "main", *extra]):
                     sl.main()
-                self.assertEqual(check.call_args.args, ("main", staged))
+                self.assertEqual((check.call_args.args, check.call_args.kwargs), (("main", staged), {"push": push}))
 
     def test_parallel_commands_refuse_and_signal(self):
         import parallel

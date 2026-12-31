@@ -2,13 +2,14 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-These rules follow one bank from an empty copy of the vendor software to its first customer, through an upgrade and back from a backup. The vendor decision in [[Decision-Log]] sets the boundary: each bank installs, configures and operates its own copy. Sources and limits are in [[Installation-Evidence]]. Public cases are in [[Installation-Cases]].
+These rules follow one bank from an empty copy of the vendor software to its first customer, through an upgrade and back from a backup. The vendor decision in [[Decision-Log]] sets the boundary: each bank installs, configures and operates its own copy. Sources and limits are in [[Installation-Evidence]]. Public cases are in [[Installation-Cases]]. The first release admits its two made-up customers under CUS-01 to CUS-06 in [[First-Customers]], once a bank is open. For an ordinary payment between BE and FR in the first release, [[Bank-Start]] has short rules for the opening, the joining, a closed bank and a new start.
 
 **Who decides what.** The vendor software enforces every rule here in the same way at each bank. Each bank chooses its people, its identity provider, its values and the day of an upgrade. What two banks or a simulated service must agree is marked as such. Questions for the owner are at the end.
 
 **Words used here.**
 
 - *Installation*, *generation*, *administrator*, *reserve approver*, *last decision maker*, *auditor*, *two people* and *outside record* mean what [[Bank-Administrators]] says.
+- *The outside record at a bank with two places.* [[Site-Loss]] says what the setting for a store failure in OPS-01 is there.
 - A *closed* bank accepts no new order, sends no order and allows no change by a person, apart from the steps that this note names. **While a bank is closed** says what goes on.
 
 SYS-01, SYS-02 and SYS-05 stand in [[Bank-Administrators]], with the parts **First administrators**, **Changes by administrators** and **Missing administrators**.
@@ -27,15 +28,16 @@ SYS-01, SYS-02 and SYS-05 stand in [[Bank-Administrators]], with the parts **Fir
 
 The bank opens only if all of these are recorded:
 
-- one configuration version in force, with the bank's own name, country, currency and time zone
+- one configuration version in force, with the bank's own name, country, currency and time zone. It also holds every value without which an order goes to REVIEW: the limit of the bank for one order, or the statement that there is none, the calendar of open days, and for each product that is on the entry in the directory and the flags for sending and receiving
 - the link to its identity provider, tested with one accepted and one refused sign-in
 - two administrators, and two reserve approvers whose identifiers the last decision maker has confirmed
 - an auditor, who receives the alerts that this note names and gets no other right by this
 - for each kind of case that the bank declared, one operator to work on it and another to confirm findings, and the recipients of its alerts
+- the people whom daily work needs: somebody for compliance, a close operator and another person to review the cuts, and the last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]]
 - for each product that it offers to another bank, the confirmation under SYS-09 and what KEY-07 asks for
 - its own internal accounts in [[Bank-Own-Accounts]], except those that wait for another bank or a service under SYS-09, with a zero balance or, where OWN-03 allows one, an opening amount under SYS-09
 - the outside record, with a proven complete copy of all events so far
-- one successful test of a restore from its own backup, with SYS-08
+- one successful test of a restore from its own backup, with SYS-08, and at a bank with two places the test of SIT-09 in [[Site-Loss]]
 
 Two administrators confirm the opening. Accounts for the first customers can be opened under OPN-08 before it. These customers cannot order until the bank is open.
 
@@ -55,7 +57,7 @@ A closed bank still owes what other rules demand. These steps go on, and all of 
 
 A question of the service whether an instant transfer can be accepted gets a refusal at once, because a closed bank cannot promise to make the money usable in time. If the bank had already agreed before it closed, it credits the money as soon as it can.
 
-Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. No period of a customer or of another bank stops because the bank is closed. If the bank never comes back, [[Failed-Banks]] says what the others do.
+Every closing is a case with an owner and an alert under OPS-03. If it lasts beyond the limit that the bank declares, the last decision maker decides on the next step and tells every affected customer. If the main place of the bank is lost, [[Site-Loss]] sets this limit and the steps. No period of a customer or of another bank stops because the bank is closed. If the bank never comes back, [[Failed-Banks]] says what the others do.
 
 ## Identity provider
 
@@ -115,7 +117,7 @@ The approved answers in [[Clearing-Settlement]] cover one item at a time. A bank
 
 ### First money
 
-All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. A second amount for the same account is refused. The accounts of BE and MA at FR can get more later, but only through a request under [[Settlement-Money]].
+All money is simulated. An account of a customer or a bank starts at zero. It can get one amount when it is first used, before or after the opening of the bank. The amount is declared with its owner, currency and time and has an equal entry on the other side, called *simulated funding*. Two operators confirm it, and the service books it. One of them enters it. The other did not and is the independent person whom BKS-06 asks for. A customer reads “Opening amount of this test” with the day and the amount, and gets no notice of its own for it. Before a bank has operators, its two administrators confirm amounts for the bank's own accounts only. One of them enters it, and the other is the independent person. A second amount for the same account is refused. The accounts of BE and MA at FR can get more later, but only through a request under [[Settlement-Money]].
 
 Money at a clearing service follows the opening position and the funding events in [[Clearing-Settlement]], also later ones. The opening position is the first amount of the bank's own account for that service, and no second one is entered for it. The bank's own books follow each such event automatically. Nobody enters it by hand.
 
@@ -133,6 +135,6 @@ Money at a clearing service follows the opening position and the funding events 
 
 - **A list for an interval.** No approved rule lets a bank ask a service or FR for all its items in a period. Without it SYS-08 often ends inconclusive. The list needs a change to approved clearing and message rules, so it is its own task in the [work queue](../09-Research-Governance/Work-Queue.json).
 - **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service or its account at FR and stay. Its money, open items, debts to customers and evidence would need rules first.
-- **Values.** The limit for a session, the end of an unused proof, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. A test that needs one is inconclusive until the bank declares it.
+- **Values.** The limit for a session, the end of an unused proof, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. Only after the loss of a site does [[Site-Loss]] propose times. A test that needs one is inconclusive until the bank declares it.
 - **An upgrade of the simulated services.** Only the banks are covered here.
-- **MA.** Which duties on information systems the Moroccan supervisor sets has not been read. The rules here are lab choices at all three banks.
+- **MA.** The duties on information systems that the Moroccan supervisor sets have been read only in part, see [[Site-Loss-Evidence]]. The rules here are lab choices at all three banks.

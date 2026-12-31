@@ -2,6 +2,8 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
+For an ordinary euro payment between BE and FR and an account with one private holder, SEE-01 to SEE-06 in [[Payment-View]] take the place of these rules. This note adds what they leave to it.
+
 This note says what a person sees who opens an account online between two statements: the figures, the entries, the open payments and a result that is not known. [[Customer-Information]] owns the notices and the monthly statement. The first login, a lost login, the look of the screen and access through another provider that collects account data are outside this note. Sources and limits are in the part **The view between two statements** of [[Customer-Information-Evidence]]. Public cases are in [[Account-View-Cases]].
 
 **What the view is not.** It moves no money, decides nothing and proves nothing against the customer. It is information that the bank makes available. It does not replace a notice, a statement or the duty to send either.
@@ -79,13 +81,13 @@ The view shows two things apart: what is proven about the payment, and what happ
 | A hold for this payment, and the order is still open | “Held for this payment”, with the amount |
 | A hold that has ended without a debit | “Nothing was taken from the account” |
 | A debit | “Debited on” the day |
-| A credit by the bank or a return that was credited | “Credited on” the day, with the amount and whether it came from the bank or came back |
+| A credit by the bank or a return that was credited | “Credited on” the day, with the amount and whether it came from the bank, came back, or was not carried out because the service rejected or cancelled the payment |
 | A return that was not credited, because the customer already had the money | “Came back and settles what we had already given you” |
 | A contested or restricted amount | The words of **Money that cannot be used** |
 | The success is proven after the hold had ended, and there is no debit | “Nothing was taken from the account. We are checking what this means and will write to you” |
 | The success is proven after a debit and a credit by the bank | “Debited on” and “Credited on” with both days. “We are checking what this means and will write to you” |
 
-- *End of an ordinary payment.* No message in this service tells the payer's bank that the payee was credited, and MSG-04 allows no general positive one. The proof of the settlement therefore ends the question where the money is, and the payment is no longer listed as open. The bank's own record keeps “funded, recipient pending” from REC-05 for its operators. A missing report of the credit alone starts no inquiry under REC-05, no trace and no alert under REC-08.
+- *End of an ordinary payment.* No message in this service tells the payer's bank that the payee was credited, and MSG-04 allows no general positive one. The proof of the settlement therefore ends the question where the money is, and the payment is no longer listed as open. The bank's own record keeps “funded, recipient pending” from REC-05 for its operators. It is a record and no open task, because the settlement ends the search under REC-05. A missing report of the credit alone starts no inquiry under REC-05, no trace and no alert under REC-08.
 - *What does not end.* If the settlement is proven only after an overdue case of SCT-07 opened, that case goes on: the trace of the credit, the review of the late payment and an exposure under SCT-18 end only by their own rules. A new trace starts at once if the payer or the payee says that the money is missing, if a return arrives or if two records contradict each other. If the credit is proven later, REC-06 completes the record, the view changes and one notice goes out.
 - *Payee.* A payee sees only credits. Money that is on its way or in suspense is not shown, unless a rule tells the bank to inform the payee of it.
 

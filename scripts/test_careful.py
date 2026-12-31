@@ -72,6 +72,45 @@ class CarefulTests(TestCase):
                 self.attest(rule)
                 self.assertEqual(self.design(rule), [])
 
+    def test_only_a_decision_about_the_question_or_an_experiment_reopens_its_checks(self):
+        """A pick could not stay usable while each later approval made the checks of its question stale."""
+        path, head = "07-Decisions/Decision-Log.md", "# Decisions\n\n"
+        rest, line = self.log.removeprefix(head), "a" * 64
+        work = lambda: self.audit().blockers.work_revision("G001")
+        before = work()
+        self.assertEqual(self.missing(), [])
+        for entry in ("## Colour\n\nThe owner chose blue.\n\n",
+                      "## Approval\n\nThe owner approved these. The entry approves no run.\n\n"
+                      f"- Owner approved ZZ-01 {line}\n- Independent review passed ZZ-01 {line}\n\n",
+                      f"## Old\n\n- Withdrawn 2026-01-01, the text changed. Owner approved ZZ-01 {line}\n\n",
+                      "## Simulated names\n\nEvery name in the lab is simulated.\n\n",
+                      "## Others\n\nG000 and G009 differ. G002 to G008 and G000 - 2026-12-31 stay as they are. So does T000 to T002.\n\n"):
+            with self.subTest(entry):
+                self.write(path, head + entry + rest)
+                self.assertEqual(work(), before)
+        # Records inside an entry that counts are no evidence either, and neither is an empty line.
+        permit = "## Runs\n\nThe owner permits X001 on an isolated build.\n"
+        self.write(path, head + permit + "\n" + rest)
+        permitted = work()
+        self.assertNotEqual(permitted, before)
+        self.write(path, head + permit + f"\n- Owner picked LR002 for ZZ-02 {line}\n\n\n" + rest)
+        self.assertEqual(work(), permitted)
+        for entry in ("## Stop\n\nNo trial may start.\n\n", "## Stop\n\nThe owner halts every Experiment.\n\n",
+                      "## Tool\n\nThe simulator is ready.\n\n", "## Scope\n\nG001 leaves the first version.\n\n",
+                      "## Study\n\nI003 is no longer available.\n\n", "## Q001\n\nThe lab waits.\n\n",
+                      "## Reading\n\nH001 is out.\n\n", "## Scope\n\nG000 to G008 leave the first version.\n\n",
+                      "## Stop\n\n**X000**–3 are over.\n\n", "## Stop\n\nEvery test\nrun is over.\n\n", "## Stop\n\nThe pilot is over.\n\n",
+                      "## Permit\n\n- Owner approved X001 on an isolated build.\n\n",
+                      f"## Permit\n\n- Owner approved X001 {line}\n\n",
+                      f"## Permit\n\n- Owner approved X001 on the isolated build sha256:{line}\n\n",
+                      f"## Answer\n\n- Owner approved G001 as answered {line}\n\n",
+                      f"## Review\n\n- Independent review passed X001 with objections {line}\n\n",
+                      f"## Old\n\n- Withdrawn 2026-01-01, stopped. Owner approved X001 {line}\n\n",
+                      f"## Old\n\n- Withdrawn 2026-01-01, a run of X001 failed. Owner approved ZZ-01 {line}\n\n"):
+            with self.subTest(entry):
+                self.write(path, head + entry + rest)
+                self.assertNotEqual(work(), before)
+
     def test_real_use_stays_blocked_and_the_mark_stays_visible(self):
         self.attest("ZZ-02")
         audit = self.audit()
@@ -93,7 +132,7 @@ class CarefulTests(TestCase):
         self.assertTrue(audit.errors)
 
     def test_no_result_without_the_owner_or_after_a_change(self):
-        for change in (lambda: self.pick("0" * 64), lambda: self.pick(mark="- Withdrawn: "),
+        for change in (lambda: self.pick("0" * 64), lambda: self.pick(mark="- Withdrawn, the text changed. "),
                        lambda: self.pick(mark="- An agent says: "),
                        lambda: self.gov("Careful-Results", ROW.replace("Pay at once", "Pay later"))):
             self.pick()
@@ -125,13 +164,11 @@ class CarefulTests(TestCase):
         self.assertIn("0 of 1 rules approved", out.getvalue())
 
     def test_the_recording_steps_end_with_a_pass(self):
-        """Mark and row, then pick, review and approval, then the renewals. Nothing is renewed in between."""
+        """Mark and row with their renewals, then pick, review and approval. Recording those reopens nothing."""
         self.write("07-Decisions/Decision-Log.md", "# Decisions")
         audit = self.audit()
         self.write("07-Decisions/Decision-Log.md", f"“Pay at once”\n- Owner picked LR001 for ZZ-01 {audit.careful.revision('LR001')}\n" + "".join(
             f"- {kind} ZZ-01 {audit.attested('ZZ-01')}\n" for kind in approvals.KINDS))
-        self.assertTrue(self.design())
-        self.renew()
         self.assertEqual(self.design(), [])
 
     def test_new_law_for_the_question_undoes_the_pick(self):
@@ -307,7 +344,29 @@ class CarefulTests(TestCase):
         self.assertEqual(approvals.unclear(self.log), {})
         self.assertTrue(approvals.unclear(self.log.replace("picked", "approved")))
         self.assertIn("drops the owner's pick", "".join(approvals.log_warnings(self.log, "# Decisions")))
-        self.assertEqual(list(approvals.log_warnings(self.log, self.log.replace("- Owner", "- Withdrawn. Owner"))), [])
+        gone = self.log.replace("- Owner", "- Withdrawn, a ruling of 3 May answers it. Owner")
+        found = list(approvals.log_warnings(self.log, gone))
+        self.assertEqual(len(found), 1)
+        self.assertIn("LR001 for ZZ-01, a ruling of 3 May answers it. Read whether", found[0])
+        self.assertEqual(list(approvals.log_warnings(gone, gone + "More\n")), [])
+
+    def test_a_withdrawn_pick_gives_a_reason(self):
+        for start, wrong in (("- Withdrawn. ", True), ("- Withdrawn: ", True), ("- Withdrawn 2026-01-01. ", True), ("- Withdrawn, wrong. ", True), ("- Withdrawn. _", True),
+                             ("- Withdrawn 2026-01-01, a ruling answers it. ", False)):
+            with self.subTest(start):
+                self.write("07-Decisions/Decision-Log.md", self.log.replace("- Owner", start + "Owner"))
+                self.assertEqual(any("gives no reason" in e for e in self.audit().errors), wrong)
+
+    def test_a_record_that_readers_do_not_see_is_an_error(self):
+        line = self.log.strip()
+        for text in (f"```\n{line}\n```", f"~~~text\n{line}\n~~~", f"<!--\n{line}\n-->", f"<!-- note --> {line}", f"<details>\n{line}\n</details>",
+                     f"<div hidden\n>\n{line}\n</div>", f"<?\n{line}\n?>", f"<![CDATA[\n{line}\n]]>", f"%%\n{line}\n%%", f"```\r\n{line}\r\n```",
+                     f"```\n- Owner approved ZZ-01 {'0' * 64}\n```"):
+            with self.subTest(text):
+                self.write("07-Decisions/Decision-Log.md", text)
+                self.assertTrue(any("would count unseen" in e for e in self.audit().errors))
+        self.write("07-Decisions/Decision-Log.md", line + "\n\nWrite `<!-- x -->` or `--ready`. Two < three > one.\n")
+        self.assertFalse(any("unseen" in e for e in self.audit().errors))
 
 
 class PickRecordTests(TestCase):

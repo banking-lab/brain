@@ -2,6 +2,8 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
+For the made-up customers of the first release CUS-05 and CUS-06 in [[First-Customers]] take the place of LGN-01, LGN-02 and LGN-04 to LGN-06. This note adds what follows for orders already given and for a change of contact data.
+
 This note says what a bank does when a customer's login is lost, stolen, known to somebody else or used by somebody else: the report, the block, the orders that were already given, a new login and the change of a limit or of contact data. Sources and limits are in [[Lost-Login-Evidence]]. Public cases are in [[Lost-Login-Cases]]. How a person gets a login for the first time is in [[First-Logins]]. Cards, payment initiation services and crimes against the bank's own systems are outside the lab.
 
 **Words.** A *login* is everything that one person uses to reach the bank and to give an order: name, password, code, device, application or fingerprint. Its *owner* is that person, who can be a holder, an agent or a director. The law calls it a payment instrument. A *safe way* to reach the owner is one that the bank already knew before the trouble started and that does not use the login concerned. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise.
@@ -40,7 +42,7 @@ A forgotten password that nobody else knows is no such report. The owner only ne
 2. *When.* The block and its record are one durable step. The bank's durable sequence decides whether an order came before or after it.
 3. *Not more.* Other logins stay open, also those of a joint holder or an agent, unless facts show that they are affected too.
 4. *Another way.* The owner can give orders at a branch with proof of identity, see [[Branch-Orders]]. The same limits apply.
-5. *What the screen shows.* Only that the login is blocked and how to reach the bank. The notice of a refused order under INF-06 goes to the people whom INF-09 names, by a safe way.
+5. *What the screen shows.* Only that this login does not work and how to reach the bank, the same text as after a failed attempt. The notice of a refused order under INF-06 goes to the people whom INF-09 names, by a safe way.
 6. *Other notices.* While the owner cannot open the mailbox, every text that a rule requires goes to the owner by a safe way and as a full text, for example by letter. A notice that points to the closed mailbox does not count as provided. The same holds for a text sent there in the risky time or in the seven days before the block, unless the owner confirms having read it. That it was opened proves nothing, because a thief could have done it. The text is sent again unless the owner has confirmed this. This matters most for a text that starts a period or asks for an answer. Examples are the texts of INF-01 to INF-10 and CPL-03 to CPL-06, a letter that ends the account, the messages of DRM-03 and FHM-03, a question under SUS-11, and a question to a payee or payer under EXC-06, EXC-12, WAP-06 or UNF-06. Their period for the owner starts only when the text has reached the owner in this way. A period that a scheme or a law sets for the bank runs on. An address that was entered in the risky time is not used.
 7. *After a restart* the block still holds. If the bank cannot read whether a login is blocked, it accepts no order with it.
 
@@ -77,7 +79,7 @@ Use the first row that fits. Who may deny or accept an order is in **Who can den
 
 1. After five wrong attempts in a row the login is blocked for one hour, with a notice to the owner by a safe way. A right login sets the count back to zero. The law at BE and FR allows at most five. The hour is a proposed value.
 2. The notice says that the next five wrong attempts block it until the owner gets a new one or it is opened again under **A new login**. That second block has no end of its own.
-3. The message on the screen never says which part was wrong.
+3. The message on the screen never says which part was wrong. A login that this bank does not know, for example one of another bank, gets the same message. It says that this login does not work and how to reach the bank. The text stays the same while a login is blocked, because otherwise the sixth attempt would show which logins exist. The owner learns of the block through the notice or by asking the bank. An unknown login is counted for no customer, and the bank does not say whether it knows the person.
 4. Wrong attempts alone are no sign that an order was given by somebody else. Orders already given go on.
 
 ## A new login
