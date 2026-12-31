@@ -614,9 +614,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DSP-10 | [[Dispute-Basics]] | policy | S077 S335 S371 | DSP-07 DSP-09 NTC-06 BOK-01 OPS-09 | [[Dispute-Cases]] |
 | DSP-11 | [[Dispute-Setup]] | policy | S160 | DSP-03 DSP-06 CLR-05 KEY-03 MSG-05 MSG-06 PRF-02 PRF-03 OPS-09 | [[Dispute-Setup-Cases]] |
 | DSP-12 | [[Dispute-Setup]] | policy | S160 | DSP-11 KEY-03 SVC-02 SVC-03 MSG-05 MSG-06 MSG-09 | [[Dispute-Setup-Cases]] |
-| DSP-13 | [[Dispute-Setup]] | policy | S160 | DSP-03 DSP-04 DSP-05 DSP-06 DSP-08 DSP-11 HND-02 STK-01 SVC-03 LAU-05 OPS-09 | [[Dispute-Setup-Cases]] |
+| DSP-13 | [[Dispute-Setup]] | policy | S160 | DSP-03 DSP-04 DSP-05 DSP-06 DSP-08 DSP-11 HND-02 STK-01 NTC-06 SVC-03 LAU-05 OPS-09 | [[Dispute-Setup-Cases]] |
 | DSP-14 | [[Dispute-Setup]] | policy | - | DSP-02 DSP-04 DSP-05 DSP-07 DSP-08 DSP-10 BOK-01 BOK-02 BOK-04 BOK-09 | [[Dispute-Setup-Cases]] |
-| DSP-15 | [[Dispute-Setup]] | policy | S077 S160 | DSP-02 DSP-03 DSP-04 DSP-05 DSP-06 DSP-07 NTC-02 NTC-04 NTC-05 | [[Dispute-Setup-Cases]] |
+| DSP-15 | [[Dispute-Setup]] | policy | S077 S160 | DSP-02 DSP-03 DSP-04 DSP-05 DSP-06 DSP-07 NTC-02 NTC-04 NTC-05 NTC-06 | [[Dispute-Setup-Cases]] |
 | DSP-16 | [[Dispute-Setup]] | policy | - | DSP-03 DSP-04 DSP-06 DSP-07 SEE-01 SEE-04 | [[Dispute-Setup-Cases]] |
 | DSP-17 | [[Dispute-Setup]] | policy | - | DSP-11 DSP-12 DSP-13 DSP-14 LAU-02 LAU-03 OPS-05 | [[Dispute-Setup-Cases]] |
 | DSP-18 | [[Dispute-Setup]] | policy | S160 | DSP-04 DSP-07 CHK-10 CHK-11 CHK-12 ACC-27 PRF-03 | [[Dispute-Setup-Cases]] |

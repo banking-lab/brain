@@ -161,7 +161,7 @@ Runs 3 to 6 and 8 need a bank or a check that goes wrong. A correct bank never d
 
 *Written on 31 December 2026.* [[Dispute-Basics]] is a draft of these short rules, DSP-01 to DSP-10 with 31 public cases. They build on EXC-07 and EXC-08 and could take the place of the other 23 rules above. They build only on rules of the first release and on each other, and they reach no open question of law. The table at the start of this note still counts the 25. Two points stay: questions 8, 12, 35 and 156, and the comparison with the new EU regulation.
 
-**What the disputes needed around them.** The ten rules say what each bank decides, books and answers by when. A reader found that these approved sets of the first release have no rule for it. [[Dispute-Setup]] drafts them, DSP-11 to DSP-18 with 24 public cases:
+**What the disputes needed around them.** The ten rules say what each bank decides, books and answers by when. A reader found that these approved sets of the first release have no rule for it. [[Dispute-Setup]] drafts them, DSP-11 to DSP-18 with 30 public cases:
 
 | Set | What was missing | Drafted in |
 |---|---|---|
