@@ -4,7 +4,7 @@ Record actual reviewer findings only under [[Blocker-Resolution]]. A framing cha
 
 | Gap | Reviewer | Checked | Result | Revision | Strongest objection | Response and evidence |
 |---|---|---|---|---|---|---|
-| G014 | Reader of the twelfth to fifteenth checks | 2026-12-31 | passed | 07d26c8ddd585d76cc3553bb80e8a198ab37a2ed2790550a69888619a0d9e271 | D024 the same silence can hide a payment that arrived and one that was never carried out. L133-22 II lifts the refund only if the bank proves that the payee's bank received the money, and IV names a payment that was not carried out. So the French special rules may already cover missing arrival, which leaves less open than the question suggests. | II concerns payments that the payee starts. IV gives only charges and interest and names the two cases side by side. Neither says whether missing proof alone is enough on the next day, or whether the customer must report first. E121, Q013/FR and [[Report-And-Refund-Law]] hold both readings. Passed at `53739f63`, `84bd55c6` and `4815d2af` in PR 289. See the last section below. |
+| G014 | Reader of the twelfth to fifteenth checks | 2026-12-31 | passed | c3b939bd57aaafbe90b62fa0d5c8aa0e9e1b18847a0bbac2d143127f6daf0a60 | D024. A payment that arrived in time and one that never arrived look the same on the day after. If it arrived, the bank owed nothing. So the question may be what a bank must do while it does not know, and not when a refund is due. | The question asks about exactly this moment, with the proof missing and no failure known, and it keeps later proof apart. The texts put the risk of missing proof on the bank or leave that open, and none names the day or says whether a report must come first. Read at `4a612824`, `f61cf78e` and `94a76d56`. See the last section below. |
 | G002 | Reader of the twelfth to fifteenth checks | 2026-12-31 | passed | a8015d932a5aaf8cbee047397a7127cfcf77977abf745305bff4e4c2c459b62d | D014 a refusal alone does not show that the limit was used. With a new hold the €50.01 is refused whether or not the open payment counts, and with a raised limit it passes either way. The Commission's answer 58 expects that a payer without a result can pay again, which counting can prevent. | The reason sequence and any new hold are recorded separately, so 134 and 135 stay separate questions, and LIM-03 keeps the limit and the money apart. Answer 58 speaks of the money and the message and is not binding. The owner's choice matches RETAIN for the lab and does not settle the gap. Read at `9b7f248`. See **The daily limit on 31 December** |
 | G003 | Reader of the twelfth to fifteenth checks | 2026-12-31 | passed | 63f97101b780c2dedebd11087409b15984047da6bef221c2bbb4fc8d1112b19b | D036 keeps the arrival on Friday and moves the proof and the notice to Wednesday. The wait then ends on the next Monday, but the last day for the sale at MA stays Wednesday. A lawful wait can outlast the three days for the sale, and no text says that the clock stops. | Q015/MA keeps this open. UNF-08 step 6 and Q044 have the bank record the missed day. When access starts belongs to G019. Read at `fbc806d`, confirmed at `6b2c87d` and at `883f8b1` |
 | G018 | Reader of the twelfth to fifteenth checks | 2026-12-31 | passed | 1578eb121504be1ea51b87e90315cad97491d4eb996308fca3ae78a24811514d | D460 and D461. A payee's bank that has the money, neither credits it nor answers, has itself failed. “No mistake is proven” may then describe the hard case wrongly. | That failure reaches the payer's bank only if it answers for the other bank, and the opinions weigh this for each country. A payment without proof of receipt and a silent bank are kept apart. Read at `a73fc4b`, confirmed at `6b2c87d` and at `883f8b1`. Read again after the owner chose for payments with Morocco, at `72e79a4`, `91b47a8`, `d3cb80e` and `8f583fe` in PR 276. Read again with the rules on returned exchanged money, at `02534bc`, `55e1863` and `8d08617` in PR 283. |
@@ -324,7 +324,7 @@ Four points can wait. **Returned payments** in [[Account-Lifecycle]] does not ye
 
 ## The end of the search on G014 on 31 December
 
-PR 289 ended the search on an ordinary payment without proof of arrival and wrote number 164 in [[Owner-Choices]]. The row of G014 above replaces the pass at `d0facdf5be3b0e7564f2894c834fa417c939a83de02ab50ecb49f190ec500cf4`, which was given in PR 153 and confirmed in PR 259. The reader passed the framing and Q013/BE three times.
+PR 289 ended the search on an ordinary payment without proof of arrival and wrote number 164 in [[Owner-Choices]]. Its row for G014, which SCT-23 has replaced since, took the place of the pass at `d0facdf5be3b0e7564f2894c834fa417c939a83de02ab50ecb49f190ec500cf4`, which was given in PR 153 and confirmed in PR 259. The reader passed the framing and Q013/BE three times.
 
 - *First reading, `53739f63252e2b02abb7dfc302449efee25ad174`.* Objection to Q013/FR: the notes left out paragraphs II and IV of L133-22 and read too much into the rulings of 19 November 2025. Objection to both texts of 164 on seven points, among them a fault at the service as an excuse, a withdrawal outside the scope, a bank that is paid twice and business customers.
 - *Second reading, `84bd55c67154ae39e3013a1c427699e934c016aa`.* Q013/FR passed. Two sentences of 164 were still wrong: the withdrawal had lost its limits, and a late message of the bank moved the day of the refund.
@@ -344,5 +344,22 @@ Two points for the owner when RTX-05 comes up for approval:
 - A Moroccan consumer law makes unfair terms void (S487). A court could use it to set the warning aside, and the bank would then bear the loss.
 
 S487 has no evidence row for G004. A row has to stand in a question, and a changed question makes the pick lapse. The reader accepts this, because the law only adds a reason to a risk that the owner was told and changes neither the finding nor the position. A ruling that applies this law to such a warning needs a row, and the owner is then asked again.
+
+These readings approve no rule.
+
+## The owner's answer on a payment without proof of arrival on 31 December
+
+The owner answered number 164, and SCT-23 in [[Missing-Proof-Refunds]] drafts the rule from the words. The row of G014 above replaces the pass at `07d26c8ddd585d76cc3553bb80e8a198ab37a2ed2790550a69888619a0d9e271` from PR 289. The reader passed the framing, Q013/BE and Q013/FR at each of three commits.
+
+- *First reading, `4a612824cb0358c03c90699240c33aa4e47ac4f8`.* The reader objected to one sentence of SCT-23, which cut short the time for writing down a reason. The reviewer of the change objected to five points, among them a false reason why no approved rule changes now and two refunds for one payment.
+- *Second reading, `f61cf78e920c177174022784db7d5f5f877fd81d`.* Both objected to a new case whose start was impossible. The reviewer objected to three more points.
+- *Third reading, `94a76d567711496be2543bcf5d9a52523acadc4c`.* Everything passed.
+
+Two points for the owner when SCT-23 comes up for approval:
+
+- If the bank in Belgium could have checked the account number by machine and did not, a wrong number alone is no reason to keep the money. The owner's words do not name this limit.
+- In the first release an employee may still decide otherwise than the owner chose, because that release does not carry out SCT-23.
+
+One smaller point waits. The case with a suspicion does not say what happens if the person who handles it has not answered by the end of 3 March. By the owner's words the case then goes to the last decision maker.
 
 These readings approve no rule.
