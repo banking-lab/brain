@@ -185,7 +185,7 @@ For two questions the accepted contracts say something else than [[Owner-Choices
 | 20. May a bank end an ordinary account without one of six listed reasons? | No | Clause 10: the bank can end it with two months' notice, and the contract asks for no reason | BE and FR allow this for an ordinary account (S371 Article VII.25, S335 Article L. 312-1-1). A basic account needs a listed ground (S371 Article VII.59, S335 Article L. 312-1) |
 | 36. Does every customer get a statement each month, a free paper copy at BE and a yearly overview? | Yes | Clause 9: no monthly statement. The balance and all entries of five years are online. Notices come on paper on request | The payer can ask for this information once a month free of charge, and at BE the contract must say so (S077 Article 57(2), S371 Article VII.27, S335 Article L. 314-14). Both also ask for a yearly overview of charges, BE by the end of February (S371 Article VII.4/2) and FR in January (S335 Article L. 314-7). The contracts do not offer this. **A real bank would break the law here** |
 
-The contracts hold for the invented customers of this release. In no run does a customer have an account at the end of a month or on the last day for a yearly overview. The two questions stay open for the lab as a whole.
+The contracts hold for the invented customers of this release. In the rehearsal, the four runs and the two variants no customer has an account at the end of a month or on the last day for a yearly overview. Some later case runs last longer, and they show no statement either. The two questions stay open for the lab as a whole.
 
 ## Trace
 
@@ -218,6 +218,7 @@ No approved rule fixes these points.
 The lab has invented customers. A real bank could not copy these points as they are.
 
 - *Statements.* Row 36 above: the contracts lack the monthly statement and the yearly overview of charges that the law gives the customer.
+- *A document on charges.* A consumer at BE gets a separate one well before the contract (S371 Article VII.4/1). The release has none. All charges are zero.
 - *Contact data.* A notice to an old address may not count as provided (S077 Article 57), can reach a stranger, and personal data must be kept correct (S660 Article 5(1)(d)).
 - *A long closing.* N28 names no reason and comes only after the declared time. After a major incident that touches the money of customers a bank must tell them of it and of what it does without undue delay (S613 Article 19(3)).
 - *Account numbers and the name of a payer read out by telephone.* The law on personal data (S660) was not compared for this.
