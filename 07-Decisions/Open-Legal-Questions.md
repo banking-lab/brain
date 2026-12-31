@@ -138,10 +138,12 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Another way.** Protect the bank as long as nobody told it. One French case and the title of a Moroccan ruling of 2026 point there.
 
+**What must come first.** Somebody has to read these two rulings, because they seem to decide this very case. Until then the lab cannot offer exact words. Both sites refuse automated reading, and a person can probably open them: [Bordeaux](https://www.courdecassation.fr/decision/657806a2ba3a458318c81409) and [Casablanca](https://www.jurisprudence.ma/decision/responsabilite-bancaire-labsence-de-notification-du-deces-du-titulaire-du-compte-par-les-heritiers-exonere-la-banque-pour-les-operations-effectuees-post-mortem-ca-com-casablanca-2026/).
+
 | Country | What the sources show | What no source settles |
 |---|---|---|
 | BE | A payment without the payer's consent is not authorised, whatever the bank knew. The banking ombudsman gave a non-binding opinion in 2010 on a debit after a death that nobody competent had ordered. The bank should repay what went beyond a reasonable funeral and did not follow it. That bank knew of the death | An order while the bank did not know |
-| FR | The same payment rule. A ruling of 1978 makes the bank prove that it did not know | The same |
+| FR | The same payment rule. A ruling of 1978 makes the bank prove that it did not know. The ruling of Bordeaux of 11 December 2023 on card payments after a death is known only from a report | The same |
 | MA | Paying on an order that neither the holder nor an agent signed does not free a bank | Whether the bank is free as long as the heirs have told it nothing |
 
 **Who can settle it.** A lawyer in each country.
@@ -183,7 +185,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Example.** €50 was debited. The next business day ends, and nothing shows that the other bank received it. Two weeks later proof arrives that it did.
 
-**Suggestion. New.** A person still decides, but with a fixed starting point. When the next business day has ended without proof, the bank gives the €50 back at once and once, also if the payer has not complained. The person keeps it back only for a reason that is written down, for example a proof that has just arrived. If nobody decides, the case is escalated at once, and no money moves by itself. The question to the service goes on beside that. If the proof comes later, the payer keeps the money, and the bank only asks for it. A withdrawal counts if it reaches the bank before the order counts as received. This matters for an order after 16:00 or on a closed day.
+**Suggestion. New.** A person still decides, but with a fixed starting point. When the next business day has ended without proof, the bank gives the €50 back once, at the latest one business day later, also if the payer has not complained. The person keeps it back only for a reason that is written down, for example a proof that has just arrived. If nobody decides, the case is escalated at once, and no money moves by itself. The question to the service goes on beside that. If the proof comes later, the payer keeps the money, and the bank only asks for it. A withdrawal counts if it reaches the bank before the order counts as received. This matters for an order after 16:00 or on a closed day. The research on this choice ended on 31 December 2026, and number 164 in [[Owner-Choices]] holds the exact words of both ways.
 
 **Who can lose.** The bank, which pays twice if the payment did arrive and the payer returns nothing. A fault at the service can make that many payments at once. On a restricted account or after a death the money that comes back is not free to spend.
 
@@ -191,7 +193,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **What a yes changes.** SCT-22, a draft that today gives the person no starting point. The approved rules for ordinary payments stay as they are, because they only forbid that a program decides from a missing proof alone. A refund without any person would change them, so they would need a new review and your approval again.
 
-**What the sources show, at BE and FR.** EU law and the Belgian text make the payer's bank answer for the payment unless it proves that the money arrived in time. The French text makes it answer until the money has arrived and does not say who must prove that. No text gives the bank extra time to look. The EU court decided in 2021, for payments without consent, that the customer must report first, and its reasoning extends that to payments that were not carried out. That speaks for the other way. Against it, the present directive lets the bank's own knowledge start the refund of a payment without consent. The court decided nothing on a payment without proof of arrival. [[Report-And-Refund-Law]] holds the texts. The question does not arise at MA under these rules.
+**What the sources show, at BE and FR.** EU law and the Belgian text make the payer's bank answer for the payment unless it proves that the money arrived in time. The French text makes it answer until the money has arrived and does not say who must prove that. No text gives the bank extra time to look. The EU court decided in 2021, for payments without consent, that the customer must report first, and its reasoning extends that to payments that were not carried out. That speaks for the other way. Against it, the present directive lets the bank's own knowledge start the refund of a payment without consent. The court decided nothing on a payment without proof of arrival. In France a payment that was never carried out may fall under general contract law and not under the special rules. [[Report-And-Refund-Law]] holds the texts. The question does not arise at MA under these rules.
 
 **Who can settle it.** A lawyer at BE and at FR.
 

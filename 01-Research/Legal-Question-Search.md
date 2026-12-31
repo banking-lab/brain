@@ -24,6 +24,12 @@
 - **MA.** A ruling on an attachment of a joint account. A text of the national commission on a payment that has already been sent. Its Arabic guide S259 was read again and asks to report an operation that was attempted.
 - **EU.** No answer on a frozen instant credit was found.
 
+## A second search on 31 December
+
+For the order with a dead holder's login, Q037. The open data of DILA hold the published rulings of the highest French court and some appeal rulings, archives of 8 November 2026. They were searched for a death together with the refund articles, and for payments after a death. None deals with this case. The ruling of Bordeaux is not among them. A law firm's page gives the address of each ruling at the court, but the court's site refuses automated reading.
+
+Two rulings came up that concern another question, the order that the holder gave before the death (Q030). Shares were moved by the bank only after the holder had died, on an order from before. The gift had not happened in time ([27 October 1993, 91-13.946](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007031344), and [6 March 1996, 94-14.222](https://www.legifrance.gouv.fr/juri/id/JURITEXT000007035456)). They are about a gift and not about the duty of the bank. They have no evidence row yet and belong to the next work on G016.
+
 ## Out of reach
 
 | Text | Question | What would give access |
