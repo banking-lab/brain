@@ -83,7 +83,7 @@ class CarefulTests(TestCase):
                       "## Approval\n\nThe owner approved these. The entry approves no run.\n\n"
                       f"- Owner approved ZZ-01 {line}\n- Independent review passed ZZ-01 {line}\n\n",
                       f"## Old\n\n- Withdrawn 2026-01-01, the text changed. Owner approved ZZ-01 {line}\n\n",
-                      "## Rules\n\nThis approves no run, permits no\nrun, permits no  run and settled gap 10. The bank stops sending until the run ends.\n\n",
+                      "## Rules\n\nThis approves no run, permits no\nrun, permits no  run and settled gap 10. The bank stops sending until the run ends. It starts the daily run of the bank.\n\n",
                       "## Simulated names\n\nEvery name in the lab is simulated.\n\n",
                       "## Others\n\nG000 and G009 differ. G002 to G008 and G000 - 2026-12-31 stay as they are. So does T000 to T002.\n\n"):
             with self.subTest(entry):

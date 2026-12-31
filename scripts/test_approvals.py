@@ -91,7 +91,8 @@ class ApprovalTests(TestCase):
         for revision, renewed in ((approvals.load(self.root, "HEAD").attested("ZZ-02"), True), ("a" * 64, False)):
             self.approve(self.old, f"- Owner approved ZZ-02 {revision}\n- Withdrawn 2026-01-01. ")
             found = self.found()
-            self.assertEqual(not found, renewed)
+            self.assertEqual([t for t in found if "does not cover" in t] == [], renewed)
+            self.assertEqual(any("This change records the owner's approval of ZZ-02. It does not count yet" in t for t in found), renewed)
         self.assertIn("records the owner approval, so check the revision", found[0])
 
     def test_earlier_change_is_not_blamed_on_this_one(self):
@@ -504,6 +505,21 @@ class ApprovalTests(TestCase):
         self.git("commit", "-qam", "renewed")
         self.assertRegex(" ".join(self.found()), "ZZ-02 with 2 rules now counts as approved for a new text. This change records the answer")
 
+    def test_a_new_approval_that_does_not_count_yet_is_named(self):
+        self.git("checkout", "-q", "main")
+        self.log("Nothing yet.")
+        self.commit(("09-Research-Governance/Knowledge-Gaps.md", "| G001 | ZZ-01 | Conflict | Check |"))
+        self.git("checkout", "-q", "-B", "task")
+        rev = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.log(f"- Independent review passed ZZ-02 {rev}")
+        self.git("commit", "-qam", "review")
+        self.assertEqual(self.found(), [])
+        self.log(f"- Independent review passed ZZ-02 {rev}", f"- Owner approved ZZ-02 {rev}")
+        self.git("commit", "-qam", "approval")
+        self.assertRegex(" ".join(self.found()), "records the owner's approval of ZZ-02. It does not count yet, because of: .*G001.*Check now that the owner gave it")
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.assertEqual(self.found(), [])
+
     def test_easier_checks_do_not_hide_a_set_that_starts_to_count(self):
         audit = approvals.load(self.root, "HEAD")
         counts = patch.object(type(audit), "ready", lambda _: ["ZZ-02"])
@@ -528,11 +544,15 @@ class ApprovalTests(TestCase):
         self.assertEqual(list(approvals.lapsing(self.root, 29)), [])
         due = date.today() + timedelta(days=30)
         (found,) = approvals.lapsing(self.root, 30)
-        self.assertRegex(found, f"1 approved set stops counting .*S001 by {due}.*The sets: ZZ-02")
+        self.assertRegex(found, f"1 approved set does not count on {due} unless .*S001 by {due}.*The sets: ZZ-02")
         # One that a source stopped long ago is still named.
         with patch.object(approvals, "date") as day:
             day.today.return_value = date.today() + timedelta(days=60)
-            self.assertRegex(next(approvals.lapsing(self.root, 1)), "or stopped before.*The sets: ZZ-02")
+            self.assertRegex(next(approvals.lapsing(self.root, 1)), "1 approved set does not count .*The sets: ZZ-02")
+        # What stops it today does not hide the source that it needs later.
+        self.commit(("09-Research-Governance/Knowledge-Gaps.md", "| G001 | ZZ-01 | Conflict | Check |"))
+        self.assertEqual(approvals.load(self.root, "HEAD").ready(), [])
+        self.assertRegex(next(approvals.lapsing(self.root, 30)), "S001 by .*The sets: ZZ-02")
         self.approve("f" * 64)
         self.assertEqual(list(approvals.lapsing(self.root, 30)), [])
 
@@ -928,8 +948,9 @@ class ApprovalTests(TestCase):
         approved = line.replace("Independent review passed", "Owner approved")
         current = approvals.load(self.root, "HEAD").attested("ZZ-02")
         self.commit((approvals.LOG, "# Decisions\n\n" + line + approved.replace(self.old, current)))
-        (text,) = self.found()
+        text, new = self.found()
         self.assertIn("The independent review of ZZ-02", text)
+        self.assertIn("This change records the owner's approval of ZZ-02", new)
         self.commit((approvals.LOG, "# Decisions\n\n" + line + approved.replace(self.old, "b" * 64)))
         self.assertEqual([t.split(" of ")[0] for t in self.found()], ["The independent review", "The owner approval"])
         # Lines that share only some revisions are checked on their own.
