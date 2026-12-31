@@ -15,7 +15,7 @@ These are short rules for the disputes that [[Second-Release]] proposes: a payme
 
 **Words.** *Exposure*, *payable*, *suspense* and *settlement account* are those of **The accounts** in [[Bank-Day]]. The *decision maker* is the last decision maker named there. *Days* are counted as **Counting** in [[Payment-Exception-Basics]] says: business days of the bank that must act, and open days of T2 for a request, a question and their answers. These are called *T2 days* here. The *check* is the comparison of name and account number before the order (VOP-01 to VOP-04). A *request* asks the other bank for money back. It is a *Recall* if the bank asks for itself, and a *customer request* if the payer asks.
 
-**Two more accounts.** [[Bank-Day]] leaves open who finally bears an amount, and its list of accounts has no place for it. BOK-01 lets a bank book only on that list. In such a run each bank therefore gets two more accounts, and an approval of these rules would have to allow them beside that list. *Loss*, usually a debit, holds what the bank finally bears. *Between banks* holds what one bank owes the other because of a mistake, a debit at the bank that is owed and a credit at the other. Each amount there is one item, as in BOK-02, and the check of a cut counts both accounts. Neither is part of the free money of BOK-09.
+**Two more accounts.** [[Bank-Day]] leaves open who finally bears an amount, and its list of accounts has no place for it. BOK-01 lets a bank book only on that list. In such a run each bank therefore gets two more accounts, and an approval of these rules would have to allow them beside that list (question 156 in [[Owner-Choices]]). *Loss*, usually a debit, holds what the bank finally bears. *Between banks* holds what one bank owes the other because of a mistake, a debit at the bank that is owed and a credit at the other. Each amount there is one item, as in BOK-02, and the check of a cut counts both accounts. Neither is part of the free money of BOK-09.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|
@@ -70,7 +70,7 @@ These are short rules for the disputes that [[Second-Release]] proposes: a payme
 | The bank sent it twice, to another number or for another amount | Recall as a duplicate or technical error | T2 day 10 after the execution |
 | The payer made the mistake, or the check failed | Customer request, if the payer wants it | The payer's wish must reach the bank within 13 months after the debit |
 
-3. *Only one.* A payment gets one request, whatever is found later. If a second reason turns up, an operator tells the other bank over the agreed channel. If the last day has passed, no request goes out, the case says so, and the other bank can still be asked over that channel.
+3. *Only one.* A payment gets one request, whatever is found later. If a second reason turns up, an operator tells the other bank over the agreed channel. If the last day has passed, no request goes out, the case says so, and the bank asks the other bank over that channel whether its customer will give the money back. That is no request. The payee can then only order a new transfer.
 4. *No Recall with a wrong reason.* If the bank has proof that the payer gave the order, it sends no Recall for fraud. The payer can still make a customer request.
 5. *Waiting.* The bank counts from the proven delivery. Until an answer comes the payer hears *no answer yet*, never *refused*. On the first T2 day after day 15 the bank sends one reminder and alerts operations. A late answer still counts.
 6. *The answer is no.* The payer hears it at once, with the reason as far as the law allows. If the payer had made a mistake or the check had failed, the payer can ask for what the banks know about the receiver, because the payer may need it for a court. The payee's bank gives the name, the address, the account number and the day of the credit. The payer has it within five business days after asking. If another law could forbid it, compliance decides first. At BE the law speaks of a request in writing. The lab accepts any form.
@@ -82,9 +82,10 @@ These are short rules for the disputes that [[Second-Release]] proposes: a payme
 2. *Ask the payee* on the day of receipt, or on the next business day if the bank is closed. Say which payment is meant, what the other bank reports, that the payee can agree or refuse until the end of T2 day 14, and that a court decides if the two sides disagree. If compliance has recorded a suspicion about this money, it decides first whether the payee may be asked.
 3. *Nothing is blocked.* A request alone leaves the payee's money free.
 4. *The payee agrees* and has enough free money. In one step debit the payee once with the full amount, credit payable and store one positive answer with the money. Its last window is 16:00 on T2 day 15, as [[Clearing-Settlement]] says. When it settles, debit payable and credit the settlement account. If it is rejected, debit payable, credit the payee once with the old value date and answer no.
-5. *The payee refuses, does not answer or has too little money.* Answer no by the end of T2 day 15, after a refusal at once. The reason is true (PRF-03). *Refused* is said only if the payee was asked and refused. No answer from the payee is called no answer.
-6. *Events.* If the account is restricted, closing or closed, or its holder has died or lost control, nothing is debited. HND-01 applies, and the answer is no without that fact.
-7. *After the answer* a payee who wants to give money back orders a new transfer.
+5. *The payee agrees but has too little free money.* Nothing is debited or blocked. The bank looks again on each T2 day until the end of day 14.
+6. *The payee refuses, does not answer or still has too little money.* Answer no by the end of T2 day 15, after a refusal at once. The reason is true (PRF-03). *Refused* is said only if the payee was asked and refused. No answer from the payee is called no answer.
+7. *Events.* If the account is restricted, closing or closed, or its holder has died or lost control, nothing is debited. HND-01 applies, and the answer is no without that fact.
+8. *After the answer* a payee who wants to give money back orders a new transfer. The same goes for a payee whom the bank asked without a request.
 
 ## A mistake of the payee's bank
 
@@ -95,8 +96,8 @@ These are short rules for the disputes that [[Second-Release]] proposes: a payme
 
 ## Where is it?
 
-1. The bank looks at its own records first. If no result is proven, SCT-21 and SCT-07 go on and nothing here starts.
-2. *The payer asks,* and the payment has settled. The payer's bank sends one question to the payee's bank by the end of the next business day, if the debit is not older than 13 months. The payee's bank answers by T2 day 10 after receipt: credited, with the day and the value date, or not credited, with the reason. The question moves no money and is no request.
+1. The bank looks at its own records at once and tells the customer what they show, also if the debit is older than 13 months. This is free. If no result is proven, SCT-21 and SCT-07 go on and nothing here starts.
+2. *The payer asks,* and the payment has settled. The payer's bank sends one question to the payee's bank at once, at the latest by the end of the next business day. If the debit is older than 13 months, the scheme knows no question any more. The bank then asks over the agreed channel and tells the payer what it learns. The payee's bank answers by T2 day 10 after receipt: credited, with the day and the value date, or not credited, with the reason. The question moves no money and is no request.
 3. *It was not credited.* The payee's bank credits at once under SCT-05, or sends the money back under SCT-06, and looks at what it owes for the delay.
 4. *It was credited late or with a wrong value date.* The payee's bank corrects the value date.
 5. *The payee asks* the own bank. That bank answers from its own records. If nothing has settled, it says that nothing has arrived, except where [[Service-Setup]] tells it to say that it is still looking.
@@ -104,16 +105,17 @@ These are short rules for the disputes that [[Second-Release]] proposes: a payme
 
 ## What comes back
 
-1. *One balance for each payment.* A Return, a positive answer and any other money for the same payment count together. They never give the payer more than was debited and not yet given back.
+1. *One balance for each payment.* A Return and a positive answer to a request for the same payment count together, also if the answer is late. They never give the payer more than was debited and not yet given back.
 2. *The order.* Money first clears the open exposure for this payment. Then it goes against a loss already booked for it. Only the rest goes to the payer, up to what the payer is still missing. What is left after that stands in suspense under EXC-01.
-3. A positive message without proven money changes no balance.
-4. If BE has already recorded that FR owes it the amount, money from the payee first lowers this item at both banks, see **Between the banks**.
+3. A new transfer that the payee orders is not such money. It is credited under SCT-05 like any other and changes no exposure and no loss, so the payer can end up with both. The owner chose this on 29 December 2026 for a denied payment, see [[Decision-Log]]. Here it holds for every cause.
+4. A positive message without proven money changes no balance.
+5. If BE has already recorded that FR owes it the amount, money of point 1 from the payee first lowers this item at both banks, see **Between the banks**.
 
 ## Who bears the rest
 
-1. *The facts.* Two operators record them within five business days after the last of these: the exposure arose, the settlement was proven, the last request or question to a customer ended. They say who ordered the payment as far as it is proven, what each side did and what is still open.
+1. *The facts.* Two operators record them within five business days after the last of these: the exposure arose, the settlement was proven, the last request, question to a customer or claim against the other bank ended. They say who ordered the payment as far as it is proven, what each side did and what is still open.
 2. *The decision.* Within ten more business days the decision maker chooses one of two ways and records the reason:
-   - the bank bears the amount. It is booked from exposure to loss
+   - the bank bears the amount. It is booked from exposure to loss. After a mistake of the payee's bank (DSP-05) this is the only way here, because the customer who got the money has already refused. A claim against that customer is a matter for a court
    - the bank asks the payer to pay. This is allowed only if the payer ordered the payment and the payee has the money, or if EXC-08 puts a share on the payer. The most that the bank can ask for is that share or the open exposure, whichever is less.
 3. *Asking.* The text names the payment, the amount and the reason, and says that the bank takes nothing without agreement. The payer has 14 calendar days, and silence means no. With agreement the bank debits once, only from free money. Without it the decision maker books the loss within ten business days. A claim in court is outside the lab.
 4. *Never by itself.* No time limit turns an exposure into a debt of a customer or into a loss.
@@ -122,11 +124,11 @@ These are short rules for the disputes that [[Second-Release]] proposes: a payme
 
 ## Between the banks
 
-1. If the check failed because of the payee's bank, that bank makes good the damage of the payer's bank. The law says so. The payer's bank refunds first and then sends its proof.
-2. Two operators of the payee's bank confirm or refuse within ten business days, with reasons. If they confirm, it debits loss and credits *between banks*. The payer's bank debits *between banks* and clears its exposure. Both name the same payment and amount.
+1. If the check failed because of the payee's bank, that bank makes good the damage of the payer's bank. The law says so. The payer's bank refunds first. Within five business days after that it sends its proof and names the amount that it still bears.
+2. Two operators of the payee's bank confirm or refuse within ten business days, with reasons. The claim is only for what the payer's bank still bears at that moment, after everything that has come back. If that is nothing, neither bank books anything. Otherwise the payee's bank debits loss and credits *between banks*, and the payer's bank debits *between banks* and lowers its exposure, or its loss if it has already booked one. Both name the same payment and amount.
 3. No money moves for this in these rules, because the service knows no such payment. The item stays open and is named at the end of the run.
-4. If money comes back from the payee afterwards, the payer's bank books it against this item and tells the other bank, which lowers its debt and its loss by the same amount.
-5. If the payee's bank refuses, the exposure stays with the payer's bank and follows **Who bears the rest**.
+4. If money comes back under **What comes back** afterwards, the payer's bank books it against this item and tells the other bank, which lowers its debt and its loss by the same amount.
+5. If the payee's bank refuses or has not replied by then, the exposure stays with the payer's bank and follows **Who bears the rest**.
 
 ## Complaints
 
@@ -154,5 +156,5 @@ No new source was read for this note. It repeats the parts of longer drafts that
 
 - *Law at BE and FR.* The refund after a denial and its day (EXC-07). A refund after a failed check without delay, and the damage between the banks (S051 Article 5c(8)). No liability for a wrong number that the payer gave, but reasonable efforts to get the money back and information for a claim (S077 Article 88). The duty of the payee's bank to the payee (S077 Article 89(1)). 15 and 35 business days for a complaint about a payment (S077 Article 101(2)).
 - *Rules of the scheme.* The two kinds of request, one of each per payment, ten banking business days, 13 months, 15 days for the answer, one question and ten days for its answer (S160).
-- *Choices of the lab.* The end of the next business day where the law says only *without delay*. One request in all, although the scheme allows a Recall and a customer request. A doubt about the check goes against the payer's bank (question 12 in [[Owner-Choices]]). No debit of a customer without agreement, also where the law or the proof would allow one (question 8 is about one such case). The bank can lose money by this that it could have claimed. The five, ten and 14 days for a decision. The claim between the banks that stays open. The same periods for complaints that are not about a payment (question 35).
+- *Choices of the lab.* The end of the next business day where the law says only *without delay*. One request in all, although the scheme allows a Recall and a customer request. A doubt about the check goes against the payer's bank (question 12 in [[Owner-Choices]]). No debit of a customer without agreement, also where the law or the proof would allow one (question 8 is about one such case). The bank can lose money by this that it could have claimed. The five, ten and 14 days for a claim, a decision and an answer. A new transfer by the payee does not count against a refund. The claim between the banks that stays open. The same periods for complaints that are not about a payment (question 35).
 - *What changes.* The new EU regulation on payment services changes refunds and duties on fraud. These rules must be compared with it before an approval, see the task `new-payment-regulation`.
