@@ -68,12 +68,6 @@ class SortTests(unittest.TestCase):
         for chosen in (pull(pulls.DESIGN, pulls.LATER), pull(pulls.METHOD), pull(pulls.RULES, milestone={"title": "Other"})):
             self.assertEqual(pulls.change(chosen, rules, {"one": "First"}, {}, {}), {})
 
-    def test_an_approval_in_a_later_push_shows(self):
-        given = fact("05-Specifications/A.md", approval=True)
-        self.assertEqual(pulls.change(pull(pulls.RULES, pulls.LATER), given, {}, {}, {}), {"labels": [pulls.APPROVAL, pulls.LATER]})
-        self.assertEqual(pulls.change(pull(pulls.APPROVAL, pulls.LATER), given, {}, {}, {}), {})
-        self.assertEqual(pulls.change(pull(pulls.RULES, state="closed"), given, {}, {}, {}), {})
-
     def test_a_started_task_decides_if_none_is_finished(self):
         stages, kinds = {"spec": "Second"}, {"spec": pulls.DESIGN, "law": pulls.RULES}
         draft = fact("03-Product-Requirements/A.md", started=["spec"])

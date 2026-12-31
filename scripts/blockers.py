@@ -27,7 +27,7 @@ else:
 # An entry can permit or stop a run without naming the plan.
 EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental" \
     r"|\b(?:dry[\s-]+run|proof[\s-]+of[\s-]+concept|prototype)s?\b" \
-    r"|\b(?:allow|permit|authori[sz]e|start|stop|halt|pause|suspend|forbid|ban|limit)(?:s|ed|ped|ning|ing)?\s+(?:(?:every|all|any|each|an?|the|this|that|these|those|further|more)\s+){0,2}(?:\w+\s+)?(?<!no )runs?\b"
+    r"|\b(?:(?:allow|start|halt|suspend|limit)(?:s|ed|ing)?|permit(?:s|ted|ting)?|(?:authori[sz]|paus)(?:e|es|ed|ing)|stop(?:s|ped|ping)?|forb[ia]d(?:e|s|den|ding)?|ban(?:s|ned|ning)?)\s+(?:(?:every|all|any|each|an?|the|this|that|these|those|further|more)\s+){0,2}(?:(?!no\b)\w+\s+)?runs?\b"
 # "G001 to G008" names each gap in it.
 SPAN = re.compile(r"\b([GHIQX])([0-9]{3,})(?:\s*(?:[-–—]|\.\.+)\s*|\s+(?:up\s+)?(?:to|through|until)\s+)(?:\1)?([0-9]{1,4})\b", re.I)
 

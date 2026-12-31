@@ -74,9 +74,6 @@ def change(pull, fact, milestones, issues, kinds):
             result["milestone"] = stage
         elif pull["state"] == "open" and METHOD not in new:
             new.add(LATER)
-    # An approval can come with a later push. This label is a fact about the change and no choice of a place.
-    if fact["approval"] and pull["state"] == "open":
-        new = new - KINDS | {APPROVAL}
     if new != labels:
         result["labels"] = sorted(new)
     text = (pull["body"] or "").replace("\r\n", "\n")

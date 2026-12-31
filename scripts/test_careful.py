@@ -83,7 +83,7 @@ class CarefulTests(TestCase):
                       "## Approval\n\nThe owner approved these. The entry approves no run.\n\n"
                       f"- Owner approved ZZ-01 {line}\n- Independent review passed ZZ-01 {line}\n\n",
                       f"## Old\n\n- Withdrawn 2026-01-01, the text changed. Owner approved ZZ-01 {line}\n\n",
-                      "## Rules\n\nThis approves no run, permits no run and settled gap 10. The bank stops sending until the run ends.\n\n",
+                      "## Rules\n\nThis approves no run, permits no\nrun, permits no  run and settled gap 10. The bank stops sending until the run ends.\n\n",
                       "## Simulated names\n\nEvery name in the lab is simulated.\n\n",
                       "## Others\n\nG000 and G009 differ. G002 to G008 and G000 - 2026-12-31 stay as they are. So does T000 to T002.\n\n"):
             with self.subTest(entry):
@@ -102,7 +102,7 @@ class CarefulTests(TestCase):
                       "## Reading\n\nH001 is out.\n\n", "## Scope\n\nG000 to G008 leave the first version.\n\n",
                       "## Stop\n\n**X000**–3 are over.\n\n", "## Stop\n\nEvery test\nrun is over.\n\n", "## Stop\n\nThe pilot is over.\n\n",
                       "## Stop\n\nThe owner stops every run until further notice.\n\n", "## Permit\n\nThe owner allows a dry\nrun.\n\n",
-                      "## Permit\n\nThis permits a proof of concept.\n\n", "## Law\n\nThe ruling settled gap 1.\n\n", "## Stop\n\nIt pauses all further runs.\n\n",
+                      "## Permit\n\nThis permits a proof of concept.\n\n", "## Law\n\nThe ruling settled gap 1.\n\n", "## Stop\n\nIt pauses all further runs.\n\n", "## Permit\n\nThe owner authorized a run.\n\n", "## Stop\n\nEvery bank paused each run.\n\n",
                       "## Permit\n\n- Owner approved X001 on an isolated build.\n\n",
                       f"## Permit\n\n- Owner approved X001 {line}\n\n",
                       f"## Permit\n\n- Owner approved X001 on the isolated build sha256:{line}\n\n",

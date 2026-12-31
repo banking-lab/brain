@@ -318,7 +318,7 @@ def warnings(root, base, tree):
         result.append(f"Whether approved sets stop counting was not checked: {error}")
     try:
         result += starting(root, base, old or load(root, base), now, earlier, records, code)
-    except (ValueError, KeyError, OSError) as error:
+    except Exception as error:
         result.append(f"Whether sets start to count as approved was not checked: {error}")
     try:
         result += outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs),
@@ -436,14 +436,18 @@ def rechecked(root, base, tree):
         sets = [rule for rule in approved if any(source in audit.evidence[r] for r in research.closure([rule], audit.dependencies))]
         rests = f"Approved sets that rest on it: {', '.join(sets) or 'none'}."
         if key in was and was[key].result == "changed" and row.result == "withdrawn":
-            yield (f"{key} no longer says that the source changed, so approvals can count again. Reason given: {row.finding[:300]}. {rests} "
+            # The new words usually stand behind a long old finding.
+            old = was[key].finding
+            reason = f"Reason added: {row.finding[len(old):].strip(' .;,')}. Before: {old}" if row.finding.startswith(old) else f"Finding now: {row.finding.rstrip('.')}. Before: {old}"
+            yield (f"{key} no longer says that the source changed, so approvals can count again. {reason}. {rests} "
                    "Open the source and check that the reason is true.")
-        elif row.result == "unchanged" and key in audit.old_rechecks:
+        elif key in audit.old_rechecks and (row.result == "unchanged" or row.result == "changed" and not audit.source_issues.get(
+                source, "").startswith("content changed")):
             yield (f"{key} has no effect, because its revision is not that of the present row in Source-Registry. Take the one that "
                    f"`research.py --impact {source}` prints. {rests}")
         else:
-            yield (f"Source check {key} by {row.reader} is {'edited' if key in was else 'new'}. Result: {row.result}. Compared: {row.compared[:300]}. "
-                   f"Finding: {row.finding[:300]}. {rests} A reviewer opens at least three of the sources in this change, or all if there are "
+            yield (f"Source check {key} by {row.reader} is {'edited' if key in was else 'new'}. Result: {row.result}. Compared: {row.compared}. "
+                   f"Finding: {row.finding}. {rests} A reviewer opens at least three of the sources in this change, or all if there are "
                    "fewer, and compares the passages.")
 
 
@@ -451,18 +455,20 @@ def lapsing(root, days=14):
     """Say which approvals stop counting within some days, or have stopped, because a source must be opened again."""
     today = date.today()
     now, later = (research.Audit(root, today + timedelta(days=d)) for d in (0, days))
-    given, still = recorded(now.log), set(later.ready())
+    given, counting, still = recorded(now.log), set(now.ready()), set(later.ready())
     due, sets = {}, []
     for rule in sorted(given):
         if rule in still or rule not in now.matrix or rule not in now.defs or now.attested(rule) not in given[rule]["Owner approved"]:
             continue
         found = {source: later.source_issues[source][-10:] for r in research.closure([rule], later.dependencies) for source in later.evidence[r]
                  if later.source_issues.get(source, "").startswith("review due ")}
-        if found:
+        # A set that never counted cannot lapse. One that a due source stopped before still needs its reader.
+        if found and (rule in counting or any(" review due " in reason for reason in now.readiness(rule)[1])
+                      and now.attested(rule) in given[rule]["Independent review passed"]):
             due |= found
             sets.append(rule)
     if sets:
-        yield (f"{len(sets)} approved sets stop counting by {today + timedelta(days=days)} or have stopped, because these sources must be opened again: "
+        yield (f"{len(sets)} approved set{'s stop' if len(sets) > 1 else ' stops'} counting by {today + timedelta(days=days)} or stopped before, because these sources must be opened again: "
                f"{', '.join(f'{source} by {day}' for source, day in sorted(due.items(), key=lambda item: (item[1], item[0])))}. Record each under "
                f"Source-Rechecks before that day. The sets: {', '.join(sets)}.")
 

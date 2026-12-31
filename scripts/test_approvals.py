@@ -410,10 +410,16 @@ class ApprovalTests(TestCase):
             with self.subTest(finding), self.assertRaisesRegex(ValueError, "takes back .* without a new reason: S001 2026-01-02"):
                 self.recheck(self.record("withdrawn", finding))
                 approvals.keep(self.root, "main", False)
-        self.recheck(self.record("withdrawn", "New edition. The reader opened another law."))
-        self.kept()
-        (text,) = approvals.rechecked(self.root, "main", "HEAD")
-        self.assertRegex(text, "no longer says that the source changed.*Reason given: New edition. The reader opened another law.*rest on it: ZZ-02")
+        long = "New edition. " + "Every article was compared. " * 30
+        self.git("checkout", "-q", "main")
+        self.recheck(self.record("changed", long))
+        self.git("checkout", "-q", "-B", "task")
+        for finding, shown in ((long + "The reader opened another law.", "Reason added: The reader opened another law. Before: New edition"),
+                               ("The reader opened another law.", "Finding now: The reader opened another law. Before: New edition")):
+            self.recheck(self.record("withdrawn", finding))
+            self.kept()
+            (text,) = approvals.rechecked(self.root, "main", "HEAD")
+            self.assertRegex(text, "no longer says that the source changed.*" + shown + ".*rest on it: ZZ-02")
 
     def test_the_revision_of_a_changed_source_stays(self):
         self.git("checkout", "-q", "main")
@@ -442,8 +448,13 @@ class ApprovalTests(TestCase):
         self.assertEqual(shown(), [])
         self.recheck(self.record("unchanged", "x", compared="x"), self.record("unchanged", "Same text", "f" * 64, day="03"))
         self.assertRegex(" ".join(shown()), "^S001 2026-01-03 has no effect, because its revision")
-        self.recheck(self.record("unchanged", "y", compared="x"))
-        self.assertIn("is edited", shown()[0])
+        # On the day of the row's date a wrong revision also leaves a changed source in use.
+        self.recheck(self.record("changed", "Other text", "f" * 64, day="01"))
+        self.assertRegex(shown()[0], "^S001 2026-01-01 has no effect")
+        self.recheck(self.record("changed", "Other text", "f" * 64, day="03"))
+        self.assertRegex(shown()[0], "^Source check S001 2026-01-03 .*Result: changed")
+        self.recheck(self.record("unchanged", "y" * 900, compared="x"))
+        self.assertRegex(shown()[0], "is edited.*" + "y" * 900)
 
     def test_a_set_that_starts_to_count_is_named(self):
         self.git("checkout", "-q", "main")
@@ -487,12 +498,23 @@ class ApprovalTests(TestCase):
     def test_sources_that_come_due_are_named_before_the_approvals_lapse(self):
         text = (self.root / GOV_SOURCES).read_text(encoding="utf-8")
         self.commit((GOV_SOURCES, text.replace("2026-01-01", str(date.today()))))
+        cases = (self.root / "05-Specifications/Cases.md").read_text(encoding="utf-8")
         rev = approvals.load(self.root, "HEAD").attested("ZZ-02")
         self.approve(rev)
+        # Without a review and its cases it does not count today either.
+        self.assertEqual(list(approvals.lapsing(self.root, 30)), [])
+        self.commit(("05-Specifications/Cases.md", cases.replace("outcome authority", "outcome authority logging monitoring audit tracing privacy proof")))
+        rev = approvals.load(self.root, "HEAD").attested("ZZ-02")
+        self.log(f"- Independent review passed ZZ-02 {rev}", f"- Owner approved ZZ-02 {rev}")
+        self.git("commit", "-qam", "approved")
         self.assertEqual(list(approvals.lapsing(self.root, 29)), [])
         due = date.today() + timedelta(days=30)
         (found,) = approvals.lapsing(self.root, 30)
-        self.assertRegex(found, f"1 approved sets stop counting .*S001 by {due}.*The sets: ZZ-02")
+        self.assertRegex(found, f"1 approved set stops counting .*S001 by {due}.*The sets: ZZ-02")
+        # One that a source stopped long ago is still named.
+        with patch.object(approvals, "date") as day:
+            day.today.return_value = date.today() + timedelta(days=60)
+            self.assertRegex(next(approvals.lapsing(self.root, 1)), "or stopped before.*The sets: ZZ-02")
         self.approve("f" * 64)
         self.assertEqual(list(approvals.lapsing(self.root, 30)), [])
 
