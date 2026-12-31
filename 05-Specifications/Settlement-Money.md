@@ -13,7 +13,7 @@ For an ordinary payment between BE and FR in the first release, [[Bank-Day]] com
 **Words.**
 
 - A *place* is one of the balances from which a bank pays others. BE and FR have two, their positions at the ordinary and at the instant service. BE and MA also have one each at FR, their account there. FR has no place at BE or MA.
-- *Cover* is the balance of one place, less every payment, return or answer that the bank has sent and that has no proven result yet, and less the kept money. *Kept money* arrived there and stands in suspense, because it may have to go back. If a part of it was used by mistake, that part is no longer kept. It only counts as something that must go back and has not been sent yet. When its return is sent, it counts as sent and no longer as kept. A reservation at the instant service belongs to a payment that was sent and is not taken off again.
+- *Cover* is the balance of one place, less every payment, return or answer that the bank has sent and that has no proven result yet, less the kept money, and at FR less the money that is blocked there under [[Money-Blocked-At-FR]]. *Kept money* arrived there and stands in suspense, because it may have to go back. If a part of it was used by mistake, that part is no longer kept. It only counts as something that must go back and has not been sent yet. When its return is sent, it counts as sent and no longer as kept. A reservation at the instant service belongs to a payment that was sent and is not taken off again.
 - *Free money* is the cover, less what the bank has accepted, agreed or must send back and has not sent yet. A return with kept money is not taken off again. It can be below zero. The cover decides what can leave now, the free money when the bank asks for more.
 - The *source* is the simulated giver of money. It stands for the bank's money outside the lab. The run says how it answers and declares each amount as a funding event.
 - An *open day* is one of [[Clearing-Settlement]]. The *last decision maker* is the one of **When the rules leave a doubt** in [[Account-Lifecycle]].
@@ -117,7 +117,6 @@ Examples in [[Payment-Rules]], [[Business-Specifications]] and [[Corridor-Cases]
 
 - **What a warning shows.** A customer who tries many amounts can work out how much cover the bank has. The lab accepts this, because without the warning the same customer learns it from payments that fail.
 - **Euros that MA earns.** They stay at FR and pay for later payments in the lab. Whether a Moroccan bank must sell them on the market, and how it buys euros, was not settled. MAD-13 speaks of the exporter's sale.
-- **A part of a deposit that is blocked.** [[Correspondent-Operations]] knows money that is reserved at FR, but no rule says who may reserve it and until when. Such a part is not free money.
 - **A mistake of FR.** If FR books a payment twice, [[Bank-Own-Accounts]] corrects it after an independent check. Until then the money is missing, and the rules above apply to the orders that wait.
 - **A restored service.** What a service does about money after an older copy is not covered here or in [[Bank-Keys]].
 - **The end of a place.** Money that is left when a bank leaves is question 75.
