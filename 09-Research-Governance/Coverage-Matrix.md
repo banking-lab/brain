@@ -446,7 +446,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
 | SYS-01 | [[Bank-Administrators]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Bank-Setup-Cases]] |
 | SYS-02 | [[Bank-Administrators]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-05 CFG-07 | [[Bank-Setup-Cases]] |
-| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 | [[Installation-Cases]] |
+| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 SIT-09 | [[Installation-Cases]] |
 | SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 FLG-03 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Administrators]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Bank-Setup-Cases]] |
 | SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 KEY-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
@@ -454,6 +454,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 KEY-08 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-07 BKS-06 REC-07 EXC-07 EXC-13 INS-18 INS-19 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-06 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| SIT-01 | [[Site-Loss]] | policy | S442 S613 S614 S780 S781 S777 S778 S779 | OPS-01 KEY-01 KEY-02 SYS-04 LAU-02 | [[Site-Loss-Cases]] |
+| SIT-02 | [[Site-Loss]] | policy | S442 S613 S780 S781 | SIT-01 SYS-01 SYS-05 OPS-01 | [[Site-Loss-Cases]] |
+| SIT-03 | [[Site-Loss]] | policy | S613 | SIT-02 OPS-01 SYS-08 KEY-02 KEY-04 KEY-05 KEY-07 KEY-08 SCT-21 LAU-02 LAU-06 LST-05 | [[Site-Loss-Cases]] |
+| SIT-04 | [[Site-Loss]] | policy | S613 S690 S780 S781 | SIT-02 SYS-09 LGN-01 BRO-05 SCT-05 FBK-02 DLK-01 DLK-08 INF-09 LAU-05 CUS-06 | [[Site-Loss-Cases]] |
+| SIT-05 | [[Site-Loss]] | policy | S442 S613 S614 S690 S780 S781 S778 S779 | SIT-03 SIT-04 SCT-04 FBK-02 | [[Site-Loss-Cases]] |
+| SIT-06 | [[Site-Loss]] | policy | S780 S781 | SIT-03 SYS-02 SYS-05 CFG-05 DAY-01 DAY-03 SUS-09 | [[Site-Loss-Cases]] |
+| SIT-07 | [[Site-Loss]] | policy | S780 | SIT-01 SIT-03 SIT-05 KEY-02 KEY-05 OPS-01 OPS-05 DLK-01 LAU-06 | [[Site-Loss-Cases]] |
+| SIT-08 | [[Site-Loss]] | policy | S614 | SIT-01 SIT-03 SYS-02 SYS-06 KEY-02 KEY-07 OPS-05 LAU-02 | [[Site-Loss-Cases]] |
+| SIT-09 | [[Site-Loss]] | policy | S613 S614 S690 S780 S781 S777 S778 S779 | SIT-03 SIT-05 KEY-07 OPS-03 | [[Site-Loss-Cases]] |
 | FBK-01 | [[Failed-Banks]] | policy | S680 S681 S682 S683 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
 | FBK-02 | [[Failed-Banks]] | policy | S680 S335 S077 S160 | FBK-01 SCT-03 SCT-04 SCT-13 INS-17 UNF-02 CLR-05 SUS-04 INF-06 SYS-02 FBK-09 | [[Failed-Bank-Cases]] |
 | FBK-03 | [[Failed-Banks]] | policy | S077 S682 S683 S377 S250 | FBK-01 SCT-14 UNF-03 UNF-04 UNF-06 EXC-13 EXC-07 INS-18 SCT-18 | [[Failed-Bank-Cases]] |
@@ -514,7 +523,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAY-03 | [[Operating-Day]] | policy | - | CFG-07 OPS-03 CFG-05 SUS-08 SUS-09 | [[Operating-Day-Cases]] |
 | DAY-04 | [[Operating-Day]] | policy | - | PER-01 PER-02 OPS-03 | [[Operating-Day-Cases]] |
 | DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
-| DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-06 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
+| DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-06 SYS-02 SYS-08 OWN-04 OWN-01 SCT-07 SCT-21 | [[Operating-Day-Cases]] |
 | BOK-01 | [[Bank-Day]] | policy | - | CFG-05 OPS-01 OPS-03 SCT-10 | [[Bank-Day-Cases]] |
 | BOK-02 | [[Bank-Day]] | policy | - | BOK-01 SCT-03 SCT-04 SCT-05 SCT-06 SCT-18 ACC-26 EXC-01 EXC-07 REC-07 CHK-10 | [[Bank-Day-Cases]] |
 | BOK-03 | [[Bank-Day]] | policy | - | BOK-01 CFG-05 CLR-04 | [[Bank-Day-Cases]] |
