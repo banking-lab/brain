@@ -28,15 +28,15 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | What do the payment terms mean? | [Payment concepts](02-Domain-Knowledge/Payment-Concepts.md) |
 | What must the product do? | [Product scope](03-Product-Requirements/Product-Scope.md) |
 | What do banks share? | [System boundaries](04-Architecture/System-Boundaries.md) |
-| How is the first release built, and how is it judged? | [Design choices](04-Architecture/First-Release-Design-Choices.md) with the notes that they name at the end, and the [judge](06-Evaluation-Strategy/First-Release-Judge.md) |
+| How is the first release built, and how is it judged? | [Design choices](04-Architecture/First-Release-Design-Choices.md) with the notes that they name at the end, and the [judge](06-Evaluation-Strategy/First-Release-Judge.md) with its proposed [list of checks](06-Evaluation-Strategy/First-Release-Checks.md). [Start of building](08-Roadmap/First-Build.md) prepares the question whether building may begin |
 | What happens when a payment times out? | [Delayed confirmation](05-Specifications/Delayed-Confirmation.md) |
 | How can we verify a result? | [Independent judge](06-Evaluation-Strategy/Independent-Judge.md) |
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |
 | What is left for the owner to choose? | [Owner choices](07-Decisions/Owner-Choices.md) |
 | Which legal questions are open? | [Open legal questions](07-Decisions/Open-Legal-Questions.md) |
-| What does each person see and do in the first release, and what must the software do? | [Behaviour of the first release](03-Product-Requirements/First-Release-Behaviour.md), with its [screens](03-Product-Requirements/First-Release-Screens.md) and [parts](03-Product-Requirements/First-Release-Parts.md) |
+| What does each person see and do in the first release, and what must the software do? | [Behaviour of the first release](03-Product-Requirements/First-Release-Behaviour.md), with its [screens](03-Product-Requirements/First-Release-Screens.md), [parts](03-Product-Requirements/First-Release-Parts.md) and [supplement](03-Product-Requirements/First-Release-Supplement.md) |
 | What exactly do the contracts, notices, letters and screens of the first release say? | [Contracts](03-Product-Requirements/First-Release-Contracts.md), [notices](03-Product-Requirements/First-Release-Notices.md) and [agreements between the banks and the service](03-Product-Requirements/First-Release-Agreements.md) |
-| What does the first release need? | [First release](08-Roadmap/First-Release.md), [first run values](08-Roadmap/First-Run-Values.md) and the proposed [plan of the first runs](08-Roadmap/First-Run-Plan.md). [Second release](08-Roadmap/Second-Release.md) proposes what could come next |
+| What does the first release need? | [First release](08-Roadmap/First-Release.md), [first run values](08-Roadmap/First-Run-Values.md), the [plan of the first runs](08-Roadmap/First-Run-Plan.md) and the [list of case runs](08-Roadmap/First-Case-Runs.md). [Second release](08-Roadmap/Second-Release.md) proposes what could come next |
 | What comes next? | [Roadmap](08-Roadmap/Roadmap.md) |
 | What is done, moving or waiting? | [Milestones](https://github.com/banking-lab/brain/milestones), [open issues](https://github.com/banking-lab/brain/issues) and [pull requests](https://github.com/banking-lab/brain/pulls) on GitHub. Only an issue with the label `work queue` is a task |
 

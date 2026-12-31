@@ -42,9 +42,6 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E163 | G003 | EU | official | applicable | 2026-12-29 | S272 13,19,24,33,35,39 | - |
 | E170 | G004 | MA | official | applicable | 2026-12-29 | S066 1–14,19–22,69–85,95–99,227–229 | - |
 | E171 | G004 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
-| E173 | G004 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
-| E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
-| E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E194 | G004 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
 | E164 | G003 | MA | official | applicable | 2026-12-29 | S276 consolidated code of 29 January 2026, p. 144. Law 71.24 of the month before concerns cheques and bills of exchange only. S774 shows no later vote on a text that names the Code | - |
 | E202 | G004 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
@@ -61,6 +58,25 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E577 | G014 | EU | official | historical | Judgment of 2 September 2021 under Directive 2007/64 | S763 CJEU, fourth chamber, final. Payments without consent, other facts than here | S764 point 15 matches the articles with those of the present directive |
 | E578 | G014 | EU | official | historical | Opinion of 8 July 2021 under Directive 2007/64 | S764, not binding | S763 agrees on the duty to report in paragraphs 35 and 38 and does not repeat point 53 for payments not carried out |
 | E651 | G014 | FR | official | historical | Judgment of 27 March 2024 under the articles that carried out Directive 2007/64 | S840 Court of Cassation, commercial chamber, final on this point. Orders that the customer denied, other facts than here | Paragraph 11 names L133-18 to L133-24. L133-22 as in force today was read in S762 |
+| E652 | G015 | EU | official | applicable | 2026-12-29 | S680, consolidated 8 April 2024 | - |
+| E653 | G015 | BE | reproduction | unconfirmed | Updated to 6 October 2025 | S867, private copy | A second private copy, S383, has the same words. The official site refused automatic access |
+| E654 | G015 | FR | official | applicable | 2026-12-29 | S868 DILA LEGI | - |
+| E655 | G015 | FR | reproduction | unconfirmed | 2016 ruling, later rulings not searched fully | S869, public case law site | S334 gives the code text it applies. The official copy was not opened |
+| E657 | G015 | EU | official | unconfirmed | Draft of 30 October 2026, not in force | S870, text of the Council | Not in force for this case |
+| E658 | G016 | LU | official | unconfirmed | Ruling of 2026 for comparison | S744, open data of the state | Luxembourg law outside the three countries |
+| E659 | G017 | LU | official | unconfirmed | Ruling of 2026 for comparison | S745, open data of the state | Luxembourg law outside the three countries |
+| E660 | G015 | EU | official | applicable | 2026-12-29 | S871, original directive | - |
+| E661 | G016 | FR | official | applicable | 2026-12-29 | S868 DILA LEGI | - |
+| E662 | G004 | MA | official | applicable | 2026-12-29 | S066 Articles 13 and 22, edition 2026 | - |
+| E663 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Articles 903, 908 and 914 | Later changes of these articles were not looked for |
+| E664 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Article 264 | Later changes were not looked for |
+| E665 | G004 | MA | official | historical | 2019 compilation | S250 Article 523 | The Arabic edition in E202 agrees |
+| E666 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Articles 66 to 76 | Later changes were not looked for |
+| E667 | G004 | MA | official | applicable | 2026-12-29 | S066 Article 14, edition 2026 | - |
+| E672 | G004 | FR | official | historical | Ruling 22-17.030 | S896, text on the court's site | Excluded, because the loan was void |
+| E173 | G004 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | Excluded, because no money is exchanged at BE or FR |
+| E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Excluded for the same reason. The unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
+| E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | Excluded for the same reason |
 | E223 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E224 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E225 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |

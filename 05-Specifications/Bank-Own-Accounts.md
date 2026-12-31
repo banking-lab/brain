@@ -61,6 +61,8 @@ The rules named are examples. The two optional experiments add accounts of their
 | OWN-04 | A cut of the books is taken under BKS-06 | Make the comparisons in **At a cut**. Never book a line only to make two numbers equal. |
 | OWN-05 | Somebody has decided that the bank bears an amount | Move the amount from the exposure to losses once, as **Losses** says. Time alone never does this. |
 
+The deadline that OWN-01 keeps comes from the rule of the duty. For a payment that was not ordered it is that of EXC-07 at BE and FR (S371 VII.43, S335 L133‑18).
+
 ## Items
 
 - The balance of each account in OWN-02 is the sum of its open items. The bank can list them at any time with payment, amount, age and owner.
@@ -104,6 +106,6 @@ An amount that stands reserved at the instant service is part of the position un
 
 ## What stays open
 
-- Who bears a difference between two exchange rates is open under G004. The positions at MA show it, and nobody books it away.
+- Who bears a difference between two exchange rates is open under G004 if nobody made a mistake. The positions at MA show it, and nobody books it away. [[Returned-Exchange]] says when the difference is the bank's own loss in dirhams.
 - Whether a bank must hold money of its own against its losses is a matter of supervision and is not modelled.
 - Simulated funding shows that the money in the lab is made up. It says nothing about how a real bank would fund a payment to a public fund.

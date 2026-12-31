@@ -1,6 +1,6 @@
 # Open legal questions
 
-As of 31 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach on 30 December. On 31 December the owner also chose the result for L7. [[Decision-Log]] records both.
+As of 31 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach on 30 December. On 31 December the owner also chose the results for L6 and L7. [[Decision-Log]] records both.
 
 A careful result is a choice for a lab with made-up customers and no legal advice. A lawyer checks it before any real use. Where the law is clear, the rules are meant to follow it.
 
@@ -8,11 +8,11 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 
 - 19 legal questions are open, most of them in more than one country. On 30 December there were 18. Three on payments with Morocco have since dropped out, because the law answers them or they are no question of law. That search left four narrower ones.
 - 13 of them wait for a direction. Many have the same careful answer, so there are six choices, L1 to L5 and L8.
-- Four are with the owner in exact words, as numbers 142 and 146 to 148 in [[Owner-Choices]], see L6. For the last two the owner has chosen a careful result, see L7.
-- 22 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
+- For the other six the owner has chosen a careful result, see L6 and L7.
+- 24 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
 - In most cases the drafts already contain a careful result. A yes then keeps that direction. **New** marks a result that would change a draft.
 - The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
-- A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L7 is the first that has come as far as the pick.
+- A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L6 and L7 have come as far as the pick.
 
 **How to answer.** Nothing has to be chosen now in L1 to L5 and L8. An answer such as “as suggested, L2 the other way” shows which direction you want, and the exact texts are then prepared that way. It is not the final pick for any of the six. You will be asked again with the exact words for each question and country.
 
@@ -23,7 +23,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 | L3 | Money that arrives or stays on such an account | G015, G016, G017 | the same 13 |
 | L4 | The bank wants money for itself or corrects its mistake | G015, G017 | 9 of the 13 |
 | L5 | An order with a dead person's login | G016 | 4 of the 13 |
-| L6, with the owner | A payment between Europe and Morocco | G018, G019 | 3. Six more hold G003, which the law and a choice of the owner have settled in the main |
+| L6, chosen | A payment between Europe and Morocco | G018, G019 | 5. Six more hold G003, which the law and a choice of the owner have settled in the main |
 | L7, chosen | An instant payment without a result and the daily limit | G002 | 5 |
 | L8 | An ordinary payment without proof of arrival | G014 | 1, SCT-22 |
 
@@ -44,6 +44,8 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 **Who can lose.** The bank, where it pays from its own money. The heirs, the estate or the creditor, who miss the €50 while an earlier debit stays.
 
 **Another way.** A person decides every case, also the ones for which the tables have a result. It is slower, and two similar cases can end differently.
+
+**What is settled.** At BE and FR, once a payment is final at an officially recognised clearing service, nobody can cancel it there any more, not even for an attachment. **What stays open:** whether the bank must cancel a payment that still waits, whether it must ask the payee's bank for the money afterwards, and who bears the €50. See [[Restriction-After-Sending-Evidence]].
 
 This choice contains question 52 in [[Owner-Choices]] as far as an attachment is concerned, with the exceptions named there. The tables are in [[Account-Lifecycle]], [[Account-Holder-Events]] and [[Joint-Account-Events]].
 
@@ -146,18 +148,18 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 ### L6. A payment between Europe and Morocco
 
-**Mostly answered.** [[Morocco-Payment-Law]] gives the texts. A bank may keep money that has arrived while it asks for missing data. At BE and FR a payer can withdraw until the bank has received the order. At MA a payer can withdraw an order on paper until the debit. For an online order that is open, see 146 below. No text sets a number of days for the wait. The owner chose at most three working days at all banks on 31 December 2026, and UNF-08 in [[Unfinished-Payments]] drafts it.
+**Mostly answered.** [[Morocco-Payment-Law]] gives the texts. A bank may keep money that has arrived while it asks for missing data. At BE and FR a payer can withdraw until the bank has received the order. At MA a payer can withdraw an order on paper until the debit. For an online order the law is open, see 146 below. No text sets a number of days for the wait. The owner chose at most three working days at all banks on 31 December 2026, and UNF-08 in [[Unfinished-Payments]] drafts it.
 
-**What is left.** Four questions have no clear answer. The owner has them in exact words since 31 December 2026.
+**What is left.** Four questions have no clear answer in the law. The owner chose a careful result for each on 31 December 2026. [[Decision-Log]] holds the exact words, and UNF-09 and UNF-10 in [[Morocco-Lab-Choices]] draft them. The two rules are not approved yet.
 
-| No. | Question | Suggested there |
+| No. | Question | Chosen for the lab |
 |---|---|---|
 | 142 | A payment with Morocco never arrives, and nobody shows a mistake. Does the payer's bank pay from its own money? | Yes. After 15 business days and up to five more for a decision, the bank offers the debited amount against a written promise to give back what arrives twice. Not while the other bank shows that it keeps the money for a missing document or an authority |
 | 146 | Can a customer of MA withdraw an online order for a payment abroad after it was sent? | Yes, until the debit |
 | 147 | When does a customer of MA have the dirhams once the euros are sold? | On the day of the sale |
 | 148 | What does MA do with money that it has to reject because data about the payer are missing? | It asks the exchange office first, unless another listed ground is proven |
 
-**Who can lose.** Each row in [[Owner-Choices]] says it for its own choice. One point stays with every choice. If papers or data are missing for more than three working days, MA sells the euros later than the law allows.
+**Who can lose.** [[Morocco-Lab-Choices]] says it for each choice. One point stays with every choice. If papers or data are missing for more than three working days, MA sells the euros later than the law allows.
 
 **Another way.** Leave payments with Morocco out until a lawyer has answered. The first release does not need them.
 
@@ -165,7 +167,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Who can settle it.** The exchange office on 147 and 148, and a lawyer on all four.
 
-**Not in this list.** Who bears a difference in the exchange rate after a booked exchange is G004, with COR-05, COR-06 and FX-05. The price is a business choice of the owner. Whether the bank may collect a shortfall is a legal question too, Q018, and is not counted among the 19. Question 9 in [[Owner-Choices]] covers a part.
+**Not in this list.** Who bears a difference in the exchange rate when a payment comes back to MA is G004 and Q018, and is not counted among the 19. It is a question of law too, but it was sorted out later than this list. [[Returned-Exchange-Law]] answers most of it. The rest is number 159 in [[Owner-Choices]]. Question 9 there covers a payment that succeeds late.
 
 ### L7. An instant payment without a result and the daily limit
 
@@ -225,7 +227,7 @@ This is not the same list of 19. It joins and splits the recorded questions, who
 
 **For Belgium, France and Morocco, each for its own law**
 
-1. A customer with €200 orders €50 on Monday. A creditor claims €500, and the attachment reaches the bank on Tuesday, before the banks settle. (a) The bank debited the account on Monday. (b) It only holds the money. Does the attachment reach the €50? Must the bank ask the service to cancel the payment while that is possible? What if the bank has not sent it yet, or sent it by mistake after the attachment? Is it different for a protective attachment, a tax attachment or a European account preservation order? (Q022)
+1. A customer with €200 orders €50 on Monday. A creditor claims €500, and the attachment reaches the bank on Tuesday, before the banks settle. (a) The bank debited the account on Monday. (b) It only holds the money. Does the attachment reach the €50? Must the bank ask the service to cancel the payment while that is possible? Must it ask the payee's bank for the money after the settlement? Which law decides if the service is in another country? What if the bank has not sent it yet, or sent it by mistake after the attachment? Is it different for a protective attachment, a tax attachment or a European account preservation order? (Q022)
 2. The same with an asset freeze of the payer on a UN, an EU or a national list. The bank confirms the match while the payment is under way. (Q022)
 3. The same with the death of the customer, and with a judgment that a person can no longer decide alone. The bank learns of it (a) before the sending, (b) between sending and settlement, (c) after the settlement. (Q030)
 4. The customer is a company. A judgment opens (a) a liquidation or bankruptcy, (b) a reorganisation in which the company keeps control. The €50 paid (c) an invoice from before the judgment, (d) a new one. May the debit stand? Can the bank claim the €50 from the payee, also if it knew? (Q031)
@@ -251,5 +253,6 @@ This is not the same list of 19. It joins and splits the recorded questions, who
 18. A customer orders a transfer in euros with a login and withdraws it after MA sent it and before the dirhams are debited, (a) before and (b) after FR has booked it. Does Article 521 of the Commercial Code apply, or is the order final under Article 330? Does a withdrawal still count after an attachment, and who then gets the money? (Q045, Q022)
 19. Euros arrive for a customer. Must the dirhams be available immediately after the arrival or after the sale? Does the time for the sale stop while papers or data are missing? (Q044)
 20. A bank rejects a payment from abroad because data about the payer are missing. May it send the euros back without permission, on the ground that they were not used, or must it ask the exchange office? (Q046)
+21. A customer of MA pays MAD 1,080 for €100. The payee's account is closed, and the €100 come back when they bring MAD 1,070. Nobody made a mistake. Who bears the MAD 10, (a) if the bank had warned the customer, (b) if it had not? Who gets a gain? May the bank send the same euros again on a corrected order without a permission? Which amount does a payee owe who got money by mistake, the euros or the dirhams of that day? (Q018)
 
 [[Legal-Opinions]] holds the arguments for and against, by question and country. [[Legal-Question-Search]] says what was read, what was searched without result and what could not be opened.

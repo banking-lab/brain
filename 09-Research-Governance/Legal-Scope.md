@@ -7,7 +7,7 @@ Declare the territories whose law applies to the facts, the shared layers needed
 | G014 | BE FR | EU | Q013/notice Q013/proof Q013/liability Q013/trigger Q013/timing Q013/value Q013/recovery Q013/withdrawal | 2026-12-29 |
 | G002 | BE FR | EU | Q006/usage Q006/refusal Q012/access | 2026-12-29 |
 | G003 | MA BE FR | EU@BE,FR | Q015/hold Q016/withdrawal | 2026-12-29 |
-| G004 | MA BE FR | EU@BE,FR | Q018/price Q018/collection | 2026-12-29 |
+| G004 | MA | - | Q018/price Q018/collection | 2026-12-29 |
 | G015 | MA BE FR | EU@BE,FR | Q022/attachment Q022/freeze Q023/credit Q023/availability Q023/correction | 2026-12-29 |
 | G016 | MA BE FR | EU@BE,FR | Q030/death Q030/incapacity Q031/liquidation Q031/reorganisation Q032/credit Q033/closure Q037/death | 2026-12-29 |
 | G017 | MA BE FR | EU@BE,FR | Q034/death Q034/incapacity Q035/insolvency Q036/objection Q036/share Q038/attachment Q039/claim | 2026-12-29 |

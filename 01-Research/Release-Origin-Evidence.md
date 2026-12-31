@@ -6,10 +6,10 @@ Checked 31 December 2026 for [[Release-Origin]]. The question was what proves th
 
 | Source and locator | Finding | Limit |
 |---|---|---|
-| S894 [The Update Framework, specification 1.0.37 of 8 October 2026](https://theupdateframework.github.io/specification/latest/), non-goals 1.4, goals 1.5.2, root role 2.1.1 and step 5.2 | It does not secure the first installation. People must check a file that they fetch by hand in another way. It protects against a false file, an older file and an old list that is presented as new. If enough of the main keys are stolen, new ones must come by another way, and it is safest to assume that attackers have taken over the machines | A design for software updates of any kind. It asks for several keys with a threshold. The lab proposes one key and a comparison between parties |
-| S895 [SLSA 1.2, verifying artifacts](https://slsa.dev/spec/v1.2/verifying-artifacts), introduction and steps 1 and 2 | A statement on how a file was built does nothing unless somebody inspects it against what they expected | About how a file was built. S223 is another page of the same standard |
-| S896 [NIST SP 800-218, version 1.1, practices PS.2 and PS.3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf) | A vendor should give those who acquire its software the means to check it, for example check values on a well secured site and signatures. It should keep each release and its check data, for example in separate places | Advice to vendors in the United States |
-| S897 [CISA advisory AA20-352A, last revised 15 April 2021](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a), supply chain part and mitigations | Attackers put a harmful file into the software of a vendor before it was signed. It was then signed with the vendor's genuine certificate. The advice is to rebuild from trusted sources, to treat every credential that the software used or stored as known to the attacker, and to remember that not every customer with the file was attacked further | One case from 2020, in an archived page |
+| S915 [The Update Framework, specification 1.0.37 of 8 October 2026](https://theupdateframework.github.io/specification/latest/), non-goals 1.4, goals 1.5.2, root role 2.1.1 and step 5.2 | It does not secure the first installation. People must check a file that they fetch by hand in another way. It protects against a false file, an older file and an old list that is presented as new. If enough of the main keys are stolen, new ones must come by another way, and it is safest to assume that attackers have taken over the machines | A design for software updates of any kind. It asks for several keys with a threshold. The lab proposes one key and a comparison between parties |
+| S916 [SLSA 1.2, verifying artifacts](https://slsa.dev/spec/v1.2/verifying-artifacts), introduction and steps 1 and 2 | A statement on how a file was built does nothing unless somebody inspects it against what they expected | About how a file was built. S223 is another page of the same standard |
+| S917 [NIST SP 800-218, version 1.1, practices PS.2 and PS.3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf) | A vendor should give those who acquire its software the means to check it, for example check values on a well secured site and signatures. It should keep each release and its check data, for example in separate places | Advice to vendors in the United States |
+| S918 [CISA advisory AA20-352A, last revised 15 April 2021](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a), supply chain part and mitigations | Attackers put a harmful file into the software of a vendor before it was signed. It was then signed with the vendor's genuine certificate. The advice is to rebuild from trusted sources, to treat every credential that the software used or stored as known to the attacker, and to remember that not every customer with the file was attacked further | One case from 2020, in an archived page |
 
 ## What a law adds
 
@@ -32,10 +32,10 @@ The lab is no bank, so none of these obliges anybody here. No text that was read
 
 ## What follows for the rules
 
-- The first trust cannot come from the release (S894), so REL-01 needs a way outside it.
-- A list with a number and a last day is taken from S894. It answers the old file and the old list.
-- A signature can cover a harmful file (S897). REL-02 adds the comparison, which finds a file made for one bank only. It would not have found the file in S897, because many customers received the same one. REL-05 is for that case.
-- S897 supports the clean copy and the new keys in REL-05. That an entry of the false release proves nothing by itself follows from the design of the lab, where the release writes the store and feeds the outside record.
+- The first trust cannot come from the release (S915), so REL-01 needs a way outside it.
+- A list with a number and a last day is taken from S915. It answers the old file and the old list.
+- A signature can cover a harmful file (S918). REL-02 adds the comparison, which finds a file made for one bank only. It would not have found the file in S918, because many customers received the same one. REL-05 is for that case.
+- S918 supports the clean copy and the new keys in REL-05. That an entry of the false release proves nothing by itself follows from the design of the lab, where the release writes the store and feeds the outside record.
 - Closed days for the ordinary service follow the way of T2 in S706. Unlike T2 the lab lets waiting items cross the change, because the message version stays the same.
 - The pause of the instant service is weaker than what TIPS planned. It is simpler to test and has a legal risk for a real service. The question is with the owner as number 161.
 

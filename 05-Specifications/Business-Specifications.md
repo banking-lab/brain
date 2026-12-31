@@ -45,9 +45,12 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Clearing-Settlement]] | CLR | Windows, queue order, cover, finality, lost notices and money going back, with [[Clearing-Cases]] |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
 | [[Unfinished-Payments]] | UNF | International payments without a result, that cannot be credited or that lack data about the payer, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
+| [[Returned-Exchange]] | RTX | What the bank in Morocco does when exchanged money comes back or goes back at another rate, with [[Returned-Exchange-Cases]] |
+| [[Morocco-Lab-Choices]] | UNF | A payment with Morocco that never arrives, and three open cases at the bank in Morocco, as the owner chose for the lab, with [[Morocco-Choice-Cases]] |
 | [[Ending-Accounts]] | END | Who may end an account, for which reason, with how much notice and in which form, with [[Ending-Account-Cases]] |
 | [[Moving-Abroad]] | MOV | Help for a private person who wants an account in another country: the list, the day, the balance and what can stand in the way, with [[Moving-Cases]] |
 | [[Bank-People]] | STF | The roles of the staff of a bank, joining, absence, leaving and conflicts, and what an auditor or an inspector may see, with [[Bank-People-Cases]] |
+| [[Reporting-A-Wrong]] | WRG | What a bank does when somebody who works for it reports a wrong inside the bank: the ways, who takes it, the answer, the name, no punishment, the person named and the record, with [[Reporting-A-Wrong-Cases]] |
 | [[Accessible-Service]] | ACS | A customer who cannot see, hear, read, write or decide quickly, a missing language, a helper who knows the code, with [[Accessible-Service-Cases]] |
 | [[Branch-Orders]] | BRO | Orders that a holder gives at a branch, with [[Branch-Order-Cases]] |
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
@@ -64,6 +67,8 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Payment-View]] | SEE | What a holder sees of the account and of such a payment, with [[Customer-Side-Cases]] |
 | [[First-Customers]] | CUS | How a made-up person becomes a customer in the first release, gets a login, signs in and loses it, with [[Customer-Side-Cases]] |
 | [[Account-View]] | VEW | What a person sees of an account and its payments between two statements, with [[Account-View-Cases]] |
+| [[Dispute-Basics]] | DSP | Short rules for a denied, wrong, doubled or missing ordinary payment between BE and FR, the requests between the banks, complaints and wrong texts, with [[Dispute-Cases]] |
+| [[Dispute-Setup]] | DSP | The way for messages between the banks, books, texts, view, rehearsal and checks for such disputes, with [[Dispute-Setup-Cases]] |
 | [[Customer-Complaints]] | CPL | What counts as a complaint, when it is answered, what the answer says and where the customer can go next, with [[Customer-Complaint-Cases]] |
 | [[Account-Mandates]] | MND | How the power of an agent or a director is recorded, changed and ended, and how somebody joins or leaves a joint account, with [[Account-Mandate-Cases]] |
 | [[First-Logins]] | FLG | How a holder, an agent or a signer gets a login for the first time and links a device, with [[First-Login-Cases]] |
@@ -75,6 +80,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
 | [[Stopped-For-A-Time]] | PAU | What happens when an authority or a service stops a living bank for a time: who is told, what waits, settles or goes back, how long it lasts and how the bank starts again, with [[Stopped-For-A-Time-Cases]] |
 | [[Account-At-FR-Ends]] | COE | What happens to payments, returns and the balance when the account of BE or MA at FR ends while all banks go on, with [[Account-At-FR-Ends-Cases]] |
+| [[Money-Blocked-At-FR]] | COR | Who can block a part of the money of BE or MA at FR, what happens to payments meanwhile and how the block ends, with [[Money-Blocked-At-FR-Cases]] |
 | [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
 | [[Name-Check-Link]] | NCK | How the bank of the payer asks the other bank whether name and account number belong together, with [[Name-Check-Cases]] |
 | [[Service-Setup]] | SVC | How the clearing service starts, who takes part, its store, people and statements, and how banks rehearse, with [[Service-Setup-Cases]] |

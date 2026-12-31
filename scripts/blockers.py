@@ -25,7 +25,9 @@ else:
     from interpretation import Interpretation
 
 # An entry can permit or stop a run without naming the plan.
-EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental"
+EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental" \
+    r"|\b(?:dry[\s-]+run|proof[\s-]+of[\s-]+concept|prototype)s?\b" \
+    r"|\b(?:(?:allow|halt|suspend)(?:s|ed|ing)?|permit(?:s|ted|ting)?|(?:authori[sz]|paus)(?:e|es|ed|ing)|stop(?:s|ped|ping)?|forb[ia]d(?:e|s|den|ding)?|ban(?:s|ned|ning)?)\s+(?:(?:every|all|any|each|an?|the|this|that|these|those|further|more)\s+){0,2}(?:(?!no\b)\w+\s+)?runs?\b"
 # "G001 to G008" names each gap in it.
 SPAN = re.compile(r"\b([GHIQX])([0-9]{3,})(?:\s*(?:[-–—]|\.\.+)\s*|\s+(?:up\s+)?(?:to|through|until)\s+)(?:\1)?([0-9]{1,4})\b", re.I)
 
@@ -203,6 +205,8 @@ class Blockers:
         """Decisions that can permit, limit or stop an experiment for this question. Others leave its evidence alone."""
         keys = {gap, *self.plans[gap], *self.implementations[gap], *self.options[gap], *self.investigations.questions[gap]}
         named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(keys))) + r")\b|" + EXPERIMENT, re.I)
+        # "Gap 2" is G002.
+        named = re.compile(rf"{named.pattern}|\bgap\s+0*{int(gap[1:])}\b", re.I)
         lines = "\n".join(line for line in without_records(self.audit.log).splitlines() if line.strip())
         return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry) or any(in_span(key, entry) for key in keys)]
 
@@ -244,7 +248,8 @@ class Blockers:
         if self.law_only(gap):
             # No program shows what the law says. The recorded reason for deferring a comparison stands for the searches.
             return self.check_attempts(gap, {key for key, q in self.investigations.questions[gap].items()
-                                             if q.state in {"investigate", "qualified"}}, tasks, waits)
+                                             if q.state in {"investigate", "qualified"}} | self.implementations[gap].keys(),
+                                       tasks, waits)
         # A conclusive empirical record needs no speculative search for more targets.
         empirical = kind in {"behavior", "convention"}
         questions = {key for key, q in self.investigations.questions[gap].items()
@@ -310,12 +315,14 @@ class Blockers:
         return flags
 
     def law_only(self, gap):
-        """A legal question whose comparison was deferred with a reason, and for which nobody planned or studied anything.
+        """A legal question whose comparison was deferred with a reason, and for which nobody planned or tried anything.
 
+        A document that was read before the question became one of law is no trial. Its attempt stays due.
         A question of the kind behavior in it still needs the searches."""
         row = self.simulation.rows.get(gap)
         return (self.register[gap][0] == "legal" and row is not None and row.disposition == "DEFER"
-                and not self.simulation.tasks(gap) and not self.plans[gap] and not self.implementations[gap]
+                and not self.simulation.tasks(gap) and not self.plans[gap]
+                and all(s.method == "reference" for s in self.implementations[gap].values())
                 and all(q.kind != "behavior" for q in self.investigations.questions[gap].values()))
 
     def comparison(self, gap):
