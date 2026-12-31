@@ -16,7 +16,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E103 | G002 | BE | official | historical | 28 June 2018 adoption | Chamber PDF p. 39 | Justel returned challenge, S083 historical reproduction only |
 | E104 | G002 | FR | index | unconfirmed | L133-10 search excerpt | Légifrance chapter view inaccessible | S082 compilation blocked on retry. E122 verified underlying provision |
 | E105 | G014 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF pp. 229–236 | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
-| E117 | G002 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF p. 232 | E220 and E222 found no later change in unofficial copies |
+| E117 | G002 | BE | official | applicable | 2026-12-29 | Justel supplied PDF p. 232, through 4 August 2026. E580 shows no later change in any text that Parliament voted | - |
 | E111 | G014 | DE | official | unconfirmed | Rolling edition for comparison | Ministry statute §675y | Compared with Article 89. German law outside both payer jurisdictions |
 | E119 | G014 | EU | official | unconfirmed | Future application | Council text Article 124 | Parliament status confirms signature only. Recheck published edition |
 | E120 | G014 | EU | official | unconfirmed | Future repeal | Article 48 in Council text | Compared successor application in Article 124. Recheck OJ dates |
@@ -29,7 +29,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E135 | G003 | MA | official | historical | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees, see E164 |
 | E136 | G003 | MA | official | unconfirmed | Edition of 2 September 2021 | S253 8–10,16–17 | S774 shows no vote since on a text that names this law. The texts themselves were not read |
 | E137 | G003 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
-| E138 | G003 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
+| E138 | G003 | BE | official | applicable | 2026-12-29 | S186 VII.2 and the articles of Book VII named in E584, through 4 August 2026. E584 shows no later change in any text that Parliament voted | - |
 | E139 | G003 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E140 | G003 | EU | official | applicable | 2026-12-29 | S270 4–13,23 | - |
 | E141 | G003 | MA | official | applicable | 2026-12-29 | S238 1,2,4,8 | - |
@@ -219,3 +219,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E581 | G003 | MA | official | unconfirmed | Signed 20 December 2024, applies from its signature | S772 3/W/2024 at Bank Al-Maghrib | Approval order not found. It leaves Articles 27 to 29 alone |
 | E582 | G003 | MA | index | unconfirmed | Titles voted through 29 December 2026 | S774 | The House of Representatives refused automated reading |
 | E583 | G003 | MA | official | applicable | 2026-12-29 | S258 5/W/2017 Article 29, and of Article 27 the payer's name and address or other identifying detail, the account or reference and the purpose. S251 and S772 leave these as they are, and S773 shows no other change | - |
+| E579 | G002 | EU | official | applicable | 2026-12-29 | S770 Article 5a(4)(b), (5) and (6). S760 lists no later amending act. In force for sending by banks of the euro area since 9 October 2025 | - |
+| E580 | G002 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E584 | G003 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E585 | G002 | EU | official | unconfirmed | Future application | Council text Articles 52, 120 and 124 | Signed on 16 December 2026, not found as published. Article 5a stays as it is |
