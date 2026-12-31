@@ -51,7 +51,7 @@ Twelve rulings of the British ombudsman were read. Ten are about a payment abroa
 
 One French ruling points the other way for another case. When a loan in Swiss francs is void, each side gives back the euros at the rate of the day on which they were paid (S896). There the contract never counted. Here the order was valid, and the money came back later.
 
-**Against the best reading.** The customer ordered a payment and got none. The bank chose the way and often knows best why the payment failed. And the bank gains on both exchanges if it keeps a margin. A court could therefore leave the loss with a bank that did not warn the customer, as the ombudsman did in 5246018. Article 915 also says that an agent has no right to its pay if the business did not come about, unless trade custom says otherwise. That could reach the fee and the margin of the first exchange.
+**Against the best reading.** The customer ordered a payment and got none. The bank chose the way and often knows best why the payment failed. And the bank gains on both exchanges if it keeps a margin. A court could therefore leave the loss with a bank that did not warn the customer, as the ombudsman did in 5246018. Law 31-08 on consumers makes an unfair term void, and the bank must show that a term is fair (S487). A court could set aside a standard warning that puts the whole loss on a consumer. No ruling on such a warning was found. Article 915 also says that an agent has no right to its pay if the business did not come about, unless trade custom says otherwise. That could reach the fee and the margin of the first exchange.
 
 ## What was searched
 
