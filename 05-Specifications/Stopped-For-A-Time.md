@@ -56,7 +56,7 @@ In [[Failed-Banks]] a *stopped* bank is one that is silent or has failed. Here t
 
 1. *Accepted before the stop.* The approved rules go on: an accepted item with cover settles in its window, and that is final. Nobody holds it back or cancels it only because of the stop. This differs from a silent bank in [[Failed-Banks]], because a stopped bank works and can credit its customer. An item that the service received before the stop and isolated keeps the flags of its receipt and waits for its finding.
 2. *Too late.* An original that arrives after the flag is off is rejected. The payer's bank gives the money back under SCT-04 and says that the payment was not made because the other bank is stopped. It sends nothing again by itself.
-3. *Instant.* The service rejects a new instant payment that the stop covers, and the hold ends under INS-06. One that was accepted before ends by its own rules.
+3. *Instant.* The service rejects a new instant payment that the stop covers, and the hold ends under INS-17. One that was accepted before ends by its own rules.
 4. *Settled.* The payee's bank credits the payee at once, also while it is stopped. If the authority has forbidden customers to use their money, the credit stands and the payee is told what they cannot do yet. For the payer the payment is made. The payer's bank gives the proof on request and warns that a second payment could pay twice.
 5. *The position* of the stopped bank at the service stays where it is. Nobody takes money out of it or nets it because of the stop.
 
@@ -79,7 +79,7 @@ In [[Failed-Banks]] a *stopped* bank is one that is silent or has failed. Here t
 
 1. *What stops* is only what the word covers. A stopped bank is not closed and goes on with everything else, also with instant payments that the stop does not cover. The bank refuses new orders of its customers in that direction with ROUTE_UNAVAILABLE. Payments between two of its own accounts, reports of a lost login, blocks, statements and complaints go on. Payments between own accounts and payouts stop only if the word of an authority says so, with the exception for a stop of all payments in **Who stops, and who is told**.
 2. *Accepted orders* that have not left follow **Orders that have not left**. A stop by an authority can be a legal ban under SCT-13. A service stop is none. REVIEW decides which it is before the bank tells a customer that it owes nothing.
-3. *What goes on.* The bank does what **While a bank is closed** in [[Bank-Start]] and [[Bank-Installation]] names, as far as the word allows it. No period of a customer or another bank stops. What the word forbids is recorded with its due day. Refunds and entries inside the bank are made on the day on which the stop ends. Money that must leave follows **Starting again**.
+3. *What goes on.* The bank does what **While a bank is closed** in [[Bank-Start]] and [[Bank-Installation]] names, as far as the word allows it. No period of a customer or another bank stops. What the word forbids is recorded with its due day. Refunds and entries inside the bank are made at once when the stop ends. Money that must leave follows **Starting again**.
 4. *Its customers* hear on the same day what does not work, since when, what still works and when the next news comes. They hear again after each look under **How long**.
 5. *Nobody works around it.* The bank does not send through another bank, open a second entry at the service or ask a customer to do so.
 
