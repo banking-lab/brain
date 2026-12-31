@@ -15,7 +15,7 @@ Before you add a row:
 Use one result:
 
 - **unchanged:** The edition and every passage that the rules rely on are the same. The interval starts again.
-- **changed:** The edition or one of these passages differs. The source blocks its rules at once. Then change the registry row and the notes, get a new review and the owner's answer under **End an approval** in [[Definition-Of-Ready]]. Only a new row ends the block.
+- **changed:** The edition or one of these passages differs, or a newer text changes one of them. The source blocks its rules at once. Then change the registry row and the notes, get a new review and the owner's answer under **End an approval** in [[Definition-Of-Ready]]. Only a new row ends the block.
 - **unavailable:** You could not open it. The interval goes on. Try another official address and follow [[Decision-Research]].
 - **withdrawn:** An earlier record of this table was wrong. Change its result to this and give the reason under Finding.
 

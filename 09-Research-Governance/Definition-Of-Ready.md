@@ -18,6 +18,7 @@ For discretionary choices inspect the dated comparison required by [[Decision-Re
 - Run the scoped check in [[Draft-Review]]. Inspect the prose it identifies and resolve missing prerequisites and case evidence.
 - Trace the public examples and their asserted outcomes to each rule in the set. Record objections and resolution evidence. Only observed execution may be reported as a test result.
 - Run the workflow in [[Research-Methodology]]. For example, `python3 scripts/research.py --ready INS-07` prints the included IDs, revision and blockers. Record independent review only when it occurred. Owner approval must be explicit and cover that exact set.
+- Ask the owner only after every reader has returned a written result for the exact revisions that the question covers. List each reader with the commit, the revision and what that reader examined, also for parts that somebody else wrote. A pass of an earlier text does not count until its reader confirms the final one. If the text changes after the question, tell the owner what is new and ask again.
 
 ## Record an actual decision
 

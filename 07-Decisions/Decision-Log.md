@@ -4,7 +4,7 @@
 
 The owner chose “Keep valid while unchanged” on the question “Should your approval of a rule stay valid for as long as its sources haven't changed?”. Each source is opened again when it is due, and [[Source-Rechecks]] records who read it and what they compared. If it has changed, the rules that rest on it are blocked at once and come back to the owner.
 
-The owner was told of these effects. A script can't prove that somebody really read a source, so an independent reviewer opens a sample again. The owner is asked again only when a source changes, so an approval can stand for months without being shown.
+The owner was told of these effects. Of the 16 approved sets tested, 3 would still have counted on 28 January and none on 28 February. A script can't prove that somebody really read a source, so an independent reviewer opens a sample again. The owner is asked again only when a source changes, so an approval can stand for months without being shown.
 
 Three ways were compared:
 
@@ -14,11 +14,59 @@ Three ways were compared:
 
 This decision approves no rule and extends no approval whose source has changed or is overdue without a record.
 
+## 2026-12-31 — Rules for opening a bank, the name check and the clearing service approved
+
+The owner approved 19 rules by choosing “Approve the 19 rules” on the question “Approve the 19 rules with the extra legal risks listed in the message below?”. They are LAU-01 to LAU-06 in [[Bank-Start]], NCK-01 to NCK-05 in [[Name-Check-Link]] and SVC-01 to SVC-08 in [[Service-Setup]]. They had passed the independent review recorded below. An earlier answer of 30 December is not used, because some legal risks were named only after it.
+
+The owner was told of these effects, which carry a legal risk for a real bank:
+
+- A bank that loses its newest records stays closed for the rest of the run, and its customers wait for their money.
+- One administrator can stop a bank at once. Both banks then refuse new orders between them, and a waiting order can end unpaid.
+- A bank can stop sending, receiving or all ordinary transfers without the agreement of the others and for any time, and orders of customers are then refused. The service can stop a bank for security, also with no longest time.
+- Until the link for name checks works, a bank refuses orders to the other bank.
+- If the service loses its records, the run is over. Payments under way have no proven result, and both banks refuse new orders to each other. If the service cannot decide in time or is closed for a while, a payment can end unpaid, and the payer's bank answers for it.
+- After a report about the key for name checks there are none for the rest of the run, while orders go on. A closed bank gives no answer about a name. The owner was told that payments then go on. That holds only until the word of the closing has arrived. From then on LAU-05 refuses new orders to that bank. After a faulty check the refund to the payer can take about two business days.
+- Only names as the run lists them count as a match. More than ten checks without an order raise an alert, and nobody is stopped until a person decides. The bank that answers counts too and may read the names.
+- If the statement of the service arrives without the payment, the payee waits.
+- The release causes one rejected payment on purpose, because FR switches off receiving after BE has sent.
+
+The owner was also told that a bank opens only when nine points are met and two administrators confirm it, that payments start only when both banks and the service agree, that after the service has switched a bank off only all three can switch it on again, that a bank may open without payments to the other bank or only receive them at first, that each side confirms its own rehearsal although the law asks most real banks for independent testers, that the service needs three people who work for no bank, that no key is replaced during a run and that a licence is not covered.
+
+- Owner approved LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
+- Owner approved NCK-03 b0e295ab2be5b43d68ac45aa1a67d3dc6ae60c4912bd4807d66d2c39f9d87404
+- Owner approved NCK-04 e320e5da66148b60d61a18fafbad55215009b2d8dbe1d3a0101bf2a1855c0d66
+- Owner approved NCK-05 ff0f049457365f7df94cbe036e3c1c29aa96414673289983e831b53667eb1944
+- Owner approved SVC-01 bc5a31ff55883756a7c1a2ccf902aefb9eb1134cc4a63ca08ebf20173ff0012e
+- Owner approved SVC-03 b322c48e2810045dc24bd562a47d31d0e9d45ca12880e55b236d73ac6c8771a5
+- Owner approved SVC-05 e601852ea6f9cde3d502e41a06adb0f2cf96d95c308cddd3f0acfc49b50fe932
+- Owner approved SVC-07 854a358e7a348df0344b5d0ef23ac45c06782035b93f89aa24ba8df310ffeb0e
+- Owner approved SVC-08 cb8399cc85e76f71a39eb32d62e38c4b338c36a99039ae5c3d50cd631ef70e0b
+
+Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. The entry approves no other rule, among them the longer drafts in [[Bank-Installation]] and [[Bank-Keys]], no value in [[First-Run-Values]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the rules for opening a bank, the name check and the service
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined LAU-01 to LAU-06 in [[Bank-Start]], NCK-01 to NCK-05 in [[Name-Check-Link]] and SVC-01 to SVC-08 in [[Service-Setup]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] own the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed LAU-01 20dce2ccbab63c634eb890ebc4dff8988b137808b4d0bf5fafa5e2b136c3ceb5
+- Independent review passed NCK-03 b0e295ab2be5b43d68ac45aa1a67d3dc6ae60c4912bd4807d66d2c39f9d87404
+- Independent review passed NCK-04 e320e5da66148b60d61a18fafbad55215009b2d8dbe1d3a0101bf2a1855c0d66
+- Independent review passed NCK-05 ff0f049457365f7df94cbe036e3c1c29aa96414673289983e831b53667eb1944
+- Independent review passed SVC-01 bc5a31ff55883756a7c1a2ccf902aefb9eb1134cc4a63ca08ebf20173ff0012e
+- Independent review passed SVC-03 b322c48e2810045dc24bd562a47d31d0e9d45ca12880e55b236d73ac6c8771a5
+- Independent review passed SVC-05 e601852ea6f9cde3d502e41a06adb0f2cf96d95c308cddd3f0acfc49b50fe932
+- Independent review passed SVC-07 854a358e7a348df0344b5d0ef23ac45c06782035b93f89aa24ba8df310ffeb0e
+- Independent review passed SVC-08 cb8399cc85e76f71a39eb32d62e38c4b338c36a99039ae5c3d50cd631ef70e0b
+
+Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. They build on INF-01, and NCK-03 and SVC-07 also on HND-01 and HND-02. The owner has approved INF-01 and HND-01 to HND-03, see the entries of 30 December. The owner had not approved the 19 rules when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Rules for events handed to a person approved
 
 The owner approved the three rules for events that a person must handle in the first release by choosing “Approve the 3 rules”. They are HND-01 to HND-03 in [[Handed-Over-Cases]]. They had passed the independent review recorded below.
 
 The owner was told of these effects, and that the first five carry a legal risk. After the report of a death nobody can order from the account until the bank has checked the report, even if it was false. A payment that waits because of such a report, a stolen login or a stolen key can end unpaid, and the bank answers for it. A stolen login stays blocked even after a false report, until a rule for giving out a new one is approved. If another bank asks for money back, the answer is always no, even if the payee agrees. After a report about the key of the clearing service, a payee gets the money only once the service has confirmed it another way. If a payer reports a wrong payee before the payment is sent, it still goes out. An open case, such as the money of a dead holder, stays where it is until the full rule is approved.
+
+The owner was not told this with the card: CUS-06 in [[First-Customers]], approved the same day, is a rule for giving out a new login.
 
 - Owner approved HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
 
