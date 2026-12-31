@@ -77,6 +77,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LGN-07 | [[Lost-Logins]] | policy | S051 S077 S078 | ENT-03 ENT-05 INS-18 LGN-03 INF-09 | [[Lost-Login-Cases]] |
 | LGN-08 | [[Lost-Logins]] | policy | S077 S371 S335 | LGN-01 LGN-03 EXC-06 EXC-07 EXC-10 EXC-11 EXC-12 WAP-06 UNF-06 END-01 END-05 FHM-02 ACC-26 ACC-33 MND-01 ACC-30 ACC-34 | [[Lost-Login-Cases]] |
 | LIM-01 | [[Payment-Rules]] | policy | S051 S069 S160 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
+| LIM-02 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | ENT-03 ENT-05 | [[Open-Payment-Limit-Cases]] |
+| LIM-03 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | LIM-02 INS-18 INS-19 UNF-06 | [[Open-Payment-Limit-Cases]] |
 | DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | [[Ledger-Cases]] |
 | DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
 | DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
@@ -451,15 +453,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 KEY-08 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-07 BKS-06 REC-07 EXC-07 EXC-13 INS-18 INS-19 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-06 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
-| SIT-01 | [[Site-Loss]] | policy | S442 S613 S614 S780 S776 S777 S778 S779 | OPS-01 KEY-01 KEY-02 SYS-04 LAU-02 | [[Site-Loss-Cases]] |
-| SIT-02 | [[Site-Loss]] | policy | S442 S613 S780 S776 | SIT-01 SYS-01 SYS-05 OPS-01 | [[Site-Loss-Cases]] |
+| SIT-01 | [[Site-Loss]] | policy | S442 S613 S614 S780 S781 S777 S778 S779 | OPS-01 KEY-01 KEY-02 SYS-04 LAU-02 | [[Site-Loss-Cases]] |
+| SIT-02 | [[Site-Loss]] | policy | S442 S613 S780 S781 | SIT-01 SYS-01 SYS-05 OPS-01 | [[Site-Loss-Cases]] |
 | SIT-03 | [[Site-Loss]] | policy | S613 | SIT-02 OPS-01 SYS-08 KEY-02 KEY-04 KEY-05 KEY-07 KEY-08 SCT-21 LAU-02 LAU-06 LST-05 | [[Site-Loss-Cases]] |
-| SIT-04 | [[Site-Loss]] | policy | S613 S690 S780 S776 | SIT-02 SYS-09 LGN-01 BRO-05 SCT-05 FBK-02 DLK-01 DLK-08 INF-09 LAU-05 CUS-06 | [[Site-Loss-Cases]] |
-| SIT-05 | [[Site-Loss]] | policy | S442 S613 S614 S690 S780 S776 S778 S779 | SIT-03 SIT-04 SCT-04 FBK-02 | [[Site-Loss-Cases]] |
-| SIT-06 | [[Site-Loss]] | policy | S780 S776 | SIT-03 SYS-02 SYS-05 CFG-05 DAY-01 DAY-03 SUS-09 | [[Site-Loss-Cases]] |
+| SIT-04 | [[Site-Loss]] | policy | S613 S690 S780 S781 | SIT-02 SYS-09 LGN-01 BRO-05 SCT-05 FBK-02 DLK-01 DLK-08 INF-09 LAU-05 CUS-06 | [[Site-Loss-Cases]] |
+| SIT-05 | [[Site-Loss]] | policy | S442 S613 S614 S690 S780 S781 S778 S779 | SIT-03 SIT-04 SCT-04 FBK-02 | [[Site-Loss-Cases]] |
+| SIT-06 | [[Site-Loss]] | policy | S780 S781 | SIT-03 SYS-02 SYS-05 CFG-05 DAY-01 DAY-03 SUS-09 | [[Site-Loss-Cases]] |
 | SIT-07 | [[Site-Loss]] | policy | S780 | SIT-01 SIT-03 SIT-05 KEY-02 KEY-05 OPS-01 OPS-05 DLK-01 LAU-06 | [[Site-Loss-Cases]] |
 | SIT-08 | [[Site-Loss]] | policy | S614 | SIT-01 SIT-03 SYS-02 SYS-06 KEY-02 KEY-07 OPS-05 LAU-02 | [[Site-Loss-Cases]] |
-| SIT-09 | [[Site-Loss]] | policy | S613 S614 S690 S780 S776 S777 S778 S779 | SIT-03 SIT-05 KEY-07 OPS-03 | [[Site-Loss-Cases]] |
+| SIT-09 | [[Site-Loss]] | policy | S613 S614 S690 S780 S781 S777 S778 S779 | SIT-03 SIT-05 KEY-07 OPS-03 | [[Site-Loss-Cases]] |
 | FBK-01 | [[Failed-Banks]] | policy | S680 S681 S682 S683 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
 | FBK-02 | [[Failed-Banks]] | policy | S680 S335 S077 S160 | FBK-01 SCT-03 SCT-04 SCT-13 INS-17 UNF-02 CLR-05 SUS-04 INF-06 SYS-02 FBK-09 | [[Failed-Bank-Cases]] |
 | FBK-03 | [[Failed-Banks]] | policy | S077 S682 S683 S377 S250 | FBK-01 SCT-14 UNF-03 UNF-04 UNF-06 EXC-13 EXC-07 INS-18 SCT-18 | [[Failed-Bank-Cases]] |
