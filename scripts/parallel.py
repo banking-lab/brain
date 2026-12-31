@@ -171,7 +171,7 @@ def inputs(audit, gap):
     if b.plans[gap]:
         named["whole note", "Experiment-Plans"] = b.protocols
         for entry in b.decided(gap):
-            named["decision about the question or an experiment", entry.splitlines()[0].lstrip("# ")] = entry
+            named.setdefault(("decision about the question or an experiment", entry.splitlines()[0].lstrip("# ")), []).append(entry)
     for key, plan in b.plans[gap].items():
         if plan.record != "-":
             named["run record", key] = audit.notes[plan.record[2:-2]]

@@ -97,7 +97,14 @@ class CarefulTests(TestCase):
         for entry in ("## Stop\n\nNo trial may start.\n\n", "## Stop\n\nThe owner halts every Experiment.\n\n",
                       "## Tool\n\nThe simulator is ready.\n\n", "## Scope\n\nG001 leaves the first version.\n\n",
                       "## Study\n\nI003 is no longer available.\n\n", "## Q001\n\nThe lab waits.\n\n",
+                      "## Reading\n\nH001 is out.\n\n", "## Scope\n\nG000 to G008 leave the first version.\n\n",
+                      "## Stop\n\nX000–002 are over.\n\n", "## Stop\n\nEvery test\nrun is over.\n\n",
                       "## Permit\n\n- Owner approved X001 on an isolated build.\n\n",
+                      f"## Permit\n\n- Owner approved X001 {line}\n\n",
+                      f"## Permit\n\n- Owner approved X001 on the isolated build sha256:{line}\n\n",
+                      f"## Answer\n\n- Owner approved G001 as answered {line}\n\n",
+                      f"## Review\n\n- Independent review passed X001 with objections {line}\n\n",
+                      f"## Old\n\n- Withdrawn 2026-01-01, stopped. Owner approved X001 {line}\n\n",
                       f"## Old\n\n- Withdrawn 2026-01-01, a run of X001 failed. Owner approved ZZ-01 {line}\n\n"):
             with self.subTest(entry):
                 self.write(path, head + entry + rest)

@@ -25,7 +25,9 @@ else:
     from interpretation import Interpretation
 
 # An entry can permit or stop a run without naming the plan.
-EXPERIMENT = r"\b(?:experiment|trial|simulat(?:or|ion)|sandbox|test run)s?\b|\bexperimental"
+EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental"
+# "G001 to G008" names each gap in it.
+SPAN = re.compile(r"\b([GHIQX])([0-9]{3,})(?: ?[-–] ?| to | through | until )\1?([0-9]{3,})\b", re.I)
 
 COMMANDS = {
     "interpret": "compare legal readings, challenge and remaining risks",
@@ -192,7 +194,9 @@ class Blockers:
         keys = {gap, *self.plans[gap], *self.implementations[gap], *self.options[gap], *self.investigations.questions[gap]}
         named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(keys))) + r")\b|" + EXPERIMENT, re.I)
         lines = "\n".join(line for line in without_records(self.audit.log).splitlines() if line.strip())
-        return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry)]
+        spans = lambda entry: any(key[0] == letter.upper() and int(first) <= int(key[1:]) <= int(last)
+                                  for letter, first, last in SPAN.findall(entry) for key in keys)
+        return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry) or spans(entry)]
 
     def work_revision(self, gap):
         inputs = [self.audit.decisions.revision(gap), self.register.get(gap),

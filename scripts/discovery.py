@@ -3,9 +3,9 @@ from collections import defaultdict, namedtuple
 import re
 
 if __package__:
-    from .decision_research import blank
+    from .decision_research import RULE, blank
 else:
-    from decision_research import blank
+    from decision_research import RULE, blank
 
 # A search vocabulary, never an assertion that a control applies.
 MECHANISMS = {
@@ -43,7 +43,9 @@ EFFECTS = {
 }
 
 
-RECORD = re.compile(r"^- (Withdrawn .*)?(?:Owner (?:approved|picked)|Independent review passed) .*[0-9a-f]{64}[ \t]*$", re.M)
+# Only these exact forms. "Owner approved X001 on the build ..." also ends with a digest and permits a run.
+RECORD = re.compile(r"^- (Withdrawn .*)?(?:(?:Owner approved|Independent review passed) " + RULE
+                    + r"|Owner picked LR[0-9]{3,} for " + RULE + "(?: " + RULE + r")*) [0-9a-f]{64}[ \t]*$", re.M)
 
 
 def without_records(log):
