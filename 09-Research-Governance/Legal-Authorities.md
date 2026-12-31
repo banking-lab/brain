@@ -60,7 +60,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E576 | G014 | BE | reproduction | historical | Published 30 July 2018 | S765 private copy of the official gazette | S185 shows the same difference in VII.41 as adopted, and S328 has the same words in December 2026 |
 | E577 | G014 | EU | official | historical | Judgment of 2 September 2021 under Directive 2007/64 | S763 CJEU, fourth chamber, final. Payments without consent, other facts than here | S764 point 15 matches the articles with those of the present directive |
 | E578 | G014 | EU | official | historical | Opinion of 8 July 2021 under Directive 2007/64 | S764, not binding | S763 agrees on the duty to report in paragraphs 35 and 38 and does not repeat point 53 for payments not carried out |
-| E640 | G014 | FR | official | historical | Judgment of 27 March 2024 under the articles that carried out Directive 2007/64 | S840 Court of Cassation, commercial chamber, final on this point. Orders that the customer denied, other facts than here | Paragraph 11 names L133-18 to L133-24. L133-22 as in force today was read in S762 |
+| E651 | G014 | FR | official | historical | Judgment of 27 March 2024 under the articles that carried out Directive 2007/64 | S840 Court of Cassation, commercial chamber, final on this point. Orders that the customer denied, other facts than here | Paragraph 11 names L133-18 to L133-24. L133-22 as in force today was read in S762 |
 | E223 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E224 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E225 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
@@ -240,7 +240,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E596 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
 | E597 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E598 | G019 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
-| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of January 2026 was not read for these two articles |
+| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of 2026 in E632 agrees |
 | E600 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E601 | G019 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |
 | E602 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
@@ -253,3 +253,11 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E624 | G018 | BE | reproduction | unconfirmed | Read on 31 December 2026 | S814 private copy | The official site refused automatic access |
 | E625 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force since 1 October 2016 | - |
 | E626 | G018 | MA | reproduction | unconfirmed | Copy of 2026 | S580 private copy | The ministry's site reset the connection |
+| E630 | G019 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-art5 | The central bank's collection S258 has the same words at the end of 2023. Changes after that were not found and are not excluded |
+| E632 | G019 | MA | reproduction | applicable | 2026-12-29 | S851, edition of February 2026 with the changes up to law 71.24. E582 shows no later title that names the Code | The official S276 of January 2026 reset the connection on 31 December. The office's own edition of 2020 has the same words, see E644 |
+| E633 | G019 | MA | official | applicable | 2026-12-29 | S258, collection of the central bank | - |
+| E644 | G019 | MA | official | historical | January 2020 edition | S852 Articles 329, 330 and 521 | The edition of 2026 in E632 has the same words |
+| E645 | G019 | MA | reproduction | applicable | 2026-12-29 | S851, edition of February 2026 | The central bank quotes the same definition on its page S850 |
+| E646 | G019 | MA | official | historical | Consolidated on 18 March 2021 | S380, official copy | A private copy that says it is of 2026 was not compared. No later change of the two articles was looked for |
+| E647 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E648 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
