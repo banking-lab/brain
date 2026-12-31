@@ -134,3 +134,5 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M142 | G019 | K043 | E637 | Terms for companies on sanctions | different | unclear | silent | The bank may hold money received during a check. No time is named |
 | M143 | G019 | K044 | E650 | Order in the app of a payment institution | different | same | documented | Final once given |
 | M144 | G019 | K043 | E650 | Terms of a payment institution | different | different | silent | Nothing on money from abroad |
+| M145 | G004 | K016 | E670 | Zürcher Kantonalbank, terms of 2013 | different | same | documented | The customer bears gains and losses when a payment is given back |
+| M146 | G004 | K016 | E671 | ICBC Paris, terms of 2026 | different | unclear | documented | The customer bears the loss or gain when a credit in foreign currency is taken back |

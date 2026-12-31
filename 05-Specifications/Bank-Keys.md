@@ -104,7 +104,7 @@ SYS-08 decides when a restored bank opens. For keys this comes in addition:
 2. It asks each other side by the second path which keys of both are valid, and since when. If the answers differ, the earlier end counts. An end that any side has recorded is never undone. A pause that any side has recorded counts until it was ended under step 4 of **A stolen key**.
 3. If the current secret part is not there, the owner creates a new key. The old one ends when the new one passes its link check, or at once if nobody can say where the secret part is.
 4. A message that arrives before step 2 is complete is kept with its receipt time and isolated. The check then uses the period of the key at that receipt time.
-5. A simulated service that is restored follows the same steps with each bank. What a restored service must do about its items is not covered here.
+5. A simulated service that is restored follows the same steps with each bank. [[Service-Recovery]] drafts what it does about its items.
 
 ## What stays open
 
