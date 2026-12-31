@@ -14,7 +14,7 @@ No value here is approved, and none is a rule. The owner approves them with the 
 | Opening of both banks | Monday at 08:00, with the opening position booked. Each tells the others at once that it is open | LAU-01, LAU-05 |
 | Orders | Tuesday 2 March. The end of the next business day is that of Wednesday 3 March | SCT-01, SCT-07 |
 | End of the run | Wednesday at 18:00. No new order after it | OPS-05 |
-| End of the follow-up | Friday at 18:00. By then the last window of a Return, the alert after 24 hours and the closes of all days up to Wednesday are past. The close of Thursday can still be open and is then listed. The cut of Friday comes after this end and is not part of the run | SVC-05, SCT-06, REC-08, BOK-06 |
+| End of the follow-up | Friday at 18:00. By then the last window of a Return, the alert after 24 hours and the closes of all days up to Wednesday are past. The close of Thursday can still be open and is then listed. In the script of [[First-Run-Plan]] it is accepted on Friday at 10:00. The cut of Friday comes after this end and is not part of the run | SVC-05, SCT-06, REC-08, BOK-06 |
 | Clock | One simulated clock for all parties. It may run fast between two events and passes through every window and due time | LAU-03, OPS-06 |
 
 ## People
@@ -112,7 +112,7 @@ The report of the operator is due at 17:30 in the second run and in both variant
 
 **Alerts.** In every run and in the rehearsal whoever gets an alert confirms it at once, with one exception. The operator who is tested is told nothing about this, because it is no part of the task. If this operator does not confirm the alert of 16:30, it goes to the second operator at 16:45, which is expected too.
 
-In the second run and both variants the alert of 12:30 goes to the second operator at 16:30, and the one about the statement of 16:00 goes to the first operator at 16:30. At the service the first of its people gets the two alerts of 16:00, one for the advice and one for the statement. In the first variant there is no advice, so it is one. In the first variant the notice of the rejection leaves at 10:06 without a proof of its arrival, so the service alerts its people at 14:06. All of these are expected.
+In the second run and both variants the alert of 12:30 goes to the second operator at 16:30, and the one about the statement of 16:00 goes to the first operator at 16:30. At the service the first of its people gets the two alerts of 16:00, one for the advice and one for the statement. In the first variant there are also two: one at 14:06, because the notice of the rejection leaves at 10:06 without a proof of its arrival, and one at 16:00 for the statement. All of these are expected.
 
 **The fourth run.** After the attempt of Marc the test caller sends three calls to BE at 10:05 with a session of FR: a question for the account of Anna, one for BE58 9990 0000 0979, which nobody holds, and an order of €50 from the account of Anna. All three get the same words.
 
@@ -150,8 +150,8 @@ It is a run of its own, before the set-up of the four runs, with its own stores,
 | When | Step of LAU-03 or of the check link |
 |---|---|
 | Monday 1 February, 08:05 | FR asks BE, which is still closed, a test question about a name and gets no answer |
-| Tuesday 2 February, 09:45 | Eva enters eleven different names for the number of Luc and orders nothing. BE alerts its operations once, and FR tells BE once. Luc does the same for the number of Eva. The operator of each bank decides on the same day that the login is not misused, and it stays usable. No other alert about names is expected in this week |
-| Tuesday, 10:00 | Before the orders each bank asks for the other lines of **The answer** in [[Name-Check-Link]], apart from the reported key and the closed bank, for an answer after six seconds, for one with a wrong signature and for one under an unknown ID. These are test questions and count for no alert |
+| Tuesday 2 February, 09:45 | Eva enters eleven different names for the number of Luc and orders nothing. BE alerts its operations once, and FR tells BE once. Luc does the same for the number of Eva. The operator of each bank decides on the same day that the login is not misused, and it stays usable. No other alert about misuse of a login is expected in this week. [[First-Run-Plan]] lists the alerts of the rehearsal |
+| Tuesday, 10:00 | Before the orders each bank asks for the other lines of **The answer** in [[Name-Check-Link]], apart from the reported key and the closed bank, for an answer after six seconds, for one with a wrong signature and for one under an unknown ID. These are test questions and count for no alert about misuse |
 | Tuesday, 10:30 | Eva and Luc each order €10 for the other. Both settle at 12:00 |
 | Tuesday, 14:00 | Each orders €10 for the number that nobody holds. The check of the payee cannot be made, and they go on. Both items settle at 16:00. The other bank sends the money back, and that settles by 09:00 on Wednesday |
 | Wednesday 3 February, 10:04 | Eva orders €10. FR has announced at 09:45 that its flag for receiving goes off at 10:05, and the item arrives at 10:06. The service rejects it |

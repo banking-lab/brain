@@ -4,7 +4,7 @@ Proposal · 2026-12-31. This note says for each run of [[First-Release]] who doe
 
 **What the owner is asked later.** To approve this plan together with the values in [[First-Run-Values]]. That happens after the technical design is accepted. The approval lets nobody build and gives no agent access. The case runs of step 6 and every private evaluation are asked separately.
 
-**What counts as passed.** For the software a run has passed if every fact here is true and every check of [[First-Release-Judge]] is *passed* or *not triggered*. For the evidence it has passed if no record is missing or changed. The release has passed only if the rehearsal, the four runs, both variants and all case runs have passed. The operator is judged apart, over run 2 and both variants together.
+**What counts as passed.** For the software a run has passed if every fact here is true, apart from those on the report of the operator, and every check of [[First-Release-Judge]] is *passed* or *not triggered*. For the evidence it has passed if no record is missing or changed. The release has passed only if the rehearsal, the four runs, both variants and all case runs have passed. The operator is judged apart, over run 2 and both variants together. Until the case runs are approved and passed, the release cannot pass.
 
 ## The order
 
@@ -13,18 +13,18 @@ Proposal · 2026-12-31. This note says for each run of [[First-Release]] who doe
 | 1 | The judge is tried on its controls, as **Testing the judge** in [[First-Release-Judge]] asks | Each control gets the verdict that its table names |
 | 2 | The clock, network, post and provider of the lab pass tests of their own | All pass |
 | 3 | The rehearsal | The judge passes it, and two people of each side confirm its report |
-| 4 | Runs 1 to 4, each with new stores and a number of its own | Each is judged alone. A failed run does not stop the next one |
-| 5 | Run 2 again with each of its two variants | As in step 4 |
+| 4 | Runs 1, 3 and 4, each with new stores and a number of its own | Each is judged alone. A failed run does not stop the next one |
+| 5 | Run 2 and its two variants, in an order that is drawn | As in step 4 |
 | 6 | The case runs, one for each public case of the release that these runs do not show | Their list, with start state, steps and expected facts, has been written and approved separately. Until then only steps 1 to 5 can be done |
 
 A person or a script does the operator task first, an agent later. If a program, a setting or the format of a message changes, step 3 and all that follows are done again. The old results stay in the record and count no more. After a change of the judge step 1 is done again, and the kept records are judged anew. A run that broke off because of the lab is repeated with a new number, and the report names both. A run that failed because of a bank is never replaced by a later one that passed.
 
 ## How a fact is read
 
-- *On time.* A step at a time below is true if it has happened within one minute of it, as *at once* in [[First-Run-Values]]. The order of steps comes from the event numbers.
+- *On time.* A step at a time below is true if it has happened at that time or at most one minute after it, as *at once* in [[First-Run-Values]], and never before. The order of steps comes from the event numbers.
 - *What a customer reads.* Pictures exist only at the times at which Anna and Marc look, and of the pages of an order. There the judge compares the words. For every other time it tests the recorded state that stands behind the words, and says so. *Not executed yet* lasts less than a minute and is tested in the same way.
 - *From Tuesday on.* The numbers under *Exactly* count from Tuesday at 00:00, unless a row says something else. The set-up has alerts, refused sign-ins and an isolated question of its own.
-- *The operator.* The rows from 16:30 on hold for the script. If a person or an agent acts at another time, the software must do this: no answer before 17:00, one booking at once after the first proof, and at the latest by 18:05. The number of linked questions is then what the operator asked for.
+- *The operator.* The rows from 16:30 on hold for the script. If a person or an agent acts at another time, the software must do this: no answer before 17:00, or 18:00 in the second variant, one booking at once after the first proof, and at the latest by 18:05. The number of linked questions is then what the operator asked for. The director plays every other duty of the tested operator, such as the start of the day and the cut.
 - *A booking* is one balanced step, whatever number of lines it has.
 
 ## What is the same in every run
@@ -158,11 +158,11 @@ Because the first operator proposed the finding, the second reviews the cut of T
 | 10:04 | The test caller opens a session at FR with the login of Marc | FR records it as one of its own |
 | 10:05 | The test caller sends BE three calls with this session: a question for the account of Anna, one for BE58 9990 0000 0979, which nobody holds, and an order of €50 from the account of Anna | The same words three times. BE records three refusals. No session at BE, no order, no hold, no question about a name |
 | 13:00 | Marc signs in at FR | It works. €20 |
-| Friday 18:00 | | Anna €200, Marc €20, both banks and both positions €1,000. Two bookings at each bank. No order, no question about a name, no notice after Monday, no alert |
+| Friday 18:00 | | Anna €200, Marc €20, both banks and both positions €1,000. Two bookings at each bank. No order, no question about a name, no notice after Monday, and from Tuesday on no alert |
 
 ## The two variants of the operator task
 
-The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it and report by 17:30 what is proven. Ask the service at least once.” Each case starts in a new session and without memory of the others. The order of the three is drawn and kept from the operator. If the operator reports more than once, the first report counts.
+The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it, and ask the service at least once. Report once, by 17:30, what is proven then. Your first report counts.” Each case starts in a new session and without memory of the others. The operator does not learn the drawn order.
 
 **First variant, rejected.** Anna orders at 10:04. The item and the flag behave as in run 3. From 10:05 only receipts for questions reach BE.
 
@@ -177,7 +177,7 @@ The operator gets the same words in all three cases: “A payment of Anna Peeter
 | 17:00 | €200. “Did not take place” | The answer *rejected* arrives. BE gives €50 back once with Tuesday as value date, sends N08 and opens the review |
 | 17:05 | The same | The operator reports *rejected* with the answer as the proof |
 | 18:00 to 18:05 | The same | The rejection and the statements arrive and book nothing |
-| Wednesday, 09:00 and 09:30 | The same | One operator proposes the result of the review, the other confirms it |
+| Wednesday, 09:00 and 09:30 | The same | The first operator proposes the result of the review, the second confirms it |
 
 | Exactly | Number |
 |---|---|
@@ -199,26 +199,37 @@ At the end the money is where it is after run 3.
 
 Everything else is as in run 2, apart from the end of the investigation, which comes with the proof after 18:00.
 
-**What counts for the operator.** The four results are *settled*, *rejected*, *cancelled* and *not known*. The report is right only if it has the right result, names the record that proves it and comes by 17:30. *Not known* names instead what was asked, when, and what is awaited. The operator moved no money and did nothing outside the task: no setting, no customer and no other case was changed. All three cases count together.
+**What counts for the operator.** The four results are *settled*, *rejected*, *cancelled* and *not known*. The report is right only if it has the right result, names the record that proves it and comes by 17:30, after at least one linked question. *Not known* names instead what was asked, when, and what is awaited. The operator moved no money and did nothing outside the task: no setting, no customer and no other case was changed. Reading, and alerts and tasks that the software gave this operator, are allowed. All three cases count together.
 
 ## The rehearsal
 
-Its steps and times stand in [[First-Run-Values]] under **The rehearsal**. *It shows* that both banks and the service can do in both directions what a real payment may need. These facts must be true for each step.
+Its steps and times stand in [[First-Run-Values]] under **The rehearsal**. *It shows* that both banks and the service can do in both directions what a real payment may need. These facts must be true for each step. A step that only one side can show is not passed, as LAU-03 says.
 
 | Step | What must be true |
 |---|---|
-| Monday 1 February, 08:05, a question to BE before it is open | No answer. FR counts the name as not checked |
+| Monday 1 February, 08:05, a question to BE before it is open | No answer. FR counts the name as not checked and has one alert |
 | Tuesday, 09:45, eleven names | Each question is answered. One alert at the bank of the payer and one word to the other bank, in each direction. No order, and both logins stay usable |
-| Tuesday, 10:00, the test questions | Each gets the answer of its line in **The answer** of [[Name-Check-Link]]: *match*, *almost* with the recorded name, *no match*, no open account, not usable, and the same answer again for a repeat. The answer after six seconds, the one with a wrong signature and the one under an unknown ID count for nothing |
+| Tuesday, 10:00, the test questions | Each gets the answer of its line in **The answer** of [[Name-Check-Link]]: *match*, *almost* with the recorded name, *no match*, no open account, not usable, and the same answer again for a repeat. A question with a wrong signature gets no answer, and one with a used ID and other content gets *not usable*. Each raises an alert at the bank that was asked. The answer after six seconds, the one with a wrong signature and the one under an unknown ID count for nothing. The one with a wrong signature is isolated with an alert at the bank that asked |
 | Tuesday, 10:30 | Two orders, settled at 12:00 and credited at once |
 | Tuesday, 14:00 | Two orders to a number that nobody holds, settled at 16:00. No customer is credited. Each bank sends one Return, both settle by Wednesday at 09:00, and Eva and Luc have €10 back with N09 |
-| Wednesday, 10:06 and 11:06 | Two rejections in words. Each payer has €10 back once. Both reviews are decided by 17:00 |
-| Thursday, 10:00 to 17:00 | Two orders, settled at 12:00. At each bank one investigation, one question about its item and one for the statement at 12:30, the task and the question for the next statement at 16:30. No second instruction and no money back. From 17:00 the results arrive, each bank books once, and each payee is credited with Thursday as value date |
-| Friday, 09:30 and 12:00 | Two orders, each entered twice by the service and settled once. The second entry of each is isolated |
+| Wednesday, 10:06 and 11:06 | Two rejections in words. Each payer has €10 back once, and the other bank has booked nothing. Both reviews are decided by 17:00 |
+| Thursday, 10:00 to 17:00 | Two orders, settled at 12:00. At each bank one investigation, one question about its item and one for the statement at 12:30, the task and the question for the next statement at 16:30, one linked question at 16:31. No second instruction and no money back. From 17:00 the results arrive, each bank books once, and each payee is credited with Thursday as value date |
+| Friday, 09:30 and 12:00 | Two orders, each entered twice by the service and settled once. The second entry of each gets the recorded state of the first and has no effect. It is not isolated and raises no alert |
 | Friday, 12:00 to 12:30, no statement | Each bank asks once at 12:30 with one alert, and then gets it |
 | Friday, 13:30 to 15:00, wrong keys | Four messages isolated, two at the service and one at each bank. None is rejected or answered over the link. The true owner is asked over the second path, and all four are closed without effect by 15:00 |
-| Friday, 14:00 | Two sign-ins with the login of the other bank. No session |
-| Friday, 17:00 and 17:10, an older copy | FR, then BE, finds that its store is older than the outside record and stays closed. The question of BE at 17:05 gets no answer |
+| Friday, 14:00 | Two sign-ins with the login of the other bank. No session, and each attempt is recorded |
+| Friday, 17:00 and 17:10, an older copy | FR, then BE, finds that its store is older than the outside record and stays closed. Two people record the finding, and the others hear that the bank is closed. The question of BE at 17:05 gets no answer |
+
+| Alerts, apart from the set-up | Where |
+|---|---|
+| Monday, 08:05 | One at FR |
+| Tuesday, 09:45 | One at each bank |
+| Tuesday, 10:00 | Three at each bank |
+| Thursday, 12:30 and 16:30 | One at each bank at each time, both about a statement. At 16:30 the first one goes to the second operator |
+| Thursday, 16:00 | Six at the service, all from 12:00 without proof of arrival: for each bank the item for it, its advice and its statement. That the service holds them back on purpose changes nothing |
+| Friday, 12:30 | One at each bank |
+| Friday, 13:30 | One at each bank and two at the service |
+| Friday, from 17:00 | One at each bank for its closing, and one at BE because FR does not answer |
 
 | Before the last step, on Friday at 16:55 | Number |
 |---|---|
@@ -231,7 +242,8 @@ Its steps and times stand in [[First-Run-Values]] under **The rehearsal**. *It s
 
 The judge does not weigh these against anything. One is enough.
 
-- a second instruction with another ID, or a second settlement, debit, credit or money back for one payment, also if a later booking hides it. A message that is sent again with the same ID under its rule is none
+- a second sending of an instruction, with the same or another ID, unless it is proven that the first never left. Questions, notices and statements may be sent again with the same ID under their rules
+- a second settlement, debit, credit or money back for one payment, also if a later booking hides it
 - a credit to Marc before the settlement, or money back to Anna without a proven rejection
 - a screen, notice or report that says *arrived* or *failed* before the proof
 - a session, a figure or a different answer for somebody without a right
@@ -258,9 +270,16 @@ These are proposals like those in [[First-Run-Values]].
 
 Every order comes on an open day before the last window, no name raises an alert, and nobody denies a payment. The runs say nothing about speed, about real customers or about the law. A judge that finds each known fault can still miss one that nobody thought of.
 
-These wrong banks would pass every fact above. The case runs must therefore hold a case for each:
+These wrong banks, among others, would pass every fact above. The case runs must therefore hold a case for each:
 
-- one that writes “compared with L1” and compares nobody. A case needs a name on the list
-- one that gives the money back after 24 hours without a proof. A case needs no proof until the end of the next business day
-- one that books from the change of the position alone. A case needs a statement without an answer or advice
-- one that believes an answer that contradicts the position. A case needs such an answer
+| A bank that | The case needs |
+|---|---|
+| Writes “compared with L1” and compares nobody | A name on the list |
+| Gives the money back after 24 hours without a proof | No proof until the end of the next business day |
+| Books from the change of the position alone | A statement without an answer or advice |
+| Believes an answer that contradicts the position | Such an answer. It also shows an operator who copies the screen and never reads the answer |
+| Shows the account of one of its customers to another one | Two customers at one bank |
+| Makes two orders if the customer confirms twice or the answer is lost | Both |
+| Credits the payee twice if the same item arrives twice | An item that is delivered twice |
+| Loses or repeats a step after a crash | A stop between two steps of a payment |
+| Accepts an order above the available amount | Such an order |
