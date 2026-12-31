@@ -155,8 +155,55 @@ class Audit:
             data[key] = cells[1:]
         return data
 
+    def source_revision(self, key):
+        """Name the present row of a source. A recheck counts only for the row that its reader compared."""
+        return sha256("\n".join([key, *self.sources[key]]).encode()).hexdigest()
+
+    def rechecks(self):
+        """Read who opened a source again without a reason to change its row. Rows of earlier texts stay as history.
+
+        A doubtful record must never leave a changed source in use, so only an unchanged result needs the exact row."""
+        confirmed, changed = {}, {}
+        # Files from before this table have none. The vault check stops its removal, and approvals.py the removal of a row.
+        path = self.gov / "Source-Rechecks.md"
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        table = self.table("Source-Rechecks", "Recheck", 6) if text else {}
+        for number, line in enumerate(text.splitlines(), 1):
+            if re.search(r"[0-9a-f]{64}", line) and line.strip("| ").split("|")[0].strip() not in table:
+                self.errors.append(f"Source-Rechecks:{number} looks like a record but is no row of the table")
+        present = {self.source_revision(key): key for key in self.sources} if table else {}
+        self.old_rechecks = []
+        for key, (reader, result, revision, compared, finding) in table.items():
+            source, _, day = key.partition(" ")
+            try:
+                when = date.fromisoformat(day)
+                if when > self.today or source not in self.sources or day != when.isoformat():
+                    raise ValueError
+            except ValueError:
+                self.errors.append(f"Source-Rechecks {key} needs a registered source and a date that has come, as in S001 2027-01-28")
+                continue
+            if result not in {"unchanged", "changed", "unavailable", "withdrawn"} or not re.fullmatch("[0-9a-f]{64}", revision):
+                self.errors.append(f"Source-Rechecks {key} invalid result or revision")
+                continue
+            if "-" in (reader, compared, finding):
+                self.errors.append(f"Source-Rechecks {key} must name the reader, the passages compared and the finding")
+                continue
+            if present.get(revision, source) != source:
+                self.errors.append(f"Source-Rechecks {key} holds the revision of {present[revision]}")
+                continue
+            exact = revision in present
+            if not exact:
+                self.old_rechecks.append(key)
+            if result == "changed" and (exact or self.sources[source][1] < day):
+                changed[source] = max(when, changed.get(source, when))
+            elif result == "unchanged" and exact:
+                confirmed[source] = max(when, confirmed.get(source, when))
+        return confirmed, changed
+
     def check_sources(self):
         registered = set()
+        confirmed, changed = self.rechecks()
+        self.due = {}
         for key, (label, checked, days, status, scope) in self.sources.items():
             link = URL.findall(label)
             if not re.fullmatch(r"S[0-9]{3,}", key) or len(link) != 1:
@@ -186,7 +233,8 @@ class Audit:
                 when = date.fromisoformat(checked)
                 if when > self.today:
                     raise ValueError
-                due = when + timedelta(days=int(days))
+                due = max(when, confirmed.get(key, when)) + timedelta(days=int(days))
+                self.due[key] = f"{due}, last recheck {confirmed.get(key, 'none')}"
             except (ValueError, OverflowError):
                 self.errors.append(f"{key} invalid checked date or review interval")
                 continue
@@ -196,6 +244,9 @@ class Audit:
                 self.source_issues[key] = status
             if self.today >= due:
                 self.source_issues[key] = f"review due {due}"
+            # Only a new row answers this. A later look that finds nothing new does not.
+            if key in changed:
+                self.source_issues[key] = f"content changed, found {changed[key]}"
             if status == "verified" and (scope == "-" or checked == "-"):
                 self.errors.append(f"{key} verified without scope")
         for url in sorted(self.urls.keys() - registered):
@@ -575,6 +626,8 @@ def main(argv=None):
             print("Open gaps with an Evidence-Search record of it:", ", ".join(gaps["evidence_records"]) or "none found")
             print("Background in a survey for open gaps:", ", ".join(gaps["survey_background"]) or "none found")
             audit.print_forms({key})
+            print("Next check due:", audit.due.get(key, "unknown"))
+            print("Revision of this row for Source-Rechecks:", audit.source_revision(key))
         for rid, flags in links["direct_flags"].items():
             print(f"Direct flags {rid}:", ", ".join(flags))
         print("Named or cited in domain notes:", ", ".join(links["named_or_cited_in"]) or "none found")
@@ -620,6 +673,8 @@ def main(argv=None):
             print(key, problem)
         for key in sorted(audit.defs):
             print(key, ", ".join(sorted(audit.blocks[key])) or "no direct evidence flags")
+    if audit.old_rechecks:
+        print("Source-Rechecks of an earlier registry row:", ", ".join(audit.old_rechecks) + ". Correct a new one that stands here.")
     print(f"{sum(bool(v) for v in audit.missing.values())} rules lack structured review evidence. "
           "Run --review for draft questions and prose locations.")
     print(f"{len(audit.source_issues)} sources need review, "

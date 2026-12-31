@@ -1,6 +1,6 @@
 """Public infrastructure tests using only temporary synthetic notes."""
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, timedelta
 from io import StringIO
 from unittest.mock import patch
 import research
@@ -127,6 +127,84 @@ class HarnessTests(unittest.TestCase):
     def decision_status(self):
         with patch.object(research, "ROOT", self.root), redirect_stdout(StringIO()):
             return research.main(["--as-of", "2026-01-01", "--decision", "G001"])
+
+    def recheck(self, *records):
+        self.gov("Source-Rechecks", "| Recheck | Reader | Result | Revision | Passages compared | Finding |\n|---|---|---|---|---|---|\n"
+                 + "\n".join(records))
+
+    def test_a_recheck_starts_the_interval_again_and_moves_no_revision(self):
+        day = lambda n: Audit(self.root, date(2026, 1, 1) + timedelta(n))
+        first = day(0)
+        row = first.source_revision("S001")
+        record = "| S001 2026-01-{} | Reader | {} | {} | Section 1 | Same edition |".format
+        self.assertIn("S001", day(30).source_issues)
+        self.recheck(record(21, "unchanged", row))
+        for n, issue in ((30, None), (49, None), (50, "review due 2026-02-20")):
+            audit = day(n)
+            self.assertFalse(audit.errors)
+            self.assertEqual(audit.source_issues.get("S001"), issue)
+            self.assertEqual(audit.revision("ZZ-02"), first.revision("ZZ-02"))
+        self.assertEqual(audit.due["S001"], "2026-02-20, last recheck 2026-01-21")
+        for result, text in (("unavailable", row), ("withdrawn", row), ("unchanged", "a" * 64)):
+            self.recheck(record(21, result, text))
+            self.assertFalse(day(30).errors)
+            self.assertEqual(day(30).source_issues["S001"], "review due 2026-01-31")
+        self.assertEqual(day(30).old_rechecks, ["S001 2026-01-21"])
+        # An older look cannot shorten the interval, and one from before the row's own date does nothing.
+        self.recheck(record(21, "unchanged", row), record(11, "unchanged", row))
+        self.assertNotIn("S001", day(49).source_issues)
+        self.recheck(record(21, "unchanged", row).replace("2026-01-21", "2025-12-01"))
+        self.assertEqual(day(29).source_issues, {})
+
+    def test_an_edited_row_ends_its_rechecks(self):
+        row = self.audit().source_revision("S001")
+        self.recheck(f"| S001 2026-01-21 | Reader | unchanged | {row} | Section 1 | Same edition |")
+        for old, new in (("Section 1", "Section 2"), ("[Sample]", "[Sample, second edition]"), ("2026-01-01", "2026-01-02")):
+            self.gov("Source-Registry", self.source.replace(old, new))
+            audit = self.audit(31)
+            self.assertNotEqual(audit.source_revision("S001"), row)
+            self.assertEqual(audit.old_rechecks, ["S001 2026-01-21"])
+            self.assertIn("review due", Audit(self.root, date(2026, 2, 2)).source_issues["S001"])
+        # A look at the text does not verify a source that was never verified.
+        for state in ("imported", "superseded", "unavailable"):
+            self.gov("Source-Registry", self.source.replace("verified", state))
+            row = self.audit().source_revision("S001")
+            self.recheck(f"| S001 2026-01-21 | Reader | unchanged | {row} | Section 1 | Same edition |")
+            self.assertEqual(self.audit(30).source_issues["S001"], state)
+
+    def test_a_changed_source_blocks_until_its_row_is_new(self):
+        day = lambda n: Audit(self.root, date(2026, 1, n))
+        row = day(1).source_revision("S001")
+        record = "| S001 2026-01-{} | Reader | {} | {} | Section 1 | New edition |".format
+        issue = "content changed, found 2026-01-11"
+        # A wrongly copied revision and a later look that finds nothing new leave the block in place.
+        for records in ([record(11, "changed", row)], [record(11, "changed", "a" * 64)],
+                        [record(11, "changed", row), record(21, "unchanged", row)]):
+            self.recheck(*records)
+            self.assertFalse(day(22).errors)
+            self.assertEqual(day(22).source_issues["S001"], issue)
+            self.assertIn("S001 " + issue, day(22).blocks["ZZ-01"])
+        for edit, blocked in ((("Section 1", "Section 2"), True), (("2026-01-01", "2026-01-11"), False)):
+            self.gov("Source-Registry", self.source.replace(*edit))
+            self.assertEqual("S001" in day(22).source_issues, blocked)
+        self.gov("Source-Registry", self.source)
+        self.recheck(record(11, "withdrawn", row))
+        self.assertNotIn("S001", day(22).source_issues)
+
+    def test_a_recheck_needs_its_facts(self):
+        second = self.source.replace("S001", "S002").replace("example.org/document", "example.org/second")
+        self.gov("Source-Registry", self.source + "\n" + second)
+        row, other = self.audit().source_revision("S001"), self.audit().source_revision("S002")
+        good = f"| S001 2026-01-02 | Reader | unchanged | {row} | Section 1 | Same edition |"
+        self.recheck(good)
+        self.assertFalse(self.audit(2).errors)
+        for old, new in (("S001", "S999"), ("2026-01-02", "2026-01-03"), ("2026-01-02", "20260102"), (" 2026-01-02", ""),
+                         ("unchanged", "same"), (row, row[:-1]), (row, other), ("Reader", "-"), ("Section 1", "-"), ("Same edition", "-"),
+                         (" Same edition |", ""), ("| S001", " | S001"), ("| S001", "S001"), ("S001 2026-01-02", "-")):
+            self.recheck(good.replace(old, new, 1))
+            self.assertTrue(self.audit(2).errors, new)
+        self.recheck(good, good)
+        self.assertTrue(self.audit(2).errors)
 
     def test_source_form_marks(self):
         for mark, form in (("", None), (". Form: scan", {"scan"}), (". Form: scan amending", {"scan", "amending"}),

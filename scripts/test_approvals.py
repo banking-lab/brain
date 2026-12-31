@@ -313,6 +313,26 @@ class ApprovalTests(TestCase):
             self.kept()
             self.assertRegex(" ".join(self.found()), "The approved set ZZ-02 stops counting: .*missing owner approved")
 
+    def test_a_changed_source_is_not_forgotten(self):
+        row = "| S001 2026-01-02 | Reader | {} | " + approvals.load(self.root, "HEAD").source_revision("S001") + " | Section 1 | New edition |"
+        self.git("checkout", "-q", "main")
+        self.commit((approvals.RECHECKS, row.format("changed")))
+        self.git("checkout", "-q", "-B", "task")
+        for text, passes in ((row.format("changed") + "\n\nMore", True), (row.format("withdrawn"), True), (row.format("unchanged"), False),
+                             (row.format("changed").replace("01-02", "01-03"), False), ("# Empty", False), (None, False)):
+            self.git("reset", "-q", "--hard", "main")
+            if text is None:
+                self.git("rm", "-q", approvals.RECHECKS)
+            else:
+                (self.root / approvals.RECHECKS).write_text(text, encoding="utf-8")
+                self.git("add", "-A")
+            with self.subTest(text):
+                if passes:
+                    self.kept(staged=True)
+                else:
+                    with self.assertRaisesRegex(ValueError, "drops the record that a source changed: S001 2026-01-02"):
+                        approvals.keep(self.root, "main", True)
+
     def test_a_dropped_line_and_a_removed_rule_are_refused(self):
         self.commit((approvals.LOG, "# Decisions\n"))
         # The text is the approved one, so only the line is missing.

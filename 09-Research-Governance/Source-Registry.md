@@ -2,7 +2,7 @@
 
 Inventory of URLs cited by the domain notes, grouped by exact URL without page fragments. Each ID is permanent. The first citing note holds the claim and its limits. Use the impact command in [[Research-Methodology]] for other uses. Imported dates reflect existing notes only. Three introductory links have no recorded check. No link was reverified by indexing it.
 
-The review interval is a local reminder, independent of legal effective dates. The initial interval of 90 days is a proposed default. Recheck earlier when a publisher announces changes or before relying on a claim. See [[Specification-Standard]].
+The review interval is a local reminder, independent of legal effective dates. For a source that is the same when you open it again, leave its row alone and use [[Source-Rechecks]]. The initial interval of 90 days is a proposed default. Recheck earlier when a publisher announces changes or before relying on a claim. See [[Specification-Standard]].
 
 | Source | Document and edition where recorded | Checked | Days | State | Scope or first citing note |
 |---|---|---|---|---|---|
