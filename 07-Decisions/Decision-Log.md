@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-31 — Six design roles and a review workflow before the trial is built
+
+After the technical design was accepted, the lab said that the design holds no SDK and no command line and asked whether the first release needs one. The owner did not answer that and asked for more roles first. The deciding words were “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”, then that these agents or skills are created before they review, “then create proper review workflows”, and that some design principles will follow once they exist.
+
+[[Design-Review]] holds the workflow and links the six roles. [[Design-Principles]] is the place for the principles and holds none yet. The first review of the accepted design starts when they stand there. Whether the first release gets a command line or an SDK stays open. This entry changes no accepted text, approves no rule and gives no new permission to build. How the roles work inside is a proposal of the lab.
+
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 
 The owner chose “Approve all three” on the question “Approve the plan of the first runs, its values and the list of case runs?”, on 31 December 2026 at 13:13:19 UTC. It is OQ005 in [[Owner-Questions]]. The text is that of commit 2dfd680afff2141c2a0b0fd3eef5f13c52d9c515 in [[First-Run-Plan]], [[First-Run-Values]] and [[First-Case-Runs]], with the text revision that the rows there name. The other two answers on offer were to approve the plan and the values but not the list, and to change something first, for example to a shorter list.
