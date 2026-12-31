@@ -588,3 +588,16 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SVC-06 | [[Service-Setup]] | policy | - | CLR-04 CLR-06 CLR-07 BOK-06 | [[Service-Setup-Cases]] |
 | SVC-07 | [[Service-Setup]] | policy | S077 | SVC-06 SCT-05 SCT-06 SCT-10 SCT-14 REC-07 MSG-05 MSG-08 MSG-09 CLR-06 SCT-21 EXC-01 BOK-07 HND-02 | [[Service-Setup-Cases]] |
 | SVC-08 | [[Service-Setup]] | policy | S077 S176 S356 | SVC-01 LAU-02 LAU-03 PRF-03 MSG-04 SCT-04 CLR-05 CFG-02 | [[Service-Setup-Cases]] |
+| CHG-01 | [[Outside-Changes]] | policy | S160 | SYS-02 KEY-02 DAY-04 | [[Outside-Change-Cases]] |
+| CHG-02 | [[Outside-Changes]] | policy | S160 S613 S614 S703 | CHG-01 CHG-04 INF-02 SYS-02 SYS-06 KEY-07 LAU-02 LAU-03 LAU-04 COE-02 DAY-04 PER-04 | [[Outside-Change-Cases]] |
+| CHG-03 | [[Outside-Changes]] | policy | S703 S704 | CHG-02 SYS-02 CFG-02 LAU-02 PRD-06 SCT-03 OPS-03 DAY-04 EXC-01 | [[Outside-Change-Cases]] |
+| CHG-04 | [[Outside-Changes]] | policy | S160 S703 S706 | CFG-01 CFG-04 INF-02 SCT-02 SCT-03 SCT-12 SCT-15 SCT-19 SCT-21 CLR-01 MSG-05 MSG-07 ENT-05 EXC-04 PER-04 | [[Outside-Change-Cases]] |
+| CHG-05 | [[Outside-Changes]] | policy | S160 S704 S705 | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 LAU-02 | [[Outside-Change-Cases]] |
+| CHG-06 | [[Outside-Changes]] | policy | - | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 SCT-21 EXC-01 | [[Outside-Change-Cases]] |
+| CHG-07 | [[Outside-Changes]] | policy | S703 | CHG-04 SYS-08 LAU-06 OPS-05 SCT-15 EXC-04 DAY-04 | [[Outside-Change-Cases]] |
+| FIX-01 | [[System-Faults]] | policy | S724 S725 S688 | OPS-03 OPS-05 SYS-06 SYS-10 DLK-01 | [[System-Fault-Cases]] |
+| FIX-02 | [[System-Faults]] | policy | - | FIX-01 SYS-02 SYS-06 CFG-05 CUS-06 SCT-03 SCT-06 SCT-21 BOK-07 KEY-02 INF-10 | [[System-Fault-Cases]] |
+| FIX-03 | [[System-Faults]] | policy | S688 | FIX-01 FIX-02 SYS-10 OPS-04 DAY-02 | [[System-Fault-Cases]] |
+| FIX-04 | [[System-Faults]] | policy | S077 S502 S384 S342 S385 S535 S442 | FIX-03 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 ACC-26 ACC-27 ACC-28 SCT-13 SCT-14 SCT-18 WAP-02 WAP-05 WAP-07 WAP-08 EXC-09 BOK-02 NTC-03 INF-07 INF-10 OWN-02 OWN-05 BKS-06 BOK-06 DAY-02 CLR-08 CFG-05 SYS-07 SYS-08 | [[System-Fault-Cases]] |
+| FIX-05 | [[System-Faults]] | policy | S613 | FIX-02 FIX-03 SYS-02 SYS-06 SYS-07 LAU-03 LAU-04 DAY-04 CHG-03 CHG-04 | [[System-Fault-Cases]] |
+| FIX-06 | [[System-Faults]] | policy | S725 S688 | FIX-03 FIX-04 INF-10 NTC-06 AUQ-08 SUS-08 DLK-01 DLK-02 DLK-08 BKS-06 | [[System-Fault-Cases]] |

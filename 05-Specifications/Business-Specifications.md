@@ -77,6 +77,8 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
 | [[Settlement-Money]] | LIQ | How a bank keeps enough money at the services and at FR, and what customers hear when it has too little, with [[Settlement-Money-Cases]] |
 | [[Operating-Day]] | DAY | Start and close of a day, handover between shifts, dated steps, month and year, with [[Operating-Day-Cases]] |
+| [[Outside-Changes]] | CHG | New scheme rules, hours of a service, terms of FR or a law with a fixed day: judging, preparing, which version counts and a moved day, with [[Outside-Change-Cases]] |
+| [[System-Faults]] | FIX | A fault or a security hole in the running software: the report, the stop, finding and correcting wrong bookings, opening again and telling others, with [[System-Fault-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.
