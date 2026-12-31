@@ -1,5 +1,31 @@
 # Decision log
 
+## 2026-12-31 — Rule for a stolen key approved and the first milestone closed
+
+The owner chose “Approve and close the milestone” on the question “Approve the rule for stolen signing keys and close the first milestone?”, on 31 December 2026 at 03:00:29 UTC. The rule is STK-01 in [[Stolen-Key-Stop]]. It had passed the independent review recorded below. The owner was told these legal risks for a real bank:
+
+- A forged payment that arrived before the report can settle, and the money is gone.
+- There is no replacement key, so the bank stops sending until the run ends, and accepted orders end unpaid. This also hits an innocent bank if the key of the service was stolen.
+- One false report is enough for that.
+- A payee may wait for settled money until it is confirmed by the second path.
+- Payees can keep money that nobody sent, and payers money that was given back by mistake. Who bears the loss stays open.
+- No authority or customer is told of the theft.
+- Account numbers and names are read out by telephone, and the law on personal data was not compared.
+
+- Owner approved STK-01 4373e87e4bf79c730a9ce2d6e942acaddefbe78af5efa7176b76310bb89bc2f6
+
+The line covers the rule and its prerequisites at that revision only. It decides neither question 83 in [[Owner-Choices]] nor a new key after a theft.
+
+With the same answer the owner took the milestone “First release 1: rules approved” in [[Roadmap]] as done: every rule that the release needs in full is approved, and an approved rule says how it stops safely at the events that it only recognises. This accepts no other milestone, approves no other rule and allows no building.
+
+## 2026-12-31 — Independent review of the rule for a stolen key
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rule examined STK-01 in [[Stolen-Key-Stop]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Stolen-Key-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed STK-01 4373e87e4bf79c730a9ce2d6e942acaddefbe78af5efa7176b76310bb89bc2f6
+
+The line covers the rule and its prerequisites at that revision only. The prerequisites are approved. The owner had not approved the rule when this was recorded. No builder release follows.
+
 ## 2026-12-31 — Functional specification of the first release accepted
 
 The owner chose “Accept it with its seven choices” on the question “Accept the functional specification of the first release?”. The text is that of commit cc27be4d6c67c8f31d10349a3f1d4b3bde4a7aa1 in [[First-Release-Behaviour]], [[First-Release-Screens]] and [[First-Release-Parts]]. Afterwards only the line on the state of each note changed. The owner had a summary with the seven choices and what a no would mean, and the summary said that the eleven additions of the text are accepted with it.
