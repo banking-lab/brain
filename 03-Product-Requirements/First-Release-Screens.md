@@ -222,8 +222,8 @@ This is the screen of the operator task.
 | The case number and the payment: reference, both parties, amount, state, times, last window, the first instant after the last day (B). Nothing about a ground of a check | Reads | Each access is recorded | SEE-01, SEE-04, OPS-05 |
 | Each question that was asked, its ID, whether its arrival is proven, and each answer with its time | Requests one linked question when the task is due: an earlier question has arrived and brought no result, or its arrival stays uncertain and the service does not remove duplicates. While the arrival of a linked question is not proven, no other is requested. If it brings no result either, the next task comes at the next due time | The software sends it and shows the answer | SCT-21, MSG-05 |
 | The answer, beside the entry of the service for this item | Reads | The software follows the table of answers in [[Ordinary-Transfers]]. *Settled* with an entry that agrees, *rejected* and *cancelled* are booked. *Waiting*, *isolated* and *no such item* are recorded and book nothing. Only a contradiction goes to REC-07 | SCT-21, SCT-05, SCT-04, REC-07 |
-| What is proven, by which record, and what is not | Writes the report: *settled*, *rejected*, *cancelled* or *not known*, with the record that proves it | The report is stored with the case and changes no state. This right is an addition of this text | OPS-04 |
-| After a rejection or an order that was not carried out: the review of what the bank owes the payer, with the facts, times and what the payer was told | Collects the facts and passes them on | The decision maker decides in B9 | SCT-04, SCT-14 |
+| What is proven, by which record, and what is not | Proposes a finding, which is the report of the task: *settled*, *rejected*, *cancelled* or *not known*, with the record that proves it | It is stored with the case and changes no state. The four results are an addition of this text | CFG-05, OPS-04 |
+| After a proven rejection or cancellation, or an order that never left: the review of what the bank owes the payer, with the facts, times and what the payer was told | Proposes a finding: whether anything more is owed, why and since when. Another assigned operator confirms or refuses it | It is assessed again at each new fact. A finding that more is owed pays nothing and stays an open item | CFG-05, SCT-04, SCT-14 |
 | That nobody can solve the case, or that it needs somebody else | Escalates | The next person gets it. The dates stay | CFG-05, HND-02 |
 | An own instruction that the service has isolated, beside what the bank stored | Two operators confirm to the service over the second path whether it is genuine | | KEY-03 |
 | Of the balance only what the case needs | | | SEE-01 |
@@ -258,15 +258,14 @@ The first money of a customer is confirmed here by the two people whom the run n
 
 | Sees | Does | Then | Rules |
 |---|---|---|---|
-| Cases under HND-01: the event, its source, what was stopped, what goes on, the earliest date | Decides only what an approved rule or the table of dates allows, with the facts and the reason. Nobody decides an own case. A decision that takes money from a customer needs a second person | What was stopped goes on or ends. The deputy is called one business day before a date | HND-01, HND-02, HND-03 |
-| The review of what the bank owes a payer: the facts, the times and what the payer was told | Records whether anything more is owed, why and when | It is assessed again at each new fact | SCT-04, SCT-07, SCT-14 |
+| Cases under HND-01, also what the bank owes while no result is proven: the event, its source, what was stopped, what goes on, the earliest date | Decides only what an approved rule or the table of dates allows, with the facts and the reason. Nobody decides an own case. A decision that takes money from a customer needs a second person | What was stopped goes on or ends. The deputy is called one business day before a date | HND-01, HND-02, HND-03, SCT-07 |
 | The identifiers of the first administrator and both reserve approvers beside the written appointment. This stands in the outside record and not in a screen that the first administrator could open or change | The last decision maker checks each identifier there | Nobody can approve before this | SYS-01 |
 | A closing after the opening, with its length | After the declared time decides what happens next and tells the customers. Looks again on every open day | | LAU-05 |
 | A cut that is not proven or has no accepted result three open days after its due day | Records the cause and what is done | | BOK-07 |
 
-### B10. Records, for the auditor and the judge
+### B10. Records, for the auditor
 
-They change nothing. The auditor sees the alerts that a rule names and nothing else. The right of the judge is an addition of this text. The judge reads the books, messages, records, alerts and settings of one run, never a key or a secret. Each access and each refusal is recorded (OPS-04, OPS-05).
+The auditor sees the alerts that a rule names and nothing else, and changes nothing. Each access and each refusal is recorded (OPS-04, OPS-05). The judge has no screen and no login. It reads the records where they are stored, which is an addition of this text.
 
 ## The program interface
 

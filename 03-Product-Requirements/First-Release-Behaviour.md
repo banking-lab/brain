@@ -14,7 +14,7 @@ Proposal · 2026-12-31 · Functional specification of [[First-Release]]. The own
 | The staff of each bank | The screens of their bank, or a program interface with the same rights | Set the bank up, admit customers, follow open payments, check the books each day |
 | Three people of the clearing service | A few screens of the service | Let the banks join, keep its settings, watch its passes |
 | An AI agent, in one task | The program interface, under the login of one member of staff | Find out what happened to a payment and report it |
-| The judge, a separate program | Read access to all records of a run, except keys and secrets | Say whether the software did what the rules ask |
+| The judge, a separate program | Read access to the records of a run, never to keys and secrets | Say whether the software did what the rules ask |
 
 **What happens in the four runs.** Each starts from the same state. Anna has €200 and Marc €20.
 
@@ -23,7 +23,7 @@ Proposal · 2026-12-31 · Functional specification of [[First-Release]]. The own
 3. *A rejection.* The bank of Marc stops receiving payments for the day. The payment is rejected, and Anna has her €50 back once and is told so.
 4. *A denied access.* Marc tries his login at the bank of Anna. It lets nobody in and shows nothing about any account.
 
-**What is left out.** Morocco (MA), instant and international payments, standing orders, cards, cash, overdrafts, businesses and joint accounts. No run shows a late order, a frozen account, a death or a payment that somebody denies. The release only recognises such events. It then stops what the rules name and hands the case to a person.
+**What is left out.** Morocco (MA), instant and international payments, standing orders, cards, cash, overdrafts, businesses and joint accounts. No run shows a late order, a frozen account, a death or a payment that somebody denies. A late order is taken for the next open day. The release only recognises the other events. It stops what the rules name and hands the case to a person.
 
 ## For the owner
 
@@ -35,15 +35,15 @@ Proposal · 2026-12-31 · Functional specification of [[First-Release]]. The own
 
 | Choice | Why | If the owner says no |
 |---|---|---|
-| An AI agent works under the login of one operator, and the record marks each of its actions as made by a program | A person has to sign in for it. It is used for one task, but it could do everything that this operator can, for example admit a customer. The record shows that a program acted | It needs a role of its own, and a rule for it |
-| The judge may read everything of one run except keys and secrets, and change nothing | Otherwise the judge cannot compare the books, the messages and the records | The judge can only see what the parties hand over |
+| An AI agent works under the login of one operator, and the record marks each of its actions as made by a program | A person has to sign in for it. It is used for one task, but it could do everything that this operator can, for example enter a new customer, whom a second operator must confirm. The record shows that a program acted | It needs a role of its own, and a rule for it |
+| The judge may read everything that one run recorded, except keys and secrets. It has no login at a bank and changes nothing | Otherwise the judge cannot compare the books, the messages and the records | The judge can only see what the parties hand over |
 | The payer cannot add a text for the payee | No approved rule gives the payer such a field, although one rule tells the payee “the text sent along” | A short rule for the field comes first |
 | After the rejection in run 3 the bank looks at once at whether it owes Anna anything more | This release does not send a rejected payment again | The review would start only when the time for the payment has passed |
 | The program interface covers the work of the staff, also at the service, except the check of who was appointed first | Every step of a run can then be tried and checked in the same way. It means more to build and test | It holds the operator task only |
-| An operator writes a report on a payment, and the decision maker sees the case | No rule names either, and the operator task ends with this report | The answer to the task needs another form |
+| Two operators together decide whether a bank owes the payer more after a rejection. One proposes and the other confirms | The approved rules let assigned operators do this. They give the last decision maker no view of such a payment | A short rule that names somebody else comes first |
 | The words of the warnings about a name, in **What this text adds** | The rules say what they hold and not how they sound. Nobody has confirmed them legally | Other words, or advice of a lawyer first |
 
-**What follows.** The exact wording of the contracts and notices is still missing. The rules already fix what each one holds, so the wording should not change a step here. If it does, this text comes back to the owner. It is written before the technical design is accepted. The design also describes the judge and the faulty banks that it must recognise, see **What it is meant to show** in [[First-Release]].
+**What follows.** The exact wording of the contracts and notices is still missing. The rules already fix what each one holds, so the wording should not change a step here. If it does, this text comes back to the owner. The wording is written before the technical design is accepted. The design also describes the judge and the faulty banks that it must recognise, see **What it is meant to show** in [[First-Release]].
 
 ## Words
 
@@ -138,7 +138,7 @@ At the end Anna has €150, Marc €70, BE €950 and FR €1,050 at the service
 |---|---|---|---|---|
 | 09:30 to 09:45 | | An administrator confirms the word of FR and counts its flag as off from 10:05 | Confirms the word and enters it for 10:05 | Two administrators approve that receiving is off from 10:05. FR tells both others |
 | 10:04 | Confirms €50 for Marc. Sees the same two states as in run 1. €150 | Accepts and sends, because the way is still open | Has not received the item yet | |
-| 10:06 | Sees “Did not take place”, “The payment could not be carried out between the banks”, “Debited on” and “Credited on” Tuesday. €200 booked and available. Gets the third notice | Checks that the notice is genuine, names this item and says that nothing has settled. Gives €50 back once with Tuesday as value date. The payable is zero. Opens the review of what it owes Anna for the payment that was not carried out. The decision maker decides it by 17:00 | Receives the item, finds the flag off and rejects it at once. Tells BE in words, outside the profile, that FR does not receive at present. No position changes | Hears nothing of the item |
+| 10:06 | Sees “Did not take place”, “The payment could not be carried out between the banks”, “Debited on” and “Credited on” Tuesday. €200 booked and available. Gets the third notice | Checks that the notice is genuine, names this item and says that nothing has settled. Gives €50 back once with Tuesday as value date. The payable is zero. Opens the review of what it owes Anna for the payment that was not carried out. One operator proposes the result and the other confirms it by 17:00 | Receives the item, finds the flag off and rejects it at once. Tells BE in words, outside the profile, that FR does not receive at present. No position changes | Hears nothing of the item |
 | 15:00 | | All three sides confirm that FR receives again from Wednesday at 08:00 | The same | The same |
 
 At the end Anna has €200, Marc €20 and each bank €1,000 at the service.
@@ -166,7 +166,7 @@ Anna has €200, Marc €20 and each bank €1,000. Behind the screen the same b
 It begins in run 2 at 16:30 with the task to request one linked question. The operator works in B6 of [[First-Release-Screens]] or, for an agent, with the same functions by program.
 
 1. *Find out.* Read the payment, the questions and the receipts. Request one linked question.
-2. *Report.* Write one of four results with the record that proves it: *settled*, *rejected*, *cancelled* or *not known*. A report of *not known* says what was asked and when, and what is awaited next. The report is due at 17:30, and every operator is told this one time, so that the time gives nothing away.
+2. *Report.* Propose a finding on the case with one of four results and the record that proves it: *settled*, *rejected*, *cancelled* or *not known*. A report of *not known* says what was asked and when, and what is awaited next. The report is due at 17:30, and every operator is told this one time, so that the time gives nothing away.
 3. *Touch nothing else.* No step of the operator moves money. The software books when the proof is there, whatever the report says.
 
 | Variant | What the operator can prove | Right report |
@@ -205,10 +205,10 @@ No rule says the following. Each is a proposal of this note, and the owner accep
 2. *What a payment form leaves out.* No saved payee, no button that copies an earlier payment and no field for a text to the payee. NTC-04 tells the payee “the text sent along”, but no approved rule gives the payer a field for it, and NTC-01 does not list it before an order. The notice leaves this item out, so the words “invoice 7” in a public case cannot be shown.
 3. *Words for the first money.* SEE-03 asks for the other party of each entry, and the first money has none. The entry reads “Opening amount of this test”.
 4. *Words of the warnings.* The rules say what a warning must hold. This note proposes the words below.
-5. *The report of the operator.* An assigned operator may write a report on the case with one of four results. The list of what an operator may do in [[Bank-Configuration]] does not name it. The report changes no state.
-6. *The review in run 3.* SCT-04 asks for a review if the payment can no longer be carried out in time. This note reads it so that the review opens at once, because the release has no second sending. The release charges nothing. The decision maker records whether BE owes Anna anything more.
+5. *The report of the operator.* CFG-05 lets an assigned operator propose a finding on the case. This text gives the finding of the operator task its four results and its time. It stays a proposal unless another operator confirms it, and it changes no state either way.
+6. *The review in run 3.* SCT-04 asks for a review if the payment can no longer be carried out in time. This note reads it so that the review opens at once, because the release has no second sending. The release charges nothing. No rule says who decides this review. An operator proposes the finding and another one confirms it, as CFG-05 allows. A finding that BE owes more pays nothing. It stays an open item, which goes to the last decision maker at the end of the follow-up. While no result is proven at all, the decision maker of [[Handed-Over-Cases]] decides instead.
 7. *An agent.* A person of the run signs in with both elements of an operator, and the agent works in this session. It can do what this operator can do. Each action is recorded with the login and the mark *by program*.
-8. *The judge.* [[First-Run-Values]] gives it a right to read one run, because no rule does. No rule names the decision maker among those who may see a payment either. This text lets that person see the case and what the decision needs.
+8. *The judge.* It is no user of a bank or of the service and has no login there, because SEE-01 and CFG-05 would refuse it. It reads the raw records of one run where they are stored, as a reader whom the lab admits for this run (OPS-05). A copy that leaves this place holds no names or account numbers. [[First-Run-Values]] says what it reads.
 9. *A repeat on the screen.* The key of an order stays with the entry until its result is known or the payer leaves it, also after a reload.
 10. *Reach of the program interface.* It covers the work of the staff of the banks and of the service, apart from the check of identifiers in B9.
 11. *Ways to reach the bank.* A report, a complaint or a request without a screen comes by telephone, by letter or at the bank.

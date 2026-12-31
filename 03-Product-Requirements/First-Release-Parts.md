@@ -73,4 +73,4 @@ This list names what crosses a border. Fields and formats belong to the design a
 | Declare the customers, the names that match, the signs of crime money, the opening positions and the first money, with their IDs and times | CUS-01, NCK-02, CHK-01, BOK-03 |
 | Lose or hold back messages on the way only as declared. In a rehearsal the service itself holds back, doubles or leaves out what is declared. Each is recorded with its time | SVC-08 |
 | Say for each sign-in whether each element was right, and deliver or lose an e-mail or a letter as declared | CUS-05, NTC-05 |
-| Hold the independent count and give the judge its reading right | OPS-04, OPS-05 |
+| Hold the independent count and let the judge read the records where they are stored | OPS-04, OPS-05 |

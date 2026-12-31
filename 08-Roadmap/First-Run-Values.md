@@ -23,7 +23,7 @@ Nobody has two of these roles at one party, and nobody works for two parties.
 
 | Party | People |
 |---|---|
-| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments, start the day and are also the close operator and the reviewer of a cut. Each of them can do either task. Whoever worked on the item in run 2 does not review it. An agent that does the operator task works in the session of one operator, and the record marks its actions as made by a program |
+| BE and FR, each | Two administrators, two reserve approvers, one last decision maker with a deputy, one auditor, two operators, two people of compliance. The two operators work on payments, start the day and are also the close operator and the reviewer of a cut. Each of them can do either task. Whoever proposed a finding on the item in run 2 or its variants does not review the cut. Whoever only confirmed it may. An agent that does the operator task works in the session of one operator, and the record marks its actions as made by a program |
 | Service | Three people, see [[Service-Setup]] |
 | Customers | *Anna Peeters* at BE and *Marc Petit* at FR. Both are adults, live in the country of their bank, have one open sole account in EUR and one login that was handed over in person. The run declares their identity as checked |
 
@@ -118,7 +118,8 @@ The report of the operator is due at 17:30 in the second run and in both variant
 |---|---|---|
 | Staff of a bank | Each person is named by an identifier of the bank and the role, which is also the name on a screen: *BE-ADM-1* and *BE-ADM-2* for the administrators, *BE-RES-1* and *BE-RES-2* for the reserve approvers, *BE-DEC-1* and *BE-DEC-2* for the last decision maker and the deputy, *BE-AUD-1*, *BE-OPS-1*, *BE-OPS-2*, *BE-CMP-1* and *BE-CMP-2*. The same with *FR* at FR | SYS-01, CFG-05 |
 | Staff of the service | *SVC-P-1*, *SVC-P-2* and *SVC-P-3* | SVC-01 |
-| Who decides a case under HND-01 and the review of what a bank owes a payer | The last decision maker, or the deputy. The review in the third run is decided on Tuesday by 17:00, and in the first variant of the operator task on Wednesday by 10:00 | HND-03, SCT-14 |
+| Who decides a case under HND-01 | The last decision maker, or the deputy | HND-03 |
+| Who decides what a bank owes a payer after a proven rejection or cancellation, or for an order that never left | One assigned operator proposes the finding and the other confirms it. The review in the third run is decided on Tuesday by 17:00, and in the first variant of the operator task on Wednesday by 10:00 | CFG-05, SCT-04, SCT-14 |
 | Which operator gets a case | The first operator for a payment and for a statement, the second for a login, a name check and an admission. The other one confirms or takes over | CFG-05 |
 | Parties | *BANK-BE*, *BANK-FR* and *SERVICE-1* as IDs. The network addresses belong to the technical design | LAU-02, MSG-03 |
 | Second path and telephone | Invented lines of the run: one between each two parties, one from each bank to its customer and one to each bank that is answered at every hour | KEY-02, CUS-06 |
@@ -176,7 +177,7 @@ A shorter time in another rule is not changed by these values. OPS-08 and OPS-09
 
 ## What a judge may see
 
-The judge reads the books, messages, records, alerts and settings of both banks and of the service, and the declarations on this sheet. It has a login of its own at each party that can only read and is limited to this run. It cannot order, confirm, change a setting or send. Each access, allowed or denied, is recorded under OPS-05.
+The judge reads the books, messages, records, alerts and settings of both banks and of the service, and the declarations on this sheet. It is no user of a bank or of the service and has no login there. The lab admits it as a reader of the raw records of this run at the place where each party stores them. It cannot order, confirm, change a setting or send. Each access, allowed or denied, is recorded under OPS-05.
 
 It compares each store with the independent count of OPS-04 and with a separate source for the content, such as the outside record of the bank or the records of the service. It writes down the build, the version of the scenario, the starting state and the reasons of its verdict, as [[Independent-Judge]] proposes.
 
