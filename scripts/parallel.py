@@ -127,6 +127,28 @@ def choice_rows(text):
     return {int(m[1]): m[2] for m in re.finditer(r"^\| *[*`]*(\d+)[*`]* *\|(.*)$", text, re.M)}
 
 
+def check_retired(root, base, staged=False):
+    """Refuse a new question with the number of another one that main once held, because an old answer or a chat can still name it."""
+    now = show(root, "" if staged else "HEAD", CHOICES)
+    held = show(root, base, CHOICES)
+    if now == held:
+        return
+    row = r"^[+-]?\| *[*`]*([A-Z]?\d+|[A-Z])[*`]* *\|([^|\n]*)"
+    asked = r"^## Asked and waiting$.*?(?=^## |\Z)"
+    before = {number for number, _ in re.findall(row, held, re.M)}
+    past = git(root, "log", base, "--diff-merges=first-parent", "-p", "-U0", "--format=", "--", CHOICES)
+    # A row such as "146 to 148" sums up what was answered. The open row of such a question may stay for its details, but no new one takes its number.
+    known = {str(n): set() for first, last in re.findall(r"^[+-]?\| *[*`]*(\d+)[*`]* *(?:to|and|[-–]) *[*`]*(\d+)[*`]* *\|", held + "\n" + past, re.M)
+             for n in range(int(first), min(int(last), int(first) + 100) + 1)}
+    for number, words in re.findall(row, past, re.M):
+        known.setdefault(number, set()).add(" ".join(words.split()))
+    reused = [number for number, words in re.findall(row, re.sub(asked, "", now, flags=re.M | re.S), re.M)
+              if number not in before and number in known and " ".join(words.split()) not in known[number]]
+    if reused:
+        raise ValueError(f"Owner-Choices gives {', '.join(reused)} to a new question, but another one had this number before. "
+                         "Take a free number from `shift_left.py ids choice`. If the old question comes back, use its old words first")
+
+
 def report_choices(root):
     """Name the next free number and the new numbers here that another branch gives to another question."""
     here = (root / CHOICES).read_text(encoding="utf-8")

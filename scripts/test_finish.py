@@ -181,6 +181,36 @@ class DeliveryTests(unittest.TestCase):
                      b"redis" + b"://:" + value + b"@host"):
             self.assertTrue(self.found(text), text)
 
+    def test_more_marked_keys(self):
+        word, number = b"a1B2c3D4e5F6g7H8", b"a1b2c3d4" * 4
+        for mark, rest in ((b"glptt", b"-" + word + b"_-ab"), (b"doo_v1", b"_" + number), (b"glsa", b"_" + word * 2), (b"glc", b"_" + word * 2),
+                           (b"hvs", b"." + word * 2), (b"dapi", number), (b"lin_api", b"_" + word * 2), (b"ntn", b"_" + word * 3), (b"PMAK", b"-" + number),
+                           (b"sntrys", b"_" + word * 2), (b"dp.pt", b"." + word * 2), (b"rubygems", b"_" + number), (b"dckr_pat", b"_" + word * 2),
+                           (b"figd", b"_" + word * 2), (b"ATATT3", word * 2), (b"sbp", b"_" + number), (b"sq0atp", b"-" + word + b"abcd"), (b"HRKU", b"-" + word * 2),
+                           (b"SK", number), (b"key", b"-" + number), (b"123456789", b":AA" + word * 2 + b"x"), (word[:14], b".atlasv1." + word * 2),
+                           (b"FlyV1 fm2", b"_" + word * 2), (b"PuTTY-User-Key", b"-File-3: ssh-ed25519"), (b"discord.com/api", b"/webhooks/" + b"1" * 18)):
+            for before in (b"", b'"', b"=", b"/", b" "):
+                self.assertTrue(self.found(before + mark + rest), mark)
+        for text in (b"the key-turn of 2026", b"RISK" + number, b"monkey-" + number, b"dp.example.org", b"https://discord.com/api/webhooks/ID", b"ntn_", b"12:AA"):
+            self.assertFalse(self.found(text), text)
+
+    def test_everyday_words_need_a_value_with_a_digit(self):
+        value = b"Tr0ub4dor.3x"
+        for name in (b"sec" + b"ret", b"TO" + b"KEN", b"DB_TO" + b"KEN", b"SESSION_SEC" + b"RET", b"creden" + b"tial"):
+            for text in (name + b"=" + value, name + b": " + value, name + b' = "' + value + b'"', b'{"' + name + b'": "' + value + b'"}', b"export " + name + b"='" + value + b"'"):
+                self.assertTrue(self.found(text), text)
+            for rest in (b": a word that only the customer knows", b'="only-words"', b"=${TOKEN_1_FROM_VAULT}", b"=changeme", b"=next(tokens)", b": S077 Article 51", b": see BOK-05",
+                         b'": "a note with 3 words"', b"=row1.value()", b" 12345678"):
+                self.assertFalse(self.found(name + rest), name + rest)
+        for text in (b"Authori" + b"zation: Bearer " + value + b"y", b'"authori' + b'zation": "Basic ' + value + b'=="', b"-H 'Authori" + b"zation: token " + value + b"'"):
+            self.assertTrue(self.found(text), text)
+        for text in (b"Authorization: Bearer <your token>", b"Authorization: basic checks of 12 banks", b"Authorization: Bearer $TOKEN", b"the authorization: a token shows 12345678"):
+            self.assertFalse(self.found(text), text)
+
+    def test_the_hosted_check_reads_the_history_too(self):
+        text = (Path(validate.__file__).parents[1] / ".github/workflows/research.yml").read_text(encoding="utf-8")
+        self.assertIn("run: python3 -B scripts/validate.py HEAD\n", text)
+
     def test_code_and_sentences_about_secrets_pass(self):
         name = b"pass" + b"word"
         for rest in (b"=os.environ[1]", b"=get_password()", b"=settings.password.value()", b"=${PASSWORD_FROM_VAULT}", b"=<your password>", b"=$PASSWORD_VALUE",
@@ -195,7 +225,8 @@ class DeliveryTests(unittest.TestCase):
     def test_long_lines_stay_quick(self):
         start = time.perf_counter()
         for text in (b"eyJ" * 100000, b"sk-" + b"a-" * 200000, b"://" * 100000, b"a://b" * 80000, b"SG." * 100000, b"-----BEGIN " * 40000,
-                     b"password" * 50000, b"password=" + b"a" * 400000, b"password=aaaaaaaa(" * 20000, b"x://" + b"a" * 400000):
+                     b"password" * 50000, b"password=" + b"a" * 400000, b"password=aaaaaaaa(" * 20000, b"token=" * 60000, b"secret" * 60000, b"key-" * 100000, b"token" + b" " * 400000, b"1234567890:" * 40000, b"a1B2c3" * 70000,
+                      b"x://" + b"a" * 400000):
             self.found(text)
         self.assertLess(time.perf_counter() - start, 10)
 

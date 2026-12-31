@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 import parallel
 import research
+import shift_left
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = parallel.GOV + "/Source-Registry.md"
@@ -269,6 +270,21 @@ class ChoiceTests(Repository):
         self.git("update-ref", "refs/remotes/origin/mine", "HEAD")
         self.commit((parallel.CHOICES, self.base.replace("at once", "later") + "| 23 | Better words |\n"))
         self.assertTrue(self.output(parallel.report_ids, ["choice"])[0])
+
+    def test_a_new_question_takes_no_number_of_an_old_one(self):
+        for row, good in (("| 20 | Another? |", False), ("| **20** | Another? |", False), ("| 20 | Dropped? |", True), ("| 10 | Another? |", False),
+                          ("| 21 | Another? |", True), ("| 7 | Reworded? |", True), ("| 8 | Never used? |", True), ("\n## Asked and waiting\n\n| 20 | 1 May |", True)):
+            with self.subTest(row):
+                self.git("reset", "-q", "--hard", "main")
+                text = self.base.replace("| 7 | Pay at once? |\n", "") if "| 7 |" in row else self.base
+                self.commit((parallel.CHOICES, text + row + "\n"))
+                if good:
+                    parallel.check_retired(self.root, "main")
+                else:
+                    with self.assertRaisesRegex(ValueError, "to a new question"):
+                        parallel.check_retired(self.root, "main")
+                    with self.assertRaisesRegex(ValueError, "to a new question"), redirect_stdout(StringIO()):
+                        shift_left.check_diff("main", root=self.root)
 
     def test_the_vault_check_refuses_a_number_that_stands_twice(self):
         self.commit(("scripts/check_vault.py", (ROOT / "scripts/check_vault.py").read_text(encoding="utf-8")),

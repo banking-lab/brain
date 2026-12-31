@@ -2,7 +2,7 @@
 
 Which registered source changes which other one. [[Source-Registry]] marks a source that only changes another text, but not which one. A note could therefore cite the old text alone while the change stood in the registry. This table closes that gap. It lies outside the registry so that a new row undoes no approval.
 
-Run `python3 -B scripts/research.py --amended` for every place that cites a changed article in a note that names neither the newer source nor a note that compares both. The delivery check names the new ones. Read the newer text at each place:
+Run `python3 -B scripts/research.py --amended` for every place that cites a changed article in a note that names neither the newer source nor a note that compares both. The delivery check names the new ones. It also names a new citation in a note that is already quiet, each place that a mention or a settled place makes quiet now, and articles that a row loses. Read the newer text at each place:
 
 - If it changes what the note says, correct the note. For an approved text follow **End an approval** in [[Definition-Of-Ready]].
 - If it changes nothing there, name the newer source in the note and say why in a few words. If an approved rule set rests on the note, even this small edit can end the approval. Add a line under **Settled places** instead and leave the note alone.
