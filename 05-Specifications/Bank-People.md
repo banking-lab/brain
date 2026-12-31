@@ -127,7 +127,7 @@ An accountant who audits a *customer* and asks this bank about a balance is some
 6. *Until when.* The right ends on the day in the mission. The supervisor can name a later day. If the mission names none, the desk asks at the end of every month, as a secret item in the list of dated steps, whether the right is still needed. The inspector's word that the inspection has ended ends it at once.
 7. *Customers and other banks.* Nobody tells them of the inspection. If a customer asks whether an authority looked at their data, the one text in [[Authority-Questions]] applies. No inspector sees the store of another bank through this one.
 8. *The report.* It goes to management. The auditors may see it if the supervisor allows it or a law says so. Nobody passes it on to somebody outside without the agreement of the supervisor. At FR the law says so, and at BE for a report that the supervisor has marked as confidential. For the rest and at MA it is a local choice.
-9. *Nothing disappears.* From the notice of an inspection until its end the bank erases nothing that the inspection may need, with the exception at MA that **How long it stays** in [[Reporting-A-Wrong]] names, as point 5 of **Receipt** in [[Authority-Questions]] says for a request.
+9. *Nothing disappears.* From the notice of an inspection until its end the bank erases nothing that the inspection may need, as point 5 of **Receipt** in [[Authority-Questions]] says for a request. For a report of a wrong at MA **How long it stays** in [[Reporting-A-Wrong]] names an exception.
 
 ## If the record of rights fails
 
