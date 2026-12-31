@@ -12,6 +12,26 @@ Independent agents read the accepted version before the question and found nothi
 
 The acceptance approves no rule and no building. If a text differs from a rule, the rule decides.
 
+## 2026-12-31 — An instant payment without a result: it counts, and no new hold
+
+The owner chose “Count it, and place no new hold” on the question “Choose what the lab does with an instant payment without a result”. This answers questions 132 to 135 for the lab and gives G002 a careful result under [[Careful-Results]]. The exact words, in a file beside the question, were:
+
+- Question 132: “A payment counts for the calendar day on which the bank received the order, in the local time of BE and FR. A result that arrives on a later day changes nothing in the limit of that later day.”
+- Question 133: “All instant payments from one account share one daily limit, whatever app, website or branch the order comes from.”
+- Question 134: “The bank counts an instant payment that has no result after ten seconds toward the daily limit of its day, as it did before. After a success it goes on counting it. As soon as a failure is known, it stops. It refuses an instant order that would exceed the limit. If the order fails only because of the open payment, the bank says so at once. It always says how to raise the limit, and a new limit counts at once unless the customer has chosen a delay.”
+- Question 135: “After ten seconds without a result the bank makes the money usable again and places no new hold for that payment, whatever the contract says. If the payment turns out to have arrived, the bank debits nothing by itself and asks the customer for the money.”
+
+The card had two other options. “Don't count it, and place no new hold” had these words for question 134: “The bank counts an instant payment toward the daily limit of its day while it waits for the result. If there is no result after ten seconds, it stops counting it. When a success becomes known on the same day, the bank counts the payment from then on, and it tests every later instant order with it. An order that it accepted before stays valid.” “Count it, and allow an agreed hold” had these for question 135: “After ten seconds without a result the bank makes the money usable again. It may then place a new hold for that payment only if the customer agrees to it for this payment after the ten seconds, and this agreement also covers the later debit. The hold ends when the customer asks, when a failure is known and at the latest 24 hours after it was placed. If a success becomes known while the hold stands, the bank debits the held amount once. After the hold it debits nothing by itself and asks the customer for the money.” The owner chose neither. The file also named the other choices for questions 132 and 133, the day on which the success becomes known and one limit for each customer over all accounts. The card offered neither. It said that every option counts by the day of the order and sets one limit for each account.
+
+The card said that this is a lab result and not confirmed law, that the customer never exceeds the daily limit, that an order of €50.01 can be refused and that the bank can lose the €50 if it arrived. The file added that the European Commission expects a customer without a result to be able to pay again, so a court could decide otherwise. One rare exception was named in neither, see step 4 in [[Open-Payment-Limit]]. The question of law stays open. A lawyer checks it before any real use, and the new EU rules on limits will need a new text.
+
+The choice approves no rule. [[Open-Payment-Limit]] drafts LIM-02 and LIM-03 from these words.
+
+- Owner picked LR001 for LIM-03 57ce7a9861d2ab4b1d5278294a5073286cafdbfda58283d1c43c30ef7ef25a98
+- Owner picked LR002 for LIM-03 7c0d8092c2c637d2907281ddcd98d53759a29cb768fb81378db73fa73e93f54e
+- Owner picked LR003 for LIM-03 28f73ea7ce946dba1fc5d0187da39fbffd0b0b901e1cc86e23d9b84de5d06d23
+- Owner picked LR004 for LIM-03 0157c1853cf7ef012eb3ad8aeabff197dd8af12db71a97f5edb97f91f844ccf7
+
 ## 2026-12-31 — Missing data of a payment with Morocco: three working days
 
 The owner chose “Three working days at all banks” on the question “Choose how long a bank waits for missing payer data from Morocco payments”. This answers question 136 for a later release. The exact words, in a file beside the question, were:
