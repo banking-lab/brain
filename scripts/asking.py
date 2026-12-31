@@ -6,18 +6,22 @@ from functools import cache
 from hashlib import sha256
 import json
 import re
+import subprocess
 
 if __package__:
     from . import research
+    from .careful import HIDDEN
     from .decision_research import blank
 else:
     import research
+    from careful import HIDDEN
     from decision_research import blank
 
 NOTE = "09-Research-Governance/Owner-Questions.md"
 CHOICES = "07-Decisions/Owner-Choices.md"
 CLOSED = ("## Already answered", "## Asked and waiting")
 LIMIT = 200
+RESULT = re.compile(r"[*_`]*(pending|objected|passed)\b", re.I)
 # These change with every delivery and say nothing about one choice.
 MOVING = {"Decision-Log", "Harness-Findings", "Owner-Choices", "Owner-Questions", "START"}
 KEY = r"OQ[0-9]{3,}"
@@ -30,6 +34,10 @@ TARGET = re.compile(r"(" + research.RULE + r")|choice (" + NUMBER + r")|\[\[([^\
 def tables(text):
     """Return the questions, their readings and what is wrong with the rows. No row may vanish without a message."""
     questions, readings, errors = {}, defaultdict(list), []
+    hidden = HIDDEN.search(re.sub(r"`[^`\n]+`", "", text))
+    if hidden:
+        errors.append(f"the note holds a code block, a formula, a comment, an HTML tag or a link in angle brackets ({hidden[0].strip()}). "
+                      "A row in it would count unseen, so write plain text")
     for number, line in enumerate(text.splitlines(), 1):
         if "|" not in line or not set(line) - set("|-: \t"):
             continue
@@ -169,8 +177,77 @@ def subjects(cell):
     return set(re.findall(rule, cell)) | {"choice " + w for w in words if re.fullmatch(NUMBER, w)}
 
 
+def overlap(one, other):
+    return bool(set(split(one.covers)) & set(split(other.covers)))
+
+
+def loose(text):
+    """Return the questions and readings of an earlier text, also those in damaged rows. A repair must not hide a reader.
+
+    A reading whose ID or question cannot be told stands under an empty ID."""
+    questions, readings, errors = tables(text)
+    if not errors:
+        return questions, readings
+    good = {(key, *row) for rows in (questions.items(), ((k, r) for k, rs in readings.items() for r in rs)) for key, row in rows}
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if "|" not in line or tuple(cells) in good or cells[0] == "Question" or not set(line) - set("|-: \t"):
+            continue
+        key = re.search(KEY, cells[0])
+        result = next((m[1].casefold() for c in cells[1:] if (m := RESULT.match(c))), None)
+        if result:
+            # The cell of the ID can be missing altogether.
+            name = cells[1] if key or not cells[0] or len(cells) > 6 else cells[0]
+            if not re.fullmatch("[0-9a-f]{7,64}|-", name):  # Then the name itself is missing, and nobody can be asked for.
+                readings[key[0] if key else ""].append(Reading(name, "", "", "", result, ""))
+        elif key and len(cells) > 1:
+            questions.setdefault(key[0], Question(cells[1], "", ""))
+    for key in readings.keys() - questions.keys() - {""}:
+        readings[""] += readings.pop(key)
+    return questions, readings
+
+
+def dropped(now, texts):
+    """Name the readers of an earlier text who stand in no row any more. A question that got a new ID keeps its readers."""
+    questions, readings = loose(now)  # A row that is damaged now is not gone, and no answer passes before its repair.
+    gone = {}
+    for text in texts:
+        before, rows = loose(text)
+        for key, found in rows.items():
+            question = before.get(key)
+            here = {r.reader for k in readings if k not in questions or not question or overlap(questions[k], question) or k == key for r in readings[k]}
+            for r in found:
+                # A pass can go with its question, but not alone, because its risks would go too.
+                if r.reader not in here and (question and key in questions and overlap(questions[key], question) or r.result != "passed"):
+                    gone.setdefault((key or "a damaged row", r.reader), r.result)
+    return [f"{reader} on {key} ({result})" for (key, reader), result in sorted(gone.items())]
+
+
+def owed(key, now, texts):
+    """Name the readers with an unfinished result on a question about the same rule, choice or note, now or before, who never passed one.
+
+    Without this a second question that leaves them out would look finished."""
+    questions, readings, _ = tables(now)
+    found = {}
+    for text in [now, *texts]:
+        others, rows = loose(text)
+        for other, question in others.items():
+            if not overlap(question, questions[key]):
+                continue
+            passed = {r.reader for k in {key, other} & questions.keys() if overlap(questions[k], questions[key])
+                      for r in readings[k] if r.result == "passed"}
+            for r in rows.get(other, ()):
+                if r.result != "passed" and r.reader not in passed:
+                    found.setdefault((other, r.reader), r.result)
+    return [f"{reader} on {other} ({result})" for (other, reader), result in sorted(found.items())]
+
+
+def known(root, commit):
+    return subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=root, stderr=subprocess.DEVNULL).returncode == 0
+
+
 def check(root, base, staged):
-    """Refuse a new answer, or a new row of an asked question, whose question was not finished in an earlier commit."""
+    """Refuse a lost reader, and a new answer or a new row of an asked question that was not finished in an earlier commit."""
     import approvals
     import parallel
     from careful import PICK
@@ -195,6 +272,28 @@ def check(root, base, staged):
     def ended(name, rev):
         return [line for line in show(name, approvals.LOG).splitlines() if rev and line.startswith("- Withdrawn") and rev in line]
 
+    # The rows can be older than the text that they name, so every commit of this branch counts. On main the note tells which ones do.
+    commits = list(dict.fromkeys(parallel.git(root, "rev-list", "HEAD", "--not", base).split()[:LIMIT] + [base, fork] + parallel.git(
+        root, "rev-list", "--first-parent", base, "--", NOTE).split()[:LIMIT]))
+    texts = list(dict.fromkeys(show(commit, NOTE) for commit in commits))
+    if show(now, NOTE) not in (show(base, NOTE), show(fork, NOTE)):
+        errors = tables(show(now, NOTE))[2]
+        if errors:
+            raise ValueError(f"{NOTE} has damaged rows, so a reader could be overlooked: {'; '.join(errors)}")
+        # What main got after this branch started is not lost here.
+        own = parallel.git(root, "rev-list", "HEAD", "--not", fork).split()[:LIMIT] + [fork] + parallel.git(
+            root, "rev-list", "--first-parent", fork, "--", NOTE).split()[:LIMIT]
+        gone = dropped(show(now, NOTE), dict.fromkeys(show(commit, NOTE) for commit in own))
+        if gone:
+            raise ValueError(f"{NOTE} no longer holds these readers: {', '.join(gone)}. Put each row back with the last result. A reader who "
+                             "objected or has not answered stays until that reader passes the text. If the question got another ID, "
+                             "copy the row there. The name of the reader must stay exactly as it was")
+        old = {row for name in (base, fork) for rows in tables(show(name, NOTE))[1].values() for row in rows}
+        made_up = sorted({r.commit for rows in tables(show(now, NOTE))[1].values() for r in rows if r.result == "passed" and r not in old
+                          and not (re.fullmatch("[0-9a-f]{7,40}", r.commit) and known(root, r.commit))})
+        if made_up:
+            raise ValueError(f"{NOTE} names commits that this clone does not hold: {', '.join(made_up)}. Name the commit that the reader read, "
+                             "and push or fetch its branch if it stands on another one")
     missing = at(now) - at(base) - at(fork)
     if not missing:
         return
@@ -205,10 +304,7 @@ def check(root, base, staged):
         # A damaged row can hide a reader who objected.
         raise ValueError(f"{NOTE} has damaged rows, so no new answer can be checked: {'; '.join(errors)}")
     audits, unread, reasons, states = {}, [], [], defaultdict(list)
-    # The rows can be older than the text that they name, so every commit of this branch counts. On main the note tells which ones do.
-    commits = parallel.git(root, "rev-list", "HEAD", "--not", base).split()[:LIMIT] + [base, fork] + parallel.git(
-        root, "rev-list", "--first-parent", base, "--", NOTE).split()[:LIMIT]
-    for commit in dict.fromkeys(commits):
+    for commit in commits:
         text = show(commit, NOTE)
         questions, readings, damaged = tables(text)
         for key, question in questions.items() if not damaged else ():
@@ -218,7 +314,11 @@ def check(root, base, staged):
     def ready(key, record):
         """Yield the commits before this record in which the question was finished.
 
-        Since then no reader took a result back or named another risk."""
+        Since then no reader took a result back or named another risk, and nobody waits in another question about the same thing."""
+        left = owed(key, show(now, NOTE), texts) if key in asked else []
+        if left:
+            reasons.append(f"{key} leaves out {', '.join(left)}")
+            return
         for (name, readings), found in states.items():
             if name != key or unfinished(present[key]) or set(risks(present[key])) - set(risks(readings)):
                 continue
@@ -266,6 +366,7 @@ def check(root, base, staged):
 
     missing = {record for record in missing if not supported(record)}
     if missing:
+        reasons[:] = dict.fromkeys(reasons)
         names = ", ".join(f"{kind} of {name} at {rev[:8]}" if rev else f"{kind} “{name}”" for kind, name, rev in sorted(missing))
         raise ValueError(f"No earlier commit holds a finished question for the owner behind this new record: {names}. Owner-Questions needs "
                          "the question and a pass of every reader for that exact text, committed before the answer. Since then no reader may "

@@ -75,10 +75,18 @@ def incomplete(cells):
 # For claims that a text has no rule on a point.
 LEGAL_TEXT = r"(?:texts?|laws?|codes?|articles?|decrees?|circulars?|dahir|statutes|directives?|guidelines?|regulations?|sources?|S\d{3})"
 CONTAINS = "say|name|mention|state|cover|set|speak|define|give|fix|contain|answer|address|regulate|order"
+MONEY = r"(?:money|funds?|holds?|amounts?|sums?|balances?|payable|debits?|bookings?|postings?|reserv\w*|cover|dirhams?|(?:[€$]|\bEUR|\bMAD) ?\d|\d+ (?:euros?|dirhams?))"
+# Words such as release, restore and back also describe software, copies and people, so they need money near them.
+MONEY_BACK = (r"\b(?:refund\w*|re-?credit\w*|repa(?:y|id|ys|ying|yments?)|reimburs\w*|charge-?backs?|return(?:s|ed|ing)?|reversals?)\b"
+              r"|\b(?:revers(?:e|es|ed|ing)|undo(?:es|ne|ing)?|restor(?:e|es|ed|ing|ation)|releas(?:e|es|ed|ing)|cancel(?:s|led|ling)?|lift(?:s|ed|ing)?|compensat\w*)\b[^.|]{0,40}" + MONEY +
+              r"|\b(?:revers(?:e|es|ed|ing)|undo(?:es|ne|ing)?) (?:the|a|an|this|that|its|each) (?:\w+ )?(?:payment|transfer|credit)\b"
+              r"|" + MONEY + r"[^.|]{0,40}\b(?:revers(?:ed|es)|undone|restored|released|lifted|cancelled)\b"
+              r"|\b(?:gives?|given|giving|goes|go|went|gone|gets?|got|comes?|came|pays?|paid|paying|sends?|sent|books?|booked|puts?|has|have|takes?)\b[^.|]{0,40}\bback\b(?=[^|]*" + MONEY + ")"
+              r"|" + MONEY + r"[^.|]{0,60}\bback\b"
+              r"|\bcredits? the (?:[^.|]{1,20} to the )?(?:payer|payee|customer|account|deposit|estate)\b")
 PROMPTS = {
     "Money given back": (
-        (r"\b(refund\w*|re-?credit\w*|restor\w*|releas\w*|payable|return(?:s|ed)?)\b"
-         r"|\b(?:gives?|given|goes|go|gets?|comes?)\b[^.|]{0,40}\bback\b|\bcredits? the (?:[^.|]{1,20} to the )?(?:payer|payee|customer|account|deposit|estate)\b|\blift\w* (?:\w+ ){0,2}hold\b",),
+        (MONEY_BACK,),
         "For each sentence that gives money back, find every other sentence in any note that can do so for "
         "the same payment. Run each pair in both orders with amounts. What if the money is already back?"),
     "Lifecycle review": (

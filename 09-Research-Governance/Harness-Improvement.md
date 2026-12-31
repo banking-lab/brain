@@ -66,7 +66,7 @@ Git joins both sides of [[Harness-Findings]] in a local merge. Only append entri
 
 When main moves after a review, merge it and repeat the full review of the new head. Run `python3 -B scripts/shift_left.py update REVIEWED_SHA` to help the reviewer. It checks that Git made each merge without a manual change. It lists the files, IDs and linked notes that the changes of both sides share, and each ID that one side changed while the other changed a file that names it on an untouched line. It counts every ID in a range such as MSG-01 to MSG-09, and for changed prose its paragraph and nearest heading. A table row stands alone. It does not compare names in code, links on untouched lines or the findings log. An empty list does not clear the update, because two notes can contradict each other without sharing an ID.
 
-Local validation remembers the last snapshot that passed and skips an identical one on the same day. The commit, push and merge steps then share one run. The scan of earlier commits for credentials always runs, and the hosted check never uses this memory.
+The hosted check looks for credentials in every commit that main does not hold, not only in the last state. Local validation remembers the last snapshot that passed and skips an identical one on the same day. The commit, push and merge steps then share one run. The scan of earlier commits for credentials always runs, and the hosted check never uses this memory.
 
 ## Delivery check
 

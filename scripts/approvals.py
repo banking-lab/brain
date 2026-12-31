@@ -608,12 +608,26 @@ def amended_citations(root, base, tree):
         more = f" and {len(new) - 8} more" if len(new) > 8 else ""
         yield (f"{'; '.join(new[:8])}{more}. Read the newer text. If it changes what the note says, correct the note. If not, name the "
                "newer source there and say why. If an owner approval rests on the note, use the table of settled places in Source-Changes instead.")
+    silent = {key: places[len(old.quiet.get(key, ())) + (0 if key in now.found else len(old.found.get(key, ()))):] for key, places in now.quiet.items()}
+    silent = amended.describe(silent)
+    if silent:
+        more = f" and {len(silent) - 8} more" if len(silent) > 8 else ""
+        yield (f"{'; '.join(silent[:8])}{more}. The note names the newer source elsewhere or stands under Settled places, so this is not "
+               "asked again. Did anybody read the newer text for this new citation?")
+    settled = amended.describe({key: places for key, places in now.quiet.items() if key in old.found})
+    if settled:
+        more = f" and {len(settled) - 8} more" if len(settled) > 8 else ""
+        yield (f"{'; '.join(settled[:8])}{more}. From now on this counts as compared, because of one mention or a settled place for the whole "
+               "note. The reviewer should see that each place was read against the newer text.")
     new = sorted(set(now.unsorted) - set(old.unsorted))
     if new:
         yield f"Say in Source-Changes which registered source these change, or put a dash: {', '.join(new)}."
     lost = sorted(old.pairs - now.pairs)
     if lost:
         yield f"Source-Changes no longer says that {', '.join(f'{newer} changes {older}' for newer, older in lost)}. Its places are not checked any more."
+    lost = amended.cut(old, now)
+    if lost:
+        yield f"Source-Changes no longer says that {'; '.join(lost)}. Its places are not checked any more. Give the reason in the pull request."
 
 
 def warn(root, base, staged):

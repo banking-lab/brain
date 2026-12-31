@@ -160,3 +160,50 @@ class AmendedTests(TestCase):
                      self.source + "\n" + self.newer + "\n" + self.newer.replace("S002", "S003").replace("newer", "third")
                      .replace("Section 1", "Section 1. Form: amending")))
         self.assertIn("Say in Source-Changes which registered source these change, or put a dash: S003.", warned())
+
+    def test_delivery_names_what_one_mention_or_a_settled_place_keeps_quiet(self):
+        def warned():
+            return " ".join(approvals.amended_citations(self.root, "main", "HEAD"))
+
+        table = (self.root / amended.NOTE).read_text(encoding="utf-8")
+        settled = table + "\n\n| Note | Newer text | What was compared |\n|---|---|---|\n| [[Owner]] | S002 | Only a date changes |"
+        self.write(OWNER, "S001 Article 4\nS001 Article 9")
+        self.git("init", "-q", "-b", "main")
+        self.commit()
+        self.git("checkout", "-qb", "task")
+        cites = f"{OWNER}:1 cites S001 Article 4, which S002 changes; {OWNER}:2 cites S001 Article 9"
+        for change in ((OWNER, "S001 Article 4\nS001 Article 9\n\nS002 is newer."), (OWNER, "S001 Article 4\nS001 Article 9\nSee [[Comparison]]"), (amended.NOTE, settled)):
+            with self.subTest(change[0]):
+                self.git("reset", "-q", "--hard", "main")
+                self.commit(change)
+                self.assertIn(cites, warned())
+                self.assertIn("counts as compared", warned())
+        # The line itself names the newer text, so nothing is hidden.
+        self.git("reset", "-q", "--hard", "main")
+        self.commit((OWNER, "S001 Article 4 and S002\nS001 Article 9, unchanged in S002"))
+        self.assertEqual(warned(), "")
+        for quiet in ((OWNER, "S001 Article 4\nS002 is newer."), (amended.NOTE, settled)):
+            with self.subTest(quiet[0]):
+                self.git("checkout", "-q", "main")
+                self.commit(quiet)
+                self.git("checkout", "-q", "-B", "task")
+                self.commit((OWNER, "More\n" + (self.root / OWNER).read_text(encoding="utf-8")))
+                self.assertEqual(warned(), "")
+                self.commit((OWNER, (self.root / OWNER).read_text(encoding="utf-8") + "\nS001 Article 3"))
+                self.assertRegex(warned(), "^" + OWNER + r":\d cites S001 Article 3, which S002 changes. The note names the newer source elsewhere")
+
+    def test_delivery_names_articles_that_a_row_loses(self):
+        def warned(*rows):
+            self.changes(*rows)
+            self.commit()
+            return " ".join(approvals.amended_citations(self.root, "main", "HEAD"))
+
+        self.git("init", "-q", "-b", "main")
+        self.commit()
+        self.git("checkout", "-qb", "task")
+        for row, lost in (("3 to 5 and 9", "Article 7 bis"), ("4, 7 bis and 9", "Articles 3 to 5"), ("1 to 6, 7 bis, 9 and 12", ""), ("9, 7 bis, 3 to 5", "")):
+            with self.subTest(row):
+                text = warned(f"| S002 | S001 | - | {row} | [[Comparison]] |")
+                self.assertEqual("no longer says that S002 changes S001 " + lost in text, bool(lost), text)
+        self.assertIn("Articles 3 to 5, 7 bis, 9", warned("| S002 | S001 | circular Art | 3 to 5, 7 bis and 9 | - |"))
+        self.assertEqual("", warned("| S002 | S001 | - | 3 to 5 | - |", "| S002 | S001 | - | 7 bis and 9 | - |"))

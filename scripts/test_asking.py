@@ -4,6 +4,7 @@ from io import StringIO
 
 import approvals
 import asking
+import parallel
 import shift_left
 import test_approvals
 import test_careful
@@ -95,6 +96,10 @@ class QuestionTests(test_careful.CarefulTests):
                 ready, text = self.report()
                 self.assertFalse(ready)
                 self.assertIn(reason, text)
+        for text in ("<!--\n" + good + "\n-->", good + "\n```\n" + pending + "```\n", good + "\n%%\n" + pending + "%%\n"):
+            with self.subTest(text[:9]):
+                self.write(asking.NOTE, text)
+                self.assertIn("would count unseen", self.report()[1])
         self.write(asking.NOTE, good + "\n| Question | Reader |\n|---|---|\n\nPlain words.\n")
         self.assertTrue(self.report()[0])
         self.write(asking.NOTE, good.replace("| 1234567 |", "| soon |"))
@@ -121,7 +126,8 @@ class AnswerTests(test_approvals.ApprovalTests):
 
     def question(self, *readers, covers="ZZ-02", key="OQ001"):
         read = lambda path: (self.root / path).read_text(encoding="utf-8") if (self.root / path).is_file() else ""
-        return written(approvals.load(self.root, "HEAD"), read, covers, *(readers or [GOOD]), key=key)
+        text = written(approvals.load(self.root, "HEAD"), read, covers, *(readers or [GOOD]), key=key)
+        return text.replace("1234567", parallel.git(self.root, "rev-list", "--max-parents=0", "HEAD").split()[0])
 
     def start(self):
         """Main has the note, and the task has a new text of the rule."""
@@ -191,7 +197,7 @@ class AnswerTests(test_approvals.ApprovalTests):
             with self.subTest(row):
                 self.back("ready")
                 self.commit((asking.NOTE, self.question() + row))
-                self.passes()
+                self.refused("damaged rows, so a reader could be overlooked")
                 self.approve(new)
                 self.refused("damaged rows")
         # Repaired before the answer, it does no harm.
@@ -208,6 +214,120 @@ class AnswerTests(test_approvals.ApprovalTests):
         # The rows must stay.
         self.commit((asking.NOTE, "# Questions\n"))
         self.refused()
+
+    def test_no_reader_disappears_without_a_pass(self):
+        new = self.start()
+        lost = "no longer holds these readers: .*Second on OQ001"
+        passed = ("Second", None, "passed", "The bank may lose the money")
+        alone, both = self.question(), self.question(GOOD, passed)
+        # Another name, or another question without the reader, hides nothing.
+        others = [alone, alone.replace("| Peer", "| Third"), alone.replace("ZZ-02", "ZZ-01"), alone.replace("OQ001", "OQ002")]
+        for text in (self.question(GOOD, ("Second", "-", "pending", "-")), self.question(GOOD, ("Second", None, "objected", "none found")), both):
+            with self.subTest(text[-60:]):
+                self.back()
+                self.commit((asking.NOTE, text))
+                self.git("tag", "-f", "both")
+                self.passes()
+                for other in others:
+                    self.back("both")
+                    self.commit((asking.NOTE, other))
+                    # A question that everybody passed may go as a whole.
+                    self.refused(lost) if text != both or other in others[:2] else self.passes()
+                # The same reader under a new ID, or in the same row with another cover, is not lost.
+                for other in (both.replace("OQ001", "OQ002"), both.replace("ZZ-02", "ZZ-01"), both):
+                    self.back("both")
+                    self.commit((asking.NOTE, other), ("README.md", other))
+                    self.passes()
+        self.approve(new)
+        self.passes()
+        # Main holds the objection, and the branch takes it out.
+        self.back()
+        self.commit((asking.NOTE, both.replace("passed", "objected")))
+        self.git("branch", "-qf", "main", "HEAD")
+        self.commit((asking.NOTE, alone))
+        self.refused(lost)
+
+    def test_a_damaged_row_hides_no_reader(self):
+        new = self.start()
+        good = self.question()
+        objection = self.question(GOOD, ("Second", None, "objected", "none found"))[len(good):]
+        whole = good + objection
+        question = good.splitlines()[0]
+        for damaged in (whole.replace("| objected | none found", "| objected | none | found"), good + objection.replace("| OQ001", "| OQ1"),
+                        good + objection.replace("| OQ001 |", "|"), good + objection.replace("| OQ001 |", "| |"),
+                        whole.replace(question, question.replace("Approve it?", "Approve | it?")), good + objection.replace("| objected", "| **OQ001** | objected"),
+                        whole.replace(question + "\n", ""), whole.replace("| objected | none found", "| **Objected** again | none | found")):
+            with self.subTest(damaged):
+                self.assertTrue(asking.tables(damaged)[2])
+                self.back()
+                self.commit((asking.NOTE, damaged))
+                self.commit((asking.NOTE, good))
+                self.refused("no longer holds these readers: Second")
+                self.commit((asking.NOTE, whole))
+                self.passes()
+                self.commit((asking.NOTE, whole.replace("objected", "passed")))
+                self.passes()
+        self.approve(new)
+        self.passes()
+
+    def test_an_objection_in_a_damaged_row_counts_for_a_second_question(self):
+        new = self.start()
+        first = self.question(GOOD, ("Second", None, "objected", "none found"))
+        self.commit((asking.NOTE, first.replace("none found", "none | found")))
+        # The reader stays, but the repair turns the objection into a pass of another question.
+        self.commit((asking.NOTE, self.question(key="OQ002") + self.question(("Second", *GOOD[1:]), covers="ZZ-01", key="OQ003")
+                     + self.question(("Second", None, "passed", "none found"), covers="ZZ-01", key="OQ001")))
+        self.approve(new)
+        self.refused("OQ002 leaves out Second on OQ001 .objected.")
+
+    def test_a_branch_behind_main_loses_nobody(self):
+        self.start()
+        self.commit((asking.NOTE, self.question()))
+        self.git("branch", "-qf", "main", "HEAD")
+        rows, more = self.question(), self.question(("Second", "-", "pending", "-"), covers="choice 7", key="OQ009")
+        self.git("checkout", "-q", "main")
+        self.commit((asking.NOTE, rows + more))
+        self.git("checkout", "-q", "task")
+        self.commit(("README.md", "Other work"))
+        self.passes()
+        self.commit((asking.NOTE, rows + self.question(covers="ZZ-01", key="OQ002")))
+        self.passes()
+        self.git("merge", "-q", "-X", "ours", "-m", "main", "main")
+        self.commit((asking.NOTE, rows))
+        self.refused("no longer holds these readers: Second on OQ009")
+
+    def test_a_second_question_leaves_nobody_out(self):
+        new = self.start()
+        objected = ("Second", None, "objected", "none found")
+        for covers, passes in (("ZZ-02", False), ("choice 7, ZZ-02", False), ("ZZ-01", True)):
+            with self.subTest(covers):
+                self.back()
+                first = self.question(GOOD, objected, covers=covers)
+                self.commit((asking.NOTE, first + self.question(key="OQ002")))
+                self.passes()
+                self.approve(new)
+                self.passes() if passes else self.refused("OQ002 leaves out Second on OQ001 .objected.")
+        self.back()
+        self.commit((asking.NOTE, self.question(objected) + self.question(GOOD, ("Second", *GOOD[1:]), key="OQ002")))
+        self.approve(new)
+        self.passes()
+
+    def test_a_reading_names_a_commit_that_exists(self):
+        self.start()
+        good = self.question()
+        commit = asking.tables(good)[1]["OQ001"][0].commit
+        for name, reason in (("1234567", "does not hold: 1234567"), (parallel.git(self.root, "rev-parse", "HEAD^{tree}").strip(), "does not hold"), ("soon", "does not hold: soon")):
+            with self.subTest(name):
+                self.back()
+                self.commit((asking.NOTE, good.replace(commit, name)))
+                self.refused(reason)
+        self.commit((asking.NOTE, good.replace(commit, commit[:7])))
+        self.passes()
+        # What main holds is not read again, because a merged branch can be gone.
+        self.commit((asking.NOTE, good.replace(commit, "1234567")))
+        self.git("branch", "-qf", "main", "HEAD")
+        self.commit((asking.NOTE, good.replace(commit, "1234567") + self.question(covers="ZZ-01", key="OQ002")))
+        self.passes()
 
     def test_the_rows_may_be_older_or_newer_than_the_text(self):
         new = self.start()

@@ -28,7 +28,8 @@ jobs:
           BASE: refs/remotes/origin/${{ github.base_ref || 'main' }}
         run: python3 -B scripts/shift_left.py delivery "$BASE"
       - name: Verify snapshot and run unit tests
-        run: python3 -B scripts/validate.py
+        # The history too, because a key that a later commit removed stays readable on the branch.
+        run: python3 -B scripts/validate.py HEAD
       - name: Select next eligible audit without dispatching an agent
         run: python3 -B scripts/shift_left.py next --fresh | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash

@@ -65,34 +65,50 @@ def table(text, sources):
             problems.append(f"Source-Changes:{number} needs a plain list of articles, as in 1 to 3, 7 bis and 9")
         else:
             forms = [] if cells[2] == "-" else cells[2].split(" or ")
-            changes[cells[0]].append((cells[1], forms, articles(cells[3]).values(), set(LINK.findall(cells[4]))))
+            changes[cells[0]].append((cells[1], forms, articles(cells[3]), set(LINK.findall(cells[4]))))
     return changes, settled, problems
 
 
 class Citations:
-    """Every place that cites a changed article in a note that names neither the newer text nor a note that compares both."""
+    """Every place that cites a changed article in a note that names neither the newer text nor a note that compares both.
+
+    The places that such a name or a settled row keeps quiet stand apart, unless their own line names the newer text."""
 
     def __init__(self, root, audit):
         path = root / NOTE
         changes, settled, self.problems = table(path.read_text(encoding="utf-8") if path.is_file() else "", audit.sources)
-        self.pairs = {(newer, row[0]) for newer, rows in changes.items() for row in rows}
+        self.rows = [(newer, *row[:3]) for newer, rows in changes.items() for row in rows]
+        self.pairs = {row[:2] for row in self.rows}
         notes = {path.stem for path in root.glob("0[1-8]*/**/*.md")}
         self.problems += [f"Source-Changes settles a place in {note}, which is no note" for note, _ in sorted(settled) if note not in notes]
         self.unsorted = sorted(key for key, form in audit.forms.items() if "amending" in form and key not in changes)
-        self.found = defaultdict(list)
+        self.found, self.quiet = defaultdict(list), defaultdict(list)
         for path in sorted(root.glob("0[1-8]*/**/*.md")):
             text = path.read_text(encoding="utf-8")
             links = set(LINK.findall(text)) | {path.stem}
             for newer, rows in changes.items():
-                if (path.stem, newer) in settled or re.search(rf"\b{newer}\b", text):
-                    continue
+                known = (path.stem, newer) in settled or re.search(rf"\b{newer}\b", text)
                 for older, forms, which, compared in rows:
-                    if older not in text or links & compared:
+                    if older not in text:
                         continue
+                    places = self.quiet if known or links & compared else self.found
                     for number, line in enumerate(text.splitlines(), 1):
+                        if older not in line or re.search(rf"\b{newer}\b", line):
+                            continue
                         for name, (first, last) in cited(line, older, forms).items():
-                            if any(first <= end and start <= last for start, end in which):
-                                self.found[path.stem, older, newer, name].append(f"{path.relative_to(root)}:{number}")
+                            if any(first <= end and start <= last for start, end in which.values()):
+                                places[path.stem, older, newer, name].append(f"{path.relative_to(root)}:{number}")
+
+
+def cut(old, now):
+    """Name the articles that a row listed before and no row for the same two texts and the same part lists now."""
+    lost = []
+    for newer, older, forms, which in old.rows:
+        left = [span for a, b, f, others in now.rows if (a, b) == (newer, older) and (not f or forms and set(forms) <= set(f)) for span in others.values()]
+        names = [name for name, (first, last) in which.items() if not any(start <= first and last <= end for start, end in left)]
+        if names and (newer, older) in now.pairs:
+            lost.append(f"{newer} changes {older} {'Articles' if len(names) > 1 or ' to ' in names[0] else 'Article'} {', '.join(names)}")
+    return lost
 
 
 def describe(found):
