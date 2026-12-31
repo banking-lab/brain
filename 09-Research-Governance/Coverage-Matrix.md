@@ -583,7 +583,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACS-02 | [[Accessible-Service]] | mixed | S585 S442 S580 | ACS-01 BRO-01 BRO-03 OPN-11 | [[Accessible-Service-Cases]] |
 | ACS-03 | [[Accessible-Service]] | mixed | S585 S740 S484 | ACS-01 VOP-03 INF-10 BRO-04 | [[Accessible-Service-Cases]] |
 | ACS-04 | [[Accessible-Service]] | mixed | S585 | ACS-01 FX-03 INF-09 INF-10 PER-03 | [[Accessible-Service-Cases]] |
-| ACS-05 | [[Accessible-Service]] | mixed | S585 | LGN-01 LGN-06 FLG-02 MND-01 EXC-07 BRO-06 | [[Accessible-Service-Cases]] |
+| ACS-05 | [[Accessible-Service]] | mixed | S585 | LGN-01 LGN-06 FLG-02 MND-01 EXC-07 EXC-08 EXC-11 BRO-06 | [[Accessible-Service-Cases]] |
 | ACS-06 | [[Accessible-Service]] | mixed | S442 | ACS-01 OPN-02 OPN-04 BRO-02 | [[Accessible-Service-Cases]] |
 | ACS-07 | [[Accessible-Service]] | mixed | S585 | INF-09 INF-10 | [[Accessible-Service-Cases]] |
 | ACS-08 | [[Accessible-Service]] | mixed | S740 S484 S442 | ACS-02 CPL-01 BRO-06 | [[Accessible-Service-Cases]] |

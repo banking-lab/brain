@@ -11,7 +11,7 @@ Checked 30 December 2026 for [[Accessible-Service]]. The question was what a ban
 | S442 Charter of the Moroccan banks for persons with disabilities, 1 March 2023, pp. 1174 to 1177, Articles 2, 5, 6, 8, 9 and 10 | A person with a disability is presumed able to decide. Blind people open and use an account alone, and the bank tells them the risks. Who wishes can bring a witness or name an agent. A refusal must be readable for them and name the way to Bank Al-Maghrib. Banks publish a policy and train staff | A promise of the banks under the central bank, and no law. It gives no times and does not speak of people who never learned to read |
 | S580 Moroccan code of obligations, Articles 426 and 427 | A private document needs the person's own hand. People who cannot read or write need a notary or another officer | It names no payment order. That a blind person who can sign falls outside Article 427 is a reading, which the charter supports |
 | S660 GDPR, Article 9 | Data on health may be processed only on a listed ground, such as an express agreement for a named purpose | That “texts by sound” is data on health is a careful reading |
-| S442 Law 09-08, Articles 1 and 21 | Data on health are sensitive. They need a permission by law or from the data authority, with the express agreement of the person | What such a permission would cover at a bank was not read |
+| S442 Law 09-08, Articles 1 and 21 | Data on health are sensitive. They need a permission by law or from the data authority, with the express agreement of the person. A permission can also be given without it if the data are indispensable for a legal duty of the bank | What such a permission would cover at a bank was not read |
 | S741 Belgian charter on a universal banking service, 2021 | Banks offer consumers who do not use digital services 60 orders by hand and 24 withdrawals a year for at most €60 | An agreement and no law, read through a page reader. The federation reports an extension to 2031 at €62.50 on its website |
 
 No text was found on the language that a bank must speak at the counter, on two versions that differ, or on a helper who knows a code.
@@ -25,6 +25,10 @@ No text was found on the language that a bank must speak at the counter, on two 
 | [[Customer-Information]], points 7 and 9 | A letter counts after five days, and point 9 says the opposite for a person who cannot read it. Without an end | Point 9 comes first, with an end after three offers and 30 days |
 | [[Account-Opening]] | Nothing on a need among the facts that are no reason to refuse | Named |
 | [[Lost-Logins]] | A code known to a helper leads to a block and nothing else | The block stays, with help in the same talk |
+
+## Registry rows
+
+The rows of S442 and S660 do not name the charter, Law 09-08 or Article 9 of the GDPR. Approved rules rest on both rows, so an edit there would undo their approval. This note names the pages and articles instead.
 
 ## What stays open
 
