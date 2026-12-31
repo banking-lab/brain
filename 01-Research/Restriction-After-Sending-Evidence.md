@@ -28,7 +28,7 @@ The vault had read these laws only for a bank that becomes insolvent. They also 
 **Start with what an attachment reaches.** It reaches what the bank owes the customer. The order of the bank to the clearing service is something else. That is the first reason why nothing read asks the bank to stop a sent payment for an attachment. The laws on finality add this:
 
 1. *From the moment the order is in the system* it is valid and binds third parties. At BE this is Article 3 § 1 (S867), at FR L330-1, III, in S762. L330-2, III, adds that the law on insolvency, enforcement and opposition do not stand in the way (S868). So a creditor cannot treat the order as void.
-2. *From the moment it is irrevocable* under the rules of the system nobody may revoke it there, neither the bank nor a creditor. This is Article 5 of S680 and at BE Article 3 § 5. From then on no duty to cancel it in the system can exist.
+2. *From the moment it is irrevocable* under the rules of the system nobody may revoke it there, neither the bank nor a creditor. This is Article 5 of S680 and at BE Article 3 § 5. From then on an attachment gives no duty to cancel it in the system.
 
 **What they do not answer.**
 
