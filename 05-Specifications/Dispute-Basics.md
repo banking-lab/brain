@@ -113,7 +113,7 @@ These are short rules for the disputes that [[Second-Release]] proposes: a payme
 
 ## Who bears the rest
 
-1. *The facts.* Two operators record them within five business days after the last of these: the exposure arose, the settlement was proven, the last request, question to a customer or claim against the other bank ended. They say who ordered the payment as far as it is proven, what each side did and what is still open.
+1. *The facts.* Two operators record them within five business days after the last of these: the exposure arose, the settlement was proven, the last request, question to a customer or claim against the other bank ended. A request that nobody answers counts as ended here at the end of T2 day 15, and a claim at the end of its ten business days. What comes back later still follows **What comes back**. They say who ordered the payment as far as it is proven, what each side did and what is still open.
 2. *The decision.* Within ten more business days the decision maker chooses one of two ways and records the reason:
    - the bank bears the amount. It is booked from exposure to loss. After a mistake of the payee's bank (DSP-05) this is the only way here, because the customer who got the money has already refused. A claim against that customer is a matter for a court
    - the bank asks the payer to pay. This is allowed only if the payer ordered the payment and the payee has the money, or if EXC-08 puts a share on the payer. The most that the bank can ask for is that share or the open exposure, whichever is less.
