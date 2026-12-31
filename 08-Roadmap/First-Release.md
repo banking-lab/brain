@@ -47,7 +47,7 @@ The share says nothing about the design or about work on rules that are missing.
 
 ## The list
 
-*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person. This does not hold for SYS-08, which step 8 below brings in, for ACC-28, where BOK-02 and REC-07 decide, and for the names and signs of crime, which [[Payment-Checks]] decides.
+*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person. This does not hold for SYS-08, where LAU-06 keeps the bank closed, for ACC-28, where BOK-02 and REC-07 decide, and for the names and signs of crime, which [[Payment-Checks]] decides.
 
 | Part | In full | Recognised |
 |---|---|---|
@@ -98,7 +98,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 5 | CUS-01 CUS-02 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
 | 6 | CUS-03 to CUS-06 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
 | 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
-| 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | The first six are drafted in [[Bank-Start]] as short rules for this payment. They stand in for SYS-03, SYS-08, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on them. All 19 passed the reviews in [[Bank-Start-Review]] and [[Name-Check-Service-Review]] and wait for the owner. |
+| 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | Done. The owner approved them on 31 December 2026, see [[Decision-Log]]. The first six are short rules for this payment in [[Bank-Start]]. They stand in for SYS-03, SYS-08, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] were written for this release alone and build on them. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] hold the reviews. |
 
 These drafts would handle the events of [[Handed-Over-Cases]] to their end. The note itself does not name them, so that a later change of a draft does not undo an approval.
 
@@ -128,7 +128,7 @@ No legal question stands in the way of steps 4 to 8. A short text costs a second
 
 ## What no rule covers yet
 
-The same reader found these points. The share above does not count them. Five more are drafted now and stand in the list: the question for the name check in [[Name-Check-Link]], in [[Bank-Start]] the rehearsal, and in [[Service-Setup]] the setup of the service, the cause of the rejected payment and what FR does if it never hears of a payment.
+The same reader found these points. The share above does not count them. Five more now have approved rules and stand in the list: the question for the name check in [[Name-Check-Link]], in [[Bank-Start]] the rehearsal, and in [[Service-Setup]] the setup of the service, the cause of the rejected payment and what FR does if it never hears of a payment.
 
 Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] proposes values for them and describes the four runs, the second one step by step. A value that is still missing there is a gap to report.
 
