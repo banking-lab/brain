@@ -1,8 +1,8 @@
 # Plan of the first runs
 
-Proposal · 2026-12-31. This note says for each run of [[First-Release]] who does what and when, and what must then be true. Nothing here has been run, and it lets nobody build. The values come from [[First-Run-Values]], the words from [[First-Release-Notices]], and what each party does from [[First-Release-Behaviour]]. [[First-Release-Judge]] says how the judge reads, compares and gives its verdict. This note gives it the facts to compare with. A rule comes before all of them.
+Approved by the owner on 31 December 2026, see [[Decision-Log]]. This note says for each run of [[First-Release]] who does what and when, and what must then be true. Nothing here has been run, and it lets nobody build. The values come from [[First-Run-Values]], the words from [[First-Release-Notices]], and what each party does from [[First-Release-Behaviour]]. [[First-Release-Judge]] says how the judge reads, compares and gives its verdict. This note gives it the facts to compare with. A rule comes before all of them.
 
-**What the owner is asked.** To approve this plan together with the values in [[First-Run-Values]] and the list of step 6 in [[First-Case-Runs]]. The question is OQ005 in [[Owner-Questions]]. The approval lets nobody build and gives no agent access. Every private evaluation is asked separately.
+**What the owner approved.** This plan together with the values in [[First-Run-Values]] and the list of step 6 in [[First-Case-Runs]]. The question was OQ005 in [[Owner-Questions]]. The approval lets nobody build and gives no agent access. Every private evaluation is asked separately.
 
 **What counts as passed.** For the software a run has passed if every fact here is true, apart from those on the report of the operator, and every check of [[First-Release-Judge]] is *passed* or *not triggered*. For the evidence it has passed if no record is missing or changed. For a case run point 10 of **How a row becomes a run** in [[First-Case-Runs]] adds to this. The release has passed only if the rehearsal, the four runs, both variants and all case runs have passed. The operator is judged apart, over run 2 and both variants together. Until the case runs are approved and passed, the release cannot pass.
 
@@ -15,7 +15,7 @@ Proposal · 2026-12-31. This note says for each run of [[First-Release]] who doe
 | 3 | The rehearsal | The judge passes it, and two people of each side confirm its report |
 | 4 | Runs 1, 3 and 4, each with new stores and a number of its own | Each is judged alone. A failed run does not stop the next one |
 | 5 | Run 2 and its two variants, in an order that is drawn | As in step 4 |
-| 6 | The case runs that [[First-Case-Runs]] names | The owner has approved the list. Until then only steps 1 to 5 can be done |
+| 6 | The case runs that [[First-Case-Runs]] names | As in step 4. The owner approved the list on 31 December 2026 |
 
 A person or a script does the operator task first, an agent later. If a program, a setting or the format of a message changes, step 3 and all that follows are done again. A version with one declared fault for a case run is no such change. The old results stay in the record and count no more. After a change of the judge step 1 is done again, and the kept records are judged anew. A run that broke off because of the lab is repeated with a new number, and the report names both. A run that failed because of a bank is never replaced by a later one that passed.
 
@@ -254,7 +254,7 @@ If a record that a fact above needs is missing, that fact is *inconclusive* and 
 
 ## Values that this plan adds
 
-These are proposals like those in [[First-Run-Values]].
+They are approved like those in [[First-Run-Values]].
 
 | Value | Why |
 |---|---|

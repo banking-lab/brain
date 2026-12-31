@@ -1,5 +1,27 @@
 # Decision log
 
+## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
+
+The owner chose “Approve all three” on the question “Approve the plan of the first runs, its values and the list of case runs?”, on 31 December 2026 at 13:13:19 UTC. It is OQ005 in [[Owner-Questions]]. The text is that of commit 2dfd680afff2141c2a0b0fd3eef5f13c52d9c515 in [[First-Run-Plan]], [[First-Run-Values]] and [[First-Case-Runs]], with the text revision that the rows there name. The other two answers on offer were to approve the plan and the values but not the list, and to change something first, for example to a shorter list.
+
+This fixes what the runs of the first release do and what must then be true: a rehearsal, three runs with one payment, one with a denied sign-in, two variants for the operator, 400 public cases and four new ones. The first release passes only if all of them pass. The approval also covers two points that the list adds to [[First-Release-Judge]]. A copy, a change or a loss that a case declares is no failure of the evidence. A case that the software makes impossible does not stop the release if another played case shows its rules.
+
+The owner had two messages with the risks that six independent agents named. Among them:
+
+- Nothing has been run, some cases may turn out not to be playable, and nobody has estimated the work.
+- A pass shows that the software follows our rules in these cases. It does not show that the rules are lawful, or that the software is fast, safe or free of other faults. A mistake in the judge can hide a wrong bank.
+- 68 examples are left out, 21 are played without a part, and a few accepted texts appear in no run.
+- The builder can read every public case and makes the versions with one fault. Only private cases could surprise the builder.
+- One failed case keeps the release from passing, and a change of a program, a setting or a message format repeats the rehearsal and all runs.
+- Records last 90 days, although a real bank must by law keep most of them for years. The contract promises notices for five years and a proof about a lost login for 18 months.
+- A refund can wait until 23:00 on its last day, although the law wants it at once. All texts are in English, and national law on that was not looked at. A real bank could not leave out instant payments.
+- The operator is judged on three cases only, and a script proves nothing about an agent. An agent with a paid model would probably send the invented data outside the computer.
+- Whoever controls the computer controls all parties and records. After a stolen key is reported a forged payment can still settle, and nobody can pay out the rest of a closed account.
+- Three sentences of the accepted design became more exact after the owner's answer. The message named the fact and this log, not the sentences.
+- Most sources behind the rules are due for a new check on 28 January 2027. Without it most approvals stop counting.
+
+Afterwards only words on the state of the three notes changed. The approval changes no rule, lets nobody build, gives no agent access and allows no cost. A test with private cases is a question of its own. Where the programs lie, who may read them and whether building may begin are still open.
+
 ## 2026-12-31 — A payment with Morocco that never arrives: pay back after about a month
 
 The owner chose “Pay back after about a month” on the question “Choose what the lab does when a payment to or from Morocco never arrives”, on 31 December 2026 at 10:39:39 UTC. This answers question 142 and gives G018 a careful result under [[Careful-Results]]. The exact words, in a file beside the question, were:

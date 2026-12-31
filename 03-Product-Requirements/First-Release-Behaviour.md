@@ -61,7 +61,7 @@ Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Functional sp
 | Cut | The state of the books at midnight |
 | Decision maker | The last decision maker of the bank or the deputy, in this release |
 
-**What comes first.** The approved rules decide. This text puts them in the order in which people meet them and adds only what **What this text adds** lists. If it differs from a rule, the rule is right and this text gets corrected. The values come from [[First-Run-Values]] and are proposals. Another value there can change a figure, a time or the person who decides.
+**What comes first.** The approved rules decide. This text puts them in the order in which people meet them and adds only what **What this text adds** lists. If it differs from a rule, the rule is right and this text gets corrected. The values come from [[First-Run-Values]]. The owner approved them on 31 December 2026. Another value there can change a figure, a time or the person who decides.
 
 ## What is in it
 
