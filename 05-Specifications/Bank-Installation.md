@@ -135,7 +135,7 @@ Money at a clearing service follows the opening position and the funding events 
 ## What stays open
 
 - **A list for an interval.** No approved rule lets a bank ask a service or FR for all its items in a period. Without it SYS-08 often ends inconclusive. The list needs a change to approved clearing and message rules, so it is its own task in the [work queue](../09-Research-Governance/Work-Queue.json).
-- **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service or its account at FR and stay. Its money, open items, debts to customers and evidence would need rules first.
+- **Exit of a bank.** Nobody has decided whether a bank can leave the lab, or end one service and stay. [[Account-At-FR-Ends]] drafts the end of its account at FR. Its money, open items, debts to customers and evidence would need rules first.
 - **Values.** The limit for a session, the end of an unused proof, the longest closing without a decision, the interval for looking at accounts that stay closed and the time for a restore have no proposed value. Only after the loss of a site does [[Site-Loss]] propose times. A test that needs one is inconclusive until the bank declares it.
 - **An upgrade of the simulated services.** Only the banks are covered here.
 - **MA.** The duties on information systems that the Moroccan supervisor sets have been read only in part, see [[Site-Loss-Evidence]]. The rules here are lab choices at all three banks.
