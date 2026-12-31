@@ -2,13 +2,13 @@
 
 Research finding · 31 December 2026. G003 asks which bank may hold, release or take back money when a payment between MA and BE or FR has a gap in its data, its permission or its order. This note reads the words of the law on each part. It supports [[Resolution-Questions]] Q015 to Q017. No legal opinion, policy or approval.
 
-**Result.** The law answers the core of G003. One choice is left to the bank, how long it waits for missing data. Four questions of law stay open. What a bank owes when a payment never arrives is G018. When the payee at MA can use money that arrived, whether an order given online at MA can be withdrawn, and whether a bank at MA may send money back because of missing data, are G019.
+**Result.** The law answers the core of G003. One choice is left to the bank, how long it waits, and the owner has made it for missing data. Four questions of law stay open. What a bank owes when a payment never arrives is G018. When the payee at MA can use money that arrived, whether an order given online at MA can be withdrawn, and whether a bank at MA may send money back because of missing data, are G019.
 
 | Part | Answer | From |
 |---|---|---|
 | May the bank of the payee keep money that has arrived while required data are missing? | Yes in BE, FR and MA, as long as it asks for the data and then decides | Law, as read here. No ruling was found |
 | From when must the payee have the money? | At BE and FR from the moment at which the account of the payee's bank is credited, also if the message comes later. If FR is the payee's bank for a payment from MA, no such account exists, and the moment is the booking at FR (a reading of ours). At MA the text can be read in two ways | Law. MA open, G019 |
-| How long, and does it ask first or pay first? | At BE and FR both orders are allowed. No text names a number of days that binds a bank | Choice of the bank. The owner chose three working days on 31 December 2026, see [[Decision-Log]] |
+| How long, and does it ask first or pay first? | At BE and FR both orders are allowed. No text names a number of days that binds a bank | Choice of the bank. The owner chose at most three working days on 31 December 2026, see [[Decision-Log]] |
 | Until when can the payer withdraw? | At BE and FR until the bank has received the order, unless a company agreed otherwise. At MA until the payer's account is debited. For an order given with a login another article may say otherwise | Law. The login at MA is open, G019 |
 | When does the bank at MA debit its customer? | No text fixes it. The drafts hold the money and debit when the booking at FR is proven. The owner chose on 30 December 2026 that a customer gets blocked money back after four business days, see [[Decision-Log]]. The moment of the debit itself was not put to the owner | Proposal in COR-08 and UNF-03 |
 | May a bank at MA act without a permission that covers the purpose? | No. An operation outside the listed ones needs the exchange office | Law |
