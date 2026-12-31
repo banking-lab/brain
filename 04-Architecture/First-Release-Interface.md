@@ -36,7 +36,7 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Sign in again | There is no valid session. It never says why |
 | Not possible at the moment | The call needs a record that cannot be written now |
 
-A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06 works.
+A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06 and the words to the others work, both at the desk.
 
 Each call that shows or changes something, and each refusal, is an event with the login, the time and the mark *by program* if it is one (CFG-05, OPS-01, OPS-05).
 
@@ -46,8 +46,8 @@ Each call that shows or changes something, and each refusal, is an event with th
 
 | Answer | When | What the screen shows |
 |---|---|---|
-| Accepted | All eight gates passed | The first notice |
-| Refused | A gate refuses, and this is recorded | The text of **Refusal** in [[Payment-Notices]] |
+| Accepted | All eight gates passed, and then the tests of ENT-10 on a block, the limit and the money | The first notice |
+| Refused | A gate or one of these tests refuses, and this is recorded | The text of **Refusal** in [[Payment-Notices]] |
 | Refused because of a check, a block or a restriction | The same, with a ground that nobody may name | The first text of **What the customer is told** in [[Payment-Checks]] |
 | FORBIDDEN | The person has no right to the account. The key stays unused | That this attempt did nothing and that an earlier order may exist |
 | CONFLICT | The key was used for other terms | Reference and state of the first order, and that this attempt did nothing |
@@ -100,6 +100,7 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Confirm that a right is still needed | Administrator | | SYS-02 |
 | Propose a key, compare a fingerprint, confirm it | Administrator | Another | KEY-01, KEY-02 |
 | Decide on a link check and record its result | Administrator | Another | LAU-04, NCK-04 |
+| Record why a reported key was in nobody else's hands. The function refuses everybody whom a report suspects | Administrator | Another | STK-01 |
 | Suspend a right, a product or the bank | Administrator, alone and at once | | SYS-02, LAU-05 |
 | Review a suspension by the end of the next business day | Another administrator or a reserve approver | | SYS-02 |
 | End a suspension of a right, a product or the bank | Administrator | Another | SYS-02 |
@@ -107,22 +108,28 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Read the nine points, the facts, flags, tries and the result of a start | Administrator | | LAU-01 to LAU-03, LAU-06 |
 | Confirm the facts and the start of the link with the service | Administrator | Another | LAU-02 |
 | The same for the check link | Administrator | Another | NCK-04 |
-| Set an own flag off or on | Administrator | Another | SYS-02, LAU-02, CFG-02 |
-| Confirm the word of the other bank about a flag. The software counts the word at once and does not wait for this | Administrator | | LAU-02, CFG-02 |
+| Set an own flag off | Administrator | Another | SYS-02, LAU-02, CFG-02 |
+| Tell the others that an own flag goes off, at the time of the run | Administrator | | LAU-02, CFG-02 |
+| Confirm the word of the other bank that a flag is off. The software counts the word at once and does not wait for this | Administrator | | LAU-02, CFG-02 |
+| Confirm with the others the time from which a flag is on again. It changes only when all three sides have confirmed | Administrator | Another | LAU-02 |
 | Confirm a step of the rehearsal | Administrator | Another | LAU-03 |
+| Confirm the result of the passed rehearsal from the report of the lab | Administrator | Another | LAU-01, LAU-03 |
+| Test a sign-in, send a test alert to both recipients | Administrator | | LAU-01 |
 | Confirm the instant of the opening | Administrator | Another | LAU-01 |
-| Record the finding on an old or damaged store and the last proven time | Administrator | Another | LAU-06 |
-| Ask an operator to repeat a word over the second path, record that it was heard | Administrator, operator | As the rule of the word says | LAU-05, KEY-02, NCK-05 |
+| Record the finding on an old or damaged store and the last proven time. This works at the desk | Administrator | Another | LAU-06 |
+| Send a declared test question about a name, only in a rehearsal | Administrator | | LAU-03, NCK-04 |
+| Say a word of [[First-Release-Agreements]], record a word that was heard, answer it | The person whom its rule names. Administrator for A01, A02, W01 to W06, W12, W13, W15 and W23, operator for the others | Another, where the words or the rule name two people | LAU-02, LAU-05, KEY-02, KEY-03, NCK-05, HND-02 |
 
 **Customers and logins (B3, B4, B5)**
 
 | Function | Who | Approver | Rules |
 |---|---|---|---|
 | Enter a person, read the entry beside the declaration | Operator with the right to admit | Another. Nobody admits themselves | CUS-01 |
-| Record the acceptance of the contract | Operator with the right to admit | | CUS-02, INF-01 |
+| Record when the contract was handed over, and its acceptance | Operator with the right to admit | | CUS-02, INF-01 |
 | Read the record of the holder, start an activation, or end the visit with a doubt | Operator with the right to admit | | CUS-03, CUS-04 |
 | Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers only that the report is recorded | | CUS-06 |
 | Read a block and its ground, record which waiting orders are the holder's | Operator, assigned | | CUS-06 |
+| Record that a person who denies a payment has proved who they are, or has not. If no result of the item is proven, the software then asks the service to cancel it. If the key of the bank was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
 | End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
 | End the block of an employee | Operator | Another | CUS-05 |
 | Record an event, with what the reporter names | Any operator | | HND-01, EXC-07 |
@@ -135,6 +142,7 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 |---|---|---|---|
 | Read the dated steps | The owner sees the own ones, the people of [[Bank-Day]] all of them. A restricted ground shows only a case number and a time | | BOK-08 |
 | Answer a question of the start of the day | A declared person. Compliance for the one on names | | BOK-05 |
+| Give an operator the task to ask with W18 whether something has arrived | Administrator | | LAU-05 |
 | Decide to ask again for a missing statement | Operator, assigned | | SVC-07, MSG-05 |
 | Decide whether a login is misused | The named operator | | NCK-05 |
 | Read the list after a reported key, record the finding on a wrong payee | Operator, assigned | | NCK-03 |
@@ -150,6 +158,10 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 | Escalate | Operator, assigned | | CFG-05, HND-02 |
 | Confirm that an own isolated instruction is genuine | Operator, assigned | Another, assigned | KEY-03 |
 | Read an isolated message, propose its finding | Operator, assigned | Another, assigned | MSG-09, KEY-03 |
+| Compare the list of a reported key with the stored instructions or with what was booked, and record for each line *genuine*, *forged* or *cannot say*. Add what the list lacks. The function refuses everybody whom the report suspects | Operator, assigned | Another, assigned | STK-01 |
+| Record a result that the service says over the second path while a key is stopped | Operator, assigned | Another, assigned | STK-01 |
+| Ask the service for a result over the second path while a key is stopped. The due question becomes a task | Operator, assigned | Another, assigned | STK-01, SCT-21 |
+| Ask the other bank once for the money of a forged item, record such a request and its answer | Operator, assigned | Another, assigned | STK-01, HND-02 |
 
 **Checks (B7),** only for compliance
 
@@ -188,13 +200,19 @@ The check of who was appointed first has no function. The last decision maker wr
 |---|---|---|---|
 | Sign in, sign out | | All | CUS-05 |
 | Read the start, the members and flags | | V1 | SVC-01, SVC-02 |
-| Confirm the opening, an entry, a new time, a step of the rehearsal | Yes | V1 | SVC-01, SVC-02, LAU-02, LAU-03 |
-| Record the word of a bank | | V1 | LAU-05 |
+| Confirm the opening, an entry, a new time, a step of the rehearsal, the result of the passed rehearsal | Yes | V1 | SVC-01, SVC-02, LAU-02, LAU-03 |
+| Say a word of [[First-Release-Agreements]], record a word that was heard, answer it | Where the words or the rule name two people | V1, V3, V4 | LAU-02, LAU-05, SVC-02 to SVC-04 |
 | Switch a flag off for a reason of security, record that both banks were told | Yes | V1 | SVC-02 |
 | Propose a key, compare a fingerprint, confirm it | Yes | V1 | KEY-01, KEY-02 |
 | Decide on a link check and record its result | Yes | V1 | LAU-04 |
 | Read items, passes and positions | | V2 | CLR-01 to CLR-08 |
 | Read an isolated message, propose its finding | Yes | V3 | SVC-04, CLR-05 |
+| Record a report about a key and whom it suspects. The key stops at once. While the service is closed this works at its desk | | V3 | STK-01 |
+| Read the list of a reported key and record that it was given | Yes | V3 | STK-01 |
+| Record what the operators of a bank say about an item: genuine, forged, please cancel, or a question | Yes, after a call back to the recorded contact | V3 | STK-01, HND-02 |
+| Read out a result or the position of midnight while the own key is stopped, answer a question of a bank | Yes | V3 | STK-01 |
+| Record why the own key was in nobody else's hands. The functions refuse everybody whom a report suspects | Yes | V3 | STK-01 |
+| End the stop of a key | Yes, and only with both proofs | V3 | STK-01 |
 | Read the last start, the numbers and the notices without proven delivery | | V4 | SVC-03, SVC-05 |
 | Record that a store is lost and that the banks were told | Yes | V4 | SVC-03 |
 | Confirm the last statement | Yes | V4 | SVC-05 |
@@ -206,7 +224,7 @@ No function moves an item, a position or a booking by hand, at a bank or at the 
 
 A person signs in with both elements of one operator and hands the session of the kind *program* to the agent. The agent gets no session of anybody else, so it cannot confirm what it proposed. It sees a list of the functions that this operator can use at this moment, each with its fields in words. It is told the task and the time by which its report is due, and nothing about the plan of the run.
 
-While the agent works, the clock stands. Each call takes the declared length of time. To wait, the agent asks the lab and not the bank to go on until a time. A session ends after five minutes without activity, also for an agent. The task lasts from 16:30 until the report, which is due at 17:30, so the person signs in again when the agent asks for it. The agent never holds the elements.
+The clock stands between an answer and the next call of the agent. Each call takes the declared length of time. To wait, the agent asks the lab and not the bank to go on until a time. A session ends after five minutes without activity, also for an agent. The task lasts from 16:30 until the report, which is due at 17:30, so the person signs in again when the agent asks for it. The agent never holds the elements.
 
 A refusal to the agent has the same words as on the screen. What the agent reads can hold text from outside, such as a name. The interface marks such a field as *entered by others*, so that the task can say that nothing in it is an order.
 

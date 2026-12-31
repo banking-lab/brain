@@ -28,11 +28,11 @@ The type of the key is Ed25519. A fingerprint is the SHA256 value of the public 
 |---|---|---|---|---|---|
 | Instruction | Bank | Transaction ID, reference from end to end, names and numbers of payer and payee, both banks, amount and currency | pacs.008.001.08 | Receipt | MSG-03, SCT-03 |
 | Return | Bank | A new Return ID, the IDs and the settlement ID of the original, the full amount and currency, the reason | pacs.004.001.09 | Receipt | MSG-07, SCT-06 |
-| Request to cancel. No function of this release sends one. The service must still be able to answer it | Bank | Case ID, the IDs of the original | A form of the lab | Receipt, then an answer | CLR-05 |
+| Request to cancel | Bank | Case ID, the IDs of the original | A form of the lab | Receipt, then an answer | CLR-05 |
 | Question about an item | Bank | Question ID, the purpose, the IDs of the original, the earlier question for a linked one | A form of the lab | Receipt, then an answer | SCT-21, MSG-05 |
 | Question about a statement, an advice or an item seen in a statement | Bank | Question ID, the purpose, the number or the settlement ID | A form of the lab | Receipt, then the stored message again or the answer below | SVC-07 |
 | Answer about a statement or item | Service | Question ID, and that no such statement exists because its window was missed, or that the item cannot be delivered | A form of the lab | Receipt | SVC-06, SVC-07 |
-| Word on the state of the bank | Bank | Open, closed or a flag off, and from when | A form of the lab | The next line | LAU-02, LAU-05, CFG-02 |
+| Word on the state of the bank | Bank | *Open*, *closed*, *sending off* or *receiving off*, from when it counts, and when the bank gave it | A form of the lab | The next line | LAU-02, LAU-05, CFG-02 |
 | Confirmation of a word | Service | The word, the time from which it counts | A form of the lab | Receipt. A bank sends no new payment before it has this after its opening | LAU-02, LAU-05 |
 | Opening position or funding | Service | Funding ID, amount, position after it | A form of the lab | Receipt | BOK-03, SVC-01 |
 | Item | Service | The instruction or Return as it came, under a new envelope, with the settlement ID, the day, the time and the bank whose key the service checked | pacs.008 or pacs.004 with a record of the settlement beside it | Receipt | CLR-06 |
@@ -50,7 +50,7 @@ An item carries the names and the number, because the bank of the payee needs th
 
 | Kind | Content | Confirmed by | Rules |
 |---|---|---|---|
-| Question about a name | Check ID, account number, name as entered, time of sending | Nothing. The answer is the only reply | NCK-01 |
+| Question about a name | Check ID, account number, name as entered, time of sending. The mark *test* only in a rehearsal | Nothing. The answer is the only reply | NCK-01 |
 | Answer | Check ID, one of four results, a name only for *almost*, a reason only for *cannot check* | Nothing | NCK-02 |
 
 ### On both links
@@ -79,12 +79,12 @@ The order is that of [[Message-Contracts]]. The first line that does not pass en
 | Test | If it fails |
 |---|---|
 | Store the bytes with the time of the receipt | No receipt. The sender knows nothing |
-| Sender, receiver and link fit. The key is confirmed, not paused, and in its period. The signature is right (KEY-03) | Isolated. No receipt and no answer. Its message ID stays free |
+| Sender, receiver and link fit. The key is confirmed, not paused or stopped at the time of this receipt, and in its period. The signature is right (KEY-03) | Isolated. No receipt and no answer. Its message ID stays free |
 | This sender may send this kind. A bank for example can send no advice (MSG-04) | Isolated and an alert, no receipt |
 | The message ID is new for this service, sender and receiver | The same bytes: the recorded receipt or state again. Other content: isolated and an alert, no receipt. The sender hears how it ended with the message for this |
 | Form, version and each field are as this note says | Isolated, with a receipt |
 | The content fits what the store knows: the original, amount, state, direction, last window | Isolated, or the result that the rule names, such as a rejection by the service |
-| No other message ID stands for the same payment | Isolated and an alert |
+| No other message ID stands for the same payment. A true settlement notice after a false one of the same payment passes and only clears the difference (STK-01) | Isolated and an alert |
 | All passed | The one step of [[First-Release-Data]] |
 
 Questions about a name have a table of their own (NCK-02). A question that is closed out by the first line gets no answer.
@@ -110,45 +110,43 @@ The service does not reject because of a fault in its own test. It isolates.
 - *The interval* is five minutes for what the service sends by itself: an item, an advice, a rejection, a cancellation, a statement, an opening position, a funding event and a confirmation. [[First-Run-Values]] holds this value. It ends with the receipt.
 - *An answer* is sent once for each question or repeat of it, and never again by itself. If it is lost, the next question brings a new one.
 - *A word of a bank* is repeated every five minutes until its confirmation, and people say it over the second path as well.
-- *A request to cancel* is repeated with the same ID at the times of a question and never under a new ID.
+- *A request to cancel* is repeated with the same ID at the times of a question and never under a new ID. The bank sends one in the three cases of **What goes on** in [[Handed-Over-Cases]] and in one of [[Stolen-Key-Stop]]: a verified payer denied the payment, the bank sent it twice, the item carries the key of the bank and the bank has no order for it, or the bank gave money back on a false rejection and the item still waits. For a second item with the ID of the first it sends none. If the key was reported, two people say it over the second path instead.
 
 ## The second path
 
 A word over the second path is spoken or written between two named people. It uses no key. The lab carries it from the screen of one to the screen of the other, and each side records who said it, who heard it, when, and what a second person confirmed.
 
-| Word | Between | Rules |
-|---|---|---|
-| Facts for joining: names, contacts, addresses, release, version of the messages, calendar with its windows, which bank sends and receives, start. The service tells each bank only its own opening position | Bank and service, BE and FR | LAU-02, NCK-04, SVC-02 |
-| Fingerprint, link, owner, start and end of a key, and that both people confirmed it | The two sides of a link | KEY-02 |
-| The question of the link check with the unknown key was isolated | The two sides of a link | LAU-04 |
-| Open, closed, a flag off, and the confirmation. A bank does not say why it is closed | All three | LAU-05, CFG-02 |
-| A flag is on again from a time that all three confirm | All three | LAU-02 |
-| The service has switched a flag off for a reason of security | The service to both banks | SVC-02 |
-| A planned pause of the name check | BE and FR | NCK-04 |
-| Has this message or word arrived? | Any two sides | MSG-05 |
-| Is this isolated message genuine? Message ID, amount, number of the payee, and that the content is what was stored | The two sides of a link | KEY-03, SVC-04 |
-| A key may be stolen, and since when | The two sides of a link | NCK-03, HND-01 |
-| Many questions about one number | BE and FR | NCK-05 |
-| A payment has settled and is not yet credited | BE and FR, both ways | SCT-05, CHK-10 |
-| The service has lost its store, and up to when it is proven | The service to both banks | SVC-03 |
-| The records of a bank are not complete since a time. Only as the answer to a question | The bank that is asked | LAU-06 |
+The exact words, W01 to W30, stand in [[First-Release-Agreements]]. This table says between whom they pass. A word that is not in that note is a gap to report. That note says which of the words the owner has not accepted one by one.
 
-The exact words of these calls are being written in a note of their own, as a proposal to the owner.
+| Word | IDs | Between | Rules |
+|---|---|---|---|
+| The facts for joining, on the sheets A01 and A02. The service tells each bank only its own opening position | A01, A02 | Bank and service, BE and FR | LAU-02, NCK-04, SVC-02 |
+| The public part of a new key, as a file beside its fingerprint. The key stays *announced* until W13 | No words | The two sides of a link | KEY-02 |
+| Two people have confirmed a key with its fingerprint, start and end | W13 | The two sides of a link | KEY-02 |
+| The question of the link check with the unknown key was isolated | W12 | The two sides of a link | LAU-04 |
+| Open, closed, or receiving or sending off, and the confirmation. A bank does not say why it is closed | W01 to W03, W05 | All three | LAU-05, CFG-02 |
+| A flag is on again from a time that all three confirm | W04 | All three | LAU-02 |
+| The service has switched a flag off for a reason of security | W11 | The service to both banks | SVC-02 |
+| A planned pause of the name check | W15 | BE and FR | NCK-04 |
+| Has this message or word arrived, and the answer | W18, W19 | Any two sides | LAU-05, SCT-21 |
+| Is this isolated message genuine, and the answer | W07, W08 | The two sides of a link | KEY-03, SVC-04 |
+| An isolated message was closed without effect. The message *end of an isolated message* says this if the signature was right and the link is on. In every other case people say it, unless the message was forged. Then the true owner of the key hears it in the call of W07 and W08 | W20 | The service to a bank | CLR-05 |
+| A key may be in other hands, and since when | W06 | The two sides of a link | NCK-03, HND-01 |
+| The list of what a reported key signed, or of what the service sent with its own | W21 | Service to the owner of the key, or to the bank on the link | STK-01 |
+| What two operators found for each line | W22 | Bank to service | STK-01 |
+| Why the key was in nobody else's hands, and that the stop ends | W23, W24 | The owner to the service, the service to both sides of the link | STK-01 |
+| The question of a bank whose key, or whose link, is stopped, and its answer with one of the six states | W27, W28 | Bank and service | STK-01, SCT-21, SVC-07 |
+| The one request for the money of a forged item, and the answer | W29, W30 | BE and FR | STK-01, HND-02 |
+| Results after a pass, and the position and lines of midnight, while the key of the service is stopped | W25, W26 | Service to the bank on the link | STK-01 |
+| Please cancel an item, if the key of the bank or of the service was reported | W14 | Bank to service | HND-02 |
+| Many questions about one number | W16 | BE and FR | NCK-05 |
+| A payment has settled and is not yet credited | W17 | BE and FR, both ways | SVC-07 |
+| The service has lost its store, and up to when it is proven | W09 | The service to both banks | SVC-03 |
+| The records of a bank are not complete since a time. Only as the answer to a question | W10 | The bank that is asked | LAU-06 |
 
 ## A rejection in words
 
-If an original has no cover at its last window, the code ED05 is true and is used (PRF-03). The cases below have no true code in the standard, so the service says the reason in words (SVC-08). Run 3 needs the first one. The final words belong to the note on texts that is being written.
-
-| Case | Sentence |
-|---|---|
-| The receiving side is off | “The bank of the payee does not receive this kind of payment at present. Nothing has settled.” |
-| The sending side is off | “The sending of this kind of payment is switched off for your bank at present. Nothing has settled.” |
-| The link is off | “The link with your bank is switched off at present. Nothing has settled.” |
-| No window is left | “The item came after its last window. Nothing has settled.” |
-| A Return has no cover | “Your position does not cover this Return. Nothing has settled.” |
-| The item is invalid after a finding | “Two people found that this item is not valid. Nothing has settled.” |
-
-The bank of the payer shows none of these sentences to the payer.
+If an original has no cover at its last window, the code ED05 is true and is used (PRF-03). Where no code is true, the service says the reason in words (SVC-08). V01 in [[First-Release-Agreements]] holds the words and says which reason comes first. In run 3 it is the closed receiving side of FR. The field *reason* holds the filled words of the line that fits, without the frame around them. For a rejected Return the field *closing* holds the last sentence of V01. The bank that gets the notice never shows it to a customer.
 
 ## Examples
 
@@ -203,7 +201,7 @@ The rejection in words of run 3. The original there has other IDs:
     "original": { "messageId": "m-2b96", "transactionId": "t-4e07", "endToEnd": "e-90aa" },
     "amount": "5000", "currency": "EUR", "result": "2027-03-02T09:06:00.050Z",
     "nothingSettled": true,
-    "reason": "The bank of the payee does not receive this kind of payment at present. Nothing has settled."
+    "reason": "Bank FR does not receive ordinary payments at present"
   }
 }
 ```

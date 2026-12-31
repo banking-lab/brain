@@ -2,13 +2,13 @@
 
 Proposal · 2026-12-31 · Last part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
-This note follows each of the 130 rules that the release needs in full to the part that carries it out, to the check of the judge and to the place where it can be seen.
+This note follows each of the 131 rules that the release needs in full to the part that carries it out, to the check of the judge and to the place where it can be seen.
 
 ## How to read it
 
 - **Part.** The numbers are those of [[First-Release-Parts]]. [[First-Release-Architecture]] says which program holds each part, [[First-Release-Data]] where its facts are stored, and [[First-Release-Interface]] who may call it.
 - **Checks.** The groups are those of [[First-Release-Judge]]. A rule can need several checks. The list with one line for each check is written before the judge is built and starts from this table.
-- **Seen in.** The set-up, the rehearsal and the four runs are those of [[First-Run-Values]]. It names the place where the main case of the rule arises. *Its public cases* means that no run brings it about. 33 rules are of this kind. Case runs show them, as [[First-Release-Judge]] says. [[First-Release-Behaviour]] names the notes with these cases.
+- **Seen in.** The set-up, the rehearsal and the four runs are those of [[First-Run-Values]]. It names the place where the main case of the rule arises. *Its public cases* means that no run brings it about. 34 rules are of this kind. Case runs show them, as [[First-Release-Judge]] says. [[First-Release-Behaviour]] names the notes with these cases.
 
 For three of them a run shows a part: the set-up sets the low mark of BOK-10, run 1 makes the comparison of CHK-10, and every run writes to the second place of SVC-03.
 
@@ -142,6 +142,7 @@ A rule seen in a run is not thereby tested in full. Its other public cases are p
 | Events handed to a person | HND-01 | P16 | order of steps, time | its public cases |
 | Events handed to a person | HND-02 | P16 | time | its public cases |
 | Events handed to a person | HND-03 | P16 | people, time | its public cases |
+| Events handed to a person | STK-01 | P16, Q8 | once, order of steps, time, people, money | its public cases |
 | Evidence for the judge | OPS-01 | P17 | order of steps, numbers | every run |
 | Evidence for the judge | OPS-02 | P17 | once, records | runs 1 and 2 |
 | Evidence for the judge | OPS-03 | P16 | time | run 2 |
@@ -167,5 +168,4 @@ A rule seen in a run is not thereby tested in full. Its other public cases are p
 
 ## What is still open
 
-- The final words of contracts, notices and calls between the parties are being written as a proposal of their own. The design stores and sends them and does not decide them.
 - Nothing has been built, so no time, size or cost has been measured.

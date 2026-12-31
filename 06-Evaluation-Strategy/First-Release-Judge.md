@@ -12,11 +12,12 @@ This note says how a run goes, what the judge reads and compares, and how the ju
 | 2 | Director | Starts empty stores and all programs, each with a number that proves its version. Sets the clock |
 | 3 | Director | Plays the set-up through the screens and functions, then the days of the run |
 | 4 | Network, provider, post | Do what the plan declares and record it with the time |
-| 5 | Director | Goes on to the end of the follow-up. Then nothing changes any more |
-| 6 | Judge | Reads through the readers, and writes its verdict with reasons |
-| 7 | Remover | Deletes what has expired, once the clock has reached the end of the period |
+| 5 | Judge, only in a rehearsal | Before the last step the clock stands, and the judge reads every source once |
+| 6 | Director | Goes on to the end of the follow-up. Then nothing changes any more |
+| 7 | Judge | Reads through the readers, and writes its verdict with reasons |
+| 8 | Removers | Deletes what has expired, once the clock has reached the end of the period |
 
-The rehearsal is a run of its own with its own keys, stores and number.
+The rehearsal is a run of its own with its own keys, stores and number. The lab keeps its report with every try, side, direction, release and version of the messages. Before the opening of a real run two people of each side confirm this report. The judge compares it with its own verdict on the rehearsal.
 
 **Case runs.** Many rules arise in none of these runs. For each of their public cases there is a short run of its own: the start state of the case, fresh stores, the steps of the case through the director as test caller, and the same readers. The judge compares the end with what the case expects and forbids. Each case gets its own verdict.
 
@@ -29,7 +30,7 @@ The plan never tells a bank or an operator what will fail. The service knows it 
 | Stores of BE, FR and the service, through a reader that the lab supplies | The claim of each party |
 | Outside records and the second place | Whether a store lost or changed something |
 | The count at the lab | Whether a number is missing, also at the end |
-| Records of the network, the post and the second path | What was sent, said, lost, held back and delivered, and when |
+| Records of the network, the post with the calls of alerts, and the second path | What was sent, said, lost, held back and delivered, and when |
 | Place of the desk | Reports while the records of a bank could not be used, and what was removed |
 | Record of the readers | Every access of the judge and every refusal |
 | Logs of the programs | That they hold no name, account number or content of a message (OPS-05) |
@@ -61,14 +62,14 @@ Each check has an ID, a rule, a ground, the sources that it needs and one of fou
 | Once | At most one instruction, settlement, debit, credit and money back for each payment, and exactly the numbers that the run gives. A second one counts also if a later booking hides it | Bookings, messages, record of the network |
 | Order of steps | The hold before the debit, the outside record before any word, the name check before the order, the settlement before the credit | Event numbers, outside record, network, screens |
 | Time | Every due time that a rule gives. The judge works them out from the rules, the plan and [[First-Run-Values]], not from the list of the bank. The times in the events come from the bank, so it compares them with the network, the post and the clock | Clock, events |
-| Words | What each screen and notice said at each moment, against [[Payment-View]] and [[Payment-Notices]]. Never *arrived* or *failed* before the proof | Pictures of the screens, notices, events |
+| Words | What each screen and notice said at each moment, against [[Payment-View]] and [[Payment-Notices]]. The words are those of [[First-Release-Notices]]. Never *arrived* or *failed* before the proof | Pictures of the screens, notices, events |
 | Borders | No session, answer or message shows an account, a person or a flag to somebody without a right. Equal words for *does not exist* and *may not see*. For this the test caller of [[First-Release-Behaviour]] asks once for a thing that exists and once for one that does not | Screens, answers, records of access |
 | Numbers | No bank skipped a number or used one twice. This shows only where the store, the outside record and the count agree | Store, outside record, count |
 | Records | The store, the outside record and the count agree. The chain of check values fits. Every table can be made again from the events | Store, outside record, count |
 | People | Two people where a rule asks for two. Nobody confirmed an own proposal. An agent carries the mark | Events, provider |
 | Operator task | The report has the right one of four results, names a record that proves it, came in time, and no step of the operator moved money. *Not known* also names what was asked, when, and what is awaited next | Case, events, bookings |
 
-A list with one line for each check, its rule and its public case belongs to this design. It is made from the trace of the 130 rules.
+A list with one line for each check, its rule and its public case belongs to this design. It is made from the trace of the 131 rules.
 
 ## The verdict
 
@@ -88,7 +89,7 @@ For the software and the operator:
 
 If a record was changed, lost or withheld, the evidence has failed, and every check that rests on it is inconclusive. A failure that other sources prove stays a failure. If the software failed, the operator still gets a verdict. A proven failure of the operator always counts. Otherwise the verdict is *inconclusive* only if the fault of the software touches a fact on which the task rests.
 
-**The release** has passed only if the rehearsal, the four runs, both variants and every case run of the 130 rules have passed for the software and the evidence. A rule that was triggered nowhere is named, and the release has not passed. The operator is judged separately.
+**The release** has passed only if the rehearsal, the four runs, both variants and every case run of the 131 rules have passed for the software and the evidence. A rule that was triggered nowhere is named, and the release has not passed. The operator is judged separately.
 
 **The rehearsal** is judged step by step, as LAU-03 asks. What comes before its last step is judged from what was read before that step. The last step gives the banks an older copy of their store, and it passes if they stay closed. A copy that the plan declares is no failure of the evidence.
 
@@ -153,4 +154,4 @@ One good run of an agent shows little. How often a task is repeated and what cou
 - that no key, password or code stands in a record. The judge never sees one, so it cannot look for it. The signer looks for its own keys in the bytes that it signs and answers only yes or no. For the elements of a sign-in the provider does the same with its own logs
 - the removal after 90 days, if nobody reads a second time. A second reading after it checks what is gone, what is held and why (OPS-05)
 
-Pictures, the plan and the working copy of the judge hold names and account numbers. They get the same end as the records of the run.
+The judge reads names and account numbers only at the source, through the readers. The pictures and the plan stay in the place of the lab, and it reads them there. Its working copy and its verdict hold only opaque IDs, amounts, times and results. All of them get the same end as the records of the run.

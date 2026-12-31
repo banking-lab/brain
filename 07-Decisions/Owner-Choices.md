@@ -27,6 +27,13 @@ Question A has three smaller parts that are still open:
 - A2. Which person at the bank is the last decision maker? Many rules use this role. No suggestion.
 - A3. May a Belgian bank compute protected income itself if no bailiff has to? Suggested yes, by a qualified reviewer.
 
+## Asked and waiting
+
+A question that was put to the owner stands here until it is answered, so that nobody asks it again without a reason. When to repeat one is in step 6 of [manage-product](../.agents/skills/manage-product/SKILL.md). Questions asked before this list began on 30 December 2026 have no date here. Remove the row when [[Decision-Log]] holds the answer.
+
+| No. or subject | Asked on | What waits for it |
+|---|---|---|
+
 ## What exists in the lab
 
 | No. | Question | Suggestion | If the answer is different | Where |
@@ -178,6 +185,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Checks on an ordinary payment | Decision 30 minutes before the last window, sending one minute before it if the authority is silent, next business day for the link to a listed person and for a sign on credited money, a question to the authority every five business days and a review every ten, see [[Payment-Checks]] |
 | Opening a bank | Ten minutes for the answer in the check of a link. How long a closing can last without a decision is declared by the bank, see [[Bank-Start]] |
 | Name check and clearing service | Alert after more than ten checks without an order in 24 hours, a question to the service 30 minutes after a missing statement, and three people of the service, see [[Name-Check-Link]] and [[Service-Setup]] |
+| Stolen key at the clearing service | 30 minutes for the list to the owner of the key and for each call after a pass, see [[Stolen-Key-Stop]] |
 | The bank's day | Start recorded by 10:00, statement of the service by 00:15 and asked for at 00:30, result of a cut by the end of the next open day, last decision maker after three more open days, see [[Bank-Day]] |
 | Events handed to a person | Deputy one business day before a date, next business day for a receipt, for a check of a reported death and for a request to another bank, and a new try each week, see [[Handed-Over-Cases]] |
 | Stopped payments | 1,000 ms for the check of an instant order, end of the business day inside one bank, one, five and ten business days for a freeze on the wrong person, Saturday as no working day at FR and MA, see [[Stopped-Payments]] |

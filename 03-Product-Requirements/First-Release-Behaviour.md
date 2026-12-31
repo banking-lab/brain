@@ -43,7 +43,7 @@ Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Functional sp
 | Two operators together decide whether a bank owes the payer more after a rejection. One proposes and the other confirms | The approved rules let assigned operators do this. They give the last decision maker no view of such a payment. If the two find that the bank owes more, this release pays nothing. The point stays open and goes to the last decision maker at the end | A short rule that names somebody else comes first |
 | The words of the warnings about a name, in **What this text adds** | The rules say what they hold and not how they sound. Nobody has confirmed them legally | Other words, or advice of a lawyer first |
 
-**What follows.** The exact wording of the contracts and notices is still missing. The rules already fix what each one holds, so the wording should not change a step here. If it does, this text comes back to the owner. The wording is written before the technical design is accepted. The design also describes the judge and the faulty banks that it must recognise, see **What it is meant to show** in [[First-Release]].
+**What follows.** The exact words of the contracts and notices now stand in three notes, see **The exact texts** below. They change no step here. The next step is the technical design. It also describes the judge and the faulty banks that it must recognise, see **What it is meant to show** in [[First-Release]].
 
 ## Words
 
@@ -222,15 +222,15 @@ No rule says the following. Each is a proposal of this note, and the owner accep
 | Any other reason, for example two different answers | “The name could not be checked, because no usable answer came. Your money may go to somebody else. You can check again, go on or stop.” |
 | No open account | “The name could not be checked, because the other bank holds no open account with this number. Your money may go to somebody else. You can check again, go on or stop.” |
 
-## Texts that are still missing
+## The exact texts
 
-**Names, contacts and small times** in [[First-Run-Values]] now gives the values that this text needed. These texts are still missing. A builder may not invent their content. They are due before the technical design is accepted.
+**Names, contacts and small times** in [[First-Run-Values]] gives the values that this text needed. The exact words stand in three notes. A builder uses them as they are and invents none. The additions marked in [[First-Release-Agreements]] are still proposals.
 
-| Missing | Rule that says what it holds |
-|---|---|
-| The contracts of BE and FR, with a made-up supervisor, register and company number | INF-01 |
-| The full wording of the display before an order, of each notice, e-mail and letter, of a sign-in that did not work and of the message that a check may have been wrong | NTC-01 to NTC-05, CUS-04 to CUS-06, NCK-03 |
-| The wording of the notice in which the service gives the reason in words | SVC-08 |
+| Text | Rule that says what it holds | Note |
+|---|---|---|
+| The contracts of BE and FR, with a made-up supervisor, register and company number | INF-01 | [[First-Release-Contracts]] |
+| The display before an order, each notice, e-mail and letter, a sign-in that did not work and the message that a check may have been wrong | NTC-01 to NTC-05, CUS-04 to CUS-06, NCK-03 | [[First-Release-Notices]] |
+| The notice in which the service gives the reason in words, and what the banks and the service confirm to each other | SVC-08, LAU-02, NCK-04 | [[First-Release-Agreements]] |
 
 ## Trace
 
@@ -254,3 +254,5 @@ Each of the 130 rules that [[First-Release]] needs in full stands in a table of 
 | OPS | B5, B10, P16, P17 | [[Operational-Evidence]] |
 
 The cases are written examples. None has been run. The public case that names MSG-03 is about an instant payment. For an ordinary one the case of MSG-09 in [[Message-Trials]] sends an instruction with a field missing.
+
+STK-01 in [[Stolen-Key-Stop]], on messages that a stolen key signed, was approved after this specification and is the 131st rule. It stands in B6, V3, P16 and Q8, and its cases are in [[Stolen-Key-Cases]]. These lines only carry it over. The owner has not accepted them with the rest of this text and sees them with the technical design.

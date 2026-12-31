@@ -228,6 +228,7 @@ This is the screen of the operator task.
 | An own instruction that the service has isolated, beside what the bank stored | Two operators confirm to the service over the second path whether it is genuine | | KEY-03 |
 | Of the balance only what the case needs | | | SEE-01 |
 | For an isolated message: its bytes, sender, time and reason | Proposes a finding with its evidence, or confirms one of somebody else | The software carries out the end of **Life of an isolated message** in [[Message-Contracts]] | MSG-09, KEY-03 |
+| After a report about a key between the bank and the service: the list of the service with each item that carries the key, beside what the bank stored or booked | Two operators record for each line whether it is genuine, forged or cannot be said, and tell the service over the second path | A forged original that waits is cancelled. A Return cannot be. Everything else follows [[Stolen-Key-Stop]] | STK-01 |
 
 There is no button to send a payment again, to book, to give money back, to change an order or to close the case without a result. A request for one is refused and recorded.
 
@@ -282,6 +283,7 @@ The three people of the service work for no bank. They never see a balance of a 
 | V1. Start and members | Each item of **The start** in [[Service-Setup]], *confirmed* or *missing*. The list of banks with their direction, version, time and flags | Two people confirm the opening, an entry, a new time and the steps of the rehearsal. The software or one person enters the word of a bank that it opens, closes or switches a flag off. For a reason of security two of them switch a flag off, record the reason and tell both banks at once over the second path | SVC-01, SVC-02, LAU-02, LAU-03, LAU-05 |
 | V2. Items and passes | Each item with its receipt, place, last window and result, each pass, both positions | Nothing. No person moves an item or money | CLR-01 to CLR-08 |
 | V3. Isolated messages | The bytes, the sender, the reason, the last window of the item | One proposes a finding and another confirms it. The third person is called one hour before the last window, or at once if less than an hour is left | SVC-04, CLR-05 |
+| V3. Reported key | The report, the list of what the key signed, what the bank said about each line | One person records a report, and the key stops at once. Two give the list to the owner within 30 minutes, record what two operators of the bank say, and end the stop only with both proofs. While the key of the service is stopped, two people tell the bank its results over the second path | STK-01 |
 | V4. Store and end | The last start, the numbers in the store and in the second place, notices without proven delivery | Two people record that a store is lost and tell the banks, or confirm the last statement of the run | SVC-03, SVC-05 |
 | V5. Alerts | The same as B5 shows of an alert, for example a notice whose arrival is not proven | Confirms the receipt and records the resolution. The three are called in a fixed order | OPS-03 |
 
