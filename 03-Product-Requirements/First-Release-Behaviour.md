@@ -224,7 +224,7 @@ No rule says the following. Each is a proposal of this note, and the owner accep
 
 ## The exact texts
 
-**Names, contacts and small times** in [[First-Run-Values]] gives the values that this text needed. The exact words stand in three notes. A builder uses them as they are and invents none.
+**Names, contacts and small times** in [[First-Run-Values]] gives the values that this text needed. The exact words stand in three notes. A builder uses them as they are and invents none. The additions marked in [[First-Release-Agreements]] are still proposals.
 
 | Text | Rule that says what it holds | Note |
 |---|---|---|

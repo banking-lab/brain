@@ -6,7 +6,7 @@ The owner chose “Accept them with their choices” on the question “Accept t
 
 The question also offered that silence is never a yes. The owner did not choose this.
 
-Afterwards the line on the state of each note and the sentence above its choices changed. [[First-Release-Agreements]] also got sentences between the banks and the service that the technical design needs. They are marked there. The owner was told of them after the answer and has not accepted them one by one. No contract and no customer text changed. [[First-Release-Behaviour]] now points to the three notes where it said that the words are missing. No step of it changed.
+Afterwards the line on the state of each note and the sentence above its choices changed. [[First-Release-Agreements]] also got sentences between the banks and the service that the technical design needs, and more exact words in its rejection notice V01. They are marked there. The owner was told of them after the answer and has not accepted them one by one. No contract and no customer text changed. [[First-Release-Behaviour]] now points to the three notes where it said that the words are missing. No step of it changed.
 
 Independent agents read the accepted version before the question and found nothing left to correct. No lawyer has read the texts, and the owner was told so. They are for made-up customers only. This is no legal advice.
 

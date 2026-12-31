@@ -85,36 +85,36 @@ The person who calls names the own side and the time. The person who is called s
 | W14 | A bank asks for the end of an item that has not settled, after a report about its key | “Please cancel the item {message ID}. The reason: {the payer did not order it, we sent it twice, or we have no order for it}.” | HND-02 |
 | W15 | A bank plans a pause of the name check | “{name} does not answer questions about names from {time} to {time}.” | NCK-04 |
 | W16 | A bank gets more than ten questions about one number in 24 hours | “Since {time} you have asked more than ten times about one account number of ours. Please look at why.” | NCK-05 |
-| W17 | The other bank, which quotes the references, asks about a payment that has settled and is not yet credited | “The money for {original references} has settled. It is not yet credited.” | SVC-07 |
-| W18 | A side does not know whether its message or its word has arrived | “Have you received {our message {message ID}, or: our word of {time} that {the words}}?” | LAU-05, SCT-21 |
-| W19 | The answer to W18 | “We {received it at {time}, or: have no record that we received it}.” | LAU-05, SCT-21 |
-| W20 | The service has closed an isolated message without effect | “We have closed your message {message ID} without any effect, because {it repeats an item that we already have, its ID belongs to other content, or it came too late or contradicts a result}. {The first item {message ID} {has settled at {time}, waits, was rejected at {time}, or was cancelled at {time}}, or: There is no first item}.” | CLR-05 |
+| W17 | The other bank, which quotes the references, asks about a payment that has settled and is not yet credited, and the change on the statement is still open under SVC-07 | “The money for {original references} has settled. It is not yet credited.” | SVC-07 |
+| W18 | A side does not know whether its message or its word has arrived | “Have you received {our message {message ID}, or: our word of {time} that {the words}}?” | LAU-05, SCT-21, MSG-05 |
+| W19 | The answer to W18 | “We {received it at {time}, received it at {time} and have set it apart, or: have no record that we received it}.” | LAU-05, SCT-21, MSG-05 |
+| W20 | The service has closed an isolated message without effect | “We have closed your message {message ID} without any effect, because {it repeats an item that we already have, its ID belongs to other content, or this answer came too late or contradicts a result}. The item {message ID of the first item, or of the item that it answers} {has settled at {time}, waits in the queue, was rejected at {time}, was cancelled at {time}, or is set apart and has no result yet}.” | SVC-04, MSG-09 |
 
-W17 names no payee, no account number and no amount. The bank says it in place of W19 as long as the change is open, and never says then that nothing has arrived. A bank with an older copy says W10 in place of W17 and W19. W19 says only what the records show. It is no result of a payment, and nobody sends a payment again or moves money because of it. W20 is never called a rejection. If the message was forged, the service tells the true owner of the key in the call of W07 and W08 and does not say W20.
+W17 names no payee, no account number and no amount. The bank says it in place of W19 as long as the change is open, and never says then that nothing has arrived. A bank with an older copy says W10 in place of W17 and W19. After a loss of its records the service says W09 in place of W19 and W20. A side that cannot read its records at the moment says that, and not that it has no record. W19 says only what the records show. It is no result of a payment, and nobody sends a payment again or moves money because of it. W20 follows **Messages that a service has isolated** in [[Clearing-Settlement]] and is never called a rejection. If the message was forged, the service tells the true owner of the key in the call of W07 and W08 and does not say W20.
 
 W01 and W02 say nothing about the reason.
 
 ## V01. The rejection in words
 
-If no reason code of the message profile is true, the service tells the bank that sent the item the reason in words (SVC-08, PRF-03). The bank never passes these words on to a customer. The customer reads N08 in [[First-Release-Notices]].
+If no reason code of the message profile is true, the service tells the bank that sent the item the reason in words (SVC-08, PRF-03). The bank never passes these words on to a customer. For an original the payer reads N08 in [[First-Release-Notices]].
 
-The last words are {reason}. An original without cover gets the code ED05 and not this notice. If a code is true for one of the other causes, the service sends the code. Otherwise it takes the words of the first line that fits:
+The last words are {reason}. An original that a pass rejects on its last window for lack of cover gets the code ED05 and not this notice. If a last window was missed and its pass is no longer run, the reason is the window that has passed, with or without cover. If a code is true for one of the other causes, the service sends the code. Otherwise it takes the line of the cause for which it rejected the item. The lines on flags and on the link count only if the flag or the link was off when the service received the item. If several of these were off then, it takes the first of them:
 
 | Cause | {reason} |
 |---|---|
 | Two people of the service have found that the item is invalid | two people of the service have found that this item cannot be used, because {what is wrong with it} |
 | The payee's bank has switched off its receiving, or is closed | {name of the payee's bank} does not receive ordinary payments at present |
-| The payer's bank has switched off its sending | {name of the payer's bank} has switched off its sending of ordinary payments |
-| The service has switched it off for security | the service passes no ordinary payments to {name of the payee's bank} at present |
+| The payer's bank has switched off its sending | {name of the payer's bank} does not send ordinary payments at present |
+| The service has switched off the receiving of the payee's bank or the sending of the payer's bank for a reason of security | the service passes no ordinary payments {to {name of the payee's bank}, or: from {name of the payer's bank}} at present |
 | The link of one of the two banks is off | the link of the service with {name of the bank} is not in operation |
 | No window is left, because the item came too late, a window was missed or a finding came late | the last window of this item, {last window}, has passed |
 | A Return has no cover on its last window | the position of {name of the bank that sent it} was too small for this item at its last window, {last window} |
 
 The two people write what is wrong with an invalid item, and the reason for any other cause without a true code. They name no customer and no check.
 
-The three lines about flags are only for an original, because flags do not matter for money going back. After a rejected Return the first payment stays settled, and the bank that wanted to send the money back still owes it (CLR-08). The notice then ends with this sentence: “This ends only this attempt. The first payment stays settled.”
+The three lines about flags are only for an original, because flags do not matter for money going back. If the first payment has settled, a rejected Return does not change that, and the money stays with the bank that wanted to send it back (CLR-08). Only then the notice ends with this sentence: “This ends only this attempt. The first payment stays settled.”
 
-> Rejection {ID of this notice}. Item: {original references}. Amount: {amount}. Rejected at {time of the rejection}. Nothing has settled, and no position has changed. Reason: {reason}.
+> Rejection {ID of this notice}. Item: {original references}. Amount: {amount}. Rejected at {time of the rejection}. This item has not settled and has changed no position. Reason: {reason}.
 
 ## What this note chooses
 
@@ -124,4 +124,4 @@ No approved rule fixes these points. The owner accepted them with this note.
 2. The confirmation repeats three duties that LAU-02 already holds, so that the people who sign know them.
 3. The words of the table and of V01. The rules say what they hold.
 
-**Added after the acceptance.** The technical design needed more sentences. These are proposals that the owner has been told of and has not accepted one by one: W17 to W20 with the paragraph below the table that explains them, and in V01 the lines for an invalid item, a link that is off, a last window that has passed and a Return without cover, with the text around them.
+**Added after the acceptance.** The technical design needed more sentences. These are proposals that the owner has been told of and has not accepted one by one: W17 to W20 with the paragraph below the table that explains them, and in V01 the lines for an invalid item, a link that is off, a last window that has passed and a Return without cover, with the text around them. V01 also says more exactly which line counts, that a bank “does not send” and that this item has not settled, and its line on security now covers both directions.
