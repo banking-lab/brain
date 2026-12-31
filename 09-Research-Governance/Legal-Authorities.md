@@ -223,3 +223,14 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E580 | G002 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
 | E584 | G003 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
 | E585 | G002 | EU | official | unconfirmed | Future application | Council text Articles 52, 120 and 124 | Signed on 16 December 2026, not found as published. Article 5a stays as it is |
+| E586 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
+| E587 | G003 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |
+| E588 | G003 | BE | official | applicable | 2026-12-29 | S186 through 4 August 2026. E584 shows no later change in any text that Parliament voted | - |
+| E589 | G003 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
+| E590 | G003 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
+| E591 | G003 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E592 | G018 | EU | official | applicable | 2026-12-29 | S077, consolidated edition of 17 January 2025 | - |
+| E593 | G018 | BE | official | applicable | 2026-12-29 | S186 through 4 August 2026. [[Belgian-Bill-Check]] shows no later change in any text that Parliament voted | - |
+| E594 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
+| E595 | G018 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
+| E596 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
