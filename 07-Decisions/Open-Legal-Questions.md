@@ -189,7 +189,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **What a yes changes.** SCT-22, a draft that today gives the person no starting point. The approved rules for ordinary payments stay as they are, because they only forbid that a program decides from a missing proof alone. A refund without any person would change them, so they would need a new review and your approval again.
 
-**What the sources show, at BE and FR.** EU law and the Belgian text make the payer's bank answer for the payment unless it proves that the money arrived in time. The French text makes it answer until the money has arrived and does not say who must prove that. No text gives the bank extra time to look. The EU court decided in 2021, for payments without consent, that the customer must report first, and its reasoning extends that to payments that were not carried out. That speaks for the other way. It decided nothing on a payment without proof of arrival. [[Report-And-Refund-Law]] holds the texts. The question does not arise at MA under these rules.
+**What the sources show, at BE and FR.** EU law and the Belgian text make the payer's bank answer for the payment unless it proves that the money arrived in time. The French text makes it answer until the money has arrived and does not say who must prove that. No text gives the bank extra time to look. The EU court decided in 2021, for payments without consent, that the customer must report first, and its reasoning extends that to payments that were not carried out. That speaks for the other way. Against it, the present directive lets the bank's own knowledge start the refund of a payment without consent. The court decided nothing on a payment without proof of arrival. [[Report-And-Refund-Law]] holds the texts. The question does not arise at MA under these rules.
 
 **Who can settle it.** A lawyer at BE and at FR.
 
@@ -212,10 +212,10 @@ A rule that holds one of them stays open in that part, even with a yes to every 
 - **A bank that pays itself from a joint account**, see L4.
 - Attachments, freezes, deaths and insolvencies cannot be left out of a product for real customers.
 
-## Two points outside the known gaps
+## Two examples outside the known gaps
 
 - **A login by letter or through another provider.** FLG-02 allows three ways to hand over a login. No source read says whether a code from a registered letter proves the person strongly enough. Handing it over in person avoids the question.
-- **An alert that is still open at the time limit.** The law gives few reasons to refuse an order. [[Stopped-Payments]] refuses it at BE and marks this as a legal risk.
+- **An alert that is still open at the time limit.** The law gives few reasons to refuse an order. [[Stopped-Payments]] refuses it at all three banks and marks this as a legal risk at BE and FR.
 
 Neither is in [[Knowledge-Gaps]] yet. Both need a question of their own before the rules that depend on them are approved for more than the first release.
 
@@ -239,7 +239,7 @@ This is not the same list of 19. It joins and splits the recorded questions, who
 
 **For Belgium and France**
 
-12. An ordinary payment of a consumer was debited. The next business day has ended without proof that the other bank received it, and nothing shows a failure. Must the bank give the money back at once, or only after the customer reports it? If proof comes later, may it claim the money back? At FR, does “mal exécutée” in Article L133-22 I cover a payment that was never carried out? (Q013)
+12. An ordinary payment of a consumer was debited. The next business day has ended without proof that the other bank received it, and nothing shows a failure. Must the bank give the money back at once, or only after the customer reports it? If proof comes later, may it claim the money back? At FR, does “mal exécutée” in Article L133-22 I cover a payment that was never carried out? Does a request to trace the payment count as a report? (Q013)
 13. The customer orders at 18:00, after the bank's cut-off, and withdraws at 23:00. The terms name the cut-off and say nothing on a withdrawal. Does it count, also if the bank already sent the payment at 22:00? (Q013)
 14. An instant payment has no result, and the money is usable again. May the bank count it toward the agreed daily limit and refuse the next payment? May it place a new hold? (Q006, Q012)
 15. An instant payment is credited to an account that is frozen or belongs to a dead person, and nobody can use it. Was it made available to the payee? (Q023, Q032)
