@@ -778,3 +778,29 @@ The review interval is a local reminder, independent of legal effective dates. F
 | S916 | [SLSA 1.2, verifying artifacts](https://slsa.dev/spec/v1.2/verifying-artifacts) | 2026-12-31 | 180 | verified | [[Release-Origin-Evidence]] Form: text |
 | S917 | [NIST SP 800-218, Secure Software Development Framework 1.1, practices PS.2 and PS.3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf) | 2026-12-31 | 180 | verified | [[Release-Origin-Evidence]] Advice to vendors. Form: text |
 | S918 | [CISA advisory AA20-352A, last revised 15 April 2021](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a) | 2026-12-31 | 180 | verified | [[Release-Origin-Evidence]] Archived page about one case of 2020. Form: text |
+| S919 | [npm registry](https://registry.npmjs.org/orval) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Versions, days, licences and what each package accepts |
+| S920 | [crates.io](https://crates.io/api/v1/crates/axum) | 2026-12-31 | 90 | verified | [[Platform-Stack]] The same for Rust |
+| S921 | [Rust, stable channel](https://static.rust-lang.org/dist/channel-rust-stable.toml) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Version of Rust and its day |
+| S922 | [Node.js, list of releases](https://nodejs.org/dist/index.json) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Versions of Node.js |
+| S923 | [Docker Hub, PostgreSQL](https://hub.docker.com/_/postgres) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Versions of images |
+| S924 | [Microsoft, Announcing TypeScript 7.0, 8 July 2026](https://devblogs.microsoft.com/TypeScript/announcing-TypeScript-7-0/) | 2026-12-30 | 90 | verified | [[Platform-Stack]] Version 7 without an interface for other programs, and version 6 beside it. Stored copy of that date |
+| S925 | [typescript-eslint, issue 12518](https://github.com/typescript-eslint/typescript-eslint/issues/12518) | 2026-12-28 | 90 | verified | [[Platform-Stack]] typescript-eslint and version 7. Stored copy of that date |
+| S926 | [Oxc, Type-aware linting stable, 22 July 2026](https://oxc.rs/blog/2026-07-22-type-aware-linting-stable) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Speed of the checks of oxlint |
+| S927 | [cargo-llvm-cov, README](https://github.com/taiki-e/cargo-llvm-cov) | 2026-12-31 | 90 | verified | [[Platform-Stack]] What cargo-llvm-cov measures |
+| S928 | [Grafana, docker-otel-lgtm](https://github.com/grafana/docker-otel-lgtm) | 2026-10-30 | 90 | verified | [[Platform-Stack]] What otel-lgtm is for. Stored copy of that date |
+| S929 | [OpenTelemetry, JavaScript](https://opentelemetry.io/docs/languages/js/index.md) | 2026-12-30 | 90 | verified | [[Platform-Stack]] OpenTelemetry in a browser is unfinished. Stored copy of that date |
+| S930 | [React Aria, Quality](https://react-aria.adobe.com/quality) | 2026-12-30 | 90 | verified | [[Platform-Stack]] Tests of React Aria with screen readers. Stored copy of that date |
+| S931 | [RFC 8252, section 7.3](https://www.rfc-editor.org/rfc/rfc8252.txt) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Return address of a program |
+| S932 | [RFC 9700](https://datatracker.ietf.org/doc/html/rfc9700) | 2026-12-31 | 90 | verified | [[Platform-Stack]] PKCE and no password for a program |
+| S933 | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.txt) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Problems |
+| S934 | [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594.txt) | 2026-12-31 | 90 | verified | [[Platform-Stack]] End of a version |
+| S935 | [IETF, Idempotency-Key, draft 09, 21 November 2026](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Call ID |
+| S936 | [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Form of the API file |
+| S937 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Contrast |
+| S938 | [GitHub Docs, Secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use) | 2026-11-29 | 90 | verified | [[Platform-Stack]] Steps of CI by full commit, least rights. Stored copy of that date |
+| S939 | [Semantic Versioning 2.0.0](https://semver.org/) | 2026-12-31 | 90 | verified | [[Platform-Architecture]] Meaning of the three numbers |
+| S940 | [Node.js, schedule of releases](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json) | 2026-12-31 | 90 | verified | [[Platform-Stack]] End of support of Node.js |
+| S941 | [Debian, trixie](https://www.debian.org/releases/trixie/) | 2026-12-31 | 90 | verified | [[Platform-Stack]] End of support of Debian 13 |
+| S942 | [nginx, download](https://nginx.org/en/download.html) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Version of nginx |
+| S943 | [Docker, release notes](https://docs.docker.com/engine/release-notes/) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Version of Docker Engine |
+| S944 | [OpenTelemetry Collector Contrib 0.167.0, receiver for PostgreSQL](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/v0.167.0/receiver/postgresqlreceiver/README.md) | 2026-12-31 | 90 | verified | [[Platform-Stack]] Receivers of the build *contrib* |

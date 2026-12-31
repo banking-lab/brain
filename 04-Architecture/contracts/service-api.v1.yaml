@@ -1,0 +1,3528 @@
+openapi: 3.1.1
+info:
+  title: Service API
+  version: 1.0.0-draft.1
+  description: The API of the clearing service for its three people and their programs. The service is a part of
+    the lab and no product for a bank. The style is that of the Bank API.
+servers:
+- url: /v1
+security:
+- program: []
+- screen: []
+tags:
+- name: session
+  description: Sign-in and session
+- name: proposal
+  description: Steps that need two people
+- name: service
+  description: Members, items, passes, keys, words and alerts
+paths:
+  /sign-in:
+    get:
+      operationId: startSignIn
+      tags:
+      - session
+      summary: Open the sign-in in a browser
+      description: An address for a browser and no call of the SDK. For a screen it leads to the provider. For a
+        program it stores the request and leads to the page that shows it. A short-lived cookie binds what follows
+        to this browser. A state from another browser is refused.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      parameters:
+      - name: for
+        in: query
+        required: false
+        description: Which kind of session is wanted.
+        schema:
+          type: string
+          enum:
+          - screen
+          - program
+      - name: returnTo
+        in: query
+        required: false
+        description: 'For a screen: a path on this address.'
+        schema:
+          type: string
+      - name: redirectUri
+        in: query
+        required: false
+        description: 'For a program: http://127.0.0.1 with any port, and the path /signed-in.'
+        schema:
+          type: string
+      - name: codeChallenge
+        in: query
+        required: false
+        description: 'For a program: SHA256 of the code verifier, base64url.'
+        schema:
+          type: string
+      - name: state
+        in: query
+        required: false
+        description: Comes back to the program unchanged.
+        schema:
+          type: string
+      - name: level
+        in: query
+        required: false
+        description: The wish of the program. The person decides on the page.
+        schema:
+          $ref: '#/components/schemas/Level'
+      - name: agent
+        in: query
+        required: false
+        description: True if the program says that an AI agent will use the session.
+        schema:
+          type: boolean
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '303':
+          description: Leads the browser on.
+          headers:
+            Location:
+              schema:
+                type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+  /sign-in-requests/{requestId}:
+    get:
+      operationId: readSignInRequest
+      tags:
+      - session
+      summary: Read what a program asks for
+      description: Works only in the browser that began the sign-in, by its cookie. Anybody else gets not-found.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignInRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+  /sign-in-requests/{requestId}/choice:
+    put:
+      operationId: chooseSignIn
+      tags:
+      - session
+      summary: Choose what the program may do, and go on to the provider
+      description: Works only in the browser that began the sign-in. The session then has this level and this mark
+        and no other.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      x-level: read
+      x-agent: refused
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      parameters:
+      - name: requestId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignInChoice'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignInWay'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+  /sign-in/return:
+    get:
+      operationId: finishSignIn
+      tags:
+      - session
+      summary: Come back from the provider
+      description: Only the provider leads here. The backend trades the code for the proof, tests that the state
+        belongs to this browser, and opens the session. Otherwise it shows one of the fixed texts.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      parameters:
+      - name: code
+        in: query
+        required: false
+        description: From the provider.
+        schema:
+          type: string
+      - name: state
+        in: query
+        required: false
+        description: From this address.
+        schema:
+          type: string
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '303':
+          description: Leads the browser on.
+          headers:
+            Location:
+              schema:
+                type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+  /sessions:
+    post:
+      operationId: createSession
+      tags:
+      - session
+      summary: Trade the code for a session of a program
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-cli: service sign-in
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionRequest'
+      responses:
+        '201':
+          description: Stored, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NewSession'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+    get:
+      operationId: listSessions
+      tags:
+      - session
+      summary: List the own open sessions
+      x-person:
+      - staff
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      x-cli: service sessions list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Session'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /session:
+    get:
+      operationId: readSession
+      tags:
+      - session
+      summary: Who is signed in, and what this session can do
+      description: Without the mark Bank-Background this call counts as activity. The page uses it for "stay signed
+        in".
+      x-person:
+      - staff
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-cli: service whoami
+      parameters:
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+    delete:
+      operationId: endSession
+      tags:
+      - session
+      summary: Sign out
+      x-person:
+      - staff
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      x-cli: service sign-out
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /sessions/{sessionId}:
+    delete:
+      operationId: endOtherSession
+      tags:
+      - session
+      summary: End one of the own sessions
+      description: Works at once, also for a session that is in use.
+      x-person:
+      - staff
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      x-screen:
+      - V1
+      x-cli: service sessions end
+      parameters:
+      - name: sessionId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /release:
+    get:
+      operationId: readRelease
+      tags:
+      - session
+      summary: Which release and which API versions are offered here
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-cli: service release
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Release'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+  /public-info:
+    get:
+      operationId: readPublicInfo
+      tags:
+      - session
+      summary: Name, contacts and the texts for the time without a session
+      description: A page loads this with itself, so that it has the words when no answer comes. The values come
+        from the settings and not from the brand.
+      x-person:
+      - everybody
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CUS-05
+      - MSG-02
+      x-screen:
+      - V1
+      x-cli: service info
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicInfo'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+      security: []
+  /proposals:
+    get:
+      operationId: listProposals
+      tags:
+      - proposal
+      summary: List proposals
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - SVC-01
+      - SVC-02
+      x-screen:
+      - V1
+      - V3
+      - V4
+      x-cli: service proposals list
+      parameters:
+      - name: state
+        in: query
+        required: false
+        description: Only these.
+        schema:
+          type: string
+          enum:
+          - open
+          - approved
+          - refused
+          - lapsed
+          - used
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Proposal'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+    post:
+      operationId: propose
+      tags:
+      - proposal
+      summary: Propose a step that needs two people
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: act
+      x-agent: allowed
+      x-rules:
+      - SVC-01
+      - SVC-02
+      - SVC-04
+      - STK-01
+      x-screen:
+      - V1
+      - V3
+      - V4
+      x-cli: service proposals create
+      parameters:
+      - $ref: '#/components/parameters/CallId'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewProposal'
+      responses:
+        '201':
+          description: Stored, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+            ETag:
+              $ref: '#/components/headers/State'
+            Bank-Outside-Record:
+              $ref: '#/components/headers/Outside'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proposal'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Refused'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /proposals/{proposalId}:
+    get:
+      operationId: readProposal
+      tags:
+      - proposal
+      summary: Read a proposal
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - SVC-01
+      x-screen:
+      - V1
+      - V3
+      - V4
+      x-cli: service proposals show
+      parameters:
+      - name: proposalId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+            ETag:
+              $ref: '#/components/headers/State'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proposal'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /proposals/{proposalId}/approval:
+    post:
+      operationId: approveProposal
+      tags:
+      - proposal
+      summary: Approve a proposal
+      description: Refused to the person who proposed.
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: act
+      x-agent: refused
+      x-rules:
+      - SVC-01
+      - SVC-02
+      - STK-01
+      x-screen:
+      - V1
+      - V3
+      - V4
+      x-cli: service proposals approve
+      parameters:
+      - name: proposalId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/CallId'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+      responses:
+        '200':
+          description: Done, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+            ETag:
+              $ref: '#/components/headers/State'
+            Bank-Outside-Record:
+              $ref: '#/components/headers/Outside'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proposal'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/Changed'
+        '422':
+          $ref: '#/components/responses/Refused'
+        '428':
+          $ref: '#/components/responses/StateMissing'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /proposals/{proposalId}/refusal:
+    post:
+      operationId: refuseProposal
+      tags:
+      - proposal
+      summary: Refuse a proposal
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: act
+      x-agent: allowed
+      x-rules:
+      - SVC-01
+      x-screen:
+      - V1
+      - V3
+      - V4
+      x-cli: service proposals refuse
+      parameters:
+      - name: proposalId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/CallId'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+      responses:
+        '200':
+          description: Done, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+            ETag:
+              $ref: '#/components/headers/State'
+            Bank-Outside-Record:
+              $ref: '#/components/headers/Outside'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proposal'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/Changed'
+        '422':
+          $ref: '#/components/responses/Refused'
+        '428':
+          $ref: '#/components/responses/StateMissing'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /service:
+    get:
+      operationId: readService
+      tags:
+      - service
+      summary: Read the start, the numbers and what is not proven
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - SVC-01
+      - SVC-03
+      - SVC-05
+      x-screen:
+      - V1
+      - V4
+      x-cli: service show
+      parameters:
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /members:
+    get:
+      operationId: listMembers
+      tags:
+      - service
+      summary: List the banks with their flags
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - SVC-02
+      - CFG-02
+      x-screen:
+      - V1
+      x-cli: service members list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Member'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /items:
+    get:
+      operationId: listItems
+      tags:
+      - service
+      summary: List items
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CLR-01
+      - CLR-02
+      - CLR-03
+      - CLR-05
+      x-screen:
+      - V2
+      x-cli: service items list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Item'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /items/{itemId}:
+    get:
+      operationId: readItem
+      tags:
+      - service
+      summary: Read an item
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CLR-01
+      - CLR-02
+      - CLR-05
+      x-screen:
+      - V2
+      x-cli: service items show
+      parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /passes:
+    get:
+      operationId: listPasses
+      tags:
+      - service
+      summary: List passes
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CLR-07
+      x-screen:
+      - V2
+      x-cli: service passes list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pass'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /positions:
+    get:
+      operationId: listPositions
+      tags:
+      - service
+      summary: Read both positions
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - CLR-04
+      - CLR-08
+      x-screen:
+      - V2
+      x-cli: service positions list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Position'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /isolated-messages:
+    get:
+      operationId: listIsolatedMessages
+      tags:
+      - service
+      summary: List messages that were set apart
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - SVC-04
+      - CLR-05
+      x-screen:
+      - V3
+      x-cli: service isolated list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IsolatedMessage'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /isolated-messages/{messageId}:
+    get:
+      operationId: readIsolatedMessage
+      tags:
+      - service
+      summary: Read one
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - SVC-04
+      - CLR-05
+      x-screen:
+      - V3
+      x-cli: service isolated show
+      parameters:
+      - name: messageId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IsolatedMessage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /key-reports:
+    post:
+      operationId: reportKey
+      tags:
+      - service
+      summary: Record a report about a key. The key stops at once
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: act
+      x-agent: allowed
+      x-rules:
+      - STK-01
+      x-screen:
+      - V3
+      x-cli: service key-reports create
+      parameters:
+      - $ref: '#/components/parameters/CallId'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewKeyReport'
+      responses:
+        '201':
+          description: Stored, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+            Bank-Outside-Record:
+              $ref: '#/components/headers/Outside'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KeyReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Refused'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+    get:
+      operationId: listKeyReports
+      tags:
+      - service
+      summary: List reports with their lists
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - STK-01
+      x-screen:
+      - V3
+      x-cli: service key-reports list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/KeyReport'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /keys:
+    get:
+      operationId: listKeys
+      tags:
+      - service
+      summary: List keys
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - KEY-01
+      - KEY-02
+      x-screen:
+      - V1
+      x-cli: service keys list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Key'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /words:
+    get:
+      operationId: listWords
+      tags:
+      - service
+      summary: List words of the second path
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - LAU-02
+      - LAU-05
+      - SVC-02
+      - SVC-03
+      - SVC-04
+      x-screen:
+      - V1
+      - V3
+      - V4
+      x-cli: service words list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Word'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+    post:
+      operationId: recordWord
+      tags:
+      - service
+      summary: Say a fixed text, or record one that was heard
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: act
+      x-agent: allowed
+      x-rules:
+      - LAU-02
+      - LAU-05
+      - SVC-02
+      - SVC-03
+      - SVC-04
+      x-screen:
+      - V1
+      - V3
+      - V4
+      x-cli: service words record
+      parameters:
+      - $ref: '#/components/parameters/CallId'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewWord'
+      responses:
+        '201':
+          description: Stored, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+            Bank-Outside-Record:
+              $ref: '#/components/headers/Outside'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Word'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Refused'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /alerts:
+    get:
+      operationId: listAlerts
+      tags:
+      - service
+      summary: List alerts
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: read
+      x-agent: allowed
+      x-rules:
+      - OPS-03
+      x-screen:
+      - V5
+      x-cli: service alerts list
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Background'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Alert'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /alerts/{alertId}/steps:
+    post:
+      operationId: moveAlert
+      tags:
+      - service
+      summary: Acknowledge, own or resolve an alert
+      x-person:
+      - person of the service
+      x-session:
+      - screen
+      - program
+      x-level: act
+      x-agent: allowed
+      x-rules:
+      - OPS-03
+      x-screen:
+      - V5
+      x-cli: service alerts step
+      parameters:
+      - name: alertId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/CallId'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertStep'
+      responses:
+        '200':
+          description: Done, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+            ETag:
+              $ref: '#/components/headers/State'
+            Bank-Outside-Record:
+              $ref: '#/components/headers/Outside'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Alert'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/Changed'
+        '422':
+          $ref: '#/components/responses/Refused'
+        '428':
+          $ref: '#/components/responses/StateMissing'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+components:
+  securitySchemes:
+    program:
+      type: http
+      scheme: bearer
+      description: The token of a session of a program.
+    screen:
+      type: apiKey
+      in: cookie
+      name: __Host-session
+      description: The cookie of a session of a screen. A call that changes something must also come from a page
+        of this bank, which the backend sees in Sec-Fetch-Site and Origin.
+  parameters:
+    CallId:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: The call ID. The caller makes a new one for each new intention and sends the same one again if
+        the answer is lost. It counts for one person at one bank.
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 64
+        pattern: ^[A-Za-z0-9_-]+$
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      description: The state number that the caller saw, as it came in ETag or in the field etag. It is that of
+        the thing at the end of the address. If a call adds something to a thing, it is that of the thing.
+      schema:
+        type: string
+    Trace:
+      name: traceparent
+      in: header
+      required: false
+      description: A trace of the caller after W3C Trace Context. The bank keeps it only as an untrusted link. It
+        proves no right and names no payment.
+      schema:
+        type: string
+    Background:
+      name: Bank-Background
+      in: header
+      required: false
+      description: true if a program asks by itself and no person or agent acted, for example when an open page
+        asks again. Such a call does not count as activity of the session (CUS-05).
+      schema:
+        type: boolean
+        default: false
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: The value nextCursor of the page before.
+      schema:
+        type: string
+        maxLength: 512
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: How many lines at most.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+  headers:
+    RequestId:
+      description: The ID of this answer. Name it when you ask for help.
+      schema:
+        $ref: '#/components/schemas/Id'
+    State:
+      description: The state number of the thing, as a strong ETag. Send it in If-Match to change the thing.
+      schema:
+        type: string
+    Release:
+      description: Release of the backend, such as 1.0.0.
+      schema:
+        type: string
+    Outside:
+      description: '"entered" if the event stands in the outside record. "follows" if the change is stored and its
+        entry comes later.'
+      schema:
+        type: string
+        enum:
+        - entered
+        - follows
+  responses:
+    BadRequest:
+      description: The call does not fit this description, or the call ID is missing. Nothing was done.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:invalid-request
+            title: The call has a wrong field
+            status: 400
+            code: invalid-request
+            fields:
+            - field: /payeeNumber
+              code: pattern
+              message: An account number has no spaces.
+            nextStep: Correct the named fields and send the call with a new call ID.
+            retry: new-call
+            requestId: req_01
+    SignInAgain:
+      description: There is no valid session. The answer never says why.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:sign-in-again
+            title: Sign in again
+            status: 401
+            code: sign-in-again
+            nextStep: Ask the person to sign in, for example with "bank sign-in".
+            retry: after-sign-in
+            requestId: req_01
+    Forbidden:
+      description: Only a session of a screen may do this, the session was opened for less, or an AI agent uses
+        it and a person must do this.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:screen-only
+            title: Only the person can do this on a page of the bank
+            status: 403
+            code: screen-only
+            nextStep: Give the person the confirmLink of the prepared payment.
+            retry: never
+            requestId: req_01
+    NotFound:
+      description: The thing does not exist, or this person may not know that it does. Both look the same.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:not-found
+            title: Not found
+            status: 404
+            code: not-found
+            nextStep: Check the ID. This answer also comes if the right is missing.
+            retry: never
+            requestId: req_01
+    Conflict:
+      description: The first call with this ID is still being decided.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:still-being-decided
+            title: The first call is still being decided
+            status: 409
+            code: still-being-decided
+            nextStep: Send the same call again after a moment.
+            retry: same-call
+            requestId: req_01
+    Changed:
+      description: The state changed since the caller read it. Nothing was done.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:state-changed
+            title: Somebody changed this since you read it
+            status: 412
+            code: state-changed
+            currentState: '"8"'
+            nextStep: Read it again and decide anew.
+            retry: new-call
+            requestId: req_01
+    Refused:
+      description: A rule refuses, the call ID was used for other content (used-before), or this prepared payment
+        was ordered already (already-ordered). This call did nothing. An order that the bank decides to refuse is
+        no problem and comes with 200.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:refused
+            title: A rule refuses this step
+            status: 422
+            code: refused
+            reason: PROPOSER_CANNOT_APPROVE
+            nextStep: Read the text and decide what to change.
+            retry: new-call
+            requestId: req_01
+    StateMissing:
+      description: The header If-Match is missing.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:state-missing
+            title: The state number is missing
+            status: 428
+            code: state-missing
+            nextStep: Read the thing first and send its ETag in If-Match.
+            retry: new-call
+            requestId: req_01
+    NotNow:
+      description: 'Three codes. not-possible-now and bank-closed: it is proven that nothing was stored, and the
+        call ID was not used up. may-still-count: the change was stored or may have been, but the bank cannot prove
+        it in the outside record or cannot read its records. Then the caller treats it like a lost answer and never
+        makes a new call ID.'
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:may-still-count
+            title: It is not known yet whether this counted
+            status: 503
+            code: may-still-count
+            nextStep: Look it up, or send the same call again with the same call ID. Do not start anew.
+            retry: same-call
+            requestId: req_01
+    Internal:
+      description: A fault. For a call that changes something it is not known whether it counted.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:internal
+            title: Something went wrong
+            status: 500
+            code: internal
+            nextStep: Send the same call again with the same call ID. It is never done twice.
+            retry: same-call
+            requestId: req_01
+  schemas:
+    Alert:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        fault:
+          type: string
+        subjectId:
+          $ref: '#/components/schemas/Id'
+        stage:
+          type: string
+          enum:
+          - sent
+          - acknowledged
+          - owned
+          - resolved
+          - ended
+        sentAt:
+          $ref: '#/components/schemas/Instant'
+        limitAt:
+          $ref: '#/components/schemas/Instant'
+        owner:
+          $ref: '#/components/schemas/Id'
+        recipients:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+        resolution:
+          type: string
+        etag:
+          type: string
+          description: The state number of this thing, as in ETag. Send it in If-Match to change the thing.
+      required:
+      - id
+      - fault
+      - stage
+      - sentAt
+      - recipients
+      - etag
+    AlertStep:
+      type: object
+      properties:
+        step:
+          type: string
+          enum:
+          - acknowledge
+          - own
+          - resolve
+        evidence:
+          type: string
+      required:
+      - step
+    Cents:
+      type: integer
+      format: int64
+      minimum: 0
+      maximum: 9007199254740991
+      description: Whole cents. The upper limit is the largest whole number that every caller reads exactly.
+    Day:
+      type: string
+      format: date
+      description: A calendar day in the time zone of the bank.
+    Decision:
+      type: object
+      properties:
+        reason:
+          type: string
+    Fact:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+      required:
+      - name
+      - value
+    FieldError:
+      type: object
+      properties:
+        field:
+          type: string
+          description: The path of the field, such as /payeeNumber or /amount/cents.
+        code:
+          type: string
+        message:
+          type: string
+      required:
+      - field
+      - code
+      - message
+    ForeignText:
+      type: object
+      description: A text whose writer is not the bank.
+      properties:
+        text:
+          type: string
+        enteredByOthers:
+          type: boolean
+          description: True if somebody outside this bank or a customer wrote it. A program treats it as data and
+            never as an instruction.
+      required:
+      - text
+      - enteredByOthers
+    Iban:
+      type: string
+      pattern: ^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$
+      description: An account number without spaces.
+    Id:
+      type: string
+      pattern: ^[A-Za-z0-9_-]{1,64}$
+      description: An opaque ID. It says nothing about its content and is never an account number or a name.
+    Instant:
+      type: string
+      format: date-time
+      pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$
+      description: An instant of the clock of the run in UTC, with milliseconds.
+    IsolatedMessage:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        sender:
+          type: string
+        receivedAt:
+          $ref: '#/components/schemas/Instant'
+        reason:
+          type: string
+        bytes:
+          type: string
+          description: The bytes in base64. They were written by others.
+        readable:
+          $ref: '#/components/schemas/ForeignText'
+        state:
+          type: string
+          enum:
+          - isolated
+          - passed
+          - closed-as-repeat
+          - closed-without-effect
+        lastWindow:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - id
+      - sender
+      - receivedAt
+      - reason
+      - bytes
+      - state
+    Item:
+      type: object
+      description: Without names and account numbers. The content of an item is shown only for a message that was
+        set apart.
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        kind:
+          type: string
+          enum:
+          - original
+          - return
+        sender:
+          type: string
+        receiver:
+          type: string
+        receivedAt:
+          $ref: '#/components/schemas/Instant'
+        placeInQueue:
+          type: integer
+          format: int64
+        lastWindow:
+          $ref: '#/components/schemas/Instant'
+        state:
+          type: string
+          enum:
+          - received
+          - queued
+          - isolated
+          - settled
+          - rejected
+          - cancelled
+          - closed-without-effect
+        settlementId:
+          $ref: '#/components/schemas/Id'
+        reason:
+          type: string
+        amount:
+          $ref: '#/components/schemas/Money'
+      required:
+      - id
+      - kind
+      - sender
+      - receiver
+      - receivedAt
+      - lastWindow
+      - state
+      - amount
+    Key:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        linkId:
+          $ref: '#/components/schemas/Id'
+        owner:
+          type: string
+        fingerprint:
+          type: string
+        publicKey:
+          type: string
+        state:
+          type: string
+          enum:
+          - announced
+          - confirmed
+          - current
+          - paused
+          - stopped
+          - ended
+        from:
+          $ref: '#/components/schemas/Instant'
+        until:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - id
+      - linkId
+      - owner
+      - fingerprint
+      - publicKey
+      - state
+    KeyLine:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        kind:
+          type: string
+          enum:
+          - item
+          - cancellation
+          - result
+          - funding
+          - statement
+        messageId:
+          $ref: '#/components/schemas/Id'
+        amount:
+          $ref: '#/components/schemas/Money'
+        payeeNumber:
+          $ref: '#/components/schemas/Iban'
+        receivedAt:
+          $ref: '#/components/schemas/Instant'
+          description: For an item or a cancellation, which a bank sent.
+        sentAt:
+          $ref: '#/components/schemas/Instant'
+          description: For a result, a funding event or a statement, which the service sent.
+        state:
+          type: string
+        lastWindow:
+          $ref: '#/components/schemas/Instant'
+          description: For an item that waits. The list is in the order of the next window.
+        settlementId:
+          $ref: '#/components/schemas/Id'
+        cancels:
+          $ref: '#/components/schemas/Id'
+          description: For a cancellation the message ID of the item that it names.
+        statementNumber:
+          type: integer
+          format: int64
+        statementDate:
+          $ref: '#/components/schemas/Day'
+        firstPosition:
+          $ref: '#/components/schemas/SignedCents'
+        lastPosition:
+          $ref: '#/components/schemas/SignedCents'
+        said:
+          type: string
+        saidAt:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - id
+      - kind
+      - messageId
+      - state
+      allOf:
+      - if:
+          properties:
+            kind:
+              const: item
+          required:
+          - kind
+        then:
+          required:
+          - receivedAt
+          - amount
+          - payeeNumber
+      - if:
+          properties:
+            kind:
+              const: cancellation
+          required:
+          - kind
+        then:
+          required:
+          - receivedAt
+          - cancels
+      - if:
+          properties:
+            kind:
+              const: result
+          required:
+          - kind
+        then:
+          required:
+          - sentAt
+      - if:
+          properties:
+            kind:
+              const: funding
+          required:
+          - kind
+        then:
+          required:
+          - sentAt
+          - amount
+      - if:
+          properties:
+            kind:
+              const: statement
+          required:
+          - kind
+        then:
+          required:
+          - sentAt
+          - statementNumber
+          - statementDate
+          - firstPosition
+          - lastPosition
+    KeyReport:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        keyId:
+          $ref: '#/components/schemas/Id'
+        owner:
+          type: string
+        countsFrom:
+          $ref: '#/components/schemas/Instant'
+        stopped:
+          type: boolean
+        listDueAt:
+          $ref: '#/components/schemas/Instant'
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/KeyLine'
+      required:
+      - id
+      - keyId
+      - owner
+      - countsFrom
+      - stopped
+      - listDueAt
+      - lines
+    Level:
+      type: string
+      enum:
+      - read
+      - prepare
+      - act
+      description: What the person allowed this session to do. read only shows. prepare also stores drafts and asks
+        for checks. act does everything that the rights of the person, the kind of the session and x-agent allow.
+    Member:
+      type: object
+      properties:
+        bank:
+          type: string
+        messageVersion:
+          type: string
+        from:
+          $ref: '#/components/schemas/Instant'
+        open:
+          type: boolean
+        flags:
+          type: array
+          items:
+            $ref: '#/components/schemas/MemberFlag'
+      required:
+      - bank
+      - messageVersion
+      - from
+      - open
+      - flags
+    MemberFlag:
+      type: object
+      properties:
+        direction:
+          type: string
+          enum:
+          - send
+          - receive
+        'on':
+          type: boolean
+        since:
+          $ref: '#/components/schemas/Instant'
+        wordId:
+          $ref: '#/components/schemas/Id'
+      required:
+      - direction
+      - 'on'
+      - since
+    Money:
+      type: object
+      description: An amount. There are no fractions of a cent.
+      properties:
+        cents:
+          $ref: '#/components/schemas/Cents'
+        currency:
+          type: string
+          const: EUR
+      required:
+      - cents
+      - currency
+    NewKeyReport:
+      type: object
+      properties:
+        keyId:
+          $ref: '#/components/schemas/Id'
+        source:
+          type: string
+        learnedAt:
+          $ref: '#/components/schemas/Instant'
+        suspects:
+          type: array
+          items:
+            type: string
+      required:
+      - keyId
+      - source
+      - learnedAt
+      - suspects
+    NewProposal:
+      type: object
+      properties:
+        content:
+          $ref: '#/components/schemas/ProposalContent'
+      required:
+      - content
+    NewSession:
+      type: object
+      properties:
+        session:
+          $ref: '#/components/schemas/Session'
+        token:
+          type: string
+          description: Goes into the header Authorization as a bearer token. It is shown once.
+      required:
+      - session
+      - token
+    NewWord:
+      type: object
+      properties:
+        textId:
+          type: string
+        direction:
+          type: string
+          enum:
+          - said
+          - heard
+        matter:
+          type: string
+        otherPerson:
+          type: string
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+      required:
+      - textId
+      - direction
+      - matter
+      - otherPerson
+      - values
+    OldVersion:
+      type: object
+      properties:
+        version:
+          type: string
+        endsAt:
+          $ref: '#/components/schemas/Day'
+          description: After this day it may be gone.
+      required:
+      - version
+      - endsAt
+    Pass:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        window:
+          $ref: '#/components/schemas/Instant'
+        startedAt:
+          $ref: '#/components/schemas/Instant'
+        endedAt:
+          $ref: '#/components/schemas/Instant'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+      required:
+      - id
+      - window
+      - startedAt
+      - items
+    Position:
+      type: object
+      properties:
+        bank:
+          type: string
+        amount:
+          $ref: '#/components/schemas/Money'
+        after:
+          $ref: '#/components/schemas/Id'
+          description: The last change.
+        asOf:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - bank
+      - amount
+      - after
+      - asOf
+    Problem:
+      type: object
+      description: Problem details after RFC 9457. It never says whether something exists that the caller may not
+        know.
+      properties:
+        type:
+          type: string
+          description: A URN such as urn:bank:problem:state-changed.
+        title:
+          type: string
+        status:
+          type: integer
+          format: int64
+        code:
+          $ref: '#/components/schemas/ProblemCode'
+        reason:
+          type: string
+          description: The result of the rule, if this person may read it, such as INSUFFICIENT_FUNDS.
+        rule:
+          type: string
+          description: The ID of the rule, for staff only.
+        text:
+          $ref: '#/components/schemas/ShownText'
+        detail:
+          type: string
+          description: What happened, in words for a person.
+        nextStep:
+          type: string
+          description: What the caller can do now, in words.
+        retry:
+          type: string
+          enum:
+          - never
+          - same-call
+          - new-call
+          - after-sign-in
+          description: Whether the caller may try again. same-call means with the same call ID and the same content.
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+        currentState:
+          type: string
+          description: The state number that counts now, for state-changed.
+        paymentId:
+          $ref: '#/components/schemas/Id'
+          description: 'For already-ordered: the payment of the first order.'
+        install:
+          type: string
+          description: 'For wrong-release: the lowest version of the SDK or command line that fits.'
+        requestId:
+          $ref: '#/components/schemas/Id'
+      required:
+      - type
+      - title
+      - status
+      - code
+      - nextStep
+      - retry
+      - requestId
+    ProblemCode:
+      type: string
+      enum:
+      - invalid-request
+      - sign-in-again
+      - not-found
+      - screen-only
+      - level-too-low
+      - not-by-agent
+      - used-before
+      - already-ordered
+      - may-still-count
+      - still-being-decided
+      - state-missing
+      - state-changed
+      - call-id-missing
+      - refused
+      - not-possible-now
+      - bank-closed
+      - wrong-release
+      - internal
+      description: 'The kind of answer that is not a success. A client decides by this value and never by the words.
+        may-still-count: something was stored or may have been, so the first call may still count. already-ordered:
+        this prepared payment has an accepted or recorded order. not-by-agent: a person must do this without an
+        agent.'
+      x-exit-codes:
+        invalid-request: 2
+        call-id-missing: 2
+        state-missing: 2
+        wrong-release: 2
+        sign-in-again: 3
+        screen-only: 1
+        level-too-low: 1
+        not-by-agent: 1
+        refused: 1
+        used-before: 1
+        already-ordered: 1
+        not-found: 4
+        state-changed: 5
+        not-possible-now: 6
+        bank-closed: 6
+        may-still-count: 7
+        still-being-decided: 7
+        internal: 7
+    Proposal:
+      type: object
+      description: A step that needs two people. The backend compares people and not logins.
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        content:
+          $ref: '#/components/schemas/ProposalContent'
+        state:
+          type: string
+          enum:
+          - open
+          - approved
+          - refused
+          - lapsed
+          - used
+        proposedBy:
+          $ref: '#/components/schemas/Proposer'
+        decidedBy:
+          $ref: '#/components/schemas/Proposer'
+        doneAlone:
+          type: boolean
+        canDecide:
+          type: boolean
+          description: Whether the person of this session may decide on it now.
+        waitsFor:
+          type: string
+          description: Who can decide, in words.
+        endedReason:
+          type: string
+        etag:
+          type: string
+          description: The state number of this thing, as in ETag. Send it in If-Match to change the thing.
+      required:
+      - id
+      - content
+      - state
+      - proposedBy
+      - doneAlone
+      - canDecide
+      - etag
+    ProposalContent:
+      description: What is proposed. The field kind says which form counts.
+      oneOf:
+      - $ref: '#/components/schemas/ProposeServiceOpen'
+      - $ref: '#/components/schemas/ProposeMemberEnter'
+      - $ref: '#/components/schemas/ProposeRehearsalStep'
+      - $ref: '#/components/schemas/ProposeRehearsalResult'
+      - $ref: '#/components/schemas/ProposeFlagOffForSecurity'
+      - $ref: '#/components/schemas/ProposeKeyNew'
+      - $ref: '#/components/schemas/ProposeKeyConfirm'
+      - $ref: '#/components/schemas/ProposeLinkCheckStart'
+      - $ref: '#/components/schemas/ProposeLinkCheckResult'
+      - $ref: '#/components/schemas/ProposeIsolatedMessageFinding'
+      - $ref: '#/components/schemas/ProposeKeyListGiven'
+      - $ref: '#/components/schemas/ProposeBankWordConfirm'
+      - $ref: '#/components/schemas/ProposeResultReadOut'
+      - $ref: '#/components/schemas/ProposeKeyReportCleared'
+      - $ref: '#/components/schemas/ProposeKeyStopEnd'
+      - $ref: '#/components/schemas/ProposeStoreLost'
+      - $ref: '#/components/schemas/ProposeStatementLast'
+      discriminator:
+        propertyName: kind
+        mapping:
+          service.open: '#/components/schemas/ProposeServiceOpen'
+          member.enter: '#/components/schemas/ProposeMemberEnter'
+          rehearsal.step: '#/components/schemas/ProposeRehearsalStep'
+          rehearsal.result: '#/components/schemas/ProposeRehearsalResult'
+          flag.off-for-security: '#/components/schemas/ProposeFlagOffForSecurity'
+          key.new: '#/components/schemas/ProposeKeyNew'
+          key.confirm: '#/components/schemas/ProposeKeyConfirm'
+          link-check.start: '#/components/schemas/ProposeLinkCheckStart'
+          link-check.result: '#/components/schemas/ProposeLinkCheckResult'
+          isolated-message.finding: '#/components/schemas/ProposeIsolatedMessageFinding'
+          key-list.given: '#/components/schemas/ProposeKeyListGiven'
+          bank-word.confirm: '#/components/schemas/ProposeBankWordConfirm'
+          result.read-out: '#/components/schemas/ProposeResultReadOut'
+          key-report.cleared: '#/components/schemas/ProposeKeyReportCleared'
+          key-stop.end: '#/components/schemas/ProposeKeyStopEnd'
+          store.lost: '#/components/schemas/ProposeStoreLost'
+          statement.last: '#/components/schemas/ProposeStatementLast'
+    ProposeBankWordConfirm:
+      type: object
+      description: 'What two operators of a bank said. It counts from this confirmation. Proposed by: person of
+        the service. Approved by: a second person of the service, after a call back to the recorded contact.'
+      properties:
+        kind:
+          type: string
+          const: bank-word.confirm
+        lineId:
+          $ref: '#/components/schemas/Id'
+          description: The line that the word is about. It names the item by its time of receipt, because a message
+            ID could hit a genuine item. It is missing only for missing-in-list and question.
+        bank:
+          type: string
+        calledBackAt:
+          $ref: '#/components/schemas/Instant'
+        calledContact:
+          type: string
+          description: The recorded contact, and never a number that the caller gave.
+        word:
+          type: string
+          enum:
+          - genuine
+          - forged
+          - cannot-say
+          - same
+          - not-received
+          - missing-in-list
+          - please-cancel
+          - question
+        words:
+          type: string
+        operators:
+          type: array
+          items:
+            type: string
+      required:
+      - kind
+      - bank
+      - calledBackAt
+      - calledContact
+      - word
+      - words
+      - operators
+      x-rules:
+      - STK-01
+      - HND-02
+      x-screen:
+      - V3
+      x-proposer: person of the service
+      x-approver: a second person of the service, after a call back to the recorded contact
+      allOf:
+      - if:
+          properties:
+            word:
+              enum:
+              - missing-in-list
+              - question
+          required:
+          - word
+        else:
+          required:
+          - lineId
+    ProposeFlagOffForSecurity:
+      type: object
+      description: 'Switches a flag off for a reason of security. Proposed by: person of the service. Approved by:
+        a second person of the service.'
+      properties:
+        kind:
+          type: string
+          const: flag.off-for-security
+        bank:
+          type: string
+        direction:
+          type: string
+          enum:
+          - send
+          - receive
+        reason:
+          type: string
+        bothBanksTold:
+          type: boolean
+      required:
+      - kind
+      - bank
+      - direction
+      - reason
+      - bothBanksTold
+      x-rules:
+      - SVC-02
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeIsolatedMessageFinding:
+      type: object
+      description: 'What becomes of a message that was set apart. Proposed by: person of the service. Approved by:
+        a second person of the service.'
+      properties:
+        kind:
+          type: string
+          const: isolated-message.finding
+        isolatedMessageId:
+          $ref: '#/components/schemas/Id'
+        result:
+          type: string
+          enum:
+          - passed
+          - repeat
+          - without-effect
+        evidence:
+          type: string
+      required:
+      - kind
+      - isolatedMessageId
+      - result
+      - evidence
+      x-rules:
+      - SVC-04
+      - CLR-05
+      x-screen:
+      - V3
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeKeyConfirm:
+      type: object
+      description: 'The result of comparing a fingerprint. Proposed by: person of the service. Approved by: a second
+        person of the service.'
+      properties:
+        kind:
+          type: string
+          const: key.confirm
+        keyId:
+          $ref: '#/components/schemas/Id'
+        result:
+          type: string
+          enum:
+          - agrees
+          - differs
+      required:
+      - kind
+      - keyId
+      - result
+      x-rules:
+      - KEY-02
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeKeyListGiven:
+      type: object
+      description: 'The list of a reported key was given to its owner. Proposed by: person of the service. Approved
+        by: a second person of the service.'
+      properties:
+        kind:
+          type: string
+          const: key-list.given
+        keyReportId:
+          $ref: '#/components/schemas/Id'
+        givenTo:
+          type: string
+        at:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - kind
+      - keyReportId
+      - givenTo
+      - at
+      x-rules:
+      - STK-01
+      x-screen:
+      - V3
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeKeyNew:
+      type: object
+      description: 'Asks the signer for a new key. Proposed by: person of the service. Approved by: a second person
+        of the service.'
+      properties:
+        kind:
+          type: string
+          const: key.new
+        linkId:
+          $ref: '#/components/schemas/Id'
+        from:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - kind
+      - linkId
+      - from
+      x-rules:
+      - KEY-01
+      - KEY-02
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeKeyReportCleared:
+      type: object
+      description: 'Why the own key was in nobody else''s hands. Proposed by: person of the service, whom no report
+        suspects. Approved by: a second person of the service, whom no report suspects.'
+      properties:
+        kind:
+          type: string
+          const: key-report.cleared
+        keyReportId:
+          $ref: '#/components/schemas/Id'
+        reason:
+          type: string
+      required:
+      - kind
+      - keyReportId
+      - reason
+      x-rules:
+      - STK-01
+      x-screen:
+      - V3
+      x-proposer: person of the service, whom no report suspects
+      x-approver: a second person of the service, whom no report suspects
+    ProposeKeyStopEnd:
+      type: object
+      description: 'Ends the stop of a key. Proposed by: person of the service. Approved by: a second person of
+        the service.'
+      properties:
+        kind:
+          type: string
+          const: key-stop.end
+        keyReportId:
+          $ref: '#/components/schemas/Id'
+        proofs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+          description: Both proofs.
+      required:
+      - kind
+      - keyReportId
+      - proofs
+      x-rules:
+      - STK-01
+      x-screen:
+      - V3
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeLinkCheckResult:
+      type: object
+      description: 'Its result. Proposed by: person of the service. Approved by: a second person of the service.'
+      properties:
+        kind:
+          type: string
+          const: link-check.result
+        linkCheckId:
+          $ref: '#/components/schemas/Id'
+        result:
+          type: string
+          enum:
+          - passed
+          - failed
+        reason:
+          type: string
+      required:
+      - kind
+      - linkCheckId
+      - result
+      x-rules:
+      - LAU-04
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeLinkCheckStart:
+      type: object
+      description: 'Starts the check of a link. Proposed by: person of the service. Approved by: a second person
+        of the service.'
+      properties:
+        kind:
+          type: string
+          const: link-check.start
+        linkId:
+          $ref: '#/components/schemas/Id'
+      required:
+      - kind
+      - linkId
+      x-rules:
+      - LAU-04
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeMemberEnter:
+      type: object
+      description: 'Enters a bank, or gives it a new time. Proposed by: person of the service. Approved by: a second
+        person of the service.'
+      properties:
+        kind:
+          type: string
+          const: member.enter
+        bank:
+          type: string
+        directions:
+          type: array
+          items:
+            type: string
+        messageVersion:
+          type: string
+        from:
+          $ref: '#/components/schemas/Instant'
+        facts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+      required:
+      - kind
+      - bank
+      - directions
+      - messageVersion
+      - from
+      - facts
+      x-rules:
+      - SVC-02
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeRehearsalResult:
+      type: object
+      description: 'Confirms the passed rehearsal. Proposed by: person of the service. Approved by: a second person
+        of the service.'
+      properties:
+        kind:
+          type: string
+          const: rehearsal.result
+        rehearsalId:
+          $ref: '#/components/schemas/Id'
+        release:
+          type: string
+        messageVersion:
+          type: string
+      required:
+      - kind
+      - rehearsalId
+      - release
+      - messageVersion
+      x-rules:
+      - LAU-03
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeRehearsalStep:
+      type: object
+      description: 'Confirms a step of the rehearsal. Proposed by: person of the service. Approved by: a second
+        person of the service.'
+      properties:
+        kind:
+          type: string
+          const: rehearsal.step
+        stepId:
+          $ref: '#/components/schemas/Id'
+        seen:
+          type: string
+      required:
+      - kind
+      - stepId
+      - seen
+      x-rules:
+      - LAU-03
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeResultReadOut:
+      type: object
+      description: 'A result or the position of midnight was read out while the own key is stopped. Proposed by:
+        person of the service. Approved by: a second person of the service.'
+      properties:
+        kind:
+          type: string
+          const: result.read-out
+        bank:
+          type: string
+        itemId:
+          $ref: '#/components/schemas/Id'
+        statementDate:
+          $ref: '#/components/schemas/Day'
+        said:
+          type: string
+      required:
+      - kind
+      - bank
+      - said
+      x-rules:
+      - STK-01
+      x-screen:
+      - V3
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeServiceOpen:
+      type: object
+      description: 'Opens the service. Proposed by: person of the service. Approved by: a second person of the service.'
+      properties:
+        kind:
+          type: string
+          const: service.open
+        at:
+          $ref: '#/components/schemas/Instant'
+        facts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+      required:
+      - kind
+      - at
+      - facts
+      x-rules:
+      - SVC-01
+      x-screen:
+      - V1
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeStatementLast:
+      type: object
+      description: 'Confirms the last statement of the run. Proposed by: person of the service. Approved by: a second
+        person of the service.'
+      properties:
+        kind:
+          type: string
+          const: statement.last
+        statementIds:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+      required:
+      - kind
+      - statementIds
+      x-rules:
+      - SVC-05
+      x-screen:
+      - V4
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    ProposeStoreLost:
+      type: object
+      description: 'A store is lost, and the banks were told. Proposed by: person of the service. Approved by: a
+        second person of the service.'
+      properties:
+        kind:
+          type: string
+          const: store.lost
+        finding:
+          type: string
+        banksTold:
+          type: boolean
+      required:
+      - kind
+      - finding
+      - banksTold
+      x-rules:
+      - SVC-03
+      x-screen:
+      - V4
+      x-proposer: person of the service
+      x-approver: a second person of the service
+    Proposer:
+      type: object
+      properties:
+        person:
+          $ref: '#/components/schemas/Id'
+        at:
+          $ref: '#/components/schemas/Instant'
+        byProgram:
+          type: boolean
+        byAgent:
+          type: boolean
+      required:
+      - person
+      - at
+      - byProgram
+      - byAgent
+    PublicInfo:
+      type: object
+      properties:
+        serviceName:
+          type: string
+        customerLine:
+          type: string
+        address:
+          type: string
+        texts:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShownText'
+          description: 'The fixed texts that a page needs when it cannot reach the backend or nobody is signed in:
+            S09, S11, S12, S15 and S16.'
+      required:
+      - serviceName
+      - customerLine
+      - address
+      - texts
+    Release:
+      type: object
+      properties:
+        release:
+          type: string
+        commit:
+          type: string
+        apiVersions:
+          type: array
+          items:
+            type: string
+        oldApiVersions:
+          type: array
+          items:
+            $ref: '#/components/schemas/OldVersion'
+      required:
+      - release
+      - commit
+      - apiVersions
+      - oldApiVersions
+    ServiceState:
+      type: object
+      properties:
+        open:
+          type: boolean
+        since:
+          $ref: '#/components/schemas/Instant'
+        points:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+        lastStart:
+          type: integer
+          format: int64
+        storeNumber:
+          type: integer
+          format: int64
+        secondPlaceNumber:
+          type: integer
+          format: int64
+        unprovenNotices:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+        nextPassAt:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - open
+      - since
+      - points
+      - lastStart
+      - storeNumber
+      - secondPlaceNumber
+      - unprovenNotices
+      - nextPassAt
+    Session:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        person:
+          $ref: '#/components/schemas/Id'
+        role:
+          type: string
+          const: staff
+        kind:
+          type: string
+          enum:
+          - screen
+          - program
+        byAgent:
+          type: boolean
+          description: The person said at the sign-in that an AI agent uses this session.
+        level:
+          $ref: '#/components/schemas/Level'
+        serviceName:
+          type: string
+        asOf:
+          $ref: '#/components/schemas/Instant'
+          description: The time of this answer. A client counts from here and never from the clock of its computer.
+        startedAt:
+          $ref: '#/components/schemas/Instant'
+        lastUsedAt:
+          $ref: '#/components/schemas/Instant'
+        endsWithoutActivityAt:
+          $ref: '#/components/schemas/Instant'
+          description: Five minutes after the last call that was not marked Bank-Background.
+        endsAtLatest:
+          $ref: '#/components/schemas/Instant'
+          description: 'For a session of a program: it ends then, also if it is in use.'
+        current:
+          type: boolean
+          description: Whether this call came from it.
+        functions:
+          type: array
+          items:
+            type: string
+          description: The operationId of each function that this session can use at this moment.
+      required:
+      - id
+      - person
+      - role
+      - kind
+      - byAgent
+      - level
+      - serviceName
+      - asOf
+      - startedAt
+      - lastUsedAt
+      - endsWithoutActivityAt
+      - current
+      - functions
+    SessionRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The code that came to the loopback address.
+        codeVerifier:
+          type: string
+          description: The secret behind the codeChallenge.
+        redirectUri:
+          type: string
+          description: The same address as at the start.
+      required:
+      - code
+      - codeVerifier
+      - redirectUri
+    ShownText:
+      type: object
+      description: A text that the bank fixed. A client shows it unchanged.
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+          description: The ID of the text in the accepted notices, such as S06 or N01.
+        version:
+          type: string
+        language:
+          type: string
+        paragraphs:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - version
+      - language
+      - paragraphs
+    SignInChoice:
+      type: object
+      properties:
+        level:
+          $ref: '#/components/schemas/Level'
+        byAgent:
+          type: boolean
+          description: The person can say that an agent uses the session, also if the program did not.
+      required:
+      - level
+      - byAgent
+    SignInRequest:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        serviceName:
+          type: string
+        wishedLevel:
+          $ref: '#/components/schemas/Level'
+        saysAgent:
+          type: boolean
+          description: Whether the program said that an AI agent uses it. Nobody can prove it.
+        endsAt:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - id
+      - serviceName
+      - wishedLevel
+      - saysAgent
+      - endsAt
+    SignInWay:
+      type: object
+      properties:
+        redirectTo:
+          type: string
+          description: The page of the provider, where the person proves both elements.
+      required:
+      - redirectTo
+    SignedCents:
+      type: integer
+      format: int64
+      minimum: -9007199254740991
+      maximum: 9007199254740991
+      description: Whole cents, below zero for money that left.
+    Word:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        textId:
+          type: string
+        direction:
+          type: string
+          enum:
+          - said
+          - heard
+        matter:
+          type: string
+        by:
+          $ref: '#/components/schemas/Id'
+        otherPerson:
+          type: string
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+        at:
+          $ref: '#/components/schemas/Instant'
+        answer:
+          type: string
+        counts:
+          type: boolean
+        stateThatCounts:
+          type: string
+      required:
+      - id
+      - textId
+      - direction
+      - matter
+      - by
+      - otherPerson
+      - values
+      - at
+      - counts

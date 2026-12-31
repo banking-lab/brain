@@ -1,0 +1,1512 @@
+openapi: 3.1.1
+info:
+  title: Lab API
+  version: 1.0.0-draft.1
+  description: What the programs of a party and the lab say to each other. It is the border between two writers,
+    the one of the software and the one of the lab. Callers are programs. Each shows the certificate of its party.
+    A bank that runs outside the lab would have a time service, a network, a post and a provider in these places.
+servers:
+- url: /lab/v1
+security:
+- party: []
+tags:
+- name: clock
+  description: The clock
+- name: start
+  description: The start
+- name: network
+  description: The network
+- name: post
+  description: The post
+- name: count
+  description: The count
+- name: provider
+  description: The provider
+- name: second path
+  description: The second path
+- name: director
+  description: The director
+paths:
+  /clock:
+    get:
+      operationId: readClock
+      tags:
+      - clock
+      summary: Which time is it
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tick'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /clock/ticks:
+    get:
+      operationId: waitForTick
+      tags:
+      - clock
+      summary: Wait for the next tick
+      description: Answers as soon as a tick with a higher number exists, or after 20 real seconds with the present
+        one.
+      x-agent: allowed
+      parameters:
+      - name: after
+        in: query
+        required: false
+        description: The number of the last tick that the caller knows.
+        schema:
+          type: integer
+          format: int64
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tick'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /clock/answers/{programId}:
+    put:
+      operationId: answerTick
+      tags:
+      - clock
+      summary: Say whether the clock may move on
+      description: A program answers each tick. It can go back from ready to working when something arrives in the
+        same instant.
+      x-agent: allowed
+      parameters:
+      - name: programId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TickAnswer'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /starts/{partyId}:
+    put:
+      operationId: announceStart
+      tags:
+      - start
+      summary: Give the number of a new start
+      description: Network, post and count then refuse every lower number of this party. A number that is not higher
+        than the highest is not taken, and highest says which one is.
+      x-agent: allowed
+      parameters:
+      - name: partyId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Start'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /network/messages:
+    post:
+      operationId: offerMessage
+      tags:
+      - network
+      summary: Give a message to the network, once
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTransport'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransportAnswer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /network/messages/{messageId}/tries/{tryId}:
+    get:
+      operationId: readFate
+      tags:
+      - network
+      summary: Ask whether the network ever took a try
+      description: Only after a new start. False proves that the message never left. What became of a message that
+        was taken is never said.
+      x-agent: allowed
+      parameters:
+      - name: messageId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: tryId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Fate'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /network/arrivals:
+    get:
+      operationId: waitForArrivals
+      tags:
+      - network
+      summary: Take what arrives for this party
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Arrival'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /network/arrivals/{arrivalId}/end:
+    put:
+      operationId: endArrival
+      tags:
+      - network
+      summary: Say what became of an arrival
+      x-agent: allowed
+      parameters:
+      - name: arrivalId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArrivalEnd'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /post/items:
+    post:
+      operationId: givePost
+      tags:
+      - post
+      summary: Give an e-mail, a letter or an alert call to the post
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewPost'
+      responses:
+        '201':
+          description: Stored, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /post/items/{postId}:
+    get:
+      operationId: readPost
+      tags:
+      - post
+      summary: Read what became of it
+      x-agent: allowed
+      parameters:
+      - name: postId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /count/{partyId}/numbers/{eventNumber}:
+    put:
+      operationId: countEvent
+      tags:
+      - count
+      summary: Report the number of an event
+      description: The same number with another event ID is a conflict and is recorded. No content is given.
+      x-agent: allowed
+      parameters:
+      - name: partyId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - name: eventNumber
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Counted'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CountState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /count/{partyId}:
+    get:
+      operationId: readCount
+      tags:
+      - count
+      summary: Read the highest number and the count
+      x-agent: allowed
+      parameters:
+      - name: partyId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CountState'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /provider/proofs:
+    post:
+      operationId: redeemProof
+      tags:
+      - provider
+      summary: Trade the code of a sign-in or a consent for its proof
+      description: Works once. The person was led to /provider/authorize in a browser, a page of the lab with the
+        made-up device and secret.
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Redeem'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proof'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /provider/logins/{identifierHash}/block:
+    put:
+      operationId: blockLogin
+      tags:
+      - provider
+      summary: Block a login, or end the block
+      x-agent: allowed
+      parameters:
+      - name: identifierHash
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProviderBlock'
+      responses:
+        '204':
+          description: Done.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /second-path/items:
+    post:
+      operationId: sayOnSecondPath
+      tags:
+      - second path
+      summary: Say a text to a person of another party
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SecondPathText'
+      responses:
+        '201':
+          description: Stored, with the new state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SecondPathItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+    get:
+      operationId: hearSecondPath
+      tags:
+      - second path
+      summary: Hear what was said to this person
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SecondPathItem'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /director/waits:
+    post:
+      operationId: goOnUntil
+      tags:
+      - director
+      summary: Ask the lab to go on until a time
+      description: An agent waits with this call and never in the bank.
+      x-agent: allowed
+      parameters:
+      - $ref: '#/components/parameters/Trace'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Wait'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tick'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+  /director/declarations/{partyId}:
+    get:
+      operationId: readDeclarations
+      tags:
+      - director
+      summary: Read what the run declares to this party
+      description: It never says what will fail, except for a named step of a case run.
+      x-agent: allowed
+      parameters:
+      - name: partyId
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Id'
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Trace'
+      responses:
+        '200':
+          description: The present state.
+          headers:
+            Request-Id:
+              $ref: '#/components/headers/RequestId'
+            Bank-Release:
+              $ref: '#/components/headers/Release'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Declaration'
+                  nextCursor:
+                    type:
+                    - string
+                    - 'null'
+                    description: Null on the last page.
+                  asOf:
+                    $ref: '#/components/schemas/Instant'
+                required:
+                - items
+                - nextCursor
+                - asOf
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/SignInAgain'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/Internal'
+        '503':
+          $ref: '#/components/responses/NotNow'
+components:
+  securitySchemes:
+    party:
+      type: mutualTLS
+      description: The certificate names the party and the program.
+  parameters:
+    CallId:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: The call ID. The caller makes a new one for each new intention and sends the same one again if
+        the answer is lost. It counts for one person at one bank.
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 64
+        pattern: ^[A-Za-z0-9_-]+$
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      description: The state number that the caller saw, as it came in ETag or in the field etag. It is that of
+        the thing at the end of the address. If a call adds something to a thing, it is that of the thing.
+      schema:
+        type: string
+    Trace:
+      name: traceparent
+      in: header
+      required: false
+      description: A trace of the caller after W3C Trace Context. The bank keeps it only as an untrusted link. It
+        proves no right and names no payment.
+      schema:
+        type: string
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: The value nextCursor of the page before.
+      schema:
+        type: string
+        maxLength: 512
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: How many lines at most.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+  headers:
+    RequestId:
+      description: The ID of this answer. Name it when you ask for help.
+      schema:
+        $ref: '#/components/schemas/Id'
+    State:
+      description: The state number of the thing, as a strong ETag. Send it in If-Match to change the thing.
+      schema:
+        type: string
+    Release:
+      description: Release of the backend, such as 1.0.0.
+      schema:
+        type: string
+    Outside:
+      description: '"entered" if the event stands in the outside record. "follows" if the change is stored and its
+        entry comes later.'
+      schema:
+        type: string
+        enum:
+        - entered
+        - follows
+  responses:
+    BadRequest:
+      description: The call does not fit this description, or the call ID is missing. Nothing was done.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:invalid-request
+            title: The call has a wrong field
+            status: 400
+            code: invalid-request
+            fields:
+            - field: /payeeNumber
+              code: pattern
+              message: An account number has no spaces.
+            nextStep: Correct the named fields and send the call with a new call ID.
+            retry: new-call
+            requestId: req_01
+    SignInAgain:
+      description: There is no valid session. The answer never says why.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:sign-in-again
+            title: Sign in again
+            status: 401
+            code: sign-in-again
+            nextStep: Ask the person to sign in, for example with "bank sign-in".
+            retry: after-sign-in
+            requestId: req_01
+    Forbidden:
+      description: Only a session of a screen may do this, the session was opened for less, or an AI agent uses
+        it and a person must do this.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:screen-only
+            title: Only the person can do this on a page of the bank
+            status: 403
+            code: screen-only
+            nextStep: Give the person the confirmLink of the prepared payment.
+            retry: never
+            requestId: req_01
+    NotFound:
+      description: The thing does not exist, or this person may not know that it does. Both look the same.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:not-found
+            title: Not found
+            status: 404
+            code: not-found
+            nextStep: Check the ID. This answer also comes if the right is missing.
+            retry: never
+            requestId: req_01
+    Conflict:
+      description: The first call with this ID is still being decided.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:still-being-decided
+            title: The first call is still being decided
+            status: 409
+            code: still-being-decided
+            nextStep: Send the same call again after a moment.
+            retry: same-call
+            requestId: req_01
+    Changed:
+      description: The state changed since the caller read it. Nothing was done.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:state-changed
+            title: Somebody changed this since you read it
+            status: 412
+            code: state-changed
+            currentState: '"8"'
+            nextStep: Read it again and decide anew.
+            retry: new-call
+            requestId: req_01
+    Refused:
+      description: A rule refuses, the call ID was used for other content (used-before), or this prepared payment
+        was ordered already (already-ordered). This call did nothing. An order that the bank decides to refuse is
+        no problem and comes with 200.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:refused
+            title: A rule refuses this step
+            status: 422
+            code: refused
+            reason: PROPOSER_CANNOT_APPROVE
+            nextStep: Read the text and decide what to change.
+            retry: new-call
+            requestId: req_01
+    StateMissing:
+      description: The header If-Match is missing.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:state-missing
+            title: The state number is missing
+            status: 428
+            code: state-missing
+            nextStep: Read the thing first and send its ETag in If-Match.
+            retry: new-call
+            requestId: req_01
+    NotNow:
+      description: 'Three codes. not-possible-now and bank-closed: it is proven that nothing was stored, and the
+        call ID was not used up. may-still-count: the change was stored or may have been, but the bank cannot prove
+        it in the outside record or cannot read its records. Then the caller treats it like a lost answer and never
+        makes a new call ID.'
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:may-still-count
+            title: It is not known yet whether this counted
+            status: 503
+            code: may-still-count
+            nextStep: Look it up, or send the same call again with the same call ID. Do not start anew.
+            retry: same-call
+            requestId: req_01
+    Internal:
+      description: A fault. For a call that changes something it is not known whether it counted.
+      headers:
+        Request-Id:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: urn:bank:problem:internal
+            title: Something went wrong
+            status: 500
+            code: internal
+            nextStep: Send the same call again with the same call ID. It is never done twice.
+            retry: same-call
+            requestId: req_01
+  schemas:
+    Arrival:
+      type: object
+      properties:
+        arrivalId:
+          $ref: '#/components/schemas/Id'
+        at:
+          $ref: '#/components/schemas/Instant'
+        keyFingerprint:
+          type: string
+        signature:
+          type: string
+        bytes:
+          type: string
+      required:
+      - arrivalId
+      - at
+      - keyFingerprint
+      - signature
+      - bytes
+    ArrivalEnd:
+      type: object
+      properties:
+        result:
+          type: string
+          enum:
+          - stored
+          - kept-at-desk
+          - not-deliverable
+      required:
+      - result
+    CountState:
+      type: object
+      properties:
+        highest:
+          type: integer
+          format: int64
+        count:
+          type: integer
+          format: int64
+        confirmedAt:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - highest
+      - count
+      - confirmedAt
+    Counted:
+      type: object
+      properties:
+        number:
+          type: integer
+          format: int64
+        eventId:
+          $ref: '#/components/schemas/Id'
+        startNumber:
+          type: integer
+          format: int64
+      required:
+      - number
+      - eventId
+      - startNumber
+    Declaration:
+      type: object
+      properties:
+        kind:
+          type: string
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fact'
+      required:
+      - kind
+      - values
+    Fact:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+      required:
+      - name
+      - value
+    Fate:
+      type: object
+      properties:
+        taken:
+          type: boolean
+        at:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - taken
+    FieldError:
+      type: object
+      properties:
+        field:
+          type: string
+          description: The path of the field, such as /payeeNumber or /amount/cents.
+        code:
+          type: string
+        message:
+          type: string
+      required:
+      - field
+      - code
+      - message
+    Id:
+      type: string
+      pattern: ^[A-Za-z0-9_-]{1,64}$
+      description: An opaque ID. It says nothing about its content and is never an account number or a name.
+    Instant:
+      type: string
+      format: date-time
+      pattern: ^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$
+      description: An instant of the clock of the run in UTC, with milliseconds.
+    NewPost:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+          - email
+          - letter
+          - alert-call
+        to:
+          type: string
+        startNumber:
+          type: integer
+          format: int64
+        subject:
+          type: string
+        text:
+          type: string
+        noticeId:
+          $ref: '#/components/schemas/Id'
+      required:
+      - kind
+      - to
+      - startNumber
+      - text
+    NewTransport:
+      type: object
+      properties:
+        messageId:
+          $ref: '#/components/schemas/Id'
+        linkId:
+          $ref: '#/components/schemas/Id'
+        from:
+          $ref: '#/components/schemas/Id'
+        to:
+          $ref: '#/components/schemas/Id'
+        startNumber:
+          type: integer
+          format: int64
+        try:
+          type: integer
+          format: int64
+        keyFingerprint:
+          type: string
+        signature:
+          type: string
+          description: Base64.
+        bytes:
+          type: string
+          description: Envelope and content as signed, in base64.
+      required:
+      - messageId
+      - linkId
+      - from
+      - to
+      - startNumber
+      - try
+      - keyFingerprint
+      - signature
+      - bytes
+    PostItem:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        state:
+          type: string
+          enum:
+          - taken
+          - delivered
+          - failed
+          - came-back
+        at:
+          $ref: '#/components/schemas/Instant'
+        proof:
+          type: string
+      required:
+      - id
+      - state
+      - at
+    Problem:
+      type: object
+      description: Problem details after RFC 9457. It never says whether something exists that the caller may not
+        know.
+      properties:
+        type:
+          type: string
+          description: A URN such as urn:bank:problem:state-changed.
+        title:
+          type: string
+        status:
+          type: integer
+          format: int64
+        code:
+          $ref: '#/components/schemas/ProblemCode'
+        reason:
+          type: string
+          description: The result of the rule, if this person may read it, such as INSUFFICIENT_FUNDS.
+        rule:
+          type: string
+          description: The ID of the rule, for staff only.
+        text:
+          $ref: '#/components/schemas/ShownText'
+        detail:
+          type: string
+          description: What happened, in words for a person.
+        nextStep:
+          type: string
+          description: What the caller can do now, in words.
+        retry:
+          type: string
+          enum:
+          - never
+          - same-call
+          - new-call
+          - after-sign-in
+          description: Whether the caller may try again. same-call means with the same call ID and the same content.
+        fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldError'
+        currentState:
+          type: string
+          description: The state number that counts now, for state-changed.
+        paymentId:
+          $ref: '#/components/schemas/Id'
+          description: 'For already-ordered: the payment of the first order.'
+        install:
+          type: string
+          description: 'For wrong-release: the lowest version of the SDK or command line that fits.'
+        requestId:
+          $ref: '#/components/schemas/Id'
+      required:
+      - type
+      - title
+      - status
+      - code
+      - nextStep
+      - retry
+      - requestId
+    ProblemCode:
+      type: string
+      enum:
+      - invalid-request
+      - not-found
+      - used-before
+      - still-being-decided
+      - state-missing
+      - state-changed
+      - call-id-missing
+      - refused
+      - refused-because-older
+      - not-possible-now
+      - bank-closed
+      - wrong-release
+      - internal
+      description: 'refused-because-older: a newer start of this party exists. The caller ends at once.'
+    Proof:
+      type: object
+      properties:
+        person:
+          type: string
+          description: The identifier at the provider.
+        at:
+          $ref: '#/components/schemas/Instant'
+        boundTo:
+          type: string
+          description: 'For a payment: the check value of the terms.'
+        proofId:
+          $ref: '#/components/schemas/Id'
+      required:
+      - person
+      - at
+      - proofId
+    ProviderBlock:
+      type: object
+      properties:
+        blocked:
+          type: boolean
+        until:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - blocked
+    Redeem:
+      type: object
+      properties:
+        code:
+          type: string
+        codeVerifier:
+          type: string
+      required:
+      - code
+      - codeVerifier
+    SecondPathItem:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        at:
+          $ref: '#/components/schemas/Instant'
+        from:
+          type: string
+        to:
+          type: string
+        textId:
+          type: string
+        text:
+          type: string
+        heard:
+          type: boolean
+      required:
+      - id
+      - at
+      - from
+      - to
+      - textId
+      - text
+      - heard
+    SecondPathText:
+      type: object
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        textId:
+          type: string
+        text:
+          type: string
+      required:
+      - from
+      - to
+      - textId
+      - text
+    ShownText:
+      type: object
+      description: A text that the bank fixed. A client shows it unchanged.
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+          description: The ID of the text in the accepted notices, such as S06 or N01.
+        version:
+          type: string
+        language:
+          type: string
+        paragraphs:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - version
+      - language
+      - paragraphs
+    Start:
+      type: object
+      properties:
+        number:
+          type: integer
+          format: int64
+      required:
+      - number
+    StartResult:
+      type: object
+      properties:
+        highest:
+          type: integer
+          format: int64
+        taken:
+          type: boolean
+      required:
+      - highest
+      - taken
+    Tick:
+      type: object
+      properties:
+        number:
+          type: integer
+          format: int64
+        now:
+          $ref: '#/components/schemas/Instant'
+        round:
+          type: string
+          enum:
+          - arrivals
+          - due-steps
+          description: In the first round programs work on what arrives. Due steps start in the second.
+        finished:
+          type: boolean
+          description: True after the last instant of the run.
+      required:
+      - number
+      - now
+      - round
+      - finished
+    TickAnswer:
+      type: object
+      properties:
+        tick:
+          type: integer
+          format: int64
+        startNumber:
+          type: integer
+          format: int64
+        state:
+          type: string
+          enum:
+          - ready
+          - working
+          - blocked
+        nextDue:
+          $ref: '#/components/schemas/Instant'
+          description: The next time at which this program has something to do.
+        fault:
+          type: string
+          description: 'For blocked: the declared name of the fault.'
+      required:
+      - tick
+      - startNumber
+      - state
+    TransportAnswer:
+      type: object
+      properties:
+        result:
+          type: string
+          enum:
+          - taken
+          - refused
+        at:
+          $ref: '#/components/schemas/Instant'
+        reason:
+          type: string
+          description: A refusal proves that the message did not leave.
+      required:
+      - result
+      - at
+    Wait:
+      type: object
+      properties:
+        until:
+          $ref: '#/components/schemas/Instant'
+      required:
+      - until
