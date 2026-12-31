@@ -30,10 +30,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 ACC-27 | [[Corridor-Cases]] |
 | COR-07 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | MAD-16 COR-02 CFG-03 MSG-08 | [[Corridor-Basic-Cases]] |
 | COR-08 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | COR-07 FX-02 FX-03 MSG-08 ACC-27 ACC-25 ACC-29 | [[Corridor-Basic-Cases]] |
-| COR-09 | [[Money-Blocked-At-FR]] | policy | S872 S873 S874 S875 S834 S835 | COR-07 LIQ-01 | [[Money-Blocked-At-FR-Cases]] |
-| COR-10 | [[Money-Blocked-At-FR]] | policy | S334 S338 S332 S874 S873 | COR-07 ACC-08 OWN-02 SUS-04 | [[Money-Blocked-At-FR-Cases]] |
+| COR-09 | [[Money-Blocked-At-FR]] | policy | S889 S890 S891 S892 S834 S835 | COR-07 LIQ-01 | [[Money-Blocked-At-FR-Cases]] |
+| COR-10 | [[Money-Blocked-At-FR]] | policy | S334 S335 S338 S332 S346 S348 S835 S890 S891 | COR-07 ACC-08 ACC-28 OWN-02 SUS-04 EXC-07 EXC-13 UNF-03 | [[Money-Blocked-At-FR-Cases]] |
 | COR-11 | [[Money-Blocked-At-FR]] | policy | S334 S338 S332 | COR-10 COR-02 COR-08 LIQ-01 LIQ-03 LIQ-07 CFG-03 UNF-05 | [[Money-Blocked-At-FR-Cases]] |
-| COR-12 | [[Money-Blocked-At-FR]] | policy | S334 | COR-10 ACC-08 OWN-02 OWN-03 OWN-04 LIQ-08 SYS-08 | [[Money-Blocked-At-FR-Cases]] |
+| COR-12 | [[Money-Blocked-At-FR]] | policy | S334 S332 S893 | COR-10 ACC-08 OWN-02 OWN-03 OWN-04 LIQ-08 SYS-08 | [[Money-Blocked-At-FR-Cases]] |
 | ACC-01 | [[Payment-Entry]] | policy | S077 S078 S079 S084 | CFG-05 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
@@ -595,6 +595,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | STF-06 | [[Bank-People]] | mixed | S731 S442 S730 S520 | STF-01 STF-02 OPS-05 DAY-04 | [[Bank-People-Cases]] |
 | STF-07 | [[Bank-People]] | mixed | S731 S716 S377 S335 S442 S520 | STF-04 AUQ-02 | [[Bank-People-Cases]] |
 | STF-08 | [[Bank-People]] | mixed | S731 S335 S442 S253 S520 | STF-04 AUQ-01 AUQ-02 AUQ-05 SYS-02 | [[Bank-People-Cases]] |
+| WRG-01 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S883 S884 S885 S886 S887 S442 | STF-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-02 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S883 S442 | WRG-01 PER-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-03 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S883 S520 | WRG-01 WRG-02 STF-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-04 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S883 | WRG-02 WRG-03 STF-04 STF-06 PER-02 DLK-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-05 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S884 S888 S520 S442 | WRG-02 WRG-03 DLK-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-06 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S885 | WRG-02 WRG-05 STF-04 SYS-02 | [[Reporting-A-Wrong-Cases]] |
+| WRG-07 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S884 S888 S660 | WRG-04 WRG-05 PDA-02 | [[Reporting-A-Wrong-Cases]] |
+| WRG-08 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S884 S660 | WRG-04 PDA-04 PDA-06 PER-02 OPS-05 | [[Reporting-A-Wrong-Cases]] |
 | ACS-01 | [[Accessible-Service]] | mixed | S585 S740 S442 S660 | INF-09 LGN-07 PDA-06 | [[Accessible-Service-Cases]] |
 | ACS-02 | [[Accessible-Service]] | mixed | S585 S442 S580 | ACS-01 BRO-01 BRO-03 OPN-11 | [[Accessible-Service-Cases]] |
 | ACS-03 | [[Accessible-Service]] | mixed | S585 S740 S484 | ACS-01 VOP-03 INF-10 BRO-04 | [[Accessible-Service-Cases]] |
