@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-31 — Supplement accepted and the second stage of the first release closed
+
+The owner chose “Accept and close the second stage” on the question “Accept the missing screens and texts and close the second stage, the functional specification?”, OQ001 in [[Owner-Questions]]. The answer covers [[First-Release-Supplement]] and [[First-Release-Agreements]] at text revision 7323d1e0842ed8dc37a20a1b663e63698fa1130d6e1a1cc2f75abc3970ff71da, read at commit 7a7185d4bc617e8537f8feaf24afb792683d1cf8. In the agreements it includes all sentences that were added after the owner had accepted the first version: W17 to W30, the changed words of W08 and W14 and the added lines of V01. The functional specification of the first release is complete with this.
+
+The owner did not choose to add a monthly statement and a yearly overview of charges, and did not ask for a change. The contracts of this release therefore stay without them.
+
+Four independent agents had read the text and passed it. The question was shown to the owner with a link to their list of ten risks. It names these: after one report about a stolen key, even a false one, that bank sends no payment for the rest of the run unless both proofs show that the key was safe. A forged payment that waits can settle, and nobody has decided who bears the loss. A real bank at BE or FR would break the law without a monthly statement, a yearly overview and a separate document on charges. A bank can end an account with two months' notice and without a reason. New contact data are only noted. A closed bank refuses orders, and refunds or credits can come late. Account numbers and names are read out by telephone, and nobody compared this with the law on personal data. A late answer to a question about an order in France can leave a valid order unpaid. A case can stay open if nobody decides. No run has tried any of these screens or texts. OQ001 has the full words.
+
+Three questions stay out of this release and open for the lab: who decides if neither the last decision maker nor the deputy acts, who bears the loss after a stolen key, and whether a payee sees the payer's account number. They stand as A2, 83 and 115 in [[Owner-Choices]]. Numbers 20 and 36 there, on the end of an account and on statements, stay open too.
+
+Afterwards only the lines on the state of the two notes and the paragraph on the additions changed. The acceptance approves no rule and no building. If a text differs from a rule, the rule decides. This is no legal advice.
+
 ## 2026-12-31 — Contracts, notices and agreements of the first release accepted
 
 The owner chose “Accept them with their choices” on the question “Accept the contracts, notices and agreements for the first release?”. The text is that of commit 5711ce15c568373906de7ccb74e3122dd94030e3 in [[First-Release-Contracts]], [[First-Release-Notices]] and [[First-Release-Agreements]]. The message to the owner named five choices that no rule settles: silence counts as a yes to a change of the contract at FR and not at BE, the customer can leave at once and the bank gives two months' notice, a dispute goes to a court where the customer lives, the bank asks the payer to wait before ordering again while a payment has no result, and all texts are in English. It said that each note lists its smaller choices.
