@@ -13,9 +13,9 @@ Research finding · 31 December 2026. This note asks whether a law changed the B
 | No date in the gazette yet | 68 | 16 were already searched. The 52 others were searched on 31 December |
 | Total | 315 | |
 
-- **How.** The list has 1,964 titles. A bill that the Chamber has voted carries the title “Projet de loi”, also when a member proposed it, as with 0419. The record of every “Projet de loi” was opened, 337 in all. As a control the records of the 129 latest members' proposals were opened as well. None was voted.
+- **How.** The list has 1,964 titles. A bill that the Chamber has voted carries the title “Projet de loi”, also when a member proposed it, as with 0419. The record of every “Projet de loi” was opened, 337 in all. As a control the records of 130 members' proposals were opened as well, the latest ones, and an independent reader opened 40 others at random. None was voted.
 - **The text that was read.** The last document of a file often says only that its text is identical to an earlier one. The search used the document with the articles.
-- **Two dates.** In some records the date of the law and the date of the gazette are exchanged. The later of the two was used.
+- **Two dates.** In some records the date of the law and the date of the gazette are exchanged. The later of the two was used. The record of bill 1538 gives the year 2028 for July 2026, a typing error, and it was counted as published before 4 August.
 - **Lag.** For 16 laws the private index already gives a gazette date and the Chamber does not. A bill without a date may therefore be a law by now.
 
 Documents searched on 31 December: 0191/013, 0419/004, 0662/006, 1111/007, 1118/001, 1137/005, 1319/001, 1320/001, 1325/004, 1392/001, 1409/001, 1410/001, 1411/003, 1412/001, 1471/005, 1486/001, 1536/011, 1618/003, 1636/001, 1637/001, 1638/001, 1650/007, 1660/001, 1683/001, 1684/001, 1685/001, 1686/001, 1694/003, 1700/001, 1701/001, 1702/001, 1703/001, 1741/001, 1757/001, 1766/005, 1769/003, 1785/006, 1801/005, 1859/008, 1869/001, 1870/003, 1872/003, 1874/006, 1880/001, 1881/001, 1907/004, 1915/003, 1921/007, 1934/003, 1943/004 and 1954/001. 1679 has the same text as 0743/011, which was searched before.

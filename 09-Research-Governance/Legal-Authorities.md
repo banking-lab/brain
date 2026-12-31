@@ -222,3 +222,4 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E579 | G002 | EU | official | applicable | 2026-12-29 | S770 Article 5a(4)(b), (5) and (6). S760 lists no later amending act. In force for sending by banks of the euro area since 9 October 2025 | - |
 | E580 | G002 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
 | E584 | G003 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E585 | G002 | EU | official | unconfirmed | Future application | Council text Articles 52, 120 and 124 | Signed on 16 December 2026, not found as published. Article 5a stays as it is |

@@ -207,7 +207,7 @@ The review interval is a local reminder, independent of legal effective dates. T
 | S196 | [Société Générale consumer terms, 1 August 2018](https://particuliers.sg.fr/staticfiles/Particuliers/Medias/Nos-engagements/Information-reglementaire/cg_convention_compte.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]]. Form: text |
 | S197 | [Société Générale consumer terms, 21 June 2026](https://static.sg.fr/bigfiles/pri/CG-CAV-PRI-062026.pdf) | 2026-12-29 | 90 | verified | [[Ordinary-Liability]]. Form: text |
 | S198 | [European Parliament PSR procedure 2023/0210, 16 December signature](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023%2F0210%28COD%29) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]] |
-| S199 | [PE-CONS 73/26 of 16 December 2026, Articles 79 and 124](https://data.consilium.europa.eu/doc/document/PE-73-2026-INIT/en/pdf) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]]. Form: amending |
+| S199 | [PE-CONS 73/26 of 16 December 2026, Articles 79 and 124](https://data.consilium.europa.eu/doc/document/PE-73-2026-INIT/en/pdf) | 2026-12-31 | 30 | verified | [[Ordinary-Liability]]. Form: amending |
 | S200 | [PE-CONS 72/26, Article 48, December 2026](https://data.consilium.europa.eu/doc/document/PE-72-2026-INIT/en/pdf) | 2026-12-29 | 30 | verified | [[Ordinary-Liability]]. Form: amending |
 | S201 | [DORA 2022/2554 Article 10](https://eur-lex.europa.eu/legal-content/EN/TXT/?qid=1750859231239&uri=CELEX%3A32022R2554) | 2026-12-29 | 90 | verified | [[Operational-Evidence]] |
 | S202 | [W3C Trace Context Recommendation 23 November 2021](https://www.w3.org/TR/trace-context/) | 2026-12-29 | 180 | verified | [[Operational-Evidence]] |
