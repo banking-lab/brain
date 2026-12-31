@@ -558,6 +558,46 @@ class DeliveryTests(TemporaryCase):
         self.git("checkout", "-q", "work")
         sl.check_diff("main", False, self.root)
 
+    def test_the_hosted_check_answers_only_for_its_own_change(self):
+        """GitHub merges a pull request into the newest main, which can be newer than the base that the event names."""
+        def output(*args):
+            return subprocess.check_output(["git", "-C", str(self.root), *args], text=True).strip()
+
+        def hosted():
+            """Give the value of BASE as the workflow would for a pull request into main."""
+            text = (Path(sl.__file__).parent.parent / ".github/workflows/research.yml").read_text(encoding="utf-8")
+            values = {"github.event.pull_request.base.sha": event, "github.base_ref": "main"}
+            return re.sub(r"\$\{\{(.*?)\}\}", lambda m: next(filter(None, (
+                values.get(name.strip(), name.strip().strip("'")) for name in m[1].split("||")))),
+                re.search(r"^ +BASE: (.*)$", text, re.M)[1])
+
+        event = output("rev-parse", "main")
+        record = RECORD.replace("one thing", "another thing").replace("Two orders", "Three orders")
+        for path, others, own, fault in (("README.md", None, None, False), ("scripts/b.py", record, None, True),
+                                         ("scripts/b.py", None, record, False), ("scripts/b.py", None, None, True)):
+            with self.subTest(path=path, others=bool(others), own=bool(own)):
+                self.git("checkout", "-qB", "work", event)
+                self.write(path, "mine")
+                if own:
+                    self.write("START.md", "start\n" + own + "\n")
+                self.git("add", "-A")
+                self.git("commit", "-qm", "mine")
+                self.git("checkout", "-qB", "main", event)
+                self.write("scripts/a.py", "another pull request")
+                if others:
+                    self.write(sl.FINDINGS, RECORD + "\n" + others + "\n")
+                self.git("commit", "-qam", "merged after the event")
+                self.git("checkout", "-q", "--detach")
+                self.git("merge", "-q", "--no-ff", "-m", "merge of GitHub", "work")
+                # Main can move once more before the job fetches it.
+                self.git("update-ref", "refs/remotes/origin/main",
+                         output("commit-tree", "-p", "main", "-m", "later", "main^{tree}"))
+                if fault:
+                    with self.assertRaisesRegex(ValueError, "Add a shift-left record"):
+                        sl.check_diff(hosted(), False, self.root)
+                else:
+                    sl.check_diff(hosted(), False, self.root)
+
 
 class QueueTests(TemporaryCase):
     first = dict(id="first", task="audit", rule="R1", state="blocked", after=[], reopen="new source")
