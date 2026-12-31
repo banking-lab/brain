@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-31 — Six design roles and a review workflow before the trial is built
+
+After the technical design was accepted, the lab said that the design holds no SDK and no command line and asked whether the first release needs one. The owner did not answer that and asked for more roles first. The deciding words were “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”, then that these agents or skills are created before they review, “then create proper review workflows”, and that some design principles will follow once they exist.
+
+[[Design-Review]] holds the workflow and links the six roles. [[Design-Principles]] is the place for the principles and holds none yet. The first review of the accepted design starts when they stand there. Whether the first release gets a command line or an SDK stays open. This entry changes no accepted text, approves no rule and gives no new permission to build. How the roles work inside is a proposal of the lab.
+
 ## 2026-12-31 — A small trial of the first release may be built
 
 The owner chose “Allow the small trial” on the question “May a small trial of the first release be built?”, on 31 December 2026 at 15:42:53 UTC. It is OQ006 in [[Owner-Questions]]. The text is that of commit bbe237281e30cb2dd944635e75d3a81e8808fe95 in [[First-Build]], with the text revision that the rows there name. The other answers on offer were to allow the whole first release, not yet, and to change something first.
@@ -23,7 +29,7 @@ The owner had a message with 16 risks that four independent agents named. Among 
 
 It allows neither the rest of the release nor the judge, approves no rule and does not accept [[First-Release-Checks]]. After the report the owner is asked again. [[Trial-Package]] is the hand-over.
 
-At 15:45:44 UTC the owner added: “before that we need some roles like Solution architect, technical architect, security architect , backend architect, frontend architect, developer experience expert”. This project understands the message as a review of the accepted design from these six sides before the building begins, and told the owner so. The package goes to the builders only after the findings are settled. A finding that changes what the owner accepted goes back to the owner.
+After this answer the owner asked for six design roles and their review first, see the entry above. The package goes to the builders only when that review allows it.
 
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 

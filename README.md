@@ -11,6 +11,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | How do I run the research harness? | [Research methodology](09-Research-Governance/Research-Methodology.md) and [readiness checks](09-Research-Governance/Definition-Of-Ready.md) |
 | What can continue when evidence is inconclusive? | [Blocker resolution](09-Research-Governance/Blocker-Resolution.md) and [current classifications](09-Research-Governance/Blocker-Register.md) |
 | When should a question go to the owner? | [Decision research](09-Research-Governance/Decision-Research.md) and [search records](09-Research-Governance/Evidence-Search.md) |
+| Who reviews a design, and against what? | [Design review](09-Research-Governance/Design-Review.md) with its six roles, and the [design principles](04-Architecture/Design-Principles.md) |
 | What needs review? | [Source registry](09-Research-Governance/Source-Registry.md), [rule coverage](09-Research-Governance/Coverage-Matrix.md) and [open gaps](09-Research-Governance/Knowledge-Gaps.md) |
 | What does the vendor deliver and which journeys are missing? | [Product coverage](03-Product-Requirements/Product-Coverage.md) and [milestones](08-Roadmap/Roadmap.md) |
 | What are we trying to learn? | [Vision](00-Vision/Vision.md) |

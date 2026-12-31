@@ -2,7 +2,7 @@
 
 Work order for the builders of the small trial · 31 December 2026. The owner allowed the trial on that day, see [[Decision-Log]]. [[First-Build]] holds its conditions, and this note says what the builders get. It allows nothing beyond the trial.
 
-**Not handed over yet.** The owner wants roles such as a solution, a technical, a security, a backend and a frontend architect, and an expert for the experience of developers, before the building begins. This project understands that as a review of the design by these six. Until their findings are settled nobody starts, and the owner need not open the repository, because its 14 days would run. Then this paragraph goes.
+**Not handed over yet.** After allowing the trial the owner asked for six design roles and their review of the design first, see [[Design-Review]]. The review starts when the owner has given the principles, or says that it starts without them. The trial starts only when the findings are settled that this note asks to settle before the next step. The owner need not open the repository before that, because its 14 days would run. Then this paragraph goes.
 
 ## Get the package
 
