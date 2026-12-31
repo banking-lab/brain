@@ -71,7 +71,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E663 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Articles 903, 908 and 914 | Later changes of these articles were not looked for |
 | E664 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Article 264 | Later changes were not looked for |
 | E665 | G004 | MA | official | historical | 2019 compilation | S250 Article 523 | The Arabic edition in E202 agrees |
-| E666 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Articles 66 to 75 | Later changes were not looked for |
+| E666 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Articles 66 to 76 | Later changes were not looked for |
 | E667 | G004 | MA | official | applicable | 2026-12-29 | S066 Article 14, edition 2026 | - |
 | E672 | G004 | FR | official | historical | Ruling 22-17.030 | S896, text on the court's site | Excluded, because the loan was void |
 | E173 | G004 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | Excluded, because no money is exchanged at BE or FR |
