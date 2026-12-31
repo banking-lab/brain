@@ -534,6 +534,8 @@ def main(argv=None):
                           help="check public " + flag + " globally or at a modeled end-to-end rule")
     mode.add_argument("--interactions", metavar="RULE",
                       help="find public triggers with interacting events outside the named sample")
+    mode.add_argument("--amended", action="store_true",
+                      help="list citations of an article that a newer source changes, in notes that do not name it")
     mode.add_argument("--details", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -549,6 +551,14 @@ def main(argv=None):
         return 1
     print(f"{args.as_of} | {len(audit.defs)} rules | {len(audit.sources)} sources | "
           f"{len(audit.gaps)} open gaps | structural checks passed")
+    if args.amended:
+        import amended
+        found, missing, problems = amended.open_citations(ROOT, audit)
+        print("\n".join(problems + amended.describe(found)))
+        print(f"{len(found)} citations to check. A listed one may still be right, and one without a source ID is not listed.")
+        if missing:
+            print("Amending sources without a row in Source-Changes:", ", ".join(missing))
+        return 1 if problems else 2 if found or missing else 0
     verification = audit.verification
     if args.interactions:
         if args.interactions not in audit.defs:

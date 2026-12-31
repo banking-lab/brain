@@ -471,6 +471,30 @@ def held_up(root, base, tree):
                f"In all {len(now)} wait this way. Do they need the open part? If not, depend on the rule that holds only the settled part, or split it off if there is none yet.")
 
 
+def amended_citations(root, base, tree):
+    """Name citations of an article that a newer source changes, if this change adds the citation or the newer source."""
+    import amended
+    if not git(root, "diff", "--name-only", base, tree, "--", "0*.md").strip():
+        return
+
+    def look(name):
+        with TemporaryDirectory() as folder:
+            with tarfile.open(fileobj=io.BytesIO(git(root, "archive", name, text=False))) as archive:
+                archive.extractall(folder)
+            return amended.open_citations(Path(folder), research.Audit(Path(folder), date.today()))
+
+    (old, old_missing, _), (now, missing, problems) = look(base), look(tree)
+    yield from problems
+    new = amended.describe({key: place for key, place in now.items() if key not in old})
+    if new:
+        more = f" and {len(new) - 8} more" if len(new) > 8 else ""
+        yield (f"{'; '.join(new[:8])}{more}. Read the newer text. If it changes what the note says, correct the note. If not, name the "
+               "newer source there and say why.")
+    new = sorted(set(missing) - set(old_missing))
+    if new:
+        yield f"Say in Source-Changes which registered source these change, or put a dash: {', '.join(new)}."
+
+
 def warn(root, base, staged):
     """Print warnings. This is advice, so no failure here may stop a delivery."""
     try:
@@ -478,6 +502,11 @@ def warn(root, base, staged):
     except Exception as error:
         found = [f"Rules that wait through others were not checked: {error}"]
     show_warnings(found, "Waiting through another rule")
+    try:
+        found = list(amended_citations(root, base, git(root, "write-tree").strip() if staged else "HEAD"))
+    except Exception as error:
+        found = [f"Citations of changed texts were not checked: {error}"]
+    show_warnings(found, "Changed text")
     try:
         found = warnings(root, base, git(root, "write-tree").strip() if staged else "HEAD")
     except Exception as error:
