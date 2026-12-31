@@ -2,6 +2,7 @@
 
 The delivery check refuses an answer whose question was not ready like that before. Reads files and Git and changes nothing."""
 from collections import defaultdict, namedtuple
+from functools import cache
 from hashlib import sha256
 import json
 import re
@@ -16,6 +17,7 @@ else:
 NOTE = "09-Research-Governance/Owner-Questions.md"
 CHOICES = "07-Decisions/Owner-Choices.md"
 CLOSED = ("## Already answered", "## Asked and waiting")
+LIMIT = 200
 # These change with every delivery and say nothing about one choice.
 MOVING = {"Decision-Log", "Harness-Findings", "Owner-Choices", "Owner-Questions", "START"}
 KEY = r"OQ[0-9]{3,}"
@@ -159,57 +161,81 @@ def waiting(text):
     return {cell for cell in found if cell != "No. or subject" and set(cell) - set("-: ")}
 
 
+def subjects(cell):
+    """Return the rules and choices that the first cell of an asked question names. "3 rules" and "A limit" name none."""
+    rule = r"\b" + research.RULE + r"\b"
+    words = re.split(r"[,;:/()–-]|\b(?:and|or|to)\b", re.sub(rule + "|" + KEY + r"|[*_`]", "", cell))
+    words = [re.sub(r"^(?:choices?|questions?|no\.?|nos\.?) ", "", w.strip(), flags=re.I) for w in words]
+    return set(re.findall(rule, cell)) | {"choice " + w for w in words if re.fullmatch(NUMBER, w)}
+
+
 def check(root, base, staged):
     """Refuse a new answer, or a new row of an asked question, whose question was not finished in an earlier commit."""
     import approvals
     import parallel
     from careful import PICK
 
+    @cache
+    def show(name, path):
+        return parallel.show(root, name, path)
+
     now = "" if staged else "HEAD"
     fork = parallel.git(root, "merge-base", base, "HEAD").strip()
-    if not parallel.show(root, base, NOTE):
+    if not show(base, NOTE):
         return  # The change that brings the note starts the rule.
 
+    @cache
     def at(name):
-        log = parallel.show(root, name, approvals.LOG)
+        log = show(name, approvals.LOG)
         return ({("approval", rule, rev) for kind, rule, rev in approvals.RECORDED.findall(log) if kind == "Owner approved"}
                 | {("pick", key, rev) for key, _, rev in PICK.findall(log)}
-                | {("asked question", cell, "") for cell in waiting(parallel.show(root, name, CHOICES))})
+                | {("asked question", cell, "") for cell in waiting(show(name, CHOICES))})
 
+    @cache
     def ended(name, rev):
-        return [line for line in parallel.show(root, name, approvals.LOG).splitlines() if rev and line.startswith("- Withdrawn") and rev in line]
+        return [line for line in show(name, approvals.LOG).splitlines() if rev and line.startswith("- Withdrawn") and rev in line]
 
     missing = at(now) - at(base) - at(fork)
     if not missing:
         return
-    careful = parallel.show(root, now, "09-Research-Governance/Careful-Results.md")
+    careful = show(now, "09-Research-Governance/Careful-Results.md")
     results = {cells[0]: " ".join(cells[4].split()) for _, cells in research.rows(careful) if len(cells) == 8}
-    asked, present, errors = tables(parallel.show(root, now, NOTE))
+    asked, present, errors = tables(show(now, NOTE))
     if errors:
         # A damaged row can hide a reader who objected.
         raise ValueError(f"{NOTE} has damaged rows, so no new answer can be checked: {'; '.join(errors)}")
-    audits, unread, reasons, states = {}, [], [], defaultdict(dict)
-    # A result is recorded in a commit that changes the note, on this branch or earlier on main. Later commits with the same
-    # rows add nothing, and another change can have moved the text by then. So the oldest one of each state counts.
-    for commit in parallel.git(root, "rev-list", "HEAD", "--not", base, "--", NOTE).split() + parallel.git(
-            root, "rev-list", "--first-parent", base, "--", NOTE).split():
-        text = parallel.show(root, commit, NOTE)
-        questions, readings, _ = tables(text)
-        for key, question in questions.items():
-            states[key][question, tuple(readings[key])] = commit, text
+    audits, unread, reasons, states = {}, [], [], defaultdict(list)
+    # The rows can be older than the text that they name, so every commit of this branch counts. On main the note tells which ones do.
+    commits = parallel.git(root, "rev-list", "HEAD", "--not", base).split()[:LIMIT] + [base, fork] + parallel.git(
+        root, "rev-list", "--first-parent", base, "--", NOTE).split()[:LIMIT]
+    for commit in dict.fromkeys(commits):
+        text = show(commit, NOTE)
+        questions, readings, damaged = tables(text)
+        for key, question in questions.items() if not damaged else ():
+            if question == asked.get(key) and not unfinished(readings[key]):
+                states[key, tuple(readings[key])].append((commit, text))
 
-    def ready(key):
-        """Yield the commits in which the question was finished. Since then no reader took a result back or named another risk."""
-        for (question, readings), (commit, text) in states[key].items():
-            if (question == asked.get(key) and not unfinished(readings) and not unfinished(present[key])
-                    and not set(risks(present[key])) - set(risks(readings)) and holds(key, commit, text)):
-                yield commit
+    def ready(key, record):
+        """Yield the commits before this record in which the question was finished.
+
+        Since then no reader took a result back or named another risk."""
+        for (name, readings), found in states.items():
+            if name != key or unfinished(present[key]) or set(risks(present[key])) - set(risks(readings)):
+                continue
+            # An answer that ended needs a question of its own, so rows from before its end do not count.
+            if any(len(ended(c, record[2])) < len(ended(now, record[2])) for c, _ in found):
+                continue
+            found = [(c, text) for c, text in found if record not in at(c)]
+            # The oldest and the newest commit nearly always decide. A few others are tried, because each takes about a second.
+            for commit, text in (found[-1:] + found[:-1])[:12]:
+                if holds(key, commit, text):
+                    yield commit
 
     def holds(key, commit, text):
         try:
             if commit not in audits:
                 audits[commit] = approvals.load(root, commit, strict=False)
-            return not problems(key, text, audits[commit], lambda path: parallel.show(root, commit, path))
+            return not problems(key, text, audits[commit], lambda path: show(commit, path))
         except Exception as error:
             unread.append(f"{commit[:9]} ({type(error).__name__})")
             return False
@@ -218,27 +244,21 @@ def check(root, base, staged):
         kind, name, rev = record
         if kind == "asked question":
             keys = re.findall(KEY, name)
-            # "3 rules" and "A limit" name no choice.
-            words = [re.sub(r"^(?:choices?|questions?) ", "", w.strip()) for w in re.split(r",|\band\b", re.sub(KEY, "", name))]
-            named = {("choice " if re.fullmatch(NUMBER, w) else "") + w for w in words if re.fullmatch(NUMBER + "|" + research.RULE, w)}
-            other = named - {part for key in keys if key in asked for part in split(asked[key].covers)}
+            other = subjects(name) - {part for key in keys if key in asked for part in split(asked[key].covers)}
             if not keys or other:
                 reasons.append(f"“{name}” names {'no question ID' if not keys else ', '.join(sorted(other)) + ', which its question does not cover'}")
                 return False
-            return all(any(ready(key)) for key in keys)
+            return all(any(ready(key, record)) for key in keys)
         for key, question in asked.items():
             covers = split(question.covers)
             if kind == "approval" and name not in covers or kind == "pick" and name not in results:
                 continue
-            for commit in ready(key):
-                # An answer that ended needs a question of its own.
-                if record in at(commit) or len(ended(commit, rev)) < len(ended(now, rev)):
-                    continue
+            for commit in ready(key, record):
                 if kind == "approval":
                     if audits[commit].attested(name) == rev:
                         return True
                     continue
-                choices = parallel.show(root, commit, CHOICES)
+                choices = show(commit, CHOICES)
                 rows = " ".join(choice(choices, c[7:]) or "" for c in covers if c.startswith("choice "))
                 if f"“{results[name]}”" in " ".join(rows.split()):
                     return True

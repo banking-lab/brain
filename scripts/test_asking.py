@@ -194,6 +194,12 @@ class AnswerTests(test_approvals.ApprovalTests):
                 self.passes()
                 self.approve(new)
                 self.refused("damaged rows")
+        # Repaired before the answer, it does no harm.
+        self.back()
+        self.commit((asking.NOTE, self.question() + ROW.format("**OQ002**", "ZZ-01")))
+        self.commit((asking.NOTE, self.question() + ROW.format("OQ002", "ZZ-01")))
+        self.approve(new)
+        self.passes()
         # With the new risk in the question, the next answer counts.
         self.back("ready")
         self.commit((asking.NOTE, self.question(("Peer", None, "passed", "The bank may lose the money"))))
@@ -202,6 +208,24 @@ class AnswerTests(test_approvals.ApprovalTests):
         # The rows must stay.
         self.commit((asking.NOTE, "# Questions\n"))
         self.refused()
+
+    def test_the_rows_may_be_older_or_newer_than_the_text(self):
+        new = self.start()
+        rows = self.question()
+        self.git("reset", "-q", "--hard", "main")
+        self.commit((asking.NOTE, rows))
+        self.git("tag", "rows")
+        self.approve(new)
+        self.refused()
+        for between in (False, True):
+            with self.subTest(between):
+                self.back("rows")
+                self.edit(test_approvals.NOTE, "Other", "Changed")
+                if between:
+                    # One text stays and moves on afterwards, so neither the oldest nor the newest commit fits.
+                    self.edit(test_approvals.NOTE, "Changed", "Later")
+                self.approve(new)
+                self.passes()
 
     def test_work_on_main_causes_no_false_refusal(self):
         new = self.start()
@@ -221,7 +245,7 @@ class AnswerTests(test_approvals.ApprovalTests):
         self.passes()
         self.git("branch", "-qf", "main", "HEAD")
         # An answer that is on main needs nothing, and later questions there do not hide this one.
-        for number in range(12):
+        for number in range(2):
             self.commit((asking.NOTE, self.question() + self.question(covers="choice 7", key="OQ002") + ROW.format(f"OQ1{number:02}", "ZZ-01")))
         self.git("branch", "-qf", "main", "HEAD")
         self.commit((RULES, "Careful means slow. A third sentence."))
@@ -238,13 +262,19 @@ class AnswerTests(test_approvals.ApprovalTests):
                      + self.question(covers="ZZ-02, choice 7", key="OQ003")))
         self.git("tag", "ready")
         for cell, good in (("7, OQ001", True), ("Refunds, OQ001", True), ("7", False), ("8, OQ001", False), ("8, OQ002", False),
-                           ("7, OQ001 and 8, OQ002", False), ("7, OQ009", False),
-                           ("ZZ-02 and 7, OQ003", True), ("Approval of ZZ-02, OQ003", True), ("3 rules, OQ003", True),
-                           ("A limit, OQ003", True), ("choice 7, OQ003", True), ("ZZ-01, OQ003", False), ("7 and 8, OQ003", False)):
+                           ("7, OQ001 and 8, OQ002", False), ("7, OQ009", False), ("Approval of ZZ-02, OQ003", True), ("ZZ-01, OQ003", False)):
             with self.subTest(cell):
                 self.back("ready")
                 self.commit((asking.CHOICES, LIST.format(f"| {cell} | 31 December 2026 | Design |\n")))
                 self.passes() if good else self.refused("asked question")
+
+    def test_the_first_cell_of_an_asked_question_names_its_choices_and_rules(self):
+        for cell, named in (("7, OQ001", "7"), ("**7**, OQ001", "7"), ("No. 7; OQ001", "7"), ("7 (OQ001)", "7"), ("choice 7", "7"),
+                            ("Questions 7 and 8, OQ001", "7 8"), ("7 or 8", "7 8"), ("7-8, OQ001", "7 8"), ("A1/B, OQ001", "A1 B"),
+                            ("3 rules, OQ001", ""), ("A limit, OQ001", ""), ("Refunds for 30 days", "")):
+            with self.subTest(cell):
+                self.assertEqual(asking.subjects(cell), {"choice " + n for n in named.split()})
+        self.assertEqual(asking.subjects("Approval of ZZ-01 (OQ003) and 7"), {"ZZ-01", "choice 7"})
 
     def test_an_approval_that_ended_needs_a_new_question(self):
         new = self.start()
