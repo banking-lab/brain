@@ -547,7 +547,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | HND-01 | [[Handed-Over-Cases]] | policy | S077 | CFG-05 OPS-01 OPS-03 ENT-10 SCT-03 CLR-07 ACC-01 ACC-25 ACC-26 ACC-27 CHK-03 SCT-13 SCT-02 SCT-12 EXC-01 EXC-07 EXC-08 BOK-02 BOK-07 BOK-10 REC-07 | [[Handed-Over-Examples]] |
 | HND-02 | [[Handed-Over-Cases]] | policy | S077 S160 S051 | HND-01 CLR-05 REC-08 SCT-04 SCT-05 SCT-06 SCT-07 SCT-14 SCT-18 SCT-21 PRF-03 OPS-09 | [[Handed-Over-Examples]] |
 | HND-03 | [[Handed-Over-Cases]] | policy | - | HND-02 | [[Handed-Over-Examples]] |
-| STK-01 | [[Stolen-Key-Stop]] | policy | S614 S631 S632 S077 | HND-01 HND-02 HND-03 KEY-03 CLR-05 CLR-07 CLR-08 SVC-04 SVC-06 SVC-07 BOK-02 REC-07 SCT-04 SCT-07 SCT-14 SCT-18 SCT-21 OPS-03 OPS-09 | [[Stolen-Key-Cases]] |
+| STK-01 | [[Stolen-Key-Stop]] | policy | S614 S631 S632 S077 S613 S660 S680 | HND-01 HND-02 HND-03 KEY-03 CHK-12 CLR-05 CLR-07 CLR-08 SVC-04 SVC-06 SVC-07 BOK-02 REC-07 SCT-04 SCT-07 SCT-14 SCT-18 SCT-21 OPS-03 OPS-09 | [[Stolen-Key-Cases]] |
 | NCK-01 | [[Name-Check-Link]] | policy | S042 S051 | ENT-07 ENT-09 VOP-04 MSG-01 | [[Name-Check-Cases]] |
 | NCK-02 | [[Name-Check-Link]] | policy | S042 S051 | NCK-01 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 LAU-05 LAU-06 OPS-03 | [[Name-Check-Cases]] |
 | NCK-03 | [[Name-Check-Link]] | policy | S042 S051 | NCK-01 NCK-02 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 HND-02 OPS-06 SCT-03 | [[Name-Check-Cases]] |

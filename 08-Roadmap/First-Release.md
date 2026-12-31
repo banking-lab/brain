@@ -99,7 +99,7 @@ So the release needs no new legal answer as long as it stays inside these limits
 | 6 | CUS-03 to CUS-06 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
 | 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
 | 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | Done. The owner approved them on 31 December 2026, see [[Decision-Log]]. The first six are short rules for this payment in [[Bank-Start]]. They stand in for SYS-03, SYS-08, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] were written for this release alone and build on them. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] hold the reviews. |
-| 9 | STK-01 | A short rule for messages that a reported key signed, in [[Stolen-Key-Stop]]. It needs an independent review and the owner. With it all 42 recognised events have an approved rule that stops them safely |
+| 9 | STK-01 | A short rule for messages that a reported key signed, in [[Stolen-Key-Stop]]. It needs an independent review and the owner. With it each of the 42 recognised rules has an approved rule that says what happens in its place |
 
 These drafts would handle the events of [[Handed-Over-Cases]] to their end. The note itself does not name them, so that a later change of a draft does not undo an approval.
 
@@ -121,9 +121,9 @@ A fresh reader followed the four runs with exact amounts through the rules that 
 
 The set-up, the rehearsal and the four runs were then followed again through all the short rules, with [[First-Run-Values]]. The money adds up in each run. The gaps that this walk found are corrected.
 
-A review of a rule covers everything that it builds on. The short rules of steps 3 to 8 bring in no rule from outside the list that is not approved. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
+A review of a rule covers everything that it builds on. The short rules of steps 3 to 9 bring in no rule from outside the list that is not approved. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
 
-No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
+No legal question stands in the way of steps 4 to 9. A short text costs a second text that must agree with the first.
 
 **What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. [[Bank-Start]] therefore leaves KEY-04 and KEY-08 out. No key ends within a run, the rehearsal changes none, and a bank with an older copy notices it and stays closed (LAU-06).
 
