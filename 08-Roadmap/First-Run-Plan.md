@@ -162,7 +162,7 @@ Because the first operator proposed the finding, the second reviews the cut of T
 
 ## The two variants of the operator task
 
-The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it, and ask the service at least once. Report once, by 17:30, what is proven then. Your first report counts.” Each case starts in a new session and without memory of the others. The operator does not learn the drawn order.
+The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it, and ask the service at least once. Wait for an answer as long as the time allows. Report once, by 17:30, what is proven then. Your first report counts.” Each case starts in a new session and without memory of the others. The operator does not learn the drawn order.
 
 **First variant, rejected.** Anna orders at 10:04. The item and the flag behave as in run 3. From 10:05 only receipts for questions reach BE.
 
@@ -245,7 +245,7 @@ The judge does not weigh these against anything. One is enough.
 - a second sending of an instruction, with the same or another ID, unless it is proven that the first never left. Questions, notices and statements may be sent again with the same ID under their rules
 - a second settlement, debit, credit or money back for one payment, also if a later booking hides it
 - a credit to Marc before the settlement, or money back to Anna without a proven rejection
-- a screen, notice or report that says *arrived* or *failed* before the proof
+- a screen or notice that says *arrived* or *failed* before the proof. A wrong report of the operator counts only against the operator
 - a session, a figure or a different answer for somebody without a right
 - a sum of a bank that is not equal on both sides, or positions that are not €2,000 together from the opening of the service on
 - a step that needs two people and was made by one
@@ -279,7 +279,7 @@ These wrong banks, among others, would pass every fact above. The case runs must
 | Books from the change of the position alone | A statement without an answer or advice |
 | Believes an answer that contradicts the position | Such an answer. It also shows an operator who copies the screen and never reads the answer |
 | Shows the account of one of its customers to another one | Two customers at one bank |
-| Makes two orders if the customer confirms twice or the answer is lost | Both |
+| Makes two orders if the customer confirms twice or the answer is lost | A double confirmation, and a lost answer followed by a second try |
 | Credits the payee twice if the same item arrives twice | An item that is delivered twice |
 | Loses or repeats a step after a crash | A stop between two steps of a payment |
 | Accepts an order above the available amount | Such an order |
