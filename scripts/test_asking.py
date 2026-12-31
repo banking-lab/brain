@@ -247,6 +247,45 @@ class AnswerTests(test_approvals.ApprovalTests):
         self.commit((asking.NOTE, alone))
         self.refused(lost)
 
+    def test_a_damaged_row_hides_no_reader(self):
+        new = self.start()
+        good = self.question()
+        objection = self.question(GOOD, ("Second", None, "objected", "none found"))[len(good):]
+        whole = good + objection
+        question = good.splitlines()[0]
+        for damaged in (whole.replace("| objected | none found", "| objected | none | found"), good + objection.replace("| OQ001", "| OQ1"),
+                        good + objection.replace("| OQ001 |", "|"), good + objection.replace("| OQ001 |", "| |"),
+                        whole.replace(question, question.replace("Approve it?", "Approve | it?")), good + objection.replace("| objected", "| **OQ001** | objected"),
+                        whole.replace(question + "\n", "")):
+            with self.subTest(damaged):
+                self.assertTrue(asking.tables(damaged)[2])
+                self.back()
+                self.commit((asking.NOTE, damaged))
+                self.commit((asking.NOTE, good))
+                self.refused("no longer holds these readers: Second")
+                self.commit((asking.NOTE, whole))
+                self.passes()
+                self.commit((asking.NOTE, whole.replace("objected", "passed")))
+                self.passes()
+        self.approve(new)
+        self.passes()
+
+    def test_a_branch_behind_main_loses_nobody(self):
+        self.start()
+        self.commit((asking.NOTE, self.question()))
+        self.git("branch", "-qf", "main", "HEAD")
+        rows, more = self.question(), self.question(("Second", "-", "pending", "-"), covers="choice 7", key="OQ009")
+        self.git("checkout", "-q", "main")
+        self.commit((asking.NOTE, rows + more))
+        self.git("checkout", "-q", "task")
+        self.commit(("README.md", "Other work"))
+        self.passes()
+        self.commit((asking.NOTE, rows + self.question(covers="ZZ-01", key="OQ002")))
+        self.passes()
+        self.git("merge", "-q", "-X", "ours", "-m", "main", "main")
+        self.commit((asking.NOTE, rows))
+        self.refused("no longer holds these readers: Second on OQ009")
+
     def test_a_second_question_leaves_nobody_out(self):
         new = self.start()
         objected = ("Second", None, "objected", "none found")

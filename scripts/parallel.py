@@ -134,7 +134,8 @@ def check_retired(root, base, staged=False):
     if now == held:
         return
     row = r"^[+-]?\| *[*`]*([A-Z]?\d+|[A-Z])[*`]* *\|([^|\n]*)"
-    asked = r"^## Asked and waiting$.*?(?=^## |\Z)"
+    # An answered row that is split into single numbers is no new question either.
+    asked = r"^## (?:Asked and waiting|Already answered)$.*?(?=^## |\Z)"
     before = {number for number, _ in re.findall(row, held, re.M)}
     past = git(root, "log", base, "--diff-merges=first-parent", "-p", "-U0", "--format=", "--", CHOICES)
     # A row such as "146 to 148" sums up what was answered. The open row of such a question may stay for its details, but no new one takes its number.

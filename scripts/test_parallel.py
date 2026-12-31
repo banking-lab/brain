@@ -273,7 +273,7 @@ class ChoiceTests(Repository):
 
     def test_a_new_question_takes_no_number_of_an_old_one(self):
         for row, good in (("| 20 | Another? |", False), ("| **20** | Another? |", False), ("| 20 | Dropped? |", True), ("| 10 | Another? |", False),
-                          ("| 21 | Another? |", True), ("| 7 | Reworded? |", True), ("| 8 | Never used? |", True), ("\n## Asked and waiting\n\n| 20 | 1 May |", True)):
+                          ("| 21 | Another? |", True), ("| 7 | Reworded? |", True), ("| 8 | Never used? |", True), ("\n## Already answered\n\n| 10 | One of the three |", True), ("\n## Asked and waiting\n\n| 20 | 1 May |", True)):
             with self.subTest(row):
                 self.git("reset", "-q", "--hard", "main")
                 text = self.base.replace("| 7 | Pay at once? |\n", "") if "| 7 |" in row else self.base

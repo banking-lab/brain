@@ -200,8 +200,10 @@ class DeliveryTests(unittest.TestCase):
             for text in (name + b"=" + value, name + b": " + value, name + b' = "' + value + b'"', b'{"' + name + b'": "' + value + b'"}', b"export " + name + b"='" + value + b"'"):
                 self.assertTrue(self.found(text), text)
             for rest in (b": a word that only the customer knows", b'="only-words"', b"=${TOKEN_1_FROM_VAULT}", b"=changeme", b"=next(tokens)", b": S077 Article 51", b": see BOK-05",
-                         b'": "a note with 3 words"', b"=row1.value()", b" 12345678"):
+                         b'": "a note with 3 words"', b": 2026-12-31", b": BOK-05/CHK-01", b": page-2-of-3", b"='BOK-05'", b"=row1.value()", b" 12345678"):
                 self.assertFalse(self.found(name + rest), name + rest)
+        for text in (b"csrfTo" + b"ken='" + value + b"'", b"webhookSec" + b"ret = " + value, b"to" + b"ken := '" + value + b"'", b"to" + b"ken=3f2a9c1e-77b0-4c1d-9a55-0f1e2d3c4b5a"):
+            self.assertTrue(self.found(text), text)
         for text in (b"Authori" + b"zation: Bearer " + value + b"y", b'"authori' + b'zation": "Basic ' + value + b'=="', b"-H 'Authori" + b"zation: token " + value + b"'"):
             self.assertTrue(self.found(text), text)
         for text in (b"Authorization: Bearer <your token>", b"Authorization: basic checks of 12 banks", b"Authorization: Bearer $TOKEN", b"the authorization: a token shows 12345678"):
@@ -224,7 +226,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_long_lines_stay_quick(self):
         start = time.perf_counter()
-        for text in (b"eyJ" * 100000, b"sk-" + b"a-" * 200000, b"://" * 100000, b"a://b" * 80000, b"SG." * 100000, b"-----BEGIN " * 40000,
+        for text in (b"token=" + b"a-" * 200000, b"token:" + b" " * 300000, b"eyJ" * 100000, b"sk-" + b"a-" * 200000, b"://" * 100000, b"a://b" * 80000, b"SG." * 100000, b"-----BEGIN " * 40000,
                      b"password" * 50000, b"password=" + b"a" * 400000, b"password=aaaaaaaa(" * 20000, b"token=" * 60000, b"secret" * 60000, b"key-" * 100000, b"token" + b" " * 400000, b"1234567890:" * 40000, b"a1B2c3" * 70000,
                       b"x://" + b"a" * 400000):
             self.found(text)

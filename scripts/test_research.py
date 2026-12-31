@@ -33,7 +33,7 @@ class DraftCueTests(unittest.TestCase):
                                 ("A refusal credits the €50 to the estate once", True), ("Send a monthly letter", False),
                                 ("The bank repays €50", True), ("FR reverses the debit", True), ("The booking is undone", True), ("The payer has the money back", True),
                                 ("MA reimburses the customer", True), ("The bank pays the €50 back", True), ("A rejection releases MAD 1,080", True), ("The hold is released", True),
-                                ("Cancel the reservation", True), ("The amount is restored to the balance", True), ("The first release has no screens", False),
+                                ("Cancel the reservation", True), ("The bank undoes the transfer", True), ("A chargeback follows", True), ("The amount is restored to the balance", True), ("The first release has no screens", False),
                                 ("The bank restores a copy of 09:00", False), ("A customer comes back to the branch", False), ("The payable is due", False)):
                 path.write_text(line, encoding="utf-8")
                 output = StringIO()

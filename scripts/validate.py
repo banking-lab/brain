@@ -11,7 +11,9 @@ from datetime import date
 NAMES = (rb"(?:password|passwd|passphrase|api[_-]?key|(?:access|secret|private)[_-]?key|(?:access|auth|refresh)[_-]?token|"
          rb"client[_-]?secret)\\?[\"']?")
 # Everyday words, so they count as a name only in front of a sign and a value with a digit.
-WORDS = rb"(?<![a-z])(?:secret|token|credentials?)\\?[\"']?"
+WORDS = rb"(?-i:(?<![a-zA-Z])|(?<=[a-z])(?=[STC]))(?:secret|token|credentials?)\\?[\"']?"
+# A date, the ID of a rule or a few short words with hyphens is no key.
+SHORT = rb"(?![ \t]{0,20}[a-z0-9]{1,8}(?:[-/][a-z0-9]{1,8}){1,9}(?![a-z0-9_.!@#$%^*+/=~-]))"
 SECRET = re.compile(
     rb"-----BEGIN [A-Z0-9 ]*PRIVATE KEY(?: BLOCK)?-----|AGE-SECRET-KEY-1[A-Z0-9]{16}|(?:AKIA|ASIA)[A-Z0-9]{16}|"
     # Services that mark their keys. Random letters and digits must follow the mark.
@@ -30,10 +32,10 @@ SECRET = re.compile(
     rb"sk-(?![a-z]{1,30}(?:-[a-z]{1,30}){1,30}(?![a-zA-Z0-9_-])))[a-zA-Z0-9_-]{24}|"
     # A name and a value in quotes. The quote that ends a JSON name may stand before the colon.
     rb"(?i:(?:" + NAMES + rb"|pwd\\?[\"']?)\s*[:=]\s*\\?['\"][^'\"\n]{8,}['\"])|"
-    rb"(?i:" + WORDS + rb"\s{0,20}[:=]\s{0,20}\\?['\"](?=[^'\"\n\s]{0,200}[0-9])[^'\"\n\s]{8,}['\"])|"
+    rb"(?i:" + WORDS + rb"\s{0,20}(?::=|[:=])\s{0,20}\\?['\"]" + SHORT + rb"(?=[^'\"\n\s]{0,200}[0-9])[^'\"\n\s]{8,}['\"])|"
     rb"(?i:\bauthorization\\?[\"']?\s{0,5}[:=]\s{0,5}\\?[\"']?(?:bearer|basic|token)\s(?=[a-z_.+/=~-]{0,100}[0-9])[a-z0-9_.+/=~-]{12})|"
     # Without quotes pwd mostly names a folder, and a digit must be in the value, so that code, sentences and examples such as password=changeme pass.
-    rb"(?i:(?:" + NAMES + rb"|" + WORDS + rb")[ \t]{0,20}[:=][ \t]{0,20}(?=[a-z_.!@#$%^*+/=~-]{0,100}[0-9])[a-z0-9_.!@#$%^*+/=~-]{8}"
+    rb"(?i:(?:" + NAMES + rb"[ \t]{0,20}[:=]|" + WORDS + rb"[ \t]{0,20}(?::=|[:=])[ \t]{0,20}" + SHORT + rb")[ \t]{0,20}(?=[a-z_.!@#$%^*+/=~-]{0,100}[0-9])[a-z0-9_.!@#$%^*+/=~-]{8}"
     rb"(?:[a-z0-9_.!@#$%^*+/=~-]{90}|[a-z0-9_.!@#$%^*+/=~-]{0,90}(?![a-z0-9_.!@#$%^*+/=~(\[{-])))|"
     rb"(?i:accountkey=[a-z0-9+/=]{16}|"
     rb"[a-z]://[^\s/:@\"'<>{}$]{0,80}:(?=[^\s/@\"'<>{}$0-9]{0,80}[0-9])[^\s/@\"'<>{}$]{4,80}@[a-z0-9])"

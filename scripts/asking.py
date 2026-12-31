@@ -21,6 +21,7 @@ NOTE = "09-Research-Governance/Owner-Questions.md"
 CHOICES = "07-Decisions/Owner-Choices.md"
 CLOSED = ("## Already answered", "## Asked and waiting")
 LIMIT = 200
+RESULTS = {"pending", "objected", "passed"}
 # These change with every delivery and say nothing about one choice.
 MOVING = {"Decision-Log", "Harness-Findings", "Owner-Choices", "Owner-Questions", "START"}
 KEY = r"OQ[0-9]{3,}"
@@ -180,18 +181,44 @@ def overlap(one, other):
     return bool(set(split(one.covers)) & set(split(other.covers)))
 
 
+def loose(text):
+    """Return the questions and readings of an earlier text, also those in damaged rows. A repair must not hide a reader.
+
+    A reading whose ID or question cannot be told stands under an empty ID."""
+    questions, readings, errors = tables(text)
+    if not errors:
+        return questions, readings
+    good = {(key, *row) for rows in (questions.items(), ((k, r) for k, rs in readings.items() for r in rs)) for key, row in rows}
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if "|" not in line or tuple(cells) in good or cells[0] == "Question" or not set(line) - set("|-: \t"):
+            continue
+        key = re.search(KEY, cells[0])
+        result = next((c.casefold() for c in cells if c.casefold() in RESULTS), None)
+        if result:
+            # The cell of the ID can be missing altogether.
+            name = cells[1] if key or not cells[0] or len(cells) > 6 else cells[0]
+            readings[key[0] if key else ""].append(Reading(name, "", "", "", result, ""))
+        elif key and len(cells) > 1:
+            questions.setdefault(key[0], Question(cells[1], "", ""))
+    for key in readings.keys() - questions.keys() - {""}:
+        readings[""] += readings.pop(key)
+    return questions, readings
+
+
 def dropped(now, texts):
     """Name the readers of an earlier text who stand in no row any more. A question that got a new ID keeps its readers."""
-    questions, readings, _ = tables(now)
+    questions, readings = loose(now)  # A row that is damaged now is not gone, and no answer passes before its repair.
     gone = {}
     for text in texts:
-        before, rows, _ = tables(text)
-        for key, question in before.items():
-            here = {r.reader for k, q in questions.items() if overlap(q, question) or k == key for r in readings[k]}
-            for r in rows[key]:
+        before, rows = loose(text)
+        for key, found in rows.items():
+            question = before.get(key)
+            here = {r.reader for k in readings if k not in questions or not question or overlap(questions[k], question) or k == key for r in readings[k]}
+            for r in found:
                 # A pass can go with its question, but not alone, because its risks would go too.
-                if r.reader not in here and (key in questions and overlap(questions[key], question) or r.result != "passed"):
-                    gone.setdefault((key, r.reader), r.result)
+                if r.reader not in here and (question and key in questions and overlap(questions[key], question) or r.result != "passed"):
+                    gone.setdefault((key or "a damaged row", r.reader), r.result)
     return [f"{reader} on {key} ({result})" for (key, reader), result in sorted(gone.items())]
 
 
@@ -202,13 +229,13 @@ def owed(key, now, texts):
     questions, readings, _ = tables(now)
     found = {}
     for text in [now, *texts]:
-        others, rows, _ = tables(text)
+        others, rows = loose(text)
         for other, question in others.items():
             if not overlap(question, questions[key]):
                 continue
             passed = {r.reader for k in {key, other} & questions.keys() if overlap(questions[k], questions[key])
                       for r in readings[k] if r.result == "passed"}
-            for r in rows[other]:
+            for r in rows.get(other, ()):
                 if r.result != "passed" and r.reader not in passed:
                     found.setdefault((other, r.reader), r.result)
     return [f"{reader} on {other} ({result})" for (other, reader), result in sorted(found.items())]
@@ -248,12 +275,15 @@ def check(root, base, staged):
     commits = list(dict.fromkeys(parallel.git(root, "rev-list", "HEAD", "--not", base).split()[:LIMIT] + [base, fork] + parallel.git(
         root, "rev-list", "--first-parent", base, "--", NOTE).split()[:LIMIT]))
     texts = list(dict.fromkeys(show(commit, NOTE) for commit in commits))
-    if show(now, NOTE) != show(base, NOTE):
-        gone = dropped(show(now, NOTE), texts)
+    if show(now, NOTE) not in (show(base, NOTE), show(fork, NOTE)):
+        # What main got after this branch started is not lost here.
+        own = parallel.git(root, "rev-list", "HEAD", "--not", fork).split()[:LIMIT] + [fork] + parallel.git(
+            root, "rev-list", "--first-parent", fork, "--", NOTE).split()[:LIMIT]
+        gone = dropped(show(now, NOTE), dict.fromkeys(show(commit, NOTE) for commit in own))
         if gone:
             raise ValueError(f"{NOTE} no longer holds these readers: {', '.join(gone)}. Put each row back with the last result. A reader who "
-                             "objected or has not answered stays until that reader passes the text. If the question got another ID or the "
-                             "reader another name, keep the old name in the new row")
+                             "objected or has not answered stays until that reader passes the text. If the question got another ID, "
+                             "copy the row there. The name of the reader must stay exactly as it was")
         old = {row for name in (base, fork) for rows in tables(show(name, NOTE))[1].values() for row in rows}
         made_up = sorted({r.commit for rows in tables(show(now, NOTE))[1].values() for r in rows if r.result == "passed" and r not in old
                           and not (re.fullmatch("[0-9a-f]{7,40}", r.commit) and known(root, r.commit))})
