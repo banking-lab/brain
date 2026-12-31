@@ -10,7 +10,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 
 ## Already answered
 
-[[Decision-Log]] holds the answers of 30 December 2026.
+[[Decision-Log]] holds the answers of 30 and 31 December 2026.
 
 | Letter | Question | Answer | Where |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 | B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
 | C | May businesses hold accounts? | Yes. Rules for an ordinary company and for a sole trader are drafted and not approved | [[Business-Account-Opening]], [[Sole-Trader-Accounts]], [[Account-Mandates]] |
 | 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | Yes, in the first version. Later versions are open | [[First-Release]] |
+| 61 | Which ways to use a bank come first? | For the first release, screens for customers and staff, plus a program interface for the work of the staff with the same rights. The order of later ways is open | [[First-Release-Behaviour]] |
 | D | How does the lab treat cases where no law or ruling gives a clear answer? | With a careful lab result that the owner picks from suggestions, marked as not legally confirmed | [[Careful-Results]] |
 
 Question A has three smaller parts that are still open:
@@ -34,7 +35,6 @@ Question A has three smaller parts that are still open:
 | 3 | Do payments with a separate cover payment and instant payments with one bank outside the SEPA area come in a second phase? | None yet | They are added or dropped | [[Payment-Mesh]] |
 | 113 | May a customer look at the account through the app of another provider? | Not in the first version. The law at BE and FR gives this right for an online account, so the lab then says openly that it leaves it out | Rules are needed for the consent, the access and its end. MA has to be researched | [[Product-Coverage]] |
 | 59 | Can a payer keep a list of payees, or copy an earlier payment? | Neither in the first version. The payer enters name and number again | Yes. The list or the copy only fills in the data, and the bank shows the payee before the payer agrees. The check of the name and the authorization stay due for each payment | [[First-Payment]] |
-| 61 | Which ways to use a bank come first: the screens for customers, the screens for employees, the command line, the packages for developers or the interface for software agents? | None yet | The order of the milestones changes | [[Product-Coverage]] |
 | 62 | Must banks that run different releases of the software be able to pay each other, and how far may the releases be apart? | Yes, as long as they still speak a message version that all of them have agreed. How far apart is not proposed | If all banks must run the same release, one bank's upgrade needs the others | [[Bank-Installation]] and [[Product-Coverage]] |
 | 76 | Can a bank in the lab define a product of its own? | No. Each bank switches the products given to it on or off and sets their limits, within the table in [[Withdrawn-Products]]. The law at BE and FR does not let it end instant payments alone. These are local, ordinary euro, instant euro and international payments, at MA only local and international ones | Yes. Rules for the definition, the approval, the contract and the end of a product must be written first | [[Product-Coverage]] |
 | 77 | Does a bank in the lab report statistics, tax data and incidents of the whole bank to authorities? | Not in the first version. Reports about one customer or one payment stay, such as a suspicion. [[Customer-Complaints]] already leaves the reports of the complaints unit outside | Yes. The duties of each country must be researched, and the reports go to a simulated authority | [[Product-Coverage]] |

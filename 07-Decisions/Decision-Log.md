@@ -1,5 +1,9 @@
 # Decision log
 
+## 2026-12-31 — Screens and a program interface in the first release
+
+The owner chose “Screens, plus a program interface” on the question “Choose which ways to use a bank the first release gets”. Customers and staff get screens. A program interface with the same rights lets an AI agent do the operator task. This answers question 61 in [[Owner-Choices]] for the first release. A command line and packages for developers come later or not at all, which is open. The choice approves no rule, no text and no building.
+
 ## 2026-12-31 — Rules for opening a bank, the name check and the clearing service approved
 
 The owner approved 19 rules by choosing “Approve the 19 rules” on the question “Approve the 19 rules with the extra legal risks listed in the message below?”. They are LAU-01 to LAU-06 in [[Bank-Start]], NCK-01 to NCK-05 in [[Name-Check-Link]] and SVC-01 to SVC-08 in [[Service-Setup]]. They had passed the independent review recorded below. An earlier answer of 30 December is not used, because some legal risks were named only after it.
