@@ -35,7 +35,7 @@ Give the harness the same treatment as a banking rule. Ask an independent reader
 
 ## Public record
 
-Use [[Harness-Findings]] for reusable lessons. For any change covered by the delivery check below, append a short entry under the shift-left heading in the handoff or findings log. Give the task, attempted counterexample, disposition, concrete evidence and resumed work or precise blocker. Never paste private transcripts. Commit only sanitized evidence. The delivery check verifies the form of a record and that its evidence exists, not its truth.
+Use [[Harness-Findings]] for reusable lessons. For any change covered by the delivery check below, append a short entry under the shift-left heading in the handoff or findings log. Give the task, attempted counterexample, disposition, concrete evidence and resumed work or precise blocker. Say who found the problem and whether the text was on main by then, so that [[Discovery-Steps]] can be measured again. Never paste private transcripts. Commit only sanitized evidence. The delivery check verifies the form of a record and that its evidence exists, not its truth.
 
 ## Queue
 
