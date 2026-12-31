@@ -44,7 +44,7 @@ The days are named as dates. If one of them is no longer right when the payer wa
 
 | What happens | The payer learns | When |
 |---|---|---|
-| The order is accepted | Reference, the payee as entered, account number, amount, charges, the time at which it was placed, D, the latest day, and that the amount is held | At once |
+| The order is accepted | Reference, the payee as entered, account number, amount, charges, the time at which it was placed, D, the latest day, and that the amount was held at that time | At once |
 | It is sent | The same reference and payee, the amount debited, charges, value date, and that the result is not known yet | At once |
 | It has settled | That the bank of the payee has the money, and when. Never that the payee was credited | [[Payment-View]] shows it at once. A notice goes out only if an earlier one said that the result is still open after the latest day |
 | The payer asks to withdraw an order under SCT-02 that is not sent, and nobody has decided yet | That the bank has the request, and that the order is not sent until the bank has decided | At once |
