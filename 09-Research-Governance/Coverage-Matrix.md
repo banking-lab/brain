@@ -641,7 +641,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SVR-01 | [[Service-Recovery]] | policy | S868 S869 S870 | SVC-01 SVC-03 SVC-04 SIT-01 KEY-02 LAU-02 LAU-03 CLR-04 OPS-05 | [[Service-Recovery-Cases]] |
 | SVR-02 | [[Service-Recovery]] | policy | S867 | SVC-03 SVC-04 KEY-05 SCT-07 SCT-18 INS-18 CFG-02 | [[Service-Recovery-Cases]] |
 | SVR-03 | [[Service-Recovery]] | policy | S868 S869 | SVR-02 SVC-03 SIT-03 KEY-07 KEY-08 | [[Service-Recovery-Cases]] |
-| SVR-04 | [[Service-Recovery]] | policy | S867 S870 S830 | SVR-02 KEY-08 LAU-02 BOK-04 SVC-06 | [[Service-Recovery-Cases]] |
+| SVR-04 | [[Service-Recovery]] | policy | S867 S870 S830 | SVR-02 KEY-02 KEY-03 KEY-08 LAU-02 BOK-04 SVC-06 | [[Service-Recovery-Cases]] |
 | SVR-05 | [[Service-Recovery]] | policy | S867 S869 S870 | SVR-03 SVR-04 SVC-06 CLR-04 | [[Service-Recovery-Cases]] |
 | SVR-06 | [[Service-Recovery]] | policy | S869 S680 S830 | SVR-05 CLR-01 CLR-05 CLR-07 SCT-04 SCT-18 | [[Service-Recovery-Cases]] |
 | SVR-07 | [[Service-Recovery]] | policy | S867 | SVR-05 SVR-06 SVC-06 SVC-07 KEY-07 LAU-05 OPS-05 | [[Service-Recovery-Cases]] |
