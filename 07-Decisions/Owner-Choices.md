@@ -156,7 +156,7 @@ Question A has three smaller parts that are still open:
 
 Four questions of G002 that belong together, see [[Instant-Limit-Law]]. The first release does not need them. Example for all: the customer has a limit of €1,000 a day and has used €900. An instant payment of €50 gets no result in ten seconds, so the €50 is usable again. Then the customer orders €50.01.
 
-Questions 134 and 135 are questions of law without an answer. Under [[Careful-Results]] the owner picks one text for each, for BE and for FR. The words between “ and ” are the pick. It is marked as not legally confirmed, and a lawyer checks it before any real use. Each text of 134 fits with each text of 135, and both texts of 134 need the suggested text of 132. New EU rules, signed but not yet in force, will let a higher limit count only after four hours unless the customer changed that or opted out. A pick can count only when the last checks of G002 are current.
+Questions 134 and 135 are questions of law without an answer. Under [[Careful-Results]] the owner picks one text for each, for BE and for FR. The words between “ and ” are the pick. It is marked as not legally confirmed, and a lawyer checks it before any real use. Each text of 134 fits with each text of 135, and both texts of 134 need the suggested text of 132. New EU rules, signed but not yet in force, will let a higher limit count only after four hours unless the customer changed that or opted out. A pick can count only when 132 and 133 are decided and the last checks of G002 are current.
 
 | No. | Question | Suggestion | Other choice | Where |
 |---|---|---|---|---|

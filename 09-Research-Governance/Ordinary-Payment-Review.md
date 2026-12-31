@@ -46,6 +46,18 @@ EXC-01 693f249053a0af6207d1fc1236a73f6e1ccd0c0fb46915e41e134287343dd1eb
 
 A reviewer compared what the old and the new state cover with the same script and found it identical. Work on checks that test only other rules no longer reaches these approvals. A first version of the correction overlooked some checks that belong to another group, which the separate project Banking Lab Evals found. A second version overlooked rows whose example also tests a covered rule, which a reviewer found. A new test now changes and deletes every row of the model for each of the five revisions. Each row that names a covered rule, itself or through its example, moves the revision. R1, R2, R6, OPS-09, EXC-04, EXC-05, EXC-07 and EXC-08 did not move.
 
+## Correction of 31 December 2026
+
+The refund limit stood in one place of [[Ordinary-Transfers]], and a builder who read only the other places could have paid a payer twice. The owner approved the correction and the renewal of the 22 rule sets that rest on the changed text, see [[Decision-Log]]. The revisions above are therefore history, and `--ready` prints the present ones.
+
+Three readers who had not written the text found these gaps on the way, and all are corrected:
+
+- An instruction could still be delivered after the payer had been refunded.
+- The answer "No such item" of the service pointed past the new exceptions.
+- [[Handed-Over-Cases]] cleared the exposure only at the last window, and a person could have released the payment until then.
+- [[Bank-Start]] did not say that kept reports of stolen logins come before the first delivery after a stop.
+- The legal risk of not delivering a valid order was missing.
+
 ## What the owner should know
 
 - **Sent at once.** Every order is sent as soon as its checks pass, not in batches. The payer can then hardly withdraw it.
