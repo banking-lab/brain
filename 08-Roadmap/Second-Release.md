@@ -19,7 +19,7 @@ Proposal · 2026-12-31. This note compares what the release after [[First-Releas
 | Events that the first release only recognises and this one carries through | None of the 42 | 9 | 10 | None |
 | What else must be made | The rule sets of the first release that leave instant payments out, see **What needs rules of its own**. Also a contract, texts and screens for them | Screens and messages for requests between banks | A list of invented applicants, a changed contract | Not looked at |
 
-The numbers come from the rules on 31 December 2026 at commit c9b2fabd. **How the numbers were made** says how, and **Open law** explains the link. The list for Morocco is a rough list by area. Nobody has sorted it rule by rule. Short rules could shrink all four lists. This was worked out only for the first two.
+The numbers come from the rules on 31 December 2026 at commit c9b2fabd. **How the numbers were made** says how, and **Open law** explains the link. The list for Morocco is a rough list by area. Nobody has sorted it rule by rule. Short rules could shrink all four lists, and for the disputes they are now drafted, see **Short rules first** there. This was worked out only for the first two.
 
 **Why instant payments first.**
 
@@ -140,6 +140,8 @@ Runs 3 to 6 and 8 need a bank or a check that goes wrong. A correct bank never d
 | Morocco and international payments. EXC-11, UNF-04, WAP-07 | 3 | Leave them out |
 | Joint accounts and settings for them. ACC-33, ACC-34, CFG-06 | 3 | Leave them out |
 | Money that arrives after a refund. UNF-06 | 1 | Take in the sentence that is needed |
+
+*Written on 31 December 2026.* [[Dispute-Basics]] is a draft of these short rules, DSP-01 to DSP-10 with 29 public cases, and could take the place of the 25 rules above. They build only on rules of the first release and on each other, and they reach no open question of law. The table at the start of this note still counts the 25. Three points stay: questions 8, 12 and 35, the comparison with the new EU regulation, and two more accounts in the books, one for losses and one for what a bank owes the other.
 
 ## What stands in the way
 
