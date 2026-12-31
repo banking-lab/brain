@@ -35,7 +35,7 @@ A third control lacks the records of the service. It must end as inconclusive, n
 
 ## How far the rules are
 
-Run `python3 -B scripts/release.py`. Only an edited line counts as a withdrawn approval, so mark the old line as withdrawn instead of adding a new one. The script reads the list below and prints how many of these rules are approved now. With `--rules` it prints the state of each rule. The state is worked out from [[Decision-Log]] and [[Coverage-Matrix]] and is not written here, because it would soon be wrong.
+Run `python3 -B scripts/release.py`. It also names rules needed in full that no table of the functional specification names. Only an edited line counts as a withdrawn approval, so mark the old line as withdrawn instead of adding a new one. The script reads the list below and prints how many of these rules are approved now. With `--rules` it prints the state of each rule. The state is worked out from [[Decision-Log]] and [[Coverage-Matrix]] and is not written here, because it would soon be wrong.
 
 - *Approved* means that the owner approved the present text, and that the check of readiness still passes.
 - *Open for review* means that no open legal question stands in the way. The rule still needs an independent review and the owner.
