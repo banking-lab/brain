@@ -47,7 +47,7 @@ The share says nothing about the design or about work on rules that are missing.
 
 ## The list
 
-*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person.
+*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person. This does not hold for SYS-08, which step 8 below brings in, for ACC-28, where BOK-02 and REC-07 decide, and for the names and signs of crime, which [[Payment-Checks]] decides.
 
 | Part | In full | Recognised |
 |---|---|---|
@@ -93,18 +93,34 @@ So the release needs no new legal answer as long as it stays inside these limits
 |---|---|---|
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. INF-01 was completed with the French order later that day, and the owner approved it again with step 4. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
-| 3 | HND-01 HND-02 HND-03 | Review the draft [[Handed-Over-Cases]], which stands in for the rest of the right-hand column, apart from the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
+| 3 | HND-01 HND-02 HND-03 | Approved on 30 December, see [[Decision-Log]]. [[Handed-Over-Cases]] stands in for the rest of the right-hand column, apart from SYS-08 in step 8, ACC-28, where BOK-02 and REC-07 decide, and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
 | 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Done. The owner approved them on 30 December 2026 as [[Payment-Notices]] and [[Payment-View]], short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. [[Customer-Side-Review]] holds the review of steps 4 to 6 |
 | 5 | CUS-01 CUS-02 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
 | 6 | CUS-03 to CUS-06 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
 | 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
 | 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Write a short text first for the SYS and KEY rules. The present ones still name earlier drafts that shorter rules replace here, see below. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
 
+These drafts would handle the events of [[Handed-Over-Cases]] to their end. The note itself does not name them, so that a later change of a draft does not undo an approval.
+
+| Event | Full draft |
+|---|---|
+| Death, loss of control, insolvency or a doubt about the identity | ACC-15, ACC-29, ACC-30, OPN-11 |
+| End of an account | ACC-31, ACC-32 |
+| Lost or stolen login, or none that works | CUS-06 has the block and the new login and is approved. LGN-01 to LGN-04, FLG-04, FLG-05 and FLG-07 have the rest |
+| Request or question of another bank or the customer | SCT-15 to SCT-17, SCT-19 |
+| Wrong payee | WAP-02, WAP-04 |
+| Fear that the payer is deceived, freeze on the wrong person | SUS-07, SUS-11 |
+| Complaint, missing or wrong text | CPL-01, INF-10 |
+| What the bank owes while no result is proven | SCT-22 |
+| Key in other hands | KEY-05, KEY-06 |
+
+A start from an older copy (SYS-08) has no line there. Step 8 brings that rule in. Neither has a wrong entry on a restricted or closing account (ACC-28). BOK-02 keeps it as an item of the bank, and a correction against the holder waits for the full draft.
+
 A fresh reader followed the four runs with exact amounts through the rules that stood in the list on that day. The money added up in each of them. That was before the NTC, SEE, CUS and BOK rules took their place.
 
 SYS-03 and SYS-09 still name longer drafts. A short text for step 8 names CUS-02 instead of OPN-08, CUS-05 instead of the part of SYS-04 on signing in, NTC-02 to NTC-05 instead of INF-04, and BOK-01 to BOK-10 instead of the earlier rules on the bank's books. Otherwise the longer drafts come back with them.
 
-A review of a rule covers everything that it builds on. For most rules of steps 4 to 6 that reaches far outside the release, for VEW-06 to more than 100 rules, so a short text is the better way there too. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
+A review of a rule covers everything that it builds on. For the longer drafts behind steps 4 to 8 that reaches far outside the release, for VEW-06 to more than 100 rules, so short texts take their place. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
 
 No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
 
