@@ -18,8 +18,8 @@ MARK = re.compile(r"Not legally confirmed \((" + KEY + r"(?: " + KEY + r")*)\)")
 PICK = re.compile(r"^- Owner picked (" + KEY + r") for ([A-Z][A-Z0-9-]*(?: [A-Z][A-Z0-9-]*)*) ([0-9a-f]{64})$", re.M)
 # The reason stands before the old line, as in "- Withdrawn 2026-01-01, a ruling answers the question. Owner picked ...".
 WITHDRAWN = re.compile(r"^- Withdrawn(.*?)Owner picked (" + KEY + r") for (.*?) ([0-9a-f]{64})", re.M)
-# Readers do not see a comment and take a code block for an example, but a search for record lines finds both.
-HIDDEN = re.compile(r"^ {0,3}(?:```|~~~|<[!?/a-zA-Z])|<(?:!--|/?[a-zA-Z][^>\n]*>)|%%", re.M)
+# Readers do not see a comment, take a code block for an example and see a formula for lines between two $$, but a search for record lines finds both.
+HIDDEN = re.compile(r"^ {0,3}(?:```|~~~|<[!?/a-zA-Z])|<(?:!--|/?[a-zA-Z][^>\n]*>)|%%|\$\$", re.M)
 # A written position that rests on read law and leaves the question open.
 UNSETTLED = {"reasoned", "qualified-review", "contract-dependent"}
 
@@ -49,7 +49,7 @@ class Careful:
             self.rows[key] = row
         hidden = HIDDEN.search(re.sub(r"`[^`\n]+`", "", audit.log))
         if hidden:
-            audit.errors.append(f"Decision-Log.md holds a code block, a comment, an HTML tag or a link in angle brackets ({hidden[0].strip()}). "
+            audit.errors.append(f"Decision-Log.md holds a code block, a formula, a comment, an HTML tag or a link in angle brackets ({hidden[0].strip()}). "
                                 "A pick or an approval in it would count unseen, so write plain text")
         for reason, key, _, _ in WITHDRAWN.findall(audit.log):
             if len(re.findall(r"[^\W\d_]{2,}", reason)) < 2:
