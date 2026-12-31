@@ -17,6 +17,7 @@ import research
 from review import example_notes
 
 LOG = "07-Decisions/Decision-Log.md"
+RECHECKS = "09-Research-Governance/Source-Rechecks.md"
 KINDS = {"Owner approved": "owner approval", "Independent review passed": "independent review"}
 RECORDED = re.compile(r"^- (" + "|".join(KINDS) + ") (" + research.RULE + r") ([0-9a-f]{64})$", re.M)
 
@@ -378,11 +379,27 @@ def revived(before, after):
                    "so that they cannot count again if the old text returns.")
 
 
+def rechecks_stay(root, base, tree):
+    """Refuse the silent loss of a record that a source changed. It would bring approvals back that rest on the old text."""
+    def changed(name):
+        if not git(root, "ls-tree", name, "--", RECHECKS):
+            return {}
+        rows = (cells for _, cells in research.rows(git(root, "show", f"{name}:{RECHECKS}")))
+        return {cells[0]: cells[2] for cells in rows if len(cells) > 2}
+
+    now = changed(tree)
+    lost = sorted(key for key, result in changed(base).items() if result == "changed" and now.get(key) not in {"changed", "withdrawn"})
+    if lost:
+        raise ValueError(f"This change drops the record that a source changed: {', '.join(lost)}. Keep the row. If the record was wrong, "
+                         "set its result to withdrawn and give the reason under Finding.")
+
+
 def keep(root, base, staged):
     """Refuse a change that ends an approval which counts on main, unless the log says so or holds the owner's new answer.
 
     An approval counts while the log holds its line and the line of the review for the present revision."""
     tree = git(root, "write-tree").strip() if staged else "HEAD"
+    rechecks_stay(root, base, tree)
     log, was = read_log(root, tree), read_log(root, base)
     problems = list(revived(was, log))
     if problems:
