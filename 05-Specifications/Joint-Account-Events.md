@@ -26,6 +26,8 @@ This table applies to an order that B gave alone on an account recorded as “ea
 | Moroccan safeguard | Stop and ask the court officer | Not applicable | Not applicable | Complete if the court officer confirmed the order, otherwise contest |
 | Any other insolvency or debt settlement procedure, including an unknown one | Stop and go to REVIEW | Contest | Contest | Contest |
 
+**What the check before sending needs.** **Before sending** in [[Ordinary-Transfers]] asks for a decision after such an event. The assigned person who records A's event, also when it is only reported, records with it the state “each alone” and that no objection is known. Where the table above says that an unsent order continues, or **Who may give new orders** lets B go on ordering, that record answers the check. It covers this order and B's later ones until an objection or another event is reported. Until the record exists, they wait in REVIEW. Using one record for all of them is a local choice. An order of B that is debited and stored but proven not to have left the bank follows the column for an unsent order. If an objection has arrived and it is proven, before or after it, that the instruction has not left, the order also counts as unsent under **Objection** and waits for REVIEW. The end of the account does not change this. If the decision allows the payment, the stored instruction is still delivered once. At MA the money is only held at that moment, and the same applies. If the procedure of A leaves the joint account out, see ACC-20, the assigned person records that instead, and the record answers the check for the orders of both. Where the column for an unsent order stops it, **Stored but not delivered** in [[Account-Holder-Events]] applies.
+
 **Order by an agent of both.** An agent whom A and B both appointed gives one order for two principals. A new order after the event follows **Orders given after an event**, because ACC-20 has ended A's mandate. For an order given before the event, work out the result for a sole holder in [[Account-Holder-Events]] and the result in the table above. If they differ, stop an unsent order, contest a sent one and ask for a decision. This is a local choice. No ruling was found on whether such an order survives an event of one principal. An agent of B alone counts as B.
 
 ## Who may give new orders
@@ -40,7 +42,7 @@ This table applies to an order that B gave alone on an account recorded as “ea
 
 On an account that needs all signatures, nothing new is sent without every other holder and A, or A's verified representative if A lost control. After a death this means all verified heirs together, or a document that gives one person that power. The Belgian advance is possible in all three states of the agreement.
 
-**Unproved agreement.** Nothing on record shows whether B could order alone. That is not proof that B could not.
+**Unproved agreement.** Nothing on record shows whether B could order alone. That is not proof that B could not. An instruction that is stored but proven not to have left the bank waits for the decision too. **Stored but not delivered** in [[Account-Holder-Events]] says what happens at its last window.
 
 - *New order from one holder.* Refuse it before acceptance until everyone who must sign on an “all together” account signs, or the agreement is found.
 - *Unsent order.* Send nothing, keep the hold and go to REVIEW with the original clocks.

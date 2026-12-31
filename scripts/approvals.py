@@ -1,14 +1,17 @@
-"""Warn when a change moves the revision that an owner approved or a reviewer passed. Never blocks and changes no file."""
-from collections import defaultdict
+"""Warn when a change moves a reviewed revision, and refuse one that silently undoes an owner approval. Changes no file."""
+from collections import Counter, defaultdict
 from datetime import date
 import io
 import os
 from pathlib import Path
+import json
 import re
+import subprocess
+import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
-from careful import PICK
+from careful import PICK, WITHDRAWN
 from parallel import GOV, ROW, edited, git, linked, named_ids, show
 import research
 from review import example_notes
@@ -54,7 +57,8 @@ def causes(old, new, rule):
 def read_log(root, tree):
     if not git(root, "ls-tree", tree, "--", LOG):
         return ""
-    return git(root, "show", f"{tree}:{LOG}").replace("\r\n", "\n")
+    # The report splits lines at every kind of line break, so nothing may look like one line here and like two there.
+    return "\n".join([*git(root, "show", f"{tree}:{LOG}").splitlines(), ""])
 
 
 def unclear(log):
@@ -94,11 +98,14 @@ def log_warnings(before, after):
         if f"Owner picked {key} for {rules} {revision}" not in "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn")):
             yield (f"This change drops the owner's pick of {key} at {revision}. Restore the line, or start it with "
                    "'- Withdrawn' and give the reason.")
+    for reason, key, rules, _ in sorted(set(WITHDRAWN.findall(after)) - set(WITHDRAWN.findall(before))):
+        yield (f"This change withdraws the owner's pick of {key} for {rules}{reason.rstrip()} Read whether this law or ruling exists and "
+               "answers the question. If not, the rule still needs the pick.")
     withdrawn = "\n".join(line for line in after.splitlines() if line.startswith("- Withdrawn"))
     for kind, rule, revision in sorted(set(RECORDED.findall(before)) - set(RECORDED.findall(after))):
         if f"{kind} {rule} {revision}" not in withdrawn:
             yield (f"This change drops the {KINDS[kind]} of {rule} at {revision}. Restore the line, or start it with "
-                   "'- Withdrawn' and give the reason.")
+                   "'- Withdrawn YYYY-MM-DD, REASON.'.")
 
 
 # Tables that say what an ID means, with the cells to leave out. A new checking date or interval changes no meaning.
@@ -134,8 +141,13 @@ READS = {
     "Account-Contract": {**COMMON},
     "Bank-Administrators": {**COMMON},
     "Signing-Keys": {**COMMON},
+    "First-Customers": {**COMMON, "Lost-Logins": ("## Orders already given", "## Changes that a thief would make")},
+    "Payment-Notices": {**COMMON, "Payment-Checks": ("## What the customer is told",)},
+    "Payment-View": {**COMMON},
     "Account-Change-Basics": {**COMMON, "Account-Holder-Events": ("## A sent order that settles", "**Orders without valid consent.**"),
                               "Account-Lifecycle": ("**Returned payments.**",), "Joint-Account-Events": ("## Objection",), "Stopped-Payments": ("## How a stop ends",)},
+    "Bank-Day": {**COMMON},
+    "Handed-Over-Cases": {**COMMON},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},
@@ -249,7 +261,7 @@ def warnings(root, base, tree):
     logs = {t: read_log(root, t) for t in (base, tree)}
     result = list(log_warnings(logs[base], logs[tree]))
     earlier, records = recorded(logs[base]), recorded(logs[tree])
-    if not records:
+    if not records and not earlier:
         return result
     now, old = load(root, tree), None
     # Both versions run the checks in this clone, so a change to them can alter what the same recorded state means.
@@ -285,12 +297,135 @@ def warnings(root, base, tree):
             text += f" The cause is unknown because the earlier files cannot be read ({error})."
         result.append(text + advice)
     try:
+        old = old or load(root, base)
+        # A gap, a source or a mark in the log can stop an approved set although its text is the same. Above only moved texts with a live line show.
+        for rule in sorted(set(old.ready()) - set(now.ready())):
+            live = records[rule]["Owner approved"]
+            if rule in now.matrix and rule in now.defs and (not live or now.attested(rule) in live):
+                why = [reason for reason in now.readiness(rule)[1] if reason not in old.readiness(rule)[1]]
+                result.append(f"The approved set {rule} stops counting: {'; '.join(why[:3])}. Check that this is meant and tell the owner.")
+    except (ValueError, KeyError, OSError) as error:
+        result.append(f"Whether approved sets stop counting was not checked: {error}")
+    try:
         result += outside(root, base, tree, now, sorted(r for r in records if r in now.matrix and r in now.defs),
                           (logs[base], logs[tree]))
     except Exception as error:
         # The warnings above stand on their own and must not be lost.
         result.append(f"Text outside the recorded reviews and approvals was not checked: {error}")
     return result
+
+
+def on_main(root, base, rules):
+    """Return the revisions that the checks of the base give for its own files. The checks of this change may count differently."""
+    if not git(root, "ls-tree", base, "--", "scripts/research.py"):
+        audit = load(root, base)
+        return {rule: audit.attested(rule) for rule in rules if rule in audit.matrix and rule in audit.defs}
+    code = ("import datetime, json, pathlib, sys; sys.path.insert(0, 'scripts'); import research\n"
+            "audit = research.Audit(pathlib.Path('.').resolve(), datetime.date.today())\n"
+            "print(json.dumps({r: audit.attested(r) for r in sys.argv[1:] if r in audit.matrix and r in audit.defs}))")
+    with TemporaryDirectory() as folder:
+        with tarfile.open(fileobj=io.BytesIO(git(root, "archive", base, text=False))) as archive:
+            archive.extractall(folder)
+        run = subprocess.run([sys.executable, "-B", "-c", code, *rules], cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if run.returncode:
+        error = (run.stderr.decode("utf-8", "replace").strip().splitlines() or ["no message"])[-1]
+        raise ValueError(f"The owner approvals cannot be checked, because the scripts of the base fail on its own files: {error}")
+    return json.loads(run.stdout)
+
+
+class Undone(ValueError):
+    """An approval on main would end. The text may still be pushed, so that a reviewer and the owner can read it."""
+
+
+def withdrawals(before, after):
+    """Return the approvals that this change marks as withdrawn. An older mark says nothing about a line that counted again since."""
+    def marks(log):
+        found = Counter()
+        for day, reason, rule, revision in re.findall(r"(?m)^- Withdrawn ([0-9-]{10}), (.+) Owner approved (\S+) ([0-9a-f]{64})$", log):
+            try:
+                found[rule, revision] += date.fromisoformat(day) <= date.today() and len(re.findall(r"[^\W\d_]+", reason)) > 2
+            except ValueError:
+                pass
+        return found
+
+    return set(marks(after) - marks(before))
+
+
+def revived(before, after):
+    """Find old lines that count again or can do so in silence. Only a new line may bring an ended approval back."""
+    was_marked, is_marked = (Counter(re.findall(r"(?m)^- Withdrawn .*(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", text))
+                             for text in (before, after))
+    marked = set(was_marked)
+    old, new = set(RECORDED.findall(before)), set(RECORDED.findall(after))
+    lines = Counter(re.findall(r"(?m)^- (?:Withdrawn .*)?(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", after))
+    was = Counter(re.findall(r"(?m)^- (?:Withdrawn .*)?(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", before))
+    dropped = set(was_marked - is_marked)
+    for kind, rule, revision in sorted((new - old) & marked):
+        if lines[kind, rule, revision] <= was[kind, rule, revision]:
+            dropped.discard((kind, rule, revision))
+            yield (f"The {KINDS[kind]} of {rule} at {revision[:8]} is withdrawn on main, and this change takes the mark off. Put the mark back. "
+                   "An answer that the owner gives again needs a line of its own.")
+    for kind, rule, revision in sorted(dropped):
+        yield (f"This change drops or damages the withdrawn {KINDS[kind]} of {rule} at {revision[:8]}. Put the line back. Without it nobody "
+               "sees that this approval ended.")
+    for rule, kinds in sorted(recorded(after).items()):
+        if len(kinds["Owner approved"]) > 1 and kinds["Owner approved"] - recorded(before)[rule]["Owner approved"]:
+            yield (f"{rule} has more than one approval that is not withdrawn. Put '- Withdrawn YYYY-MM-DD, REASON.' before the older lines, "
+                   "so that they cannot count again if the old text returns.")
+
+
+def keep(root, base, staged):
+    """Refuse a change that ends an approval which counts on main, unless the log says so or holds the owner's new answer.
+
+    An approval counts while the log holds its line and the line of the review for the present revision."""
+    tree = git(root, "write-tree").strip() if staged else "HEAD"
+    log, was = read_log(root, tree), read_log(root, base)
+    problems = list(revived(was, log))
+    if problems:
+        raise ValueError(" ".join(problems))
+    given, after = ({rule: (kinds["Owner approved"], kinds["Independent review passed"]) for rule, kinds in recorded(text).items()}
+                    for text in (was, log))
+    given = {rule: lines for rule, lines in given.items() if lines[0]}
+    if not given:
+        return
+    try:
+        now = load(root, tree)
+    except (ValueError, KeyError, OSError) as error:
+        raise ValueError(f"The owner approvals cannot be checked, because this change has an error: {error}") from error
+    revisions = {rule: now.attested(rule) if rule in now.matrix and rule in now.defs else None for rule in given}
+
+    def missing(rule):
+        approved, passed = after.get(rule, (set(), set()))
+        return [name for name, lines, needed in (("approval", approved, True), ("review", passed, given[rule][1]))
+                if needed and revisions[rule] not in lines]
+
+    moved = [rule for rule in given if missing(rule)]
+    if not moved:
+        return
+    main, withdrawn = on_main(root, base, sorted(moved)), withdrawals(was, log)
+    # A review line that main does not have cannot be lost.
+    lost = sorted(rule for rule in moved if main.get(rule) in given[rule][0] and (rule, main[rule]) not in withdrawn
+                  and (main[rule] in given[rule][1] or "approval" in missing(rule)))
+    if not lost:
+        return
+    try:
+        old = load(root, base)
+    except (ValueError, KeyError, OSError):
+        old = None  # The cause only helps the reader.
+    why = defaultdict(list)
+    for rule in lost:
+        if revisions[rule] == main[rule]:
+            cause = f"the {' and the '.join(missing(rule))} line of the present revision is missing or damaged in Decision-Log"
+        elif revisions[rule] is None:
+            cause = "the rule is removed or undefined"
+        else:
+            named = causes(old, now, rule) if old else []
+            cause = "; ".join(named[:3]) + (f" and {len(named) - 3} more" if len(named) > 3 else "")
+        why[cause or "the way a revision is computed"].append(rule)
+    raise Undone(
+        "This change undoes owner approvals that count on main. Undo that part, or follow 'End an approval' in Definition-Of-Ready. "
+        "An approval that must end keeps its line, with '- Withdrawn YYYY-MM-DD, REASON.' before 'Owner approved', today's date and a reason of three words or more. `finish.py` can push a new text for its review and the owner's answer. Undone: "
+        + ". ".join(f"{', '.join(rules)} ({cause})" for cause, rules in sorted(why.items(), key=lambda item: item[1])) + ".")
 
 
 def warn(root, base, staged):
