@@ -14,7 +14,7 @@ Checked 30 December 2026 for [[Accessible-Service]]. The question was what a ban
 | S442 Law 09-08, Articles 1 and 21 | Data on health are sensitive. They need a permission by law or from the data authority, with the express agreement of the person. A permission can also be given without it if the data are indispensable for a legal duty of the bank | What such a permission would cover at a bank was not read |
 | S741 Belgian charter on a universal banking service, 2021 | Banks offer consumers who do not use digital services 60 orders by hand and 24 withdrawals a year for at most €60 | An agreement and no law, read through a page reader. The federation reports an extension to 2031 at €62.50 on its website |
 
-No text was found on the language that a bank must speak at the counter, on two versions that differ, or on a helper who knows a code.
+No text was found on the language that a bank must speak at the counter, on two versions that differ, or on a helper who knows a code. S234 Directive 93/13, Article 5, comes close to the second point. If the meaning of a term in a written consumer contract is in doubt, the reading that is best for the consumer counts. It does not name two versions, and the French and Belgian laws behind it were not read for this note.
 
 ## Where the notes disagreed
 
