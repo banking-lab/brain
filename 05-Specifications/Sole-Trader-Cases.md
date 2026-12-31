@@ -1,6 +1,6 @@
 # Sole trader public cases
 
-Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the person is an adult who lives and works in the country of the bank, is registered there since 2024, has brought every paper, has no other account and matches no list. All names are invented. The owner has left every choice at its suggestion. 1 March 2027 is a Monday, and the banks open Monday to Friday. See [[Sole-Trader-Accounts]] for the rules and [[Sole-Trader-Evidence]] for sources.
+Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the person is an adult who lives and works in the country of the bank, is registered there since 2024, has brought every paper, has no other account and matches no list. All names are invented. The owner has left every choice at its suggestion. 1 March 2027 is a Monday, and the banks open Monday to Friday. See [[Sole-Trader-Accounts]] for the rules and [[Sole-Trader-Evidence]] for sources. It also says what the changes of late 2026 leave as it was (S251, S330).
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|

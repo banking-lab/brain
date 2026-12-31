@@ -31,7 +31,8 @@ The bank opens only if all of these are recorded:
 - one configuration version in force, with the bank's own name, country, currency and time zone. It also holds every value without which an order goes to REVIEW: the limit of the bank for one order, or the statement that there is none, the calendar of open days, and for each product that is on the entry in the directory and the flags for sending and receiving
 - the link to its identity provider, tested with one accepted and one refused sign-in
 - two administrators, and two reserve approvers whose identifiers the last decision maker has confirmed
-- an auditor, who receives the alerts that this note names and gets no other right by this
+- an internal auditor, who receives the alerts that this note names. What the auditor may read is in STF-06 of [[Bank-People]]
+- for every role in **Roles** of [[Bank-People]] the person, and the substitute where the table asks for one
 - for each kind of case that the bank declared, one operator to work on it and another to confirm findings, and the recipients of its alerts
 - the people whom daily work needs: somebody for compliance, a close operator and another person to review the cuts, and the last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]]
 - for each product that it offers to another bank, the confirmation under SYS-09 and what KEY-07 asks for
