@@ -709,6 +709,14 @@ class HarnessTests(unittest.TestCase):
         self.assertNotIn("sandbox", asked())
         self.gov("Implementation-Evidence", self.study)
         self.assertIn("sandbox", asked())
+        # A document that was only read is no trial, but its attempt stays due. Together with a trial the searches are due again.
+        read = self.study.replace("simulation", "reference")
+        self.gov("Implementation-Evidence", read)
+        self.assertNotIn("sandbox", asked())
+        self.assertIn("I001", asked())
+        for method in ("sandbox", "open-source", "integration-test", "support", "controlled"):
+            self.gov("Implementation-Evidence", read + "\n" + self.study.replace("I001", "I002").replace("simulation", method))
+            self.assertIn("comparable experiments", asked())
         self.gov("Implementation-Evidence", "")
         self.assertNotIn("sandbox", asked())
         blockers = self.audit().blockers

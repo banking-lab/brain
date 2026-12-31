@@ -131,7 +131,7 @@ No legal question stands in the way of steps 4 to 9. A short text costs a second
 
 The same reader found these points. The share above does not count them. Five more now have approved rules and stand in the list: the question for the name check in [[Name-Check-Link]], in [[Bank-Start]] the rehearsal, and in [[Service-Setup]] the setup of the service, the cause of the rejected payment and what FR does if it never hears of a payment.
 
-Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] proposes values for them and describes the four runs, the second one step by step. A value that is still missing there is a gap to report.
+Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] holds the approved values for them and describes the four runs, the second one step by step. A value that is still missing there is a gap to report.
 
 | Missing | Why it matters |
 |---|---|
