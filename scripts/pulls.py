@@ -7,10 +7,17 @@ try:
 except ImportError:
     import shift_left
 
+REPO = "banking-lab/brain"
 LOG = "07-Decisions/Decision-Log.md"
 RULE_FOLDERS = ("01-", "02-", "03-", "05-")
 RULES, APPROVAL, DESIGN, METHOD, LATER = ("banking rules", "approval", "design", "working method", "later release")
 KINDS = {RULES, APPROVAL, DESIGN, METHOD}
+# What the product should be, its parts, how it is judged and in which order it comes.
+DESIGN_FOLDERS = ("00-", "04-", "06-", "08-")
+TOOL_FOLDERS = ("scripts/", ".agents/", ".github/", ".githooks/", "AGENTS.md")
+# These notes hold results on the rules, although their folders do not.
+RESULTS = ("07-Decisions/Owner-Choices.md", "09-Research-Governance/Independent-Challenges.md",
+           "09-Research-Governance/Legal-Findings.md", "09-Research-Governance/Legal-Opinions.md")
 
 
 def git(*args):
@@ -19,7 +26,7 @@ def git(*args):
 
 
 def facts(base, head):
-    """The changed files, the tasks that the change finishes and whether it records an approval."""
+    """The changed files, the tasks that the change finishes or starts, and whether it records an approval."""
     start = git("merge-base", base, head).strip()
 
     def tasks(revision):
@@ -28,34 +35,53 @@ def facts(base, head):
         except subprocess.CalledProcessError:
             return {}  # Before the queue existed.
     before, after = tasks(start), tasks(head)
+    moved = [(k, state) for k, state in after.items() if state != before.get(k)]
     return {"files": git("diff", "--no-renames", "--name-only", "-z", start, head).split("\0")[:-1],
-            "finished": [k for k, state in after.items() if state == "done" != before.get(k)],
+            "finished": [k for k, state in moved if state == "done"], "started": [k for k, state in moved if state == "active"],
             "approval": bool(re.search(r"^\+- Owner approved ", git("diff", start, head, "--", LOG), re.M))}
 
 
-def kind(fact):
+def kind(fact, kinds):
+    """An approval first, then the kind of its task, because the issue shows the same, then the files."""
     if fact["approval"]:
         return APPROVAL
-    return RULES if any(f.startswith(RULE_FOLDERS) for f in fact["files"]) else METHOD
+    for name in fact["finished"] or fact["started"]:
+        if name in kinds:
+            return kinds[name]
+    # A change to the tools often adds a line to the roadmap, so the tools come before the design.
+    for folders, found in ((RULE_FOLDERS, RULES), (TOOL_FOLDERS, METHOD), (RESULTS, RULES), (DESIGN_FOLDERS, DESIGN)):
+        if any(f.startswith(folders) for f in fact["files"]):
+            return found
+    return METHOD
 
 
-def change(pull, fact, milestones, issues):
-    """What the pull request lacks. milestones maps a task or a file to a milestone, issues a task to its open issue."""
+def change(pull, fact, milestones, issues, kinds):
+    """What the pull request lacks. It gets a kind and a place once, so that what somebody removes later stays away.
+    milestones maps a task or a file to a milestone, issues a task to its open issue
+    and kinds a task to its kind of work."""
     labels = {x["name"] for x in pull["labels"]}
+    # A task of a milestone tells more than one without, if the pull request finishes both.
+    fact = {**fact, **{k: sorted(fact[k], key=lambda t: not milestones.get(t)) for k in ("finished", "started")}}
+    tasks = [t for t in fact["finished"] or fact["started"] if t in kinds]
     result, new = {}, set(labels)
     if not labels & KINDS:
-        new.add(kind(fact))
-    if not pull["milestone"] and not new & {LATER, METHOD}:
-        stage = next((milestones[t] for t in [*fact["finished"], *fact["files"]] if milestones.get(t)), None)
+        new.add(kind(fact, kinds))
+    if not pull["milestone"] and not labels & {LATER, *KINDS}:
+        # The task decides alone. Work on the method has a place only if its task has one.
+        sources = tasks if tasks or METHOD in new else fact["files"]
+        stage = next((milestones[t] for t in sources if milestones.get(t)), None)
         if stage:
             result["milestone"] = stage
-        elif pull["state"] == "open":
+        elif pull["state"] == "open" and METHOD not in new:
             new.add(LATER)
     if new != labels:
         result["labels"] = sorted(new)
     text = (pull["body"] or "").replace("\r\n", "\n")
+    link = rf"(?:(?:{re.escape(REPO)})?#|https://github\.com/{re.escape(REPO)}/issues/)"
+    # GitHub links nothing in a hidden comment or in code.
+    seen = re.sub(r"<!--.*?-->|```.*?```|`[^`\n]*`", " ", text, flags=re.S)
     missing = [issues[t] for t in fact["finished"] if t in issues
-               and not re.search(rf"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):? #{issues[t]}\b", text, re.I)]
+               and not re.search(rf"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):? {link}{issues[t]}\b", seen, re.I)]
     if missing and pull["state"] == "open":
         # A cloud session adds its footer again.
         text = re.sub(r"\s*---\n_Generated by [^\n]*\s*$", "", text)
