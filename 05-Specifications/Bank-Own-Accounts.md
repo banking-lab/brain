@@ -106,6 +106,6 @@ An amount that stands reserved at the instant service is part of the position un
 
 ## What stays open
 
-- Who bears a difference between two exchange rates is open under G004 if nobody made a mistake. The positions at MA show it, and nobody books it away. [[Returned-Exchange]] says when the difference is the bank's own loss in dirhams.
+- Who bears a difference between two exchange rates is open in law under G004 if nobody made a mistake. The positions at MA show it, and nobody books it away. RTX-05 gives the lab a result: without a warning before the order it becomes a loss of the bank. [[Returned-Exchange]] says when the difference is the bank's own loss in dirhams.
 - Whether a bank must hold money of its own against its losses is a matter of supervision and is not modelled.
 - Simulated funding shows that the money in the lab is made up. It says nothing about how a real bank would fund a payment to a public fund.

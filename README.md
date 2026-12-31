@@ -11,6 +11,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | How do I run the research harness? | [Research methodology](09-Research-Governance/Research-Methodology.md) and [readiness checks](09-Research-Governance/Definition-Of-Ready.md) |
 | What can continue when evidence is inconclusive? | [Blocker resolution](09-Research-Governance/Blocker-Resolution.md) and [current classifications](09-Research-Governance/Blocker-Register.md) |
 | When should a question go to the owner? | [Decision research](09-Research-Governance/Decision-Research.md) and [search records](09-Research-Governance/Evidence-Search.md) |
+| Who reviews a design, and against what? | [Design review](09-Research-Governance/Design-Review.md) with its seven roles, and the [design principles](04-Architecture/Design-Principles.md) |
 | What needs review? | [Source registry](09-Research-Governance/Source-Registry.md), [rule coverage](09-Research-Governance/Coverage-Matrix.md) and [open gaps](09-Research-Governance/Knowledge-Gaps.md) |
 | What does the vendor deliver and which journeys are missing? | [Product coverage](03-Product-Requirements/Product-Coverage.md) and [milestones](08-Roadmap/Roadmap.md) |
 | What are we trying to learn? | [Vision](00-Vision/Vision.md) |
@@ -28,7 +29,7 @@ Open this folder as a vault in Obsidian. Start with the [research plan](01-Resea
 | What do the payment terms mean? | [Payment concepts](02-Domain-Knowledge/Payment-Concepts.md) |
 | What must the product do? | [Product scope](03-Product-Requirements/Product-Scope.md) |
 | What do banks share? | [System boundaries](04-Architecture/System-Boundaries.md) |
-| How is the first release built, and how is it judged? | [Design choices](04-Architecture/First-Release-Design-Choices.md) with the notes that they name at the end, and the [judge](06-Evaluation-Strategy/First-Release-Judge.md) with its proposed [list of checks](06-Evaluation-Strategy/First-Release-Checks.md). [Start of building](08-Roadmap/First-Build.md) prepares the question whether building may begin |
+| How is the first release built, and how is it judged? | [Design choices](04-Architecture/First-Release-Design-Choices.md) with the notes that they name at the end, and the [judge](06-Evaluation-Strategy/First-Release-Judge.md) with its proposed [list of checks](06-Evaluation-Strategy/First-Release-Checks.md). [Start of building](08-Roadmap/First-Build.md) says what may be built and [Trial package](08-Roadmap/Trial-Package.md) is the work order of the small trial |
 | What happens when a payment times out? | [Delayed confirmation](05-Specifications/Delayed-Confirmation.md) |
 | How can we verify a result? | [Independent judge](06-Evaluation-Strategy/Independent-Judge.md) |
 | What has been decided? | [Decision log](07-Decisions/Decision-Log.md) |

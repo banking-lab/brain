@@ -365,6 +365,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | RTX-02 | [[Returned-Exchange]] | mixed | S250 S380 | RTX-01 REC-07 CPL-04 | [[Returned-Exchange-Cases]] |
 | RTX-03 | [[Returned-Exchange]] | policy | - | RTX-01 UNF-03 UNF-07 EXC-11 | [[Returned-Exchange-Cases]] |
 | RTX-04 | [[Returned-Exchange]] | mixed | S066 S380 | MAD-16 MAD-17 UNF-05 REC-07 ACC-28 | [[Returned-Exchange-Cases]] |
+| RTX-05 | [[Returned-Exchange]] | policy | S066 S250 | RTX-01 RTX-02 EXC-11 CPL-04 | [[Returned-Exchange-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-26 ACC-32 ACC-33 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-31 OPN-09 OPN-11 DRM-01 ACC-33 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S330 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
