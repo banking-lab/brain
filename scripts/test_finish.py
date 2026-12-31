@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from io import StringIO
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 from tempfile import TemporaryDirectory
@@ -43,6 +44,14 @@ class DeliveryTests(unittest.TestCase):
         self.deliver()
         self.assertEqual(self.api.call_count, 1)
         self.assertEqual(self.run_command.call_args.args[0][1], "push")
+
+    def test_only_a_push_may_wait_for_the_owner(self):
+        for revision, extra in ((None, ["--push"]), (self.head, [])):
+            self.deliver(revision)
+            checks = [c.args[0] for c in self.run_command.call_args_list if "delivery" in c.args[0]]
+            self.assertEqual([c[c.index("delivery"):] for c in checks], [["delivery", self.base, *extra]])
+        hosted = (Path(finish.__file__).parent.parent / ".github/workflows/research.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"shift_left.py delivery (.*)", hosted), ['"$BASE"'])
 
     def test_waits_for_the_pushed_revision(self):
         stale = {**self.pr, "head": {**self.pr["head"], "sha": "old"}}
