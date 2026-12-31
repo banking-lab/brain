@@ -76,13 +76,13 @@ The person who calls names the own side and the time. The person who is called s
 | W05 | The one who is called | “We have received this at {time}. From {time} on we count it as you said.” | LAU-02, LAU-05 |
 | W06 | A key may be in other hands | “The key {fingerprint} of {name} for {payments or names} may be in other hands since {time, or: we do not know since when}. Do not act on any message signed with it that you receive from now on.” | HND-01, NCK-03 |
 | W07 | A message is set apart because its signature or sender does not fit | “We have set apart a message that names you as its sender. ID {message ID}, received at {time}. Did you send it?” | KEY-03, MSG-09 |
-| W08 | The answer to W07 | Two people say: “We {sent or did not send} a message with the ID {message ID}.” For a payment the two operators of the case add: “Its amount is {amount}, the account of the payee is {account number}, and its content is what we stored.” | KEY-03 |
+| W08 | The answer to W07 | Two people say: “We {sent, did not send, or cannot say whether we sent} the message with the ID {message ID} that you received at {time}.” If the bank says that it sent a payment, the two operators of the case add: “Its amount is {amount}, the account of the payee is {account number}, and its content is what we stored.” | KEY-03, STK-01 |
 | W09 | The service has lost its records | “The service has lost its records. They are proven up to {time}. It does not open again in this run. No new payment can be sent.” | SVC-03 |
 | W10 | A bank with an older copy is asked about anything | “The records of {name} are not complete since {time}. We cannot say whether we have what you ask about.” | LAU-06 |
 | W11 | The service switches off a bank for security | “The service has switched off {receiving or sending} of {name} from {time} on, for a reason of security. All three of us must confirm before it is switched on again.” | SVC-02 |
 | W12 | The question with an unknown key in a link check has arrived | “In the link check we have set apart your question {message ID} with the unknown key.” | LAU-04 |
 | W13 | A side has confirmed a new key of the other | “Two of us have confirmed your key {fingerprint}, from {start} to {end}.” | KEY-02 |
-| W14 | A bank asks for the end of an item that has not settled, after a report about its key | “Please cancel the item {message ID} that you received at {time}. The reason: {the payer did not order it, we sent it twice, we have no order for it, or we have given the money back after a result that you never gave}.” | HND-02, STK-01 |
+| W14 | A bank asks for the end of an item that has not settled, after a report about its key or the key of the service | “Please cancel the item {message ID} that you received at {time}. The reason: {the payer did not order it, we sent it twice, we have no order for it, or we have given the money back after a result that you never gave}.” | HND-02, STK-01 |
 | W15 | A bank plans a pause of the name check | “{name} does not answer questions about names from {time} to {time}.” | NCK-04 |
 | W16 | A bank gets more than ten questions about one number in 24 hours | “Since {time} you have asked more than ten times about one account number of ours. Please look at why.” | NCK-05 |
 | W17 | The other bank, which quotes the references, asks about a payment that has settled and is not yet credited, and the change on the statement is still open under SVC-07 | “The money for {original references} has settled. It is not yet credited.” | SVC-07 |
@@ -94,7 +94,7 @@ W17 names no payee, no account number and no amount. The bank says it in place o
 
 W01 and W02 say nothing about the reason.
 
-STK-01 in [[Stolen-Key-Stop]] was approved while these words were written. After a report about a key it asks for lists and for calls after each pass, in which an account number or the name of a payer can be read out, and for a word that ends the stop. These have no words here yet. Until they are written, the people say what STK-01 names and nothing more.
+STK-01 in [[Stolen-Key-Stop]] was approved while these words were written. After a report about a key it asks for lists and for calls after each pass, in which an account number or the name of a payer can be read out, for answers to a question about a payment or a statement, for the reading of the statement of midnight, and for a word that ends the stop. These have no words here yet. Until they are written, the people say what STK-01 names and nothing more.
 
 ## V01. The rejection in words
 
@@ -114,6 +114,8 @@ The last words are {reason}. An original that a pass rejects on its last window 
 
 The two people write what is wrong with an invalid item, and the reason for any other cause without a true code. They name no customer and no check.
 
+While the key of the service on this link is stopped, the bank hears a rejection only over the second path (STK-01).
+
 The three lines about flags are only for an original, because flags do not matter for money going back. If the first payment has settled, a rejected Return does not change that, and the money stays with the bank that wanted to send it back (CLR-08). Only then the notice ends with this sentence: “This ends only this attempt. The first payment stays settled.”
 
 > Rejection {ID of this notice}. Item: {original references}. Amount: {amount}. Rejected at {time of the rejection}. This item has not settled and has changed no position. Reason: {reason}.
@@ -126,4 +128,4 @@ No approved rule fixes these points. The owner accepted them with this note.
 2. The confirmation repeats three duties that LAU-02 already holds, so that the people who sign know them.
 3. The words of the table and of V01. The rules say what they hold.
 
-**Added after the acceptance.** The technical design needed more sentences. These are proposals that the owner has been told of and has not accepted one by one: W17 to W20 with the paragraph below the table that explains them, and in V01 the lines for an invalid item, a link that is off, a last window that has passed and a Return without cover, with the text around them. V01 also says more exactly which line counts, that a bank “does not send” and that this item has not settled, and its line on security now covers both directions. W14 now names the time at which the service received the item and a fourth reason, as STK-01 asks.
+**Added after the acceptance.** The technical design needed more sentences. These are proposals that the owner has been told of and has not accepted one by one: W17 to W20 with the paragraph below the table that explains them, and in V01 the lines for an invalid item, a link that is off, a last window that has passed and a Return without cover, with the text around them. V01 also says more exactly which line counts, that a bank “does not send” and that this item has not settled, and its line on security now covers both directions. W14 now names the time at which the service received the item and a fourth reason, and W08 names this time too and lets the bank say that it does not know, as STK-01 asks.
