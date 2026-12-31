@@ -35,7 +35,7 @@ These rows add to V3 in [[First-Release-Screens]], the screen on which the three
 | An item that has settled | Nothing changes | Nothing is reversed. The bank opens a discrepancy | Nothing changes, and the stop cannot end |
 | A cancellation | Nothing changes | The item stays cancelled | Nothing changes, and the stop cannot end |
 
-A rejected or cancelled item needs nothing more. The stop can end only if every line is genuine, or for a key of the service *the same* on both sides.
+A rejected or cancelled item needs nothing more. The stop can end only if every line is genuine, or for a key of the service *the same* on both sides. A line that the bank did not receive does not prevent this, if two people of the service confirm that they gave it.
 
 The word of the bank about an isolated item is entered here. The finding itself is made in the first part of V3 by two people, as for every isolated message. The second part shows no more of an item than the rows above name, and what a bank needs to book and check a payment, such as the name of the payer.
 
@@ -49,7 +49,7 @@ These rows add to B6, for two operators who are assigned to the case. The report
 
 | Sees | Does | Then | Rules |
 |---|---|---|---|
-| Which key was reported, when, by whom, and whether the service has been told | An operator calls the recorded contact of the service at once, unless the word came from there | Until the service has ended the stop, the bank signs nothing with an own key that was reported, sends no payment over this link, and acts on no message with a reported key that it receives after the report | HND-01, STK-01 |
+| Which key was reported, when, by whom, and whether the service has been told | An operator calls the recorded contact of the service at once, unless the word came from there | Until the service has ended the stop, the bank signs nothing with an own key that was reported, sends no payment over this link apart from an instruction that P9 below still delivers, and acts on no message with a reported key that it receives after the report | HND-01, STK-01 |
 | A form for the lines of W21: kind, ID, amount, account number, time, state and settlement ID, and for a statement its number, date, first and last position | Both operators enter each line on their own while it is read, items that wait first | A line stands ready for the comparison as soon as both entries agree. If they differ, the operators ask for the line again | STK-01 |
 | *For an own key:* each line beside the stored instruction with this ID, or that there is none. Also each instruction and cancellation that the bank stored and the list lacks | One operator marks each line as *genuine*, *forged* or *cannot say*, the other confirms it, and they say it with W22 | *Forged* and waiting: with W22 the bank asks at once for the cancellation, unless it is a Return. *Forged* and settled, also a Return: a discrepancy with an owner opens, no customer is debited, and the bank asks the other bank once for the money with W29. *A forged cancellation:* the item stays cancelled, and SCT-04 gives the payer the money back once with a notice | STK-01, HND-02, REC-07, SCT-04 |
 | *For a key of the service:* each line beside what the bank received and booked, and each result, funding event and statement that the bank received and the list lacks | One operator marks each as *the same*, *never given by the service* or *not received here*, the other confirms it, and they say it with W22. If only the content differs, what the bank has is *never given*, and the line of the service is *not received here* | For *never given* the case follows point 5 of **A key of the service** in [[Stolen-Key-Stop]]. The software asks for a cancellation or opens the discrepancy. A correction of an entry needs two people in B8. For *not received here* the service reads the result with W25, and it is booked once | STK-01, BOK-02, REC-07 |
@@ -75,7 +75,7 @@ HND-02 makes the bank ask. These rows belong to the first part of B6 in [[First-
 | Sees | Does | Then | Rules |
 |---|---|---|---|
 | An own original without a proven result that has left the bank or may have, and one of these grounds: the payer denied the payment and is verified, the bank sent it twice, there is no order for it, or the bank gave the money back after a rejection or cancellation that the service never gave | The assigned operator records the ground with its evidence. The software records it by itself if it finds a second sending or an item without an order | The software sends one request at once. If the ground is a second sending, it names the ID of the second item. If both have the same ID, it asks for nothing. If a key of this link was reported, the bank's own or that of the service, it sends nothing, and two operators ask over the second path, with W14 or for a line of the list with W22 | HND-02, STK-01 |
-| The request, whether its arrival is proven, and the answer | Reads | *Cancelled* or *rejected* is booked under SCT-04. If the payer already has the money, it ends the exposure and pays nothing twice. If the payer was never debited, nothing is credited. *Settled* is booked under SCT-05. If there is no order for it, a discrepancy opens instead. After every other answer the questions of SCT-21 go on | SCT-04, SCT-05, SCT-18, SCT-21, REC-07 |
+| The request, whether its arrival is proven, and the answer | Reads | *Cancelled* or *rejected* is booked under SCT-04. If the payer already has the money, it ends the exposure and pays nothing twice. If the payer was never debited, nothing is credited. *Settled* is booked under SCT-05. If there is no order for it, or no debit of its own as after a second sending, a discrepancy opens instead. After every other answer the questions of SCT-21 go on | SCT-04, SCT-05, SCT-18, SCT-21, REC-07 |
 
 If the item has settled, [[Handed-Over-Cases]] says whether and by when the bank asks the other bank for the money. A Return cannot be cancelled. The refund to a payer who denied the payment never waits for an answer.
 
@@ -83,7 +83,7 @@ If the item has settled, [[Handed-Over-Cases]] says whether and by when the bank
 
 | Screen | Sees | Does | Then | Rules |
 |---|---|---|---|---|
-| B6 | A payer who denied a payment, the payment, and whether the bank has checked who reports | The assigned operator records that the holder is verified and denies it | An order that was not sent ends. If the instruction is proven not to have left the bank, it is never delivered, and the money goes from the payable back to the account at once. This is the refund. Otherwise the software gives the money back at once, at the latest by the end of the next business day, once, with a value date no later than the debit and against an exposure. A report later than 13 months after the debit goes to REVIEW, unless the bank had not given the payment information. This record is no button to give money back: the software acts because the rule asks for it | EXC-07, HND-02 |
+| B6 | A payer who denied a payment, the payment, and whether the bank has checked who reports | The assigned operator records that the holder is verified and denies it | An order that was not sent ends. If the instruction is proven not to have left the bank, it is never delivered, and the money goes from the payable back to the account at once. This is the refund. Otherwise the software gives the money back at once, at the latest by the end of the next business day, once, with a value date no later than the debit and against an exposure. A report later than 13 months after the debit goes to REVIEW, unless the bank neither gave the payment information nor made it available, or another exception in [[Payment-Exception-Basics]] applies. This record is no button to give money back: the software acts because the rule asks for it | EXC-07, HND-02 |
 | B7 | The same denied payment, before the refund is due | Compliance records reasonable grounds to suspect a fraud by the payer, only with the proof that it told them in writing to the FPS Economy at BE or to the Banque de France at FR | The refund waits. The operator sees only that it does not go ahead yet. If the grounds fall away, the money goes back at once | EXC-07 |
 | B7 | An order with a sign of crime money at FR that is unusually complex or large or shows no economic reason or no lawful purpose | Asks for the question N26. Reads the answer and the papers and decides | The order waits as before. The operator who is assigned sees only the order and the four questions, and not the reason | CHK-05 |
 | B5 | A question N26 that is due | An operator telephones the customer, reads N26 and enters the answer or adds the papers. The mailbox gets the text at the same time | The answer goes to compliance at once | CHK-05 |
@@ -98,7 +98,7 @@ If the item has settled, [[Handed-Over-Cases]] says whether and by when the bank
 
 | Part in [[First-Release-Parts]] | Must do | Must never | Rules |
 |---|---|---|---|
-| P9. Sending, P19. Keys | From the report on, and until the service has ended the stop, sign and deliver nothing with an own reported key. Send no order and no Return either while the key of the service on this link is stopped. An instruction that the bank had stored before the report is still delivered then, because its own key is good | Use a new key in this release | HND-01, STK-01 |
+| P9. Sending, P19. Keys | From the report on, and until the service has ended the stop, sign and deliver nothing with an own reported key. Send no order and no Return either while the key of the service on this link is stopped. An instruction that the bank had stored before the report is still delivered then, because its own key is good, if its last window has not passed and no other rule holds it back | Use a new key in this release | HND-01, STK-01 |
 | P10. Messages | Keep apart each message with a reported key that arrives after the bank has heard of the report. Keep the result of an earlier one until the comparison shows that it was false | Book from a message that is kept apart, or reject it | HND-02, STK-01 |
 | P11. Result of a payment sent, P12. Money that arrives | Book once from a result that two people of the service gave to two operators. Ask for a cancellation in the cases above, once for each item, and repeat the request with the same ID until its arrival is proven | Cancel a genuine item only because of the report. Take money from a customer because of a forged item | HND-02, STK-01, SCT-04, SCT-05 |
 | P14. Statement, cut and day | Compare what was read out in place of a statement. Keep a cut *not proven* until then | Ask over the link for a statement that cannot be signed | STK-01, BOK-06 |
@@ -126,7 +126,7 @@ They follow the reading rules at the top of [[First-Release-Notices]], with the 
 > *The payment*
 > We need some more information before we can go on with this order. Please tell us:
 > 1. Where does the money come from?
-> 2. Who gets it, and where does it go then?
+> 2. Who gets it, and does it go on to somebody else?
 > 3. Why do you make this payment?
 > 4. Who will have the benefit of it in the end?
 > Please answer [there is time: by {time to answer}; there is less: as soon as you can] on {customer line}, by letter or at {address}, and give this case number: {case number}. You can also send or bring papers that show it.
@@ -156,15 +156,15 @@ It goes out on the day on which the account falls below zero. If the bank sees i
 > [in both cases: We cannot show or change your account at the moment, and we cannot tell you now what happened to a payment. This does not change how much money you have with us. Please do not order a payment again at another bank before you know what happened to it.]
 > You can report a lost or stolen login on {customer line} at any hour. The call is free. You can also report a payment there that you did not order, ask for the withdrawal of an order or ask for the end of a block.
 
-If the records cannot be used, which is so in both cases, the people of the bank write it as a letter with these words. It has no notice number, and the letter says so in its place: “written by hand”. It names no time of opening then.
+If the records cannot be used, which is so in both cases, the people of the bank write it as a letter with these words. It has no notice number, and the letter says “without a number” in its place. It names no time of opening then.
 
 **N29. The bank is open again.** Only after N28.
 
 > **{bank} is open again**
 > We opened again on {time of the opening}.
-> [payments to {other bank} are open: You can order payments again.]
-> [they are not: You cannot order payments to {other bank} yet.]
-> Look at your payments to see what happened to each of them, or ask us on {customer line}. If an order has ended, you can give it again.
+> [payments to {other bank} are open: You can order payments again. If an order has ended, you can give it again.]
+> [they are not: You cannot order payments to {other bank} yet. Please try again later or ask us on {customer line}.]
+> Look at your payments to see what happened to each of them, or ask us on {customer line}.
 
 ## What this release leaves out
 
@@ -183,9 +183,9 @@ For two questions the accepted contracts say something else than [[Owner-Choices
 | Question | Suggested there | What the contracts say | What the law says |
 |---|---|---|---|
 | 20. May a bank end an ordinary account without one of six listed reasons? | No | Clause 10: the bank can end it with two months' notice, and the contract asks for no reason | BE and FR allow this for an ordinary account (S371 Article VII.25, S335 Article L. 312-1-1). A basic account needs a listed ground (S371 Article VII.59, S335 Article L. 312-1) |
-| 36. Does every customer get a statement each month, a free paper copy at BE and a yearly overview? | Yes | Clause 9: no monthly statement. The balance and all entries of five years are online. Notices come on paper on request | The payer can ask for this information once a month free of charge, and at BE the contract must say so (S077 Article 57(2), S371 Article VII.27, S335 Article L. 314-14). FR also asks for a yearly overview of charges each January (S335 Article L. 314-7). The contracts do not offer this. **A real bank would break the law here** |
+| 36. Does every customer get a statement each month, a free paper copy at BE and a yearly overview? | Yes | Clause 9: no monthly statement. The balance and all entries of five years are online. Notices come on paper on request | The payer can ask for this information once a month free of charge, and at BE the contract must say so (S077 Article 57(2), S371 Article VII.27, S335 Article L. 314-14). Both also ask for a yearly overview of charges, BE by the end of February (S371 Article VII.4/2) and FR in January (S335 Article L. 314-7). The contracts do not offer this. **A real bank would break the law here** |
 
-The contracts hold for the invented customers of this release. No run reaches a month or a January. The two questions stay open for the lab as a whole.
+The contracts hold for the invented customers of this release. No run reaches the end of a month or the date of a yearly overview. The two questions stay open for the lab as a whole.
 
 ## Trace
 
@@ -217,10 +217,10 @@ No approved rule fixes these points.
 
 The lab has invented customers. A real bank could not copy these points as they are.
 
-- *Statements.* Row 36 above: the contracts lack a right that the law gives the payer.
+- *Statements.* Row 36 above: the contracts lack the monthly statement and the yearly overview of charges that the law gives the customer.
 - *Contact data.* A notice to an old address may not count as provided (S077 Article 57), can reach a stranger, and personal data must be kept correct (S660 Article 5(1)(d)).
 - *A long closing.* N28 names no reason and comes only after the declared time. After a major incident that touches the money of customers a bank must tell them of it and of what it does without undue delay (S613 Article 19(3)).
 - *Account numbers and the name of a payer read out by telephone.* The law on personal data (S660) was not compared for this.
-- *A stolen key.* After one report, also a false one, accepted orders can end unpaid, and the payer's bank may have to answer for that (S077 Articles 83(1) and 89). A payee waits until a settlement is confirmed by telephone. There is no new key, and no authority is told. A suspected person who is the only one left can have a genuine item cancelled. [[Stolen-Key-Stop]] names each risk.
+- *A stolen key.* After one report, also a false one, accepted orders can end unpaid, and the payer's bank may have to answer for that (S077 Articles 83(1) and 89). A payee waits until a settlement is confirmed by telephone. There is no new key, and no authority is told. A suspected person who is the only one left can have a genuine item cancelled or closed. While the key of the service is stopped, a Return waits too, can miss the time of SCT-12, and the payer gets the money back later. [[Stolen-Key-Stop]] names each risk.
 - *A closed bank.* Orders are refused, and refunds or credits can come late. [[Bank-Start]] names the risk.
 - *N26.* The questions follow S335 Article L. 561-10-2. The words name no report, because Article L. 561-18 forbids to reveal one. If the answer comes late, a valid order can end unpaid (S077 Articles 79(2), 83(1) and 89).
