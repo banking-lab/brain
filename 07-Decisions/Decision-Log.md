@@ -12,6 +12,8 @@ The card said that the customer gets what the returned euros bring, more or less
 
 The choice approves no rule. [[Returned-Exchange]] drafts RTX-05 from these words. The question of law stays open.
 
+- Owner picked LR011 for RTX-05 c6783d5698cea688c3add3c9e2e90d0f04ecfa5072cbcb39d7c370088ccb70fb
+
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 
 The owner chose “Approve all three” on the question “Approve the plan of the first runs, its values and the list of case runs?”, on 31 December 2026 at 13:13:19 UTC. It is OQ005 in [[Owner-Questions]]. The text is that of commit 2dfd680afff2141c2a0b0fd3eef5f13c52d9c515 in [[First-Run-Plan]], [[First-Run-Values]] and [[First-Case-Runs]], with the text revision that the rows there name. The other two answers on offer were to approve the plan and the values but not the list, and to change something first, for example to a shorter list.
