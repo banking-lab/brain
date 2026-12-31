@@ -10,6 +10,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Customer-Accounts]] | ACC | Account states, holds, ordering and posting rights |
 | [[Account-Opening]] | OPN | Checks before opening, the right to an account, refusal, time limits and the first state, with [[Account-Opening-Cases]] |
 | [[Customer-Data]] | DAT | When a bank looks again at the data of a private person, an expired document, a new name, a move, tax residence and questions without an answer, with [[Customer-Data-Cases]] |
+| [[Customer-Risk]] | RSK | How a bank judges the risk of a customer, what a higher level changes, signs that show only in several payments and what follows from an alert, with [[Customer-Risk-Cases]] |
 | [[Data-Leaks]] | DLK | What a bank does when data about a person reach a stranger, are changed or are lost: the first hour, the danger, whom it tells by when, and secret data, with [[Data-Leak-Cases]] |
 | [[Outside-Requests]] | ASK | What a bank does with a tip about stolen money, a warning of another bank, a payee who asks where the money is or wants to give it back, an old statement, a confirmation and an auditor, with [[Outside-Request-Cases]] |
 | [[Freeze-Lists]] | LST | A list of frozen names from its publication to the last settled alert: watching, taking in, who is compared, what holds if something is missing, a name that leaves, and the report of MA, with [[Freeze-List-Cases]] |

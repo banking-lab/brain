@@ -54,10 +54,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 ACC-27 ACC-25 ACC-26 | [[Delayed-Confirmation]] |
 | INS-15 | [[Instant-Transfers]] | policy | S051 S068 | INS-01 ENT-01 ENT-04 ENT-05 MSG-01 MSG-03 PRF-01 | [[Delayed-Confirmation]] |
 | INS-16 | [[Instant-Transfers]] | external | S039 S050 | INS-05 | [[Delayed-Confirmation]] |
-| INS-17 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-04 INS-13 MSG-04 ACC-05 REC-07 ACC-25 ACC-26 ACC-29 ACC-30 INS-03 INS-05 | [[Instant-Result-Cases]] |
-| INS-18 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 S160 | INS-17 ACC-02 INS-03 REC-07 | [[Instant-Result-Cases]] |
-| INS-19 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-18 MSG-04 CLR-04 CLR-06 REC-07 | [[Instant-Result-Cases]] |
-| INS-20 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | ENT-01 ENT-05 LIM-02 ACC-02 ACC-07 ACC-09 ACC-29 ACC-26 ACC-31 CFG-04 CFG-06 SUS-01 SUS-02 SUS-04 SUS-08 SUS-12 MSG-02 MSG-03 INS-18 CLR-03 | [[Instant-Payment-Cases]] |
+| INS-17 | [[Instant-Result-Basics]] | policy | S039 S050 S051 | INS-04 INS-13 MSG-04 ACC-05 REC-07 ACC-25 ACC-26 ACC-29 ACC-30 INS-03 INS-05 | [[Instant-Result-Cases]] |
+| INS-18 | [[Instant-Result-Basics]] | policy | S039 S050 S051 S160 | INS-17 ACC-02 INS-03 REC-07 | [[Instant-Result-Cases]] |
+| INS-19 | [[Instant-Result-Basics]] | policy | S039 S050 S051 | INS-18 MSG-04 CLR-04 CLR-06 REC-07 | [[Instant-Result-Cases]] |
+| INS-20 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | ENT-01 ENT-05 LIM-02 ACC-02 ACC-07 ACC-09 ACC-29 ACC-26 ACC-31 CFG-04 CFG-06 SUS-01 SUS-02 SUS-04 SUS-08 SUS-10 SUS-12 MSG-02 MSG-03 INS-18 CLR-03 | [[Instant-Payment-Cases]] |
 | INS-21 | [[Instant-Payment-Basics]] | policy | S039 S050 | INS-20 INS-18 | [[Instant-Payment-Cases]] |
 | INS-22 | [[Instant-Payment-Basics]] | policy | S039 S050 | INS-20 CLR-03 CLR-04 CLR-05 ACC-07 ACC-27 ACC-30 SUS-01 SUS-02 SUS-05 SUS-12 ACC-31 ACC-32 REC-08 PRF-01 MSG-04 MSG-05 | [[Instant-Payment-Cases]] |
 | INS-23 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | INS-22 CLR-04 CLR-06 ACC-27 ACC-30 INS-17 INS-19 | [[Instant-Payment-Cases]] |
@@ -232,7 +232,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-26 | [[Account-Change-Basics]] | policy | S332 | - | [[Account-Change-Cases]] [[Ordinary-Payment-Cases]] |
 | ACC-27 | [[Account-Change-Basics]] | policy | S332 S335 S253 S347 | ACC-26 | [[Account-Change-Cases]] |
 | ACC-28 | [[Account-Change-Basics]] | policy | S332 | ACC-26 ACC-27 REC-07 CFG-07 | [[Account-Change-Cases]] |
-| ACC-29 | [[Holder-Change-Basics]] | policy | - | ACC-15 ACC-25 ACC-30 | [[Holder-Change-Cases]] |
+| ACC-29 | [[Holder-Change-Basics]] | policy | - | ACC-15 ACC-25 ACC-30 SCT-21 | [[Holder-Change-Cases]] |
 | ACC-30 | [[Holder-Change-Basics]] | policy | - | ACC-15 ACC-26 | [[Holder-Change-Cases]] |
 | ACC-31 | [[Holder-Change-Basics]] | policy | S250 S335 S345 S371 S381 S390 S411 S442 S444 | ACC-15 ACC-29 ACC-30 ACC-32 | [[Holder-Change-Cases]] |
 | ACC-32 | [[Holder-Change-Basics]] | policy | S077 S250 S340 | ACC-02 ACC-25 ACC-26 | [[Holder-Change-Cases]] |
@@ -629,3 +629,12 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FIX-04 | [[System-Faults]] | policy | S077 S502 S384 S342 S385 S535 S442 | FIX-03 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 ACC-26 ACC-27 ACC-28 SCT-13 SCT-14 SCT-18 WAP-02 WAP-05 WAP-07 WAP-08 EXC-09 BOK-02 NTC-03 INF-07 INF-10 OWN-02 OWN-05 BKS-06 BOK-06 DAY-02 CLR-08 CFG-05 SYS-07 SYS-08 | [[System-Fault-Cases]] |
 | FIX-05 | [[System-Faults]] | policy | S613 | FIX-02 FIX-03 SYS-02 SYS-06 SYS-07 LAU-03 LAU-04 DAY-04 CHG-03 CHG-04 | [[System-Fault-Cases]] |
 | FIX-06 | [[System-Faults]] | policy | S725 S688 | FIX-03 FIX-04 INF-10 NTC-06 AUQ-08 SUS-08 DLK-01 DLK-02 DLK-08 BKS-06 | [[System-Fault-Cases]] |
+| RSK-01 | [[Customer-Risk]] | mixed | S520 S738 S335 S442 S258 S251 | STF-01 LAU-01 | [[Customer-Risk-Cases]] |
+| RSK-02 | [[Customer-Risk]] | mixed | S520 S335 S258 S251 S442 S660 S863 S864 S866 | RSK-01 OPN-02 OPN-04 OPN-08 BUS-02 TRD-02 ASC-02 | [[Customer-Risk-Cases]] |
+| RSK-03 | [[Customer-Risk]] | mixed | S520 S335 S862 S865 | OPN-02 DAT-01 BUS-09 | [[Customer-Risk-Cases]] |
+| RSK-04 | [[Customer-Risk]] | mixed | S520 S335 S258 S442 S497 S523 S862 | RSK-02 DAT-01 DAT-07 BUS-09 | [[Customer-Risk-Cases]] |
+| RSK-05 | [[Customer-Risk]] | mixed | S520 S335 S442 S863 S865 S738 | RSK-01 RSK-02 DAT-01 SUS-03 | [[Customer-Risk-Cases]] |
+| RSK-06 | [[Customer-Risk]] | mixed | S520 S335 S258 S862 S864 S865 | RSK-03 RSK-04 SUS-04 CHK-05 ASK-01 DAY-03 | [[Customer-Risk-Cases]] |
+| RSK-07 | [[Customer-Risk]] | mixed | S520 S335 S258 S862 S865 S738 | RSK-06 SUS-03 SUS-05 SUS-09 DAT-07 STF-05 | [[Customer-Risk-Cases]] |
+| RSK-08 | [[Customer-Risk]] | mixed | S862 S864 S865 | RSK-06 SYS-02 STF-06 | [[Customer-Risk-Cases]] |
+| RSK-09 | [[Customer-Risk]] | mixed | S520 S335 S523 S660 S866 | PDA-03 PDA-04 AUQ-01 STF-06 STF-08 | [[Customer-Risk-Cases]] |
