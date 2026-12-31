@@ -121,7 +121,7 @@ The bank writes on the business day of the decision, free of charge, to the repr
 
 **Secret reasons.** **Reasons that must stay secret** in [[Account-Opening]] applies. BE can leave out the reason if S520 Art 55 forbids to tell it (S590 VII.59/4 §3). FR and MA give a true but general text that compliance approved. A conviction or another personal fact about one person is not told to the others. The letter to the company then names the legal ground in a text that compliance approved, for example that a ground in VII.59/6 concerns a person who manages the company. The person concerned can get the details alone. Any other fact is named as far as the company needs it to correct it.
 
-**A coming change at BE.** A bill would ask BE for a standard document with every refusal, a notice to the chamber within five business days if a named bank refuses or ends the service, and a yes or no to the chamber's question whether the law on money laundering was the ground (S775). It is not law yet, so this draft does not apply it. Compare again when it is published. [[Business-Account-Evidence]] has the details.
+**A coming change at BE.** A bill that the Chamber voted on 17 December 2026 would ask BE for a standard document with every refusal, a notice to the chamber within five business days if a named bank refuses or ends the service, and a yes or no to the chamber's question whether the law on money laundering was the ground (S775). A company could then use only refusals of the last six months. On 31 December 2026 no publication was found, so it is not confirmed as law and this draft does not apply it. Compare again when it is published. [[Business-Account-Evidence]] has the details.
 
 ## A named bank and a company
 

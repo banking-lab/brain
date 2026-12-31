@@ -25,12 +25,12 @@ S250, S251, S258, S335, S349, S371, S377, S378, S520, S524, S526, S527, S542 to 
 | S258 law 103-12, Articles 150 to 152, circular 15/W/2016 | “Every person” without a sight account can ask Bank Al-Maghrib after a refusal of a request by registered letter. After ten years without use the money goes to the public fund. The model agreement has fields for a legal person, whose legal representative opens the account | That “every person” includes a company is a reading. No time limit for the first decision was found |
 | S593 Moroccan decree 2-21-708 of 8 September 2021, Articles 5, 12 and 14 | A register of owners. An owner has 25% or more, or control, otherwise the main director. A company registers within one month and reports changes within the same time. Banks may look into it for a fee | Read in Arabic. The circular of 2017 says more than 25%, and S251 would change this to 25% or more. No duty of a bank to report a difference was found |
 | S250 Moroccan commerce code, Article 18 | A trader must open an account for business | The duty is the trader's |
-| S774, voted text of law 71.24 of 30 December 2025, Article 306 of the commerce code | Every payment between traders in commercial dealings above MAD 10,000 is made by crossed cheque or by transfer. A breach is punished | Read in Arabic in the scan of the text that the House of Councillors voted, not in the published law. The duty is the traders'. It names no check by a bank |
+| S774, voted text of law 71.24 of 30 December 2025, Article 306 of the commerce code | Every payment between traders in commercial dealings above MAD 10,000 is made by crossed cheque or by transfer. A breach is punished | Read in Arabic in the scan of the text that the House of Councillors voted, not in the published law, which S392 names in [[Holder-Event-Evidence]]. The duty is the traders'. The words shown name no check by a bank. The scan leaves out the unchanged rest |
 | S543 and S544, Moroccan laws 17-95 and 5-96 | A company is a person in law from registration. Each manager of a SARL binds it, and limits do not count for others. A dissolved SA goes on for its liquidation, and others are bound from the entry | The end of a SARL was not read. The capital paid in by founders lies on a blocked account |
 | S349, paragraphs 62 to 70 | A listed person who holds 50% or more of an entity owns it. Shares of several listed persons are added. Money for an entity that a listed person owns or controls is in principle money made available to that person, unless facts of the case show otherwise | Guidance of the Council, not a law. Read through a page reader with short quotations. It says nothing on Morocco |
 | S584, paragraphs 47, 48, 50 and 54 | The checks and the freeze also cover somebody whom a listed person owns, holds or controls, or whose beneficial owner is listed | Taken from [[Stopped-Payment-Evidence]] and not read again. The guidelines speak of payments, and using them for an opening is a reading |
 | S595 Belgian data protection authority, opinion 144/2026 on bill 56 1349 | The bill asks for written reasons for each refusal and a second look at it. It would apply six months after publication | On 30 December 2026 no adopted text was found |
-| S775 Belgian bill 56 1859 on the economy (III), voted on 17 December 2026, Articles 8 to 13 | It would change the rules of S590 on refusal and on the chamber. See the section on it below | Not law yet. See there |
+| S775 Belgian bill 56 1859 on the economy (III), voted on 17 December 2026, Articles 8 to 13 | It would change the rules of S590 on refusal and on the chamber. See the section on it below | No publication found. See there |
 
 ## Is the change of November 2026 in force at MA?
 
@@ -38,19 +38,19 @@ S251 is the text of circular 16/W/2026 of 5 November 2026, which changes circula
 
 Since then [[Moroccan-Rule-Updates]] compared the copies with the files that the central bank lists (S773). S258 and S251 are its own texts. Their approval is still not confirmed. S251 does not name Article 35 among the articles that it changes. That article asks for particular attention to new accounts of associations and newly founded legal persons.
 
-## A Belgian text that is not yet law
+## A Belgian bill that may be law soon
 
-The Chamber voted S775 on 17 December 2026. On 31 December its record showed no date in the gazette, see [[Belgian-Bill-Check]]. The text names no own date for Articles 8 to 13. Bill 56 1349 above is another one.
+The Chamber voted S775 on 17 December 2026. On 31 December no publication was found, see [[Belgian-Bill-Check]]. That proves little, because the record of the Chamber can be late, and Article 116 puts other parts into force on 30 December 2026. So it is not confirmed as law. The text names no own date for Articles 8 to 13. Bill 56 1349 above is another one.
 
 | Article of S775 | What would change |
 |---|---|
 | 8, on VII.59/4 | With a refusal, or when the time to answer ends, the bank hands over a standard document. The King sets its form and content. It names at least the ways to complain, the body for complaints and the supervising ministry, the right to ask for reasons, the exchange between the ministry and the National Bank about unjustified refusals, the way to the basic service and the powers of the chamber |
-| 9, on VII.59/5 | The papers for the chamber show that the refusals or endings are not older than six months. The chamber may close a file after six months without an answer from the company |
+| 9, on VII.59/5 | The papers for the chamber show that the refusals or endings are not older than six months when the company applies. The chamber may close a file after six months without an answer from the company |
 | 10, on VII.59/6 | A named bank tells the chamber in writing within five business days that it refuses or ends the basic service, with the reasons and the last day, unless the reasons must stay secret |
 | 11, new VII.59/6/1 | The chamber may ask a bank that refused or ended an account whether the law on money laundering was the ground. The bank answers yes or no within five business days. The chamber reports numbers and useful facts to the National Bank |
 | 12 and 13, on VII.59/9 and VII.59/10 | Personal data that the chamber, the named bank and the National Bank may use for this |
 
-The draft follows the law in force and names these points as coming. Its letter already has the ways to complain, the reasons and the way to the chamber. New would be the standard form, the notice to the chamber in five days and the answer about the ground. How a yes or no fits with the secrecy of a report under S520 Article 55 is not said in Article 11. No opinion on it was looked for.
+The draft follows the text without this bill and names these points as coming. Its letter already has the ways to complain, the reasons and the way to the chamber. New would be the standard form, the six months after which a refusal no longer counts, the notice to the chamber in five days and the answer about the ground. How a yes or no fits with the secrecy of a report under S520 Article 55 is not said in Article 11. No opinion on it was looked for.
 
 ## What the reader changed
 
