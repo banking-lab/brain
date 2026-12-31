@@ -12,7 +12,7 @@ Research finding · 31 December 2026. G003 asks which bank may hold, release or 
 | Until when can the payer withdraw? | At BE and FR until the bank has received the order, unless a company agreed otherwise. At MA until the payer's account is debited. For an order given with a login another article may say otherwise | Law. The login at MA is open, G019 |
 | When does the bank at MA debit its customer? | No text fixes it. The drafts hold the money and debit when the booking at FR is proven. The owner chose on 30 December 2026 that a customer gets blocked money back after four business days, see [[Decision-Log]]. The moment of the debit itself was not put to the owner | Proposal in COR-08 and UNF-03 |
 | May a bank at MA act without a permission that covers the purpose? | No. An operation outside the listed ones needs the exchange office | Law |
-| What does the bank owe if the payment never reaches the payee? | The rules on liability inside the Union do not apply. General rules remain, and no text gives an amount or a day | Open, G018 |
+| What does the bank owe if the payment never reaches the payee? | The rules on liability inside the Union do not apply. Under general rules the bank gives back what returns and answers for mistakes. No text says what it owes while no mistake is proven | Law in part, see [[Lost-International-Payments]]. The rest is open, G018 |
 
 ## Missing data
 
@@ -55,7 +55,7 @@ Who may order for a company is a question of the recorded power and not of the c
 - **FR.** L133-1 IV excludes L133-22 in the same way.
 - **MA.** Article 523 makes the bank answerable for the faults of the banks that it puts in its place, with recourse against them.
 - In all three countries money that came back belongs to the payer, because the order did not use it up. No text read says that the bank must pay from its own money before it is back, and none says that it need not if it made a mistake.
-- The draft UNF-04 gives no refund for silence alone and asks after 15 days whether a mistake is proven. That is a local proposal. The search for rulings, answers of authorities and terms of banks on this point has only begun, see G018 in [[Blocker-Register]].
+- The draft UNF-04 gives no refund for silence alone and asks after 15 days whether a mistake is proven. That is a local proposal. [[Lost-International-Payments]] holds the rulings, the rules on agents and the terms of banks on this point.
 
 Reports of suspicion follow SUS-03 and SUS-08 in [[Payment-Checks]], whatever happens to the payment. A freeze comes before everything here. A payment that the customer never ordered is another case and follows [[Payment-Exceptions]].
 

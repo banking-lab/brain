@@ -118,3 +118,8 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M126 | G017 | K039 | E554 | French private bank accounts, Oddo BHF | different | different | documented | One general balance from individual and collective accounts |
 | M127 | G003 | K040 | E150 | Crelan terms, whole text | different | different | silent | Returns unclear orders of its own customer. Nothing on money that arrives without data about the payer |
 | M128 | G003 | K040 | E151 | SG consumer terms, whole text | different | different | silent | Money received from another bank is credited. Nothing on missing data about the payer |
+| M129 | G018 | K042 | E617 | Belgian terms, any country of the other bank | same | same | documented | Pays unless it proves receipt by the payee's bank. A second clause excludes mistakes of others |
+| M130 | G018 | K042 | E618 | Belgian terms | unclear | same | documented | Pays unless it proves receipt by the payee's bank. The part read names no third countries |
+| M131 | G018 | K042 | E619 | German terms, payment outside the European area | same | same | documented | Pays for its own mistake or a bad choice only |
+| M132 | G018 | K042 | E620 | German terms, payment outside the European area | same | same | documented | Pays for its own mistake or a bad choice only |
+| M133 | G018 | K042 | E621 | French consumer terms | unclear | unclear | silent | Pays when it is liable. When that is stays open for a third country |

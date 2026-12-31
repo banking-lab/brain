@@ -77,6 +77,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LGN-07 | [[Lost-Logins]] | policy | S051 S077 S078 | ENT-03 ENT-05 INS-18 LGN-03 INF-09 | [[Lost-Login-Cases]] |
 | LGN-08 | [[Lost-Logins]] | policy | S077 S371 S335 | LGN-01 LGN-03 EXC-06 EXC-07 EXC-10 EXC-11 EXC-12 WAP-06 UNF-06 END-01 END-05 FHM-02 ACC-26 ACC-33 MND-01 ACC-30 ACC-34 | [[Lost-Login-Cases]] |
 | LIM-01 | [[Payment-Rules]] | policy | S051 S069 S160 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
+| LIM-02 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | ENT-03 ENT-05 | [[Open-Payment-Limit-Cases]] |
+| LIM-03 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | LIM-02 INS-18 INS-19 UNF-06 | [[Open-Payment-Limit-Cases]] |
 | DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | [[Ledger-Cases]] |
 | DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
 | DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |

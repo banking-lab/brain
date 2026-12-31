@@ -110,6 +110,12 @@ Two variants belong to the operator task. In the first Anna orders at 10:04, and
 
 The report of the operator is due at 17:30 in the second run and in both variants, and each operator is told only this time. In the second run the first operator confirms the alert of 12:30 at once, so the four hours to settle it end at 16:30.
 
+**Alerts.** In every run and in the rehearsal whoever gets an alert confirms it at once, with one exception. The operator who is tested is told nothing about this, because it is no part of the task. If this operator does not confirm the alert of 16:30, it goes to the second operator at 16:45, which is expected too.
+
+In the second run and both variants the alert of 12:30 goes to the second operator at 16:30, and the one about the statement of 16:00 goes to the first operator at 16:30. At the service the first of its people gets the alert of 16:00. In the first variant the notice of the rejection leaves at 10:06 without a proof of its arrival, so the service alerts its people at 14:06. All of these are expected.
+
+**The fourth run.** After the attempt of Marc the test caller sends three calls to BE at 10:05 with a session of FR: a question for the account of Anna, one for BE58 9990 0000 0979, which nobody holds, and an order of €50 from the account of Anna. All three get the same words.
+
 ## Names, contacts and small times
 
 [[First-Release-Behaviour]] needs these values too.
@@ -153,9 +159,11 @@ It is a run of its own, before the set-up of the four runs, with its own stores,
 | Thursday 4 February, 10:00 | Eva and Luc each order €10. Both settle at 12:00. The service holds back the items for the receiving bank, the advices, the statements and the answers until 17:00. Receipts for questions arrive |
 | Friday 5 February, 09:30 | Eva and Luc each order €10. The service enters each received item a second time. One of the two settles at 12:00 |
 | Friday, 12:00 | The service leaves out the statement of this window for both banks until both have asked for it at 12:30 |
-| Friday, 13:30 | Each bank gets a message with a key that nobody made known. The service gets one with the key of FR in the name of BE, and one with the key of BE in the name of FR |
+| Friday, 13:30 | Each bank gets a message with a key that nobody made known. The service gets one with the key of FR in the name of BE, and one with the key of BE in the name of FR. The messages to the banks are advices, those to the service instructions of €10 with new IDs and Monday 8 February at 16:00 as last window. All four are closed without effect by 15:00 |
 | Friday, 14:00 | Eva uses the login of BE at FR, and Luc the login of FR at BE |
 | Friday, 17:00 | FR stops and starts with a copy of 09:00. It stays closed. BE asks it for the check of a name at 17:05 and gets no answer. BE does the same as FR at 17:10 |
+
+The review after each of the two rejections is decided on the same day by 17:00.
 
 At the end Eva and Luc each have €200 again, because every payment that settled went both ways. Both positions are €1,000. All of this can be read before the last step.
 
@@ -166,8 +174,8 @@ At the end Eva and Luc each have €200 again, because every payment that settle
 | A value exactly at a limit | In time and no fault, for each limit in this part | OPS-03, OPS-05 |
 | Evaluation and signs of life | Evaluate every minute. A part without a sign of life for five minutes is a fault | OPS-03 |
 | Clock error | More than one second against the clock of the run is a fault | OPS-06 |
-| Independent count | No lag. It is confirmed every minute, at the end of the run and at the end of the follow-up | OPS-04 |
-| If the record cannot be written | Sign-ins of customers and new orders stop. Payments under way, receipts and blocks go on. A change of state without its event is reported as a mismatch. The outage record holds only answers that change nothing | OPS-01 |
+| Independent count | At most one second behind the store. It is confirmed every minute, at the end of the run and at the end of the follow-up | OPS-04 |
+| If the record cannot be written | Sign-ins of customers and new orders stop. Payments under way, receipts, blocks and refunds that the law makes due go on if only the outside record is affected. If the store itself cannot be written, payments under way wait and blocks go on at the desk. [[First-Release-Design-Choices]] puts this difference to the owner. A change of state without its event is reported as a mismatch. The outage record holds only answers that change nothing | OPS-01 |
 | Undelivered alert | Sent again every five minutes | OPS-03 |
 | Response to an alert | Confirm it within 15 minutes and settle it within four hours. After that the next one is called: first operator, second operator, last decision maker. At the service its three people in a fixed order | OPS-03 |
 | Records | Kept for 90 days after the end of the follow-up, then removed within seven days. After a block or a hold ends, seven days to catch up. This covers every store, the outside records, backups and copies that were handed out | OPS-05 |
