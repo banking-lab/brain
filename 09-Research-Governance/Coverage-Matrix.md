@@ -182,6 +182,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SCT-20 | [[Transfer-Recovery]] | policy | S160 S179 S182 S183 | SCT-06 SCT-07 SCT-22 SCT-19 | [[Ordinary-Cases]] |
 | SCT-21 | [[Ordinary-Transfers]] | policy | S160 | SCT-03 SCT-04 SCT-05 SCT-07 CLR-01 CLR-06 MSG-05 REC-05 REC-07 REC-08 | [[First-Payment-Cases]] [[Ordinary-Payment-Cases]] |
 | SCT-22 | [[Transfer-Recovery]] | policy | S077 S186 S189 S194 S197 S204 S225 S226 S230 | SCT-02 SCT-07 SCT-14 SCT-18 SCT-21 OPS-09 EXC-07 | [[First-Payment-Cases]] |
+| SCT-23 | [[Missing-Proof-Refunds]] | policy | S077 S186 S204 S189 | SCT-07 SCT-18 UNF-06 ACC-26 ACC-30 EXC-07 SCT-02 | [[Missing-Proof-Cases]] |
 | OPS-01 | [[Operational-Evidence]] | policy | S079 S203 | - | [[Operational-Evidence]] |
 | OPS-02 | [[Operational-Evidence]] | policy | S202 S203 | - | [[Operational-Evidence]] |
 | OPS-03 | [[Operational-Evidence]] | policy | S079 S201 | OPS-01 | [[Operational-Evidence]] |

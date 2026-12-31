@@ -17,9 +17,9 @@ Current author assessments for [[Knowledge-Gaps]]. Use [[Blocker-Resolution]] fo
 
 ## Rules that still wait
 
-Counted on 31 December 2026 by the links in [[Coverage-Matrix]]. Before the settled parts were separated, 293 of 476 rules reached an open gap. Now 56 of 681 do. No gap was closed and no question answered for this.
+Counted on 31 December 2026 by the links in [[Coverage-Matrix]]. Before the settled parts were separated, 293 of 476 rules reached an open gap. Now 57 of 682 do. No gap was closed and no question answered for this.
 
-- **36 rules hold an open question themselves.** Five wait for G002, six for G003, two for G018, three for G019, four for G004, two for G007, one for G014, four for G015, four for G016 and five for G017. G007 needs an experiment. The law answers the core of G003, and the owner has made the choice that was left there. The others are questions of law.
+- **37 rules hold an open question themselves.** Five wait for G002, six for G003, two for G018, three for G019, four for G004, two for G007, two for G014, four for G015, four for G016 and five for G017. G007 needs an experiment. The law answers the core of G003, and the owner has made the choice that was left there. The others are questions of law.
 - **13 rules keep their exact text**, because the independent model in [[Verification-Model]] keeps a fingerprint of it or an approved revision covers it. They are ACC-06, ACC-13, BKS-01 to BKS-05, INS-06, INS-09, INS-11, INS-14, MAD-10 and SCT-20. Other rules use the settled part instead, such as ACC-32 for ACC-13, BKS-06 for the books and INS-17 to INS-19 for the result of an instant payment.
 - **7 rules belong to the comparison of shared ledgers**, DLT-04, DLT-07, DLT-09, DLT-11, DLT-12, DLT-13 and DLT-18.
 
