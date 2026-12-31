@@ -8,7 +8,7 @@ Research finding · 31 December 2026. G019 asks three things that the law of Mor
 |---|---|---|---|
 | Q044 From when has the payee the dirhams? | At once after the sale of the euros, which is due within three working days after the money came in | “Immediately” can also count from the arrival. Or the bank may first wait for the settlement of the sale | Sell on the day on which the credit is cleared, with value on the same day |
 | Q045 Can an online order be withdrawn before the debit? | Yes. An electronic order counts as a written one, so it is a transfer, and Article 521 is the special rule for transfers | Article 330 makes an order given with a means of payment final. Two banks write that an online transfer inside Morocco cannot be cancelled | No way to avoid it without a choice. Terms can only show what the bank wants |
-| Q046 May money go back only because data are missing? | Not without asking. A listed ground, money that was not used, may fit. What does not fit a ground needs permission | The bank must reject the payment, so a way back should exist | FR looks for the gap before it books the payment. Then a rejection moves no money. A gap that only MA can see stays |
+| Q046 May money go back only because data are missing? | Open, so the careful way is to ask first. A listed ground, money that was not used, may fit. What does not fit a ground needs permission | The bank must reject the payment, so a way back should exist | FR looks for the gap before it books the payment. Then a rejection moves no money. A gap that only MA can see stays |
 
 ## When the payee has the dirhams
 
@@ -49,7 +49,7 @@ Article 6 of the banking law 103-12 (S258) repeats the definition, “quel que s
 **For the withdrawal.**
 
 - Article 521 stands in the chapter on transfers and is written for them alone. Article 330 stands among cheques, bills and “other means of payment”. The article before it speaks of a merchant who has joined, and Article 330 itself of loss and theft. That fits a card better than a transfer.
-- An electronic order is a written order (Articles 2-1 and 417-1). So Article 521 covers it by its own words, and as the rule for one contract it goes before a rule for all means of payment.
+- An electronic order that meets the two conditions is a written order (Articles 2-1 and 417-1). So Article 521 covers it by its own words, and as the rule for one contract it goes before a rule for all means of payment.
 - The central bank explains transfers on a page that belongs to its section on means of payment (S850). It writes “L'ordre de virement peut être révoqué jusqu'à ce moment”, the debit, and names no exception for an online order. That suggests that a transfer can be a means of payment and still be withdrawn. It rests on the place of the page and not on a sentence. The page also quotes the written order of Article 519.
 - A student paper of the University of Oujda (S859) treats online transfers under the same definition and lets the payer withdraw until the debit. It says that technology has overtaken the written form in Article 519. It does not mention Article 330. Its weight is small.
 
@@ -60,7 +60,7 @@ Article 6 of the banking law 103-12 (S258) repeats the definition, “quel que s
 - The page of the central bank does not mention Article 330 or online orders. It is undated and binds nobody.
 - Two banks write the opposite into their texts. At Société Générale Maroc, now Saham Bank, the terms of 2019 (S853, Article 3.2) say that once the password is entered the order is carried out “et le Client ne peut plus l'annuler”. The guide of Crédit du Maroc for companies (S854, p. 13) says that transfers that are signed and sent “ne peuvent être annulés, abandonnés ou modifiés”. That stands with single transfers inside Morocco. The part on transfers abroad has no such note. Orange Money, a payment institution and no bank, calls orders in its app “définitifs et irrévocables” (S861). If the bank debits at once, this is no conflict with Article 521, because the right ends with the debit. In this lab MA holds the money first and debits later, so the gap is real.
 
-Between banks finality comes from somewhere else. Orders that the central bank's settlement system has accepted cannot be taken back by a member (S860, Article 8). That binds banks and not the customer, and a payment through FR does not use that system.
+Between banks finality comes from somewhere else. Orders that the central bank's settlement system has accepted cannot be taken back by a member (S860, Article 8). Only the central bank can cancel one that still waits, if the whole system could block. That binds banks and not the customer, and a payment through FR does not use that system.
 
 No ruling was found. The site with Moroccan decisions refuses automatic access, and two pages of a legal journal with lists of rulings could not be opened.
 
