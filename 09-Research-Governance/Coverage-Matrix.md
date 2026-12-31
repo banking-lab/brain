@@ -591,6 +591,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | STF-06 | [[Bank-People]] | mixed | S731 S442 S730 S520 | STF-01 STF-02 OPS-05 DAY-04 | [[Bank-People-Cases]] |
 | STF-07 | [[Bank-People]] | mixed | S731 S716 S377 S335 S442 S520 | STF-04 AUQ-02 | [[Bank-People-Cases]] |
 | STF-08 | [[Bank-People]] | mixed | S731 S335 S442 S253 S520 | STF-04 AUQ-01 AUQ-02 AUQ-05 SYS-02 | [[Bank-People-Cases]] |
+| WRG-01 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S875 S876 S877 S878 S879 S442 | STF-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-02 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S875 S442 | WRG-01 PER-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-03 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S875 S520 | WRG-01 WRG-02 STF-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-04 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S875 | WRG-02 WRG-03 STF-04 STF-06 PER-02 | [[Reporting-A-Wrong-Cases]] |
+| WRG-05 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S520 S442 | WRG-02 WRG-03 DLK-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-06 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S877 | WRG-02 WRG-05 STF-04 SYS-02 | [[Reporting-A-Wrong-Cases]] |
+| WRG-07 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S876 S660 | WRG-04 WRG-05 PDA-02 | [[Reporting-A-Wrong-Cases]] |
+| WRG-08 | [[Reporting-A-Wrong]] | mixed | S872 S873 S874 S876 S660 | WRG-04 PDA-04 OPS-05 | [[Reporting-A-Wrong-Cases]] |
 | ACS-01 | [[Accessible-Service]] | mixed | S585 S740 S442 S660 | INF-09 LGN-07 PDA-06 | [[Accessible-Service-Cases]] |
 | ACS-02 | [[Accessible-Service]] | mixed | S585 S442 S580 | ACS-01 BRO-01 BRO-03 OPN-11 | [[Accessible-Service-Cases]] |
 | ACS-03 | [[Accessible-Service]] | mixed | S585 S740 S484 | ACS-01 VOP-03 INF-10 BRO-04 | [[Accessible-Service-Cases]] |

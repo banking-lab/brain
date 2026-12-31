@@ -130,6 +130,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | Recorded calls and messages that belong to nothing above | Six months, as a proposal | The same | The same |
 | The record of a leak under [[Data-Leaks]] | Five years after the case ends, as a proposal | The same | The same |
 | A tip under [[Outside-Requests]] that led to no check of a customer or payment, also about somebody who is no customer. After a check the first line of this table applies | One year after the decision, as a proposal | The same | The same |
+| A report of a wrong inside the bank | As long as the writer works for the bank, and the names until the breach is time-barred. See **How long it stays** in [[Reporting-A-Wrong]] | One year after the end of the look, as a proposal | Two months after the end of the look (S876) |
 | A confirmation and its number under [[Outside-Requests]] | Five years after its issue, as a proposal | The same | The same |
 | A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
 | The way in which the person wants texts and talks, without a reason | Until the person ends it. What proves how a text was given stays with that text, see [[Accessible-Service]] | The same | The same |
