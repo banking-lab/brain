@@ -23,6 +23,8 @@ Five independent agents had read this version and passed it, on paper only. Noth
 
 The acceptance approves no rule, no value in [[First-Run-Values]], no building, no new repository and no cost. If the design differs from a rule, the rule decides.
 
+Later on the same day two readers compared the plan of the first runs with the accepted design. Three sentences of the design became more exact, and the owner has not accepted them one by one. An operator stays assigned until the report on the task is stored, also if the answer has already ended the investigation. Every isolated message raises an alert, as the approved rule MSG-09 says. An order without a check of the name can arise on a screen after a report about the key of the check link. No function, message or choice was added or removed.
+
 ## 2026-12-31 — Supplement accepted and the second stage of the first release closed
 
 The owner chose “Accept and close the second stage” on the question “Accept the missing screens and texts and close the second stage, the functional specification?”, OQ001 in [[Owner-Questions]]. The answer covers [[First-Release-Supplement]] and [[First-Release-Agreements]] at text revision 7323d1e0842ed8dc37a20a1b663e63698fa1130d6e1a1cc2f75abc3970ff71da, read at commit 7a7185d4bc617e8537f8feaf24afb792683d1cf8. In the agreements it includes all sentences that were added after the owner had accepted the first version: W17 to W30, the changed words of W08 and W14 and the added lines of V01. The functional specification of the first release is complete with this.
