@@ -44,7 +44,7 @@ Read [README.md](README.md), the [current handoff](START.md), the [decision log]
 
 ## Shift-left review
 
-- Use [shift-left](.agents/skills/shift-left/SKILL.md) before substantive research, after unexpected findings or corrections and before handoff. Then resume the original task. For autonomous selection use the reviewed queue and check existing work before starting.
+- Use [shift-left](.agents/skills/shift-left/SKILL.md) before substantive research, after unexpected findings or corrections, before you give a person a page or report or ask the owner a binding question, and before handoff. Then resume the original task. For autonomous selection use the reviewed queue and check existing work before starting.
 - When a mistake gets past a check, correct the text and ask whether it could recur elsewhere. If so, first show that the current check or instruction misses it, then improve that check. A one-off slip, a missing source or an owner's choice needs no harness change.
 - Make the improved check catch the same mistake in other forms, not only the example in front of you. Try the original, two variants and one correct case. Stop when no new weakness can be shown.
 - Add one new record to [Harness-Findings](09-Research-Governance/Harness-Findings.md) with each delivery, in [this form](09-Research-Governance/Harness-Improvement.md#delivery-check).

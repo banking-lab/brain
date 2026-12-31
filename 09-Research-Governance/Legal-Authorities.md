@@ -16,7 +16,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E103 | G002 | BE | official | historical | 28 June 2018 adoption | Chamber PDF p. 39 | Justel returned challenge, S083 historical reproduction only |
 | E104 | G002 | FR | index | unconfirmed | L133-10 search excerpt | Légifrance chapter view inaccessible | S082 compilation blocked on retry. E122 verified underlying provision |
 | E105 | G014 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF pp. 229–236 | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
-| E117 | G002 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF p. 232 | E220 and E222 found no later change in unofficial copies |
+| E117 | G002 | BE | official | applicable | 2026-12-29 | Justel supplied PDF p. 232, through 4 August 2026. E580 shows no later change in any text that Parliament voted | - |
 | E111 | G014 | DE | official | unconfirmed | Rolling edition for comparison | Ministry statute §675y | Compared with Article 89. German law outside both payer jurisdictions |
 | E119 | G014 | EU | official | unconfirmed | Future application | Council text Article 124 | Parliament status confirms signature only. Recheck published edition |
 | E120 | G014 | EU | official | unconfirmed | Future repeal | Article 48 in Council text | Compared successor application in Article 124. Recheck OJ dates |
@@ -26,17 +26,17 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E128 | G014 | FR | reproduction | historical | 2018 translation | Ministry PDF | JORFTEXT000032004939 and article pages blocked. Translation cannot confirm December law |
 | E133 | G014 | FR | official | applicable | 2026-12-29 | DILA LEGI Civil Code article histories, updates and deletion lists | - |
 | E134 | G003 | MA | official | applicable | 2026-12-29 | S066 1–14,19–22,69–85,95–99,227–229 | - |
-| E135 | G003 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
-| E136 | G003 | MA | official | unconfirmed | 2021 consolidation | S253 8–10,16–17 | CNASNU guides address freezing only |
+| E135 | G003 | MA | official | historical | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees, see E164 |
+| E136 | G003 | MA | official | unconfirmed | Edition of 2 September 2021 | S253 8–10,16–17 | S774 shows no vote since on a text that names this law. The texts themselves were not read |
 | E137 | G003 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
-| E138 | G003 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
+| E138 | G003 | BE | official | applicable | 2026-12-29 | S186 VII.2 and the articles of Book VII named in E584, through 4 August 2026. E584 shows no later change in any text that Parliament voted | - |
 | E139 | G003 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E140 | G003 | EU | official | applicable | 2026-12-29 | S270 4–13,23 | - |
 | E141 | G003 | MA | official | applicable | 2026-12-29 | S238 1,2,4,8 | - |
 | E157 | G003 | MA | official | unconfirmed | 2009 law | S254 23,43–44 | CNDP current formalities do not certify amendments |
 | E158 | G003 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
-| E159 | G003 | MA | reproduction | unconfirmed | APSF copy | S251 16/W/2026-arts1–3 | CMMB compilation predates amendment |
-| E160 | G003 | MA | reproduction | unconfirmed | CMMB through 2023 | S258 5/W/2017-arts27–29,43,45–47 | APSF amendment does not consolidate other provisions |
+| E159 | G003 | MA | official | unconfirmed | Signed 5 November 2026, applies from its signature | S251 16/W/2026-arts1–3 at Bank Al-Maghrib | Approval order and Official Bulletin required by Law 103-12 Article 24 not found. The Bulletin's site did not answer |
+| E160 | G003 | MA | official | unconfirmed | Compilation to the end of 2023 | S258 5/W/2017-arts27–29,43,45–47, same file as the central bank's S442 | S251 changes Articles 27 and 28. Its approval was not found, see E159. E583 holds the part that both versions share |
 | E161 | G003 | MA | official | applicable | 2026-12-29 | S245 CGI-art15 | - |
 | E162 | G003 | FR | official | unconfirmed | French treaty publication | S246 treaty-art16 | CGI cannot establish treaty entitlement |
 | E163 | G003 | EU | official | applicable | 2026-12-29 | S272 13,19,24,33,35,39 | - |
@@ -46,7 +46,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
 | E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E194 | G004 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
-| E164 | G003 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
+| E164 | G003 | MA | official | applicable | 2026-12-29 | S276 consolidated code of 29 January 2026, p. 144. Law 71.24 of the month before concerns cheques and bills of exchange only. S774 shows no later vote on a text that names the Code | - |
 | E202 | G004 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
 | E165 | G003 | EU | official | applicable | 2026-12-29 | GDPR Chapter V | - |
 | E166 | G003 | BE | official | unconfirmed | Bilateral BE and MA, entry 30 April 2009 | UNTS 2588 Art 12 | OECD status and national ministry searches do not confirm all later treaty changes |
@@ -216,3 +216,10 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E542 | G017 | FR | reproduction | historical | Ruling on its own facts | S476 Juricaf copy | Official site not opened |
 | E543 | G017 | FR | reproduction | historical | Ruling on its own facts | S477 Juricaf copy | Official site not opened |
 | E544 | G017 | FR | reproduction | historical | Ruling on its own facts | S478 Juricaf copy | Official site not opened |
+| E581 | G003 | MA | official | unconfirmed | Signed 20 December 2024, applies from its signature | S772 3/W/2024 at Bank Al-Maghrib | Approval order not found. It leaves Articles 27 to 29 alone |
+| E582 | G003 | MA | index | unconfirmed | Titles voted through 29 December 2026 | S774 | The House of Representatives refused automated reading |
+| E583 | G003 | MA | official | applicable | 2026-12-29 | S258 5/W/2017 Article 29, and of Article 27 the payer's name and address or other identifying detail, the account or reference and the purpose. S251 and S772 leave these as they are, and S773 shows no other change | - |
+| E579 | G002 | EU | official | applicable | 2026-12-29 | S770 Article 5a(4)(b), (5) and (6). S760 lists no later amending act. In force for sending by banks of the euro area since 9 October 2025 | - |
+| E580 | G002 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E584 | G003 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E585 | G002 | EU | official | unconfirmed | Future application | Council text Articles 52, 120 and 124 | Signed on 16 December 2026, not found as published. Article 5a stays as it is |
