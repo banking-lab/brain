@@ -61,12 +61,12 @@ Draft for owner review · 2026-12-31 · Apply the shared evidence and failure ru
 3. *How.* On each side two operators take part. One calls the recorded contact, never a number that a message names. The message ID if there is one, the content, a case number and the time are written down, and the other side reads them back. That is the receipt. An answer to a message that came only over the contacts goes back over them. A message with the same ID counts once, whichever way it comes first. Names and addresses go only to these people. They never stand in an ordinary e-mail.
 4. *The service is closed for a time.* The bank goes on sending under point 3 of **The way**. This holds for every dispute message with a last day. If the service has not confirmed the receipt by 16:00 on that day, the contacts take its place. If it confirmed the receipt and the other bank has not proven its own by then, the contacts take its place too.
 5. *The store of the service is lost.* The service opens no more in this run. On the day on which the banks are told, each bank repeats over the contacts, with the same ID, every dispute message whose receipt by the other bank is not proven. **When no money can go back** applies.
-6. *A key was reported.* HND-02 and STK-01 say what stops. From the report on no dispute message or proof of a receipt is signed with this key, and the service isolates one that is. For the link with this key each bank does the same as in point 5. What the service recorded before the report still goes to the other bank if the link to that bank is sound. If the stop ends, new messages take the way through the service again.
+6. *A key was reported.* HND-02 and STK-01 say what stops. From the report on no dispute message or proof of a receipt is signed with this key, and the service isolates one that is. The service tells both banks at once by the second path that a key on one of the two links is stopped, and later that the stop has ended. This adds to STK-01, which tells only the sides of that link. For the link with this key each bank does the same as in point 5. What the service recorded before the report still goes to the other bank if the link to that bank is sound. If the stop ends, new messages take the way through the service again.
 7. *A forged message.* The lists of STK-01 then also name each dispute message and each proof of a receipt that the key signed. Two operators of the bank that owns the key say which are forged. For a key of the service two of its people say so from its records. The other bank is told at once by the second path. No forged message counts, and a genuine one can still be sent, over the contacts if the service refuses it. The bank that acted on it does this:
 
 | Forged | What the bank does |
 |---|---|
-| Request | Ends the question to its customer, tells the customer that it was a mistake, and answers nothing |
+| Request | Ends the question to its customer, tells the customer that it was a mistake, and answers nothing. A positive answer that has provably not left is never sent, and the payee is credited again at once. One that may have left is followed to its result, and **Money without a request** applies |
 | *No* or information | Goes on as if none had come. The period runs as before. The customer gets a corrected notice under NTC-06 |
 | Question or reminder | Answers nothing more. If a name or a date was given away, it opens a case |
 | Proof of a receipt | Repeats the message over the contacts. The true time of the receipt counts |
@@ -77,8 +77,8 @@ Draft for owner review · 2026-12-31 · Apply the shared evidence and failure ru
 
 1. The bank asks no payee for money and debits nobody. It ends an open question and tells the payee so.
 2. A positive answer that is stored and has provably not left never leaves. The bank credits the payee again at once.
-3. In both cases it answers no in time, over the contacts if needed, with the true reason that no way for the money is open. If the stop ends before the end of T2 day 14, it asks the payee again, and the period does not begin anew.
-4. A positive answer that may have left stays on the payable. The bank asks the service for the result under STK-01. If the store is lost, nobody can prove one. The bank then says neither *yes* nor *no*. It tells the other bank and the payee that the money was sent and that the result is not known. The decision maker is the owner of this item, and it is named at the end of the run. For the payer's bank the request ends at the end of T2 day 15 (DSP-07).
+3. In both cases it answers no in time, over the contacts if needed, with the true reason that no way for the money is open. After a lost store it answers at once. Under a stopped key it waits until T2 day 15. If the stop ends by the end of T2 day 14, it asks the payee again, and the period does not begin anew.
+4. A positive answer that may have left stays on the payable. The bank asks the service for the result under STK-01. If the store is lost, both banks compare over the contacts what they already have from the service. A settlement ID, a notice or a statement that one of them holds still counts (SVC-03), and the result is booked once at both. If neither has one, nobody can prove the result. The bank then says neither *yes* nor *no*. It tells the other bank and the payee that the money was sent and that the result is not known. The decision maker is the owner of this item, and it is named at the end of the run. For the payer's bank the request ends at the end of T2 day 15 (DSP-07).
 
 **Money without a request.** A positive answer that names no request of the bank that receives it goes to suspense at once, also after a forged request. It touches no exposure, loss, claim or customer. The bank tells the other bank on the same day, and a person decides how the money goes back.
 
@@ -145,7 +145,7 @@ A *no* that says that the payee did not answer is told in just these words. It i
 
 ## What the account shows
 
-The words of [[Payment-View]] stay as they are, also *The bank of the payee has the money* for a payment in dispute. One line is added below them. It says what the dispute has reached, with the day.
+The row of [[Payment-View]] on money that came back, and that of [[Payment-Notices]], wait until the money has left suspense. For the rest the words of [[Payment-View]] stay as they are, also *The bank of the payee has the money* for a payment in dispute. One line is added below them. It says what the dispute has reached, with the day.
 
 | What is proven | The payer reads |
 |---|---|
@@ -199,5 +199,5 @@ The view shows nothing about the other customer, a check or a loss of the bank. 
 
 - *Rules of the scheme.* S160 sends a request, a question and their answers through the same way as the payment, and says that the clearing service passes a request on once the payment has settled (§§4.3.2.3, 4.3.2.4 and 4.4, pages 31 to 39, read on 31 December 2026). A positive answer goes through the service too. The bank must tell the payer that a customer request is no guarantee. The reason of the payer is shown to the payee.
 - *Law.* The notice of a debit and a credit (S077 Articles 57 and 58), and the information about who got the money (S077 Article 88(3)).
-- *Choices of the lab.* All eight rules apart from these points. Above all: the service refuses a second request, a new ID for a message that it did not pass on, ten minutes for passing on, the contacts with two people on each side, no new key, the words of the texts and of the view, the new check of a name when money comes back, and no positive answer once the store of the service is lost.
+- *Choices of the lab.* All eight rules apart from these points. Above all: the service refuses a second request, a new ID for a message that it did not pass on, ten minutes for passing on, the contacts with two people on each side, no new key, the words of the texts and of the view, the new check of a name when money comes back, and no positive answer once the store of the service is lost or while a key on the link of the payee's bank is stopped.
 - *Not researched.* How a real service handles a second request, and what the law on personal data says about names and addresses that go from bank to bank. S160 names codes for each answer in a guide that [[Payment-Exception-Evidence]] and [[Exception-Comparison]] cite.
