@@ -17,6 +17,7 @@ ATTEMPTS = GOV + "/Resolution-Attempts.md"
 # Revision column, then the columns that must say what a renewal looked at.
 RENEWED = {CHALLENGES: (4, (5, 6)), ATTEMPTS: (9, (5, 6)), GOV + "/Opinion-Challenges.md": (5, (6, 7))}
 FINDINGS = GOV + "/Harness-Findings.md"
+CHOICES = "07-Decisions/Owner-Choices.md"
 IDS = re.compile(r"\b(?:" + research.RULE + r"|[A-Z]{1,2}\d{3,})\b")
 SPANS = re.compile(r"\b([A-Z]{1,8}-?)(\d+)(?:[ \t]*(?:[-–—…]|\.\.+)[ \t]*|\s+(?:to|through|until|up to)\s+)(?:\1)?(\d+)\b")
 ARTICLE = re.compile(r"[LR]\d{3,}")
@@ -120,7 +121,41 @@ def clashes(root):
     return new, found
 
 
+def choice_rows(text):
+    """Return the numbered questions for the owner with their words, without the list of those that were asked."""
+    text = re.sub(r"^## Asked and waiting$.*?(?=^## |\Z)", "", text, flags=re.M | re.S)
+    return {int(m[1]): m[2] for m in re.finditer(r"^\| *[*`]*(\d+)[*`]* *\|(.*)$", text, re.M)}
+
+
+def report_choices(root):
+    """Name the next free number and the new numbers here that another branch gives to another question."""
+    here = (root / CHOICES).read_text(encoding="utf-8")
+    # Deleted rows count too, because an old number can stand in an answer.
+    history = git(root, "log", "--all", "HEAD", "--diff-merges=first-parent", "-p", "-U0", "--format=", "--", CHOICES)
+    others = {name: choice_rows(show(root, commit, CHOICES)) for commit, names in branches(root).items() for name in names}
+    # Rows such as "132 to 135" sum up what was answered.
+    used = {int(n) for text in (here, re.sub(r"^[+-]", "", history, flags=re.M)) for pair in
+            re.findall(r"^\| *[*`]*(\d+)[*`]*(?: *(?:to|[-–]) *(\d+))? *\|", text, re.M) for n in pair if n}
+    print("choice next unused:", max(used | {n for rows in others.values() for n in rows}, default=0) + 1)
+    main = choice_rows(show(root, git(root, "merge-base", "HEAD", "origin/main").strip(), CHOICES))
+    own = "remotes/origin/" + git(root, "rev-parse", "--abbrev-ref", "HEAD").strip()
+    merged = {name for names in branches(root, "--merged=HEAD").values() for name in names} | {own}
+    clash = {}
+    for number, words in choice_rows(here).items():
+        names = sorted(n for n, rows in others.items() if n not in merged and rows.get(number, words) != words)
+        if number not in main and names:
+            clash[number] = names
+    for number, names in sorted(clash.items()):
+        print(f"{number} in Owner-Choices is another question in:", ", ".join(names))
+    print("For Owner-Choices too, only pushed branches from the last git fetch are visible.")
+    return not clash
+
+
 def report_ids(root, prefixes):
+    clear = report_choices(root) if "choice" in prefixes else True
+    prefixes = [p for p in prefixes if p != "choice"]
+    if not prefixes:
+        return clear
     for prefix, free in next_ids(root, prefixes).items():
         print(prefix, "next unused:", free)
     new, found = clashes(root)
@@ -129,7 +164,7 @@ def report_ids(root, prefixes):
     print(f"Checked {len(new)} new rows in governance tables here against other branches. {len(found)} differ.")
     print("Only pushed branches from the last git fetch are visible, and only the history this clone has. After renumbering, recheck every "
           "mention, because a wrong ID that exists passes validation.")
-    return not found
+    return clear and not found
 
 
 def inputs(audit, gap):
