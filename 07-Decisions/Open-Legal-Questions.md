@@ -169,7 +169,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Who can settle it.** The exchange office on 147 and 148, and a lawyer on all four.
 
-**Not in this list.** Who bears a difference in the exchange rate when a payment comes back to MA is G004 and Q018, and is not counted among the 19. It is a question of law too, but it was sorted out later than this list. [[Returned-Exchange-Law]] answers most of it. The rest is number 159 in [[Owner-Choices]]. Question 9 there covers a payment that succeeds late.
+**Not in this list.** Who bears a difference in the exchange rate when a payment comes back to MA is G004 and Q018, and is not counted among the 19. It is a question of law too, but it was sorted out later than this list. [[Returned-Exchange-Law]] answers most of it. For the rest the owner chose a careful result on 31 December 2026, RTX-05 in [[Returned-Exchange]]. Question 9 in [[Owner-Choices]] covers a payment that succeeds late.
 
 ### L7. An instant payment without a result and the daily limit
 

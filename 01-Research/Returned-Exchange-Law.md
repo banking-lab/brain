@@ -63,4 +63,4 @@ One French ruling points the other way for another case. When a loan in Swiss fr
 ## What follows for the drafts
 
 - [[Returned-Exchange]] holds the settled part as RTX-01 to RTX-04. The euros are sold at the rate of the day and the customer gets the result at once. A mistake of the bank is made good. A difference on the bank's own money stays with the bank.
-- One point stays open: whether a customer who lost MAD 10 without anybody's mistake can ask the bank for it. It is number 159 in [[Owner-Choices]].
+- One point stays open: whether a customer who lost MAD 10 without anybody's mistake can ask the bank for it. For the lab the owner chose on 31 December 2026 that a customer who was warned before the order bears it, RTX-05.
