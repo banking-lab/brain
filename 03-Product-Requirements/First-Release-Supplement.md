@@ -218,7 +218,7 @@ No approved rule fixes these points.
 The lab has invented customers. A real bank could not copy these points as they are.
 
 - *Statements.* Row 36 above: the contracts lack the monthly statement and the yearly overview of charges that the law gives the customer.
-- *A document on charges.* A consumer at BE gets a separate one well before the contract (S371 Article VII.4/1). The release has none. All charges are zero.
+- *A document on charges.* At BE and FR a consumer must get a separate document on charges before the contract (Directive 2014/92/EU Article 4, S371 Article VII.4/1). The release has none. No exception for charges of zero was found. The French order of 5 September 2018 on this was not read in the original.
 - *Contact data.* A notice to an old address may not count as provided (S077 Article 57), can reach a stranger, and personal data must be kept correct (S660 Article 5(1)(d)).
 - *A long closing.* N28 names no reason and comes only after the declared time. After a major incident that touches the money of customers a bank must tell them of it and of what it does without undue delay (S613 Article 19(3)).
 - *Account numbers and the name of a payer read out by telephone.* The law on personal data (S660) was not compared for this.
