@@ -174,7 +174,7 @@ They see no account, order, notice or case (SEE-01).
 | The facts of the joining: names, IDs, addresses, fingerprints, contacts, message version, calendar, directions, own opening position, start as one instant | Compares them over the second path and confirms, as one of two people | The start counts only when all three sides have confirmed the same facts. A difference is shown to all three | LAU-02 |
 | The same for the check link, only between the two banks and with its own start | Confirms, as one of two people | Until this link has started, the flag for sending to the other bank stays off | NCK-04 |
 | The own flags and those of the other bank, each with the time from which it counts, who told it and who confirmed | Proposes or approves that an own flag goes off, for a time that has not passed. The bank tells the service and the other bank before that time. Confirms the word of the other bank | A flag that goes off needs no agreement of the others. It is off for them from the time that was named, or from the word if that comes later. To switch it on again all three sides confirm one time | SYS-02, LAU-02, CFG-02 |
-| The steps of the rehearsal in each direction, every try and its result, and what the other sides recorded | Confirms, as one of two people, the direction, release and message version that passed | A step that only one side can show is not passed | LAU-03 |
+| The steps of the rehearsal in each direction, every try as passed or not with its cause, and what the other sides recorded. No account and no payment | Confirms, as one of two people, the direction, release and message version that passed | A step that only one side can show is not passed | LAU-03 |
 | That everything is there | Confirms an instant for the opening, as one of two people | At that instant the software tests all nine points again and opens, or stays closed and names what is missing | LAU-01 |
 | Open, closed or suspended, since when, and whether the others have confirmed the word of it | If a word did not come through, asks an operator to confirm it over the second path | | LAU-05 |
 | After a start, one of four results. *The same*, or only the number of the start differs: the bank goes on. *The store holds more events*: they are entered outside first, and the bank goes on. *One record cannot be read*: the bank stays closed and tries again. *Anything else*: the store is old or damaged, and the bank stays closed | Only for the last result: two people record the finding and the last proven time | The last decision maker, the service and the other bank are told | LAU-06 |
@@ -196,8 +196,8 @@ They see no account, order, notice or case (SEE-01).
 | That a device was linked and a secret was chosen, never the secret | Lets the person do both alone | | CUS-03 |
 | Whether the account is open, no other login is active and no doubt is recorded | Starts the activation | The login works only after the record is stored. A letter tells the holder when and where it was activated | CUS-04 |
 | A report about a login | Records it with its time and the time that the reporter names, and blocks at once | All sessions of this login end. Orders of that time wait, and a case opens | CUS-06 |
-| The orders that wait because of the report | Asks the holder which ones are theirs, by letter or telephone, never through the login or by contact data that was changed since that time | A denied one ends or is refunded under its rule | CUS-06 |
-| A block, its ground and whether the ground has ended | Two people end it at once if the ground was wrong or has ended and nobody else can know the login. They record that no doubt about the waiting orders is left | The same login works again, and the orders go on if there is time | CUS-06 |
+| For the operator who is assigned to the case of this login: the orders that wait because of the report | Asks the holder which ones are theirs, by letter or telephone, never through the login or by contact data that was changed since that time | A denied one ends or is refunded under its rule | CUS-06 |
+| A block, its ground and whether the ground has ended. The waiting orders only for the assigned operator and a second one whom the owner of the case adds | These two people end it at once if the ground was wrong or has ended and nobody else can know the login. They record that no doubt about the waiting orders is left | The same login works again, and the orders go on if there is time | CUS-06 |
 
 ### B5. Work list and alerts, for operators and every other recipient of an alert
 
@@ -252,9 +252,11 @@ In the four runs no check ends with an alert. The screen is still needed, becaus
 | The free money, the low mark and the alert below it | | It stops no order | BOK-09, BOK-10 |
 | A wrong booking | One person proposes a correction, another confirms it, but not the close operator who explained the difference. None takes money from a customer | | BOK-02 |
 
-The first money of a customer is confirmed here by the two people whom the run names, one after the other. For the low mark one person proposes the amount and another confirms it (BOK-03, BOK-10).
+The first money of a customer is confirmed here by the two people whom the run names, one after the other. They see only the declared ID, account, amount and time. For the low mark one person proposes the amount and another confirms it. They see only the free money and the mark (BOK-03, BOK-10). Whoever is also the last decision maker reads what **People** in [[Bank-Day]] allows for a cut.
 
 ### B9. Decisions, for the last decision maker, the deputy and the decision maker of a case
+
+For a case under HND-01 nobody here gets a view of the account or the payment. An assigned operator puts the facts that the decision needs in the case as a proposed finding. For a cut they may read what **People** in [[Bank-Day]] allows.
 
 | Sees | Does | Then | Rules |
 |---|---|---|---|
