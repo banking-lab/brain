@@ -29,9 +29,9 @@ This holds when the lab asks the owner to approve rules or to choose from [[Owne
 3. Commit this and run `python3 -B scripts/research.py --ask OQ001` with the actual ID. It names what is missing, or prints between two lines what the owner should see, with the risks of all readers. Ask with that text only. If somebody else puts the question to the owner, send them that part.
 4. If a reader objects or finds another risk after the question, record it in the row of that reader. Tell the owner what is new and ask again. The same holds if the text changes. Keep the rows after the answer.
 
-The owner may also answer an open choice without being asked, for example on GitHub. Record that answer as [ingest-directive](../.agents/skills/ingest-directive/SKILL.md) says. If a reader later names a risk that the owner did not know, tell the owner. An approval of rules or the pick of a careful result always needs the finished question.
+The owner may also answer an open choice in the project without being asked, for example after reading the list. Record that answer as [ingest-directive](../.agents/skills/ingest-directive/SKILL.md) says. If a reader later names a risk that the owner did not know, tell the owner. An approval of rules or the pick of a careful result always needs the finished question.
 
-The delivery check refuses a new approval, a new pick and a new row under **Asked and waiting** if no earlier commit held the finished question, or if a reader has objected or named another risk since. It does not check other answers in [[Decision-Log]]. It cannot see a reader who was left out of the table, a risk that nobody named or what the owner was shown in the chat. In the entry of [[Decision-Log]] name the risks that the owner was told.
+The delivery check refuses a new approval, a new pick and a new row under **Asked and waiting** if no earlier commit held the finished question, or if a reader objects or names another risk in the same change. If a new risk is committed first, the check cannot see whether the owner was told. It does not check other answers in [[Decision-Log]]. It cannot see a reader who was left out of the table, a risk that nobody named or what the owner was shown in the chat. In the entry of [[Decision-Log]] name the risks that the owner was told.
 
 ## Record an actual decision
 

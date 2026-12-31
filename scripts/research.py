@@ -10,20 +10,19 @@ import sys
 if __package__:
     from . import spec_checks, spec_mutations
     from .blockers import Blockers, COMMANDS
-    from .decision_research import DecisionResearch
+    from .decision_research import DecisionResearch, RULE
     from .careful import Careful, MARK
     from .dimensions import Dimensions
     from .review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 else:
     import spec_checks, spec_mutations
     from blockers import Blockers, COMMANDS
-    from decision_research import DecisionResearch
+    from decision_research import DecisionResearch, RULE
     from careful import Careful, MARK
     from dimensions import Dimensions
     from review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 
 ROOT = Path(__file__).resolve().parents[1]
-RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")

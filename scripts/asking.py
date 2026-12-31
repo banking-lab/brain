@@ -63,13 +63,17 @@ def choice(text, number):
     return found[0] if len(found) == 1 else None
 
 
+def split(covers):
+    return [part.strip() for part in covers.split(",") if part.strip()]
+
+
 def covered(question, audit, read):
     """Return the present text of each thing that the question is about, and what cannot be found."""
     def note(name):
         return audit.notes.get(name) or read(f"09-Research-Governance/{name}.md") or read(f"07-Decisions/{name}.md") or None
 
     parts, unknown = {}, []
-    for name in filter(None, map(str.strip, question.covers.split(","))):
+    for name in split(question.covers):
         match, text = TARGET.fullmatch(name), None
         if match and match[1]:
             text = audit.attested(name) if name in audit.matrix and name in audit.defs else None
@@ -180,19 +184,28 @@ def check(root, base, staged):
         return
     careful = parallel.show(root, now, "09-Research-Governance/Careful-Results.md")
     results = {cells[0]: " ".join(cells[4].split()) for _, cells in research.rows(careful) if len(cells) == 8}
-    asked, present, _ = tables(parallel.show(root, now, NOTE))
-    # A result of a reader is recorded in a commit that changes the note, on this branch or earlier on main.
-    commits = parallel.git(root, "rev-list", "-30", "HEAD", "--not", base, "--", NOTE).split() + parallel.git(
-        root, "rev-list", "-10", "--first-parent", base, "--", NOTE).split()
-    audits, unread = {}, []
-
-    def ready(key, commit):
-        """The question was finished there, and since then no reader took a result back or named another risk."""
+    asked, present, errors = tables(parallel.show(root, now, NOTE))
+    if errors:
+        # A damaged row can hide a reader who objected.
+        raise ValueError(f"{NOTE} has damaged rows, so no new answer can be checked: {'; '.join(errors)}")
+    audits, unread, reasons, states = {}, [], [], defaultdict(dict)
+    # A result is recorded in a commit that changes the note, on this branch or earlier on main. Later commits with the same
+    # rows add nothing, and another change can have moved the text by then. So the oldest one of each state counts.
+    for commit in parallel.git(root, "rev-list", "HEAD", "--not", base, "--", NOTE).split() + parallel.git(
+            root, "rev-list", "--first-parent", base, "--", NOTE).split():
         text = parallel.show(root, commit, NOTE)
         questions, readings, _ = tables(text)
-        if (key not in questions or questions[key] != asked.get(key) or unfinished(readings[key]) or unfinished(present[key])
-                or set(risks(present[key])) - set(risks(readings[key]))):
-            return False
+        for key, question in questions.items():
+            states[key][question, tuple(readings[key])] = commit, text
+
+    def ready(key):
+        """Yield the commits in which the question was finished. Since then no reader took a result back or named another risk."""
+        for (question, readings), (commit, text) in states[key].items():
+            if (question == asked.get(key) and not unfinished(readings) and not unfinished(present[key])
+                    and not set(risks(present[key])) - set(risks(readings)) and holds(key, commit, text)):
+                yield commit
+
+    def holds(key, commit, text):
         try:
             if commit not in audits:
                 audits[commit] = approvals.load(root, commit, strict=False)
@@ -205,21 +218,29 @@ def check(root, base, staged):
         kind, name, rev = record
         if kind == "asked question":
             keys = re.findall(KEY, name)
-            numbers = set(re.findall(r"\b(?:" + NUMBER + r")\b", re.sub(KEY, "", name)))
-            named = {n for key in keys if key in asked for n in re.findall(r"choice (" + NUMBER + r")\b", asked[key].covers)}
-            return bool(keys) and numbers <= named and all(any(ready(key, c) for c in commits) for key in keys)
-        for commit in commits:
-            # An answer that ended needs a question of its own.
-            if record in at(commit) or len(ended(commit, rev)) < len(ended(now, rev)):
+            # "3 rules" and "A limit" name no choice.
+            words = [re.sub(r"^(?:choices?|questions?) ", "", w.strip()) for w in re.split(r",|\band\b", re.sub(KEY, "", name))]
+            named = {("choice " if re.fullmatch(NUMBER, w) else "") + w for w in words if re.fullmatch(NUMBER + "|" + research.RULE, w)}
+            other = named - {part for key in keys if key in asked for part in split(asked[key].covers)}
+            if not keys or other:
+                reasons.append(f"“{name}” names {'no question ID' if not keys else ', '.join(sorted(other)) + ', which its question does not cover'}")
+                return False
+            return all(any(ready(key)) for key in keys)
+        for key, question in asked.items():
+            covers = split(question.covers)
+            if kind == "approval" and name not in covers or kind == "pick" and name not in results:
                 continue
-            for key, question in asked.items():
-                covers = [part.strip() for part in question.covers.split(",")]
-                if kind == "pick":
-                    choices = parallel.show(root, commit, CHOICES)
-                    rows = " ".join(choice(choices, c[7:]) or "" for c in covers if c.startswith("choice "))
-                    if name in results and f"“{results[name]}”" in " ".join(rows.split()) and ready(key, commit):
+            for commit in ready(key):
+                # An answer that ended needs a question of its own.
+                if record in at(commit) or len(ended(commit, rev)) < len(ended(now, rev)):
+                    continue
+                if kind == "approval":
+                    if audits[commit].attested(name) == rev:
                         return True
-                elif name in covers and ready(key, commit) and audits[commit].attested(name) == rev:
+                    continue
+                choices = parallel.show(root, commit, CHOICES)
+                rows = " ".join(choice(choices, c[7:]) or "" for c in covers if c.startswith("choice "))
+                if f"“{results[name]}”" in " ".join(rows.split()):
                     return True
         return False
 
@@ -228,6 +249,6 @@ def check(root, base, staged):
         names = ", ".join(f"{kind} of {name} at {rev[:8]}" if rev else f"{kind} “{name}”" for kind, name, rev in sorted(missing))
         raise ValueError(f"No earlier commit holds a finished question for the owner behind this new record: {names}. Owner-Questions needs "
                          "the question and a pass of every reader for that exact text, committed before the answer. Since then no reader may "
-                         "have objected or named another risk. Follow 'Ask the owner' in Definition-Of-Ready. If the owner answered "
+                         "have objected or named another risk. " + "".join(r + ". " for r in reasons) + "Follow 'Ask the owner' in Definition-Of-Ready. If the owner answered "
                          "already, let the readers finish, tell the owner what is new and ask again."
                          + (f" Not compared: {', '.join(unread[:5])}." if unread else ""))

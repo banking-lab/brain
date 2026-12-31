@@ -85,12 +85,16 @@ class QuestionTests(test_careful.CarefulTests):
         pending = READER.format("OQ001", "Second", "-", "pending", "-")
         self.assertTrue(self.ask("ZZ-01", GOOD)[0])
         good = self.read(asking.NOTE)
-        for row in (pending.replace("OQ001", ""), pending.replace("OQ001", "**OQ001**"), " " + pending, pending[2:],
-                    pending.replace("OQ001", "OQ1"), pending.replace("| pending", "pending"), pending.rstrip("| \n") + "\n",
-                    ROW.format("OQ001", "ZZ-02"), ROW.format("OQ002", "[[Example|text]]"), READER.format("OQ003", *"abcd")):
+        for row, reason in [(row, "a row starts with |") for row in (
+                pending.replace("OQ001", ""), pending.replace("OQ001", "**OQ001**"), " " + pending, pending[2:],
+                pending.replace("OQ001", "OQ1"), pending.rstrip("| \n") + "\n")] + [
+                (pending.replace("| pending", "pending"), "a question has 4 cells"), (ROW.format("OQ001", "ZZ-01"), "stands twice"),
+                (ROW.format("OQ002", "[[Example|text]]"), "a question has 4 cells"), (READER.format("OQ003", *"abcd"), "no question")]:
             with self.subTest(row):
                 self.write(asking.NOTE, good + row)
-                self.assertFalse(self.report()[0])
+                ready, text = self.report()
+                self.assertFalse(ready)
+                self.assertIn(reason, text)
         self.write(asking.NOTE, good + "\n| Question | Reader |\n|---|---|\n\nPlain words.\n")
         self.assertTrue(self.report()[0])
         self.write(asking.NOTE, good.replace("| 1234567 |", "| soon |"))
@@ -181,6 +185,15 @@ class AnswerTests(test_approvals.ApprovalTests):
                 self.back("ready")
                 self.commit((asking.NOTE, self.question(*readers)), (approvals.LOG, f"# Decisions\n\n- Owner approved ZZ-02 {new}\n"))
                 self.refused()
+        # A damaged row must not hide the objection.
+        for row in (READER.format("", "Second", "-", "pending", "-"), READER.format("OQ1", "Second", "-", "objected", "-"),
+                    ROW.format("OQ001", "choice 7")):
+            with self.subTest(row):
+                self.back("ready")
+                self.commit((asking.NOTE, self.question() + row))
+                self.passes()
+                self.approve(new)
+                self.refused("damaged rows")
         # With the new risk in the question, the next answer counts.
         self.back("ready")
         self.commit((asking.NOTE, self.question(("Peer", None, "passed", "The bank may lose the money"))))
@@ -207,6 +220,13 @@ class AnswerTests(test_approvals.ApprovalTests):
         self.git("merge", "-q", "-m", "main", "main")
         self.passes()
         self.git("branch", "-qf", "main", "HEAD")
+        # An answer that is on main needs nothing, and later questions there do not hide this one.
+        for number in range(12):
+            self.commit((asking.NOTE, self.question() + self.question(covers="choice 7", key="OQ002") + ROW.format(f"OQ1{number:02}", "ZZ-01")))
+        self.git("branch", "-qf", "main", "HEAD")
+        self.commit((RULES, "Careful means slow. A third sentence."))
+        self.approve(new)
+        self.passes()
         # Another cell of the row is no new question.
         self.commit((asking.CHOICES, LIST.format("| 7, OQ002 | 31 December 2026 | Design and tests |\n")))
         self.passes()
@@ -214,10 +234,13 @@ class AnswerTests(test_approvals.ApprovalTests):
     def test_an_asked_question_needs_each_id_and_its_readers(self):
         self.start()
         pending = self.question(("Peer", "-", "pending", "-"), covers="choice 8", key="OQ002")
-        self.commit((asking.NOTE, self.question(covers="choice 7") + pending))
+        self.commit((asking.NOTE, self.question(covers="choice 7") + pending
+                     + self.question(covers="ZZ-02, choice 7", key="OQ003")))
         self.git("tag", "ready")
         for cell, good in (("7, OQ001", True), ("Refunds, OQ001", True), ("7", False), ("8, OQ001", False), ("8, OQ002", False),
-                           ("7, OQ001 and 8, OQ002", False), ("7, OQ009", False)):
+                           ("7, OQ001 and 8, OQ002", False), ("7, OQ009", False),
+                           ("ZZ-02 and 7, OQ003", True), ("Approval of ZZ-02, OQ003", True), ("3 rules, OQ003", True),
+                           ("A limit, OQ003", True), ("choice 7, OQ003", True), ("ZZ-01, OQ003", False), ("7 and 8, OQ003", False)):
             with self.subTest(cell):
                 self.back("ready")
                 self.commit((asking.CHOICES, LIST.format(f"| {cell} | 31 December 2026 | Design |\n")))
