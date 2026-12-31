@@ -15,7 +15,7 @@ This note says how a run goes, what the judge reads and compares, and how the ju
 | 5 | Judge, only in a rehearsal | Before the last step the clock stands, and the judge reads every source once |
 | 6 | Director | Goes on to the end of the follow-up. Then nothing changes any more |
 | 7 | Judge | Reads through the readers, and writes its verdict with reasons |
-| 8 | Removers | Deletes what has expired, once the clock has reached the end of the period |
+| 8 | Removers | Delete what has expired, once the clock has reached the end of the period |
 
 The rehearsal is a run of its own with its own keys, stores and number. The lab keeps its report with every try, side, direction, release and version of the messages. Before the opening of a real run two people of each side confirm this report. The judge compares it with its own verdict on the rehearsal.
 

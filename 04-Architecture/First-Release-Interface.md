@@ -34,10 +34,11 @@ A call that ends at any test before the rule, or because the store cannot be wri
 | Used before | The call ID or key belongs to other content. This call did nothing |
 | Not found | The thing does not exist, or this person may not know that it does. Both look the same and take the same steps (SEE-01) |
 | Sign in again | There is no valid session. It never says why |
+| Sign-in did not work | A wrong device or secret, an unknown login, or a login of the other bank. The words are the same in every case (CUS-04) |
 | Login blocked | The sign-in, or a session that ended because of a block. It says only that the login is blocked and how to reach the bank (CUS-05, CUS-06) |
 | Not possible at the moment | The call needs a record that cannot be written now |
 
-A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06 and the words to the others work, both at the desk.
+A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06 and the words to the others work. Both are done at the desk, which also takes reports of customers and of the other side, blocks of a login and denials of a payment.
 
 Each call that shows or changes something, and each refusal, is an event with the login, the time and the mark *by program* if it is one (CFG-05, OPS-01, OPS-05).
 
@@ -94,6 +95,7 @@ Only a screen can call them. They work only on the own account.
 | May still pay, or no answer | S09 |
 | CONFLICT | S10 |
 | None has reached the bank | S19 |
+| Sign-in did not work | S12 |
 | Login blocked | S13 for one hour, S14 in every other case |
 | Not possible at the moment | S15 at the sign-in, S17 or S18 for figures |
 | Sign in again | S16 |
@@ -144,14 +146,17 @@ A screen or a program can call them, except those of B10. *Assigned* means that 
 | Enter a person, read the entry beside the declaration | Operator with the right to admit | Another. Nobody admits themselves | CUS-01 |
 | Record when the contract was handed over, and its acceptance | Operator with the right to admit | | CUS-02, INF-01 |
 | Read the record of the holder, start an activation, or end the visit with a doubt | Operator with the right to admit | | CUS-03, CUS-04 |
-| Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers with the time of the report and a case number. It never says whether such a login exists | | CUS-06 |
+| Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers with the time of the report and a case number. It never says whether such a login exists. Reports, wrong attempts and blocks are kept by the identifier as it was entered, also if no login has it, so that a later sign-in or report gets the same answers in both cases | | CUS-06 |
 | Read a block and its ground, record which waiting orders are the holder's | Operator, assigned | | CUS-06 |
-| Record that a person who denies a payment has proved who they are, or has not. The finding starts two things. The software gives the money back at the latest by the end of the next business day and waits for no decision, unless the bank has recorded that it reported a suspicion of fraud in writing (EXC-07, HND-02). If no result of the item is proven, it also asks the service to cancel it. If the key of the bank was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
+| Record that a person who denies a payment has proved who they are, or has not. *Has not* starts nothing, and the check stays open. *Has proved* starts two things for a payment that was debited, if a denial under EXC-07 is open and in time. The software makes the refund due, at the latest by the end of the next business day, and waits for no decision (HND-02). If no result of the item is proven, it also asks the service to cancel it. A late report goes to REVIEW, as **After 13 months** in [[Payment-Exception-Basics]] says. If the key of the bank or of the service was reported, two people say W14 of [[First-Release-Agreements]] over the second path instead | Operator, assigned | | EXC-07, HND-02 |
 | End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
 | End the block of an employee | Operator | Another | CUS-05 |
-| Record that a suspicion of fraud by the payer was reported to the authority in writing, with its proof | Compliance | | EXC-07 |
-| Write the sentence that N04, N20 or N23 leaves to a person | Whoever decided the case | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
-| Have a wrong notice corrected, or a missing one sent late. The software makes the text and names the notice that it corrects | Operator, assigned | Another, assigned | NTC-05, NTC-06 |
+| Record what the person says about the payment, at first and each later time: not ordered, ordered or unclear. A denial ends only if the verified person who made it says before the refund that the payment was knowingly ordered, and no other denial is open | Operator, assigned | | EXC-07, **What the payer says** |
+| Hold back a refund, because the bank reported a suspicion of fraud by the payer in writing. The function needs an owner, the date of the next check and the proof that the authority received it before the deadline. Without this proof the refund runs | Compliance | | EXC-07, **A refund that is held back** |
+| Record at a check of a refund that is held back that the grounds still hold, with the next date, or that they no longer hold. The refund is then due at once | Compliance | | EXC-07 |
+| Write the reason that N04 or N20 leaves to a person | Whoever decided the case | Another reads it before it goes out | NTC-02, NTC-03, HND-03 |
+| Correct a wrong notice with N23. Whoever found the mistake writes the wrong and the right sentence, and the software adds the rest | Operator | Another reads both sentences | NTC-06 |
+| Send a missing notice late. It keeps its line and its number, and the software makes its own text with the line *late* | Operator, assigned | | NTC-06 |
 | Record which words were read out on the telephone, to whom and when | Operator | | CUS-06 |
 | Record an event, with what the reporter names | Any operator | | HND-01, EXC-07 |
 

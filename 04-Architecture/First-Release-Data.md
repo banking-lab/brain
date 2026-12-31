@@ -29,11 +29,11 @@ This note says what each store holds, which states a thing can have, and which c
 | People | S | Each person of the staff by provider and identifier, the role, each right with its start and end | SYS-01, SYS-02, CFG-05 |
 | Customers | S | The declared facts, the contract version, when it was handed over, and its acceptance. The contact data, each with the time of its last change, because some calls may use only data that were not changed since then. No screen changes them yet. Such a wish is an event for a person (HND-01) | CUS-01, CUS-02, INF-01 |
 | Accounts | S | The number, the holder, the state, the opening. Each block with its kind, begin and end: bank block, legal restriction, block of debits. Money that is set apart | CUS-02, ACC-01, ACC-02, ACC-25 |
-| Logins and sessions | S | The login with its state, the link to the provider, the activation with operator, device, time and place, wrong attempts, each block with its ground. Sessions with their kind, start, last use and end. No secret and no code | CUS-03 to CUS-06 |
+| Logins and sessions | S | Reports, wrong attempts and blocks by the identifier as it was entered, also if no login has it. The login with its state, the link to the provider, the activation with operator, device, time and place, wrong attempts, each block with its ground. Sessions with their kind, start, last use and end. No secret and no code | CUS-03 to CUS-06 |
 | Entries | A | Each preview and each try to order: what was shown, the warning, the choice of the payer, each gate with its result. Also if the payer stops | ENT-09, NTC-01, VOP-01 to VOP-04 |
 | Orders | S | The customer and the order key, every term, the login, the proof of the consent, the time of the acceptance, the day of receipt D, the last window, the state and the marks | ENT-08, ENT-10, MSG-02, SCT-01 |
 | Holds | S | The order, the amount, begin and end | ACC-02 |
-| Requests | S | Of a customer: a withdrawal with its time, way and decision, a denial, a complaint, a request to trace. Each by itself | SCT-07, SCT-13, SCT-14, EXC-07 |
+| Requests | S | Of a customer: a withdrawal with its time, way and decision, a denial with each later statement, its deadline and, if the refund is held back, the owner, the next check and the proof of receipt, a complaint, a request to trace. Each by itself | SCT-07, SCT-13, SCT-14, EXC-07 |
 | Checks | A | For each order or credit the results on names and crime money, each with maker, time and list version | CHK-01, CHK-02, CHK-10 |
 | Compliance | S | Each alert on a name or a sign, its ground, the decision with its people, a report with its proof, an instruction. Only the people of the check read it, also in the outside record | CHK-03 to CHK-12 |
 | Own name checks | S | The check ID, the name and the number as entered, the login, when it was sent, each answer with its time, what was shown. The mark *test* for a declared question of a rehearsal, which has no login and does not count | NCK-01, NCK-03, VOP-01 to VOP-04 |
@@ -128,7 +128,7 @@ An instruction is not delivered any more once its last window has passed, once t
 | Notice | Due | *Tried by e-mail* or *tried by letter* |
 | | Tried | *Tried* again, *proven* or *came back*. After an e-mail that failed a letter follows |
 | | Came back | *Tried* on another way, or a case as NTC-05 says |
-| | Due, but a field has no value | *Cannot be made*, with an alert, and *due* again when the value is there. The step that caused the notice counts all the same |
+| | Due, but a field has no value | *Cannot be made*, with an alert, and the same line *due* again when the value is there or two people have entered it. No second line arises for one event, except a correction, and the database refuses one. The step that caused the notice counts all the same |
 | Item at the service | Received | *Queued*, *isolated* or *rejected* |
 | | Queued | *Settled*, *rejected* or *cancelled*. *Isolated* only if a report is entered whose time is not later than the receipt of the item (STK-01) |
 | | Isolated | *Queued*, *rejected*, *cancelled* or *closed without effect* |
@@ -168,7 +168,7 @@ Each line is one transaction with its events. If one part cannot be done, nothin
 | Credit a payee | The incoming message, or the recorded word of two people of the service while its key is stopped, the result of the comparison, the credit with its value date against the settlement account, the duty to send the notice |
 | Put money into suspense, or take it out | The reason or its end, the booking, the item, the due step |
 | Send a Return, and record that it settled | At its bank: the item in suspense and the message. Later its end against the settlement account. At the payer's bank: the settlement account, first against an exposure for this payment, then to the payer with the duty to send the notice N09, or N12 if the payer already had the money back |
-| Give money back before the result | The exposure, the credit, the mark *money given back* |
+| Give money back after a denial, before the result or after the settlement | It reads again that the denial is open, in time and not held back. It gives back only what the payer has not got back yet, with the value date of the debit: the exposure, the credit, the mark *money given back*, the notice. If nothing is missing, the step ends as done (EXC-07) |
 | End an order that was not sent | The state, the end of the hold unless CHK-07, CHK-08 or **Limit** in [[Account-Change-Basics]] keeps it, the notice if it may be sent, the review unless the refusal was lawful |
 | Correct a booking | The proposal with its two people, the new booking that names the wrong one |
 | Freeze a cut | The number of the last event that belongs to the day, the balances of all accounts and the open items |
