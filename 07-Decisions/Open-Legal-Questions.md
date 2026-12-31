@@ -1,6 +1,6 @@
 # Open legal questions
 
-As of 31 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach on 30 December. On 31 December the owner also chose the result for L7. [[Decision-Log]] records both.
+As of 31 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach on 30 December. On 31 December the owner also chose the results for L6 and L7. [[Decision-Log]] records both.
 
 A careful result is a choice for a lab with made-up customers and no legal advice. A lawyer checks it before any real use. Where the law is clear, the rules are meant to follow it.
 
@@ -23,7 +23,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 | L3 | Money that arrives or stays on such an account | G015, G016, G017 | the same 13 |
 | L4 | The bank wants money for itself or corrects its mistake | G015, G017 | 9 of the 13 |
 | L5 | An order with a dead person's login | G016 | 4 of the 13 |
-| L6, with the owner | A payment between Europe and Morocco | G018, G019 | 3. Six more hold G003, which the law and a choice of the owner have settled in the main |
+| L6, chosen | A payment between Europe and Morocco | G018, G019 | 5. Six more hold G003, which the law and a choice of the owner have settled in the main |
 | L7, chosen | An instant payment without a result and the daily limit | G002 | 5 |
 | L8 | An ordinary payment without proof of arrival | G014 | 1, SCT-22 |
 
