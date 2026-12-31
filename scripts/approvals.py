@@ -356,11 +356,13 @@ def revived(before, after):
     old, new = set(RECORDED.findall(before)), set(RECORDED.findall(after))
     lines = Counter(re.findall(r"(?m)^- (?:Withdrawn .*)?(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", after))
     was = Counter(re.findall(r"(?m)^- (?:Withdrawn .*)?(Owner approved|Independent review passed) (\S+) ([0-9a-f]{64})$", before))
+    dropped = set(was_marked - is_marked)
     for kind, rule, revision in sorted((new - old) & marked):
         if lines[kind, rule, revision] <= was[kind, rule, revision]:
+            dropped.discard((kind, rule, revision))
             yield (f"The {KINDS[kind]} of {rule} at {revision[:8]} is withdrawn on main, and this change takes the mark off. Put the mark back. "
                    "An answer that the owner gives again needs a line of its own.")
-    for kind, rule, revision in sorted(set(was_marked - is_marked) - (new - old)):
+    for kind, rule, revision in sorted(dropped):
         yield (f"This change drops or damages the withdrawn {KINDS[kind]} of {rule} at {revision[:8]}. Put the line back. Without it nobody "
                "sees that this approval ended.")
     for rule, kinds in sorted(recorded(after).items()):

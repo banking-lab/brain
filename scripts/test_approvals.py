@@ -231,7 +231,7 @@ class ApprovalTests(TestCase):
         self.git("commit", "-qam", "ended")
         self.git("checkout", "-q", "-B", "task")
         for lines, problem in (([live, mark + review[2:]], "owner approval of ZZ-02 at"), ([mark + live[2:], review], "independent review of ZZ-02 at"),
-                               ([live, review], "takes the mark off"), ([], "drops or damages the withdrawn owner approval"),
+                               ([live, review], "takes the mark off"), ([live, live, mark + review[2:]], "drops or damages"), ([], "drops or damages the withdrawn owner approval"),
                                ([mark + live[2:] + ".", mark + review[2:]], "drops or damages"), ([mark + live[2:]], "withdrawn independent review"),
                                ([mark + "\u2028" + live, mark + "\f" + review], "takes the mark off"),
                                ([mark.replace("new", "low") + live[2:], mark + review[2:]], ""), ([mark + live[2:], mark + review[2:], live, review], ""),
