@@ -9,7 +9,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 - 19 legal questions are open, most of them in more than one country. On 30 December there were 18. Three on payments with Morocco have since dropped out, because the law answers them or they are no question of law. That search left four narrower ones.
 - 13 of them wait for a direction. Many have the same careful answer, so there are six choices, L1 to L5 and L8.
 - Four are with the owner in exact words, as numbers 142 and 146 to 148 in [[Owner-Choices]], see L6. For the last two the owner has chosen a careful result, see L7.
-- 28 rules hold such a question themselves. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts need answers to all of L1 to L5.
+- 22 rules hold such a question themselves. Six more hold G003, see L6. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts together need answers to all of L1 to L5.
 - In most cases the drafts already contain a careful result. A yes then keeps that direction. **New** marks a result that would change a draft.
 - The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
 - A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L7 is the first that has come as far as the pick.
@@ -35,7 +35,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 
 **Suggestion.** Use the results that the drafts have now.
 
-- *The payment has not left.* After a death, a loss of control or an insolvency it waits for a decision. An order that an attachment leaves uncovered goes on. The tables name when the other joint holder's order goes on, for example at FR after a death.
+- *The payment has not left.* After a death, a loss of control or an insolvency it waits for a decision. An order goes on if the attachment leaves enough money for it. The tables name when the other joint holder's order goes on, for example at FR after a death.
 - *It has left.* It goes on, and nothing is sent twice.
 - *The payer was debited at the sending,* as usual for an ordinary payment at BE and FR. The debit stays for now. Where the tables see a doubt, a person looks at it at once.
 - *The money is only held,* as always at MA. The tables say when the debit is made, for example after a death that the bank did not know of. In every doubtful case the bank pays from its own money and debits nobody until a decision.
@@ -146,7 +146,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 ### L6. A payment between Europe and Morocco
 
-**Mostly answered.** [[Morocco-Payment-Law]] gives the texts. A bank may keep money that has arrived while it asks for missing data. At BE and FR a payer can withdraw until the bank has received the order, and at MA until the debit. No text sets a number of days for the wait. The owner chose at most three working days at all banks on 31 December 2026, and UNF-08 in [[Unfinished-Payments]] drafts it.
+**Mostly answered.** [[Morocco-Payment-Law]] gives the texts. A bank may keep money that has arrived while it asks for missing data. At BE and FR a payer can withdraw until the bank has received the order. At MA a payer can withdraw an order on paper until the debit. For an online order that is open, see 146 below. No text sets a number of days for the wait. The owner chose at most three working days at all banks on 31 December 2026, and UNF-08 in [[Unfinished-Payments]] drafts it.
 
 **What is left.** Four questions have no clear answer. The owner has them in exact words since 31 December 2026.
 
