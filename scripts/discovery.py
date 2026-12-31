@@ -43,12 +43,20 @@ EFFECTS = {
 }
 
 
+RECORD = re.compile(r"^- (Withdrawn .*)?(?:Owner (?:approved|picked)|Independent review passed) .*[0-9a-f]{64}[ \t]*$", re.M)
+
+
+def without_records(log):
+    """The log without the lines that approve a rule, pass a review or pick a result. None of them is evidence. A reason for a withdrawal and the line numbers stay."""
+    return RECORD.sub(lambda line: line[1] or "", log)
+
+
 class Discovery:
     def __init__(self, b):
         self.b = b
         self.entries = defaultdict(dict)
         self.cache = {}
-        self.notes = dict(b.audit.notes, **{"Decision-Log": b.audit.log})
+        self.notes = dict(b.audit.notes, **{"Decision-Log": without_records(b.audit.log)})
         for key, (gap, *fields) in b.audit.table("Discovery-Review", "Lead", 10).items():
             row = Lead(*fields)
             if (gap not in b.audit.gaps or not re.fullmatch(r"D[0-9]{3,}", key)
@@ -98,7 +106,9 @@ class Discovery:
     def snapshot(self, gap):
         anchors = {key: [line for line in self.notes[row.note].splitlines() if row.anchor in line]
                    for key, row in self.entries[gap].items()}
-        return [self.entries[gap], anchors, self.scan(gap), MECHANISMS]
+        # A line that only moved down says nothing new, so its number stays out.
+        passages = {topic: sorted((score, name, line) for score, name, _, line in hits) for topic, hits in self.scan(gap).items()}
+        return [self.entries[gap], anchors, passages, MECHANISMS]
 
     def tasks(self, gap):
         rows = self.entries[gap]

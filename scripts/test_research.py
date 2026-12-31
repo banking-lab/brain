@@ -892,6 +892,20 @@ class HarnessTests(unittest.TestCase):
         scan = self.audit().blockers.discovery.scan("G001")
         self.assertEqual(scan["reconciliation"][0][1], "Decision-Log")
 
+    def test_a_passage_that_only_moved_down_reopens_nothing(self):
+        self.work_fixture()
+        work = lambda: self.audit().blockers.work_revision("G001")
+        note, text = "04-Architecture/Design.md", "Single policy uses earmarking before execution.\n"
+        self.write(note, text)
+        before = work()
+        self.write(note, "# Design\n\nA line about colours.\n\n" + text)
+        self.assertEqual(work(), before)
+        self.assertEqual([hit[2] for hit in self.audit().blockers.discovery.scan("G001")["reservation"] if hit[1] == "Design"], [5])
+        for other in (text.replace("before", "after"), text * 2, ""):
+            with self.subTest(other):
+                self.write(note, other)
+                self.assertNotEqual(work(), before)
+
     def test_discovery_requires_both_frames_and_grounded_mechanisms(self):
         self.work_fixture()
         for old, new, expected in [

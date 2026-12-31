@@ -10,7 +10,7 @@ if __package__:
     from .expansion import Expansion
     from .simulation import Simulation
     from .configuration import Configuration
-    from .discovery import Discovery
+    from .discovery import Discovery, without_records
     from .investigations import Investigations
     from .legal import LegalReview
     from .interpretation import Interpretation
@@ -19,10 +19,13 @@ else:
     from expansion import Expansion
     from simulation import Simulation
     from configuration import Configuration
-    from discovery import Discovery
+    from discovery import Discovery, without_records
     from investigations import Investigations
     from legal import LegalReview
     from interpretation import Interpretation
+
+# An entry can permit or stop a run without naming the plan.
+EXPERIMENT = r"\b(?:experiment|trial|simulat(?:or|ion)|sandbox|test run)s?\b|\bexperimental"
 
 COMMANDS = {
     "interpret": "compare legal readings, challenge and remaining risks",
@@ -184,6 +187,13 @@ class Blockers:
                 or (plan.state == "observed" and runs[0][4] != "yes")):
             self.audit.errors.append(f"{key} needs one matching run record and fault reproduction status")
 
+    def decided(self, gap):
+        """Decisions that can permit, limit or stop an experiment for this question. Others leave its evidence alone."""
+        keys = {gap, *self.plans[gap], *self.implementations[gap], *self.options[gap], *self.investigations.questions[gap]}
+        named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(keys))) + r")\b|" + EXPERIMENT, re.I)
+        lines = "\n".join(line for line in without_records(self.audit.log).splitlines() if line.strip())
+        return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry)]
+
     def work_revision(self, gap):
         inputs = [self.audit.decisions.revision(gap), self.register.get(gap),
                   self.options[gap], self.implementations[gap], self.plans[gap],
@@ -196,7 +206,7 @@ class Blockers:
             inputs.append(self.investigations.context)
         if self.plans[gap]:
             # Protocol details can live in prose beneath the plan table.
-            inputs.extend([self.protocols, self.audit.log])
+            inputs.extend([self.protocols, self.decided(gap)])
         for _, plan in sorted(self.plans[gap].items()):
             if plan.record != "-":
                 inputs.append(self.audit.notes[plan.record[2:-2]])
