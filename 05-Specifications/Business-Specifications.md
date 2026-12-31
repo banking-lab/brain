@@ -23,6 +23,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Former-Holder-Money]] | FHM | Money that a bank still owes after an account has closed, the search for the person and the end of the debt, with [[Former-Holder-Cases]] |
 | [[Account-Change-Basics]] | ACC | What holds when an account is restricted or closed during a payment, whatever the answer to the open legal question, with [[Account-Change-Cases]] |
 | [[Holder-Change-Basics]] | ACC | What holds after a death, a loss of control, an objection or the end of an account, whatever the answer to the open legal questions, with [[Holder-Change-Cases]] |
+| [[Instant-Payment-Basics]] | INS | How an instant payment is sent, answered and credited until there is a result, with [[Instant-Payment-Cases]] |
 | [[Instant-Result-Basics]] | INS | What the payer's bank does with the result of an instant payment, whatever its use of a limit means, with [[Instant-Result-Cases]] |
 | [[Open-Payment-Limit]] | LIM | What an instant payment without a result does to the customer's daily limit, as the owner chose for the lab, with [[Open-Payment-Limit-Cases]] |
 | [[Corridor-Basics]] | MAD COR BKS | What holds for payments with Morocco and for the comparison of books, whatever the answer to the open questions, with [[Corridor-Basic-Cases]] |
