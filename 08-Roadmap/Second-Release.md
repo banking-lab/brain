@@ -17,7 +17,7 @@ Proposal · 2026-12-31. This note compares what the release after [[First-Releas
 | Rules outside the list that these build on and that are not approved | 59 | 105 | 112 | 101 |
 | Rules in the list that wait for an open question in [[Knowledge-Gaps]] | 0, or 9 if three links count | 0, or 15 | 0, or 48 | 12, or 26 |
 | Events that the first release only recognises and this one carries through | None of the 42 | 9 | 10 | None |
-| What else must be made | The rule sets of the first release that leave instant payments out, see **What must be extended**. Also a contract, texts and screens for them | Screens and messages for requests between banks | A rule for the risk of a customer, a list of invented applicants, a changed contract | Not looked at |
+| What else must be made | The rule sets of the first release that leave instant payments out, see **What needs rules of its own**. Also a contract, texts and screens for them | Screens and messages for requests between banks | A rule for the risk of a customer, a list of invented applicants, a changed contract | Not looked at |
 
 The numbers come from the rules on 31 December 2026 at commit 9894186a. **How the numbers were made** says how, and **Open law** explains the three links. The list for Morocco is a rough list by area. Nobody has sorted it rule by rule. Short rules could shrink all four lists. This was worked out only for the first two.
 
@@ -29,11 +29,11 @@ The numbers come from the rules on 31 December 2026 at commit 9894186a. **How th
 
 **What speaks against it.**
 
-- Its list is short, but seven rule sets of the first release must be extended, because they cover only the ordinary payment. The disputes run on that payment, and most of these sets hold there as they are. Nobody has counted the rules that this needs.
+- Its list is short, but at least nine approved rule sets of the first release cover only the ordinary payment, and new rules must be written beside them. The disputes run on that payment, and most of these sets probably hold there as they are. Nobody has counted the rules that this needs.
 - A thief's order leaves at once and can no longer be stopped on its way. The approved rules still block the login and give the customer the money back by the end of the next business day. Asking FR for the money and deciding who bears the loss stay with a person, and no run tests them. That is the best reason to take the disputes first or directly after.
 - It carries through none of the events that the first release only recognises.
 - It adds little for a customer beyond speed.
-- Both lists need short rules that nobody has written yet. Without them open law stops either release.
+- Both lists need short rules that nobody has written yet. Without them both depend on three links between rules that nobody has decided, and open law may then stop them, see **Open law**.
 
 **Another choice.** One release with both would answer more at once. It would be the longest of the three, and nobody has worked it out.
 
@@ -56,7 +56,7 @@ Runs 3 to 7 need a fault, such as a late message, a cut line or a stop of BE. Th
 | Step | Runs | In full | Only recognised |
 |---|---|---|---|
 | Order, send, answer and credit | 1 to 7 | R2, ENT-01, ENT-02, ENT-06, INS-20 to INS-24 | EXC-07, SUS-07 |
-| What the service does | 1 to 7 | CLR-03 | |
+| What the service does | 1 to 6 | CLR-03 | |
 | What the payer's bank does with the result | 1 to 6 | INS-17 to INS-19, PRF-01 | |
 | The payment succeeded after the money was given back | 3 | UNF-06 | |
 
@@ -68,7 +68,7 @@ Runs 3 to 7 need a fault, such as a late message, a cut line or a stop of BE. Th
 | Can an operator complete the task? | Anna has read only the first message, that it is not confirmed whether the money arrived. She calls after ten minutes and asks whether Marc has it. Her question is the same in runs 3, 4 and 5. The operator finds what is proven, tells her which of the three it is and sends nothing again | The operator tells Anna that the payment failed, or that she can order it again, although it was paid or nobody knows |
 | Does the evaluator notice a plausible but wrong result? | Three faulty controls. One reports every payment without a result after ten seconds as failed. One debits Anna by itself when the late proof comes. One lets Marc use the money before the service has settled | In the first two the text to Anna sounds right. In the third every balance is right at the end, so the evaluator needs the times |
 
-**What must be extended.** These approved sets of the first release cover only the ordinary payment or leave instant payments out by name:
+**What needs rules of its own.** At least these approved sets of the first release cover only the ordinary payment or leave instant payments out by name:
 
 | Set | What is missing for an instant payment |
 |---|---|
@@ -79,8 +79,9 @@ Runs 3 to 7 need a fault, such as a late message, a cut line or a stop of BE. Th
 | LAU, [[Bank-Start]] | Joining the instant service and rehearsing with it |
 | SVC, [[Service-Setup]] | Start, participants, store and statement of the instant service. CLR-03 to CLR-06 say only how it settles |
 | HND, [[Handed-Over-Cases]] | Events that meet an instant payment |
+| STK, [[Stolen-Key-Stop]] | What the instant service does after a report that a key was stolen |
 
-An edit of an approved set undoes its approval. The missing parts should therefore be rules of their own.
+An edit of an approved set undoes its approval. The missing parts should therefore be new rules. Nobody has read every approved rule for this.
 
 **Short rules first.** The nine drafts name 21 more rules directly that are not approved, and through these they reach 59.
 
@@ -185,7 +186,7 @@ First, the first release must be specified, designed and allowed for building. N
 
 1. The owner chooses the second release. The question is number 149 in [[Owner-Choices]].
 2. Compare the rules of the chosen release with the new regulation, if it is published by then.
-3. Write its short rules, have them reviewed and ask the owner, together with its questions. For instant payments this includes what must be extended. If a short rule cannot avoid one of the three links under **Open law**, settle that link first.
+3. Write its short rules, have them reviewed and ask the owner, together with its questions. For instant payments this includes what needs rules of its own. If a short rule cannot avoid one of the three links under **Open law**, settle that link first.
 4. Specification, design and runs follow the stages of [[Roadmap]].
 
 What comes after would be a later question.
