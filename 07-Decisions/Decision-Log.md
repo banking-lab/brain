@@ -1,5 +1,17 @@
 # Decision log
 
+## 2026-12-31 — Functional specification of the first release accepted
+
+The owner chose “Accept it with its seven choices” on the question “Accept the functional specification of the first release?”. The text is that of commit cc27be4d6c67c8f31d10349a3f1d4b3bde4a7aa1 in [[First-Release-Behaviour]], [[First-Release-Screens]] and [[First-Release-Parts]]. Afterwards only the line on the state of each note changed. The owner had a summary with the seven choices and what a no would mean, and the summary said that the eleven additions of the text are accepted with it.
+
+Four independent agents read this version before the question and found nothing left to correct: one the runs and the parts, one the screens, one the page for the owner, and one the whole change with the approved rules. This is no legal advice.
+
+The technical design can begin on this text. The acceptance approves no rule, no value in [[First-Run-Values]] and no building. If the text differs from a rule, the rule decides.
+
+## 2026-12-31 — Screens and a program interface in the first release
+
+The owner chose “Screens, plus a program interface” on the question “Choose which ways to use a bank the first release gets”. Customers and staff get screens. A program interface with the same rights lets an AI agent do the operator task. This answers question 61 in [[Owner-Choices]] for the first release. A command line and packages for developers come later or not at all, which is open. The choice approves no rule, no text and no building.
+
 ## 2026-12-31 — Five corrections to the refund limit approved and approvals renewed
 
 The owner chose “Approve and renew” on the question “Approve the five corrections and renew the approvals they touch?”. The corrections had passed the independent review recorded below. They are:
