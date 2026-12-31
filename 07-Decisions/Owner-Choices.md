@@ -38,6 +38,7 @@ A question that was put to the owner stands here until it is answered, so that n
 
 | No. or subject | Asked on | What waits for it |
 |---|---|---|
+| 159, OQ007 | 31 December 2026 | The core of G004, who bears a changed rate at MA without a mistake. Not urgent, and nothing in the first release waits |
 
 ## What exists in the lab
 
