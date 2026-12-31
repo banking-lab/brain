@@ -553,12 +553,13 @@ def main(argv=None):
           f"{len(audit.gaps)} open gaps | structural checks passed")
     if args.amended:
         import amended
-        found, missing, problems = amended.open_citations(ROOT, audit)
-        print("\n".join(problems + amended.describe(found)))
-        print(f"{len(found)} citations to check. A listed one may still be right, and one without a source ID is not listed.")
-        if missing:
-            print("Amending sources without a row in Source-Changes:", ", ".join(missing))
-        return 1 if problems else 2 if found or missing else 0
+        look = amended.Citations(ROOT, audit)
+        lines = amended.describe(look.found)
+        print("\n".join(look.problems + lines))
+        print(f"{len(lines)} places to check. A listed one may still be right, and a citation without a source ID is not listed.")
+        if look.unsorted:
+            print("Amending sources without a row in Source-Changes:", ", ".join(look.unsorted))
+        return 1 if look.problems else 2 if lines or look.unsorted else 0
     verification = audit.verification
     if args.interactions:
         if args.interactions not in audit.defs:

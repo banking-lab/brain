@@ -481,18 +481,22 @@ def amended_citations(root, base, tree):
         with TemporaryDirectory() as folder:
             with tarfile.open(fileobj=io.BytesIO(git(root, "archive", name, text=False))) as archive:
                 archive.extractall(folder)
-            return amended.open_citations(Path(folder), research.Audit(Path(folder), date.today()))
+            return amended.Citations(Path(folder), research.Audit(Path(folder), date.today()))
 
-    (old, old_missing, _), (now, missing, problems) = look(base), look(tree)
-    yield from problems
-    new = amended.describe({key: place for key, place in now.items() if key not in old})
+    old, now = look(base), look(tree)
+    yield from now.problems
+    # A moved line is not new. A second citation of the same article in a note is.
+    new = amended.describe({key: places[len(old.found.get(key, ())):] for key, places in now.found.items()})
     if new:
         more = f" and {len(new) - 8} more" if len(new) > 8 else ""
         yield (f"{'; '.join(new[:8])}{more}. Read the newer text. If it changes what the note says, correct the note. If not, name the "
-               "newer source there and say why.")
-    new = sorted(set(missing) - set(old_missing))
+               "newer source there and say why. If an owner approval rests on the note, use the table of settled places in Source-Changes instead.")
+    new = sorted(set(now.unsorted) - set(old.unsorted))
     if new:
         yield f"Say in Source-Changes which registered source these change, or put a dash: {', '.join(new)}."
+    lost = sorted(old.pairs - now.pairs)
+    if lost:
+        yield f"Source-Changes no longer says that {', '.join(f'{newer} changes {older}' for newer, older in lost)}. Its places are not checked any more."
 
 
 def warn(root, base, staged):
