@@ -41,7 +41,7 @@ Research finding · 31 December 2026 · Question: which day does a payment betwe
 ## What stays open
 
 - Whether a court would follow the recital or the Commission services on Article 5a. The lab needs no answer, because the proposal meets the stricter reading and also the older rules for other transfers.
-- Whether a bank may leave out moves between two accounts of the same person when it tests the limit. One bank does so. Question 162 in [[Owner-Choices]] asks the owner what the lab does.
+- Whether a bank may leave out moves between two accounts of the same person when it tests the limit. One bank does so. Question 163 in [[Owner-Choices]] asks the owner what the lab does.
 - Whether an order at MA that was given with a login can be withdrawn before the debit, which is G019.
 - What a Moroccan bank must do on a closed day. The proposal for MA is a local choice.
 - New EU rules on payment services were adopted in December 2026 and are not in the Official Journal as far as a search on 31 December 2026 showed. They were not compared on this point.
