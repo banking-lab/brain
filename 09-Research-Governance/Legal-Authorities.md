@@ -236,7 +236,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E596 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
 | E597 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E598 | G019 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
-| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of January 2026 was not read for these two articles |
+| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of 2026 in E632 agrees |
 | E600 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E601 | G019 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |
 | E602 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
@@ -249,3 +249,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E624 | G018 | BE | reproduction | unconfirmed | Read on 31 December 2026 | S814 private copy | The official site refused automatic access |
 | E625 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force since 1 October 2016 | - |
 | E626 | G018 | MA | reproduction | unconfirmed | Copy of 2026 | S580 private copy | The ministry's site reset the connection |
+| E630 | G019 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-art5 | The central bank's index also lists amendments, and a later text of Article 5 was not looked for |
+| E632 | G019 | MA | reproduction | applicable | 2026-12-29 | S835, edition of February 2026 with the changes up to law 71.24. E582 shows no later title that names the Code | The official S276 of January 2026 reset the connection on 31 December. The office's own edition of 2020 has the same words, see E644 |
+| E633 | G019 | MA | official | applicable | 2026-12-29 | S258, collection of the central bank | - |
+| E644 | G019 | MA | official | historical | January 2020 edition | S836 Articles 329, 330 and 521 | The edition of 2026 in E632 has the same words |
