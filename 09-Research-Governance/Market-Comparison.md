@@ -116,3 +116,5 @@ Each row compares one first-party publication to the named decision in [[Configu
 | M124 | G017 | K039 | E552 | French consumer accounts, Banque Populaire | different | same | documented | Only the client's individual accounts, after a formal notice |
 | M125 | G017 | K039 | E553 | French consumer accounts, Crédit Agricole | different | unclear | silent | Accounts of which the client is holder, after telling the client |
 | M126 | G017 | K039 | E554 | French private bank accounts, Oddo BHF | different | different | documented | One general balance from individual and collective accounts |
+| M127 | G003 | K040 | E150 | Crelan terms, whole text | different | different | silent | Returns unclear orders of its own customer. Nothing on money that arrives without data about the payer |
+| M128 | G003 | K040 | E151 | SG consumer terms, whole text | different | different | silent | Money received from another bank is credited. Nothing on missing data about the payer |
