@@ -1,6 +1,6 @@
 # First run values
 
-Proposal · 2026-12-30. Many rules leave a value to the run: an opening amount, a time, a name that counts as a match. A verdict that needs a missing value is inconclusive. This sheet gives one value for each that the release in [[First-Release]] needs, so that a design and a judge start from the same facts.
+Proposal · 2026-12-31. Many rules leave a value to the run: an opening amount, a time, a name that counts as a match. A verdict that needs a missing value is inconclusive. This sheet gives one value for each that the release in [[First-Release]] needs, so that a design and a judge start from the same facts.
 
 No value here is approved, and none is a rule. The owner approves them with the plan of a run. A rule that sets a value itself comes before this sheet. All people, names and lists are invented. A run for evaluation can use other values, and they stay outside this vault.
 
@@ -179,8 +179,8 @@ At the end Eva and Luc each have €200 again, because every payment that settle
 | Independent count | At most one second behind the store. It is confirmed every minute, at the end of the run and at the end of the follow-up | OPS-04 |
 | If the record cannot be written | Sign-ins of customers and new orders stop. Payments under way, requests to cancel under HND-02, receipts, blocks and refunds that are due under EXC-07 or SCT-18 go on if only the outside record is affected. If the store itself cannot be written, payments under way wait. Reports, blocks, denials and restrictions are then written down at the desk. [[First-Release-Design-Choices]] names this difference, which the owner accepted with the design. A change of state without its event is reported as a mismatch. The outage record holds only answers that change nothing | OPS-01 |
 | Statement of midnight while the key of the service is stopped | Read out by 10:00 of the next open day, or at the end of the run if that comes first. After that an alert | STK-01, SVC-06 |
-| Answer to N26 | One hour before the last time to send. Compliance decides 30 minutes before that time | CHK-05 |
-| Last test before a deadline of a refund | At 23:00 on its last day. The bank then gives the money back if a statement of the payer is still unclear, or if the proof for holding the refund back is missing | EXC-07 |
+| Answer to N26 | At the latest one hour before the last time to send. If less than an hour is left, N26 asks for an answer as soon as possible. Compliance decides at the latest 30 minutes before that time. A later answer or decision still counts if the order can be sent in time, and the delay is recorded | CHK-05 |
+| Last test before a deadline of a refund | At 23:00 on its last day. The bank then gives the money back if it has verified the payer and a statement is still unclear, or if there is a ground for the refund and the proof for holding it back is missing | EXC-07 |
 | Undelivered alert | Sent again every five minutes | OPS-03 |
 | Response to an alert | Confirm it within 15 minutes and settle it within four hours. After that the next one is called: first operator, second operator, last decision maker. At the service its three people in a fixed order | OPS-03 |
 | Records | Kept for 90 days after the end of the follow-up, then removed within seven days. After a block or a hold ends, seven days to catch up. This covers every store, the outside records, backups and copies that were handed out | OPS-05 |
