@@ -10,7 +10,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 
 ## Already answered
 
-[[Decision-Log]] holds the answers of 30 December 2026.
+[[Decision-Log]] holds the answers of 30 December 2026 and later.
 
 | Letter | Question | Answer | Where |
 |---|---|---|---|
@@ -19,6 +19,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 | C | May businesses hold accounts? | Yes. Rules for an ordinary company and for a sole trader are drafted and not approved | [[Business-Account-Opening]], [[Sole-Trader-Accounts]], [[Account-Mandates]] |
 | 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | Yes, in the first version. Later versions are open | [[First-Release]] |
 | D | How does the lab treat cases where no law or ruling gives a clear answer? | With a careful lab result that the owner picks from suggestions, marked as not legally confirmed | [[Careful-Results]] |
+| 132 to 135 | What does an instant payment without a result do to the daily limit and to the money? | It counts, and no new hold is placed. Answered on 31 December 2026, for the lab and not legally confirmed | [[Open-Payment-Limit]] |
 
 Question A has three smaller parts that are still open:
 
@@ -153,6 +154,8 @@ Question A has three smaller parts that are still open:
 | 118 | May a bank move its own money between the ordinary service, the instant service and its account at FR? | Not in the first version. The approved clearing rules exclude it between the services, and a simulated source adds money where it is needed. A payment can fail at one service while money lies unused at the other | Yes, on open days. Money that lies unused can then help, as at a real bank. The approved clearing rules must change and be approved again | [[Settlement-Money]] |
 
 ## An instant payment without a result
+
+**Answered on 31 December 2026.** The owner chose “Count it, and place no new hold”. That is the suggested text of all four, see [[Decision-Log]]. The rules are LIM-02 and LIM-03 in [[Open-Payment-Limit]].
 
 Four questions of G002 that belong together, see [[Instant-Limit-Law]]. The first release does not need them. Example for all: the customer has a limit of €1,000 a day and has used €900. An instant payment of €50 gets no result in ten seconds, so the €50 is usable again. Then the customer orders €50.01.
 
