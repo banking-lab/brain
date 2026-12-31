@@ -167,7 +167,7 @@ Questions 134 and 135 are questions of law without an answer. Under [[Careful-Re
 
 ## A payment with Morocco without the payer's data
 
-A question of G003, see [[Morocco-Payment-Law]]. The first release does not need it. The law lets a bank keep money while it asks for missing data about the payer. No text that was read sets a number of days. At BE and FR a guideline for banks gives at most five working days, and seven if a third bank is in between. So the number is a choice of the bank inside these limits. Example: €100 arrives on Friday. On the same day the bank notices that neither the payer's address nor another accepted detail is there. The detail comes on Wednesday.
+A question of G003, see [[Morocco-Payment-Law]]. The first release does not need it. As we read it, the law lets a bank keep money while it asks for missing data about the payer. No ruling confirms this. No text that was read sets a number of days. At BE and FR a guideline for banks gives at most five working days, and up to seven days if more than two banks take part. So the number is a choice of the bank inside these limits. Example: €100 arrives on Friday. On the same day the bank notices that neither the payer's address nor another accepted detail is there. The detail comes on Wednesday.
 
 | No. | Question | Suggestion | Other choice | Where |
 |---|---|---|---|---|

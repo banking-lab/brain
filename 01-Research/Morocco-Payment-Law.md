@@ -6,7 +6,7 @@ Research finding · 31 December 2026. G003 asks which bank may hold, release or 
 
 | Part | Answer | From |
 |---|---|---|
-| May the bank of the payee keep money that has arrived while required data are missing? | Yes in BE, FR and MA, as long as it asks for the data and then decides | Law |
+| May the bank of the payee keep money that has arrived while required data are missing? | Yes in BE, FR and MA, as long as it asks for the data and then decides | Law, as read here. No ruling was found |
 | From when must the payee have the money? | At BE and FR from the moment at which the account of the payee's bank is credited, also if the message comes later. If FR is the payee's bank for a payment from MA, no such account exists, and the moment is the booking at FR (a reading of ours). At MA the text can be read in two ways | Law. MA open, G019 |
 | How long, and does it ask first or pay first? | At BE and FR both orders are allowed. No text names a number of days that binds a bank | Choice of the bank, question 136 |
 | Until when can the payer withdraw? | At BE and FR until the bank has received the order, unless a company agreed otherwise. At MA until the payer's account is debited. For an order given with a login another article may say otherwise | Law. The login at MA is open, G019 |
