@@ -68,12 +68,13 @@ def validate():
                 sys.exit(f"Review sensitive or linked path: {path.relative_to(directory)}")
             if path.is_file() and SECRET.search(path.read_bytes()):
                 sys.exit(f"Possible credential in {path.relative_to(directory)}")
+        # The hosted run knows no name, key or setting of the person who starts it. Without this a test could pass here and fail there.
+        environment = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "GITHUB_"))}
+        environment |= {"HOME": directory, "XDG_CONFIG_HOME": directory}
         for args in (["scripts/check_vault.py"], ["scripts/research.py"],
                      ["scripts/shift_left.py", "handoff"], ["scripts/release.py"],
                      ["-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"]):
-            result = subprocess.run([sys.executable, "-B", *args], cwd=directory,
-                                    env={k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "GITHUB_"))},
-                                    stdout=subprocess.PIPE)
+            result = subprocess.run([sys.executable, "-B", *args], cwd=directory, env=environment, stdout=subprocess.PIPE)
             if result.returncode:
                 sys.stderr.buffer.write(result.stdout)
                 sys.exit(result.returncode)

@@ -39,7 +39,7 @@ The owner decided on 30 December 2026 that businesses may hold accounts, see [[D
 |---|---|---|
 | BE | An extract from the register of enterprises (Crossroads Bank) with the enterprise number | A person who works for themselves is an enterprise (S371 I.1). The kind of paper is a local choice |
 | FR | An extract less than three months old from the national register of enterprises (RNE), or from the trade register | The state asks for this paper if the Banque de France has to name a bank (S603). For other requests it is a local choice |
-| MA, trader in the trade register | The number and court of the trade register and the number of the professional tax | S258 circular 5/W/2017 Art 14 |
+| MA, trader in the trade register | The number and court of the trade register and the number of the professional tax | S258 circular 5/W/2017 Art 14. S251 leaves these numbers alone and would add the country that issued a passport |
 | MA, auto-entrepreneur | The number in the national register of auto-entrepreneurs. This person need not be in the trade register | S258 circular 5/W/2017 Art 14, S601 Art 2 and 5 |
 | MA, any other independent work | The number of the professional tax and, for a regulated profession, the paper that allows it | A local choice. The circular asks for the profession and names no paper |
 
@@ -49,9 +49,9 @@ An address at home, a young business or low income is no reason to doubt the tra
 
 ## Deciding on a trader
 
-1. **Same grounds as for a private person.** Use points 1 to 3 of **Opening or refusing** in [[Account-Opening]], which are a freeze, a person or trade that is not checked, and a risk that cannot be controlled. If only the trade is not proved, refuse only the business account. An existing private account goes on. At MA the bank adds the new facts to the record of the person. Compliance decides on the same day whether the missing number makes that record incomplete, because the bank must then report at once (S258 circular 5/W/2017 Art 26).
+1. **Same grounds as for a private person.** Use points 1 to 3 of **Opening or refusing** in [[Account-Opening]], which are a freeze, a person or trade that is not checked, and a risk that cannot be controlled. If only the trade is not proved, refuse only the business account. An existing private account goes on. At MA the bank adds the new facts to the record of the person. Compliance decides on the same day whether the missing number makes that record incomplete, because the bank must then report at once (S258 circular 5/W/2017 Art 26, where S251 would only rename the authority).
 2. **BE, grounds that the law orders.** Point 3 of **Opening or refusing a company** applies to the trader as the person who manages the business. That is a reading. As there, the suggestion is not to ask about convictions.
-3. **Another account.** A private account never leads to a refusal of the business account, and the other way round. The laws allow or imply more. BE may refuse the basic service for enterprises if there is another account that serves the trade. It may refuse the consumer's basic account if there is another payment account. At FR the right to an account ends with any deposit account of one's own. The suggestion is to use none of this.
+3. **Another account.** A private account never leads to a refusal of the business account, and the other way round. The laws allow or imply more. BE may refuse the basic service for enterprises if there is another account that serves the trade. It may refuse the consumer's basic account if there is another payment account in Belgium with the same services. A high balance is no ground any more (S330 Art 9). At FR the right to an account ends with any deposit account of one's own. The suggestion is to use none of this.
 4. **Commercial refusal.** The suggestion is to use none, as for everybody else.
 5. **Open.**
 

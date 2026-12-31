@@ -36,7 +36,7 @@ This note says what a person sees who opens an account online between two statem
 
 - Every view is recorded with person, account, power and time. The record holds no amounts. [[Personal-Data]] says how long it is kept and what the customer can learn from it.
 - A program sees what its person or role sees, with the same values and words. A code or an empty field reveals no more than the screen.
-- Every sign-in to the view asks for strong authentication. EU law would allow less for the balance and the last 90 days. The lab uses no such exception. A session ends after five minutes without activity, as the law asks at BE and FR.
+- Every sign-in to the view asks for strong authentication. EU law would allow less for the balance and the last 90 days. The lab uses no such exception. A session ends after five minutes without activity, as the law asks at BE and FR. One minute before, the bank says so, see **More time** in [[Accessible-Service]].
 - A holder without a login gets the same view on paper at a branch, after the checks of **Who is at the counter** in [[Branch-Orders]], or in a way of **A person who cannot come** there.
 - The view is free.
 

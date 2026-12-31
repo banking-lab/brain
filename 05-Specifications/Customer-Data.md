@@ -25,8 +25,8 @@ A bank checks a person before an account opens. This note says when it looks aga
 The laws ask for current data and set no period today. The values are proposals. For BE and FR they are the longest periods that Regulation (EU) 2024/1624 allows from 10 July 2027 (S523 Art 26).
 
 1. *Every five years.* The period starts with the opening and then with the end of each look. The bank begins six months before it ends.
-2. *Every year.* This holds for a person with a prominent public office and for their relatives and associates, for an account at MA that was opened at a distance until the visit to the branch, for a person who uses a private account for a trade on which a question stayed open, for a person whose last look ended without an answer, and if compliance has recorded a higher risk. The bank begins six months before the year ends, because the reminders and the decision under DAT-07 can take almost five. A trade alone makes nobody yearly. The first year starts on the day on which the person becomes yearly. The five years apply again from the end of the first look that finds none of these reasons any more.
-3. *At once.* The bank looks at the facts concerned when it learns of a new name, address, country, nationality or public office, when a document expires, when a message comes back, or when an alert shows that the data no longer fit. If the change touches the risk, compliance decides whether the whole look is due.
+2. *Every year.* This holds for a person with a prominent public office and for their relatives and associates, for an account at MA that was opened at a distance until the visit to the branch, for a person who uses a private account for a trade on which a question stayed open, for a person whose last look ended without an answer, and if the customer has the higher level of [[Customer-Risk]]. After a report to the unit, point 3 of **What the level changes** there says how this look is done without a warning. The bank begins six months before the year ends, because the reminders and the decision under DAT-07 can take almost five. A trade alone makes nobody yearly. The first year starts on the day on which the person becomes yearly. The five years apply again from the end of the first look that finds none of these reasons any more.
+3. *At once.* The bank looks at the facts concerned when it learns of a new name, address, country, nationality or public office, when a document expires, when a message comes back, or when an alert shows that the data no longer fit. If the change touches the risk, compliance decides whether the whole look is due, and RSK-05 in [[Customer-Risk]] decides about the level.
 4. *With a tax question.* If the bank has to ask about the tax residence under DAT-06 at BE or FR, it takes the fact into account for the other data in the same calendar year (S520 Art 35, S335 R. 561‑12).
 
 A look that nobody began in time, or that is overdue, opens a case for the bank. It changes nothing for the customer.
@@ -66,7 +66,7 @@ A look that nobody began in time, or that is overdue, opens a case for the bank.
 4. *Tax.* A new country makes the statement on tax residence doubtful. DAT-06 applies.
 5. *MA, the holder leaves.* **When a holder leaves Morocco** applies from the moment at which the bank knows of the move. The bank asks at once where the holder is now resident for tax.
 6. *MA, the holder comes to live there.* REVIEW records the new status in the same way. Nothing stops meanwhile that was allowed before.
-7. *Help with a move.* What BE and FR owe a consumer who opens an account in the other country is not covered here, see [[Product-Coverage]].
+7. *Help with a move.* What a bank gives a person who wants an account in another country is in [[Moving-Abroad]].
 
 ## When a holder leaves Morocco
 
@@ -96,12 +96,12 @@ At all three banks the law asks for this fact, so it belongs to the first versio
 ## No answer
 
 1. *First question.* The person has ten business days after it was delivered. If they show that a paper will come later, two operators can give ten more once.
-2. *Reminders.* Once a month, at most three times. The last one says plainly what can follow. Somebody who cannot come or cannot read gets the help in **A person who cannot come** of [[Branch-Orders]], and the time waits as it says there.
+2. *Reminders.* Once a month, at most three times. The last one says plainly what can follow. Somebody who cannot come or cannot read gets the help in **A person who cannot come** of [[Branch-Orders]], and the time waits as it says there. For a person who cannot use the text **More time** in [[Accessible-Service]] says when it counts as delivered.
 3. *Decision.* If the month after the last reminder ends without an answer, compliance decides within ten business days and records why. Use the first line that fits.
    - A fact that the law requires is known to be wrong or missing, and it leaves open who the person is. **Doubt about the holder** begins with its first step.
    - Purpose, origin of the money, public office or, at MA, the address can no longer be established, and the risk cannot be controlled without it. **The law forbids to go on** below applies. That only a fact of this weight counts is a reading. The laws name the facts and not this limit.
    - In every other case the look ends without an answer. The account works, and the person becomes yearly.
-4. *Suspicion.* Silence alone is none. In the first two lines compliance also decides the same day whether to report one. MA reports at once if it ends the relationship for this reason (S258 circular 5/W/2017 Art 26).
+4. *Suspicion.* Silence alone is none. In the first two lines compliance also decides the same day whether to report one. MA reports at once if it ends the relationship for this reason (S258 circular 5/W/2017 Art 26). S251 would change only the name of the authority that gets the report.
 5. *Not delivered.* INF-09 says how the bank tries again. The person's time does not run. If no way is left, compliance decides as in point 3 within ten business days after the last failure.
 6. *One of several.* Silence of one joint holder changes nothing for the others in the third line of point 3. In the first two, point 5 of **Doubt about the holder** applies. Silence of an agent touches only the power of that agent, and **End by the bank** in [[Account-Mandates]] applies in place of point 3.
 

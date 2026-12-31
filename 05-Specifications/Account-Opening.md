@@ -6,7 +6,7 @@ The made-up customers of the first release are admitted under CUS-01 and CUS-02 
 
 The other rules start from an account that exists. This note covers the time before that, from a person's request until the first payment may run. It covers payment accounts for private persons at BE, FR and MA. Businesses may hold accounts too, as the owner decided on 30 December 2026, see [[Decision-Log]]. How an ordinary company opens one is in [[Business-Account-Opening]], which uses OPN-08, OPN-09, OPN-11 and OPN-12 and takes the place of the others. How a person who trades in their own name opens one is in [[Sole-Trader-Accounts]], which uses OPN-01, OPN-02 and OPN-08 to OPN-12 and takes the place of OPN-03 to OPN-07. How an ordinary association opens one is in [[Association-Accounts]], which extends the rules for companies. For any other business no rule exists yet. The owner has not decided whether children may hold accounts. Sources and limits are in [[Account-Opening-Evidence]]. Public cases are in [[Account-Opening-Cases]].
 
-**Words used here.** A *basic account* is the account that BE must offer under S371 VII.57, or that FR opens after the Banque de France has named it. An *ordinary account* is any other payment account. A person is *checked* when the bank has established who they are, has verified it against evidence, and knows what the account is for. For a person with a prominent public office it also needs the steps under **Prominent public office**.
+**Words used here.** A *basic account* is the account that BE must offer under S371 VII.57, as changed by S330, or that FR opens after the Banque de France has named it. An *ordinary account* is any other payment account. A person is *checked* when the bank has established who they are, has verified it against evidence, and knows what the account is for. For a person with a prominent public office it also needs the steps under **Prominent public office**.
 
 **Counting.** Day 1 is the first open business day of the bank after the event. The last day is included. A step due on a day may be taken until that day ends. The French period of 15 days in OPN-06 counts every calendar day. Its day 1 is the next calendar day, and it may end on a day when the bank is closed.
 
@@ -35,6 +35,8 @@ The other rules start from an account that exists. This note covers the time bef
 
 **Prominent public office.** Every bank asks before opening whether the person holds such an office or is a close relative or associate of someone who does. If so, the person is checked only when the origin of the money and wealth is established and the opening is approved. At BE a senior manager approves, at FR a member of the executive body or someone it has authorised, and at MA the management body (S520 Art 41, S335 R. 561‑20‑2, S258 directive 2/W/2019 Art 7, with S253 Art 4 for relatives and associates). Closer monitoring follows. The office alone is no reason to refuse. The approval may be withheld only for the risk in point 3 of the list, with the same record. If it is still missing at the time limit, point 2 applies.
 
+**Risk.** Before the account opens it gets a level of risk under RSK-02 in [[Customer-Risk]]. The level alone is no reason to refuse or to wait. Only a customer of BE or FR with a link to a listed country can need an approval first. Point 8 of **The level at the start** there says when.
+
 **Personal data.** Before the person hands over any data, the bank gives the text of PDA-01 in [[Personal-Data]]. How long the data of a refused or lapsed request are kept is there too.
 
 **Tax residence.** The person signs a statement on where they are resident for tax. What it holds, and what follows if it is missing, is in **Tax residence** of [[Customer-Data]]. A person without it is not checked.
@@ -49,7 +51,7 @@ The other rules start from an account that exists. This note covers the time bef
 
 | Bank | The person has the right if | Another account |
 |---|---|---|
-| BE | They are a consumer who lives legally in a member state of the European Union, or a Belgian outside it who was removed from the population register less than ten years ago | BE may refuse if the person has another payment account in Belgium with the same services, or an account with an average yearly balance above €10,000. It ignores an account that the person declares will be closed. A signed declaration is enough evidence |
+| BE | They are a consumer who lives legally in a member state of the European Union, or a Belgian outside it who was removed from the population register less than ten years ago | BE may refuse if the person has another payment account in Belgium with the same services. A high balance is no ground any more since 24 December 2026 (S330 Art 9). It ignores an account that the person declares will be closed. A signed declaration is enough evidence |
 | FR | They have no individual deposit account in France and are domiciled in France, live legally in another member state, or are French and live abroad | A joint account does not count. A sole account that the bank is ending stops counting when the person receives that decision (S335 R. 312‑6). An account outside France does not count |
 | MA | They have no sight account, a bank refused one that they had asked for by registered letter with proof of receipt, and Bank Al-Maghrib finds the refusal unfounded | Any sight account ends the right. S258 also tells banks to open accounts for people who have none, without a first deposit (directive 4/G/10). It does not say whether a bank may refuse such a person |
 
@@ -63,13 +65,15 @@ The other rules start from an account that exists. This note covers the time bef
 6. **Commercial refusal of an ordinary account.** FR may refuse because the person can go to the Banque de France. BE and MA may also have such grounds. The suggestion is to use none, so this point never applies unless the owner decides otherwise.
 7. **Open.**
 
-The following facts are never a reason to refuse. They are debt settlement or a credit agreement at BE, an entry in the payment incident files at FR, a joint account at FR, no first deposit at MA and refusal of any additional service. A past fraud conviction is a ground for BE to end a basic account but is not on its list of grounds to refuse one. BE therefore opens, and does not later end the account for a conviction that it knew when it opened. This is a cautious reading.
+The following facts are never a reason to refuse. They are debt settlement or a credit agreement at BE, an entry in the payment incident files at FR, a joint account at FR, no first deposit at MA and refusal of any additional service. A need, a helper, slowness or a missing language is never one either, see **Able to decide** in [[Accessible-Service]]. A past fraud conviction is a ground for BE to end a basic account but is not on its list of grounds to refuse one. BE therefore opens, and does not later end the account for a conviction that it knew when it opened. This is a cautious reading.
 
 ## What a refusal must say
 
+The person gets the text in a way that they can use, as **Able to decide** in [[Accessible-Service]] says.
+
 | Bank | Content |
 |---|---|
-| BE, basic account | The specific reason, written on the request form, the complaint and appeal routes, and the contact details of the complaints body and the supervising ministry. BE also sends its decision to the complaints body without delay, and to a debt mediator if there is one |
+| BE, basic account | The specific reason, written on the request form, the complaint and appeal routes, and the contact details of the complaints body and the supervising ministry. The law itself asks for writing and no charge (S330 Art 9). BE also sends its decision to the complaints body without delay, and to a debt mediator if there is one |
 | BE, ordinary account | The reason, that a basic account exists and how to ask for one. The offer is a local choice |
 | FR, person with the right | The reason, on paper, and a certificate of refusal. The bank says that the Banque de France can name another bank and offers to send the request there for the person |
 | FR, person without the right in the table above | The reason only. The Banque de France names a bank only for people who have the right, so the text does not send the person there |
@@ -94,7 +98,7 @@ If the period at BE ends while the person is not checked, point 2 applies and a 
 
 Points 4 to 6 of the list no longer apply to a named bank.
 
-- **FR.** It must offer the basic services of S335 D. 312‑5‑1 free of charge. If point 2 applies it opens nothing and tells the Banque de France why (S335 L. 561‑8 and R. 312‑8‑1). If identity and purpose are established, but point 3 applies, the approval for a prominent public office is missing or withheld, or a possible freeze match is not settled, it opens nothing yet and escalates to REVIEW before the limit. L. 561‑8 names only identity and purpose. The naming lapses if the person does not answer within six months (R. 312‑7‑1).
+- **FR.** It must offer the basic services of S335 D. 312‑5‑1 free of charge. If point 2 applies it opens nothing and tells the Banque de France why (S335 L. 561‑8 and R. 312‑8‑1). If identity and purpose are established, but point 3 applies, the approval for a prominent public office or for a listed country is missing or withheld, or a possible freeze match is not settled, it opens nothing yet and escalates to REVIEW before the limit. L. 561‑8 names only identity and purpose. The naming lapses if the person does not answer within six months (R. 312‑7‑1).
 - **BE.** The decision of the complaints body binds the bank. If point 1, 2 or 3 applies, BE opens nothing, tells that body as far as secrecy allows and escalates the conflict to REVIEW at once. The texts do not say which duty prevails.
 - **MA.** If point 1, 2 or 3 applies, the bank opens nothing and tells Bank Al-Maghrib why, as far as secrecy allows. The bank may limit the account to cash services. The suggestion is not to use this limit, because the lab tests payments. If the limit is set, refuse transfer orders as a service that the account does not have.
 
@@ -102,7 +106,7 @@ Points 4 to 6 of the list no longer apply to a named bank.
 
 | Situation | Money in | Money out |
 |---|---|---|
-| BE and FR | Allowed | Allowed up to the available balance. A basic account at BE may never go below zero |
+| BE and FR | Allowed | Allowed up to the available balance. A basic account at BE may never go below zero, also not through a fee or a compensation (S330 Art 8) |
 | FR, opened with the minister's authorisation | The freeze is recorded under ACC-08 and each credit follows ACC-27 | Only what the authorisation allows. ACC-01 refuses everything else |
 | MA, opened at a branch | Allowed | Allowed up to the available balance |
 | MA, opened at a distance from within Morocco | Allowed | Refused, with no payment instrument, until the person has come to the branch, identity is confirmed there, the interview report is signed and the further documents are complete. A visit that ends without these changes nothing. If the person cannot come, point 3 of **Closing before the visit** applies in the same way while the account is open. The bank says this before the opening |
@@ -112,7 +116,7 @@ MA's ban on money out comes from its model agreement of 2016. A letter of 2020 a
 
 A payment that arrives before the account opens has no account to go to. The receiving bank treats it under the rule of its product for an unknown account, and never keeps it for the person who asked. A return that has started is not stopped because an account opens later.
 
-A basic account at BE may cost the customer at most €12 a year. MA may charge nothing for six months while an account has had no credit. The lab charges no fees, so both hold.
+A basic account at BE may cost the customer at most €12 a year. S330 Art 8 lets a higher limit be set for a customer with a high average balance, at most twice as much. MA may charge nothing for six months while an account has had no credit. The lab charges no fees, so both hold.
 
 A suspicion or a possible listed name that comes up after the opening follows [[Stopped-Payments]].
 
@@ -147,7 +151,7 @@ If the bank ends the account itself, the same condition applies to the payout.
 | Choice | Suggestion | Alternative |
 |---|---|---|
 | Commercial refusal of an ordinary account | None. Every person who passes the checks gets an account | Let each bank list its grounds. FR then depends on the Banque de France route |
-| BE refuses a basic account because of another account or savings | Do not use it | Use it. Every refusal then needs evidence of the other account |
+| BE refuses a basic account because of another account | Do not use it | Use it. Every refusal then needs evidence of the other account |
 | MA time to decide, and an ordinary account at BE | Ten business days | Another period, stated to the customer |
 | Time before an unfinished request lapses | Six months | Another period |
 | Time to prove identity after a later doubt | Ten business days, once ten more | Another period. A longer one keeps a real holder blocked for longer |
