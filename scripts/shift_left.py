@@ -358,6 +358,9 @@ def main():
             print(hint)
         return
     if args.command == "next":
+        # First, because the hosted run repeats this every day and nobody else counts the days.
+        import approvals
+        approvals.show_warnings(approvals.lapsing(ROOT), "Approvals that lapse")
         tasks = json.loads((ROOT / QUEUE).read_text())
         task = select(tasks, known_rules(ROOT))
         if not task:

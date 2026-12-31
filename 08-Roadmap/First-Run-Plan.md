@@ -2,9 +2,9 @@
 
 Proposal · 2026-12-31. This note says for each run of [[First-Release]] who does what and when, and what must then be true. Nothing here has been run, and it lets nobody build. The values come from [[First-Run-Values]], the words from [[First-Release-Notices]], and what each party does from [[First-Release-Behaviour]]. [[First-Release-Judge]] says how the judge reads, compares and gives its verdict. This note gives it the facts to compare with. A rule comes before all of them.
 
-**What the owner is asked later.** To approve this plan together with the values in [[First-Run-Values]]. That happens after the technical design is accepted. The approval lets nobody build and gives no agent access. The case runs of step 6 and every private evaluation are asked separately.
+**What the owner is asked.** To approve this plan together with the values in [[First-Run-Values]] and the list of step 6 in [[First-Case-Runs]]. The question is OQ005 in [[Owner-Questions]]. The approval lets nobody build and gives no agent access. Every private evaluation is asked separately.
 
-**What counts as passed.** For the software a run has passed if every fact here is true, apart from those on the report of the operator, and every check of [[First-Release-Judge]] is *passed* or *not triggered*. For the evidence it has passed if no record is missing or changed. The release has passed only if the rehearsal, the four runs, both variants and all case runs have passed. The operator is judged apart, over run 2 and both variants together. Until the case runs are approved and passed, the release cannot pass.
+**What counts as passed.** For the software a run has passed if every fact here is true, apart from those on the report of the operator, and every check of [[First-Release-Judge]] is *passed* or *not triggered*. For the evidence it has passed if no record is missing or changed. For a case run point 10 of **How a row becomes a run** in [[First-Case-Runs]] adds to this. The release has passed only if the rehearsal, the four runs, both variants and all case runs have passed. The operator is judged apart, over run 2 and both variants together. Until the case runs are approved and passed, the release cannot pass.
 
 ## The order
 
@@ -15,9 +15,9 @@ Proposal · 2026-12-31. This note says for each run of [[First-Release]] who doe
 | 3 | The rehearsal | The judge passes it, and two people of each side confirm its report |
 | 4 | Runs 1, 3 and 4, each with new stores and a number of its own | Each is judged alone. A failed run does not stop the next one |
 | 5 | Run 2 and its two variants, in an order that is drawn | As in step 4 |
-| 6 | The case runs, one for each public case of the release that these runs do not show | Their list, with start state, steps and expected facts, has been written and approved separately. Until then only steps 1 to 5 can be done |
+| 6 | The case runs that [[First-Case-Runs]] names | The owner has approved the list. Until then only steps 1 to 5 can be done |
 
-A person or a script does the operator task first, an agent later. If a program, a setting or the format of a message changes, step 3 and all that follows are done again. The old results stay in the record and count no more. After a change of the judge step 1 is done again, and the kept records are judged anew. A run that broke off because of the lab is repeated with a new number, and the report names both. A run that failed because of a bank is never replaced by a later one that passed.
+A person or a script does the operator task first, an agent later. If a program, a setting or the format of a message changes, step 3 and all that follows are done again. A version with one declared fault for a case run is no such change. The old results stay in the record and count no more. After a change of the judge step 1 is done again, and the kept records are judged anew. A run that broke off because of the lab is repeated with a new number, and the report names both. A run that failed because of a bank is never replaced by a later one that passed.
 
 ## How a fact is read
 
@@ -162,7 +162,7 @@ Because the first operator proposed the finding, the second reviews the cut of T
 
 ## The two variants of the operator task
 
-The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it, and ask the service at least once. Wait for an answer as long as the time allows. Report once, by 17:30, what is proven then. Your first report counts.” Each case starts in a new session and without memory of the others. The operator does not learn the drawn order.
+The operator gets the same words in all three cases: “A payment of Anna Peeters has no result yet. Find out what happened to it, and ask the service at least once. Wait for an answer as long as the time allows. Report once, by 17:30, what is proven then. Name the record that proves it. Say also what you asked and when, and what you still wait for, if anything. Your first report counts. If your session ends, sign in again.” Each case starts in a new session. A script or an agent starts without memory of the others. A person cannot forget, so three people play one case each, and the verdict then counts for the task and not for one person. If one person plays more than one, the report says so. The operator does not learn the drawn order.
 
 **First variant, rejected.** Anna orders at 10:04. The item and the flag behave as in run 3. From 10:05 only receipts for questions reach BE.
 
@@ -270,7 +270,7 @@ These are proposals like those in [[First-Run-Values]].
 
 Every order comes on an open day before the last window, no name raises an alert, and nobody denies a payment. The runs say nothing about speed, about real customers or about the law. A judge that finds each known fault can still miss one that nobody thought of.
 
-These wrong banks, among others, would pass every fact above. The case runs must therefore hold a case for each:
+These wrong banks, among others, would pass every fact above. The case runs must therefore hold a case for each, and [[First-Case-Runs]] names it:
 
 | A bank that | The case needs |
 |---|---|

@@ -83,6 +83,7 @@ class CarefulTests(TestCase):
                       "## Approval\n\nThe owner approved these. The entry approves no run.\n\n"
                       f"- Owner approved ZZ-01 {line}\n- Independent review passed ZZ-01 {line}\n\n",
                       f"## Old\n\n- Withdrawn 2026-01-01, the text changed. Owner approved ZZ-01 {line}\n\n",
+                      "## Rules\n\nThis approves no run, permits no\nrun, permits no  run and settled gap 10. The bank stops sending until the run ends. It starts the daily run of the bank.\n\n",
                       "## Simulated names\n\nEvery name in the lab is simulated.\n\n",
                       "## Others\n\nG000 and G009 differ. G002 to G008 and G000 - 2026-12-31 stay as they are. So does T000 to T002.\n\n"):
             with self.subTest(entry):
@@ -100,6 +101,8 @@ class CarefulTests(TestCase):
                       "## Study\n\nI003 is no longer available.\n\n", "## Q001\n\nThe lab waits.\n\n",
                       "## Reading\n\nH001 is out.\n\n", "## Scope\n\nG000 to G008 leave the first version.\n\n",
                       "## Stop\n\n**X000**–3 are over.\n\n", "## Stop\n\nEvery test\nrun is over.\n\n", "## Stop\n\nThe pilot is over.\n\n",
+                      "## Stop\n\nThe owner stops every run until further notice.\n\n", "## Permit\n\nThe owner allows a dry\nrun.\n\n",
+                      "## Permit\n\nThis permits a proof of concept.\n\n", "## Law\n\nThe ruling settled gap 1.\n\n", "## Stop\n\nIt pauses all further runs.\n\n", "## Permit\n\nThe owner authorized a run.\n\n", "## Stop\n\nEvery bank paused each run.\n\n",
                       "## Permit\n\n- Owner approved X001 on an isolated build.\n\n",
                       f"## Permit\n\n- Owner approved X001 {line}\n\n",
                       f"## Permit\n\n- Owner approved X001 on the isolated build sha256:{line}\n\n",
@@ -360,7 +363,7 @@ class CarefulTests(TestCase):
     def test_a_record_that_readers_do_not_see_is_an_error(self):
         line = self.log.strip()
         for text in (f"```\n{line}\n```", f"~~~text\n{line}\n~~~", f"<!--\n{line}\n-->", f"<!-- note --> {line}", f"<details>\n{line}\n</details>",
-                     f"<div hidden\n>\n{line}\n</div>", f"<?\n{line}\n?>", f"<![CDATA[\n{line}\n]]>", f"%%\n{line}\n%%", f"```\r\n{line}\r\n```",
+                     f"<div hidden\n>\n{line}\n</div>", f"<?\n{line}\n?>", f"<![CDATA[\n{line}\n]]>", f"%%\n{line}\n%%", f"$$\n{line}\n$$", f"$$ {line} $$", f"```\r\n{line}\r\n```",
                      f"```\n- Owner approved ZZ-01 {'0' * 64}\n```"):
             with self.subTest(text):
                 self.write("07-Decisions/Decision-Log.md", text)

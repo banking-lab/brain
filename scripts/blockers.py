@@ -25,7 +25,9 @@ else:
     from interpretation import Interpretation
 
 # An entry can permit or stop a run without naming the plan.
-EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental"
+EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental" \
+    r"|\b(?:dry[\s-]+run|proof[\s-]+of[\s-]+concept|prototype)s?\b" \
+    r"|\b(?:(?:allow|halt|suspend)(?:s|ed|ing)?|permit(?:s|ted|ting)?|(?:authori[sz]|paus)(?:e|es|ed|ing)|stop(?:s|ped|ping)?|forb[ia]d(?:e|s|den|ding)?|ban(?:s|ned|ning)?)\s+(?:(?:every|all|any|each|an?|the|this|that|these|those|further|more)\s+){0,2}(?:(?!no\b)\w+\s+)?runs?\b"
 # "G001 to G008" names each gap in it.
 SPAN = re.compile(r"\b([GHIQX])([0-9]{3,})(?:\s*(?:[-–—]|\.\.+)\s*|\s+(?:up\s+)?(?:to|through|until)\s+)(?:\1)?([0-9]{1,4})\b", re.I)
 
@@ -203,6 +205,8 @@ class Blockers:
         """Decisions that can permit, limit or stop an experiment for this question. Others leave its evidence alone."""
         keys = {gap, *self.plans[gap], *self.implementations[gap], *self.options[gap], *self.investigations.questions[gap]}
         named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(keys))) + r")\b|" + EXPERIMENT, re.I)
+        # "Gap 2" is G002.
+        named = re.compile(rf"{named.pattern}|\bgap\s+0*{int(gap[1:])}\b", re.I)
         lines = "\n".join(line for line in without_records(self.audit.log).splitlines() if line.strip())
         return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry) or any(in_span(key, entry) for key in keys)]
 
