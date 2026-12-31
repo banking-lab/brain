@@ -65,7 +65,8 @@ def finish(args):
     base = git("rev-parse", "FETCH_HEAD")
     require(head != base and git("merge-base", head, base) == base, "Update from main and review the task again.")
     git("diff", "--check", base, head)
-    subprocess.run([sys.executable, "-B", "scripts/shift_left.py", "delivery", base], check=True)
+    subprocess.run([sys.executable, "-B", "scripts/shift_left.py", "delivery", base,
+                    *([] if args.merge_reviewed else ["--push"])], check=True)
     subprocess.run([sys.executable, "-B", "scripts/validate.py", head], check=True)
     if not args.merge_reviewed:
         subprocess.run(["git", "push", "-u", "origin", f"HEAD:refs/heads/{branch}"], check=True)

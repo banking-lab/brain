@@ -21,7 +21,7 @@ Run `python3 -B scripts/research.py --draft 05-Specifications/Instant-Transfers.
 | proof | Separate acceptance, settlement and actual availability. Identify which actor can attest to each. Try contradictory results in both orders. |
 | capacity | Trace another order during uncertainty, after each result and over rollover. Include concurrency and unrelated holds. At booking distinguish fresh capacity from this order’s own reservation. With exactly the principal available before reservation, book once and replay after available funds reach zero. Lookup must precede any new funding test. |
 | inquiry | Trace the original path, non-delivery, cached response, forwarding, silence and retries. Check which actions cannot wait. |
-| recovery | Reverse the order of result and posting. Replay after restart. Distinguish correction of error, existence of a claim and authority for the collection method. Replay after spending and check for duplicate effects. |
+| recovery | Reverse the order of result and posting. Replay after restart. Distinguish correction of error, existence of a claim and authority for the collection method. Replay after spending and check for duplicate effects. If a sentence gives money back, by a refund, the end of a hold, a payable that goes back or a denied agreement, list every other sentence in any note that can give money back for the same payment. Run each pair in both orders with amounts. The text must say what happens if the money is already back. |
 | consent | Change terms, payee, limits and route between verification, authorization, receipt and dispatch. Identify when consent must be renewed. |
 
 ## After indexing

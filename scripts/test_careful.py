@@ -93,7 +93,7 @@ class CarefulTests(TestCase):
         self.assertTrue(audit.errors)
 
     def test_no_result_without_the_owner_or_after_a_change(self):
-        for change in (lambda: self.pick("0" * 64), lambda: self.pick(mark="- Withdrawn: "),
+        for change in (lambda: self.pick("0" * 64), lambda: self.pick(mark="- Withdrawn, the text changed. "),
                        lambda: self.pick(mark="- An agent says: "),
                        lambda: self.gov("Careful-Results", ROW.replace("Pay at once", "Pay later"))):
             self.pick()
@@ -307,7 +307,29 @@ class CarefulTests(TestCase):
         self.assertEqual(approvals.unclear(self.log), {})
         self.assertTrue(approvals.unclear(self.log.replace("picked", "approved")))
         self.assertIn("drops the owner's pick", "".join(approvals.log_warnings(self.log, "# Decisions")))
-        self.assertEqual(list(approvals.log_warnings(self.log, self.log.replace("- Owner", "- Withdrawn. Owner"))), [])
+        gone = self.log.replace("- Owner", "- Withdrawn, a ruling of 3 May answers it. Owner")
+        found = list(approvals.log_warnings(self.log, gone))
+        self.assertEqual(len(found), 1)
+        self.assertIn("LR001 for ZZ-01, a ruling of 3 May answers it. Read whether", found[0])
+        self.assertEqual(list(approvals.log_warnings(gone, gone + "More\n")), [])
+
+    def test_a_withdrawn_pick_gives_a_reason(self):
+        for start, wrong in (("- Withdrawn. ", True), ("- Withdrawn: ", True), ("- Withdrawn 2026-01-01. ", True), ("- Withdrawn, wrong. ", True), ("- Withdrawn. _", True),
+                             ("- Withdrawn 2026-01-01, a ruling answers it. ", False)):
+            with self.subTest(start):
+                self.write("07-Decisions/Decision-Log.md", self.log.replace("- Owner", start + "Owner"))
+                self.assertEqual(any("gives no reason" in e for e in self.audit().errors), wrong)
+
+    def test_a_record_that_readers_do_not_see_is_an_error(self):
+        line = self.log.strip()
+        for text in (f"```\n{line}\n```", f"~~~text\n{line}\n~~~", f"<!--\n{line}\n-->", f"<!-- note --> {line}", f"<details>\n{line}\n</details>",
+                     f"<div hidden\n>\n{line}\n</div>", f"<?\n{line}\n?>", f"<![CDATA[\n{line}\n]]>", f"%%\n{line}\n%%", f"```\r\n{line}\r\n```",
+                     f"```\n- Owner approved ZZ-01 {'0' * 64}\n```"):
+            with self.subTest(text):
+                self.write("07-Decisions/Decision-Log.md", text)
+                self.assertTrue(any("would count unseen" in e for e in self.audit().errors))
+        self.write("07-Decisions/Decision-Log.md", line + "\n\nWrite `<!-- x -->` or `--ready`. Two < three > one.\n")
+        self.assertFalse(any("unseen" in e for e in self.audit().errors))
 
 
 class PickRecordTests(TestCase):
