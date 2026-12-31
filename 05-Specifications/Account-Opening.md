@@ -63,9 +63,11 @@ The other rules start from an account that exists. This note covers the time bef
 6. **Commercial refusal of an ordinary account.** FR may refuse because the person can go to the Banque de France. BE and MA may also have such grounds. The suggestion is to use none, so this point never applies unless the owner decides otherwise.
 7. **Open.**
 
-The following facts are never a reason to refuse. They are debt settlement or a credit agreement at BE, an entry in the payment incident files at FR, a joint account at FR, no first deposit at MA and refusal of any additional service. A past fraud conviction is a ground for BE to end a basic account but is not on its list of grounds to refuse one. BE therefore opens, and does not later end the account for a conviction that it knew when it opened. This is a cautious reading.
+The following facts are never a reason to refuse. They are debt settlement or a credit agreement at BE, an entry in the payment incident files at FR, a joint account at FR, no first deposit at MA and refusal of any additional service. A need, a helper, slowness or a missing language is never one either, see **Able to decide** in [[Accessible-Service]]. A past fraud conviction is a ground for BE to end a basic account but is not on its list of grounds to refuse one. BE therefore opens, and does not later end the account for a conviction that it knew when it opened. This is a cautious reading.
 
 ## What a refusal must say
+
+The person gets the text in a way that they can use, as **Able to decide** in [[Accessible-Service]] says.
 
 | Bank | Content |
 |---|---|

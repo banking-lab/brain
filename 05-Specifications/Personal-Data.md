@@ -132,6 +132,7 @@ Every download, copy and answer under this note ends with the same sentences, fo
 | A tip under [[Outside-Requests]] that led to no check of a customer or payment, also about somebody who is no customer. After a check the first line of this table applies | One year after the decision, as a proposal | The same | The same |
 | A confirmation and its number under [[Outside-Requests]] | Five years after its issue, as a proposal | The same | The same |
 | A request under this note with its answer | Five years after the answer, as a proposal | The same | The same |
+| The way in which the person wants texts and talks, without a reason | Until the person ends it. What proves how a text was given stays with that text, see [[Accessible-Service]] | The same | The same |
 | An objection to advertising | As long as the bank holds anything about the person | The same | The same |
 
 - If one piece of data belongs to two lines, the later day counts, and only for the purpose of that line.
