@@ -1,6 +1,6 @@
 # Account mandate public cases
 
-Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the holder Noor has a sole account at BE with €200, Sam is an adult without a power, an ordinary payment is €50 and every date is an open day. Lina and Omar hold a joint account that is recorded as “each alone”. Atlas is a company. All names are invented. See [[Account-Mandates]] for the rules and [[Account-Mandate-Evidence]] for sources.
+Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the holder Noor has a sole account at BE with €200, Sam is an adult without a power, an ordinary payment is €50 and every date is an open day. Lina and Omar hold a joint account that is recorded as “each alone”. Atlas is a company. All names are invented. See [[Account-Mandates]] for the rules and [[Account-Mandate-Evidence]] for sources, also for the change of the Moroccan circular in November 2026 (S251).
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|

@@ -284,13 +284,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-28 UNF-06 | [[Wrong-Account-Cases]] |
 | OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | ACC-15 ACC-30 | [[Account-Opening-Cases]] |
 | OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S251 S253 S250 S624 S626 | OPN-01 DAT-06 | [[Account-Opening-Cases]] |
-| OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
-| OPN-04 | [[Account-Opening]] | mixed | S371 S520 S521 S522 S335 S253 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
-| OPN-05 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
+| OPN-03 | [[Account-Opening]] | mixed | S371 S330 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
+| OPN-04 | [[Account-Opening]] | mixed | S371 S330 S520 S521 S522 S335 S253 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
+| OPN-05 | [[Account-Opening]] | mixed | S371 S330 S520 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
 | OPN-06 | [[Account-Opening]] | mixed | S371 S521 S335 | OPN-01 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
 | OPN-07 | [[Account-Opening]] | mixed | S335 S371 S258 | OPN-02 OPN-04 OPN-05 | [[Account-Opening-Cases]] |
 | OPN-08 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-02 OPN-04 CFG-05 | [[Account-Opening-Cases]] |
-| OPN-09 | [[Account-Opening]] | mixed | S371 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-08 ACC-27 ACC-32 ACC-31 SCT-12 MAD-16 MAD-05 SUS-02 SUS-05 | [[Account-Opening-Cases]] |
+| OPN-09 | [[Account-Opening]] | mixed | S371 S330 S258 S250 | OPN-08 ACC-01 ACC-02 ACC-03 ACC-07 ACC-08 ACC-27 ACC-32 ACC-31 SCT-12 MAD-16 MAD-05 SUS-02 SUS-05 | [[Account-Opening-Cases]] |
 | OPN-10 | [[Account-Opening]] | mixed | S524 S526 | OPN-08 | [[Account-Opening-Cases]] |
 | OPN-11 | [[Account-Opening]] | mixed | S520 S335 S258 S253 | OPN-02 ACC-08 ACC-09 ACC-26 ACC-31 INF-09 | [[Account-Opening-Cases]] |
 | OPN-12 | [[Account-Opening]] | mixed | S258 | OPN-09 ACC-26 ACC-32 ACC-30 | [[Account-Opening-Cases]] |
@@ -351,7 +351,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 | [[Unfinished-Payment-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-26 ACC-32 ACC-33 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-31 OPN-09 OPN-11 DRM-01 ACC-33 | [[Ending-Account-Cases]] |
-| END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
+| END-03 | [[Ending-Accounts]] | mixed | S371 S330 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
 | END-04 | [[Ending-Accounts]] | mixed | S371 S335 S442 S524 S526 | END-01 END-02 END-03 SUS-09 INF-09 MND-08 ACC-15 ACC-29 ACC-30 ACC-33 SUS-11 | [[Ending-Account-Cases]] |
 | END-05 | [[Ending-Accounts]] | mixed | S371 | END-03 ACC-26 CPL-02 CPL-07 OPN-07 OPN-08 INF-10 OPN-04 | [[Ending-Account-Cases]] |
 | BRO-01 | [[Branch-Orders]] | policy | S077 S250 S258 | CFG-05 OPN-11 LGN-02 MND-02 MND-04 MND-07 | [[Branch-Order-Cases]] |
@@ -434,7 +434,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BUS-12 | [[Business-Account-Opening]] | mixed | S527 S335 S258 | BUS-10 DRM-01 DRM-02 DRM-03 DRM-04 FHM-03 | [[Business-Account-Cases]] |
 | TRD-01 | [[Sole-Trader-Accounts]] | mixed | S590 S258 S335 S377 | OPN-01 OPN-02 BUS-01 | [[Sole-Trader-Cases]] |
 | TRD-02 | [[Sole-Trader-Accounts]] | mixed | S371 S603 S258 S601 S335 S377 S590 | TRD-01 OPN-02 | [[Sole-Trader-Cases]] |
-| TRD-03 | [[Sole-Trader-Accounts]] | mixed | S590 S371 S335 S258 | TRD-02 OPN-04 OPN-05 OPN-06 BUS-05 BUS-06 | [[Sole-Trader-Cases]] |
+| TRD-03 | [[Sole-Trader-Accounts]] | mixed | S590 S371 S330 S335 S258 | TRD-02 OPN-04 OPN-05 OPN-06 BUS-05 BUS-06 | [[Sole-Trader-Cases]] |
 | TRD-04 | [[Sole-Trader-Accounts]] | mixed | S590 S591 S335 S258 | TRD-02 TRD-03 OPN-07 BUS-07 BUS-11 | [[Sole-Trader-Cases]] |
 | TRD-05 | [[Sole-Trader-Accounts]] | mixed | S377 S258 S335 | TRD-02 TRD-03 TRD-04 OPN-08 OPN-09 OPN-10 VOP-01 | [[Sole-Trader-Cases]] |
 | TRD-06 | [[Sole-Trader-Accounts]] | mixed | S377 S371 S250 S380 S600 S602 | TRD-05 MND-01 FHM-03 ACC-34 | [[Sole-Trader-Cases]] |
@@ -473,7 +473,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FBK-09 | [[Failed-Banks]] | policy | S683 S160 | FBK-01 SYS-09 SYS-08 SCT-18 UNF-06 KEY-05 KEY-06 KEY-07 KEY-08 | [[Failed-Bank-Cases]] |
 | PRD-01 | [[Withdrawn-Products]] | policy | S051 S356 S371 S335 | INF-02 CFG-02 SYS-02 OPN-09 | [[Withdrawn-Product-Cases]] |
 | PRD-02 | [[Withdrawn-Products]] | policy | S077 S371 S335 | PRD-01 INF-02 INF-09 SYS-09 MAD-13 MND-02 | [[Withdrawn-Product-Cases]] |
-| PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S335 S511 S684 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
+| PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S330 S335 S511 S684 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
 | PRD-04 | [[Withdrawn-Products]] | policy | S077 S371 | PRD-02 PRD-03 INF-06 CFG-04 SCT-02 MND-02 DRM-04 | [[Withdrawn-Product-Cases]] |
 | PRD-05 | [[Withdrawn-Products]] | policy | S250 | PRD-04 CFG-02 EXC-07 COR-01 UNF-05 ACC-26 END-01 SYS-02 | [[Withdrawn-Product-Cases]] |
 | PRD-06 | [[Withdrawn-Products]] | policy | S051 S077 S371 S335 | SYS-02 CFG-04 INF-06 INF-10 UNF-02 UNF-03 SCT-03 BRO-02 | [[Withdrawn-Product-Cases]] |
