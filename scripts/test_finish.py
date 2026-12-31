@@ -243,6 +243,19 @@ class RepeatTests(unittest.TestCase):
         self.assertEqual("Nothing was run again" in out.getvalue(), not again)
         return again
 
+    def test_personal_git_settings_do_not_reach_the_tests(self):
+        home = self.runs.parent / "home"
+        for path in (".gitconfig", "git/config"):
+            with self.subTest(path):
+                (home / path).parent.mkdir(parents=True, exist_ok=True)
+                (home / path).write_text("[user]\n\tname = Someone\n")
+                self.checks("import subprocess; self.assertNotIn(b'Someone', subprocess.run(['git', 'config', '--list'], stdout=subprocess.PIPE).stdout)"
+                            f"  # {path}")
+                self.git("add", "-A")
+                with patch.dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(home)):
+                    self.assertTrue(self.ran())
+                (home / path).unlink()
+
     def test_only_the_same_snapshot_is_reused(self):
         self.assertTrue(self.ran())
         self.assertFalse(self.ran())
