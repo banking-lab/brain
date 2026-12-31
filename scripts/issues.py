@@ -121,15 +121,18 @@ def match(tasks, issues):
     """The issue of each task, further copies, and labelled issues without a task. Nothing else is an issue of the queue."""
     titles = {name(t): t["id"] for t in tasks}
     found, extra, bare, lost = {}, [], [], []
-    for issue in sorted(issues, key=lambda i: i["number"]):
+    names = {t["id"]: name(t) for t in tasks}
+    # Of two with the mark of a task, the one with its title is more likely the script's own.
+    for issue in sorted(issues, key=lambda i: (i["title"] != names.get(signed(i["body"])[0]), i["number"])):
         labelled = OWN in label_names(issue)
         if "pull_request" in issue or not (labelled or issue.get("author_association") in TRUSTED):
             continue
         key, _, rest = signed(issue["body"])
         # Somebody may have replaced the whole text. The label and the title then still tell the task.
-        if labelled and not key:
+        # Without the label the title must fit too, because a person may have pasted the text below their own words.
+        if labelled and not key or not labelled and key and FOOTER.fullmatch(rest) and issue["title"] == names.get(key):
             bare.append(issue)
-        elif labelled or key and FOOTER.fullmatch(rest):
+        elif labelled:
             if key in found:
                 extra.append(issue)
             else:
@@ -139,7 +142,7 @@ def match(tasks, issues):
         key = titles.get(issue["title"])
         if key and key not in found:
             found[key] = issue
-        else:
+        elif OWN in label_names(issue):
             lost.append(issue)
     return found, extra, lost
 

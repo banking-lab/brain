@@ -150,6 +150,17 @@ class IssueTests(unittest.TestCase):
         self.assertEqual(issues.plan([task()], [{**made, "number": 9}, made]),
                          [(9, {"state": "closed", "state_reason": "not_planned"})])
 
+    def test_never_replaces_the_words_of_a_person(self):
+        real = {**self.github([task()])[0], "number": 20}
+        for labels in ([], real["labels"]):
+            for number in (3, 30):
+                mine = {**real, "number": number, "title": "My question", "body": "My words.\n\n" + real["body"], "labels": labels}
+                with self.subTest(labels=labels, number=number):
+                    # With the label it is a copy and closes, and its text stays.
+                    self.assertEqual(issues.plan([task()], [mine, real]),
+                                     [(number, {"state": "closed", "state_reason": "not_planned"})] if labels else [])
+        self.assertEqual([n for n, _ in issues.plan([task()], [{**mine, "labels": []}])], [None])
+
     def test_notifies_nobody(self):
         made = self.github([task(state="blocked", task="Ask @someone.", reopen="@other agrees", title="For @third")])[0]
         self.assertNotRegex(made["body"] + made["title"], r"@\w")
@@ -281,7 +292,7 @@ class RunTests(unittest.TestCase):
     def test_sorts_a_pull_request_after_the_issues(self):
         pull = {"number": 50, "state": "open", "milestone": None, "labels": [], "body": "Text.", "title": "P",
                 "pull_request": {"merged_at": None}, "author_association": "MEMBER", "updated_at": "0"}
-        fact = {"files": ["05-Specifications/A.md", release.NOTE], "finished": ["one"], "approval": False}
+        fact = {"files": ["05-Specifications/A.md", release.NOTE], "finished": ["one"], "started": [], "approval": False}
         listed = issues.sort([task()], [pull], [(pull, {**fact, "finished": []})])
         self.assertEqual(listed, [(50, {"milestone": issues.MILESTONES[0], "labels": ["banking rules"]})])
         with patch.object(issues.pulls, "look", return_value=[(pull, fact)]):
@@ -292,7 +303,7 @@ class RunTests(unittest.TestCase):
         self.assertIn({"name": "in progress"}, self.store[51]["labels"])
 
     def test_links_a_pull_request_only_to_the_issue_of_the_task(self):
-        fact = {"files": ["05-Specifications/A.md"], "finished": ["one"], "approval": False}
+        fact = {"files": ["05-Specifications/A.md"], "finished": ["one"], "started": [], "approval": False}
         pull = {"number": 50, "state": "open", "milestone": None, "labels": [], "body": "Text.", "title": "P",
                 "pull_request": {"merged_at": None}, "author_association": "MEMBER"}
         want = issues.wanted(task(), {})
@@ -310,7 +321,7 @@ class RunTests(unittest.TestCase):
     def test_a_pull_request_takes_the_kind_of_its_open_task(self):
         pull = {"number": 50, "state": "open", "milestone": None, "labels": [], "body": "Text.", "title": "P",
                 "pull_request": {"merged_at": None}, "author_association": "MEMBER"}
-        fact = {"files": ["scripts/a.py", "04-Architecture/A.md"], "finished": ["one"], "approval": False}
+        fact = {"files": ["scripts/a.py", "04-Architecture/A.md"], "finished": ["one"], "started": [], "approval": False}
         self.assertEqual(issues.sort([task(labels=["design"], milestone=issues.MILESTONES[2])], [pull], [(pull, fact)]),
                          [(50, {"milestone": issues.MILESTONES[2], "labels": ["design"]})])
 
@@ -331,7 +342,7 @@ class RunTests(unittest.TestCase):
     def test_sorts_one_pull_request_alone(self):
         pull = {"number": 50, "state": "open", "milestone": None, "labels": [], "body": "", "title": "P",
                 "pull_request": {"merged_at": None}, "author_association": "MEMBER", "updated_at": "0"}
-        fact = {"files": ["scripts/a.py"], "finished": [], "approval": False}
+        fact = {"files": ["scripts/a.py"], "finished": [], "started": [], "approval": False}
         with patch.object(issues.pulls, "look", return_value=[(pull, fact)]) as look:
             self.run_main([task()], "--apply", "--pull", "50", count="2.", store={50: pull, 51: {**pull, "number": 51}})
         self.assertEqual([r["number"] for r in look.call_args.args[0]], [50])
