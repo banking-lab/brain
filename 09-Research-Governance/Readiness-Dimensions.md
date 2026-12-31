@@ -23,9 +23,9 @@ The final release check remains [[Definition-Of-Ready]]. The --status exit code 
 | G003/MAD-02 | Q016 | input | MA pays FR | Vary net authority | Apply exact eligible amount only | Pay gross without basis | No decision record |
 | G003/MAD-04 | Q015 | input | BE pays MA | Supply export evidence | Separate collection and credit | Erase overdue clock | No performance date |
 | G003/MAD-06 | Q015 | input | Unlinked | Supply linked history | Reassess each bank | Use threshold to waive all checks | No group evidence |
-| G003/MAD-07 | Q016 | input | Effective MA withdrawal | Vary timely withdrawal before debit | Single reservation with separate exposure | Repeat hold | No ordered intake |
-| G003/MAD-08 | Q015 | input | Friday FR credit | Supply access decision | Record delay even after cure | Treat inquiry as extension | No reliable receipt |
-| G003/MAD-09 | Q017 | input | Cancel €40 | Supply partial remedy | Recover once and reconcile prior redress | Infer debit right | No cancellation record |
+| G019/MAD-07 | Q045 | input | Effective MA withdrawal | Vary timely withdrawal before debit | Single reservation with separate exposure | Repeat hold | No ordered intake |
+| G019/MAD-08 | Q044 | input | Friday FR credit | Supply access decision | Record delay even after cure | Treat inquiry as extension | No reliable receipt |
+| G018/MAD-09 | Q043 | input | Cancel €40 | Supply partial remedy | Recover once and reconcile prior redress | Infer debit right | No cancellation record |
 | G004/COR-05 | Q018 | fixed | Friday FR credit | Delay advice | Preserve proven funded item | Trade on silence | No statement |
 | G004/COR-06 | Q018 | fixed | MA pays BE | Vary return after application | Keep original and separate recovery | Repeat recipient credit | No application proof |
 | G004/FX-05 | Q018 | input | Applied inbound | Supply recovered amount and ticket | Record unallocated difference | Choose price or loss owner | No actual price |

@@ -2,6 +2,8 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
+The made-up customers of the first release get a login under CUS-03 to CUS-05 in [[First-Customers]]. This note adds other people, other ways of handing over and parts that go wrong. FLG-04 and FLG-05 have a short form for them in **Handing over** and **Activation** there.
+
 This note says how a person gets a login for the first time and links a first device. The person can be a new holder, a joint holder, an agent or a signer of a company. [[Lost-Logins]] starts later, when a login has worked and is lost or misused. Sources and limits are in [[First-Login-Evidence]]. Public cases are in [[First-Login-Cases]].
 
 **Words.** *Login*, *owner* and *safe way* mean what [[Lost-Logins]] says. A *part* is anything that helps to start a login: an identifier, a code, a device or an application. *Activation* is the one step that makes a login work. Before it a login can do nothing.

@@ -77,6 +77,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | LGN-07 | [[Lost-Logins]] | policy | S051 S077 S078 | ENT-03 ENT-05 INS-18 LGN-03 INF-09 | [[Lost-Login-Cases]] |
 | LGN-08 | [[Lost-Logins]] | policy | S077 S371 S335 | LGN-01 LGN-03 EXC-06 EXC-07 EXC-10 EXC-11 EXC-12 WAP-06 UNF-06 END-01 END-05 FHM-02 ACC-26 ACC-33 MND-01 ACC-30 ACC-34 | [[Lost-Login-Cases]] |
 | LIM-01 | [[Payment-Rules]] | policy | S051 S069 S160 | INS-09 CFG-01 ENT-05 | [[Delayed-Confirmation]] |
+| LIM-02 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | ENT-03 ENT-05 | [[Open-Payment-Limit-Cases]] |
+| LIM-03 | [[Open-Payment-Limit]] | policy | S051 S069 S160 | LIM-02 INS-18 INS-19 UNF-06 | [[Open-Payment-Limit-Cases]] |
 | DLT-01 | [[Ledger-Coordination]] | policy | S003 S007 | CFG-01 | [[Ledger-Cases]] |
 | DLT-02 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
 | DLT-03 | [[Ledger-Coordination]] | policy | S003 S007 | ADP-02 | [[Ledger-Cases]] |
@@ -281,7 +283,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WAP-07 | [[Wrong-Account-Payments]] | policy | S250 S442 S472 | WAP-04 WAP-05 WAP-06 MAD-16 MAD-17 EXC-11 CPL-04 CPL-05 UNF-07 | [[Wrong-Account-Cases]] |
 | WAP-08 | [[Wrong-Account-Payments]] | mixed | S077 S335 S371 | WAP-04 WAP-05 WAP-06 WAP-07 EXC-01 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 SCT-15 ACC-28 UNF-06 | [[Wrong-Account-Cases]] |
 | OPN-01 | [[Account-Opening]] | policy | S335 S371 S258 | ACC-15 ACC-30 | [[Account-Opening-Cases]] |
-| OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S253 S250 S624 S626 | OPN-01 DAT-06 | [[Account-Opening-Cases]] |
+| OPN-02 | [[Account-Opening]] | mixed | S520 S335 S258 S251 S253 S250 S624 S626 | OPN-01 DAT-06 | [[Account-Opening-Cases]] |
 | OPN-03 | [[Account-Opening]] | mixed | S371 S521 S335 S258 | OPN-01 | [[Account-Opening-Cases]] |
 | OPN-04 | [[Account-Opening]] | mixed | S371 S520 S521 S522 S335 S253 S258 | OPN-02 OPN-03 | [[Account-Opening-Cases]] |
 | OPN-05 | [[Account-Opening]] | mixed | S371 S520 S335 S258 | OPN-04 | [[Account-Opening-Cases]] |
@@ -318,6 +320,22 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DLK-08 | [[Data-Leaks]] | mixed | S613 S686 S687 S690 S691 S692 S693 | DLK-01 OPS-03 | [[Data-Leak-Cases]] |
 | DLK-09 | [[Data-Leaks]] | mixed | S660 S688 S690 | DLK-04 DLK-05 DLK-06 DLK-07 | [[Data-Leak-Cases]] |
 | DLK-10 | [[Data-Leaks]] | mixed | S660 S688 | DLK-04 PDA-06 DAY-04 OPS-05 | [[Data-Leak-Cases]] |
+| ASK-01 | [[Outside-Requests]] | policy | S520 S335 S253 | SUS-03 SUS-04 SUS-05 SUS-09 EXC-07 WAP-04 CPL-01 LGN-01 PDA-04 OPS-05 | [[Outside-Request-Cases]] |
+| ASK-02 | [[Outside-Requests]] | policy | S520 S335 S077 | ASK-01 EXC-06 SCT-15 SCT-16 UNF-07 SUS-03 SUS-05 | [[Outside-Request-Cases]] |
+| ASK-03 | [[Outside-Requests]] | policy | S077 S335 S084 | INF-05 INF-09 VEW-01 PDA-02 PDA-08 CPL-01 WAP-04 | [[Outside-Request-Cases]] |
+| ASK-04 | [[Outside-Requests]] | policy | S077 S720 S721 | ASK-01 EXC-06 SUS-06 SUS-07 WAP-06 SCT-15 SCT-16 MAD-11 | [[Outside-Request-Cases]] |
+| ASK-05 | [[Outside-Requests]] | policy | S077 S442 | INF-07 INF-09 VEW-01 PDA-03 PDA-08 MND-01 | [[Outside-Request-Cases]] |
+| ASK-06 | [[Outside-Requests]] | policy | S077 | ASK-05 INF-07 SUS-09 | [[Outside-Request-Cases]] |
+| ASK-07 | [[Outside-Requests]] | mixed | S716 S717 S718 S719 S377 S543 S520 S084 | ASK-05 ASK-06 MND-01 AUQ-01 AUQ-03 SUS-09 | [[Outside-Request-Cases]] |
+| ASK-08 | [[Outside-Requests]] | policy | S077 | ASK-01 ASK-06 ASK-07 DLK-01 INF-10 | [[Outside-Request-Cases]] |
+| LST-01 | [[Freeze-Lists]] | mixed | S340 S069 S738 S755 S756 S726 S728 S259 S584 | SUS-01 DAY-04 | [[Freeze-List-Cases]] |
+| LST-02 | [[Freeze-Lists]] | mixed | S051 S259 | LST-01 SUS-03 | [[Freeze-List-Cases]] |
+| LST-03 | [[Freeze-Lists]] | mixed | S069 S584 S737 S727 | LST-01 LST-02 SUS-02 | [[Freeze-List-Cases]] |
+| LST-04 | [[Freeze-Lists]] | mixed | S051 S069 S584 S738 S252 | LST-03 SUS-01 SUS-02 SUS-12 CHK-01 CHK-04 ASC-09 | [[Freeze-List-Cases]] |
+| LST-05 | [[Freeze-Lists]] | policy | S340 S069 | LST-02 LST-04 SUS-09 SUS-12 CHK-01 CHK-04 | [[Freeze-List-Cases]] |
+| LST-06 | [[Freeze-Lists]] | mixed | S259 S340 | LST-03 ACC-08 SUS-11 DAY-04 | [[Freeze-List-Cases]] |
+| LST-07 | [[Freeze-Lists]] | external | S259 S252 | LST-04 SUS-02 | [[Freeze-List-Cases]] |
+| LST-08 | [[Freeze-Lists]] | policy | S584 | LST-04 LST-05 | [[Freeze-List-Cases]] |
 | DRM-01 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | - | [[Dormant-Account-Cases]] |
 | DRM-02 | [[Dormant-Accounts]] | mixed | S527 S335 S258 | DRM-01 | [[Dormant-Account-Cases]] |
 | DRM-03 | [[Dormant-Accounts]] | mixed | S527 S530 S335 S258 | DRM-01 DRM-02 | [[Dormant-Account-Cases]] |
@@ -330,7 +348,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-04 | [[Unfinished-Payments]] | policy | S250 S470 | UNF-01 UNF-05 REC-05 REC-06 COR-08 CFG-05 | [[Unfinished-Payment-Cases]] |
 | UNF-05 | [[Unfinished-Payments]] | policy | S179 S160 | ACC-07 ACC-27 COR-08 EXC-01 MAD-16 MAD-05 MAD-17 OPN-09 | [[Unfinished-Payment-Cases]] |
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-19 SCT-18 UNF-03 ACC-26 CFG-05 ACC-34 EXC-09 | [[Unfinished-Payment-Cases]] |
-| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 | [[Unfinished-Payment-Cases]] |
+| UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 UNF-03 UNF-06 | [[Unfinished-Payment-Cases]] |
+| UNF-08 | [[Unfinished-Payments]] | mixed | S776 S271 S258 S066 | UNF-01 UNF-03 UNF-05 COR-07 MAD-16 MAD-17 SUS-09 EXC-01 | [[Unfinished-Payment-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-26 ACC-32 ACC-33 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-31 OPN-09 OPN-11 DRM-01 ACC-33 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
@@ -346,7 +365,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | PER-02 | [[Counting-Periods]] | mixed | S576 S577 S578 S579 S580 S371 S335 | PER-01 EXC-07 INF-02 WAP-02 WAP-05 LGN-08 MND-03 | [[Counting-Period-Cases]] |
 | PER-03 | [[Counting-Periods]] | policy | - | PER-01 LGN-01 UNF-06 MND-03 SUS-11 INF-09 | [[Counting-Period-Cases]] |
 | PER-04 | [[Counting-Periods]] | policy | S491 | PER-01 EXC-13 CPL-04 | [[Counting-Period-Cases]] |
-| INF-01 | [[Account-Contract]] | policy | S077 S371 S335 S442 S748 | - | [[Bank-Setup-Cases]] |
+| INF-01 | [[Account-Contract]] | policy | S077 S371 S335 S442 S749 | - | [[Bank-Setup-Cases]] [[Customer-Side-Cases]] |
 | INF-02 | [[Customer-Information]] | policy | S077 S371 S335 S442 S509 S511 | INF-01 INF-09 ACC-31 END-02 END-03 | [[Customer-Information-Cases]] |
 | INF-03 | [[Customer-Information]] | policy | S077 S371 S335 S342 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 FX-01 SCT-08 SCT-10 SCT-02 UNF-01 WAP-07 MSG-02 | [[Customer-Information-Cases]] |
 | INF-04 | [[Customer-Information]] | policy | S077 S371 S335 S442 S510 | INS-17 INS-18 INS-19 SCT-02 SCT-07 SCT-11 SCT-12 SCT-18 SCT-21 ACC-26 EXC-07 EXC-09 INF-09 VOP-01 VOP-02 VOP-03 VOP-04 WAP-02 WAP-05 WAP-06 | [[Customer-Information-Cases]] |
@@ -356,6 +375,24 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INF-08 | [[Customer-Information]] | policy | S371 S335 S442 | INF-09 | [[Customer-Information-Cases]] |
 | INF-09 | [[Customer-Information]] | policy | S077 S509 S371 S335 S442 S342 | CFG-06 ACC-26 ACC-32 ACC-15 ACC-31 ACC-33 WAP-03 | [[Customer-Information-Cases]] |
 | INF-10 | [[Customer-Information]] | policy | S077 S371 S335 S442 S471 S378 S472 | INF-04 INF-07 INF-09 EXC-07 EXC-11 ACC-26 WAP-02 WAP-05 CFG-05 | [[Customer-Information-Cases]] |
+| NTC-01 | [[Payment-Notices]] | policy | S077 S371 S335 | ENT-07 VOP-01 VOP-02 VOP-03 VOP-04 ENT-09 SCT-01 SCT-02 SCT-08 SCT-10 | [[Customer-Side-Cases]] |
+| NTC-02 | [[Payment-Notices]] | policy | S077 S371 S335 S510 S749 | SCT-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-07 SCT-11 SCT-12 SCT-18 SCT-21 ENT-10 VOP-02 CHK-09 NTC-05 CHK-07 CHK-12 | [[Customer-Side-Cases]] |
+| NTC-03 | [[Payment-Notices]] | policy | S077 S371 S335 | SCT-13 ENT-09 ENT-10 ACC-01 MSG-02 CHK-08 CHK-09 SCT-03 NTC-05 R6 | [[Customer-Side-Cases]] |
+| NTC-04 | [[Payment-Notices]] | policy | S077 S371 S335 S749 | SCT-05 SCT-10 CHK-09 CHK-10 NTC-05 CHK-11 CHK-12 | [[Customer-Side-Cases]] |
+| NTC-05 | [[Payment-Notices]] | policy | S077 S509 S371 S335 | INF-01 OPS-09 CUS-05 CUS-06 | [[Customer-Side-Cases]] |
+| NTC-06 | [[Payment-Notices]] | policy | S077 S335 S371 | NTC-05 REC-07 | [[Customer-Side-Cases]] |
+| SEE-01 | [[Payment-View]] | policy | S077 | CFG-05 CHK-09 CUS-05 | [[Customer-Side-Cases]] |
+| SEE-02 | [[Payment-View]] | policy | - | SEE-01 ACC-02 ACC-05 CHK-03 CHK-07 CHK-11 CHK-12 | [[Customer-Side-Cases]] |
+| SEE-03 | [[Payment-View]] | policy | S077 | SEE-01 MSG-02 SCT-01 SCT-02 | [[Customer-Side-Cases]] |
+| SEE-04 | [[Payment-View]] | policy | S077 | SEE-03 NTC-02 NTC-03 SCT-03 SCT-04 SCT-05 SCT-06 SCT-18 SCT-21 REC-05 REC-07 NTC-04 | [[Customer-Side-Cases]] |
+| SEE-05 | [[Payment-View]] | policy | - | SEE-02 SEE-04 CHK-09 CHK-03 CHK-07 CHK-11 CHK-12 NTC-03 | [[Customer-Side-Cases]] |
+| SEE-06 | [[Payment-View]] | policy | - | SEE-02 SEE-04 OPS-09 | [[Customer-Side-Cases]] |
+| CUS-01 | [[First-Customers]] | policy | S520 S335 S371 S624 | SUS-01 CFG-05 CFG-07 SYS-02 | [[Customer-Side-Cases]] |
+| CUS-02 | [[First-Customers]] | policy | S335 S371 S520 | CUS-01 INF-01 CFG-05 ACC-02 SUS-01 VOP-01 ACC-01 | [[Customer-Side-Cases]] |
+| CUS-03 | [[First-Customers]] | policy | S077 S078 S371 S335 | CUS-02 SYS-02 | [[Customer-Side-Cases]] |
+| CUS-04 | [[First-Customers]] | policy | S078 S077 | CUS-03 SYS-01 OPS-01 | [[Customer-Side-Cases]] |
+| CUS-05 | [[First-Customers]] | policy | S077 S078 | CUS-04 CFG-05 OPS-03 ENT-09 | [[Customer-Side-Cases]] |
+| CUS-06 | [[First-Customers]] | policy | S077 S078 S371 S335 | CUS-04 CUS-05 SCT-03 EXC-07 EXC-08 OPS-09 | [[Customer-Side-Cases]] |
 | VEW-01 | [[Account-View]] | policy | S078 S442 S621 | CFG-05 CFG-06 MND-01 MND-03 MND-05 ACC-15 ACC-33 | [[Account-View-Cases]] |
 | VEW-02 | [[Account-View]] | policy | - | ACC-02 ACC-08 ACC-28 ACC-30 ACC-33 | [[Account-View-Cases]] |
 | VEW-03 | [[Account-View]] | policy | S442 | INF-07 INF-09 | [[Account-View-Cases]] |
@@ -386,11 +423,11 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FHM-06 | [[Former-Holder-Money]] | mixed | S529 S335 | FHM-05 DRM-06 | [[Former-Holder-Cases]] |
 | BUS-01 | [[Business-Account-Opening]] | mixed | S377 S543 S544 S590 S592 S258 S520 S335 | MND-01 | [[Business-Account-Cases]] |
 | BUS-02 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S377 S542 S543 S544 S545 S590 | BUS-01 BUS-03 MND-01 MND-05 | [[Business-Account-Cases]] |
-| BUS-03 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S593 | BUS-01 | [[Business-Account-Cases]] |
-| BUS-04 | [[Business-Account-Opening]] | mixed | S520 S335 S592 S593 | BUS-03 | [[Business-Account-Cases]] |
+| BUS-03 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S251 S593 | BUS-01 | [[Business-Account-Cases]] |
+| BUS-04 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S592 S593 S251 | BUS-03 | [[Business-Account-Cases]] |
 | BUS-05 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 S590 S591 S592 | BUS-02 BUS-03 BUS-04 ACC-08 | [[Business-Account-Cases]] |
 | BUS-06 | [[Business-Account-Opening]] | mixed | S590 S591 S335 S258 S520 S592 S594 | BUS-01 BUS-05 | [[Business-Account-Cases]] |
-| BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
+| BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 S775 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
 | BUS-08 | [[Business-Account-Opening]] | mixed | S258 S520 S335 S524 S526 | BUS-02 BUS-05 OPN-08 OPN-09 OPN-12 MND-01 MND-08 MAD-16 MAD-05 | [[Business-Account-Cases]] |
 | BUS-09 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 | BUS-03 BUS-04 OPN-11 MND-05 ACC-08 | [[Business-Account-Cases]] |
 | BUS-10 | [[Business-Account-Opening]] | mixed | S592 S377 S378 S543 S596 | MND-05 BUS-09 ACC-26 ACC-15 FHM-03 | [[Business-Account-Cases]] |
@@ -409,7 +446,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TRD-11 | [[Sole-Trader-Accounts]] | mixed | S377 | MND-01 MND-04 TRD-05 | [[Sole-Trader-Cases]] |
 | SYS-01 | [[Bank-Administrators]] | policy | S614 S615 S616 | CFG-05 OPS-04 | [[Bank-Setup-Cases]] |
 | SYS-02 | [[Bank-Administrators]] | policy | S613 S614 | SYS-01 CFG-01 CFG-02 CFG-03 CFG-05 CFG-07 | [[Bank-Setup-Cases]] |
-| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 | [[Installation-Cases]] |
+| SYS-03 | [[Bank-Installation]] | policy | S613 | SYS-01 SYS-02 SYS-04 SYS-05 SYS-08 SYS-09 KEY-02 KEY-07 CFG-02 OPN-08 OPS-03 EXC-07 EXC-13 INS-04 INS-10 REC-03 SCT-06 SCT-12 SCT-21 OWN-03 SIT-09 | [[Installation-Cases]] |
 | SYS-04 | [[Bank-Installation]] | policy | S614 S616 | SYS-02 SYS-05 CFG-05 CFG-07 LGN-01 LGN-06 OPN-02 OPN-08 MND-01 FLG-03 | [[Installation-Cases]] |
 | SYS-05 | [[Bank-Administrators]] | policy | S614 S615 | SYS-01 SYS-02 CFG-07 OPS-03 | [[Bank-Setup-Cases]] |
 | SYS-06 | [[Bank-Installation]] | policy | S613 S614 S617 S619 | SYS-02 SYS-03 SYS-07 KEY-07 SCT-03 MSG-01 MSG-02 MSG-09 OPS-01 | [[Installation-Cases]] |
@@ -417,6 +454,15 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | SYS-08 | [[Bank-Installation]] | policy | S613 S618 | SYS-05 KEY-08 CFG-05 OPS-01 OPS-03 OPS-04 OPS-05 MSG-02 MSG-05 CLR-06 COR-07 BKS-06 REC-07 EXC-07 EXC-13 INS-18 INS-19 UNF-03 UNF-06 ACC-08 LGN-01 MND-03 UNF-02 BRO-05 SCT-03 SCT-06 SCT-07 SCT-18 UNF-05 EXC-03 SCT-21 SUS-10 ACC-25 ACC-26 | [[Installation-Cases]] |
 | SYS-09 | [[Bank-Installation]] | policy | - | KEY-02 KEY-07 CFG-02 OPN-08 MSG-01 CLR-04 BKS-06 COR-01 | [[Installation-Cases]] |
 | SYS-10 | [[Bank-Installation]] | policy | S614 | SYS-02 CFG-05 OPS-05 | [[Installation-Cases]] |
+| SIT-01 | [[Site-Loss]] | policy | S442 S613 S614 S780 S781 S777 S778 S779 | OPS-01 KEY-01 KEY-02 SYS-04 LAU-02 | [[Site-Loss-Cases]] |
+| SIT-02 | [[Site-Loss]] | policy | S442 S613 S780 S781 | SIT-01 SYS-01 SYS-05 OPS-01 | [[Site-Loss-Cases]] |
+| SIT-03 | [[Site-Loss]] | policy | S613 | SIT-02 OPS-01 SYS-08 KEY-02 KEY-04 KEY-05 KEY-07 KEY-08 SCT-21 LAU-02 LAU-06 LST-05 | [[Site-Loss-Cases]] |
+| SIT-04 | [[Site-Loss]] | policy | S613 S690 S780 S781 | SIT-02 SYS-09 LGN-01 BRO-05 SCT-05 FBK-02 DLK-01 DLK-08 INF-09 LAU-05 CUS-06 | [[Site-Loss-Cases]] |
+| SIT-05 | [[Site-Loss]] | policy | S442 S613 S614 S690 S780 S781 S778 S779 | SIT-03 SIT-04 SCT-04 FBK-02 | [[Site-Loss-Cases]] |
+| SIT-06 | [[Site-Loss]] | policy | S780 S781 | SIT-03 SYS-02 SYS-05 CFG-05 DAY-01 DAY-03 SUS-09 | [[Site-Loss-Cases]] |
+| SIT-07 | [[Site-Loss]] | policy | S780 | SIT-01 SIT-03 SIT-05 KEY-02 KEY-05 OPS-01 OPS-05 DLK-01 LAU-06 | [[Site-Loss-Cases]] |
+| SIT-08 | [[Site-Loss]] | policy | S614 | SIT-01 SIT-03 SYS-02 SYS-06 KEY-02 KEY-07 OPS-05 LAU-02 | [[Site-Loss-Cases]] |
+| SIT-09 | [[Site-Loss]] | policy | S613 S614 S690 S780 S781 S777 S778 S779 | SIT-03 SIT-05 KEY-07 OPS-03 | [[Site-Loss-Cases]] |
 | FBK-01 | [[Failed-Banks]] | policy | S680 S681 S682 S683 S335 S084 | SYS-09 CFG-03 CFG-04 VOP-04 | [[Failed-Bank-Cases]] |
 | FBK-02 | [[Failed-Banks]] | policy | S680 S335 S077 S160 | FBK-01 SCT-03 SCT-04 SCT-13 INS-17 UNF-02 CLR-05 SUS-04 INF-06 SYS-02 FBK-09 | [[Failed-Bank-Cases]] |
 | FBK-03 | [[Failed-Banks]] | policy | S077 S682 S683 S377 S250 | FBK-01 SCT-14 UNF-03 UNF-04 UNF-06 EXC-13 EXC-07 INS-18 SCT-18 | [[Failed-Bank-Cases]] |
@@ -426,6 +472,21 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FBK-07 | [[Failed-Banks]] | policy | S680 S383 S335 S084 | FBK-01 CFG-02 CLR-01 CLR-04 CLR-05 CLR-08 | [[Failed-Bank-Cases]] |
 | FBK-08 | [[Failed-Banks]] | policy | S683 S682 S084 | FBK-01 SUS-12 SUS-02 BKS-06 EXC-04 EXC-13 OPS-05 SYS-08 DAY-02 AUQ-01 | [[Failed-Bank-Cases]] |
 | FBK-09 | [[Failed-Banks]] | policy | S683 S160 | FBK-01 SYS-09 SYS-08 SCT-18 UNF-06 KEY-05 KEY-06 KEY-07 KEY-08 | [[Failed-Bank-Cases]] |
+| PAU-01 | [[Stopped-For-A-Time]] | policy | S830 S831 S832 S833 S442 S160 S077 S683 S335 | FBK-01 CFG-02 SVC-02 SYS-09 | [[Stopped-For-A-Time-Cases]] |
+| PAU-02 | [[Stopped-For-A-Time]] | policy | S077 S683 S335 | PAU-01 SCT-03 CFG-04 INF-06 UNF-02 SYS-02 | [[Stopped-For-A-Time-Cases]] |
+| PAU-03 | [[Stopped-For-A-Time]] | policy | S830 S831 S442 | PAU-01 CLR-01 CLR-04 CLR-05 SCT-04 SCT-05 SCT-21 INS-17 | [[Stopped-For-A-Time-Cases]] |
+| PAU-04 | [[Stopped-For-A-Time]] | policy | S681 S683 S335 S160 | PAU-01 CLR-08 SCT-06 EXC-02 EXC-03 EXC-06 UNF-05 UNF-08 | [[Stopped-For-A-Time-Cases]] |
+| PAU-05 | [[Stopped-For-A-Time]] | policy | S442 S683 S335 | PAU-01 FBK-05 COR-01 CFG-03 UNF-03 UNF-05 UNF-08 | [[Stopped-For-A-Time-Cases]] |
+| PAU-06 | [[Stopped-For-A-Time]] | policy | S683 S335 S077 | PAU-02 SCT-13 LAU-05 INF-09 | [[Stopped-For-A-Time-Cases]] |
+| PAU-07 | [[Stopped-For-A-Time]] | policy | S830 S832 S833 S442 S681 | PAU-01 PAU-08 FBK-01 | [[Stopped-For-A-Time-Cases]] |
+| PAU-08 | [[Stopped-For-A-Time]] | policy | S830 S442 S683 | PAU-02 PAU-04 FBK-09 LAU-04 KEY-07 SYS-08 SVC-02 INF-09 | [[Stopped-For-A-Time-Cases]] |
+| COE-01 | [[Account-At-FR-Ends]] | policy | S258 S776 S271 S335 | MSG-03 SYS-09 UNF-08 | [[Account-At-FR-Ends-Cases]] |
+| COE-02 | [[Account-At-FR-Ends]] | policy | S834 S835 S378 S377 S335 S258 S776 S271 | COE-01 SYS-09 INF-02 UNF-08 | [[Account-At-FR-Ends-Cases]] |
+| COE-03 | [[Account-At-FR-Ends]] | policy | S077 S335 | COE-02 CFG-03 CFG-04 SYS-02 PRD-05 COR-07 INF-02 UNF-01 UNF-02 UNF-03 | [[Account-At-FR-Ends-Cases]] |
+| COE-04 | [[Account-At-FR-Ends]] | policy | S258 S836 | COE-02 UNF-03 UNF-05 UNF-08 COR-08 | [[Account-At-FR-Ends-Cases]] |
+| COE-05 | [[Account-At-FR-Ends]] | policy | S834 S835 S836 S066 S378 | COE-04 LIQ-05 OWN-02 OWN-03 COR-02 DAY-02 | [[Account-At-FR-Ends-Cases]] |
+| COE-06 | [[Account-At-FR-Ends]] | policy | S834 | COE-04 OWN-02 OWN-03 UNF-04 UNF-06 MAD-16 MAD-17 | [[Account-At-FR-Ends-Cases]] |
+| COE-07 | [[Account-At-FR-Ends]] | policy | S258 | COE-05 COE-06 SYS-02 SYS-09 KEY-07 DAY-02 OPS-05 | [[Account-At-FR-Ends-Cases]] |
 | PRD-01 | [[Withdrawn-Products]] | policy | S051 S356 S371 S335 | INF-02 CFG-02 SYS-02 OPN-09 | [[Withdrawn-Product-Cases]] |
 | PRD-02 | [[Withdrawn-Products]] | policy | S077 S371 S335 | PRD-01 INF-02 INF-09 SYS-09 MAD-13 MND-02 | [[Withdrawn-Product-Cases]] |
 | PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S335 S511 S684 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
@@ -477,7 +538,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | DAY-03 | [[Operating-Day]] | policy | - | CFG-07 OPS-03 CFG-05 SUS-08 SUS-09 | [[Operating-Day-Cases]] |
 | DAY-04 | [[Operating-Day]] | policy | - | PER-01 PER-02 OPS-03 | [[Operating-Day-Cases]] |
 | DAY-05 | [[Operating-Day]] | policy | - | DAY-02 INF-07 INF-08 INF-10 OWN-05 EXC-13 SYS-02 SYS-08 ACC-26 | [[Operating-Day-Cases]] |
-| DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-06 SYS-02 SYS-08 OWN-04 OWN-01 | [[Operating-Day-Cases]] |
+| DAY-06 | [[Operating-Day]] | policy | - | DAY-02 OPS-03 BKS-06 SYS-02 SYS-08 OWN-04 OWN-01 SCT-07 SCT-21 | [[Operating-Day-Cases]] |
 | BOK-01 | [[Bank-Day]] | policy | - | CFG-05 OPS-01 OPS-03 SCT-10 | [[Bank-Day-Cases]] |
 | BOK-02 | [[Bank-Day]] | policy | - | BOK-01 SCT-03 SCT-04 SCT-05 SCT-06 SCT-18 ACC-26 EXC-01 EXC-07 REC-07 CHK-10 | [[Bank-Day-Cases]] |
 | BOK-03 | [[Bank-Day]] | policy | - | BOK-01 CFG-05 CLR-04 | [[Bank-Day-Cases]] |
@@ -488,11 +549,17 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BOK-08 | [[Bank-Day]] | policy | - | BOK-06 BOK-07 OPS-03 SCT-03 SCT-06 SCT-07 SCT-12 SCT-13 SCT-21 REC-08 EXC-01 EXC-07 SUS-01 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 CHK-10 CHK-11 CHK-12 | [[Bank-Day-Cases]] |
 | BOK-09 | [[Bank-Day]] | policy | - | BOK-02 BOK-04 ENT-10 SCT-03 SCT-04 SCT-05 SCT-06 ACC-05 | [[Bank-Day-Cases]] |
 | BOK-10 | [[Bank-Day]] | policy | S077 | BOK-03 BOK-09 CLR-02 SCT-04 SCT-10 SCT-13 SCT-14 OPS-03 | [[Bank-Day-Cases]] |
+| LAU-01 | [[Bank-Start]] | policy | S754 | LAU-02 LAU-03 LAU-04 LAU-06 SYS-01 SYS-02 SYS-05 CFG-01 CFG-02 INF-01 SUS-01 ENT-07 BOK-03 BOK-05 BOK-10 OPS-01 OPS-03 | [[Bank-Start-Cases]] |
+| LAU-02 | [[Bank-Start]] | policy | S077 S356 | LAU-04 CFG-01 CFG-02 KEY-02 SYS-02 SYS-05 BOK-03 | [[Bank-Start-Cases]] |
+| LAU-03 | [[Bank-Start]] | policy | S613 S614 S633 S634 S753 | LAU-06 KEY-01 KEY-02 KEY-03 CFG-02 SCT-03 SCT-04 SCT-05 SCT-06 SCT-21 MSG-05 BOK-06 | [[Bank-Start-Cases]] |
+| LAU-04 | [[Bank-Start]] | policy | - | KEY-01 KEY-02 KEY-03 MSG-01 | [[Bank-Start-Cases]] |
+| LAU-05 | [[Bank-Start]] | policy | S077 | LAU-04 SYS-02 CFG-02 SCT-03 SCT-05 SCT-06 SCT-21 EXC-07 BOK-06 OPS-03 | [[Bank-Start-Cases]] |
+| LAU-06 | [[Bank-Start]] | policy | S077 S613 | LAU-05 SYS-01 KEY-02 OPS-01 OPS-03 OPS-04 | [[Bank-Start-Cases]] |
 | ASC-01 | [[Association-Accounts]] | mixed | S592 S605 S606 S608 S258 S520 S335 | BUS-01 | [[Association-Cases]] |
 | ASC-02 | [[Association-Accounts]] | mixed | S520 S335 S258 S606 S608 S672 | ASC-01 BUS-02 MND-01 | [[Association-Cases]] |
 | ASC-03 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 S609 | ASC-02 MND-01 MND-05 | [[Association-Cases]] |
-| ASC-04 | [[Association-Accounts]] | mixed | S520 S335 S258 S593 S610 S671 S673 | ASC-02 OPN-02 BUS-03 BUS-04 | [[Association-Cases]] |
-| ASC-05 | [[Association-Accounts]] | mixed | S590 S258 S371 S335 S611 S520 S349 S584 | ASC-02 ASC-03 ASC-04 BUS-05 BUS-06 BUS-07 BUS-08 BUS-09 BUS-11 ACC-08 SUS-11 | [[Association-Cases]] |
+| ASC-04 | [[Association-Accounts]] | mixed | S520 S335 S258 S251 S593 S610 S671 S673 | ASC-02 OPN-02 BUS-03 BUS-04 | [[Association-Cases]] |
+| ASC-05 | [[Association-Accounts]] | mixed | S590 S258 S251 S371 S335 S611 S520 S349 S584 | ASC-02 ASC-03 ASC-04 BUS-05 BUS-06 BUS-07 BUS-08 BUS-09 BUS-11 ACC-08 SUS-11 | [[Association-Cases]] |
 | ASC-06 | [[Association-Accounts]] | mixed | S605 S542 S606 S608 S671 | ASC-03 ASC-04 MND-05 BUS-09 | [[Association-Cases]] |
 | ASC-07 | [[Association-Accounts]] | policy | S605 | ASC-03 ASC-06 MND-05 MND-07 | [[Association-Cases]] |
 | ASC-08 | [[Association-Accounts]] | mixed | S605 S606 S607 S608 | ASC-03 ASC-07 BUS-10 BUS-12 ACC-26 ACC-15 FHM-03 | [[Association-Cases]] |
@@ -504,19 +571,33 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | TAX-05 | [[Business-Tax-Residence]] | mixed | S401 S711 | TAX-01 TAX-03 BUS-09 ASC-07 INF-09 PER-02 | [[Business-Tax-Cases]] |
 | TAX-06 | [[Business-Tax-Residence]] | mixed | S711 S712 | TAX-02 TAX-05 BUS-09 PER-02 | [[Business-Tax-Cases]] |
 | TAX-07 | [[Business-Tax-Residence]] | mixed | S625 S335 | DAT-06 TRD-02 TRD-03 TRD-04 | [[Business-Tax-Cases]] |
-| HND-01 | [[Handed-Over-Cases]] | policy | S077 | CFG-05 OPS-01 OPS-03 ENT-10 SCT-03 CLR-02 CLR-07 ACC-01 ACC-25 ACC-26 ACC-27 SCT-13 EXC-01 EXC-07 EXC-08 BOK-07 BOK-10 | [[Handed-Over-Examples]] |
-| HND-02 | [[Handed-Over-Cases]] | policy | S077 S160 | HND-01 CLR-05 REC-08 WAP-02 SCT-04 SCT-05 SCT-06 SCT-07 SCT-14 SCT-18 SCT-21 PRF-03 OPS-09 | [[Handed-Over-Examples]] |
+| HND-01 | [[Handed-Over-Cases]] | policy | S077 | CFG-05 OPS-01 OPS-03 ENT-10 SCT-03 CLR-07 ACC-01 ACC-25 ACC-26 ACC-27 CHK-03 SCT-13 SCT-02 SCT-12 EXC-01 EXC-07 EXC-08 BOK-02 BOK-07 BOK-10 REC-07 | [[Handed-Over-Examples]] |
+| HND-02 | [[Handed-Over-Cases]] | policy | S077 S160 S051 | HND-01 CLR-05 REC-08 SCT-04 SCT-05 SCT-06 SCT-07 SCT-14 SCT-18 SCT-21 PRF-03 OPS-09 | [[Handed-Over-Examples]] |
 | HND-03 | [[Handed-Over-Cases]] | policy | - | HND-02 | [[Handed-Over-Examples]] |
+| STK-01 | [[Stolen-Key-Stop]] | policy | S614 S631 S632 S077 S613 S660 S680 | HND-01 HND-02 HND-03 KEY-03 CHK-12 CLR-05 CLR-07 CLR-08 SVC-04 SVC-06 SVC-07 BOK-02 REC-07 SCT-04 SCT-07 SCT-14 SCT-18 SCT-21 OPS-03 OPS-09 | [[Stolen-Key-Cases]] |
 | NCK-01 | [[Name-Check-Link]] | policy | S042 S051 | ENT-07 ENT-09 VOP-04 MSG-01 | [[Name-Check-Cases]] |
-| NCK-02 | [[Name-Check-Link]] | policy | S042 | NCK-01 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 SYS-08 OPS-03 | [[Name-Check-Cases]] |
-| NCK-03 | [[Name-Check-Link]] | policy | S042 | NCK-01 NCK-02 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 KEY-05 WAP-02 OPS-06 SCT-03 | [[Name-Check-Cases]] |
-| NCK-04 | [[Name-Check-Link]] | policy | S042 S051 | NCK-02 KEY-01 KEY-02 KEY-03 KEY-04 KEY-07 SYS-09 VOP-04 CFG-02 R1 ENT-09 OPS-03 SVC-08 | [[Name-Check-Cases]] |
+| NCK-02 | [[Name-Check-Link]] | policy | S042 S051 | NCK-01 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 LAU-05 LAU-06 OPS-03 | [[Name-Check-Cases]] |
+| NCK-03 | [[Name-Check-Link]] | policy | S042 S051 | NCK-01 NCK-02 VOP-01 VOP-02 VOP-03 VOP-04 KEY-03 HND-02 OPS-06 SCT-03 | [[Name-Check-Cases]] |
+| NCK-04 | [[Name-Check-Link]] | policy | S042 S051 S077 | NCK-02 KEY-01 KEY-02 KEY-03 LAU-01 LAU-02 LAU-03 LAU-04 VOP-04 CFG-02 R1 ENT-09 OPS-03 | [[Name-Check-Cases]] |
 | NCK-05 | [[Name-Check-Link]] | policy | S042 | NCK-01 NCK-02 OPS-03 OPS-05 CFG-05 | [[Name-Check-Cases]] |
-| SVC-01 | [[Service-Setup]] | policy | - | SVC-02 SVC-08 KEY-02 KEY-07 SYS-09 BOK-03 CLR-07 | [[Service-Setup-Cases]] |
-| SVC-02 | [[Service-Setup]] | policy | - | SYS-09 CFG-02 KEY-03 | [[Service-Setup-Cases]] |
-| SVC-03 | [[Service-Setup]] | policy | - | CLR-04 CLR-07 SCT-07 SCT-21 OPS-01 OPS-04 KEY-02 | [[Service-Setup-Cases]] |
-| SVC-04 | [[Service-Setup]] | policy | - | CLR-01 CLR-05 KEY-01 OPS-03 | [[Service-Setup-Cases]] |
-| SVC-05 | [[Service-Setup]] | policy | - | SVC-06 CLR-08 OPS-05 | [[Service-Setup-Cases]] |
+| SVC-01 | [[Service-Setup]] | policy | - | SVC-02 SVC-04 KEY-02 LAU-01 LAU-02 LAU-03 LAU-04 LAU-05 BOK-03 CLR-04 CLR-07 | [[Service-Setup-Cases]] |
+| SVC-02 | [[Service-Setup]] | policy | S077 S356 | LAU-02 LAU-05 CFG-02 KEY-03 CLR-05 | [[Service-Setup-Cases]] |
+| SVC-03 | [[Service-Setup]] | policy | S077 | CLR-04 CLR-07 SCT-07 SCT-21 OPS-01 OPS-04 KEY-02 CFG-02 | [[Service-Setup-Cases]] |
+| SVC-04 | [[Service-Setup]] | policy | S077 | CLR-01 CLR-05 KEY-01 OPS-03 | [[Service-Setup-Cases]] |
+| SVC-05 | [[Service-Setup]] | policy | - | SVC-06 CLR-08 OPS-05 LAU-02 | [[Service-Setup-Cases]] |
 | SVC-06 | [[Service-Setup]] | policy | - | CLR-04 CLR-06 CLR-07 BOK-06 | [[Service-Setup-Cases]] |
-| SVC-07 | [[Service-Setup]] | policy | - | SVC-06 SCT-05 SCT-06 SCT-10 SCT-14 REC-07 MSG-05 MSG-08 MSG-09 CLR-06 SCT-21 EXC-01 BOK-07 | [[Service-Setup-Cases]] |
-| SVC-08 | [[Service-Setup]] | policy | S176 | KEY-03 KEY-07 PRF-03 SYS-03 SYS-09 NCK-02 NCK-03 SVC-06 CFG-05 SCT-04 CLR-05 | [[Service-Setup-Cases]] |
+| SVC-07 | [[Service-Setup]] | policy | S077 | SVC-06 SCT-05 SCT-06 SCT-10 SCT-14 REC-07 MSG-05 MSG-08 MSG-09 CLR-06 SCT-21 EXC-01 BOK-07 HND-02 | [[Service-Setup-Cases]] |
+| SVC-08 | [[Service-Setup]] | policy | S077 S176 S356 | SVC-01 LAU-02 LAU-03 PRF-03 MSG-04 SCT-04 CLR-05 CFG-02 | [[Service-Setup-Cases]] |
+| CHG-01 | [[Outside-Changes]] | policy | S160 | SYS-02 KEY-02 DAY-04 | [[Outside-Change-Cases]] |
+| CHG-02 | [[Outside-Changes]] | policy | S160 S613 S614 S703 | CHG-01 CHG-04 INF-02 SYS-02 SYS-06 KEY-07 LAU-02 LAU-03 LAU-04 COE-02 DAY-04 PER-04 | [[Outside-Change-Cases]] |
+| CHG-03 | [[Outside-Changes]] | policy | S703 S704 | CHG-02 SYS-02 CFG-02 LAU-02 PRD-06 SCT-03 OPS-03 DAY-04 EXC-01 | [[Outside-Change-Cases]] |
+| CHG-04 | [[Outside-Changes]] | policy | S160 S703 S706 | CFG-01 CFG-04 INF-02 SCT-02 SCT-03 SCT-12 SCT-15 SCT-19 SCT-21 CLR-01 MSG-05 MSG-07 ENT-05 EXC-04 PER-04 | [[Outside-Change-Cases]] |
+| CHG-05 | [[Outside-Changes]] | policy | S160 S704 S705 | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 LAU-02 | [[Outside-Change-Cases]] |
+| CHG-06 | [[Outside-Changes]] | policy | - | CHG-02 CHG-03 CHG-04 INF-02 SYS-02 SCT-21 EXC-01 | [[Outside-Change-Cases]] |
+| CHG-07 | [[Outside-Changes]] | policy | S703 | CHG-04 SYS-08 LAU-06 OPS-05 SCT-15 EXC-04 DAY-04 | [[Outside-Change-Cases]] |
+| FIX-01 | [[System-Faults]] | policy | S724 S725 S688 | OPS-03 OPS-05 SYS-06 SYS-10 DLK-01 | [[System-Fault-Cases]] |
+| FIX-02 | [[System-Faults]] | policy | - | FIX-01 SYS-02 SYS-06 CFG-05 CUS-06 SCT-03 SCT-06 SCT-21 BOK-07 KEY-02 INF-10 | [[System-Fault-Cases]] |
+| FIX-03 | [[System-Faults]] | policy | S688 | FIX-01 FIX-02 SYS-10 OPS-04 DAY-02 | [[System-Fault-Cases]] |
+| FIX-04 | [[System-Faults]] | policy | S077 S502 S384 S342 S385 S535 S442 | FIX-03 EXC-07 EXC-10 EXC-11 EXC-12 EXC-13 ACC-26 ACC-27 ACC-28 SCT-13 SCT-14 SCT-18 WAP-02 WAP-05 WAP-07 WAP-08 EXC-09 BOK-02 NTC-03 INF-07 INF-10 OWN-02 OWN-05 BKS-06 BOK-06 DAY-02 CLR-08 CFG-05 SYS-07 SYS-08 | [[System-Fault-Cases]] |
+| FIX-05 | [[System-Faults]] | policy | S613 | FIX-02 FIX-03 SYS-02 SYS-06 SYS-07 LAU-03 LAU-04 DAY-04 CHG-03 CHG-04 | [[System-Fault-Cases]] |
+| FIX-06 | [[System-Faults]] | policy | S725 S688 | FIX-03 FIX-04 INF-10 NTC-06 AUQ-08 SUS-08 DLK-01 DLK-02 DLK-08 BKS-06 | [[System-Fault-Cases]] |

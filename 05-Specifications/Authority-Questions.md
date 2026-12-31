@@ -6,7 +6,7 @@ This note says what a bank does when a court, a prosecutor, the tax office or an
 
 **Words.** The *desk* is the group of people at a bank who handle these requests. A *basis* is the article of law that gives the right to ask. *Secret request* means one that **What the customer learns** marks as secret.
 
-**Which rule comes first.** An attachment, a freeze or a block follows [[Account-Lifecycle]], a suspicion [[Stopped-Payments]], and a complaint that an outside body handles [[Customer-Complaints]]. This note adds only how the question in the same paper is answered. Messages between banks about a payment, such as a recall, a question on money sent to a wrong account or on a listed name, follow [[Wrong-Account-Payments]], [[Payment-Exceptions]] and [[Stopped-Payments]] and not this note. Reports that a bank sends without being asked, such as those to account registers, are not covered here.
+**Which rule comes first.** An attachment, a freeze or a block follows [[Account-Lifecycle]], a suspicion [[Stopped-Payments]], and a complaint that an outside body handles [[Customer-Complaints]]. This note adds only how the question in the same paper is answered. Messages between banks about a payment, such as a recall, a question on money sent to a wrong account or on a listed name, follow [[Wrong-Account-Payments]], [[Payment-Exceptions]] and [[Stopped-Payments]] and not this note. A tip, a payee without an account and an auditor of a company follow [[Outside-Requests]]. Reports that a bank sends without being asked, such as those to account registers, are not covered here.
 
 | Rule | Condition | Proposed decision |
 |---|---|---|

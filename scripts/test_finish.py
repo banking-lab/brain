@@ -5,7 +5,9 @@ from datetime import date, timedelta
 from io import StringIO
 import os
 from pathlib import Path
+import re
 import subprocess
+import time
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -42,6 +44,14 @@ class DeliveryTests(unittest.TestCase):
         self.deliver()
         self.assertEqual(self.api.call_count, 1)
         self.assertEqual(self.run_command.call_args.args[0][1], "push")
+
+    def test_only_a_push_may_wait_for_the_owner(self):
+        for revision, extra in ((None, ["--push"]), (self.head, [])):
+            self.deliver(revision)
+            checks = [c.args[0] for c in self.run_command.call_args_list if "delivery" in c.args[0]]
+            self.assertEqual([c[c.index("delivery"):] for c in checks], [["delivery", self.base, *extra]])
+        hosted = (Path(finish.__file__).parent.parent / ".github/workflows/research.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"shift_left.py delivery (.*)", hosted), ['"$BASE"'])
 
     def test_waits_for_the_pushed_revision(self):
         stale = {**self.pr, "head": {**self.pr["head"], "sha": "old"}}
@@ -130,6 +140,64 @@ class DeliveryTests(unittest.TestCase):
         for text in (b"https://www.ecb.europa.eu/task-force-on-the-instant-payments-regulation.en.pdf",
                      b"risk-management-of-ordinary-payments", b"a desk-based-review-of-the-sources"):
             self.assertIsNone(validate.SECRET.search(text), text)
+
+    def found(self, text):
+        return bool(validate.SECRET.search(text))
+
+    def test_a_key_of_words_behind_an_escaped_sign(self):
+        key = b"sk" + b"-my-local-development-key"
+        for before in (rb"\f", rb"\b", rb"\v", rb"\x0a", rb"\u000a", b"%0A", b"%3D", rb"\u003d", rb"\x1b[0m", b"\x1b[31m"):
+            self.assertTrue(self.found(b"token" + before + key), before)
+
+    def test_marked_keys_of_other_services(self):
+        """Made-up values, each cut so that this file does not look like a leak itself."""
+        word = b"a1B2c3D4e5F6g7H8"
+        for mark, rest in ((b"sk_live", b"_" + word), (b"rk_live", b"_" + word), (b"sk_test", b"_" + word), (b"xoxb", b"-1234567890-" + word),
+                           (b"xapp", b"-1-" + word), (b"AIza", word * 2 + b"xyz"), (b"glpat", b"-" + word + b"_-ab"), (b"npm", b"_" + word * 2 + b"wxyz"),
+                           (b"pypi", b"-AgEI" + word * 3), (b"hf", b"_" + word * 2), (b"SG", b"." + word + b"." + word),
+                           (b"eyJ", b"hbGciOiJ9." + b"eyJ" + b"zdWIiOiIx.c2ln"), (b"-----BEGIN PGP PRIVATE", b" KEY BLOCK-----"),
+                           (b"whsec", b"_" + word), (b"GOCSPX", b"-" + word), (b"ya29", b"." + word), (b"glrt", b"-" + word + b"_-ab"), (b"gldt", b"-" + word + b"_-ab"),
+                           (b"shpat", b"_" + b"a1b2c3d4" * 2), (b"dop_v1", b"_" + b"a1b2c3d4" * 2), (b"AGE-SECRET", b"-KEY-1" + b"A1B2C3D4" * 2),
+                           (b"hooks.slack", b".com/services/T1234567"), (b"ASIA", b"A1B2C3D4" * 2), (b"AKIA", b"A1B2C3D4" * 2), (b"xoxp", b"-1234567890-" + word),
+                           (b"gho", b"_" + word * 2), (b"github", b"_pat_" + word * 2), (b"Account" + b"Key", b"=" + word),
+                           (b"-----BEGIN " + b"LONG LABEL " * 5 + b"PRIVATE", b" KEY-----"), (b"-----BEGIN RSA PRIVATE", b" KEY-----"), (b"-----BEGIN PRIVATE", b" KEY-----")):
+            for before in (b"", b"x", b'"', b"=", rb"\n", b"%0A", b"/"):
+                self.assertTrue(self.found(before + mark + rest), mark)
+        for text in (b"the npm_config_registry_of_a_local_build_and_more", b"pypi-packages", b"glpat-", b"hf_model_name_with_many_words_in_it",
+                     b"-----BEGIN PUBLIC KEY-----", b"SG.example", b"sk_live_", b"eyJ is how a token starts"):
+            self.assertFalse(self.found(text), text)
+
+    def test_named_values_with_and_without_quotes(self):
+        value = b"Tr0ub4dor.3x"
+        for name in (b"pass" + b"word", b"PASS" + b"WORD", b"DB_PASS" + b"WORD", b"api" + b"_key", b"api" + b"Key", b"access" + b"_token",
+                     b"client" + b"_secret", b"clientS" + b"ecret", b"aws_secret_access" + b"_key", b"pass" + b"wd", b"pass" + b"phrase",
+                     b"secret" + b"_key", b"private" + b"-key", b"_auth" + b"Token", b"refresh" + b"_token"):
+            for text in (name + b"=" + value, name + b' = "' + value + b'"', name + b": '" + value + b"'", b'{"' + name + b'": "' + value + b'"}',
+                         b'{\\"' + name + b'\\":\\"' + value + b'\\"}', b"export " + name + b"=" + value + b"\n", name + b"=" + b"wJalrXUt/K7MDENG+bPx",
+                         name + b": " + value, name + b"  = " + value, name + b" " * 30 + b"= '" + value + b"'", name + b" =\n" + b" " * 12 + b'"' + value + b'"',
+                         name + b"='only-words'", name + b"=$1$" + b"x" * 300):
+                self.assertTrue(self.found(text), text)
+        for text in (b"p" + b"wd='" + value + b"'", b"postgres" + b"://bank:" + value + b"@db.local/x", b"https" + b"://bank:" + value + b"@example.org",
+                     b"redis" + b"://:" + value + b"@host"):
+            self.assertTrue(self.found(text), text)
+
+    def test_code_and_sentences_about_secrets_pass(self):
+        name = b"pass" + b"word"
+        for rest in (b"=os.environ[1]", b"=get_password()", b"=settings.password.value()", b"=${PASSWORD_FROM_VAULT}", b"=<your password>", b"=$PASSWORD_VALUE",
+                     b" = load_it_from_somewhere()", b": a word that only the customer knows", b"=", b"=short", b" resets need a second device",
+                     b"=db_password)", b"=settings.api_key)", b"==other_password", b"=changeme", b"=********", b"=/run/secrets/db_password", b"=opaque-value",
+                     b": required", b'": "string"', b"=[REDACTED]", b"=row1.value()"):
+            self.assertFalse(self.found(name + rest), rest)
+        for text in (b"https://example.org:8080/path@x", b"see http://example.org/a:b@c", b"postgres://user:${SECRET}@db", b"postgres://user:<secret>@db", b"postgres://user:password@localhost/db",
+                     b"mailto:person@example.org", b'input("Pass' + b'word: ").strip()', b"PWD=/home/user1/work", b"the access key: keep it in the vault"):
+            self.assertFalse(self.found(text), text)
+
+    def test_long_lines_stay_quick(self):
+        start = time.perf_counter()
+        for text in (b"eyJ" * 100000, b"sk-" + b"a-" * 200000, b"://" * 100000, b"a://b" * 80000, b"SG." * 100000, b"-----BEGIN " * 40000,
+                     b"password" * 50000, b"password=" + b"a" * 400000, b"password=aaaaaaaa(" * 20000, b"x://" + b"a" * 400000):
+            self.found(text)
+        self.assertLess(time.perf_counter() - start, 10)
 
 
 class RepeatTests(unittest.TestCase):

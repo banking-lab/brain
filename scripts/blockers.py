@@ -10,7 +10,7 @@ if __package__:
     from .expansion import Expansion
     from .simulation import Simulation
     from .configuration import Configuration
-    from .discovery import Discovery
+    from .discovery import Discovery, without_records
     from .investigations import Investigations
     from .legal import LegalReview
     from .interpretation import Interpretation
@@ -19,10 +19,25 @@ else:
     from expansion import Expansion
     from simulation import Simulation
     from configuration import Configuration
-    from discovery import Discovery
+    from discovery import Discovery, without_records
     from investigations import Investigations
     from legal import LegalReview
     from interpretation import Interpretation
+
+# An entry can permit or stop a run without naming the plan.
+EXPERIMENT = r"\b(?:experiment|trial|pilot|simulat(?:or|ion)|sandbox|test[\s-]+(?:run|bed))s?\b|\bexperimental"
+# "G001 to G008" names each gap in it.
+SPAN = re.compile(r"\b([GHIQX])([0-9]{3,})(?:\s*(?:[-–—]|\.\.+)\s*|\s+(?:up\s+)?(?:to|through|until)\s+)(?:\1)?([0-9]{1,4})\b", re.I)
+
+
+def in_span(key, text):
+    for letter, first, last in SPAN.findall(re.sub(r"[*`]", "", text)):
+        end = int(first[:-len(last)] + last) if len(last) < len(first) else int(last)
+        # A far larger second number is a year or an amount.
+        if key[0] == letter.upper() and int(first) <= int(key[1:]) <= end < int(first) + 1000:
+            return True
+    return False
+
 
 COMMANDS = {
     "interpret": "compare legal readings, challenge and remaining risks",
@@ -184,6 +199,13 @@ class Blockers:
                 or (plan.state == "observed" and runs[0][4] != "yes")):
             self.audit.errors.append(f"{key} needs one matching run record and fault reproduction status")
 
+    def decided(self, gap):
+        """Decisions that can permit, limit or stop an experiment for this question. Others leave its evidence alone."""
+        keys = {gap, *self.plans[gap], *self.implementations[gap], *self.options[gap], *self.investigations.questions[gap]}
+        named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(keys))) + r")\b|" + EXPERIMENT, re.I)
+        lines = "\n".join(line for line in without_records(self.audit.log).splitlines() if line.strip())
+        return [entry for entry in re.split(r"^(?=## )", lines, flags=re.M) if named.search(entry) or any(in_span(key, entry) for key in keys)]
+
     def work_revision(self, gap):
         inputs = [self.audit.decisions.revision(gap), self.register.get(gap),
                   self.options[gap], self.implementations[gap], self.plans[gap],
@@ -196,7 +218,7 @@ class Blockers:
             inputs.append(self.investigations.context)
         if self.plans[gap]:
             # Protocol details can live in prose beneath the plan table.
-            inputs.extend([self.protocols, self.audit.log])
+            inputs.extend([self.protocols, self.decided(gap)])
         for _, plan in sorted(self.plans[gap].items()):
             if plan.record != "-":
                 inputs.append(self.audit.notes[plan.record[2:-2]])
@@ -219,6 +241,10 @@ class Blockers:
         tasks.extend(self.discovery.tasks(gap))
         if state in {"silent", "explicit"} or kind in {"behavior", "convention"}:
             tasks.extend(self.comparison(gap))
+        if self.law_only(gap):
+            # No program shows what the law says. The recorded reason for deferring a comparison stands for the searches.
+            return self.check_attempts(gap, {key for key, q in self.investigations.questions[gap].items()
+                                             if q.state in {"investigate", "qualified"}}, tasks, waits)
         # A conclusive empirical record needs no speculative search for more targets.
         empirical = kind in {"behavior", "convention"}
         questions = {key for key, q in self.investigations.questions[gap].items()
@@ -283,10 +309,21 @@ class Blockers:
         flags.extend(self.expansion.tasks(gap))
         return flags
 
+    def law_only(self, gap):
+        """A legal question whose comparison was deferred with a reason, and for which nobody planned or studied anything.
+
+        A question of the kind behavior in it still needs the searches."""
+        row = self.simulation.rows.get(gap)
+        return (self.register[gap][0] == "legal" and row is not None and row.disposition == "DEFER"
+                and not self.simulation.tasks(gap) and not self.plans[gap] and not self.implementations[gap]
+                and all(q.kind != "behavior" for q in self.investigations.questions[gap].values()))
+
     def comparison(self, gap):
         issues = []
         if len({r[1].casefold() for r in self.options[gap].values()}) < 2:
             issues.append("compare at least two distinct alternatives")
+        if self.law_only(gap):
+            return issues
         if not self.implementations[gap]:
             issues.append("document implementation evidence")
         covered = {h for plan in self.plans[gap].values() for h in plan.options.split()}

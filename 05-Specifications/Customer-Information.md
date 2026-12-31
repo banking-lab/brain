@@ -2,6 +2,8 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
+For an ordinary euro payment of a private sole holder between BE and FR, NTC-01 to NTC-06 in [[Payment-Notices]] take the place of INF-03 to INF-06 and INF-09, and NTC-06 of the part of INF-10 on notices of this payment. This note adds what they leave to it.
+
 This note says what a bank tells its customer about a payment and an account: in the contract, before an order, after it, on a refusal and in regular statements. Sources and limits are in [[Customer-Information-Evidence]]. Public cases are in [[Customer-Information-Cases]]. What an account shows between two statements is in [[Account-View]]. Opening an account, yearly tax documents and advertising are outside this note.
 
 **Which rule comes first.** These rules decide what a message contains and how it reaches the customer. They never decide what happens to the money. ENT-07 and VOP-01 to VOP-04 keep the name check and its warning. INS-17, INS-18 and INS-19 keep the time and meaning of the result of an instant payment. SUS-08 and SUS-09 keep back a reason that must stay secret, and nothing here overrides them. EXC-07 to EXC-12 decide about a payment that was not ordered. Periods are counted as in [[Counting-Periods]] unless a rule here says otherwise. That note also says what the contract of the Moroccan bank states on months and years.
@@ -67,7 +69,7 @@ A changed item starts a new display and needs a new consent. The record keeps wh
 | Money comes back and is credited to the payer | Reference of the original, amount, value date and the reason. If it is less than the payment, how much is missing | On the same business day as the credit |
 | Money comes back and is not credited | Reference of the original, that it came back, and that it covers an amount that the customer already has back or is still being checked | On the business day on which the bank learns it |
 | Refund or correction by the bank, also under WAP-02, WAP-05 and EXC-12, and a debit to which a payee agreed under those rules | Reference of the original, amount, value date and why. Each notice goes only to the customer whose account it is | On the same business day as the credit or the debit |
-| Held, or without a result, longer than announced | Whether the order was sent, that its result is still open, and what the rule for that case allows the bank to say | On the business day on which the announced time ends |
+| Held, or without a result, longer than announced | Whether the order was sent, that its result is still open, and what the rule for that case allows the bank to say | Once, on the business day on which the announced time ends, as soon as no result can come in time any more. For an ordinary payment this is when the question at 16:30 under SCT-21 has brought no result. If the result comes before that moment, no such notice is sent |
 
 If the money is credited to a restricted account and cannot be used, the notice says so in the way that **To the payee** describes. If a return is credited only in part, one notice names both parts. If a hold stays for a reason that must stay secret, SUS-09 gives the text.
 
@@ -136,7 +138,7 @@ The lab charges nothing, so every amount is zero. It still provides the overview
 5. *Charges and changes.* A charge that the customer did not know before the order is not debited, or is given back. The law at BE and FR says this for charges on the use of a payment instrument. The rest is a local choice. A change without a valid notice does not bind the customer.
 6. *Wrong notice.* The books and the proven messages decide, not the notice. The bank corrects it at once with a new notice that names the wrong one. If the customer relied on it and lost money, REVIEW decides.
 7. *Compensation.* This is the rule that lets the bank pay under points 4 and 6. REVIEW finds out whether the bank is liable under the law or the contract, and what harm the missing or wrong text or check caused. If it is liable, it owes the full harm that the law or the contract makes it repair. That includes lost gain and, where the law covers it, harm that is not financial, less what the customer already got back for it. The law sets this measure, see [[Customer-Information-Evidence]]. Two operators record the amount and its proof. The last decision maker of **When the rules leave a doubt** in [[Account-Lifecycle]] approves the amount and its booking as a loss of the bank. The bank credits it once and changes no earlier entry. A restricted or closed account follows ACC-26. If the bank is not liable, it pays nothing. The approval and the postings are a local choice. The decision of the bank never ends the customer's right to complain or to go to court.
-8. *Same mistake for others.* Open an incident and look for every customer who got the same wrong or missing text. If a text reached somebody else, [[Data-Leaks]] applies too.
+8. *Same mistake for others.* Open an incident and look for every customer who got the same wrong or missing text. If the software booked wrongly, [[System-Faults]] finds and tells the others. If a text reached somebody else, [[Data-Leaks]] applies too.
 
 ## Values and choices for the owner
 

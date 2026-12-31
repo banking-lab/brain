@@ -1,18 +1,20 @@
 # Open legal questions
 
-30 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach, not a single result. [[Decision-Log]] records that decision.
+As of 31 December 2026. This list has two readers. The project owner can see which careful results are suggested for the lab where research found no clear answer. A lawyer can answer the questions at the end. The list decides nothing, approves no rule and closes no gap. The owner chose the approach on 30 December. On 31 December the owner also chose the result for L7. [[Decision-Log]] records both.
 
 A careful result is a choice for a lab with made-up customers and no legal advice. A lawyer checks it before any real use. Where the law is clear, the rules are meant to follow it.
 
 ## In short
 
-- 18 legal questions are open, most of them in more than one country. Many have the same careful answer, so there are eight choices, L1 to L8.
-- 27 rules hold such a question themselves. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts need answers to all of L1 to L5.
+- 19 legal questions are open, most of them in more than one country. On 30 December there were 18. Three on payments with Morocco have since dropped out, because the law answers them or they are no question of law. That search left four narrower ones.
+- 13 of them wait for a direction. Many have the same careful answer, so there are six choices, L1 to L5 and L8.
+- Four are with the owner in exact words, as numbers 142 and 146 to 148 in [[Owner-Choices]], see L6. For the last two the owner has chosen a careful result, see L7.
+- 28 rules hold such a question themselves. The 13 rules on attachments, freezes, deaths, insolvencies and joint accounts need answers to all of L1 to L5.
 - In most cases the drafts already contain a careful result. A yes then keeps that direction. **New** marks a result that would change a draft.
 - The normal course of the first release, an ordinary euro payment from BE to FR, needs none of them, see [[First-Payment]]. If the proof of arrival is missing, L8 matters. Attachments, freezes and deaths are assumed away in its example. If one happens, L1 to L3 matter. Until a choice is made, a person decides.
-- A yes alone frees no rule. The method does not yet let a rule move on with a careful result. The research on the whole gap must also be recorded as finished and checked again, and the rules still need approval.
+- A yes alone frees no rule. The search for the whole gap must first be finished and checked, then the owner picks the exact words, and the rules still need approval. [[Careful-Results]] gives the steps. L7 is the first that has come as far as the pick.
 
-**How to answer.** Nothing has to be chosen now. An answer such as “as suggested, L2 the other way” shows which direction you want, and the exact texts are then prepared that way. It is not the final pick for any of the eight. A pick needs the exact words for each question and country, and finished research on it. You will be asked again with those words.
+**How to answer.** Nothing has to be chosen now in L1 to L5 and L8. An answer such as “as suggested, L2 the other way” shows which direction you want, and the exact texts are then prepared that way. It is not the final pick for any of the six. You will be asked again with the exact words for each question and country.
 
 | Choice | About | Gaps | Rules that hold a question of these gaps |
 |---|---|---|---|
@@ -21,8 +23,8 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 | L3 | Money that arrives or stays on such an account | G015, G016, G017 | the same 13 |
 | L4 | The bank wants money for itself or corrects its mistake | G015, G017 | 9 of the 13 |
 | L5 | An order with a dead person's login | G016 | 4 of the 13 |
-| L6 | A payment between Europe and Morocco | G003 | 9 |
-| L7 | An instant payment without a result and the daily limit | G002 | 4 |
+| L6, with the owner | A payment between Europe and Morocco | G018, G019 | 3. Six more hold G003, which the law and a choice of the owner have settled in the main |
+| L7, chosen | An instant payment without a result and the daily limit | G002 | 5 |
 | L8 | An ordinary payment without proof of arrival | G014 | 1, SCT-22 |
 
 ## The choices
@@ -144,40 +146,36 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 ### L6. A payment between Europe and Morocco
 
-**Example.** €100 arrives at FR on Friday for a customer of MA, and a name or the purpose is missing until Wednesday. Or a customer of MA withdraws a payment after it was sent and before the dirhams are debited.
+**Mostly answered.** [[Morocco-Payment-Law]] gives the texts. A bank may keep money that has arrived while it asks for missing data. At BE and FR a payer can withdraw until the bank has received the order, and at MA until the debit. No text sets a number of days for the wait. The owner chose at most three working days at all banks on 31 December 2026, and UNF-08 in [[Unfinished-Payments]] drafts it.
 
-**Suggestion.** Use the results that the drafts have now.
+**What is left.** Four questions have no clear answer. The owner has them in exact words since 31 December 2026.
 
-- Tell the customer at once that money has arrived and what is missing. Ask for it on the first day. Credit the money as soon as the required data are there. If they do not come, BE and FR send the money back on day 3. MA decides from day 3 on, by day 10 at the latest, and asks the Moroccan authority if it may then neither credit nor return the money. Money with complete data is usable at once, also if only an advice or another proof between the banks is late.
-- A withdrawal that reaches MA before the dirham debit counts. The bank carries what it has already paid.
-- A report to an authority and a repayment to a customer do not wait for each other.
-
-**Who can lose.** The payee, who waits for money that has arrived and may see it go back. MA, which may not get back what FR has paid out.
-
-**Another way.** Leave payments with Morocco out until a lawyer has answered. Eight of the nine rules then wait without harm. The ninth, R5, is about payments inside one bank and stays needed at BE and FR.
-
-| Country | What the sources show | What no source settles |
+| No. | Question | Suggested there |
 |---|---|---|
-| BE and FR | The usual time limits do not cover the leg outside Europe. A bank decides by its own risk rules whether it asks, refuses or waits when data are missing | How long money may wait for data. When a withdrawal counts between the banks. What is owed after a part of the payment is cancelled |
-| MA | An order can be withdrawn until the debit. Names, account and purpose must be there at every amount | Who carries what FR has paid. Which report goes to whom and by when |
+| 142 | A payment with Morocco never arrives, and nobody shows a mistake. Does the payer's bank pay from its own money? | Yes. After 15 business days and up to five more for a decision, the bank offers the debited amount against a written promise to give back what arrives twice. Not while the other bank shows that it keeps the money for a missing document or an authority |
+| 146 | Can a customer of MA withdraw an online order for a payment abroad after it was sent? | Yes, until the debit |
+| 147 | When does a customer of MA have the dirhams once the euros are sold? | On the day of the sale |
+| 148 | What does MA do with money that it has to reject because data about the payer are missing? | It asks the exchange office first, unless another listed ground is proven |
 
-**Who can settle it.** The exchange office, a lawyer and the contract between the three banks.
+**Who can lose.** Each row in [[Owner-Choices]] says it for its own choice. One point stays with every choice. If papers or data are missing for more than three working days, MA sells the euros later than the law allows.
 
-**Not in this list.** Who bears a difference in the exchange rate after a booked exchange is G004, with COR-05, COR-06 and FX-05. The price is a business choice of the owner. Whether the bank may collect a shortfall is a legal question too, Q018, and is not counted among the 18. Question 9 in [[Owner-Choices]] covers a part.
+**Another way.** Leave payments with Morocco out until a lawyer has answered. The first release does not need them.
+
+**What the sources show.** [[Lost-International-Payments]] and [[Morocco-Open-Questions]] hold the texts, the best reading of each and what speaks against it.
+
+**Who can settle it.** The exchange office on 147 and 148, and a lawyer on all four.
+
+**Not in this list.** Who bears a difference in the exchange rate after a booked exchange is G004, with COR-05, COR-06 and FX-05. The price is a business choice of the owner. Whether the bank may collect a shortfall is a legal question too, Q018, and is not counted among the 19. Question 9 in [[Owner-Choices]] covers a part.
 
 ### L7. An instant payment without a result and the daily limit
 
-**Example.** The customer has a limit of €1,000 a day and has used €900. An instant payment of €50 gets no answer, so the money is usable again. Then the customer orders €50.01 on the same day.
+**Chosen on 31 December 2026.** The open payment counts toward the limit of its day until its result is known, and the bank says so. The bank makes the money usable again and places no new hold for that payment. [[Decision-Log]] holds the exact words, and LIM-02 and LIM-03 in [[Open-Payment-Limit]] draft them. The two rules are not approved yet.
 
-**Suggestion.** The open €50 counts toward the limit of that day until its result is known, and the bank says so. The €50.01 is refused, and €50 would pass. The draft in [[Instant-Result-Basics]] already refuses such an order, but only until a person has decided. **New** is that nobody has to decide each case. No money is held for the first payment. The contract names this.
+**Example.** The customer has a limit of €1,000 a day and has used €900. An instant payment of €50 gets no answer, so the money is usable again. Then the customer orders €50.01 on the same day. The bank refuses it, and €50 would pass. The customer can raise the limit.
 
-**Who can lose.** The customer, who can be stopped by a payment that never happened. The bank, if the law does not accept this reason for a refusal.
+**Who can lose.** The customer, who can be stopped by a payment that never happened. The bank, if the first payment did arrive and the customer does not pay, or if a court does not accept this reason for a refusal.
 
-**Another way.** Do not count it. The customer can then pay more than €1,000 on one day if the first payment did arrive. LIM-01 compares both ways in a test.
-
-**What the sources show, at BE and FR.** The money must be usable again at once, so a new hold in its place is doubtful. A bank may refuse an order that meets all agreed conditions only if the law forbids the payment. No source says whether the limit may count a payment without a result. MA has no instant payments.
-
-**Who can settle it.** A lawyer, on whether such a term is allowed. Then the contract.
+**What stays open.** At BE and FR no text says whether an open payment counts or whether a new hold is allowed. [[Instant-Limit-Law]] weighs both sides. MA has no instant payments. A lawyer can settle it.
 
 ### L8. An ordinary payment without proof of arrival
 
@@ -223,7 +221,7 @@ Neither is in [[Knowledge-Gaps]] yet. Both need a question of their own before t
 
 ## Questions for a lawyer
 
-This is not the same list of 18. It joins and splits the recorded questions, whose numbers stand in brackets. All facts are made up. The customer is a private person unless the question says otherwise, the account is in euros, and the payment is an ordinary transfer that the banks settle through a clearing service. At MA the facts differ. The account is in dirhams, and the payment goes abroad in euros through the account that MA has at FR. The dirhams are held and debited later. Instead of a service, FR would be asked to stop it. Please say which text or ruling an answer rests on and how certain it is.
+This is not the same list of 19. It joins and splits the recorded questions, whose numbers stand in brackets. All facts are made up. The customer is a private person unless the question says otherwise, the account is in euros, and the payment is an ordinary transfer that the banks settle through a clearing service. At MA the facts differ. The account is in dirhams, and the payment goes abroad in euros through the account that MA has at FR. The dirhams are held and debited later. Instead of a service, FR would be asked to stop it. Please say which text or ruling an answer rests on and how certain it is.
 
 **For Belgium, France and Morocco, each for its own law**
 
@@ -245,11 +243,13 @@ This is not the same list of 18. It joins and splits the recorded questions, who
 13. The customer orders at 18:00, after the bank's cut-off, and withdraws at 23:00. The terms name the cut-off and say nothing on a withdrawal. Does it count, also if the bank already sent the payment at 22:00? (Q013)
 14. An instant payment has no result, and the money is usable again. May the bank count it toward the agreed daily limit and refuse the next payment? May it place a new hold? (Q006, Q012)
 15. An instant payment is credited to an account that is frozen or belongs to a dead person, and nobody can use it. Was it made available to the payee? (Q023, Q032)
-16. FR passes a payment (a) from a customer of MA to one of BE or FR, (b) in the other direction. The payer's address or the purpose is missing. How long may each bank wait, and what does it owe the customer meanwhile? When does a withdrawal still count? Which reports are due after a part of the payment is cancelled? (Q015, Q016, Q017)
+16. A consumer pays €50 to a payee at MA. The payer's bank debits the €50 and shows that its own part worked, and FR's book shows that the bank at MA got the money. The payee gets nothing, nothing comes back, and nobody shows a mistake. Does the payer's bank owe the arrival, or only care? From which day? Does it answer for the banks after it? The same question arises at MA for a payment in the other direction. (Q043)
 
 **For Morocco**
 
 17. Which operations are in progress when an account closes under Articles 503 to 505 of the Commercial Code? Does Article 505 or Article 690 prevail for a payment that left before a liquidation judgment? Must the court officer in a safeguard approve a transfer before it is sent? (Q030, Q031)
-18. A customer withdraws a transfer in euros after MA sent it and before the dirhams are debited, (a) before and (b) after FR has booked it. Does the withdrawal count? Does it still count after an attachment, and who then gets the money? Euros arrive with a missing name or purpose. How long may the bank hold them, and which reports are due by when? (Q015, Q016, Q017, Q022)
+18. A customer orders a transfer in euros with a login and withdraws it after MA sent it and before the dirhams are debited, (a) before and (b) after FR has booked it. Does Article 521 of the Commercial Code apply, or is the order final under Article 330? Does a withdrawal still count after an attachment, and who then gets the money? (Q045, Q022)
+19. Euros arrive for a customer. Must the dirhams be available immediately after the arrival or after the sale? Does the time for the sale stop while papers or data are missing? (Q044)
+20. A bank rejects a payment from abroad because data about the payer are missing. May it send the euros back without permission, on the ground that they were not used, or must it ask the exchange office? (Q046)
 
 [[Legal-Opinions]] holds the arguments for and against, by question and country. [[Legal-Question-Search]] says what was read, what was searched without result and what could not be opened.

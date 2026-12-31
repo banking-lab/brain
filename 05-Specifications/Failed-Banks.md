@@ -133,7 +133,7 @@ There is no other route between BE and MA. That is a choice of the lab (CFG-03).
 - **Money in a position.** Nobody can take it out, see **At the clearing services**. The rule that forbids it is approved.
 - **Set-off.** The union directive keeps a right to set off if the law of the failed bank's claim allows it. France allows it after the opening for connected claims. The Belgian and Moroccan rules for this case were not read.
 - **Whose money is a Return?** No text read says whether an amount in suspense for a named payer belongs to the failed bank or to the payer. FBK-04 therefore pays nobody without a decision.
-- **A pause of payments.** An authority in the Union can suspend payments of a failing bank until the end of the business day after the notice. The lab does not simulate this.
+- **A pause of payments.** An authority in the Union can suspend payments of a failing bank until the end of the business day after the notice. The lab does not simulate the pause itself. [[Stopped-For-A-Time]] covers a living bank that an authority or a service stops for a time.
 - **Undoing payments made shortly before.** A Moroccan liquidator can ask a court to undo unusual payments of the last six months. Belgian and French law have rules of this kind too. The lab simulates no such claim.
 - **Money between BE and MA after FR has failed.** Both banks can agree whose it is, but the lab has no way to move it. The customer waits until the owner allows a payment outside the lab for this case or another route.
 - **The customers of the failed bank.** Their accounts, their orders that never left and a payout to them are not covered. The deposit guarantee is outside the first version, see [[Decision-Log]].

@@ -15,7 +15,23 @@ LOG = "07-Decisions/Decision-Log.md"
 HEADER = "| Part | In full | Recognised |"
 
 
-def parts(text):
+def named(text, known):
+    """Rule IDs that exist and stand in the text. T2 or ISO-20022 are none."""
+    return [word for word in re.findall(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", text) if word in known]
+
+
+def cells_of(line):
+    return [c.strip() for c in line.replace("<!--", "").replace("-->", "").strip().strip("|").split("|")]
+
+
+def looks_like_a_row(line, known):
+    """A part of the list: a name and two cells that hold rule IDs and nothing else."""
+    cells = cells_of(line)
+    rules = " ".join(cells[1:]).split()
+    return len(cells) == 3 and bool(rules) and all(r in known for r in rules)
+
+
+def parts(text, known):
     """Read the parts of the list as (name, full rules, recognised rules)."""
     lines = text.splitlines()
     if lines.count(HEADER) != 1:
@@ -26,19 +42,24 @@ def parts(text):
         raise ValueError("the line under the header must separate three columns")
     # A row that slipped out of the table would silently change the share.
     end = next((i for i in range(start, len(lines)) if not lines[i].startswith("|")), len(lines))
-    if end < len(lines) and lines[end].strip():
+    if end < len(lines) and lines[end].strip() and not re.match(r"#{1,6} ", lines[end]):
         raise ValueError(f"a blank line must follow the table, not: {lines[end].strip()}")
     heading = next((i for i in range(end, len(lines)) if re.match(r"#{1,6} ", lines[i])), len(lines))
     for line in lines[end:heading]:
-        if re.search(r"\b[A-Z]+(-\d{2,}|\d)\b", line) or line.lstrip().startswith("|"):
+        if named(line, known) or line.lstrip().startswith("|"):
             raise ValueError(f"a row stands outside the table, or a rule is named before the next heading: {line.strip()}")
-    before = "\n".join(lines[:start])
+    for line in lines[:start] + lines[end:]:
+        if looks_like_a_row(line, known):
+            raise ValueError(f"a row of the list stands outside its table: {line.strip()}")
+    before = re.sub(r"`[^`\n]*`", "", "\n".join(lines[:start]))
     if before.rfind("<!--") > before.rfind("-->"):
         raise ValueError("the table stands in a comment")
     for line in lines[start + 1:end]:
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) != 3:
             raise ValueError(f"three cells expected: {line}")
+        if named(cells[0], known):
+            raise ValueError(f"the name of a part holds a rule: {line}")
         found.append((cells[0], cells[1].split(), cells[2].split()))
     return found
 
@@ -86,13 +107,39 @@ def size(found):
     return f"{sum(len(f) for _, f, _ in found)} and {sum(len(s) for _, _, s in found)} rules in {len(found)} parts"
 
 
-def on_main(root):
-    """The size of the list on main, because a shorter list raises the share."""
+def on_main(root, known):
+    """The list on main, because a shorter or an easier list raises the share."""
     try:
         text = subprocess.run(["git", "-C", str(root), "show", f"origin/main:{NOTE}"], capture_output=True, check=True)
-        return size(parts(text.stdout.decode("utf-8")))
+        return parts(text.stdout.decode("utf-8"), known)
     except (OSError, UnicodeError, ValueError, subprocess.CalledProcessError):
-        return "unknown here"
+        return None
+
+
+def changes(found, before):
+    """Say which rules came in, went out or changed their column against main."""
+    now, old = ({r: column for _, full, seen in rows for column, rules in (("in full", full), ("recognised", seen)) for r in rules}
+                for rows in (found, before))
+    lists = (("Added", sorted(now.keys() - old.keys())), ("Removed", sorted(old.keys() - now.keys())),
+             ("Moved to the other column", sorted(r for r in now.keys() & old.keys() if now[r] != old[r])))
+    return [f"{name} against main: {' '.join(rules)}" for name, rules in lists if rules]
+
+
+# The parts of the specification that say what carries out each rule. The table of Behaviour lists cases by group and proves
+# no screen or part. The supplement counts from its first draft, because this line asks what nobody has written yet.
+TRACES = [f"03-Product-Requirements/First-Release-{name}.md" for name in ("Screens", "Parts", "Supplement")]
+
+
+def untraced(root, rules):
+    """Rules that no table of the specification names. A mention in prose shows no screen or part for them."""
+    try:
+        from .parallel import named_ids
+    except ImportError:
+        from parallel import named_ids
+    texts = [(root / path).read_text(encoding="utf-8") for path in TRACES if (root / path).is_file()]
+    if not texts:
+        return None
+    return sorted(set(rules) - named_ids("\n".join(line for text in texts for line in text.splitlines() if line.startswith("|"))))
 
 
 def main(argv=None, root=None):
@@ -102,7 +149,7 @@ def main(argv=None, root=None):
     root = root or research.ROOT
     try:
         audit = research.Audit(root, date.today())
-        found = parts((root / NOTE).read_text(encoding="utf-8"))
+        found = parts((root / NOTE).read_text(encoding="utf-8"), audit.defs)
         errors = list(audit.errors) or list(problems(found, audit.defs))
         log = (root / LOG).read_text(encoding="utf-8")
     except (OSError, UnicodeError, ValueError) as exc:
@@ -119,7 +166,16 @@ def main(argv=None, root=None):
     print(summary("Rules that it only has to recognise", recognised, state))
     print(f"An approval of what is still open in full also covers {len(builds_on(full, full + recognised, audit, state))}"
           " rules that are not in the list and not approved.")
-    print(f"The list holds {size(found)}. On main: {on_main(root)}.")
+    along = sorted(builds_on(full, full, audit, state) & set(recognised))
+    print(f"It also covers {len(along)} open rules that the release only has to recognise{': ' + ' '.join(along) if along else ''}.")
+    missing = untraced(root, full)
+    if missing is not None:
+        print(f"No table of the functional specification names {len(missing)} of the rules needed in full"
+              f"{': ' + ' '.join(missing) if missing else ''}.")
+    before = on_main(root, audit.defs)
+    print(f"The list holds {size(found)}. On main: {size(before) if before else 'unknown here'}.")
+    for line in changes(found, before) if before else []:
+        print(line)
     if args.rules:
         for name, rules, seen in found:
             print(name)
