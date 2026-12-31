@@ -184,7 +184,8 @@ A closed or suspended bank makes a block itself. The desk stands in only while i
 | Escalate | Operator, assigned | | CFG-05, HND-02 |
 | Confirm that an own isolated instruction is genuine | Operator, assigned | Another, assigned | KEY-03 |
 | Read an isolated message, propose its finding | Operator, assigned | Another, assigned | MSG-09, KEY-03 |
-| Compare the list of a reported key with the stored instructions or with what was booked, and record for each line *genuine*, *forged* or *cannot say*. Add what the list lacks. The function refuses everybody whom the report suspects | Operator, assigned | Another, assigned | STK-01 |
+| Compare the list of a reported key with the stored instructions or with what was booked, and record for each line *genuine*, *forged* or *cannot say*. Add what the list lacks. If nobody else is there, somebody whom the report suspects can record too, but this word does not count as proof for the end of the stop | Operator, assigned | Another, assigned | STK-01 |
+| Enter each line of the list, each result or the statement of midnight while the service reads it out over the second path | Operator, assigned | Another, assigned, who hears the same words | STK-01 |
 | Record a result that the service says over the second path while a key is stopped | Operator, assigned | Another, assigned | STK-01 |
 | Ask the service for a result over the second path while a key is stopped. The due question becomes a task | Operator, assigned | Another, assigned | STK-01, SCT-21 |
 | Ask the other bank once for the money of a forged item, record such a request and its answer | Operator, assigned | Another, assigned | STK-01, HND-02 |

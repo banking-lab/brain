@@ -215,6 +215,22 @@ class FindingsTests(Repository):
         parallel.check_findings(ROOT)
 
 
+class DecisionTests(TestCase):
+    def test_each_decision_that_moves_a_revision_is_named(self):
+        """The whole log was one input, so the list could not say which decision moved it."""
+        audit = research.Audit(ROOT, date.today())
+        old = parallel.inputs(audit, "G002")
+        entry = "## Two runs\n\nThe owner permits X001 on build {}.\n\n"
+        audit.log = "# Decisions\n\n" + entry.format("one") + "## Colour\n\nBlue.\n\n" + entry.format("two") + audit.log
+        moved = lambda a, b: {key for key in a.keys() | b.keys() if a.get(key) != b.get(key)}
+        named = ("decision about the question or an experiment", "Two runs")
+        new = parallel.inputs(audit, "G002")
+        self.assertEqual(moved(old, new), {named})
+        # A second entry with the same heading must not hide a change in the first.
+        audit.log = audit.log.replace("build one", "build three")
+        self.assertEqual(moved(new, parallel.inputs(audit, "G002")), {named})
+
+
 class ChangeTests(Repository):
     gap = "G014"
     ready = None
