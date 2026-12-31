@@ -30,6 +30,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | COR-06 | [[Correspondent-Operations]] | policy | S030 S066 S179 S026 S027 | COR-05 FX-05 ACC-27 | [[Corridor-Cases]] |
 | COR-07 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | MAD-16 COR-02 CFG-03 MSG-08 | [[Corridor-Basic-Cases]] |
 | COR-08 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | COR-07 FX-02 FX-03 MSG-08 ACC-27 ACC-25 ACC-29 | [[Corridor-Basic-Cases]] |
+| COR-09 | [[Money-Blocked-At-FR]] | policy | S910 S911 S912 S913 S834 S835 | COR-07 LIQ-01 | [[Money-Blocked-At-FR-Cases]] |
+| COR-10 | [[Money-Blocked-At-FR]] | policy | S334 S335 S338 S332 S346 S348 S835 S911 S912 | COR-07 ACC-08 ACC-28 OWN-02 SUS-04 EXC-07 EXC-13 UNF-03 | [[Money-Blocked-At-FR-Cases]] |
+| COR-11 | [[Money-Blocked-At-FR]] | policy | S334 S338 S332 S422 | COR-10 COR-02 COR-08 LIQ-01 LIQ-03 LIQ-07 CFG-03 CFG-04 UNF-02 UNF-03 UNF-05 | [[Money-Blocked-At-FR-Cases]] |
+| COR-12 | [[Money-Blocked-At-FR]] | policy | S334 S332 S335 S914 | COR-10 ACC-08 OWN-02 OWN-03 OWN-04 LIQ-08 SYS-08 | [[Money-Blocked-At-FR-Cases]] |
 | ACC-01 | [[Payment-Entry]] | policy | S077 S078 S079 S084 | CFG-05 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
@@ -535,7 +539,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | OWN-03 | [[Bank-Own-Accounts]] | policy | - | SYS-09 CLR-04 OWN-01 | [[Bank-Own-Account-Cases]] |
 | OWN-04 | [[Bank-Own-Accounts]] | policy | - | BKS-06 OWN-02 COR-08 | [[Bank-Own-Account-Cases]] |
 | OWN-05 | [[Bank-Own-Accounts]] | policy | - | EXC-13 CFG-05 UNF-06 OWN-02 INF-10 | [[Bank-Own-Account-Cases]] |
-| LIQ-01 | [[Settlement-Money]] | policy | S722 S161 | CLR-01 CLR-03 CLR-04 COR-02 INS-02 SCT-03 OWN-03 | [[Settlement-Money-Cases]] |
+| LIQ-01 | [[Settlement-Money]] | policy | S722 S161 | CLR-01 CLR-03 CLR-04 COR-02 COR-10 INS-02 SCT-03 OWN-03 | [[Settlement-Money-Cases]] |
 | LIQ-02 | [[Settlement-Money]] | policy | S053 S723 | LIQ-01 SYS-09 | [[Settlement-Money-Cases]] |
 | LIQ-03 | [[Settlement-Money]] | policy | S053 S722 | LIQ-01 LIQ-02 SYS-02 OPS-03 | [[Settlement-Money-Cases]] |
 | LIQ-04 | [[Settlement-Money]] | policy | S722 S723 S069 | LIQ-02 LIQ-03 DAY-04 | [[Settlement-Money-Cases]] |
