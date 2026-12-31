@@ -46,7 +46,7 @@ The revision printed by the command covers the rule and prerequisite rows, ownin
 
 ## End an approval
 
-An approval counts while the log holds its line and its review line for the revision that the present files give. The delivery check refuses a change that undoes an approval which counts on main. If it stops yours, take the first of these that fits:
+An approval counts while the log holds its line and its review line for the revision that the present files give. The delivery check names each new approval, also one that does not count yet, and each set that starts to count, so that nobody overlooks an answer that the owner never gave. It refuses a change that undoes an approval which counts on main. If it stops yours, take the first of these that fits:
 
 1. Undo that part. A remark in the row of a mapped source counts, and so does another link to that source in any note outside the decision and governance folders. To say who read a source or where else it is used, write its number, without the link, in a note that no approval covers, or in the pull request.
 2. If the content must change, get a new review of the new text and the owner's own answer to it. Push the text first, so that both can read it. `finish.py` then warns and opens the pull request, and its hosted check fails until the answer is recorded. Add both as new lines. Keep the old ones and mark them as withdrawn, so that they cannot count again if the old text returns. The log starts with the newest entry, so compare the revision and not the place of a line. A new checking date in the row of a mapped source counts as a change too. If you checked a source again and it is the same, record that in [[Source-Rechecks]] instead.
@@ -56,7 +56,7 @@ An approval counts while the log holds its line and its review line for the revi
 - Withdrawn YYYY-MM-DD, REASON. Owner approved RULE_ID REVISION
 ```
 
-Mark a review line in the same way. The check wants a date that has come and a reason of at least three words, and it refuses taking a mark off. An approval that the owner gives again needs a new line. A script cannot tell a harmless remark from a new limit of a source, so the whole row counts towards the revision.
+Mark a review line in the same way. The check wants a date that has come and a reason of at least three words with three letters or more, and it refuses taking a mark off. An approval that the owner gives again needs a new line. A script cannot tell a harmless remark from a new limit of a source, so the whole row counts towards the revision.
 
 ## Move on with a careful result
 

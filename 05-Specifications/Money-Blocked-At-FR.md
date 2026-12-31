@@ -107,6 +107,7 @@ BE and MA each have an account at FR, and FR books the payments between BE and M
    - The periods of [[Unfinished-Payments]] run on. A day that is missed because of the block is recorded so. It is no refusal and no income.
    - The item has an owner at that bank, who looks at it once a month and asks FR whether the return can go. If the deposit is frozen, the question whether the return is allowed goes to the authority of FR.
    - The bank tells its own customer on the day on which this is known, and at each change, that the money is there, that it cannot be sent now and that the customer did nothing wrong. It names a reason only if FR has given one that may be told. It also tells the other bank, which tells its customer in the same way.
+   - The payer does not wait for the creditor of another bank. UNF-09 in [[Morocco-Lab-Choices]] says when the payer's bank offers the amount from its own money. An attachment does not stop that offer, and a freeze that needs a permission does.
    - The return leaves on the first day on which it can. A refund that a bank owes its own customer never waits for a block.
 
 ## How a block ends
