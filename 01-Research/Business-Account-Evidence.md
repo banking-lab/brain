@@ -2,7 +2,7 @@
 
 Checked 30 December 2026 for [[Business-Account-Opening]]. The question was how an ordinary registered company opens a payment account at a bank in Belgium, France or Morocco, how the bank checks its owners and signers, and what happens to an account that the company no longer uses. These are readings of public texts, not legal advice.
 
-S250, S251, S258, S335, S349, S371, S377, S378, S520, S524, S526, S527, S542 to S546 and S584 were already in the registry and were read further. S590 to S596 are new, and S775 was added on 31 December. An independent reader worked from the same texts without seeing the draft and listed 15 traps. Those that changed the draft are marked below.
+S250, S251, S258, S335, S349, S371, S377, S378, S520, S524, S526, S527, S542 to S546 and S584 were already in the registry and were read further. S590 to S596 are new, and S774 and S775 were read on 31 December. An independent reader worked from the same texts without seeing the draft and listed 15 traps. Those that changed the draft are marked below.
 
 ## Sources
 
@@ -30,7 +30,7 @@ S250, S251, S258, S335, S349, S371, S377, S378, S520, S524, S526, S527, S542 to 
 | S349, paragraphs 62 to 70 | A listed person who holds 50% or more of an entity owns it. Shares of several listed persons are added. Money for an entity that a listed person owns or controls is in principle money made available to that person, unless facts of the case show otherwise | Guidance of the Council, not a law. Read through a page reader with short quotations. It says nothing on Morocco |
 | S584, paragraphs 47, 48, 50 and 54 | The checks and the freeze also cover somebody whom a listed person owns, holds or controls, or whose beneficial owner is listed | Taken from [[Stopped-Payment-Evidence]] and not read again. The guidelines speak of payments, and using them for an opening is a reading |
 | S595 Belgian data protection authority, opinion 144/2026 on bill 56 1349 | The bill asks for written reasons for each refusal and a second look at it. It would apply six months after publication | On 30 December 2026 no adopted text was found |
-| S775 Belgian bill 56 1859 on the economy (III), text of 11 December 2026, Articles 8 to 13 | It would change the rules of S590 on refusal and on the chamber. See the section on it below | Not law yet. See there |
+| S775 Belgian bill 56 1859 on the economy (III), voted on 17 December 2026, Articles 8 to 13 | It would change the rules of S590 on refusal and on the chamber. See the section on it below | Not law yet. See there |
 
 ## Is the change of November 2026 in force at MA?
 
@@ -40,7 +40,7 @@ Since then [[Moroccan-Rule-Updates]] compared the copies with the files that the
 
 ## A Belgian text that is not yet law
 
-S775 is the text that the committee of the Chamber adopted in second reading on 11 December 2026. The Chamber's record, as read in another task on 31 December, shows a vote in plenary on 17 December and no date of the law or of its publication. The record did not open here. The text names no own date for Articles 8 to 13. Bill 56 1349 above is another one.
+The Chamber voted S775 on 17 December 2026. On 31 December its record showed no date in the gazette, see [[Belgian-Bill-Check]]. The text names no own date for Articles 8 to 13. Bill 56 1349 above is another one.
 
 | Article of S775 | What would change |
 |---|---|

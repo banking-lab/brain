@@ -117,7 +117,7 @@ class ApprovalTests(TestCase):
         for error in (RuntimeError("odd"), AttributeError("odd")):
             with patch.object(approvals, "warnings", side_effect=error), redirect_stdout(StringIO()) as out:
                 approvals.warn(self.root, "main", False)
-            self.assertEqual(out.getvalue(), "WARNING: Approvals and reviews were not checked: odd\n")
+            self.assertIn("WARNING: Approvals and reviews were not checked: odd\n", out.getvalue())
 
     def test_a_failure_in_one_part_keeps_the_other_warnings(self):
         self.edit(NOTE, "Other", "Changed")
@@ -312,6 +312,83 @@ class ApprovalTests(TestCase):
             self.git("commit", "-qam", "mark", "--allow-empty")
             self.kept()
             self.assertRegex(" ".join(self.found()), "The approved set ZZ-02 stops counting: .*missing owner approved")
+
+    def test_rules_that_wait_only_through_another_are_named(self):
+        """About 250 rules came to wait for eight open questions this way before anybody noticed."""
+        def held():
+            return " ".join(approvals.held_up(self.root, "main", "HEAD"))
+
+        gap = ("09-Research-Governance/Knowledge-Gaps.md", "| G001 | ZZ-01 | Conflict | Check |")
+        matrix = (self.root / MATRIX).read_text(encoding="utf-8")
+        later = (MATRIX, matrix + "\n| ZZ-03 | [[Example]] | policy | - | ZZ-02 | [[Cases]] |")
+        note = (NOTE, (self.root / NOTE).read_text(encoding="utf-8") + "\n| ZZ-03 | Third | Effect |")
+        self.commit(("README.md", "x"))
+        self.assertEqual(held(), "")
+        # A new question names one rule, and the other one waits with it.
+        self.commit(gap)
+        self.assertRegex(held(), r"^1 more rule now waits .*: ZZ-02\. Most depend on ZZ-01 \(1\)\. In all 1 ")
+        with redirect_stdout(StringIO()) as out:
+            approvals.warn(self.root, "main", False)
+        self.assertIn("WARNING: 1 more rule now waits", out.getvalue())
+        # A new rule may depend on it at a distance.
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.commit(later, note)
+        self.assertRegex(held(), r"^1 more rule now waits .*: ZZ-03\. Most depend on ZZ-01 \(1\)\. In all 2 ")
+        # What waited before is not reported again.
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.edit(NOTE, "Third", "Fourth")
+        self.assertEqual(held(), "")
+        # A new dependency alone is enough, and a rule that the question names itself is not counted.
+        self.commit((MATRIX, later[1].replace("| - | ZZ-01 |", "| - | - |")))
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.assertEqual(approvals.load(self.root, "HEAD", strict=False).waiting(), {})
+        self.commit((MATRIX, later[1]))
+        self.assertRegex(held(), r"^2 more rules now wait .*: ZZ-02, ZZ-03\. Most depend on ZZ-01 \(2\)")
+        self.commit((gap[0], gap[1].replace("ZZ-01 |", "ZZ-01 ZZ-02 |")))
+        self.assertRegex(held(), r"^1 more rule now waits .*: ZZ-03\. Most depend on ZZ-01 \(1\), ZZ-02 \(1\)")
+        # A rule that was named itself was blocked before, and so was every rule under a gap for all of them.
+        for before in ("ZZ-01 ZZ-02 ZZ-03", "*"):
+            self.commit((gap[0], gap[1].replace("ZZ-01", before)))
+            self.git("branch", "-q", "-f", "main", "HEAD")
+            self.commit(gap)
+            self.assertEqual(len(approvals.load(self.root, "HEAD", strict=False).waiting()), 2)
+            self.assertEqual(held(), "")
+        # Only the staged text is read before a commit.
+        self.commit((gap[0], "# Empty"))
+        self.git("branch", "-q", "-f", "main", "HEAD")
+        self.write(*gap)
+        for staged, count in ((False, 0), (True, 1)):
+            if staged:
+                self.git("add", "-A")
+            with redirect_stdout(StringIO()) as out:
+                approvals.warn(self.root, "main", True)
+            self.assertEqual(out.getvalue().count("WARNING: 2 more rules now wait"), count)
+        self.commit(gap)
+        self.git("rm", "-q", "09-Research-Governance/Knowledge-Gaps.md")
+        self.git("commit", "-qm", "unreadable")
+        with redirect_stdout(StringIO()) as out:
+            approvals.warn(self.root, "main", False)
+        self.assertIn("WARNING: Rules that wait through others were not checked", out.getvalue())
+
+    def test_a_changed_source_is_not_forgotten(self):
+        row = "| S001 2026-01-02 | Reader | {} | " + approvals.load(self.root, "HEAD").source_revision("S001") + " | Section 1 | New edition |"
+        self.git("checkout", "-q", "main")
+        self.commit((approvals.RECHECKS, row.format("changed")))
+        self.git("checkout", "-q", "-B", "task")
+        for text, passes in ((row.format("changed") + "\n\nMore", True), (row.format("withdrawn"), True), (row.format("unchanged"), False),
+                             (row.format("changed").replace("01-02", "01-03"), False), ("# Empty", False), (None, False)):
+            self.git("reset", "-q", "--hard", "main")
+            if text is None:
+                self.git("rm", "-q", approvals.RECHECKS)
+            else:
+                (self.root / approvals.RECHECKS).write_text(text, encoding="utf-8")
+                self.git("add", "-A")
+            with self.subTest(text):
+                if passes:
+                    self.kept(staged=True)
+                else:
+                    with self.assertRaisesRegex(ValueError, "drops the record that a source changed: S001 2026-01-02"):
+                        approvals.keep(self.root, "main", True)
 
     def test_a_dropped_line_and_a_removed_rule_are_refused(self):
         self.commit((approvals.LOG, "# Decisions\n"))
@@ -758,7 +835,7 @@ class VerifiedRuleTests(TestCase):
         common = tuple(f"{n}. " for n in range(1, 6))
         for reader, note, words in (
                 *((r, "Business-Specifications", common) for r in (
-                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Handed-Over-Cases", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
+                    "Account-Change-Basics", "Bank-Configuration", "Bank-Day", "Customer-Accounts", "Handed-Over-Cases", "Bank-Start", "Name-Check-Link", "Service-Setup", "Stolen-Key-Stop", "Delayed-Confirmation", "Message-Contracts", "Ordinary-Cases",
                     "Ordinary-Transfers", "Account-Contract", "Bank-Administrators", "First-Customers", "Payment-Notices", "Payment-View", "Signing-Keys", "Payment-Checks", "Payment-Exception-Basics", "Payment-Recovery")),
                 *((r, "Ordinary-Transfers", ("B is the first instant", "calendar excluding")) for r in ("Bank-Configuration", "Message-Contracts", "Operational-Evidence", "Ordinary-Cases")),
                 ("Account-Change-Basics", "Account-Holder-Events", ("Orders without valid consent",)), ("Account-Change-Basics", "Account-Lifecycle", ("Match a return",)),
@@ -766,7 +843,7 @@ class VerifiedRuleTests(TestCase):
                 *((r, "Stopped-Payments", ("How a stop ends",)) for r in ("Account-Change-Basics", "Ordinary-Transfers")), ("Ordinary-Transfers", "Stopped-Payments", ("Before sending",)),
                 ("Customer-Accounts", "Account-Lifecycle", ("protected by law",)), ("Customer-Accounts", "Account-Mandates", ("Recording a power",)),
                 ("Customer-Accounts", "Correspondent-Operations", ("| BE → MA |",)), ("Customer-Accounts", "Instant-Transfers", ("Investigation and accounting",)), ("Customer-Accounts", "Payment-Recovery", ("Ordinary recovery",)),
-                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)), ("Payment-Notices", "Payment-Checks", ("What the customer is told",)), ("First-Customers", "Lost-Logins", ("risky time", "telephone number")),
+                ("Payment-Recovery", "Foreign-Exchange", ("| Into MA |",)), *((r, "Data-Leaks", ("Telling the supervisor", "Telling the person")) for r in ("Bank-Start", "Stolen-Key-Stop")), ("Name-Check-Link", "Data-Leaks", ("Telling the person",)), ("Payment-Notices", "Payment-Checks", ("What the customer is told",)), ("First-Customers", "Lost-Logins", ("risky time", "telephone number")),
                 ("Message-Contracts", "Correspondent-Operations", ("| BE → MA |", "COR-05")),
                 ("Corridor-Cases", "Correspondent-Operations", ("| BE → MA |",)), ("Corridor-Cases", "Foreign-Exchange", ("| Into MA |",)),
                 ("Corridor-Cases", "Moroccan-Exchange-Controls", ("MAD-07", "Independent checks", "restricted EUR suspense")),
