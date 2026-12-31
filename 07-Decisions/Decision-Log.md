@@ -12,6 +12,9 @@ The card said that the bank pays twice if the money did arrive and can lose it, 
 
 The choice approves no rule and changes none yet. [[Missing-Proof-Refunds]] drafts SCT-23 from these words. SCT-22 in [[Transfer-Recovery]] keeps its text for everybody else. Four examples in [[First-Payment-Cases]] do not fit these words. In two an employee may decide that the bank need not pay yet, and in two a withdrawal in time may not count. They stand beside approved rules, and a change there ends those approvals. SCT-23 is in no release yet, so they stay as they are until a release takes it. The question of law stays open, and [[Report-And-Refund-Law]] gives both sides.
 
+- Owner picked LR012 for SCT-23 80d347ce3e5f29d05f185b3eed236b08a9e4de473e3e4c8777d17d85c134be92
+- Owner picked LR013 for SCT-23 06f3ea5abb36081abae80a63049133e66b63a8540f903ea3622c43047121049a
+
 ## 2026-12-31 — A payment that comes back to Morocco at a worse rate: the customer, if warned before
 
 The owner chose “The customer, if warned before” on the question “Choose who loses 10 dirhams if a payment returns to Morocco at a worse rate (not urgent)”, on 31 December 2026 at 15:42:56 UTC. This answers question 159 and gives G004 a careful result under [[Careful-Results]]. The exact words, in a file beside the question, were:
