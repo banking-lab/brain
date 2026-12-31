@@ -25,7 +25,7 @@ One row often holds two or more variations. Each is a run of its own, so there a
 5. *Alerts.* An alert that the row expects must come and one that it forbids must not. Any other alert is listed in the report and is no failure by itself. Whoever gets one confirms it at once, unless the row says otherwise.
 6. *Both directions.* [[Ordinary-Cases]] and [[Delayed-Confirmation]] ask for each case from BE to FR and from FR to BE. The other rows are played in the direction that they name.
 7. *The end.* A run ends at 18:00 on the open day after its last step, and its follow-up two open days later, unless the row says otherwise. Calendar and keys last as long as the run.
-8. *Money that comes back.* If the payee's bank sends a payment back and the row names no reason, the payer has entered a number that nobody holds at that bank and gone on after the warning. If the Return must settle later than at the next window, a name alert on the payer at the payee's bank holds it back until shortly before the window that the row needs. If the row says that this bank has no cover for the Return, one of its customers pays in the same pass and uses part of what came in, as in new case 3.
+8. *Money that comes back.* If the payee's bank sends a payment back and the row names no reason, the payer has entered a number that nobody holds at that bank and gone on after the warning. If the Return must settle later than at the next window, a name alert on the payer at the payee's bank holds it back until shortly before the window that the row needs. The list with the similar entry is in use only at that bank. If the row says that this bank has no cover for the Return, or needs a window after the last one of the Return, the bank opens with €0 at the service, and one of its customers pays in the same pass and uses part of what came in, as in new case 3.
 9. *A result that is not known.* If a row begins with a lost notice or an unknown result, the statement of the pass and the answers of the service are lost or held back too, until the row lets a proof arrive. A statement that the row itself names comes as it says. If a row expects a payment in the statement of midnight, the statement of its pass is held back and arrives together with it.
 
 If the row and its rule differ, the rule comes first, and the difference is reported before the run and not decided by the judge.
@@ -187,7 +187,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 23 | Ana placed an order of €50 on Sunday … | The bank would not open with this key (LAU-04, step 5 of **Link check**). A version without that check opens it |
 | 24 | The only earlier key of BE for the … | The bank would not open with this key (LAU-04, step 5 of **Link check**). A version without that check opens it |
 | 26 | A holder at BE asks for the contract … | Without MA |
-| 27 | Ana asks for her contract, and the first … | Anna asks on her screen, and the first time BE cannot read the contract in its store. The release sends no contract by another way |
+| 27 | Ana asks for her contract, and the first … | Anna asks on her screen, and the first time BE cannot read the contract in its store. She asks again and gets it. The release sends no contract by another way |
 | 28 | The contract of Bo at FR lacks item … | Version for the first run |
 
 ### Bank Start Cases
@@ -226,7 +226,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 |---|---|---|
 | 2 | An order counts as received on Monday, so … | Text for the second run |
 | 13 | €100 waits with €99.99 of cover. BE asks … | Text for the last run |
-| 15 | €50 is queued on Monday at 17:00, and … | Marc pays the €10 to a number that nobody holds at BE. In the second run the setting is missing. For the third run the service starts again on Tuesday at 08:00 with a link that is declared as off |
+| 15 | €50 is queued on Monday at 17:00, and … | Marc pays the €10 to a number that nobody holds at BE. A name alert at BE on Marc holds the Return back until after 08:00 on Tuesday, in all three runs. In the second run the setting is missing. For the third run the service starts again on Tuesday at 08:00 with a link that is declared as off |
 | 16 | A run declares €100 for BE, €30 for … | Without the €10 from the instant service |
 | 24 | BE sends an item of €50 at 10:00 … | Without the second run |
 
@@ -400,6 +400,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 16 | Crash after debit before delivery. Receive file ACK … | Two screens take the place of two channels |
 | 17 | Original, reject, return, recall, negative, non-receipt, date correction … | Which message serves which purpose. The four that the release uses are in the runs |
 | 18 | Unfunded bank versus spent beneficiary funds and a … | Which code fits which reason. ED05 is in row 15 of [[Ordinary-Payment-Cases]] |
+| 27 | Closed destination after settlement, Return with funds on … | FR opens with €0 at the service, and a payment of Dora to Ben takes €20 of the €50 in the same pass. The €20 of funding for the Return come on the open day that the row names |
 | 32 | BE bank invokes incorrect identifier. Compare proved automatic … | A defence in law. The software always checks the digits, so the omitted control cannot arise |
 | 44 | Rejection after debit versus instant refusal with an … | Run 3. The instant half is left out |
 | 45 | Recipient closed before credit versus credited and then … | Compares two cases that are played on their own, row 9 of [[Handed-Over-Examples]] and row 17 of [[Ordinary-Payment-Cases]] |
@@ -422,7 +423,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 1 | Ana orders on 1 March at 10:00 | Run 1 |
 | 2 | BE's limit is €50. Ana orders €50.00, in … | The fourth run begins with a missing setting |
 | 10 | Eva orders €50 from Ana's account on 1 … | Nobody can give or lose a power over an account |
-| 17 | The item settles on 1 March at 12:00 … | Dora pays €20 to BE in the pass that brings the €50, so FR has too little for the Return |
+| 17 | The item settles on 1 March at 12:00 … | FR opens with €0 at the service. Dora pays €20 to Ben at BE in the pass that brings the €50, so FR has €30 and too little for the Return. It gets €20 of funding on 5 March at 10:00 |
 | 26 | An attachment covers €100 of Ana's €200, and … | In the third run the attachment is recorded with an amount that is not known yet |
 
 ### Payment Check Cases
