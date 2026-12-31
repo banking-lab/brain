@@ -1,8 +1,8 @@
 # Unfinished payments
 
-Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
+Draft for owner review · 2026-12-31 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-This note gives an end to four situations that other rules leave open. The payer wants to withdraw an international order. An international payment has no result. An international payment has arrived but cannot be credited. A payment succeeds after the payer already has the money back. Sources and limits are in [[Unfinished-Payment-Evidence]]. Public cases are in [[Unfinished-Payment-Cases]].
+This note gives an end to five situations that other rules leave open. The payer wants to withdraw an international order. An international payment has no result. An international payment has arrived but cannot be credited. One has arrived without required data about the payer. A payment succeeds after the payer already has the money back. Sources and limits are in [[Unfinished-Payment-Evidence]]. Public cases are in [[Unfinished-Payment-Cases]].
 
 **Which rule comes first.** [[Correspondent-Operations]], [[Foreign-Exchange]] and [[Moroccan-Exchange-Controls]] say how an international payment is booked. A restriction or a closed account follows [[Account-Lifecycle]], a dead holder or one who lost control [[Account-Holder-Events]], a stop [[Stopped-Payments]] and a payment that the payer denies [[Payment-Exceptions]]. Money that names no payment or payer follows EXC-01 to EXC-03, and so does money whose instruction stays invalid or unsupported after the second check in [[Message-Contracts]]. A valid instruction with an account number that does not exist stays under UNF-05. These rules never shorten a time that a law or one of these notes sets. Two exceptions put this note first. COR-02 lets the payer's bank release a hold only on a definitive failure, and UNF-03 adds the end of the agreed time as a second reason. Silence before that end still releases nothing. ACC-32 makes a named open item payable only on a failure, and UNF-03 adds the same end. Both exceptions belong to the first choice at the end of this note.
 
@@ -17,13 +17,14 @@ This note gives an end to four situations that other rules leave open. The payer
 | UNF-05 | The payee's bank has the money of an international payment and cannot credit it | Follow **Money that cannot be credited**. |
 | UNF-06 | A payment settled and the payee was credited, but the payer had already got the money back under INS-18, SCT-18, UNF-03 or the line of WAP-08 on a bank between that passed on less | Follow **Success after the money was given back**. |
 | UNF-07 | The payer wants to withdraw an international order that has not been sent or, at MA, not yet debited | Follow **Withdrawal before sending**. |
+| UNF-08 | Money has arrived with a payment between MA and BE or FR, and required data about the payer are missing | Follow **Missing data about the payer**. |
 
 ## Withdrawal before sending
 
 | Payer's bank | Until when |
 |---|---|
 | BE and FR | Until the order counts as received. An order placed after the cut-off or on a closed day counts as received on the next business day, so it can be withdrawn until 09:00 on that day, when SCT-02 deems an order received. That such a withdrawal always counts is a reading of this lab. SCT-02 still sends one for an ordinary transfer to review. After that the law gives the payer no right to withdraw it, also if the payee's bank is outside the Union (S077, Articles 2(4) and 80, S335, L133-1 IV and L133-8, and S371, VII.2 §1 and VII.50). The bank says so at once, and the order follows its own rules, also a stop. The payer can ask for the money back after the settlement, see [[Wrong-Account-Payments]] |
-| MA | Until the debit or until the hold ends under UNF-03, whichever is first, also after sending. A later wish is a request for the money back and stops no question under UNF-06. That the end of the hold ends the right too is a reading of this lab. See step 1 of **No proof of the booking** and [[Moroccan-Exchange-Controls]]. If a restriction or an objection has made the amount contested, **Withdrawn at MA** in [[Account-Lifecycle]] says what the withdrawal does |
+| MA | Until the debit, also after the sending and after the hold has ended under UNF-03. S250 Article 521 ties the end of the right to the debit and to nothing else, see [[Morocco-Payment-Law]]. A withdrawal before the debit counts, and UNF-06 asks the payer for no debit after it. The bank then asks FR for the money back. What it may still claim from a payer whose payee was paid is not decided here. A wish after the debit is a request for the money back. For an order given with a login the right is open (G019), so REVIEW decides there. See step 1 of **No proof of the booking** and [[Moroccan-Exchange-Controls]]. If a restriction or an objection has made the amount contested, **Withdrawn at MA** in [[Account-Lifecycle]] says what the withdrawal does |
 
 The law lets the bank and the payer agree on a withdrawal after the receipt. The draft does not use that, as in SCT-01, so that no employee can undo a received order. The owner can choose otherwise below. A withdrawal in time is recorded in one durable order with the sending. It ends the order, lifts the hold once, unless an opposition under [[Stopped-Payments]] keeps it, and is confirmed at once. A payer who says that they never gave the order denies it, and EXC-09 comes first. A payer who fears a fraud follows [[Stopped-Payments]].
 
@@ -31,7 +32,7 @@ The law lets the bank and the payer agree on a withdrawal after the receipt. The
 
 This concerns BE and MA as the payer's bank. FR decides from its own book, where the booking is also the payer's debit (COR-07). If FR cannot read the book, it restores it first, with an owner and a review on every business day. It lifts no hold and opens no exposure before that, because the payer may already have been debited. If the restored book shows no booking and the time limit has passed, UNF-02 applies. A book that comes back from an older copy shows this only once **Restored copy** in [[Bank-Installation]] has explained the time that the copy does not cover.
 
-1. *Before the agreed time ends.* REC-03 opens the investigation as before. If the payer asks, the bank says that the result is open and on which day the hold ends at the latest. At MA the bank accepts a withdrawal until the debit, and [[Moroccan-Exchange-Controls]] says what follows. This follows Article 521 of S250 as a local choice. Article 330 can be read the other way for an order given with a login, see **Orders already given** in [[Lost-Logins]]. On day 4 the bank also tells FR not to book the payment after the end of that day. FR records this limit with the instruction and tests it in the same step as the booking under COR-07. A booking before the limit stands. After it FR books nothing and sends a rejection. Until FR proves one of the two, the result stays open.
+1. *Before the agreed time ends.* REC-03 opens the investigation as before. If the payer asks, the bank says that the result is open and on which day the hold ends at the latest. At MA the bank accepts a withdrawal until the debit, for an order given with a login after REVIEW, and [[Moroccan-Exchange-Controls]] says what follows. This follows Article 521 of S250 as a local choice. Article 330 can be read the other way for an order given with a login, see **Orders already given** in [[Lost-Logins]]. On day 4 the bank also tells FR not to book the payment after the end of that day. FR records this limit with the instruction and tests it in the same step as the booking under COR-07. A booking before the limit stands. After it FR books nothing and sends a rejection. Until FR proves one of the two, the result stays open.
 2. *When it ends.* Use every answer that is there at the end of day 4. If the booking is proven, debit the payer once. If a rejection is proven, lift the hold under REC-04. If neither is proven, lift the hold once, directly after the end of day 4 and not before. Nothing is credited, because nothing was debited. Alert operations and keep asking FR.
 3. *What the payer learns.* On day 4 the notice that INF-04 asks for says that the result is open and that the hold ends after that day unless a result comes. The next text goes out with the release, at the latest on the next business day. It says that the money can be used again, as far as nothing else restricts it. The payment may still arrive. At MA the invoice or other basis of the payment stays used while the result is open, so MAD-16 sends a second order for it to REVIEW. If the payer orders it a second time, the payee may be paid twice.
 4. *A rejection comes later.* It closes the case and moves no money.
@@ -54,7 +55,7 @@ Without this rule the payer's money stays blocked until somebody finds a result,
 
 ## Money that cannot be credited
 
-This covers an account number that does not exist, a closed account, and an account at MA that was opened at a distance from abroad and still waits for its first credit from the holder's own account. It also covers money at MA whose purpose or documents are not cleared.
+If only data about the payer are missing, UNF-08 decides instead. If another fault here comes on top, the steps here apply and the money never stays longer than UNF-08 allows. This covers an account number that does not exist, a closed account, and an account at MA that was opened at a distance from abroad and still waits for its first credit from the holder's own account. It also covers money at MA whose purpose or documents are not cleared.
 
 1. *First tests.* A freeze, another restriction or a suspicion that could reach the money keeps it, as [[Account-Lifecycle]] and [[Stopped-Payments]] say. For a closed account **Settled before closing, credited after** in [[Account-Lifecycle]] decides whether the money belongs to the former holder. Only money that passes both tests goes on here.
 2. *Book it.* Record it once in suspense in EUR.
@@ -64,6 +65,20 @@ This covers an account number that does not exist, a closed account, and an acco
 6. *At the payer's bank.* The money follows **Returned payments** in [[Account-Lifecycle]]. At MA a difference in dirhams stays open under G004.
 
 The three days copy SCT-12, which binds only the euro schemes. The ten days copy the holding period that the owner chose for unmatched money. No source sets a day for an international return.
+
+## Missing data about the payer
+
+The owner picked these words on 31 December 2026, see [[Decision-Log]]: “The bank asks for the data on the day on which it notices the gap. It keeps the money apart and tells its customer that money has arrived and what is missing, if no rule forbids this. It waits at most until the end of the third working day after the day on which it has proof of the money and knows of the gap. If the data come in time, it checks them and then treats the payment like any other. If not, it ends the wait on that day and sends the money back as UNF-05 says. A bank in the middle that has not booked the payment asks and waits in the same way and passes nothing on before. If the data come in time, it passes the payment on. If not, it rejects it. A gap noticed after the payee got the money leads to a question and not to a debit. A freeze or a suspicion comes first.” Everything else in this part is a proposal. It is a choice for a lab and no statement about the law, which names no number of days. [[Morocco-Payment-Law]] says what the law requires and which data these are.
+
+1. *Order of the tests.* A freeze, another restriction or a suspicion comes first, as in step 1 of **Money that cannot be credited**. Record the money once in suspense in EUR. If another accepted detail is there, nothing is missing and this part does not apply.
+2. *Count.* The three days are working days of the bank that waits. They follow the day on which that bank has proof of the money and also knows of the gap. A gap that is noticed late is recorded as an incident, because the check belongs to the day of the arrival.
+3. *Ask.* The question goes to the bank that sent the money, and it names what is missing. The payee gets a message on the same day, unless SUS-09 forbids it. Nobody asks the payee for data about the payer.
+4. *In time.* Data count as in time if they reach the bank before the third working day ends. The bank checks them and the names against the freeze lists. Then the payment goes on with MAD-16. If the check itself cannot end on that day, REVIEW decides on the next working day.
+5. *Not in time.* Send the money back as step 5 of **Money that cannot be credited** says. Data that come after the return was sent change nothing, and the payer needs a new order.
+6. *MA.* The money goes back only if MAD-16 and MAD-17 allow it. Whether missing data are a ground for that is open (G019). If they allow no return, the bank asks the authority on the next working day, as in step 4 there. It also records whether the last day for the sale of the euros passed while it waited (Q044 in [[Resolution-Questions]]) and tells operations at once.
+7. *FR in the middle.* FR books nothing before the data are there, so the agreed time of UNF-01 can end at the payer's bank meanwhile. Then UNF-03 applies there. A limit that the payer's bank gave FR under **No proof of the booking** still holds, and FR rejects the payment when it is reached.
+8. *Noticed later.* If the payee already has the money, the bank asks the sending bank and debits nothing.
+9. *Again and again.* The bank counts the gaps of each sending bank. Compliance decides about a warning, a refusal and the report to the supervisor, which the law asks for at BE and FR.
 
 ## Success after the money was given back
 
@@ -105,7 +120,7 @@ Four days is the usual time that the Banque de France names for the public (S541
 | Value or choice | Suggestion | Alternative |
 |---|---|---|
 | Return of money that BE or FR cannot credit | Three business days | The next business day, which leaves no time to ask |
-| Decision at MA | Day 3, at the latest day 10 | Another period |
+| Decision at MA about a missing document for the purpose | Day 3, at the latest day 10 | Another period |
 | Payment that succeeds after the money was given back | Ask the payer, then claim or bear the loss | Debit without agreement if the contract allows it. No text was found that says whether that is fair |
 | Time for the payer to answer | 14 days | Another period |
 | Debit with agreement at MA | None until G004 is decided | The dirhams of the original order, never more, and the bank bears the difference in the rate |
