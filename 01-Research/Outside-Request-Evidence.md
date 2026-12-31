@@ -25,7 +25,7 @@ S077, S084, S253, S335, S377, S442, S520 and S543 were already in the registry a
 
 ## What was not found
 
-- A law that protects an outsider who gives a tip in good faith, in any of the three countries. The laws on people who report wrongs at work, on defamation and on false reports were not read.
+- A law that protects an outsider who gives a tip in good faith, in any of the three countries. The laws on people who report wrongs at work were read later, for [[Reporting-A-Wrong-Evidence]]. It is open whether they cover a tip about a customer. The laws on defamation and on false reports were not read.
 - A law that says how fast a bank must read a tip. The two hours are a local choice.
 - A text on whether the bank of a payee may show the payer's account number, or give it on request.
 - A text on a payer who was refunded and then gets the money a second time from the payee.

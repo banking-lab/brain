@@ -31,7 +31,7 @@ An independent reader, who knew no draft, found 31 situations without one clear 
 | Money comes late, twice, in a wrong amount, to a wrong place or during an outage | 5 | LIQ-05 |
 | Customers' orders and what they hear | 5 | LIQ-06, LIQ-07 |
 | Returns, recalls and what goes first | 5 | LIQ-08 |
-| A closed or restored bank, a restored service, blocked deposits, mistakes of FR and the end of a product | 8 | LIQ-09 in part. The rest stands under **What stays open** in [[Settlement-Money]] |
+| A closed or restored bank, a restored service, blocked deposits, mistakes of FR and the end of a product | 8 | LIQ-09 in part, and COR-09 to COR-12 in [[Money-Blocked-At-FR]] for blocked deposits. The rest stands under **What stays open** in [[Settlement-Money]] |
 
 ## Limits
 

@@ -28,7 +28,7 @@ This note says what a bank does when somebody who is not its customer writes abo
 5. *A tip alone stops nothing.* It restricts no account, refuses no order and ends no contract. Only what [[Stopped-Payments]] and [[Payment-Checks]] allow for an alert or a suspicion can hold money. An angry writer or a wrong digit could otherwise lock out an innocent person. An order that is sent before compliance has read the tip stays sent.
 6. *Several tips* about one account are read together. Their number alone proves nothing, because one person can write many. A writer whose earlier tips were empty is still read.
 7. *The person in the tip.* The bank does not speak about the tip by itself. If compliance needs to ask something, the question follows **What people are told** in [[Stopped-Payments]]. A tip and its writer stand in the control file of [[Personal-Data]] from the receipt. Whoever asks for a copy gets the sentences of **What the bank does not show** there, as everybody does. That this covers a tip from which nothing followed is a local choice with a legal risk.
-8. *The writer.* The bank never tells the person in the tip who wrote. An authority with a valid request can learn it. No law was read that protects an outsider who gives a tip, so the text promises no protection.
+8. *The writer.* The bank never tells the person in the tip who wrote. An authority with a valid request can learn it. The text promises no protection, because it is open whether the laws on people who report a breach cover a tip about a customer. [[Reporting-A-Wrong]] says what was read, and what holds for a stranger who reports a wrong of the bank itself.
 
 ## Another bank
 

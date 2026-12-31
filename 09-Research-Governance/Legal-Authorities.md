@@ -15,7 +15,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E044 | G002 | EU | official | applicable | 2026-12-29 | S077 authorised orders | - |
 | E103 | G002 | BE | official | historical | 28 June 2018 adoption | Chamber PDF p. 39 | Justel returned challenge, S083 historical reproduction only |
 | E104 | G002 | FR | index | unconfirmed | L133-10 search excerpt | Légifrance chapter view inaccessible | S082 compilation blocked on retry. E122 verified underlying provision |
-| E105 | G014 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF pp. 229–236 | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
+| E105 | G014 | BE | official | applicable | 2026-12-29 | Justel supplied PDF pp. 229–236, through 4 August 2026. E675 shows no later change in any text that Parliament voted. Royal decrees were checked by title only | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
 | E117 | G002 | BE | official | applicable | 2026-12-29 | Justel supplied PDF p. 232, through 4 August 2026. E580 shows no later change in any text that Parliament voted | - |
 | E111 | G014 | DE | official | unconfirmed | Rolling edition for comparison | Ministry statute §675y | Compared with Article 89. German law outside both payer jurisdictions |
 | E119 | G014 | EU | official | unconfirmed | Future application | Council text Article 124 | Parliament status confirms signature only. Recheck published edition |
@@ -42,9 +42,6 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E163 | G003 | EU | official | applicable | 2026-12-29 | S272 13,19,24,33,35,39 | - |
 | E170 | G004 | MA | official | applicable | 2026-12-29 | S066 1–14,19–22,69–85,95–99,227–229 | - |
 | E171 | G004 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
-| E173 | G004 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
-| E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
-| E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E194 | G004 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
 | E164 | G003 | MA | official | applicable | 2026-12-29 | S276 consolidated code of 29 January 2026, p. 144. Law 71.24 of the month before concerns cheques and bills of exchange only. S774 shows no later vote on a text that names the Code | - |
 | E202 | G004 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
@@ -70,6 +67,16 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E659 | G017 | LU | official | unconfirmed | Ruling of 2026 for comparison | S745, open data of the state | Luxembourg law outside the three countries |
 | E660 | G015 | EU | official | applicable | 2026-12-29 | S871, original directive | - |
 | E661 | G016 | FR | official | applicable | 2026-12-29 | S868 DILA LEGI | - |
+| E662 | G004 | MA | official | applicable | 2026-12-29 | S066 Articles 13 and 22, edition 2026 | - |
+| E663 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Articles 903, 908 and 914 | Later changes of these articles were not looked for |
+| E664 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Article 264 | Later changes were not looked for |
+| E665 | G004 | MA | official | historical | 2019 compilation | S250 Article 523 | The Arabic edition in E202 agrees |
+| E666 | G004 | MA | official | unconfirmed | 18 March 2021 | S380 Articles 66 to 76 | Later changes were not looked for |
+| E667 | G004 | MA | official | applicable | 2026-12-29 | S066 Article 14, edition 2026 | - |
+| E672 | G004 | FR | official | historical | Ruling 22-17.030 | S896, text on the court's site | Excluded, because the loan was void |
+| E173 | G004 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | Excluded, because no money is exchanged at BE or FR |
+| E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Excluded for the same reason. The unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
+| E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | Excluded for the same reason |
 | E223 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E224 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E225 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
@@ -270,3 +277,6 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E646 | G019 | MA | official | historical | Consolidated on 18 March 2021 | S380, official copy | A private copy that says it is of 2026 was not compared. No later change of the two articles was looked for |
 | E647 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E648 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E674 | G014 | FR | official | applicable | 2026-12-29 | S904 Court of Cassation, commercial chamber, published. An order of July 2018, under the text before 6 August 2018 | Three rulings of the same day, 24-17.780, 24-18.534 and 24-19.776, say the same in paragraph 4 on orders of 2020 to 2022, under the present text |
+| E675 | G014 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E677 | G016 | FR | official | historical | Ruling of 2010 on payments of 2003, before the special payment rules | S907 Court of Cassation, commercial chamber, unpublished, official open data | Appeal ruling: Lyon, 15 January 2008, read only in the annex |

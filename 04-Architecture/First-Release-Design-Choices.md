@@ -27,7 +27,7 @@ The owner accepted the technical design with the first five choices below. The s
 
 - *B6.* An operator records what a payer says about a payment, at first and each later time. A payer who takes the denial back before the refund ends it.
 - *B6.* Two operators record that the bank itself found that nobody with authority ordered a payment.
-- *B7.* Compliance can record that it has sent a written report of a suspicion of fraud by the payer, before it has the proof that the authority received it. The refund then waits for this proof, at most until 23:00 on the last day of its deadline. This is our choice and not the words of the rule. A customer may wait a day longer, and a real bank would carry the legal risk. The supplement asks for the proof first. Because the money goes back at once, a proof of the next morning would then always come too late. If the owner accepts both, this line counts.
+- *B7.* Compliance can record that it has sent a written report of a suspicion of fraud by the payer, before it has the proof that the authority received it. The refund then waits for this proof, at most until 23:00 on the last day of its deadline. This is our choice and not the words of the rule. A customer may wait a day longer, and a real bank would carry the legal risk. The supplement asks for the proof first. Because the money goes back at once, a proof of the next morning would then always come too late. The owner accepted both on 31 December 2026, so this line counts.
 - *B7.* Compliance records the date of the next check of a refund that is held back, and that the grounds no longer hold.
 
 A fifth addition writes a whole text, such as the answer to a complaint, with a second reader. A group of functions serves only the case runs, in which the judge plays the public cases of the rules. They record or end a restriction, close an account, decide that money must go back although nobody denied the payment, end an assignment, and hold evidence or hand out a copy of it. They are part of the normal program, so staff could use them in any run. [[First-Release-Interface]] lists them under **States that only the case runs need**. Nobody can pay out the rest of a closed account in this release. It stays a debt to the former holder, and a real bank would have to pay it.
@@ -38,7 +38,7 @@ A risk stays. If the bank itself finds that an order in its records came from no
 
 **What the owner decides later, each by itself:**
 
-- the values of a run in [[First-Run-Values]]
+- the values of a run in [[First-Run-Values]], which the owner approved on 31 December 2026
 - where the program text lies and who can read it
 - whether building may begin
 - how an AI agent is tested, and whether one with a paid model does the operator task. Such a model usually runs outside, so the invented data of the task would leave the computer
