@@ -534,6 +534,8 @@ def main(argv=None):
                           help="check public " + flag + " globally or at a modeled end-to-end rule")
     mode.add_argument("--interactions", metavar="RULE",
                       help="find public triggers with interacting events outside the named sample")
+    mode.add_argument("--ask", metavar="QUESTION",
+                      help="print a question for the owner once every named reader has passed its text")
     mode.add_argument("--details", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -550,6 +552,9 @@ def main(argv=None):
     print(f"{args.as_of} | {len(audit.defs)} rules | {len(audit.sources)} sources | "
           f"{len(audit.gaps)} open gaps | structural checks passed")
     verification = audit.verification
+    if args.ask:
+        import asking
+        return 0 if asking.report(args.ask, ROOT, audit) else 2
     if args.interactions:
         if args.interactions not in audit.defs:
             parser.error("unknown rule")
