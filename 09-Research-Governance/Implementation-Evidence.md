@@ -35,3 +35,5 @@ Only the documented behavior below was inspected. No institution was contacted a
 | I029 | G007 | E213 | integration-test | Mojaloop v21.0.8 | Payee abort notification test source | No origin pause in cited case |
 | I030 | G007 | E215 | reference | Oracle ACH G53888-02 | Cancellation preference | Different rail and unknown worker cut |
 | I031 | G007 | E216 | sandbox | Mambu Payments API rolling capability search | Scheduled gateway execution | No inspected public crash injection and independent egress control |
+| I032 | G014 | E676 | open-source | Public web search 31 December 2026 | Search for an open program that handles an ordinary transfer without a result up to the refund | No such program in the results. A program could not show when the money is owed |
+| I033 | G014 | E065 E105 E121 E577 | simulation | Fictional comparison of the choices for one €50, design of 31 December 2026 | Same payment under each hypothesis, with the money of payer, bank and payee after each result | Design only. It shows what a choice costs and not what the law asks |
