@@ -167,7 +167,7 @@ This choice contains question 52 in [[Owner-Choices]] as far as an attachment is
 
 **Who can settle it.** The exchange office on 147 and 148, and a lawyer on all four.
 
-**Not in this list.** Who bears a difference in the exchange rate after a booked exchange is G004, with COR-05, COR-06 and FX-05. The price is a business choice of the owner. Whether the bank may collect a shortfall is a legal question too, Q018, and is not counted among the 19. Question 9 in [[Owner-Choices]] covers a part.
+**Not in this list.** Who bears a difference in the exchange rate when a payment comes back to MA is G004 and Q018, and is not counted among the 19. It is a question of law too, but it was sorted out later than this list. [[Returned-Exchange-Law]] answers most of it. The rest is number 159 in [[Owner-Choices]]. Question 9 there covers a payment that succeeds late.
 
 ### L7. An instant payment without a result and the daily limit
 
@@ -253,5 +253,6 @@ This is not the same list of 19. It joins and splits the recorded questions, who
 18. A customer orders a transfer in euros with a login and withdraws it after MA sent it and before the dirhams are debited, (a) before and (b) after FR has booked it. Does Article 521 of the Commercial Code apply, or is the order final under Article 330? Does a withdrawal still count after an attachment, and who then gets the money? (Q045, Q022)
 19. Euros arrive for a customer. Must the dirhams be available immediately after the arrival or after the sale? Does the time for the sale stop while papers or data are missing? (Q044)
 20. A bank rejects a payment from abroad because data about the payer are missing. May it send the euros back without permission, on the ground that they were not used, or must it ask the exchange office? (Q046)
+21. A customer of MA pays MAD 1,080 for €100. The payee's account is closed, and the €100 come back when they bring MAD 1,070. Nobody made a mistake. Who bears the MAD 10, (a) if the bank had warned the customer, (b) if it had not? Who gets a gain? May the bank send the same euros again on a corrected order without a permission? Which amount does a payee owe who got money by mistake, the euros or the dirhams of that day? (Q018)
 
 [[Legal-Opinions]] holds the arguments for and against, by question and country. [[Legal-Question-Search]] says what was read, what was searched without result and what could not be opened.
