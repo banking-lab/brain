@@ -37,6 +37,17 @@ for file in notes.values():
         if root not in target.parents or not target.is_file():
             errors.append(f"{file.name}: invalid path {link}")
 
+# The owner answers by number, so one number must never mean two questions.
+asked = {}
+choices = root / "07-Decisions/Owner-Choices.md"
+for number, line in enumerate(choices.read_text(encoding="utf-8").splitlines() if choices.is_file() else (), 1):
+    match = re.match(r"\s*(?:\|\s*|- )[*`]*([A-Z]?[0-9]+)[*`]*(?:\s*\||\.\s)", line)
+    if match and match[1] in asked:
+        errors.append(f"Owner-Choices.md: question {match[1]} stands in lines {asked[match[1]]} and {number}. "
+                      "Give the newer one a free number from `shift_left.py ids choice`")
+    elif match:
+        asked[match[1]] = number
+
 for name in ("CLAUDE.md", "GEMINI.md"):
     file = root / name
     if not file.exists() or file.read_text().strip() != "@AGENTS.md":

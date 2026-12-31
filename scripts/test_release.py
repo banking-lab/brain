@@ -114,6 +114,20 @@ class ReleaseTests(TestCase):
         self.write(release.LOG, "# Decisions\n")
         self.assertIn("also covers 0 rules", self.run_release()[1])
 
+    def test_a_rule_that_no_table_of_the_specification_names_is_shown(self):
+        """A rule approved after the specification was in no screen and no part, and only readers noticed."""
+        self.listing("| One | ZZ-01 ZZ-02 | |")
+        self.assertEqual(self.run_release()[0], 0)
+        self.assertNotIn("functional specification", self.run_release()[1])
+        for text, missing in (("| P1 | ZZ-01 |", "1 of the rules needed in full: ZZ-02."), ("| P1 | ZZ-01 to ZZ-02 |", "0 of the rules needed in full."),
+                              ("| P1 | ZZ-01 |\n\nZZ-02 in prose", "1 of the rules needed in full: ZZ-02."),
+                              ("Prose", "2 of the rules needed in full: ZZ-01 ZZ-02.")):
+            with self.subTest(text):
+                self.write(release.TRACES[1], text)
+                self.assertIn("names " + missing, self.run_release()[1])
+        self.write(release.TRACES[2], "| P2 | ZZ-01, ZZ-02 |")
+        self.assertIn("names 0 of", self.run_release()[1])
+
     def test_a_shorter_list_shows_next_to_main(self):
         self.assertIn("The list holds 1 and 1 rules in 1 parts. On main: unknown here.", self.run_release()[1])
         longer = "\n".join([release.HEADER, "|---|---|---|", "| One | ZZ-01 ZZ-02 | |", "| Two | | ZZ-03 |"]).encode()

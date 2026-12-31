@@ -684,6 +684,32 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("assess isolation", " ".join(b.work("G001")[0]))
         self.assertIn("assess isolation", " ".join(b.resolution("G001")[1]))
 
+    def test_a_deferred_legal_question_is_asked_for_no_software(self):
+        """Nobody can test who bears a loss under the law, so such a gap could never reach a clean stop."""
+        asked = lambda: " ".join(self.audit().blockers.work("G001")[0])
+        words = ("sandbox", "open-source", "integration-test", "implementation evidence", "comparable experiments")
+        self.work_fixture()
+        self.gov("Implementation-Evidence", "")
+        self.gov("Experiment-Plans", "")
+        self.gov("Resolution-Attempts", "")
+        text = asked()
+        for word in words:
+            self.assertNotIn(word, text)
+        self.assertIn("Q001", text)
+        self.gov("Competing-Hypotheses", "")
+        self.assertIn("compare at least two distinct alternatives", asked())
+        # Without the recorded reason, for another kind of question, or once a study exists, the searches stay due.
+        deferred = (self.root / "09-Research-Governance/Simulation-Review.md").read_text()
+        self.gov("Simulation-Review", "")
+        self.assertIn("sandbox", asked())
+        self.register("policy", "silent")
+        self.assertIn("sandbox", asked())
+        self.register("legal", "silent")
+        self.write("09-Research-Governance/Simulation-Review.md", deferred)
+        self.assertNotIn("sandbox", asked())
+        self.gov("Implementation-Evidence", self.study)
+        self.assertIn("sandbox", asked())
+
     def test_isolation_never_grants_production_or_legal_authority(self):
         self.simulation_fixture()
         a = self.audit()

@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -229,6 +230,60 @@ class DecisionTests(TestCase):
         # A second entry with the same heading must not hide a change in the first.
         audit.log = audit.log.replace("build one", "build three")
         self.assertEqual(moved(new, parallel.inputs(audit, "G002")), {named})
+
+
+class ChoiceTests(Repository):
+    """Two branches gave one number to different questions, and Git joined both without a conflict."""
+    base = "# Choices\n\n| No. | Question |\n|---|---|\n| 7 | Pay at once? |\n| 9 to 11 | Answered |\n"
+
+    def setUp(self):
+        super().setUp()
+        self.commit((parallel.CHOICES, self.base + "| 20 | Dropped? |\n"))
+        self.commit((parallel.CHOICES, self.base))
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("checkout", "-qb", "mine")
+
+    def test_the_next_number_counts_dropped_rows_ranges_and_other_branches(self):
+        self.assertIn("choice next unused: 21", self.output(parallel.report_ids, ["choice"])[1])
+        self.commit((parallel.CHOICES, self.base.replace("9 to 11", "9 to 30")))
+        self.assertIn("choice next unused: 31", self.output(parallel.report_ids, ["choice"])[1])
+        self.commit((parallel.CHOICES, self.base + "| 40 | Theirs? |\n"))
+        self.git("update-ref", "refs/remotes/origin/other", "HEAD")
+        self.git("reset", "-q", "--hard", "main")
+        self.assertIn("choice next unused: 41", self.output(parallel.report_ids, ["choice"])[1])
+
+    def test_a_number_that_another_branch_gives_to_another_question_is_named(self):
+        self.commit((parallel.CHOICES, self.base + "| 21 | Theirs? |\n"))
+        self.git("update-ref", "refs/remotes/origin/other", "HEAD")
+        self.git("reset", "-q", "--hard", "main")
+        self.assertTrue(self.output(parallel.report_ids, ["choice"])[0])
+        self.commit((parallel.CHOICES, self.base + "| 21 | Mine? |\n"))
+        clear, text = self.output(parallel.report_ids, ["choice"])
+        self.assertFalse(clear)
+        self.assertIn("21 in Owner-Choices is another question in: remotes/origin/other", text)
+        for row in ("| 21 | Theirs? |", "| 22 | Mine? |"):
+            self.commit((parallel.CHOICES, self.base + row + "\n"))
+            self.assertTrue(self.output(parallel.report_ids, ["choice"])[0])
+        # An edited old question and an earlier push of this branch are no second question.
+        self.commit((parallel.CHOICES, self.base.replace("at once", "later") + "| 23 | First words |\n"))
+        self.git("update-ref", "refs/remotes/origin/mine", "HEAD")
+        self.commit((parallel.CHOICES, self.base.replace("at once", "later") + "| 23 | Better words |\n"))
+        self.assertTrue(self.output(parallel.report_ids, ["choice"])[0])
+
+    def test_the_vault_check_refuses_a_number_that_stands_twice(self):
+        self.commit(("scripts/check_vault.py", (ROOT / "scripts/check_vault.py").read_text(encoding="utf-8")),
+                    *((name + ".md", "Text") for name in ("README", "AGENTS", "START")), ("CLAUDE.md", "@AGENTS.md"),
+                    ("GEMINI.md", "@AGENTS.md"), (".github/copilot-instructions.md", "[x](../AGENTS.md)"))
+        run = lambda: subprocess.run([sys.executable, "-B", str(self.root / "scripts/check_vault.py")], capture_output=True, text=True)
+        self.assertEqual(run().returncode, 0, run().stderr)
+        for row in ("| 7 | Another? |", "|7| Another? |", "| **7** | Another? |", "\n| No. | Question |\n|---|---|\n| 7 | In a second table? |"):
+            with self.subTest(row):
+                self.commit((parallel.CHOICES, self.base + row + "\n"))
+                self.assertIn("question 7 stands in lines 5 and", run().stderr)
+        self.commit((parallel.CHOICES, self.base + "- A1. One?\n- A1. Two?\n"))
+        self.assertIn("question A1 stands", run().stderr)
+        self.commit((parallel.CHOICES, self.base + "| 9 | Open? |\n| Keys | 7 |\n\n7 days are enough. A1 too.\n"))
+        self.assertEqual(run().returncode, 0, run().stderr)
 
 
 class ChangeTests(Repository):

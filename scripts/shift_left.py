@@ -327,7 +327,7 @@ def main():
     sub.add_argument("base")
     sub.add_argument("--staged", action="store_true")
     sub.add_argument("--push", action="store_true", help="only warn about an approval that would end, because a push merges nothing")
-    sub = cmd.add_parser("ids", help="next unused IDs and clashes with other branches")
+    sub = cmd.add_parser("ids", help="next unused IDs and clashes with other branches. The prefix choice stands for the owner's questions")
     sub.add_argument("prefixes", nargs="+")
     sub = cmd.add_parser("changes", help="what changed since the recorded challenge of a gap")
     sub.add_argument("gap")
