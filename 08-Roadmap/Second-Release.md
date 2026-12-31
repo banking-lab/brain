@@ -4,55 +4,60 @@ Proposal · 2026-12-31. This note compares what the release after [[First-Releas
 
 ## The recommendation
 
-**A short release with instant payments between BE and FR, over about six weeks.** The same customers send the same €50, but the result must come within ten seconds, at any hour. After ten seconds without a result the payer has the money back, and the payment can still succeed. **Disputes after a payment** would be the next step after it. Both are small, and the owner can just as well start with the disputes.
+**A short release with instant payments between BE and FR, over about six weeks.** The same customers send the same €50, but the result must come within ten seconds, at any hour. After ten seconds without a result the payer has the money back, and the payment can still succeed. **Disputes after a payment** would be the next step after it. The two are close, and the owner can just as well start with the disputes.
 
-[[Roadmap]] proposed another order until now, daily service before instant payments. The rules INS-20 to INS-24, written on 31 December 2026, are the reason to look again.
+[[Roadmap]] proposes another order, daily service before instant payments. The rules INS-20 to INS-24, written on 31 December 2026, are the reason to look again.
 
 | | Instant payments, short | Disputes after a payment | The rest of daily service | Payments with Morocco |
 |---|---|---|---|---|
 | What is new | A result within ten seconds, at any hour | Requests between the banks, refunds and complaints after a payment | Unknown people as customers, logins, statements and the end of an account | A third bank, FR as the bank in the middle, a second currency, exchange controls |
 | Late or failed, the question that began the lab in [[Vision]] | Most. The payer can have the money back while the payment still succeeds | A little. The operator must keep *no answer yet* apart from *refused* | Nothing | A payment can be booked at FR and never reach the payee |
 | A report that sounds right and is wrong | *Failed* after ten seconds is such a report | A refund, a request and an answer can each look finished and be wrong | A refusal or the end of an account can carry a false reason | The books of three banks must agree |
-| Rules in the list | 9, none approved | 25, of which 2 are approved | 51, none approved | 46, none approved |
+| Rules in the list | 15, of which 6 are approved | 25, of which 2 are approved | 51, none approved | 46, none approved |
 | Rules outside the list that these build on and that are not approved | 59 | 105 | 112 | 101 |
 | Rules in the list that wait for an open question in [[Knowledge-Gaps]] | 0, or 9 if three links count | 0, or 15 | 0, or 48 | 12, or 26 |
 | Events that the first release only recognises and this one carries through | None of the 42 | 9 | 10 | None |
-| What else must be made | A contract and texts for instant payments, screens, people who answer at any hour | Screens and messages for requests between banks | A rule for the risk of a customer, a list of invented applicants, a changed contract | Not looked at |
+| What else must be made | The rule sets of the first release that leave instant payments out, see **What must be extended**. Also a contract, texts and screens for them | Screens and messages for requests between banks | A rule for the risk of a customer, a list of invented applicants, a changed contract | Not looked at |
 
 The numbers come from the rules on 31 December 2026 at commit 9894186a. **How the numbers were made** says how, and **Open law** explains the three links. The list for Morocco is a rough list by area. Nobody has sorted it rule by rule. Short rules could shrink all four lists. This was worked out only for the first two.
 
 **Why instant payments first.**
 
 - They answer the question that began the lab. In the first release a missing result can wait until the next business day. Here the bank must act after ten seconds without knowing the result.
-- It is the smallest list, and its rules and public cases are written.
+- It has the shortest list of new rules. Nine drafts are left, and they and their public cases are written. Part of the reason is that long rules have already been made shorter here, and those for the disputes have not.
 - The rules of the instant service, CLR-03 to CLR-06, are approved.
 
 **What speaks against it.**
 
-- It carries through none of the events that the first release only recognises. A customer who denies a payment is still handed to a person. The new danger of an instant payment is that a thief's order leaves at once, and this release has no answer to it. That is the best reason to take the disputes first or directly after.
+- Its list is short, but seven rule sets of the first release must be extended, because they cover only the ordinary payment. The disputes run on that payment, and most of these sets hold there as they are. Nobody has counted the rules that this needs.
+- A thief's order leaves at once and can no longer be stopped on its way. The approved rules still block the login and give the customer the money back by the end of the next business day. Asking FR for the money and deciding who bears the loss stay with a person, and no run tests them. That is the best reason to take the disputes first or directly after.
+- It carries through none of the events that the first release only recognises.
 - It adds little for a customer beyond speed.
-- Both lists need short rules that nobody has written yet.
+- Both lists need short rules that nobody has written yet. Without them open law stops either release.
 
 **Another choice.** One release with both would answer more at once. It would be the longest of the three, and nobody has worked it out.
 
 ## Instant payments, short
 
-Anna at BE and Marc at FR are still the customers. The names are those of the first release. Amounts and times are examples, and T is the moment at which the bank received the order.
+Anna at BE and Marc at FR are still the customers. The names are those of the first release. Amounts and times are examples.
 
 1. *In time.* Anna orders €50 on a Saturday night. Marc can use the money within ten seconds.
-2. *Refused.* Marc's account is closed. FR refuses at once, and Anna has her €50 free again with the reason.
+2. *Refused.* Marc's account is closed after the check of his name and before the order arrives. FR refuses at once, and Anna has her €50 free again with the reason.
 3. *Late and paid.* No result comes within ten seconds. BE lifts the hold and tells Anna that it is not confirmed whether the money arrived. After a minute the proof comes that Marc was paid. BE tells Anna, debits nothing by itself, records €50 as its own open amount and asks her. This is the longest run. She has 14 days to answer, and without her agreement a person decides.
 4. *Late and refused.* The same start, but after a minute a rejection comes and nothing has settled. BE tells Anna, and the matter ends.
-5. *No word.* Nobody answers for 24 hours. BE sends no second payment and calls it neither paid nor failed. Its operators are alerted.
+5. *No word.* The service has settled the payment, but its line to both banks is cut for longer than 24 hours. BE sends no second payment and calls it neither paid nor failed. Its operators are alerted. The run stops there, with the case still open.
 6. *A stop in the middle.* BE stops while it sends and cannot tell whether the payment left. It does not send again.
 7. *Never left.* BE stops before it sends and is back too late. It refuses the order and tells Anna that it was not carried out.
+
+Runs 3 to 7 need a fault, such as a late message, a cut line or a stop of BE. The run must say which one it puts in.
 
 *In full* and *recognised* mean the same as in [[First-Release]]. A rule of the first release goes on to hold and is not repeated, except where it moves to *in full*.
 
 | Step | Runs | In full | Only recognised |
 |---|---|---|---|
-| Send, answer and credit | 1, 2, 5 to 7 | INS-20 to INS-24 | |
-| What the payer's bank does with the result | 1 to 6 | INS-17 to INS-19 | REC-07 |
+| Order, send, answer and credit | 1 to 7 | R2, ENT-01, ENT-02, ENT-06, INS-20 to INS-24 | EXC-07, SUS-07 |
+| What the service does | 1 to 7 | CLR-03 | |
+| What the payer's bank does with the result | 1 to 6 | INS-17 to INS-19, PRF-01 | |
 | The payment succeeded after the money was given back | 3 | UNF-06 | |
 
 **What it is meant to show.**
@@ -60,16 +65,30 @@ Anna at BE and Marc at FR are still the customers. The names are those of the fi
 | Question in [[Vision]] | What would answer it | What would show that the answer is wrong |
 |---|---|---|
 | Did the builder implement the specification? | The runs, checked against the books of both banks and the service, the messages and the time of each step | A bank that behaves wrongly passes |
-| Can an operator complete the task? | Anna asks after ten minutes whether Marc has the money. Runs 3, 4 and 5 look the same to her. The operator finds what is proven, tells her which of the three it is and sends nothing again | The operator tells Anna that the payment failed, and she orders it a second time |
+| Can an operator complete the task? | Anna has read only the first message, that it is not confirmed whether the money arrived. She calls after ten minutes and asks whether Marc has it. Her question is the same in runs 3, 4 and 5. The operator finds what is proven, tells her which of the three it is and sends nothing again | The operator tells Anna that the payment failed, or that she can order it again, although it was paid or nobody knows |
 | Does the evaluator notice a plausible but wrong result? | Three faulty controls. One reports every payment without a result after ten seconds as failed. One debits Anna by itself when the late proof comes. One lets Marc use the money before the service has settled | In the first two the text to Anna sounds right. In the third every balance is right at the end, so the evaluator needs the times |
+
+**What must be extended.** These approved sets of the first release cover only the ordinary payment or leave instant payments out by name:
+
+| Set | What is missing for an instant payment |
+|---|---|
+| CHK, [[Payment-Checks]] | The checks for crime and names |
+| NCK, [[Name-Check-Link]] | The check of the name before the order |
+| NTC and SEE | The texts to the customer and the view of the payment |
+| BOK, [[Bank-Day]] | The bookings on the accounts for instant payments |
+| LAU, [[Bank-Start]] | Joining the instant service and rehearsing with it |
+| SVC, [[Service-Setup]] | Start, participants, store and statement of the instant service. CLR-03 to CLR-06 say only how it settles |
+| HND, [[Handed-Over-Cases]] | Events that meet an instant payment |
+
+An edit of an approved set undoes its approval. The missing parts should therefore be rules of their own.
 
 **Short rules first.** The nine drafts name 21 more rules directly that are not approved, and through these they reach 59.
 
 | What the 21 other rules are about | Number | What a short rule would do |
 |---|---|---|
-| A closed account, a restriction, a death, the end of an account and the bank's own claim. ACC-07, ACC-09, ACC-29 to ACC-32, ACC-34 | 7 | Refuse what has not left. Recognise the rest and hand it to a person, as HND-01 to HND-03 do |
+| A closed account, a restriction, a death, the end of an account and the bank's own claim. ACC-07, ACC-09, ACC-29 to ACC-32, ACC-34 | 7 | Refuse what has not left. Recognise the rest and hand it to a person, as HND-01 to HND-03 do for the ordinary payment |
 | Checks of names and signs of crime. SUS-02, SUS-04, SUS-05, SUS-12 | 4 | Say what the checks of the first release do when only seconds are left |
-| Settings and the customer's own limit. CFG-04, CFG-06, ENT-05, LIM-02 | 4 | Take in the sentences that are needed. The law gives the customer a limit for instant payments, so it cannot be left out without a word |
+| Settings and the customer's own limit. CFG-04, CFG-06, ENT-05, LIM-02 | 4 | Take in the sentences that are needed. The law gives the customer a limit for instant payments, and ENT-03 offers it, so it cannot be left out without a word |
 | Older texts on instant payments. INS-03, INS-04, INS-05, INS-13 | 4 | Leave the link out. INS-21 to INS-23 repeat them |
 | A denied payment and an international one. EXC-09, UNF-03 | 2 | Recognise the first, leave out the second |
 
@@ -127,20 +146,22 @@ Runs 3 to 6 and 8 need a bank or a check that goes wrong. A correct bank never d
 
 | Question | About | Needed for |
 |---|---|---|
-| 8 | Whether the bank asks before it takes back money when the payment succeeded after all | Both. Run 3 of the instant payments, and the sentence from UNF-06 in the disputes |
+| 8 | Whether the bank asks before it takes back money when the payment succeeded after all. For an instant payment the owner chose on 31 December 2026 in question 135 that it debits nothing by itself and asks. Whether silence means no is still open | Both. Run 3 of the instant payments, and the sentence from UNF-06 in the disputes |
+| 78 | Whether a bank has operators at night and on closed days. The suggestion is no, with two people who can be reached for each kind of alert | Instant payments, runs 1 and 5 |
+| 116 | Whether a bank can get more money for its payments on closed days | Instant payments, run 1 |
 | 15 | Whether an instant payment that looks suspicious on arrival is refused or credited and blocked | Instant payments |
 | 117 | What a bank does with an instant order when it has too little money at the service | Instant payments |
 | 12 | Who bears a doubt about a failed check of the name | Disputes, run 3 |
 | 35 | The time to answer other complaints | Disputes, run 9 |
 
-**Open law.** By the links that the rules declare, no rule of the two lists waits for an open question. This is not certain. Three links stand only in the text of a rule: ACC-15 sends the bank to ACC-16 and ACC-18, and ACC-34 to ACC-24. Nobody has declared them or said that they are none. If they count, all nine rules of the first list and 15 of the 25 of the second wait for G002, G015, G016 and G017. The short rules proposed above avoid this, because they hand such an event to a person and leave joint accounts out. Without them neither release can go ahead.
+**Open law.** By the links that the rules declare, no rule of the two lists waits for an open question. This is not certain. Three links stand only in the text of a rule: ACC-15 sends the bank to ACC-16 and ACC-18, and ACC-34 to ACC-24. Nobody has declared them or said that they are none. If they count, all nine drafts of the first list and 15 of the 25 of the second wait for G002, G015, G016 and G017. The short rules proposed above avoid this, because they hand such an event to a person and leave joint accounts out. A release therefore needs either its short rules or a decision on the three links. If the links are none, no open law stands in its way. If they count, the open questions must be answered too.
 
 What stays open near them:
 
 - G002 asks whether a payment without a result still counts against the payer's limit. The owner chose an answer for the lab on 31 December 2026, drafted in [[Open-Payment-Limit]]. The question of law stays open. The runs order nothing else on the same day.
 - The full lists of older rules on instant payments still wait, 9 of 31 rules, for G002 and G015. The short release does not use those nine.
 - What the bank owes while no result of an ordinary payment is proven is G014. SCT-22 gives it to a person, and the runs keep away from it.
-- The new EU regulation on payment services was signed in December 2026. It changes duties on fraud and refunds. The task `new-payment-regulation` waits for its publication and should come before the approval of the rules on disputes.
+- The new EU regulation on payment services was signed in December 2026. It changes duties on fraud and refunds, and also when a bank must stop a suspicious payment and how a higher limit starts, see [[Stopped-Payment-Evidence]] and [[Open-Payment-Limit]]. It touches both releases. The task `new-payment-regulation` waits for its publication and should come before the approval of either list.
 
 **Tasks in the [work queue](../09-Research-Governance/Work-Queue.json).** `instant-approval` already names what must be settled before the owner can be asked about INS-17 to INS-24. Four other tasks have old conditions: `approve-denied-payment`, `approve-recall-answer`, `approve-unmatched-return` and `approve-denied-payment-morocco` wait until named open questions are closed. By the declared links their rules no longer build on any of them. The conditions should be written anew. For the rules that build on ACC-15 this comes after its links are settled. `approve-unmatched-return` does not build on ACC-15 and can be written anew now.
 
@@ -163,8 +184,8 @@ This would be a later release or two. The numbers and questions are listed so th
 First, the first release must be specified, designed and allowed for building. No step here takes a person or a reviewer away from it.
 
 1. The owner chooses the second release. The question is number 149 in [[Owner-Choices]].
-2. Settle the three links under **Open law**. Both releases need it.
-3. Write the short rules of the chosen release, have them reviewed and ask the owner, together with its questions. For disputes, compare the 25 rules with the new regulation first, if it is published by then.
+2. Compare the rules of the chosen release with the new regulation, if it is published by then.
+3. Write its short rules, have them reviewed and ask the owner, together with its questions. For instant payments this includes what must be extended. If a short rule cannot avoid one of the three links under **Open law**, settle that link first.
 4. Specification, design and runs follow the stages of [[Roadmap]].
 
 What comes after would be a later question.
@@ -180,4 +201,4 @@ What comes after would be a later question.
 
 - One author sorted the rules by their text and their declared links. Nobody has walked through the runs with exact amounts, as was done for the first release.
 - The drafts were written for more than this release. A review can move a rule to the other column or find one that is missing.
-- `python3 -B scripts/research.py --ready` with the ID of a rule lists the links that stand only in a text. The 73 drafts for daily service that were first compared have ten of them. Three lead to rules that wait, and these are the ones counted above.
+- `python3 -B scripts/research.py --ready` with the ID of a rule lists the links that stand only in a text. The 73 drafts for daily service that were first compared have ten of them. Three lead to rules that wait, and these are the ones counted above. The nine drafts for instant payments have the same three and three more, from ACC-29 to SCT-21, INS-19 to UNF-06 and UNF-06 to WAP-08. None of these leads to a rule that waits.
