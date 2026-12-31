@@ -24,7 +24,7 @@ The card said that the customer gets what the returned euros bring, more or less
 
 The choice approves no rule. [[Returned-Exchange]] drafts RTX-05 from these words. The question of law stays open.
 
-- Owner picked LR011 for RTX-05 c6783d5698cea688c3add3c9e2e90d0f04ecfa5072cbcb39d7c370088ccb70fb
+- Owner picked LR011 for RTX-05 53ff8f4275ac7eb0aca2b7a7f76b741b47f06a7b43a67004d12b5e5e5645e8cf
 
 ## 2026-12-31 — Plan of the first runs, its values and the list of case runs approved
 
