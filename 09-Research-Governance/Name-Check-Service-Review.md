@@ -4,7 +4,7 @@
 
 ## Why this set
 
-The first release needs to know how one bank asks the other whether a name fits an account number, and how the simulated clearing service is set up, opened, restarted and closed. No rule said this. The sets for opening a bank and for the service name each other, so they were read together. They reach only approved rules, each other, INF-01, HND-01 and HND-02, and no open gap. INF-01, HND-01 and HND-02 are decided first or together with this set.
+The first release needs to know how one bank asks the other whether a name fits an account number, and how the simulated clearing service is set up, opened, restarted and closed. No rule said this. The sets for opening a bank and for the service name each other, so they were read together. They reach only approved rules, each other, INF-01, HND-01 and HND-02, and no open gap. The owner approved INF-01, HND-01 and HND-02 on 30 December 2026.
 
 ## Method
 

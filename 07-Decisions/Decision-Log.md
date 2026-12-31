@@ -14,13 +14,15 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 - Independent review passed SVC-07 854a358e7a348df0344b5d0ef23ac45c06782035b93f89aa24ba8df310ffeb0e
 - Independent review passed SVC-08 cb8399cc85e76f71a39eb32d62e38c4b338c36a99039ae5c3d50cd631ef70e0b
 
-Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. They build on INF-01, and NCK-03 and SVC-07 also on HND-01 and HND-02. The owner had not approved these three or the 19 rules when this was recorded. No builder release follows.
+Each line covers the rule and its prerequisites at that revision only. LAU-01 covers all six LAU rules. They build on INF-01, and NCK-03 and SVC-07 also on HND-01 and HND-02. The owner has approved INF-01 and HND-01 to HND-03, see the entries of 30 December. The owner had not approved the 19 rules when this was recorded. No builder release follows.
 
 ## 2026-12-30 — Rules for events handed to a person approved
 
 The owner approved the three rules for events that a person must handle in the first release by choosing “Approve the 3 rules”. They are HND-01 to HND-03 in [[Handed-Over-Cases]]. They had passed the independent review recorded below.
 
-The owner was told of these effects, and that the first five carry a legal risk. After the report of a death nobody can order from the account until the bank has checked the report, even if it was false. A payment that waits because of such a report, a stolen login or a stolen key can end unpaid, and the bank answers for it. A stolen login stays blocked even after a false report, until a rule for giving out a new one is approved. If another bank asks for money back, the answer is always no, even if the payee agrees. After a report about the key of the clearing service, a payee gets the money only once the service has confirmed it another way. If a payer reports a wrong payee before the payment is sent, it still goes out. An open case, such as the money of a dead holder, stays where it is until the full rule is approved. CUS-06 in [[First-Customers]], approved the same day, is a rule for giving out a new login.
+The owner was told of these effects, and that the first five carry a legal risk. After the report of a death nobody can order from the account until the bank has checked the report, even if it was false. A payment that waits because of such a report, a stolen login or a stolen key can end unpaid, and the bank answers for it. A stolen login stays blocked even after a false report, until a rule for giving out a new one is approved. If another bank asks for money back, the answer is always no, even if the payee agrees. After a report about the key of the clearing service, a payee gets the money only once the service has confirmed it another way. If a payer reports a wrong payee before the payment is sent, it still goes out. An open case, such as the money of a dead holder, stays where it is until the full rule is approved.
+
+The owner was not told this with the card: CUS-06 in [[First-Customers]], approved the same day, is a rule for giving out a new login.
 
 - Owner approved HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
 

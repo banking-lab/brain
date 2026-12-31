@@ -4,7 +4,7 @@
 
 ## Why this set
 
-The first release needs to know when a bank may open, how the two banks and the service agree on one start, and what a bank does when it is closed or starts again. The longer drafts for this, SYS-03, SYS-09, KEY-04, KEY-07 and KEY-08, build on up to 111 rules outside the release. These six reach only approved rules, INF-01 and no open gap. The new text of INF-01 belongs to [[Customer-Side-Review]] and is decided first or together with this set.
+The first release needs to know when a bank may open, how the two banks and the service agree on one start, and what a bank does when it is closed or starts again. The longer drafts for this, SYS-03, SYS-09, KEY-04, KEY-07 and KEY-08, build on up to 111 rules outside the release. These six reach only approved rules, INF-01 and no open gap. The new text of INF-01 belongs to [[Customer-Side-Review]] and was approved on 30 December 2026.
 
 ## Method
 
