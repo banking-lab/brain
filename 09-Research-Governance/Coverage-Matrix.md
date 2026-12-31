@@ -408,7 +408,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | BUS-04 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S592 S593 S251 | BUS-03 | [[Business-Account-Cases]] |
 | BUS-05 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 S590 S591 S592 | BUS-02 BUS-03 BUS-04 ACC-08 | [[Business-Account-Cases]] |
 | BUS-06 | [[Business-Account-Opening]] | mixed | S590 S591 S335 S258 S520 S592 S594 | BUS-01 BUS-05 | [[Business-Account-Cases]] |
-| BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
+| BUS-07 | [[Business-Account-Opening]] | mixed | S590 S591 S594 S520 S335 S258 S250 S775 | BUS-02 BUS-05 BUS-06 | [[Business-Account-Cases]] |
 | BUS-08 | [[Business-Account-Opening]] | mixed | S258 S520 S335 S524 S526 | BUS-02 BUS-05 OPN-08 OPN-09 OPN-12 MND-01 MND-08 MAD-16 MAD-05 | [[Business-Account-Cases]] |
 | BUS-09 | [[Business-Account-Opening]] | mixed | S520 S335 S258 S349 S584 | BUS-03 BUS-04 OPN-11 MND-05 ACC-08 | [[Business-Account-Cases]] |
 | BUS-10 | [[Business-Account-Opening]] | mixed | S592 S377 S378 S543 S596 | MND-05 BUS-09 ACC-26 ACC-15 FHM-03 | [[Business-Account-Cases]] |
