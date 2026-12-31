@@ -47,13 +47,13 @@ The share says nothing about the design or about work on rules that are missing.
 
 ## The list
 
-*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person. This does not hold for SYS-08, which step 8 below brings in, for ACC-28, where BOK-02 and REC-07 decide, and for the names and signs of crime, which [[Payment-Checks]] decides.
+*In full* means that the rule speaks in one of the four runs or while the two banks are set up, or that its own answer is needed if something small goes wrong. *Recognised* means that the event can happen, but the release does not handle it to the end. It is enough that the software does what [[Handed-Over-Cases]] says: notice it, stop only what it can touch, keep the dates and give it to a person. This does not hold for SYS-08, where LAU-06 keeps the bank closed, for ACC-28, where BOK-02 and REC-07 decide, and for the names and signs of crime, which [[Payment-Checks]] decides.
 
 | Part | In full | Recognised |
 |---|---|---|
-| Installing and opening a bank | SYS-01 SYS-02 SYS-03 SYS-09 | SYS-04 SYS-05 SYS-08 |
+| Installing and opening a bank | SYS-01 SYS-02 LAU-01 LAU-02 LAU-03 LAU-05 LAU-06 | SYS-04 SYS-05 SYS-08 |
 | Settings and rights | CFG-01 CFG-02 CFG-03 CFG-05 | CFG-04 CFG-06 CFG-07 |
-| Keys and links | KEY-01 KEY-02 KEY-03 KEY-04 KEY-07 KEY-08 | KEY-05 KEY-06 |
+| Keys and links | KEY-01 KEY-02 KEY-03 LAU-04 | KEY-05 KEY-06 |
 | Two customers and their accounts | CUS-01 CUS-02 | OPN-11 ACC-08 ACC-09 ACC-15 ACC-29 ACC-30 ACC-31 ACC-32 |
 | Login | CUS-03 CUS-04 CUS-05 CUS-06 | FLG-07 LGN-03 |
 | The bank's own books and day | BOK-01 BOK-02 BOK-03 BOK-04 BOK-05 BOK-06 BOK-07 BOK-08 | |
@@ -93,12 +93,12 @@ So the release needs no new legal answer as long as it stays inside these limits
 |---|---|---|
 | 1 | SYS-01 SYS-02 SYS-05 KEY-01 KEY-02 KEY-03 INF-01 CFG-07 | The owner approved them on 30 December 2026, see [[Bank-Setup-Review]]. INF-01 was completed with the French order later that day, and the owner approved it again with step 4. CFG-04, CFG-06, ACC-08 and ACC-09 are not needed for them and move to step 3 |
 | 2 | SUS-01 and CHK-01 to CHK-12 | Done. The owner approved them on 30 December 2026 as [[Payment-Checks]]. They stand in for SUS-04 and SUS-12 on an ordinary payment between BE and FR |
-| 3 | HND-01 HND-02 HND-03 | Approved on 30 December, see [[Decision-Log]]. [[Handed-Over-Cases]] stands in for the rest of the right-hand column, apart from SYS-08 in step 8, ACC-28, where BOK-02 and REC-07 decide, and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
+| 3 | HND-01 HND-02 HND-03 | Approved on 30 December, see [[Decision-Log]]. [[Handed-Over-Cases]] stands in for the rest of the right-hand column, apart from ACC-28, where BOK-02 and REC-07 decide, and the rules on listed names and crime money, where [[Payment-Checks]] is approved. EXC-01, EXC-07, ACC-25 to ACC-27 and OPS-07 count in full, because they are approved and demand more than a stop |
 | 4 | NTC-01 to NTC-06, SEE-01 to SEE-06 | Done. The owner approved them on 30 December 2026 as [[Payment-Notices]] and [[Payment-View]], short rules for this payment. They stand in for INF-03 to INF-06, INF-09 and VEW-01 to VEW-06, which bring in other products. [[Customer-Side-Review]] holds the review of steps 4 to 6 |
 | 5 | CUS-01 CUS-02 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. The run declares two made-up customers as checked. They stand in for OPN-02, OPN-04, OPN-08 and OPN-09, which also bring in OPN-01, OPN-03, OPN-06 and DAT-06 |
 | 6 | CUS-03 to CUS-06 | Done. The owner approved them on 30 December 2026, see [[First-Customers]]. They stand in for FLG-01 to FLG-05, LGN-01, LGN-02 and LGN-04 to LGN-06 and for the part of SYS-04 on signing in. A change of the identity provider is only recognised |
 | 7 | BOK-01 to BOK-10 | Done. The owner approved them on 30 December 2026 as [[Bank-Day]], a short text for this payment. The earlier rules for it, OWN-01 to OWN-04, BKS-06, DAY-01, DAY-02, DAY-04, DAY-06, LIQ-01 and LIQ-02, build on up to 109 rules outside the release |
-| 8 | SYS-03 SYS-09 KEY-04 KEY-07 KEY-08, NCK-01 to NCK-05, SVC-01 to SVC-08 | Write a short text first for the SYS and KEY rules. The present ones still name earlier drafts that shorter rules replace here, see below. [[Name-Check-Link]] and [[Service-Setup]] are drafted for this release alone and build on the SYS and KEY rules. They come last, because they name most of the others |
+| 8 | LAU-01 to LAU-06, NCK-01 to NCK-05, SVC-01 to SVC-08 | Done. The owner approved them on 31 December 2026, see [[Decision-Log]]. The first six are short rules for this payment in [[Bank-Start]]. They stand in for SYS-03, SYS-08, SYS-09, KEY-04, KEY-07 and KEY-08, which built on up to 111 rules outside the release when they were on this list. [[Name-Check-Link]] and [[Service-Setup]] were written for this release alone and build on them. [[Bank-Start-Review]] and [[Name-Check-Service-Review]] hold the reviews. |
 
 These drafts would handle the events of [[Handed-Over-Cases]] to their end. The note itself does not name them, so that a later change of a draft does not undo an approval.
 
@@ -112,23 +112,23 @@ These drafts would handle the events of [[Handed-Over-Cases]] to their end. The 
 | Fear that the payer is deceived, freeze on the wrong person | SUS-07, SUS-11 |
 | Complaint, missing or wrong text | CPL-01, INF-10 |
 | What the bank owes while no result is proven | SCT-22 |
-| Key in other hands | KEY-05, KEY-06 |
+| Key in other hands | KEY-05, KEY-06. For a key of the name check NCK-03 is the full rule |
 
-A start from an older copy (SYS-08) has no line there. Step 8 brings that rule in. Neither has a wrong entry on a restricted or closing account (ACC-28). BOK-02 keeps it as an item of the bank, and a correction against the holder waits for the full draft.
+A start from an older copy has no line there, because LAU-06 keeps the bank closed. Neither has a wrong entry on a restricted or closing account (ACC-28). BOK-02 keeps it as an item of the bank, and a correction against the holder waits for the full draft.
 
-A fresh reader followed the four runs with exact amounts through the rules that stood in the list on that day. The money added up in each of them. That was before the NTC, SEE, CUS and BOK rules took their place.
+A fresh reader followed the four runs with exact amounts through the rules that stood in the list on that day. The money added up in each of them. That was before the NTC, SEE, CUS, BOK and LAU rules took their place.
 
-SYS-03 and SYS-09 still name longer drafts. A short text for step 8 names CUS-02 instead of OPN-08, CUS-05 instead of the part of SYS-04 on signing in, NTC-02 to NTC-05 instead of INF-04, and BOK-01 to BOK-10 instead of the earlier rules on the bank's books. Otherwise the longer drafts come back with them.
+The set-up, the rehearsal and the four runs were then followed again through all the short rules, with [[First-Run-Values]]. The money adds up in each run. The gaps that this walk found are corrected.
 
-A review of a rule covers everything that it builds on. For the longer drafts behind steps 4 to 8 that reaches far outside the release, for VEW-06 to more than 100 rules, so short texts take their place. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
+A review of a rule covers everything that it builds on. The short rules of steps 3 to 8 bring in no rule from outside the list that is not approved. A shortage of the bank's own money is no event for the stop in HND-01 to HND-03, because BOK-10 says that orders go on.
 
 No legal question stands in the way of steps 4 to 8. A short text costs a second text that must agree with the first.
 
-**What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. The suggestion is to leave KEY-04 and KEY-08 out of the first design and to keep SYS-08 as something that a bank only has to notice. Step 8 must then say so, and the rehearsal goes without the change of a key, as **The rehearsal** in [[Service-Setup]] allows.
+**What could be left out.** SYS-03 asks for a tested restore before a bank opens, and brings in SYS-08 and KEY-08 for it. The rehearsal of KEY-07 changes a key and brings in KEY-04. The release could refuse to open a restored copy and end before a key does. [[Bank-Start]] therefore leaves KEY-04 and KEY-08 out. No key ends within a run, the rehearsal changes none, and a bank with an older copy notices it and stays closed (LAU-06).
 
 ## What no rule covers yet
 
-The same reader found these points. The share above does not count them. Five more are drafted now and stand in the list: the question for the name check in [[Name-Check-Link]], and in [[Service-Setup]] the setup of the service, the rehearsal, the cause of the rejected payment and what FR does if it never hears of a payment.
+The same reader found these points. The share above does not count them. Five more now have approved rules and stand in the list: the question for the name check in [[Name-Check-Link]], in [[Bank-Start]] the rehearsal, and in [[Service-Setup]] the setup of the service, the cause of the rejected payment and what FR does if it never hears of a payment.
 
 Many rules leave a value to the run, for example the freeze list, the result of the crime check or the time for which records are kept. [[First-Run-Values]] proposes values for them and describes the four runs, the second one step by step. A value that is still missing there is a gap to report.
 
