@@ -12,7 +12,7 @@ The law asks a bank for two things that no other note covers. It judges how like
 - A *mark* is the answer, ordinary or higher, for one of four sides of a customer.
 - The *expected use* is what the bank knows about the money that should come and go.
 - A *sign* is a pattern in **Signs in several payments**. It leads to an *alert*, which is a question and no finding. *Suspicion*, *unit* and *compliance* mean what [[Payment-Checks]] says.
-- *Others* are all people and companies except the holder. A movement between two accounts of the same holder at the same bank, a return, a refund and a correction by the bank are not counted in any sign.
+- *Others* are all people and companies except the holder. A movement between two accounts of the same holder at the same bank, a return, a refund and a correction by the bank are not counted in any sign. Nor are money that a payee gives back after a request of the payer's bank, at both ends, and a credit that the bank made by mistake.
 
 | Rule | Condition | Decision |
 |---|---|---|
@@ -124,7 +124,7 @@ The bank looks once a day, after its books for the day are closed. It covers eve
 | Many to one | In seven days at least three customers of this bank pay the same account elsewhere or here for the first time, each at least a twentieth of the *A* for a private person at the ordinary level, and together at least that *A* |
 | Smaller again | After a refusal because of a sign of crime money or a suspicion, or a question about the purpose, the payer orders smaller amounts to the same person within seven days |
 
-1. *Attempts count.* A refused or withdrawn order counts in *Split* and *Smaller again*, because the laws also speak of attempts.
+1. *Attempts count.* The laws also speak of attempts. An order therefore counts in *Split* although it was withdrawn, or refused because of a sign of crime money, a suspicion, a question about its purpose or a lack of money. An order that was refused for any other reason does not count, for example because the way was closed, the number was wrong or a limit was reached. If the customer orders the same amount to the same person again after a withdrawal or for lack of money, the two count once. *Smaller again* names its own refusals.
 2. *Several accounts.* All accounts that a person holds alone at the bank are taken together. A joint account is looked at by itself and also shown with each holder.
 3. *People see things too.* Staff who notice something odd that no sign covers send it to compliance the same day, and it counts as an alert. The same holds for a tip that **A tip** in [[Outside-Requests]] sends on.
 4. *Before the sending.* An order raises the same question before it is sent if it would complete *In and out* on an account in its first 90 days or with the higher level. Then it shows a sign of crime money, and CHK-05 or SUS-04 decides about this one order. An ordinary order waits for that decision. An instant one is refused if it is not cleared within its short time, also if it is honest, and the customer can order again. All other signs are found after the day. Money can then already be gone.
