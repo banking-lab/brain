@@ -45,7 +45,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 
 **Another way.** A person decides every case, also the ones for which the tables have a result. It is slower, and two similar cases can end differently.
 
-**What is settled.** Once a payment is final at an officially recognised clearing service, nobody can cancel it there any more, not even for an attachment. **What stays open:** whether the bank must cancel a payment that still waits, whether it must ask the payee's bank for the money afterwards, and who bears the €50. See [[Restriction-After-Sending-Evidence]].
+**What is settled.** At BE and FR, once a payment is final at an officially recognised clearing service, nobody can cancel it there any more, not even for an attachment. **What stays open:** whether the bank must cancel a payment that still waits, whether it must ask the payee's bank for the money afterwards, and who bears the €50. See [[Restriction-After-Sending-Evidence]].
 
 This choice contains question 52 in [[Owner-Choices]] as far as an attachment is concerned, with the exceptions named there. The tables are in [[Account-Lifecycle]], [[Account-Holder-Events]] and [[Joint-Account-Events]].
 
