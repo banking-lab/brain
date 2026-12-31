@@ -19,12 +19,12 @@ Proposal · 2026-12-31. This note compares what the release after [[First-Releas
 | Events that the first release only recognises and this one carries through | None of the 42 | 9 | 10 | None |
 | What else must be made | The rule sets of the first release that leave instant payments out, see **What needs rules of its own**. Also a contract, texts and screens for them | Screens and messages for requests between banks | A list of invented applicants, a changed contract | Not looked at |
 
-The numbers come from the rules on 31 December 2026 at commit c9b2fabd. **How the numbers were made** says how, and **Open law** explains the link. The list for Morocco is a rough list by area. Nobody has sorted it rule by rule. Short rules could shrink all four lists. This was worked out only for the first two.
+The numbers come from the rules on 31 December 2026 at commit c9b2fabd. **How the numbers were made** says how, and **Open law** explains the link. The list for Morocco is a rough list by area. Nobody has sorted it rule by rule. Short rules could shrink all four lists, and for the disputes they are now drafted, see **Short rules first** there. This was worked out only for the first two.
 
 **Why instant payments first.**
 
 - They answer the question that began the lab. In the first release a missing result can wait until the next business day. Here the bank must act after ten seconds without knowing the result.
-- It has the shortest list of new rules. Nine drafts are left, and they and their public cases are written. Part of the reason is that long rules have already been made shorter here, and those for the disputes have not.
+- It has the shortest list of new rules. Nine drafts are left, and they and their public cases are written. Counted with its long rules, the disputes have 23. Their ten short rules in [[Dispute-Basics]] make the two lists about equally long, so this reason has lost most of its weight.
 - The rules of the instant service, CLR-03 to CLR-06, are approved.
 
 **What speaks against it.**
@@ -33,7 +33,7 @@ The numbers come from the rules on 31 December 2026 at commit c9b2fabd. **How th
 - A thief's order leaves at once and can no longer be stopped on its way. The approved rules still block the login and give the customer the money back by the end of the next business day. Asking FR for the money and deciding who bears the loss stay with a person, and no run tests them. That is the best reason to take the disputes first or directly after.
 - It carries through none of the events that the first release only recognises.
 - It adds little for a customer beyond speed.
-- Both lists need short rules that nobody has written yet. Without them some rules of both depend on one link between rules that nobody has decided, most of them in the disputes, see **Open law**.
+- The instant payments still need short rules in place of some that they build on. For the disputes they are drafted. Without short rules some rules of both depend on one link between rules that nobody has decided, most of them in the disputes, see **Open law**.
 
 **Another choice.** One release with both would answer more at once. It would be the longest of the three, and nobody has worked it out.
 
@@ -141,6 +141,8 @@ Runs 3 to 6 and 8 need a bank or a check that goes wrong. A correct bank never d
 | Joint accounts and settings for them. ACC-33, ACC-34, CFG-06 | 3 | Leave them out |
 | Money that arrives after a refund. UNF-06 | 1 | Take in the sentence that is needed |
 
+*Written on 31 December 2026.* [[Dispute-Basics]] is a draft of these short rules, DSP-01 to DSP-10 with 31 public cases. They build on EXC-07 and EXC-08 and could take the place of the other 23 rules above. They build only on rules of the first release and on each other, and they reach no open question of law. The table at the start of this note still counts the 25. Two points stay: questions 8, 12, 35 and 156, and the comparison with the new EU regulation.
+
 ## What stands in the way
 
 **Questions for the owner.** They stand in [[Owner-Choices]] with a suggestion, and need an answer before the rules are approved, not earlier.
@@ -154,6 +156,7 @@ Runs 3 to 6 and 8 need a bank or a check that goes wrong. A correct bank never d
 | 117 | What a bank does with an instant order when it has too little money at the service | Instant payments |
 | 12 | Who bears a doubt about a failed check of the name | Disputes, run 3 |
 | 35 | The time to answer other complaints | Disputes, run 9 |
+| 156 | Whether each bank gets two more accounts in its books, for losses and for what one bank owes the other | Disputes, runs 1, 3 and 4 |
 
 **Open law.** By the links that the rules declare, no rule of the two lists waits for an open question. This is not certain. One link stands only in the text of a rule: ACC-34, about the bank's own claim on a joint account, sends the bank to ACC-24. Nobody has declared it or said that it is none. If it counts, UNF-06 in the first list and 7 of the 25 rules in the second wait for G002, G015, G016 and G017. The short rules proposed above avoid this, because they leave joint accounts out. A release therefore needs either its short rules or a decision on this link. If the link is none, no open law stands in its way. If it counts, the open questions must be answered too.
 
