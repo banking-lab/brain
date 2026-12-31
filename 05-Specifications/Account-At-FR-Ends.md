@@ -99,7 +99,7 @@ The 90, 60, 20 and ten days are proposals.
 
 ## Questions for the owner
 
-[[Owner-Choices]] holds them with a suggestion each, numbers 142 to 144. They concern the length of the notice, the time in which the old account still takes returns, and the way in which later claims are paid.
+[[Owner-Choices]] holds them with a suggestion each, numbers 143 to 145. They concern the length of the notice, the time in which the old account still takes returns, and the way in which later claims are paid.
 
 ## What stays open
 
