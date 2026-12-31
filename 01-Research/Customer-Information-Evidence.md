@@ -2,7 +2,7 @@
 
 Checked 30 December 2026 for [[Customer-Information]]. The question was what a bank in Belgium, France or Morocco must tell a customer about a payment, before and after it, when it refuses the order and in regular statements, and what follows if it does not. These are readings of public texts, not legal advice.
 
-Five sources were already in the registry and were read further for this note: S077, S371, S335, S442 and S342. S748 is new.
+Five sources were already in the registry and were read further for this note: S077, S371, S335, S442 and S342. S748 and S749 are new.
 
 ## What other notes already cover
 
@@ -51,15 +51,29 @@ A payer owes a charge for using a payment instrument only if its full amount was
 | BE and FR | S077 Article 52. The bank and its supervisor, the service, the form and time of consent and withdrawal, receipt, cut-off and execution time, limits if they can be agreed, all charges and rates and whether a new rate applies at once, means and language and how often information comes, safe keeping and notice, liability of payer and bank also for late or wrong execution, changes with silence as consent if agreed, length and end, law and court if agreed, complaints | |
 | BE and FR | The information is free (S077 Article 40, S371 VII.7, S335 L314-7 for its own chapter). At FR a customer who is no consumer may agree to less only for the parts that S335 L314-5 names | |
 | BE | S371 VII.22 adds the company number, the address of the complaints body and how to reach the Economic Inspection | Unofficial French text |
-| FR | S335 L312-1-1 and L312-1-6 leave the content of the contract of a deposit account to an order. S748 says that the order of 29 July 2009 also asked for joint accounts, cheque books, the effects of an overdraft that was not agreed and the right to an account | The present order could not be opened. S748 is a study of 2009. **The missing French order** below names the text |
+| FR | S335 L312-1-1 and L312-1-6 leave the content of the contract of a deposit account to an order. S749 Articles 1 to 5 set it for a person who does not act professionally. **The French order** below compares it with the list | Another order counts for a person who acts professionally, see below |
 | MA | S442, model of the central bank. Also personal data, joint accounts, seizures, tax and the move to another bank | Model contract, not compared clause by clause |
 
-**The missing French order.** Not read, checked on 30 December 2026.
+**The French order.** S749 is the order of 29 July 2009 in the version in force on 30 December 2026. The owner supplied the page as a file on that day, and every article was read.
 
-- *Text.* Arrêté du 29 juillet 2009 relatif aux relations entre les prestataires de services de paiement et leurs clients en matière d'obligations d'information des utilisateurs de services de paiement et précisant les principales stipulations devant figurer dans les conventions de compte de dépôt et les contrats-cadres de services de paiement, JORFTEXT000020915427. Needed is the version in force, with every article on the content of the contract. Search results show that an order of 14 March 2019 changed it (JORFTEXT000038233015) and that Article 9 has a newer version (LEGIARTI000043899720).
-- *Where.* Légifrance, under the numbers above. Article 2 has the number LEGIARTI000038250681. The text is no source of this vault until somebody has read it. The site refused all requests of the tools used here. No full copy was found elsewhere.
-- *What would give access.* A person opens the version in force in a browser and saves it as a file in the project, or the text is read through the official interface of Légifrance, which needs an account. No payment is known to be needed.
-- *What to do then.* Compare each item with **What the contract says** in [[Account-Contract]]. An item that is missing there changes INF-01 and needs a new review and approval.
+| Article | What it asks for | In [[Account-Contract]] |
+|---|---|---|
+| 2, points 1 to 6 and 8, in force since 17 March 2019 | Mostly the items of S077 Article 52. Beyond them: powers of attorney and their end (2 g), the account after a death (2 h), secrecy (2 i), how a change of a rate is applied, without the words “if agreed” (3 c), use of personal data (4 e), the court in every case (8 a), a free mediator (8 b) | Items 1 to 10, with **More at FR** |
+| 2, point 2 j | Rights for cards with two brands, only if there are such cards | Not held. The lab has no cards |
+| 2, point 5 h | Refund of payments that the payee started | **More at FR**, item 8 |
+| 2, point 7 | How a joint account works, is closed and is ended by one holder. The text has no words such as “if there is one” | **More at FR**, item 2 |
+| 3 a, since 1 November 2009 | Cheque book, its review, rules on a cheque without cover, how to reach the holder | **More at FR**, item 2 |
+| 3 b | Falling below zero without an agreement, and an agreed overdraft if one is granted | **More at FR**, item 5 |
+| 3 c and 4 | The way to the Banque de France, and the free basic services of a named bank | **More at FR**, item 10 |
+| 5 | A new service needs a change of the contract or a new one | A draft in [[Customer-Information]] owns changes |
+| 6 and 8‑4 | A single payment without a contract, and a service that starts payments at another bank | Not part of the contract list |
+| 8 | How a change of a rate is made, also at once if the contract says so | **More at FR**, item 5 |
+| 7, since 13 January 2018 | After a payment: reference, facts on the other party, amount, charges, rate, date of receipt or value date | [[Payment-Notices]] |
+| 8‑1 to 8‑3 | A free brochure on the rights of consumers, on the website and on paper, in an accessible form | No rule yet |
+| 9, since 1 April 2022 | More information if the other provider is outside the European Economic Area | Not compared. A payment to MA is no part of [[First-Release]] |
+
+- *Older source.* S748 describes the text of 2009. It is kept for the history and supports no rule any more.
+- *Professional customers.* The order of 1 September 2014, NOR FCPT1417718A, sets the content of their contract. A copy on a private website was looked at. It is no source of this vault, and nobody compared it with the list. [[Business-Account-Evidence]] is the place for it.
 
 ## Morocco
 
@@ -112,7 +126,7 @@ S199 Articles 13, 16, 20 and 25 will ask for more. The payer will see the commer
 
 ## Not established
 
-- What the French ministerial orders on account contracts and on the information after a payment say in detail. The official site refused access. The rules take the items from S077.
+- What the French order on the contract of a person who acts professionally says in detail. It was not compared.
 - Whether a Belgian customer keeps the right to report after 13 months when only the information after the debit was missing. The rules follow the directive.
 - Whether the 13 months end the right to report if the information was only made available although the bank had to provide it. The rules send this to REVIEW too.
 - Whether information that is given late starts a new period of 13 months. The rules send this to REVIEW.
