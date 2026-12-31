@@ -13,6 +13,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Data-Leaks]] | DLK | What a bank does when data about a person reach a stranger, are changed or are lost: the first hour, the danger, whom it tells by when, and secret data, with [[Data-Leak-Cases]] |
 | [[Outside-Requests]] | ASK | What a bank does with a tip about stolen money, a warning of another bank, a payee who asks where the money is or wants to give it back, an old statement, a confirmation and an auditor, with [[Outside-Request-Cases]] |
 | [[Freeze-Lists]] | LST | A list of frozen names from its publication to the last settled alert: watching, taking in, who is compared, what holds if something is missing, a name that leaves, and the report of MA, with [[Freeze-List-Cases]] |
+| [[Site-Loss]] | SIT | What a bank does when its main place burns, floods or cannot be entered: where copies stand, who decides to move, how only one place acts, what goes on meanwhile, who works from where, moving back and tests, with [[Site-Loss-Cases]] |
 | [[Personal-Data]] | PDA | What a person can ask about their own data, what the bank does not show, corrections, how long data are kept and when they are erased, with [[Personal-Data-Cases]] |
 | [[Business-Account-Opening]] | BUS | How a company opens an account, who owns it and who signs, refusal, later changes, its end and an unused account, with [[Business-Account-Cases]] |
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
@@ -23,6 +24,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Account-Change-Basics]] | ACC | What holds when an account is restricted or closed during a payment, whatever the answer to the open legal question, with [[Account-Change-Cases]] |
 | [[Holder-Change-Basics]] | ACC | What holds after a death, a loss of control, an objection or the end of an account, whatever the answer to the open legal questions, with [[Holder-Change-Cases]] |
 | [[Instant-Result-Basics]] | INS | What the payer's bank does with the result of an instant payment, whatever its use of a limit means, with [[Instant-Result-Cases]] |
+| [[Open-Payment-Limit]] | LIM | What an instant payment without a result does to the customer's daily limit, as the owner chose for the lab, with [[Open-Payment-Limit-Cases]] |
 | [[Corridor-Basics]] | MAD COR BKS | What holds for payments with Morocco and for the comparison of books, whatever the answer to the open questions, with [[Corridor-Basic-Cases]] |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with the parts that wait for that answer and [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
@@ -67,6 +69,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
 | [[Name-Check-Link]] | NCK | How the bank of the payer asks the other bank whether name and account number belong together, with [[Name-Check-Cases]] |
 | [[Service-Setup]] | SVC | How the clearing service starts, who takes part, its store, people and statements, and how banks rehearse, with [[Service-Setup-Cases]] |
+| [[Stolen-Key-Stop]] | STK | What the clearing service does when a signing key is reported as stolen, and what becomes of messages from before the report, with [[Stolen-Key-Cases]] |
 | [[Signing-Keys]] | KEY | How a signing key is created, made known, used and checked, with [[Bank-Setup-Cases]] |
 | [[Bank-Keys]] | KEY | Signing keys of banks and services: change, theft and restore, and what shows that a new link works, with [[Bank-Keys-Cases]] |
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |

@@ -156,6 +156,7 @@ READS = {
     "Bank-Start": {**COMMON, "Data-Leaks": ("## Telling the supervisor", "## Telling the person")},
     "Name-Check-Link": {**COMMON, "Data-Leaks": ("## Telling the person",)},
     "Service-Setup": {**COMMON},
+    "Stolen-Key-Stop": {**COMMON, "Data-Leaks": ("## Telling the supervisor", "## Telling the person")},
     "Bank-Configuration": {**COMMON, "Payment-Rules": ("# ",), "Ordinary-Transfers": DEADLINE},
     "Clearing-Settlement": {**COMMON},
     "Corridor-Cases": {"Correspondent-Operations": ("| Direction |",), "Foreign-Exchange": ("| Direction |",), "Moroccan-Exchange-Controls": ("# ",)},

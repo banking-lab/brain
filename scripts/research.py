@@ -10,20 +10,19 @@ import sys
 if __package__:
     from . import spec_checks, spec_mutations
     from .blockers import Blockers, COMMANDS
-    from .decision_research import DecisionResearch
+    from .decision_research import DecisionResearch, RULE
     from .careful import Careful, MARK
     from .dimensions import Dimensions
     from .review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 else:
     import spec_checks, spec_mutations
     from blockers import Blockers, COMMANDS
-    from decision_research import DecisionResearch
+    from decision_research import DecisionResearch, RULE
     from careful import Careful, MARK
     from dimensions import Dimensions
     from review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 
 ROOT = Path(__file__).resolve().parents[1]
-RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
@@ -536,6 +535,8 @@ def main(argv=None):
                       help="find public triggers with interacting events outside the named sample")
     mode.add_argument("--amended", action="store_true",
                       help="list citations of an article that a newer source changes, in notes that do not name it")
+    mode.add_argument("--ask", metavar="QUESTION",
+                      help="print a question for the owner once every named reader has passed its text")
     mode.add_argument("--details", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -561,6 +562,9 @@ def main(argv=None):
             print("Amending sources without a row in Source-Changes:", ", ".join(look.unsorted))
         return 1 if look.problems else 2 if lines or look.unsorted else 0
     verification = audit.verification
+    if args.ask:
+        import asking
+        return 0 if asking.report(args.ask, ROOT, audit) else 2
     if args.interactions:
         if args.interactions not in audit.defs:
             parser.error("unknown rule")
