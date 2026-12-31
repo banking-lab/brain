@@ -2,7 +2,7 @@
 
 Draft for owner review · 2026-12-31 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-These are short rules for the disputes that [[Second-Release]] proposes: a payment that the payer denies, a wrong account or amount, a payment sent twice, a question where the money is, a wrong text and a complaint. The owner has not chosen that release, and nothing here is approved. Public cases are in [[Dispute-Cases]].
+These are short rules for the disputes that [[Second-Release]] proposes: a payment that the payer denies, a wrong account or amount, a payment sent twice, a question where the money is, a wrong text and a complaint. The owner has not chosen that release, and nothing here is approved. Public cases are in [[Dispute-Cases]]. [[Dispute-Setup]] has the way for messages between the banks, the bookings, the texts, the view and the rehearsal. Its dispute contacts are the *agreed channel* of this note.
 
 **What they cover.** An ordinary payment in euros between a private person who alone holds an account at BE and one at FR, or the other way round. A run declares these rules together with the approved ones of [[First-Release]]. For the lines of **What stops** in [[Handed-Over-Cases]] on a request or question about a payment, a wrong payee, a complaint and a wrong text they are then the *full rule* that HND-01 to HND-03 ask for.
 
