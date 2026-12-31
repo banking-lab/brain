@@ -54,10 +54,10 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | INS-14 | [[Instant-Transfers]] | policy | S050 S051 S068 S069 | INS-13 MSG-04 ACC-05 ACC-06 REC-07 ACC-27 ACC-25 ACC-26 | [[Delayed-Confirmation]] |
 | INS-15 | [[Instant-Transfers]] | policy | S051 S068 | INS-01 ENT-01 ENT-04 ENT-05 MSG-01 MSG-03 PRF-01 | [[Delayed-Confirmation]] |
 | INS-16 | [[Instant-Transfers]] | external | S039 S050 | INS-05 | [[Delayed-Confirmation]] |
-| INS-17 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-04 INS-13 MSG-04 ACC-05 REC-07 ACC-25 ACC-26 ACC-29 ACC-30 INS-03 INS-05 | [[Instant-Result-Cases]] |
-| INS-18 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 S160 | INS-17 ACC-02 INS-03 REC-07 | [[Instant-Result-Cases]] |
-| INS-19 | [[Instant-Result-Basics]] | mixed | S039 S050 S051 | INS-18 MSG-04 CLR-04 CLR-06 REC-07 | [[Instant-Result-Cases]] |
-| INS-20 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | ENT-01 ENT-05 LIM-02 ACC-02 ACC-07 ACC-09 ACC-29 ACC-26 ACC-31 CFG-04 CFG-06 SUS-01 SUS-02 SUS-04 SUS-08 SUS-12 MSG-02 MSG-03 INS-18 CLR-03 | [[Instant-Payment-Cases]] |
+| INS-17 | [[Instant-Result-Basics]] | policy | S039 S050 S051 | INS-04 INS-13 MSG-04 ACC-05 REC-07 ACC-25 ACC-26 ACC-29 ACC-30 INS-03 INS-05 | [[Instant-Result-Cases]] |
+| INS-18 | [[Instant-Result-Basics]] | policy | S039 S050 S051 S160 | INS-17 ACC-02 INS-03 REC-07 | [[Instant-Result-Cases]] |
+| INS-19 | [[Instant-Result-Basics]] | policy | S039 S050 S051 | INS-18 MSG-04 CLR-04 CLR-06 REC-07 | [[Instant-Result-Cases]] |
+| INS-20 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | ENT-01 ENT-05 LIM-02 ACC-02 ACC-07 ACC-09 ACC-29 ACC-26 ACC-31 CFG-04 CFG-06 SUS-01 SUS-02 SUS-04 SUS-08 SUS-10 SUS-12 MSG-02 MSG-03 INS-18 CLR-03 | [[Instant-Payment-Cases]] |
 | INS-21 | [[Instant-Payment-Basics]] | policy | S039 S050 | INS-20 INS-18 | [[Instant-Payment-Cases]] |
 | INS-22 | [[Instant-Payment-Basics]] | policy | S039 S050 | INS-20 CLR-03 CLR-04 CLR-05 ACC-07 ACC-27 ACC-30 SUS-01 SUS-02 SUS-05 SUS-12 ACC-31 ACC-32 REC-08 PRF-01 MSG-04 MSG-05 | [[Instant-Payment-Cases]] |
 | INS-23 | [[Instant-Payment-Basics]] | policy | S039 S050 S051 | INS-22 CLR-04 CLR-06 ACC-27 ACC-30 INS-17 INS-19 | [[Instant-Payment-Cases]] |
@@ -232,7 +232,7 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | ACC-26 | [[Account-Change-Basics]] | policy | S332 | - | [[Account-Change-Cases]] [[Ordinary-Payment-Cases]] |
 | ACC-27 | [[Account-Change-Basics]] | policy | S332 S335 S253 S347 | ACC-26 | [[Account-Change-Cases]] |
 | ACC-28 | [[Account-Change-Basics]] | policy | S332 | ACC-26 ACC-27 REC-07 CFG-07 | [[Account-Change-Cases]] |
-| ACC-29 | [[Holder-Change-Basics]] | policy | - | ACC-15 ACC-25 ACC-30 | [[Holder-Change-Cases]] |
+| ACC-29 | [[Holder-Change-Basics]] | policy | - | ACC-15 ACC-25 ACC-30 SCT-21 | [[Holder-Change-Cases]] |
 | ACC-30 | [[Holder-Change-Basics]] | policy | - | ACC-15 ACC-26 | [[Holder-Change-Cases]] |
 | ACC-31 | [[Holder-Change-Basics]] | policy | S250 S335 S345 S371 S381 S390 S411 S442 S444 | ACC-15 ACC-29 ACC-30 ACC-32 | [[Holder-Change-Cases]] |
 | ACC-32 | [[Holder-Change-Basics]] | policy | S077 S250 S340 | ACC-02 ACC-25 ACC-26 | [[Holder-Change-Cases]] |
