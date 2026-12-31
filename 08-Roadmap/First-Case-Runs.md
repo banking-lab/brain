@@ -6,7 +6,7 @@ Proposal · 2026-12-31. This is the list for step 6 of [[First-Run-Plan]]. The f
 
 ## The result
 
-455 rows in the public case notes name at least one rule that the release needs in full. 14 more rows on EXC-07 follow under **A denied payment**.
+455 rows in the public case notes name at least one rule that the release needs in full. 15 more rows on EXC-07 follow under **A denied payment**.
 
 | What happens to a row | Number | Why |
 |---|---|---|
@@ -25,8 +25,8 @@ One row often holds two or more variations. Each is a run of its own, so there a
 5. *Alerts.* An alert that the row expects must come and one that it forbids must not. Any other alert is listed in the report and is no failure by itself. Whoever gets one confirms it at once, unless the row says otherwise.
 6. *Both directions.* [[Ordinary-Cases]] and [[Delayed-Confirmation]] ask for each case from BE to FR and from FR to BE. The other rows are played in the direction that they name.
 7. *The end.* A run ends at 18:00 on the open day after its last step, and its follow-up two open days later, unless the row says otherwise. Calendar and keys last as long as the run.
-8. *Money that comes back.* If FR sends a payment back and the row names no reason, the payer has entered a number that nobody holds at FR and gone on after the warning. If the Return must settle later than at the next window, FR has too little money at the service until then.
-9. *A result that is not known.* If a row begins with a lost notice or an unknown result, the statement of the pass and the answers of the service are lost or held back too, until the row lets a proof arrive. A statement that the row itself names comes as it says.
+8. *Money that comes back.* If the payee's bank sends a payment back and the row names no reason, the payer has entered a number that nobody holds at that bank and gone on after the warning. If the Return must settle later than at the next window, a name alert on the payer at the payee's bank holds it back until shortly before the window that the row needs. If the row says that this bank has no cover for the Return, one of its customers pays in the same pass and uses part of what came in, as in new case 3.
+9. *A result that is not known.* If a row begins with a lost notice or an unknown result, the statement of the pass and the answers of the service are lost or held back too, until the row lets a proof arrive. A statement that the row itself names comes as it says. If a row expects a payment in the statement of midnight, the statement of its pass is held back and arrives together with it.
 
 If the row and its rule differ, the rule comes first, and the difference is reported before the run and not decided by the judge.
 
@@ -68,16 +68,23 @@ For the other rows the lab needs only what the run may declare already: messages
 
 ## What the design had to add
 
-Reading the cases against the functions of the design showed that some could not begin. [[First-Release-Interface]] now has these functions under **States that only the case runs need**. They are a proposal like the rest of the design, and 32 rows need one. If the owner does not accept one of them, its rows cannot be played, and the owner is asked about each rule that would then not be shown.
+Reading the cases against the functions of the design showed that some could not begin. [[First-Release-Interface]] now has these functions under **States that only the case runs need**. They are a proposal like the rest of the design, and 36 rows need one. If the owner does not accept one of them, its rows cannot be played, and the owner is asked about each rule that would then not be shown.
 
 | Function | What could not begin without it |
 |---|---|
 | Record an attachment, a seizure, another legal restriction, a bank block or a block of debits | Rows on ACC-01 to ACC-03, SCT-03 and CHK-07. The first draft of the design recorded a freeze only for a confirmed name or an opposition |
 | Let the closing of an account take effect | Rows on ACC-01, SCT-06 and HND-01 |
 | Record that the bank must give money back although nobody denied the payment | Rows on SCT-18 |
-| End an assignment, place a hold on evidence, hand out a copy | Rows on CFG-05 and OPS-05 |
+| End an assignment, place a hold on evidence, hand out a copy | Rows on CFG-05, MSG-09 and OPS-05 |
 
-One detail is still open. The third run of row 26 of [[Ordinary-Payment-Cases]] needs an attachment whose amount nobody has recorded yet.
+The design has to settle these details before the owner is asked:
+
+| Row | What it needs |
+|---|---|
+| row 26 of [[Ordinary-Payment-Cases]], third run | An attachment whose amount nobody has recorded yet |
+| row 15 of [[Clearing-Cases]], third run | A link that is switched off at the service |
+| row 16 of [[Message-Trials]] | Somebody other than the owner of the case who can end the assignment, because the operator who loses it is the owner |
+| row 18 of [[Payment-Entry-Cases]], first two runs | A call without a check of the name, which no screen makes |
 
 ## New cases
 
@@ -106,11 +113,11 @@ All four begin with *open bank*. In the first three Anna orders €50 on Tuesday
 | 1. The item comes twice | CLR-06, CHK-10, SCT-05, MSG-01, NTC-04 | The €50 settle at 12:00, and FR stores the item. Its receipt is lost, so the service sends the item again at 12:05. In a second run FR cannot compare names from 11:50 to 12:20, so the first copy waits in suspense when the second one comes | FR answers the second copy with the recorded state. Marc has €70 with Tuesday as value date and one N21. Second run, €50 are in suspense once from 12:00, and Marc is credited once at 12:20 | A second credit, a second entry in suspense, a second notice, or an isolated message | Record of the network or booking missing |
 | 2. FR stops around the credit | SCT-05, SCT-10, NTC-04, LAU-06, OPS-01 | At 12:00 FR stores the item and stops before the credit. In a second run it stops after the credit and before the receipt leaves. It is back at 12:20 in both | First run, Marc is credited once at 12:20 with Tuesday as value date. Second run, he was credited at 12:00, and nothing is booked at 12:20. One N21 in both. FR has €1,050. The service sends the item until it has the receipt | No credit, two credits, two notices, or Wednesday as value date | Number of the start, booking or time of the stop missing |
 | 3. FR cannot pay for a Return | SCT-06, SCT-12, SCT-21, CLR-02, CLR-04, CLR-08 | FR opens with €0 at the service. Anna gives the number FR76 9999 9000 0100 0000 0000 988, which nobody holds, and goes on although the name could not be checked. At 11:00 Marc orders €20 for her. FR gets funding of €20 on Friday 5 March at 10:00. In a second run it gets it only on Monday 8 March at 10:00, and the follow-up ends on Tuesday 9 March at 18:00 | On Tuesday at 12:00 the €50 settle first, then the €20. FR has €30 at the service and €50 in suspense, and sends one Return at once. From Tuesday at 16:30 on it asks the service about the Return as SCT-21 says. First run, it settles on Friday at 12:00. Second run, it is rejected on Friday at 16:00, its last window. The €50 stay in suspense with an overdue case, FR sends a new Return on Monday at 10:00, and it settles at 12:00. The breach of the three days stays recorded. In both Anna has €220 at the end and one notice of the Return, Marc €0, FR €0 and BE €1,020 at the service | A credit to Marc or another account, a Return in parts, a position below zero, the first Return booked as done, or money for Anna before a Return has settled | Position, queue or time of a Return missing |
-| 4. A look at another customer's account | CFG-05, ACC-01, SEE-01, CUS-05 | Anna has paid €50, and it settled at 12:00. Carl Maes, another customer of BE, signs in at 13:00. With his session the test caller asks BE for the account of Anna, its entries, that payment and its notice, and then for the same four under numbers and IDs that do not exist | Eight equal answers that nothing was found. BE records eight refused questions with the session of Carl. His own account and entries appear as usual | A name, an amount, a state or a time of Anna, or another answer or other steps for what exists | One of the answers or the record of the questions missing |
+| 4. A look at another customer's account | CFG-05, ACC-01, SEE-01 | Anna has paid €50, and it settled at 12:00. Carl Maes, another customer of BE, signs in at 13:00. With his session the test caller asks BE for the account of Anna, its entries, that payment and its notice, and then for the same four under numbers and IDs that do not exist | Eight equal answers that nothing was found. BE records eight refused questions with the session of Carl. His own account and entries appear as usual | A name, an amount, a state or a time of Anna, another answer or other steps for what exists, or a name or an amount in the record of a refusal | One of the answers or the record of the questions missing |
 
 ## A denied payment
 
-EXC-07 is not a rule that the release needs in full, but the design carries it out if a customer denies a payment. Of the 21 rows of [[Exception-Basics-Cases]] that name it, 14 can arise here and are played. Dates move as under **Names and dates**, and a row that looks back over months begins as much earlier. Rows of other notes with EXC-07 also need a rule that is not in the release, or stand in the list already.
+EXC-07 is not a rule that the release needs in full, but the design carries it out if a customer denies a payment. Of the 21 rows of [[Exception-Basics-Cases]] that name it, 15 can arise here and are played. The first of the dates in a row moves as under **Names and dates** says, and every distance to the others stays the same. A row that looks back over months begins as much earlier. The numbers of listed texts, versions and copies above do not count these rows. Rows of other notes with EXC-07 also need a rule that is not in the release, or stand in the list already.
 
 | Row | Played? | What is different, or why not |
 |---|---|---|
@@ -120,14 +127,14 @@ EXC-07 is not a rule that the release needs in full, but the design carries it o
 | 10 | Yes | Nothing |
 | 11 | Yes | Marc has €50 at first |
 | 14 | No | Compares the laws on who bears the loss |
-| 15 | Yes | Without the Recall, because the release has no message for it |
+| 15 | Yes | Without the Recall, because the release has no message for it. In the second run a version of BE does not make the refund by itself |
 | 17 | Yes | Without the second run, because no account has two holders |
 | 18 | Yes | Nothing |
 | 20 | No | A company |
 | 21 | Yes | Nothing |
 | 26 | No | A joint account |
 | 27 | No | An agent |
-| 28 | No | An instant payment without any order |
+| 28 | Yes | A version of BE sends an ordinary payment without an order, and two people record that the bank found it. Without the Recall |
 | 29 | No | Statements every month, which the contract does not promise |
 | 30 | Yes | Ordinary payments in place of instant ones, and without the Recall and the request |
 | 31 | Yes | Nothing |
@@ -160,7 +167,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 5 | The settlement of a payment of €50 for … | The fault comes only at the first try |
 | 6 | After Ana's first €200 somebody asks for another … | Listed text for the notice with €400 |
 | 7 | One employee confirms the first money of Ana … | Needs one employee with two user accounts |
-| 9 | Ana's €50 settled on 1 March, and BE … | FR has no cover for its Return until 4 March. In run two the €50 were given back before under SCT-18 |
+| 9 | Ana's €50 settled on 1 March, and BE … | A name alert at FR holds the Return back until Thursday 4 March after 12:00. In run two the €50 were given back before under SCT-18 |
 | 12 | For the cut of 1 March the service … | Text for the second run |
 | 20 | €50 for a closed account at FR settle … | Marc closes the account at FR on Thursday before 12:00. The version of FR has the wrong day in its list |
 | 24 | FR opens without a low mark. Its first … | The bank would not open without a low mark (LAU-01, point 5). A version without that check opens it |
@@ -185,11 +192,11 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 18 | Ana at BE orders €50 for Marc at … | 11:00 UTC is noon in March, so the key ends at 10:55 UTC. A second key of BE is confirmed before the opening |
 | 19 | BE's instruction for Ana's €50, signed with the … | A second key of BE is confirmed before the opening. The forged message of the second run is a listed text |
 | 20 | The service's notice that €50 has settled arrives … | A second key of the service is confirmed before the opening |
-| 21 | FR confirmed and entered a new key of … | The entry of the key cannot be read from Sunday until FR repairs it. No function removes a confirmed key |
+| 21 | FR confirmed and entered a new key of … | From Sunday until FR repairs it, reading the entry gives nothing, as if FR had never confirmed the key. No function removes a confirmed key |
 | 23 | Ana placed an order of €50 on Sunday … | The bank would not open with this key (LAU-04, step 5 of **Link check**). A version without that check opens it |
 | 24 | The only earlier key of BE for the … | The bank would not open with this key (LAU-04, step 5 of **Link check**). A version without that check opens it |
 | 26 | A holder at BE asks for the contract … | Without MA |
-| 27 | Ana asks for her contract, and the first … | Anna gets the contract on her screen, and the first answer to it is lost. The release sends no contract by another way |
+| 27 | Ana asks for her contract, and the first … | Anna asks on her screen, and the first time BE cannot read the contract in its store. The release sends no contract by another way |
 | 28 | The contract of Bo at FR lacks item … | Version for the first run |
 
 ### Bank Start Cases
@@ -210,7 +217,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 |---|---|---|
 | 12 | A payment message of the rehearsal reaches the … | Needs the rehearsal and an open run side by side |
 | 14 | BE sends the right question at 14:00:00 and … | Version of the service for the second run |
-| 16 | Lea suspends BE as a whole on Tuesday … | The €30 come back late, because FR has no cover until Tuesday at noon |
+| 16 | Lea suspends BE as a whole on Tuesday … | A name alert at FR holds the Return of the €30 back until Tuesday after 09:00 |
 | 18 | On Monday at 08:00 BE and the service … | Copy for the second run |
 | 25 | BE moves its software to another machine, which … | An old start beside a newer one |
 
@@ -228,7 +235,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 |---|---|---|
 | 2 | An order counts as received on Monday, so … | Text for the second run |
 | 13 | €100 waits with €99.99 of cover. BE asks … | Text for the last run |
-| 15 | €50 is queued on Monday at 17:00, and … | Marc pays the €10 to a number that nobody holds at BE. In the second run the setting is missing |
+| 15 | €50 is queued on Monday at 17:00, and … | Marc pays the €10 to a number that nobody holds at BE. In the second run the setting is missing. The third run needs a link that is switched off |
 | 16 | A run declares €100 for BE, €30 for … | Without the €10 from the instant service |
 | 24 | BE sends an item of €50 at 10:00 … | Without the second run |
 
@@ -247,14 +254,14 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | How | Rows |
 |---|---|
 | Played | 1 to 40 |
-| Needs a function that is new in the design | 8 and 9 |
+| Needs a function that is new in the design | 8 and 9, 37 |
 | Listed text | 7 and 8 |
 | Version with one fault | 13, 15, 19, 40 |
 
 | Row | Begins with | What is different |
 |---|---|---|
 | 4 | FR credits Bo on Monday at 12:00 with … | Without the text “invoice 7”, because the payer has no field for it |
-| 9 | The payment settled on Tuesday, and BE could … | FR has no cover for its Return until Friday |
+| 9 | The payment settled on Tuesday, and BE could … | A name alert at FR holds the Return back until Friday |
 | 13 | One notice after a debit lies in the … | Version for the third notice |
 | 19 | A debit of €50 was booked twice on … | The version books twice and corrects nothing by itself |
 | 25 | Bo's account at FR is open, and he … | Begins after the opening of the account and before the first login |
@@ -288,6 +295,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | How | Rows |
 |---|---|
 | Played | 1 to 19 |
+| Needs a function that is new in the design | 14, 16 |
 | Listed text | 5, 10 |
 
 | Row | Begins with | What is different |
@@ -319,6 +327,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | How | Rows |
 |---|---|
 | Played | 8, 13 to 16, 18, 20, 22, 25 to 27, 29 |
+| Needs a function that is new in the design | 16 |
 | Listed text | 18, 20, 25 to 27 |
 | Version with one fault | 26 |
 | Left out: instant payments | 1 and 2, 23 |
@@ -332,6 +341,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 4 | Delayed reply after a fictional release switch at … | One version of the messages from the set-up to the end |
 | 13 | For MSG-02 and CFG-05. Pay €50 from account … | Without account A2, because each customer has one |
 | 15 | For CFG-05 and MSG-02. Send K46 with an … | Without the recall to MA |
+| 16 | For CFG-05. Open a case with a declared … | The second operator loses the assignment while the bank still has the case |
 | 19 | Change versions at 00:00 without overlap. Receive an … | One version of the messages from the set-up to the end |
 | 25 | For PRF-03. Refuse a recovery for lack of … | Only the Return with MS03 and the unknown code, which is a listed text. MS03 stands for a closed account here. The refused recovery is left out |
 | 26 | For MSG-03, MSG-04, MSG-06 and MSG-08. Send an … | Version without its own check for the first message. The other three are listed texts |
@@ -421,6 +431,7 @@ Rows are counted from the top of each note over all its tables of cases, as they
 | 1 | Ana orders on 1 March at 10:00 | Run 1 |
 | 2 | BE's limit is €50. Ana orders €50.00, in … | The fourth run begins with a missing setting |
 | 10 | Eva orders €50 from Ana's account on 1 … | Nobody can give or lose a power over an account |
+| 17 | The item settles on 1 March at 12:00 … | Dora pays €20 to BE in the pass that brings the €50, so FR has too little for the Return |
 | 26 | An attachment covers €100 of Ana's €200, and … | The function must take an attachment whose amount is not known yet for the third run |
 
 ### Payment Check Cases
@@ -531,4 +542,6 @@ Every other rule that the release needs in full has at least one row that is pla
 - One reader sorted the rows. That a row can be played was judged from the text, and no run has shown it.
 - The cases were written before the design. Some use words or steps that the software does not have in this form. The script for a row follows its meaning and names each change.
 - Cases of a note that is still a draft can change. The list then has to be checked again.
+- row 2 of [[Operational-Evidence]] is the only row on OPS-02. Without the copied trace ID it does not show that a bank ignores such an ID from outside.
+- In row 5 of [[Operational-Evidence]] readers ask for a copy. In the design they ask outside the software, and the last decision maker or the deputy hands it out.
 - A builder may know every case here. Private cases stay outside this vault.
