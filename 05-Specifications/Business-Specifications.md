@@ -43,11 +43,15 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
 | [[Payment-Exceptions]] | EXC | Return of unmatched money, answer to a recall and payments the customer did not order, with [[Exception-Cases]] |
 | [[Payment-Checks]] | CHK, SUS-01, SUS-03, SUS-08 | Checks for frozen names and crime money on an ordinary payment between BE and FR, with [[Payment-Check-Cases]] |
+| [[Bank-Day]] | BOK | The bank's books, day and money for an ordinary payment between BE and FR, with [[Bank-Day-Cases]] |
 | [[Stopped-Payments]] | SUS | Payments stopped for a possible listed name, a suspicion or fear of fraud, with [[Stopped-Payment-Cases]] |
 | [[Authority-Questions]] | AUQ | Who may ask a bank for data about a customer, what it gives, by when and what the customer learns, with [[Authority-Question-Cases]] |
 | [[Wrong-Account-Payments]] | WAP | Payments that the payer ordered to a wrong account and payments of a wrong amount, with [[Wrong-Account-Cases]] |
 | [[Account-Contract]] | INF | What the contract of an account tells the customer, with [[Bank-Setup-Cases]] |
 | [[Customer-Information]] | INF | What a customer is told in the contract, before and after an order, on a refusal and in statements, with [[Customer-Information-Cases]] |
+| [[Payment-Notices]] | NTC | What a customer is told before, during and after an ordinary payment between BE and FR, with [[Customer-Side-Cases]] |
+| [[Payment-View]] | SEE | What a holder sees of the account and of such a payment, with [[Customer-Side-Cases]] |
+| [[First-Customers]] | CUS | How a made-up person becomes a customer in the first release, gets a login, signs in and loses it, with [[Customer-Side-Cases]] |
 | [[Account-View]] | VEW | What a person sees of an account and its payments between two statements, with [[Account-View-Cases]] |
 | [[Customer-Complaints]] | CPL | What counts as a complaint, when it is answered, what the answer says and where the customer can go next, with [[Customer-Complaint-Cases]] |
 | [[Account-Mandates]] | MND | How the power of an agent or a director is recorded, changed and ended, and how somebody joins or leaves a joint account, with [[Account-Mandate-Cases]] |
