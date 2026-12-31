@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-31 · Apply the shared evidence and failure ru
 
 [[Dispute-Basics]] says what each bank decides, books and answers in a dispute, and by when. The approved rules of the first release have no way for a request from bank to bank, no place in the books for a loss, no text and no view for a dispute and no rehearsal of one. These rules add that, for the same payments and the same people as [[Dispute-Basics]]. They change no approved note. Where a point goes beyond an approved list, the text says so, and an approval would have to allow it. The owner has not chosen a release with disputes. Public cases are in [[Dispute-Setup-Cases]].
 
-**What they leave to others.** The points that [[Dispute-Basics]] leaves to others stay there. Also left are a new key after a theft, a service that starts again after a lost store, and instant payments. If such a point occurs, HND-01 or the approved rule for it applies, and every time limit goes on.
+**What they leave to others.** The points that [[Dispute-Basics]] leaves to others stay there. Also left are a new key after a theft, a service that starts again after a lost store, which **Before the run** keeps out, and instant payments. If such a point occurs, HND-01 or the approved rule for it applies, and every time limit goes on.
 
 **Words.** A *request*, *T2 days*, the *decision maker*, *loss* and *between banks* mean what [[Dispute-Basics]] says. A *question* asks where a payment is. A *reminder* asks for an answer that is late. A *no* is the negative answer to a request, and an *information* the answer to a question. These five are called *dispute messages*. They move no money. A *positive answer* moves money and is an item of [[Clearing-Settlement]]. The *service* is the ordinary service. The *second path* is that of [[Signing-Keys]].
 
@@ -118,7 +118,7 @@ BOK-01 lets a bank book only on the accounts of [[Bank-Day]]. This table uses tw
 
 ## What customers are told
 
-Each text is a notice under NTC-05. The table adds to **After the order** and **To the payee** in [[Payment-Notices]] and changes none of their rows. If [[Payment-Checks]] keeps something secret, its texts come first. The bank says what is proven, calls nobody a thief and names no login, address or balance of another person.
+Each text is a notice under NTC-05. The table adds to **After the order** and **To the payee** in [[Payment-Notices]] and changes none of their rows, apart from the wait named under **What the account shows**. If [[Payment-Checks]] keeps something secret, its texts come first. The bank says what is proven, calls nobody a thief and names no login, address or balance of another person.
 
 | What happens | Who | The text says | When |
 |---|---|---|---|
@@ -187,6 +187,7 @@ The view shows nothing about the other customer, a check or a loss of the bank. 
 
 3. *What the run declares.* The faults that it puts in, with their time. The decision maker and the deputy of each bank. Who plays the outside body for complaints, and its address. Two people or roles for each dispute contact. A follow-up that lasts until every period of a dispute that starts on the last day has ended. A declared clock can run faster.
 4. A run that has not shown a step has no disputes of that kind. This is a limit for the lab and not for a real bank, whose duties do not wait for a rehearsal.
+5. *Not together with a recovered service.* A run with disputes does not declare the recovery of a service in [[Service-Recovery]]. If it declares both, it does not start. The two would act differently on a stored positive answer after a loss, because here the payee gets the money back and there the item is sent again. The lists of the banks there also name no dispute message, so a recovered service could pass on the same request twice. Both together need rules of their own.
 
 ## Checks on money that goes back
 
