@@ -42,13 +42,17 @@ if (prepared.kind === "problem") {
   console.error(prepared.problem.nextStep);
 } else if (prepared.kind === "unknown") {
   console.error("Send it again with", prepared.callId);
-} else if (!prepared.data.ready) {
+} else if (prepared.data.fields.length > 0) {
   for (const field of prepared.data.fields) console.error(field.field, field.message);
-  console.error(prepared.data.nameCheck?.text?.paragraphs.join("\n"));
 } else {
-  console.log(prepared.data.confirmLink.href);
+  const { accountText, nameCheck, confirmLink } = prepared.data;
+  const text = accountText ?? nameCheck?.text;
+  if (text) console.log(text.paragraphs.join("\n"));
+  console.log(confirmLink.href);
 }
 ```
+
+If no field is wrong, the example prints the text and the link, also after *almost* or *no match*. The person decides on the page behind the link. `ready` only says whether the terms can be shown already.
 
 **Every answer has one of three forms**, and the compiler makes the caller look at each:
 
@@ -56,13 +60,13 @@ if (prepared.kind === "problem") {
 |---|---|---|
 | `done` | The bank answered with a success | `data`, `state` for the next change, `requestId`, `outsideRecord` |
 | `problem` | The bank answered that this call did nothing | `problem` with code, next step and whether to try again |
-| `unknown` | No answer came, or one that cannot be read, or the bank says that the call may still count (`may-still-count`, `still-being-decided`, `internal`) | The call ID to send again, and the problem if one came |
+| `unknown` | No answer came, or one that cannot be read, or the bank says that the call may still count (`may-still-count`, `still-being-decided`, `internal`) | For a change the call ID to send again, and the problem if one came. A read becomes *unknown* only after `may-still-count` or a lost answer |
 
 The SDK throws only if the caller made a mistake in the program, such as a missing address. A lost answer is no exception, because for a payment it is a normal case with its own words (MSG-02).
 
 What the hand-written part does:
 
-- *Session.* In a page it uses the cookie of the browser and holds nothing. In Node.js the caller gives a function that returns the token. The SDK never stores a token and never writes one into an error.
+- *Session.* In a page it uses the cookie of the browser and holds nothing. In Node.js the caller gives a function that returns the token. `createClient` also takes a `fetch` in place of the usual one, for tests and for the director of the lab. The SDK never stores a token and never writes one into an error.
 - *Call IDs.* The caller makes one for each intention. The SDK sends it unchanged in every repeat. It never makes one in secret, because a repeat with a new ID would be a second order.
 - *Repeats.* A read is repeated at most twice after a lost connection. A change is repeated only if the caller asks for it, and always with the same ID.
 - *State.* `state` from an answer goes into the next change. The caller does not handle `ETag`. The compiler asks for it where the API does.
@@ -106,11 +110,11 @@ The third command prints the result of the name check, the text that the payer h
 | Nobody approves what nobody read | A change that needs the state of a thing asks for `--state`. Without it the command fails and names the command that shows the thing. It never reads the state by itself |
 | Errors that say what next | The problem of the API as JSON, with `nextStep` and `retry`. If it is not known whether a change counted, it says so and gives the call ID |
 | No surprise | It never asks a question and never waits for a key. What is missing is an error that names the option. The one wait is `sign-in`, which waits at most five minutes for the browser and says so |
-| Exit codes | 0 done, 1 refused by a rule, 2 wrong use, 3 sign in again, 4 not found, 5 changed meanwhile, 6 not possible now, 7 unknown whether it counted. `x-exit-codes` in the API file gives each problem code its number |
+| Exit codes | 0 done, 1 refused by a rule, 2 wrong use, 3 sign in again, 4 not found, 5 changed meanwhile, 6 not possible now, 7 unknown whether it counted. `x-exit-codes` in the API file gives each problem code its number. A prepared payment with `ready: false` ends with 0, because the bank stored it. `ready`, `fields` and the text in the output say what is missing |
 | Safe repeats | `--call-id` for every change. Without it the command makes one and prints it before it calls, so that a repeat after a break can use the same |
 | What can I do | `bank whoami` lists the commands that this session can use at this moment |
 | Try before it counts | `--dry-run` prints the call and sends nothing |
-| Practice | `bank --practice` answers from the examples in the package, without a bank and without a sign-in. Every answer is marked *practice*. An operation without an example says so |
+| Practice | `bank --practice` answers from the examples in the package, without a bank and without a sign-in. The object then also holds `practice: true`. An example answers only the call to which it belongs: the same content, or the same ID in the address. Any other input ends with exit code 2 and the list of the inputs that work, so a wrong name never seems to fit. If several fit, the first counts, and `--example almost` chooses another. An operation without an example says so |
 
 **Documents in the package.** `bank docs` lists the topics, `bank docs payments` shows one, and `bank docs --search refund` finds one. `bank help payments prepare --output json` gives options, allowed values, rules, answers and an example. The files are plain Markdown in the package, with an `AGENTS.md` as the first page for an agent. They are made from the same commit as the program, so they are those of the installed version. No document is loaded from the internet.
 
@@ -142,4 +146,4 @@ The SDK and the command line have the version of the product. Each says which ve
 
 ## What was tried
 
-[[API-Contract]] names what was tried: the generated types, the functions over them and the three forms of an answer, in a trial of about 100 lines that is no part of the product. The packages, the documents in them and the command line do not exist yet. Practice was not tried.
+[[API-Contract]] names what was tried: the generated types, the functions over them and the three forms of an answer, in a trial of about 100 lines that is no part of the product. How practice chooses an example was tried with the SDK and not with the command line. The packages, the documents in them and the command line do not exist yet.

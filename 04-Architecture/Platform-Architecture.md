@@ -55,7 +55,7 @@ BE and FR install the same delivery. The clearing service, the lab and the judge
 *They cannot change the code.* Nobody can stop the owner of a computer from changing a file on it. The design does four other things:
 
 1. An image is started by its check value and never by a name such as *latest*. Its files are read-only, and its programs do not run as the administrator of the container.
-2. A small script in the delivery tests every item against the signed list, on the computer of the bank and before anything starts. It needs only the tools of the operating system, so it does not lie inside what it tests. The Compose file names each image by its check value, and Docker refuses another one.
+2. A small script tests every item against the signed list, on the computer of the bank and before anything starts. It needs only the tools of the operating system. It comes with the delivery, so whoever changes the delivery can change it too. The bank must therefore get the script, or its check value, by the same other way as the public key. The Compose file names each image by its check value, and Docker refuses another one.
 3. Every program tells its release and commit when it connects. The bank program refuses another release.
 4. The backend trusts no client. A changed SDK is only another client.
 
@@ -83,9 +83,9 @@ A bank runs these. Every program in Rust comes from the one image `backend`, and
 
 **The set-up in order:**
 
-1. `setup secrets`, before any database: makes the passwords and certificates, and writes the root certificate of the party to a file that people can take. Each file belongs to the user of its one reader.
+1. `setup secrets`, before any database: makes the passwords and certificates, and writes the root certificate of the party to a file that people can take. Each file belongs to the user of its one reader. Only this command may change the owner of a file, which every other container must not. It has no network, sees only the folder of the secrets and ends at once.
 2. The three databases start for the first time and take the password of their keeper from its file.
-3. `setup stores`, as the keeper: makes the users of [[Data-Architecture]] with their passwords and brings the tables to this release.
+3. `setup stores`: makes the users of [[Data-Architecture]] with their passwords as the keeper. Then it brings the tables to this release as `bank_change` and writes run and party into the store.
 4. `setup files`: tests the technical settings and the brand folder, and writes what `edge` serves.
 5. The other containers start. After a change of the settings, the brand or the release the command that belongs to it runs again while the bank stands still.
 
@@ -93,7 +93,7 @@ There is no cache. SEE-06 lets a figure be at most 60 seconds old, two customers
 
 There is no message broker, as before. There is no program *cron* either, see the next part.
 
-*If `edge` fails,* people reach neither pages nor the API. `desk` therefore also has an address of its own, so that staff can still record a report with the command line. A report by telephone does not wait for the page.
+*If `edge` fails,* people reach neither pages nor the API. `desk` therefore also has an address of its own, so that staff with an open session there can still record a report with the command line. A new sign-in needs a page, and today that page comes from `edge`. Step 6 of [[Build-Quality]] settles how `desk` serves it itself.
 
 *The service* has the same containers without `worker`, with an image of its own. *The lab* has one image with the clock, the network, the second path, the post, the count, the provider, the readers and the director. Both are written in Rust, and their pages in TypeScript, so that the builders use two languages and not four. The judge stays in Python, because it shall share no program text with what it judges. The owner has not named a language for these three. This is a proposal.
 
@@ -166,7 +166,7 @@ About 14 containers for each bank, a few less for the service, and six to nine f
 | Instant payments | A path in `bank` and `courier` with its own time limits | The list of due steps and the event with each step |
 | Files, direct debits, salaries | Job kinds and message kinds | `worker` and `courier` |
 | A real identity provider | Another program behind the same border: a page for the browser, and a proof for a code. The rules on it are SYS-04 and drafts | Sessions, levels, pages |
-| A ledger of the bank itself | A program that takes the bookings from the events, as [[Ledger-Integration]] describes. That is an early proposal and no decision | The books in `bank`, unless the owner decides otherwise |
+| A ledger of the bank itself | A program that takes the bookings from the events. The owner approved the optional boundary on 28 December 2026, see [[Decision-Log]]. Only the form in [[Ledger-Integration]] is a proposal | The books in `bank`, unless the owner decides otherwise |
 | Many customers | A second `bank` container is not possible while the events of a party are counted one after another. The part *One after the other* in [[First-Release-Design-Choices]] would be designed anew | The API and everything outside it |
 
 The last row is the dearest limit of this design. It is kept because OPS-01 asks for numbers without a gap, and because the first release has two customers. It decides nothing for a real bank.

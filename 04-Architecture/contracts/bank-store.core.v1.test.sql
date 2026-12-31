@@ -5,6 +5,8 @@
 CREATE SCHEMA test;
 GRANT USAGE ON SCHEMA test TO bank_app, bank_record, bank_job, bank_judge, bank_remove;
 
+INSERT INTO evidence.belongs VALUES (true, 'run_1', 'BE');
+
 -- A right event with the next number. The caller can spoil one part of it.
 CREATE FUNCTION test.event(kind text, spoil text DEFAULT '') RETURNS bigint LANGUAGE plpgsql AS $$
 DECLARE n bigint; prev bytea; c bytea; cc bytea; cv bytea; id text;
@@ -14,7 +16,8 @@ BEGIN
   IF spoil = 'gap' THEN n := n + 1; ELSIF spoil = 'used' THEN n := n - 1; END IF;
   IF spoil = 'chain' THEN prev := sha256('x'); END IF;
   id := 'evt_' || n || kind;
-  c := convert_to(format('{"number":%s,"eventId":"%s","kind":"%s"}', CASE spoil WHEN 'content' THEN n + 7 ELSE n END, id, kind), 'UTF8');
+  c := convert_to(format('{"run":"%s","party":"%s","number":%s,"eventId":"%s","kind":"%s"}', CASE spoil WHEN 'run' THEN 'run_2' ELSE 'run_1' END,
+    CASE spoil WHEN 'party' THEN 'FR' ELSE 'BE' END, CASE spoil WHEN 'content' THEN n + 7 ELSE n END, id, kind), 'UTF8');
   cc := sha256(c); cv := evidence.check_of(prev, n, id, cc);
   IF spoil = 'value' THEN cv := sha256('x'); END IF;
   INSERT INTO evidence.events (number, event_id, form, start_number, kind, occurred_at, recorded_at, by_program, by_agent, subject_id, content,
@@ -23,7 +26,8 @@ BEGIN
 END $$;
 
 -- One booking with its event. Lines: account, side, amount, item. A new item is made if it is not there.
-CREATE FUNCTION test.book(id text, step text, payment text, outside text, lines text[][], corrects text DEFAULT NULL, casus text DEFAULT NULL) RETURNS void
+CREATE FUNCTION test.book(id text, step text, payment text, outside text, lines text[][], corrects text DEFAULT NULL, casus text DEFAULT NULL,
+  of_lines text DEFAULT 'same') RETURNS void
   LANGUAGE plpgsql AS $$
 DECLARE i integer; n bigint := test.event(step);
 BEGIN
@@ -32,7 +36,7 @@ BEGIN
     IF lines[i][4] <> '' AND NOT EXISTS (SELECT 1 FROM books.items WHERE item_id = lines[i][4]) THEN
       INSERT INTO books.items VALUES (lines[i][4], lines[i][1], payment, step, id);
     END IF;
-    INSERT INTO books.lines VALUES (id, i, lines[i][1], lines[i][2], lines[i][3]::bigint, payment, nullif(lines[i][4], ''), '2027-03-02');
+    INSERT INTO books.lines VALUES (id, i, lines[i][1], lines[i][2], lines[i][3]::bigint, CASE of_lines WHEN 'same' THEN payment ELSE nullif(of_lines, '') END, nullif(lines[i][4], ''), '2027-03-02');
   END LOOP;
 END $$;
 
@@ -82,6 +86,15 @@ CALL test.try('start and accounts', 'pass', $q$ INSERT INTO evidence.starts VALU
 CALL test.try('opening position', 'pass', $q$ SELECT test.book('b1', 'funding', NULL, 'fun_1', '{{settlement,debit,100000,""},{simulated-funding,credit,100000,""}}') $q$);
 CALL test.try('first money', 'pass', $q$ SELECT test.book('b2', 'first-money', NULL, 'fm_1', '{{simulated-funding,debit,20000,""},{anna,credit,20000,""}}') $q$);
 CALL test.try('first money twice', 'BK006', $q$ SELECT test.book('x', 'first-money', NULL, 'fm_1', '{{simulated-funding,debit,1,""},{anna,credit,1,""}}') $q$);
+CALL test.try('first money again under another ID', 'BK006', $q$ SELECT test.book('x', 'first-money', NULL, 'fm_2', '{{simulated-funding,debit,20000,""},{anna,credit,20000,""}}') $q$);
+CALL test.try('money for a customer called funding', 'BK014', $q$ SELECT test.book('x', 'funding', NULL, 'fun_9', '{{simulated-funding,debit,20000,""},{anna,credit,20000,""}}') $q$);
+CALL test.try('a part of the first money corrected, then first money again', 'BK006', $q$
+  SELECT test.book('x1', 'correct', NULL, NULL, '{{anna,debit,1,""},{simulated-funding,credit,1,""}}', 'b2', 'cas_1');
+  SELECT test.book('x', 'first-money', NULL, 'fm_2', '{{simulated-funding,debit,20000,""},{anna,credit,20000,""}}') $q$);
+CALL test.try('the correction of the first money corrected, so both count', 'BK006', $q$
+  SELECT test.book('x1', 'correct', NULL, NULL, '{{anna,debit,20000,""},{simulated-funding,credit,20000,""}}', 'b2', 'cas_1');
+  SELECT test.book('x2', 'first-money', NULL, 'fm_2', '{{simulated-funding,debit,20000,""},{anna,credit,20000,""}}');
+  SELECT test.book('x3', 'correct', NULL, NULL, '{{simulated-funding,debit,20000,""},{anna,credit,20000,""}}', 'x1', 'cas_1') $q$);
 CALL test.try('funding without its ID', '23514', $q$ SELECT test.book('x', 'funding', NULL, NULL, '{{settlement,debit,1,""},{simulated-funding,credit,1,""}}') $q$);
 CALL test.try('order with a hold', 'pass', $q$ SELECT test.order('pay_1', 'con_1'); INSERT INTO payments.holds VALUES ('pay_1', 'anna', 5000, 1000) $q$);
 CALL test.try('second hold', '23505', $q$ INSERT INTO payments.holds VALUES ('pay_1', 'anna', 5000, 1000) $q$);
@@ -94,6 +107,11 @@ CALL test.try('sending', 'pass', $q$ UPDATE payments.holds SET ended_at = 1500 W
   SELECT test.book('b3', 'send', 'pay_1', NULL, '{{anna,debit,5000,""},{payable,credit,5000,i1}}');
   INSERT INTO messages.outgoing (message_id, link_id, kind, subject_id, bytes, last_window, mark) VALUES ('m1', 'l', 'instruction', 'pay_1', 'x', 2000, 'ready') $q$);
 CALL test.try('second debit', 'BK006', $q$ SELECT test.book('x', 'send', 'pay_1', NULL, '{{anna,debit,5000,""},{payable,credit,5000,i1}}') $q$);
+CALL test.try('second debit after a correction of one cent', 'BK006', $q$ SELECT test.book('x1', 'correct', 'pay_1', NULL, '{{settlement,debit,1,""},{simulated-funding,credit,1,""}}', 'b3', 'cas_1');
+  SELECT test.book('x', 'send', 'pay_1', NULL, '{{anna,debit,5000,""},{payable,credit,5000,i1}}') $q$);
+CALL test.try('second debit after a correction of a part', 'BK006', $q$ SELECT test.book('x1', 'correct', 'pay_1', NULL, '{{payable,debit,1,i1},{anna,credit,1,""}}', 'b3', 'cas_1');
+  SELECT test.book('x', 'send', 'pay_1', NULL, '{{anna,debit,5000,""},{payable,credit,5000,i1}}') $q$);
+CALL test.try('a correction without the payment of the booking', 'BK015', $q$ SELECT test.book('x', 'correct', NULL, NULL, '{{settlement,debit,1,""},{simulated-funding,credit,1,""}}', 'b3', 'cas_1') $q$);
 CALL test.try('second instruction', '23505', $q$ INSERT INTO messages.outgoing (message_id, link_id, kind, subject_id, bytes, mark) VALUES ('m2', 'l', 'instruction', 'pay_1', 'x', 'ready') $q$);
 CALL test.try('about to send without a signature', '23514', $q$ UPDATE messages.outgoing SET mark = 'about-to-send' WHERE message_id = 'm1' $q$);
 CALL test.try('about to send, and the first try', 'pass', $q$ UPDATE messages.outgoing SET signature = 's', key_fingerprint = 'k', mark = 'about-to-send' WHERE message_id = 'm1';
@@ -112,9 +130,11 @@ CALL test.try('an item below zero while its account is not', 'BK011', $q$ SELECT
   SELECT test.book('x', 'reject-after-give-back', 'pay_1', NULL, '{{payable,debit,5000,i1},{exposure,credit,5000,e1}}') $q$);
 CALL test.try('refund of a settled payment', 'pass', $q$ SELECT test.book('b5', 'give-back', 'pay_1', NULL, '{{exposure,debit,5000,e1},{anna,credit,5000,""}}') $q$);
 CALL test.try('refund again', 'BK005', $q$ SELECT test.book('x', 'give-back', 'pay_1', NULL, '{{exposure,debit,5000,e1},{anna,credit,5000,""}}') $q$);
+CALL test.try('refund again without the payment on its lines', 'BK014', $q$ SELECT test.book('x', 'give-back', 'pay_1', NULL, '{{simulated-funding,debit,5000,""},{anna,credit,5000,""}}', NULL, NULL, '') $q$);
 CALL test.try('refund again, to a former holder', 'BK005', $q$ SELECT test.book('x', 'give-back', 'pay_1', NULL, '{{exposure,debit,5000,e1},{former-holder,credit,5000,f1}}') $q$);
 CALL test.try('a correction, and then the right booking', 'pass', $q$ SELECT test.book('b6', 'correct', 'pay_1', NULL, '{{settlement,debit,5000,""},{payable,credit,5000,i1}}', 'b4', 'cas_1');
   SELECT test.book('b7', 'settle', 'pay_1', 'stl_3', '{{payable,debit,5000,i1},{settlement,credit,5000,""}}') $q$);
+CALL test.try('the correction corrected, so both settlements count', 'BK011', $q$ SELECT test.book('x', 'correct', 'pay_1', NULL, '{{payable,debit,5000,i1},{settlement,credit,5000,""}}', 'b6', 'cas_1') $q$);
 CALL test.try('one booking corrected twice', '23505', $q$ SELECT test.book('x', 'correct', 'pay_1', NULL, '{{settlement,debit,5000,""},{payable,credit,5000,i1}}', 'b4', 'cas_1') $q$);
 CALL test.try('money for an unknown payment', 'BK007', $q$ SELECT test.book('x', 'credit-payee', 'pay_9', 'stl_9', '{{settlement,debit,5000,""},{anna,credit,5000,""}}') $q$);
 CALL test.try('an arrival into suspense', 'pass', $q$ SELECT test.event('arrive'); INSERT INTO payments.received VALUES ('in_1', 'stl_7', 'arr_1', 3000, 'Luc', 'FR1', 'Anna', 'BE49', '2027-03-02');
@@ -124,13 +144,21 @@ CALL test.try('out of suspense', 'pass', $q$ SELECT test.book('b9', 'from-suspen
 CALL test.try('out of suspense again', 'BK011', $q$ SELECT test.book('x', 'from-suspense', 'in_1', NULL, '{{suspense,debit,3000,s1},{anna,credit,3000,""}}') $q$);
 CALL test.try('the payee paid again from an exposure', 'BK005', $q$ SELECT test.book('x', 'credit-doubtful', 'in_1', NULL, '{{exposure,debit,3000,e2},{anna,credit,3000,""}}', NULL, 'cas_2') $q$);
 CALL test.try('customer below zero', 'BK004', $q$ SELECT test.order('pay_2', 'con_2'); SELECT test.book('x', 'send', 'pay_2', NULL, '{{anna,debit,900000,""},{payable,credit,900000,i2}}') $q$);
-CALL test.try('settlement account below zero', 'BK004', $q$ SELECT test.book('x', 'funding', NULL, 'fun_2', '{{simulated-funding,debit,900000,""},{settlement,credit,900000,""}}') $q$);
+CALL test.try('a proven settlement before its cover is booked, and then the cover', 'pass', $q$ INSERT INTO books.accounts VALUES ('luc', 'BE50', 'customer', 'c2', 'open', 1000);
+  SELECT test.book('b10', 'first-money', NULL, 'fm_3', '{{simulated-funding,debit,200000,""},{luc,credit,200000,""}}');
+  SELECT test.order('pay_3', 'con_3'); SELECT test.book('b11', 'send', 'pay_3', NULL, '{{luc,debit,150000,""},{payable,credit,150000,i3}}');
+  SELECT test.book('b12', 'settle', 'pay_3', 'stl_10', '{{payable,debit,150000,i3},{settlement,credit,150000,""}}'); SET CONSTRAINTS ALL IMMEDIATE; SET CONSTRAINTS ALL DEFERRED;
+  INSERT INTO payments.received VALUES ('in_2', 'stl_11', 'arr_4', 150000, 'Marc', 'FR2', 'Luc', 'BE50', '2027-03-02');
+  SELECT test.book('b13', 'credit-payee', 'in_2', 'stl_11', '{{settlement,debit,150000,""},{luc,credit,150000,""}}') $q$);
 -- Events
 CALL test.try('a number left out', 'BK001', $q$ SELECT test.event('x', 'gap') $q$);
 CALL test.try('a number used again', 'BK001', $q$ SELECT test.event('x', 'used') $q$);
 CALL test.try('a broken chain', 'BK002', $q$ SELECT test.event('x', 'chain') $q$);
 CALL test.try('a wrong check value', 'BK008', $q$ SELECT test.event('x', 'value') $q$);
 CALL test.try('content that names another number', 'BK009', $q$ SELECT test.event('x', 'content') $q$);
+CALL test.try('an event of another run', 'BK009', $q$ SELECT test.event('x', 'run') $q$);
+CALL test.try('an event of another party', 'BK009', $q$ SELECT test.event('x', 'party') $q$);
+CALL test.try('the store given to another run', '42501', $q$ UPDATE evidence.belongs SET run = 'run_2' $q$);
 CALL test.try('the last number moved by hand', '42501', $q$ UPDATE evidence.numbers SET last_event = 1 $q$);
 CALL test.try('an event changed', '42501', $q$ UPDATE evidence.events SET kind = 'x' $q$);
 CALL test.try('an event deleted', '42501', $q$ DELETE FROM evidence.events $q$);
@@ -145,6 +173,9 @@ CALL test.try('a program without a last end', '23514', $q$ INSERT INTO people.se
 -- Users
 CALL test.try('the worker reads a session', '42501', $q$ SELECT * FROM people.sessions $q$, 'bank_job');
 CALL test.try('the worker writes a booking', '42501', $q$ INSERT INTO books.bookings (booking_id) VALUES ('x') $q$, 'bank_job');
+CALL test.try('the worker reads who caused an event', '42501', $q$ SELECT session_id FROM evidence.events $q$, 'bank_job');
+CALL test.try('the worker reads which consent an order has', '42501', $q$ SELECT consent_id FROM payments.orders $q$, 'bank_job');
+CALL test.try('the worker reads what a comparison needs', 'pass', $q$ SELECT number, content FROM evidence.events; SELECT payment_id, state, amount FROM payments.orders; SELECT bytes FROM messages.incoming $q$, 'bank_job');
 CALL test.try('the recorder reads an order', '42501', $q$ SELECT * FROM payments.orders $q$, 'bank_record');
 CALL test.try('the judge reads the proof of a consent', '42501', $q$ SELECT proof_id FROM payments.consents $q$, 'bank_judge');
 CALL test.try('the judge reads the level of a session', 'pass', $q$ SELECT level, by_agent FROM people.sessions $q$, 'bank_judge');

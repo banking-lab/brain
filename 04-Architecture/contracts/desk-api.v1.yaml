@@ -608,7 +608,8 @@ paths:
       - screen
       - program
       x-level: act
-      x-agent: refused for a line that proves an identity or confirms the line of somebody else
+      x-agent: refused for a line that proves an identity, records what a payer says or confirms the line of somebody
+        else
       x-rules:
       - LAU-05
       - LAU-06
@@ -1023,7 +1024,7 @@ components:
             status: 400
             code: invalid-request
             fields:
-            - field: /payee/number
+            - field: /payeeNumber
               code: pattern
               message: An account number has no spaces.
             nextStep: Correct the named fields and send the call with a new call ID.
@@ -1329,6 +1330,8 @@ components:
           $ref: '#/components/schemas/Id'
         byProgram:
           type: boolean
+        byAgent:
+          type: boolean
         content:
           $ref: '#/components/schemas/DeskContent'
         caseNumber:
@@ -1343,6 +1346,7 @@ components:
       - at
       - by
       - byProgram
+      - byAgent
       - content
       - caseNumber
       - entered
@@ -1560,7 +1564,7 @@ components:
       properties:
         field:
           type: string
-          description: The path of the field, such as /payee/number.
+          description: The path of the field, such as /payeeNumber or /amount/cents.
         code:
           type: string
         message:

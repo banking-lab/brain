@@ -14,7 +14,7 @@ Proposed on 31 December 2026. This note lists what the new version of the techni
 | [[First-Release-Interface]], functions for customers | Only a screen can call them | A program can too, except to open, confirm and order a payment, and to choose *go on* or *take over the name* |
 | [[First-Release-Interface]], B10 | The auditor reads only on a screen | Also by program. OPS-04 asks for a record of each access and names no screen |
 | [[First-Release-Interface]], order key | The caller gives it | The bank makes it with the prepared payment, and the caller sends it. One prepared payment gives at most one order |
-| [[First-Release-Data]] | Knows no prepared payment, no call and no level of a session | Seven additions, listed in [[Data-Architecture]] |
+| [[First-Release-Data]] | Knows no prepared payment, no call and no level of a session. Every table can be made again from the events, except four values | Seven additions, listed in [[Data-Architecture]]. A few more values never enter an event, such as the ID of a proof. If a store is made again from the events, everybody signs in again |
 | [[First-Release-Screens]], program interface | Customers have none | The same as above. Two new pages, C9 and C10, and a warning one minute before a session ends, with new words in [[Frontend-Architecture]] |
 | [[First-Release-Behaviour]] and [[First-Release-Screens]], agents | An agent can do what its operator can do | A level that the person chooses at the sign-in. An agent cannot give the second half of a step for two, and cannot record that somebody proved who they are or what a payer said |
 | [[First-Run-Values]] | Names none of these | Three new values, see **For the owner** |
@@ -46,7 +46,8 @@ A bank could ignore the level of a session and still pass every accepted check. 
 - The level, *by program* and *by agent* stand in each session and each event, so the judge can read them.
 - New checks: no event above the level of its session, no second half of a step by an agent, no confirmation without a session of a screen, and nothing in the telemetry that must not be there.
 - One more faulty version of the software: a bank that ignores the level.
-- Run 1 goes by the command line, with the confirmation on page C10. Runs 2 to 4 go on the pages. The operator task is done by an agent with the command line. The case runs use the API.
+- Run 1 goes by the command line, with the confirmation on page C10. Runs 2 to 4 go on the pages. The case runs use the API. In run 1 Anna then signs in twice, once for the program and once on the page, and the bank of Marc is asked twice for the name. The approved plan has one of each, so its expected list changes with this. The other way is to keep run 1 on the pages and to try the command line in a run of its own.
+- The operator task stays as the approved plan has it: a person or a script does it first, an agent later. The command line is ready for both. Whether an agent with a paid model does it is a question of its own to the owner, because the made-up data then leave the computer.
 
 These lines are written into [[First-Release-Checks]], [[First-Case-Runs]] and [[First-Run-Plan]] only after the owner has accepted them. [[First-Release-Checks]] itself is not accepted yet.
 
@@ -69,6 +70,18 @@ The owner allowed a small trial on 31 December 2026, see [[Decision-Log]]. The p
 | Different writers for software and lab, who read this vault and write only in their repository | Stays |
 | One message stops it, and nothing is deleted without the word of the owner | Stays |
 | Not the whole release, not the judge | Stays |
+
+| 30 approved rules, and the lab gives the results of the login, the name check and the checks of names | 45 rules, see below. The bank itself opens the session, asks for the name and compares with the declared lists. The lab still plays the provider and the bank that answers for the name |
+| The check runs in the trial by a person who did not write it | Stays |
+
+**The rules.** The 30 rules that [[First-Build]] names stay. These 15 come in addition, as far as the tries reach them:
+
+- *Sign-in and right:* CUS-05, CFG-05, SEE-01 and SEE-04
+- *Entry and gates:* ENT-07, ENT-09 and CFG-02
+- *Name check:* VOP-01 to VOP-04, NCK-01 and NCK-03
+- *Checks before the sending:* CHK-01 and CHK-02
+
+All are approved. In the tries the name always matches and no list has a hit. The other results are shown only by the public cases in step 2. After a yes these rules go into [[First-Build]] and [[Trial-Package]].
 
 *What it does not tell.* It has no page, no staff, no opening and no worker, so it says little about the effort of the whole release.
 

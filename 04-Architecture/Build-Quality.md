@@ -32,7 +32,7 @@ Software and lab have different writers. A file of owners says who reviews which
 
 | | Rust | TypeScript |
 |---|---|---|
-| Types | Edition 2024. A type of its own for each kind of ID, for money, day and instant | `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`, `isolatedDeclarations` for packages. The types that Orval makes are compiled with the same settings, except the last |
+| Types | Edition 2024. A type of its own for each kind of ID, for money, day and instant | `strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`, `isolatedDeclarations` for packages. `isolatedDeclarations` counts for the files that people and our own generator write, and `tsc` tests it. The packages are built without this setting, because the builder of the packages follows the types into the files of Orval |
 | Form | `rustfmt`, without own settings | Prettier, without own settings |
 | Checks | Clippy with every warning as an error. Forbidden: `unsafe`, `unwrap`, `expect`, `panic`, access by index without a test, arithmetic that can overflow, fractions, the clock of the computer | ESLint with the strictest sets of typescript-eslint that use types, and the rules for React. Forbidden: `any`, a cast without a reason, a promise that nobody waits for, the clock of the computer for something of the bank, HTML from an answer |
 | Borders | A test that a crate uses only what it may | A lint that pages reach the API only through the SDK |
@@ -94,7 +94,9 @@ These tests do not replace the judge. The builders do not see the judge, and the
 
 - Only a program merges. It asks GitHub for the result at exactly this commit and refuses without it. The rule for builders forbids every other way.
 - After each merge everything runs again on main. If it fails, the next change may only be the repair.
-- A release is made only by the build itself. It runs every test again at its commit, and makes no delivery if one fails. So a failed check can reach main by a mistake, but never a bank.
+- A release is made only by the build itself. It runs every test again at its commit, and makes no delivery if one fails. So a failed check can reach main by a mistake, but it does not reach a bank by this way.
+
+*In the small trial* no check runs in GitHub Actions, so there is no result to ask for. There the merging program runs the checks itself, in a clean copy at exactly this commit, and merges only if all pass. It stores the commit, the commands, their output and the time beside the change, in the folder `checks/` of the repository.
 
 The second way is a paid plan, which can force it. That is a choice of the owner in [[Platform-Changes]].
 
@@ -129,7 +131,7 @@ There is no place in the cloud to which it is deployed. A bank installs the deli
 |---|---|---|
 | 0 | The repository, all checks on an empty program, and a first measurement: all containers of two banks, the service and the lab, empty, and the smallest loop: store an event, enter it outside, tell the count, let the clock go on, 10,000 times | The memory at rest and the time of one loop are known, and `just setup` works on an empty computer |
 | 1 | `contracts/`, the SDK with the generator of our own, the test `fetch`, and of the command line only `bank --practice` for the path of a payment | A developer and an agent prepare a payment without a bank, and the example of the SDK compiles |
-| 2 | `domain` for one payment, with its public cases | Every case passes, and every change that a program makes in it is noticed |
+| 2 | `domain` for one payment, with the public cases of the 45 rules that **The small trial** in [[Platform-Changes]] names | Every case passes, and every change that a program makes in it is noticed |
 | 3 | One payment by API. The next part lists what it needs | All tries of the next part pass. The memory and the time of step 0 are measured again with the real parts |
 | 4 | Provider with its page, the whole command line, C1 to C7, C9, C10 | A person prepares with the command line and confirms on the page |
 | 5 | The worker and the day, statements, notices, cases, alerts, the staff | Runs 2 to 4 and the operator task |
@@ -145,8 +147,9 @@ A part that is missing is played by a program of the lab at the same border. No 
 | Part | Its smallest form in step 3 |
 |---|---|
 | `bank` of BE and of FR | The operations of a sign-in and of the path of a payment, from `startSignIn` to `readOrder`, `listAccounts` and `readPayment`. The due steps for the sending, the last window and the question |
+| `setup` | `setup secrets` and `setup stores` as in [[Platform-Architecture]]. The databases and the certificates between the programs need both |
 | `store-db`, `record-db`, `recorder` | The core of the store with its guards. The outside record for its events |
-| `signer`, `courier` | Whole for instruction, receipt, item, advice, question and answer |
+| `signer`, `courier` | Whole for instruction, receipt, item, advice, question and answer. `signer` starts before the start state is written. It makes its own key and writes only the public part to a file. That is the one thing that leaves it |
 | `edge` | Passing calls on, without pages |
 | `desk` | Only the list of what arrives while `bank` is down |
 | Clearing service | One program with its own store: receives, runs one pass at 12:00, settles, sends item and advice, answers a question. No people and no second place |
@@ -154,8 +157,8 @@ A part that is missing is played by a program of the lab at the same border. No 
 | Provider of BE | The same addresses as later. In place of its page it answers at once for the declared login, so the director needs no person. The bank sees no difference and goes through the whole way back |
 | Name check | Over the check link. A program of the lab answers it for FR with *match* |
 | Lists for the checks | The run declares them as in the release: no name is on the list, and there is no sign of crime money. `domain` compares with them |
-| Start state | A program of the lab writes it into empty stores before `bank` starts, by ordinary events: both banks and the service open, all flags for ordinary transfers on, one confirmed key for each link, the opening positions, first money, both customers with their logins. It is in no delivery, and it refuses a store that has an event |
-| Director | A script that calls the API as Anna, by the SDK, and starts and stops containers |
+| Start state | A program of the lab writes it into empty stores before `bank` starts, by ordinary events: both banks and the service open, all flags for ordinary transfers on, one key for each link, confirmed as if by its people, with the public part from the file of each signer, the opening positions, first money, both customers with their logins. It is in no delivery, and it refuses a store that has an event |
+| Director | A script that calls the API as Anna, by the SDK, and starts and stops containers. In Node.js the SDK knows only a token, and an order needs the cookie of a screen. The director therefore gives `createClient` a `fetch` of its own that behaves like one browser: it keeps the cookies, sets `Origin` and follows the ways to the provider and back. It lies in the lab and in no package. The bank tests everything as for a person, and no switch makes this easier |
 
 **Left out in step 3:** pages, staff, everything with two people, `worker`, notices, letters, alerts, statements and the questions about them, cuts, rejections, Returns, refunds, cancellations, stolen keys, the link check, the second path, readers, judge and removal. A step of the design that also records a duty to send a notice leaves this part out, and the report says so.
 
@@ -171,3 +174,21 @@ A part that is missing is played by a program of the lab at the same border. No 
 *How a program stops at a step.* As the accepted design says for case runs: the declaration for the start of a program names the step, and the program ends itself there. A real run refuses such a declaration. For try 3 the network holds the message, and the director stops the container meanwhile, so it also works without this way.
 
 *What this leaves unknown.* Steps 0 to 3 hold no page, no staff, no opening and no worker. They show whether the core works and how fast it is, and say little about the effort of the whole release.
+
+### What later steps still have to settle
+
+The second review of this design found these. None of them stops the steps 0 to 3. A builder does not fill them. The design is completed here before the step begins.
+
+| Step | Open |
+|---|---|
+| 0 | Whether Docker finds an image by its check value after it was loaded from a file, with the older and the newer storage of images. The version of Docker Compose |
+| 4 | How page C9 knows whether a customer or somebody of the staff signs in, and where the list of sessions stands, because it needs a session |
+| 4 | That a payment stays marked as prepared by a program after the person corrected it, and who asked for each name check |
+| 4 | A source for the texts S13, S14 and S18, and what a person sees after a failed way back in place of a raw problem |
+| 4 | The options of the seven commands with a field `kind`, and of lists of objects |
+| 5 | A step for money that is known only from a statement or a case and goes to suspense. A second comparison when a statement comes late |
+| 5 | Whether an agent of the last decision maker may decide alone that money of the bank goes back (SCT-18) |
+| 6 | The page of the sign-in at `desk` while `edge` is down |
+| 6 | The conditions of `x-agent` in a form that a program can read |
+| 7 | Where the remover gets the time, because a wrong time deletes too early. Every kind of record in the table of the retention |
+| 7 | Who holds the key that signs, and how a bank gets its public part and the script that tests the delivery |

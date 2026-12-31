@@ -50,7 +50,9 @@ The order is that of [[First-Release-Interface]]. This table says how HTTP carri
 | 3. Call ID | `Idempotency-Key` | 400 if it is missing. The recorded answer if it was used for the same content. 422 `used-before` for other content. 409 while the first call is still being decided |
 | 4. The thing exists | | 404 `not-found` |
 | 5. Expected state | `If-Match` with the value from `ETag` | 428 if it is missing, 412 `state-changed` with the present state |
-| 6. The rule | | 422 `refused`, with a reason that this person may read |
+| 6. The rule | | 422 `refused`, with a reason that this person may read. The call ID is then used, and a repeat gets the same refusal |
+
+A call that ends at one of the tests 1 to 5 leaves its ID free. Its refusal is still an event.
 
 - Every answer that is not a success is a *problem* in the form of RFC 9457. It holds a code for programs, words for people, the next step, and whether the same call may be sent again.
 - The form of a call is tested before test 1, because a call that cannot be read has no content to test. Its answer names only fields that the caller sent, so it tells nothing about the bank.
@@ -62,7 +64,7 @@ The order is that of [[First-Release-Interface]]. This table says how HTTP carri
 | `may-still-count`, `still-being-decided`, `internal`, an answer that nobody can read, or none | It counted, or it may still count | Says so to the person, looks it up, or sends the same call with the same ID. It never starts anew (MSG-02) |
 | Every other problem | The bank decided, or tested, and did not do it | Reads the reason |
 
-- The bank uses `may-still-count` when a change stands in the store and its entry in the outside record fails, and when it cannot read its records. It says *not possible* only if it knows that it stored nothing.
+- The bank uses `may-still-count` when a change stands in the store and its entry in the outside record fails, when the store stopped during a commit, and when it cannot read its records. `readOrder` gives it for the last reason too. It says *not possible* only if it knows that it stored nothing.
 - A read has no call ID and always shows the present state.
 - The state number stands in `ETag` and also in the field `etag` of each thing that can be changed, so a list gives it too.
 - An order has two answers that are no problem: a refusal that the bank recorded, and new terms because a day has changed. Both come with 200, because the bank did decide or answer.
@@ -99,7 +101,7 @@ A session of a screen is also protected against pages of others: the cookie goes
 `x-agent` says for each operation whether a session of an agent may call it. The backend refuses it with `not-by-agent` in two groups, and one test is made from this field for all of them:
 
 - *The second half of a step for two*, and both entries of a line of a reported key. Two people are asked because two people should look, and two agents of the same kind could make the same mistake.
-- *What proves who a person is or what the payer said* (`recordIdentityCheck`, `recordPayerStatement`, and such a line at the desk), because a refund that is due runs at once after it (EXC-07).
+- *What proves who a person is or what the payer said* (`recordIdentityCheck`, `recordPayerStatement`, and such a line at the desk), because a refund that is due runs at once after it (EXC-07). The desk refuses `payment-denied` to an agent for this reason.
 
 ## How a payment is ordered
 
@@ -160,7 +162,7 @@ A check can therefore ask whether each rule, screen and command has its operatio
 
 ## Examples
 
-The files hold 23 examples, 19 of answers and 4 of calls, for the path of a payment, from the sign-in to the order, with the people and values of run 1. They show a name that matches, one that almost matches, a wrong number, an accepted and a refused order and changed days. Each was read against the texts and tested against its schema. Practice mode and the test `fetch` answer from them. An operation without an example says so there and invents nothing. Its example comes with the step of [[Build-Quality]] that builds it.
+The files hold 28 examples, 21 of answers and 7 of calls, for the path of a payment, from the sign-in to the order, with the people and values of run 1. They show a name that matches, one that almost matches, a wrong number, an accepted and a refused order and changed days. Each was read against the texts and tested against its schema. The example of an answer has the name of the example of the call to which it belongs. Practice mode and the test `fetch` answer from them. An operation without an example says so there and invents nothing. Its example comes with the step of [[Build-Quality]] that builds it.
 
 ## What was tried
 
@@ -169,6 +171,9 @@ All on 31 December 2026, with the files as they stand here:
 - The four files passed the checker of Redocly without an error.
 - Orval 8.57.0 made types from the three files for people. Its functions alone do not give the SDK that [[SDK-And-Command-Line]] shows: they know no client, no call ID as a field and no form of an answer.
 - A small program of 50 lines therefore made one function for each operation over these types. TypeScript 6 compiled them with every setting of [[Build-Quality]], also `isolatedDeclarations`. The example of [[SDK-And-Command-Line]] compiled. A change without a call ID and an order with a wrong field did not.
+- The example ran against a trial of practice mode with a name that matches, one that almost matches, a wrong number and a name without an example. It printed the result with the link, the warning with the link, the field, and the list of the examples.
+- The SDK ordered a payment with a `fetch` that kept cookies, set `Origin` and followed the ways back, against a small imitation of the bank. With a token only, and without `Origin`, the order was refused.
+- The types of a package were made with tsdown 0.23.13 and without `isolatedDeclarations`.
 - Seven answers were played to this trial: `may-still-count`, `internal`, `still-being-decided`, a lost and an unreadable answer became *unknown* with the call ID. `not-possible-now` and `refused` became a problem.
 - In an earlier build with Rolldown a page that used one function of the bank got one function, 178 bytes.
 

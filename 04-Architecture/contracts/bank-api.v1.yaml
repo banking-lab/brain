@@ -1028,10 +1028,18 @@ paths:
             schema:
               $ref: '#/components/schemas/NewOrder'
             examples:
-              order:
+              accepted:
                 value:
                   termsId: trm_01
                   consentId: con_01
+              refused:
+                value:
+                  termsId: trm_03
+                  consentId: con_03
+              daysChanged:
+                value:
+                  termsId: trm_01
+                  consentId: con_02
       responses:
         '200':
           description: Done, with the new state.
@@ -1401,11 +1409,23 @@ paths:
             schema:
               $ref: '#/components/schemas/Draft'
             examples:
-              complete:
+              match:
                 value:
                   accountId: acc_01
                   payeeName: Marc Petit
                   payeeNumber: FR7699999000010000000000115
+                  amount: '50.00'
+              almost:
+                value:
+                  accountId: acc_01
+                  payeeName: Mark Petit
+                  payeeNumber: FR7699999000010000000000115
+                  amount: '50.00'
+              wrongNumber:
+                value:
+                  accountId: acc_01
+                  payeeName: Marc Petit
+                  payeeNumber: FR76 9999
                   amount: '50.00'
               amountMissing:
                 value:
@@ -1464,6 +1484,46 @@ paths:
                       href: https://be.bank.test/pay/prp_01
                     endsAt: '2027-03-03T08:58:00.000Z'
                     etag: '"1"'
+                almost:
+                  value:
+                    id: prp_01
+                    preparedBy: agent
+                    draft:
+                      accountId: acc_01
+                      payeeName: Mark Petit
+                      payeeNumber: FR7699999000010000000000115
+                      amount: '50.00'
+                    amount:
+                      cents: 5000
+                      currency: EUR
+                    fields: []
+                    nameCheck:
+                      id: chk_00
+                      state: almost
+                      askedAt: '2027-03-02T08:57:00.000Z'
+                      askedName:
+                        text: Mark Petit
+                        enteredByOthers: false
+                      returnedName:
+                        text: Marc Petit
+                        enteredByOthers: true
+                      text:
+                        id: name-almost
+                        version: '1'
+                        language: en
+                        paragraphs:
+                        - The name is almost right. The account belongs to Marc Petit. If you go on with the name
+                          that you entered, your money may go to somebody else. The bank may then not be liable
+                          and may not have to refund it.
+                    earlierNameChecks: []
+                    openedHere: false
+                    ready: false
+                    orderKey: ord-7Qm2xV9aLk3TzR
+                    confirmLink:
+                      rel: confirm
+                      href: https://be.bank.test/pay/prp_01
+                    endsAt: '2027-03-03T08:58:00.000Z'
+                    etag: '"1"'
                 wrongNumber:
                   value:
                     id: prp_01
@@ -1489,6 +1549,37 @@ paths:
                       href: https://be.bank.test/pay/prp_01
                     endsAt: '2027-03-03T08:58:00.000Z'
                     etag: '"2"'
+                amountMissing:
+                  value:
+                    id: prp_01
+                    preparedBy: agent
+                    draft:
+                      accountId: acc_01
+                      payeeName: Marc Petit
+                      payeeNumber: FR7699999000010000000000115
+                    fields: []
+                    nameCheck:
+                      id: chk_01
+                      state: match
+                      askedAt: '2027-03-02T08:58:00.000Z'
+                      askedName:
+                        text: Marc Petit
+                        enteredByOthers: false
+                      text:
+                        id: name-match
+                        version: '1'
+                        language: en
+                        paragraphs:
+                        - The name and the account number belong together.
+                    earlierNameChecks: []
+                    openedHere: false
+                    ready: false
+                    orderKey: ord-7Qm2xV9aLk3TzR
+                    confirmLink:
+                      rel: confirm
+                      href: https://be.bank.test/pay/prp_01
+                    endsAt: '2027-03-03T08:58:00.000Z'
+                    etag: '"1"'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2024,10 +2115,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/NameChoice'
-            examples:
-              correct:
-                value:
-                  choice: correct
       responses:
         '200':
           description: Done, with the new state.
@@ -2321,7 +2408,7 @@ paths:
       - payment
       summary: Look up an order by its key
       description: none-arrived means that no order with this key has reached the bank so far. If the bank cannot
-        read its records the answer is not-possible-now, and the order may still pay.
+        read its records the answer is may-still-count, because the order may still pay.
       x-person:
       - customer
       x-session:
@@ -8348,7 +8435,7 @@ components:
             status: 400
             code: invalid-request
             fields:
-            - field: /payee/number
+            - field: /payeeNumber
               code: pattern
               message: An account number has no spaces.
             nextStep: Correct the named fields and send the call with a new call ID.
@@ -9475,7 +9562,7 @@ components:
       properties:
         field:
           type: string
-          description: The path of the field, such as /payee/number.
+          description: The path of the field, such as /payeeNumber or /amount/cents.
         code:
           type: string
         message:

@@ -51,11 +51,11 @@ pub fn accept_order(
 | 4 | `application` | Waits in the queue of the party, then opens the transaction |
 | 5 | `application` | Tests session, right, call ID, existence and expected state, in this order ([[API-Contract]]). Counts the call as activity unless it carries `Bank-Background: true` |
 | 6 | `domain` | Decides, for a change |
-| 7 | `store` | Writes changes, event, messages, due steps and, for a change, the answer for this call ID. Commits. A read and a refusal write only their event |
+| 7 | `store` | Writes changes, event, messages, due steps and, for a change, the answer for this call ID. Commits. A refusal by the rule of step 6 is stored in the same way with its call ID, and an order also as *refused*. A read, and a refusal before step 6, write only their event |
 | 8 | `application` | Leaves the queue and waits until the recorder has the number outside. If the outside record fails, the exceptions of [[First-Release-Architecture]] count. A change without an exception gets `may-still-count` |
 | 9 | `api` | Answers. The number goes to the count at the lab on a way of its own |
 
-The answer is stored with the call ID in step 7, so a repeat gets the same one. A call that ends before step 6 leaves no ID used, and its refusal is an event all the same. If the caller goes away in the middle, the work goes on to step 9.
+The answer is stored with the call ID in step 7, so a repeat gets the same one. A call that ends before step 6 leaves its ID free, as [[First-Release-Interface]] says, and its refusal is an event all the same. `already-ordered` and `not-by-agent` belong to these. If the caller goes away in the middle, the work goes on to step 9.
 
 ## The programs talk to each other
 
@@ -72,16 +72,20 @@ A connection that is not in this table does not exist. It takes the place of **W
 | `bank` | `courier` | Here is a message with the mark *about to send* | The same |
 | `bank` | `recorder` | At a start: the highest number of a start and of an event outside, the check values for the comparison, and *enter this start*. `bank` has no way of its own into the outside record | The same |
 | `bank` | `desk` | Lists, *about to send* while the outside record fails, the end of the hand-over | The same |
-| `bank` | Clock, count, provider, network, second path | The time, the number of each event, the proof for a code and a block of a login, a new start and the fate of a message, words | The API of the lab |
+| `bank` | Clock, count, provider, network, post, second path | The time, the number of each event, the proof for a code and a block of a login, words. A new start goes to the network, the post and the count, and only `bank` tells it. The network also says what became of a message | The API of the lab |
 | `courier` | `bank`, or `desk` if `bank` is down | Here is an arrival | HTTP and JSON with certificates |
 | `courier` | Network, post, clock | Messages, letters and e-mails, the time | The API of the lab |
 | `recorder` | `store-db` as `bank_record`, `record-db`, then `bank` | Copy events by number and say how far it is | SQL, then HTTP |
 | `recorder`, `signer`, `worker` | Clock | The time, and *ready* or *working* | The API of the lab |
 | `worker` | `bank` | Next job, result of a job | HTTP with certificates |
 | `worker` | `store-db` as `bank_job` | Reading for a job | SQL |
-| `desk` | `desk-db`, all programs of its party, clock, provider, post, count | Its lines, signs of life, the time, sign-in and block of a login, calls of an alert, a new start | SQL, HTTP, the API of the lab |
+| `desk` | `desk-db`, all programs of its party, clock, provider, post, count | Its lines, signs of life, the time, sign-in and block of a login, calls of an alert and, while the store must not be used, the letter N28 | SQL, HTTP, the API of the lab |
 | `remover`, each of the three | Its own database, `desk`, the count | Deleting, the list and its line, that it did | SQL, HTTP |
-| `setup` | The three databases as their keeper, the secret files, the files of the bank | Making users, tables and secrets, and testing them | SQL, files. Only while the bank stands still |
+| `setup` | The three databases, as their keeper for the users and as `bank_change` for the tables, the secret files, the files of the bank | Making users, tables and secrets, and testing them | SQL, files. Only while the bank stands still |
+| Director of the lab | `bank`, `courier`, `recorder`, `signer`, `desk`, `worker` | Only at their start and only in a run: what the run declares to this party, and for a case run the step at which the program ends itself. It lies in a file that the director writes before the start. A real run refuses a named step | File |
+| Director of the lab | `edge`, the provider | Calls as the people of the run, as from a browser | HTTPS |
+| Director of the lab | Docker | Starts and stops the containers | The tools of the computer |
+| `signer` | A file of its own that the start program and the other side of a link can read | The public part of each key that it made | File |
 | All programs, databases and `edge` | `telemetry` of the party | Logs, measurements, traces | OTLP. For the databases and nginx the collector asks them |
 | `telemetry` | The place where the bank or the lab looks at it | Passing on | OTLP |
 
@@ -101,8 +105,8 @@ Each program has a certificate that `setup` makes for one party. It names the pr
 | Kind | What happens |
 |---|---|
 | A rule refuses | An answer with the reason, and an event |
-| Another program or a store does not answer | The answer *not possible now*, or the way of [[First-Release-Architecture]] for this fault. Never a guess |
-| A transaction must be repeated | It is, up to five times, then *not possible now*, because nothing was stored |
+| Another program or a store does not answer | *Not possible now* only if no commit had begun. If the store stops during the commit, nobody knows whether it counted, and the answer is `may-still-count`. The same holds if the records cannot be read. Otherwise the way of [[First-Release-Architecture]] for this fault. Never a guess |
+| A transaction must be repeated | It is, up to five times, then *not possible now*, because PostgreSQL said each time that nothing was stored |
 | A mistake in the program | The step ends, nothing of it is stored, an alert goes out, and the caller gets *internal*. The other steps go on. The program writes the fault also to its own output, so that it can be found if the collector is away |
 
 A program never uses a shortcut that stops it on a missing value. Lints forbid them, and forbid code that goes around the memory safety of Rust.

@@ -1,4 +1,4 @@
--- Core of the store of a bank, version 1, draft 2 of 31 December 2026.
+-- Core of the store of a bank, version 1, draft 3 of 31 December 2026.
 -- Data-Architecture says how to read this file. It holds the tables that one payment needs from the entry to the
 -- settlement, and what the database refuses by itself. bank-store.core.v1.test.sql holds the tries.
 --
@@ -33,10 +33,17 @@ CREATE TABLE evidence.starts (
   start_number      bigint PRIMARY KEY CHECK (start_number > 0),
   at                public.instant NOT NULL
 );
+-- Which run and which party this store belongs to. setup writes it once, before the first event, and every event repeats it.
+CREATE TABLE evidence.belongs (
+  only_row          boolean PRIMARY KEY DEFAULT true CHECK (only_row),
+  run               public.opaque_id NOT NULL,
+  party             public.opaque_id NOT NULL
+);
 INSERT INTO evidence.numbers DEFAULT VALUES;
 INSERT INTO evidence.outside DEFAULT VALUES;
 
--- The content is the exact text of the event in UTF-8, as JSON. The columns beside it only help to find it.
+-- The content is the exact text of the event in UTF-8, as JSON. It never holds the ID of a proof, nor a value made from a token, a
+-- code, a cookie or a value that has to come back. Data-Architecture lists these fields. A content in the chain cannot be cleaned. The columns beside it only help to find it.
 -- After the removal only the number, the ID, the form and the check values are left, and the chain can still be tested.
 CREATE TABLE evidence.events (
   number            bigint PRIMARY KEY CHECK (number > 0),
@@ -88,8 +95,9 @@ BEGIN
     RAISE EXCEPTION 'event % has a wrong check value', NEW.number USING ERRCODE = 'BK008';
   END IF;
   c := convert_from(NEW.content, 'UTF8')::jsonb;
-  IF (c->>'number', c->>'eventId', c->>'kind') IS DISTINCT FROM (NEW.number::text, NEW.event_id::text, NEW.kind) THEN
-    RAISE EXCEPTION 'event % says something else than its columns', NEW.number USING ERRCODE = 'BK009';
+  IF (c->>'number', c->>'eventId', c->>'kind') IS DISTINCT FROM (NEW.number::text, NEW.event_id::text, NEW.kind)
+     OR NOT EXISTS (SELECT 1 FROM evidence.belongs b WHERE b.run = c->>'run' AND b.party = c->>'party') THEN
+    RAISE EXCEPTION 'event % says something else than its columns or its store', NEW.number USING ERRCODE = 'BK009';
   END IF;
   UPDATE evidence.numbers SET last_event = NEW.number;
   RETURN NEW;
@@ -254,8 +262,10 @@ CREATE TABLE payments.holds (
 );
 
 -- The lines of a booking add up to zero, each line of an account with items names one, and nothing goes below zero that has to
--- stay above it: an account of a customer, the settlement account and every single item. This is tested when the transaction
--- ends, because the lines come one by one.
+-- stay above it: an account of a customer and every single item. The settlement account may, because a settlement that is proven
+-- has to be booked, also if its cover came in the same pass and is booked later. The program raises an alert then. Each line names
+-- the payment of its booking, and money of a customer moves without a payment only in the steps named here. All this is tested
+-- when the transaction ends, because the lines come one by one.
 CREATE FUNCTION books.booking_is_right() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE b text := NEW.booking_id; s numeric; n integer; bad text;
 BEGIN
@@ -263,6 +273,13 @@ BEGIN
     FROM books.lines WHERE booking_id = b;
   IF s <> 0 OR n < 2 THEN
     RAISE EXCEPTION 'booking % does not add up to zero', b USING ERRCODE = 'BK003';
+  END IF;
+  SELECT l.account_id INTO bad FROM books.lines l JOIN books.accounts a USING (account_id) JOIN books.bookings k USING (booking_id)
+    WHERE l.booking_id = b AND (l.payment_id IS DISTINCT FROM k.payment_id
+      OR (a.kind = 'customer' AND k.payment_id IS NULL AND k.step NOT IN ('first-money','close-account','correct')))
+    LIMIT 1;
+  IF bad IS NOT NULL THEN
+    RAISE EXCEPTION 'a line on account % does not name the payment of its booking', bad USING ERRCODE = 'BK014';
   END IF;
   SELECT l.account_id INTO bad FROM books.lines l JOIN books.accounts a USING (account_id) LEFT JOIN books.items i USING (item_id)
     WHERE l.booking_id = b AND (
@@ -273,9 +290,9 @@ BEGIN
     RAISE EXCEPTION 'a line on account % lacks its item or names a wrong one', bad USING ERRCODE = 'BK010';
   END IF;
   SELECT a.account_id INTO bad FROM books.accounts a
-    WHERE a.kind IN ('customer','settlement')
+    WHERE a.kind = 'customer'
       AND a.account_id IN (SELECT account_id FROM books.lines WHERE booking_id = b)
-      AND (SELECT sum(CASE WHEN (l.side = 'credit') = (a.kind = 'customer') THEN l.amount ELSE -l.amount END)
+      AND (SELECT sum(CASE l.side WHEN 'credit' THEN l.amount ELSE -l.amount END)
              FROM books.lines l WHERE l.account_id = a.account_id) < 0
     LIMIT 1;
   IF bad IS NOT NULL THEN
@@ -296,24 +313,47 @@ CREATE CONSTRAINT TRIGGER booking_has_lines AFTER INSERT ON books.bookings
 CREATE CONSTRAINT TRIGGER lines_add_up AFTER INSERT ON books.lines
   DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION books.booking_is_right();
 
--- What counts once. A booking that a correction names no longer counts, so the right one can follow it (BOK-02, STK-01).
-CREATE FUNCTION books.only_once() RETURNS trigger LANGUAGE plpgsql AS $$
-DECLARE twice text;
+-- True if a correction undoes this booking whole and counts itself. A correction of only a part frees nothing.
+CREATE FUNCTION books.is_undone(b text) RETURNS boolean LANGUAGE plpgsql STABLE AS $$
+DECLARE c text;
 BEGIN
+  SELECT booking_id INTO c FROM books.bookings WHERE corrects = b;
+  RETURN c IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM books.lines WHERE booking_id IN (b, c) GROUP BY account_id, item_id
+      HAVING sum(CASE side WHEN 'credit' THEN amount ELSE -amount END) <> 0)
+    AND NOT books.is_undone(c);
+END $$;
+
+-- What counts once. A booking that is undone no longer counts, so the right one can follow it (BOK-02, STK-01). A correction belongs
+-- to the payment of the booking that it names. The tests then look at that booking, because a correction of a correction makes it
+-- count again.
+CREATE FUNCTION books.only_once() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE twice text; k books.bookings := NEW;
+BEGIN
+  WHILE k.corrects IS NOT NULL LOOP
+    SELECT * INTO k FROM books.bookings WHERE booking_id = k.corrects;
+  END LOOP;
+  IF NEW.payment_id IS DISTINCT FROM k.payment_id THEN
+    RAISE EXCEPTION 'correction % names another payment than the booking', NEW.booking_id USING ERRCODE = 'BK015';
+  END IF;
   WITH counted AS (
     SELECT b.* FROM books.bookings b
-      WHERE (b.payment_id = NEW.payment_id OR b.outside_id = NEW.outside_id)
-        AND NOT EXISTS (SELECT 1 FROM books.bookings c WHERE c.corrects = b.booking_id))
+      WHERE (b.payment_id = k.payment_id OR b.outside_id = k.outside_id) AND NOT books.is_undone(b.booking_id))
   SELECT what INTO twice FROM (
-    SELECT 'debit of the payment' AS what, count(*) AS n FROM counted WHERE payment_id = NEW.payment_id AND step = 'send'
+    SELECT 'debit of the payment' AS what, count(*) AS n FROM counted WHERE payment_id = k.payment_id AND step = 'send'
     UNION ALL SELECT 'settlement of the payment', count(*) FROM counted
-      WHERE payment_id = NEW.payment_id AND step IN ('settle','settle-after-reject')
+      WHERE payment_id = k.payment_id AND step IN ('settle','settle-after-reject')
     UNION ALL SELECT 'arrival of the payment', count(*) FROM counted
-      WHERE payment_id = NEW.payment_id AND step IN ('credit-payee','to-suspense')
+      WHERE payment_id = k.payment_id AND step IN ('credit-payee','to-suspense')
     UNION ALL SELECT 'end of the payable', count(*) FROM counted
-      WHERE payment_id = NEW.payment_id AND step IN ('settle','reject','reject-after-give-back')
-    UNION ALL SELECT 'booking of the ID from outside', count(*) FROM counted WHERE outside_id = NEW.outside_id AND step <> 'first-money'
-    UNION ALL SELECT 'first money', count(*) FROM counted WHERE outside_id = NEW.outside_id AND step = 'first-money'
+      WHERE payment_id = k.payment_id AND step IN ('settle','reject','reject-after-give-back')
+    UNION ALL SELECT 'booking of the ID from outside', count(*) FROM counted WHERE outside_id = k.outside_id
+    -- First money counts once for each account of a customer, whatever its ID is (BOK-03).
+    UNION ALL SELECT 'first money', max(n) FROM (
+      SELECT count(DISTINCT b.booking_id) AS n FROM books.bookings b JOIN books.lines l USING (booking_id) JOIN books.accounts a USING (account_id)
+        WHERE k.step = 'first-money' AND b.step = 'first-money' AND a.kind = 'customer' AND NOT books.is_undone(b.booking_id)
+          AND l.account_id IN (SELECT account_id FROM books.lines WHERE booking_id = k.booking_id)
+        GROUP BY l.account_id) f
   ) x WHERE n > 1 LIMIT 1;
   IF twice IS NOT NULL THEN
     RAISE EXCEPTION 'a second %', twice USING ERRCODE = 'BK006';
@@ -392,7 +432,8 @@ CREATE UNIQUE INDEX one_passed ON messages.incoming (service, sender, receiver, 
 
 -- Work -----------------------------------------------------------------------------------------------------
 
--- The answer to each call that changed something, so that a repeat gets the same one. A call that nothing came of is not here.
+-- The answer to each change that the bank decided, done or refused by a rule, so that a repeat gets the same one. A call that ended
+-- before the rule is not here, and its ID stays free.
 CREATE TABLE work.calls (
   person_id         public.opaque_id NOT NULL,
   call_id           text NOT NULL CHECK (call_id ~ '^[A-Za-z0-9_-]{16,64}$'),
@@ -495,11 +536,17 @@ REVOKE ALL ON FUNCTION evidence.remove_event(public.opaque_id, bigint, public.in
 GRANT USAGE ON SCHEMA books, payments, messages, evidence, work, people TO bank_app, bank_judge;
 GRANT SELECT ON ALL TABLES IN SCHEMA books, payments, messages, evidence, work, people TO bank_app;
 GRANT USAGE ON SCHEMA evidence TO bank_record, bank_remove, bank_job;
-GRANT SELECT ON evidence.events, evidence.numbers TO bank_record;
--- The worker sees no session, no call and no consent.
+GRANT SELECT ON evidence.events, evidence.numbers, evidence.belongs TO bank_record;
+-- The worker sees no session, no call and no consent, and of the rest only the columns that its jobs need.
 GRANT USAGE ON SCHEMA books, payments, messages, work TO bank_job;
-GRANT SELECT ON ALL TABLES IN SCHEMA books, evidence TO bank_job;
-GRANT SELECT ON payments.orders, payments.holds, payments.received, messages.outgoing, messages.incoming, work.due_steps, work.retention TO bank_job;
+GRANT SELECT ON ALL TABLES IN SCHEMA books TO bank_job;
+GRANT SELECT ON payments.holds, work.due_steps, work.retention TO bank_job;
+GRANT SELECT (number, kind, occurred_at, subject_id, content) ON evidence.events TO bank_job;
+GRANT SELECT (payment_id, account_id, recorded_at, amount, accepted_at, received_on, last_window, state, in_doubt, held, given_back)
+  ON payments.orders TO bank_job;
+GRANT SELECT (payment_id, settlement_id, arrival_id, amount, settled_on) ON payments.received TO bank_job;
+GRANT SELECT (message_id, link_id, kind, subject_id, last_window, mark) ON messages.outgoing TO bank_job;
+GRANT SELECT (arrival_id, link_id, arrived_at, bytes, service, sender, message_id, state) ON messages.incoming TO bank_job;
 -- The judge sees no check value of a token, a code, a cookie or a state, and no proof (OPS-05).
 GRANT SELECT ON ALL TABLES IN SCHEMA books, messages, evidence, work TO bank_judge;
 GRANT SELECT ON payments.orders, payments.holds, payments.received, payments.prepared, payments.terms TO bank_judge;

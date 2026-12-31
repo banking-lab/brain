@@ -36,7 +36,7 @@ This note says whom each part trusts, how a session is protected, what an AI age
 | Change the SDK or a page to call what the person may not | The backend tests right, kind and level in each call | A refusal is an event |
 | Read whether an account exists | The same answer and the same steps for *not there* and *not allowed* (SEE-01) | Many such refusals of one login |
 | Steal the token file of the command line | It works until its latest end if it is used every few minutes. The level limits it. It cannot order a payment. The person can end it on page C9 | The list of sessions with their last use, and the calls in the events |
-| Take over the returned name for the payer, so that a wrong payee looks right | Only a page can take it over. The check is made again in front of the person, and earlier answers are shown | `preparedBy` and the earlier checks |
+| Take over the returned name for the payer, so that a wrong payee looks right | Only a page can take it over. The check is made again in front of the person, and earlier answers of this prepared payment are shown. A program can go around this: it prepares a new payment with the returned name, and page C10 then shows a plain match. This is a limit | `preparedBy`, the earlier checks, and the other prepared payment in the events |
 | Send a customer a link to a payment that somebody else prepared | A prepared payment belongs to one customer. Another one gets *not found* | |
 | Make the customer confirm what a program prepared wrongly | The page shows every term and the warning, and the proof is bound to them | The proof names the terms |
 | Send a call again | The call ID gives the recorded answer | |
@@ -56,6 +56,7 @@ An agent reads names and texts that others wrote. One of them can hold an order 
 | A customer, level *prepare* | Read the own account and tell it to somebody outside. Prepare a wrong payment | Order, withdraw, report, go on after a warning, reach another account |
 | A customer, level *everything* | Also ask to withdraw an order that was meant, or report a payment as not ordered, which can lead to a refund that is not due | Order a payment |
 | An operator | Read the assigned cases, propose something wrong, acknowledge or resolve an alert, block a login, suspend or restrict what this person may, ask for a cancellation | Give the second half of any step for two, record that a person proved who they are or what the payer said, reach what is not assigned. So it cannot bring about a refund alone |
+| The last decision maker or the deputy | Decide a case, also that money of the bank goes back under SCT-18, because one person decides this alone | Give the second half of any step for two. Whether this decision is also refused to an agent is settled before step 5 of [[Build-Quality]] |
 
 - Every text of others is marked `enteredByOthers`, also in the output of the command line.
 - What an agent did carries *by agent* and its level in the events, if the person said so at the sign-in. An agent that nobody declared can do everything that its person can through a program, also approve. Nothing in this design finds it.
@@ -68,8 +69,8 @@ What is left: an agent can tell what it read, and the backend cannot see it. No 
 
 - Each program has a certificate of its party that names it. Both sides of a connection show theirs.
 - The network of a party is closed. Only `edge` and `desk` have an address outside, and only on the own computer.
-- Each container runs without rights of an administrator, with files that it cannot change, without the special rights of the system, and with a limit for memory.
-- `signer` has no way to anything but `bank`. It signs only a stored message or the listed texts of a rehearsal.
+- Each container runs without rights of an administrator, with files that it cannot change, without the special rights of the system, and with a limit for memory. The one exception is `setup secrets`, which may change the owner of the files that it makes. It has no network and ends at once.
+- `signer` has no way to anything but `bank`. It signs only a stored message or the listed texts of a rehearsal. The public part of each key goes into a file that others can read.
 - Certificates and the time of TLS follow the clock of the computer and not that of the run. They are made for one year. A run that starts with an older installation tests this first.
 
 ## Secrets

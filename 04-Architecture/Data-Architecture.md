@@ -25,7 +25,7 @@ No fact has two owners. A copy says from where it comes and how far it reaches.
 
 | Store | Users of the database | Holds | Other ways in |
 |---|---|---|---|
-| `store-db` | `bank_app` writes. `bank_record`, for the recorder, reads the events. `bank_job`, for the worker, reads what a job needs, and no session, call or consent. `bank_judge`, for the reader of the judge, reads everything except what proves a login. `bank_remove` reads the periods and calls the functions that delete. `bank_change` changes tables, only while the bank stands still | Everything of [[First-Release-Data]] | None |
+| `store-db` | `bank_app` writes. `bank_record`, for the recorder, reads the events. `bank_job`, for the worker, reads only the columns that its jobs need: no session, call or consent, and of an event not who caused it. `bank_judge`, for the reader of the judge, reads everything except what proves a login. `bank_remove` reads the periods and calls the functions that delete. `bank_change` makes and changes tables, only while the bank stands still. The keeper only makes the users | Everything of [[First-Release-Data]] | None |
 | `record-db` | `recorder` adds. `record_read` reads. `record_remove` deletes | Events, numbers of the starts, the result of the first check of people | None |
 | `desk-db` | `desk_app` writes. `desk_read` and `desk_remove` as above | Lines of the desk, the outage record, the list for the removers | None |
 
@@ -57,11 +57,22 @@ The accepted note does not know a program of a customer. These tables are new, s
 | Terms | What the page showed, with its check value | With its prepared payment, or with the order |
 | Consents | The terms, the session, what came back, the ID of the proof | The same |
 | Received payments | Amount, settlement ID, both parties of a payment that arrived | With the payment |
-| Calls | For each person and call ID the content as a check value, and the answer | With the event of the call |
+| Calls | For each person and call ID the content as a check value, and the answer, also a refusal by a rule. A call that ended before the rule is not here | With the event of the call |
 | Sign-ins | What a program asked for, the choice of the person, the code for one use | With the session. An unused one after 15 minutes |
 | Sessions, new columns | Level, *by agent*, the latest end | As before |
 
 *Ends* means that the content may go. The records of a run are then kept as [[First-Run-Values]] says for every record.
+
+## What an event says, and what it never says
+
+The content of every event begins with the ID of the run, the party, its number, its ID and its kind. A real bank has the ID of its installation in place of a run. The store holds run and party in one row that `setup` writes once, and it refuses an event that names others. [[First-Release-Data]] and OPS-01 ask for both, and nobody can add them later, because the chain covers the content.
+
+Each table can be made again from the events, except the four technical values of [[First-Release-Data]] and these fields, which never enter an event:
+
+- the ID of a proof of the provider
+- the check value of a token, a code, a cookie or a value that has to come back, and the `code_challenge` of a program
+
+The judge and the worker can read the content of events, and a content that stands in the chain cannot be cleaned. In place of a used proof the event names the consent or the sign-in that it belonged to, and that this one is used. If the tables are made again from the events, every session and every sign-in or consent that was still open has therefore ended. Its proof can then open nothing, and the people sign in again. The schema of each kind of event leaves these fields out, and a test looks for them in every stored event.
 
 ## The check value of an event
 
@@ -73,7 +84,7 @@ The form has a number, so that it can change later. Form 1 is SHA256 over these 
 4. SHA256 of the event ID in UTF-8
 5. SHA256 of the content, which is the exact stored text in UTF-8
 
-An example, worked out alike by a program in Python and by the database: the first event has the ID `evt_1` and the content `{"number":1,"eventId":"evt_1","kind":"bank-opened"}`. SHA256 of the content is `9666b514a9d3bbfba3c4abb835e89a0915584ee04bfd6a47a45391c92ee62e05`, and the check value is `0c683d1c1a60f79bd2d4da58943d19cbd4f2d860114edc8d55db239bcb2feb8c`.
+An example, worked out alike by a program in Python and by the database: the first event has the ID `evt_1` and the content `{"run":"run_1","party":"BE","number":1,"eventId":"evt_1","kind":"bank-opened"}`. SHA256 of the content is `3a8ad3cc63582d97d1259f2dd5c7c9cb5c5042f5bb563ac10ab05b364e91eaeb`, and the check value is `b84084153497110cfe5781a33d4b2e7d141fc2bdca4462bc9b28b9ea7ebb2e65`.
 
 The recorder copies the bytes and works out the value again. When the content is removed, number, ID, form and the check values stay, so the chain can still be tested.
 
@@ -81,17 +92,17 @@ The recorder copies the bytes and works out the value again. When the content is
 
 [bank-store.core.v1.sql](contracts/bank-store.core.v1.sql) holds the tables of one payment with these guards. Its head lists what is left out on purpose. The builders take it as it is, and write the other tables in the same form. [bank-store.core.v1.test.sql](contracts/bank-store.core.v1.test.sql) holds the tries. The builders run them at each change and add to them.
 
-On 31 December 2026 both ran on PostgreSQL 16, because no server of version 18 was at hand. The file uses nothing that is new in 17 or 18, but the test has to run again on 18. 17 right steps passed, from the opening position to a payment that was sent, settled and refunded, one that arrived over suspense, a corrected booking and the removal of an event. 51 wrong ones were refused, each with the code of its own reason:
+On 31 December 2026 both ran on PostgreSQL 16, because no server of version 18 was at hand. The file uses nothing that is new in 17 or 18, but the test has to run again on 18. 19 right steps passed, from the opening position to a payment that was sent, settled and refunded, one that arrived over suspense, a corrected booking, a settlement before its cover and the removal of an event. 64 wrong ones were refused, each with the code of its own reason:
 
-- *Once.* A second first money, debit, settlement of a payment, arrival of a payment, hold, instruction or booking of one ID from outside. A booking that a correction names no longer counts, so the right one can follow.
+- *Once.* A second first money for one account, also under another ID. A second debit, settlement of a payment, arrival of a payment, hold, instruction or booking of one ID from outside. A booking no longer counts if a correction undoes it whole, so the right one can follow. A correction of a part frees nothing, and one that is itself corrected frees nothing any more.
 - *One entry, one order.* A second order from one prepared payment, an order key used again, a consent that would count twice. Such an order can be recorded as refused.
-- *Complete.* A step without the payment or the ID from outside that it needs, a line on the payable, suspense, exposure or a former holder without its item, a booking whose lines are missing or do not add up, money for an unknown payment.
-- *Never below zero.* A customer, the settlement account and every single item, also if its account as a whole is above zero.
+- *Complete.* A step without the payment or the ID from outside that it needs, a line on the payable, suspense, exposure or a former holder without its item, a line that does not name the payment of its booking, money for a customer without a payment outside the few steps that have none, a correction that names another payment, a booking whose lines are missing or do not add up, money for an unknown payment.
+- *Never below zero.* A customer and every single item, also if its account as a whole is above zero. The settlement account may go below zero, because a proven settlement has to be booked even if its cover is booked later. The program raises an alert then. The position that may not be below zero is the one at the service.
 - *Not too much.* For one payment the payer never gets back more than was debited, and the payee never more than arrived, whatever the booking is called and also if it goes to a former holder.
-- *Events.* A number that skips one or was used, a broken chain, a wrong check value, a content that names another number.
+- *Events.* A number that skips one or was used, a broken chain, a wrong check value, a content that names another number, run or party.
 - *Unchanged.* A booking, an event, the amount of an order, a message, the last number.
 - *Messages and sessions.* A delivery without a signature, an isolated message without a reason, an agent in a session of a screen, a session of a program without a latest end.
-- *Users.* The worker at a session, the recorder at an order, the judge at a proof.
+- *Users.* The worker at a session, at the consent of an order and at the person behind an event, the recorder at an order, the judge at a proof.
 - *Removal.* Before its end, during a hold, with a list that is too old, or by the bank program.
 
 The guards do not test whether a step uses the accounts that **Usual bookings** in [[Bank-Day]] names. The tests of `domain` do.
