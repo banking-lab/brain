@@ -178,6 +178,8 @@ A question that was put to the owner stands here until it is answered, so that n
 | 121 | May staff hold an account at the bank for which they work? | Yes, as ordinary customers. As staff they never see or touch it | No. A bank then checks on joining and asks new staff to move their account elsewhere, which nobody can force on a joint holder | [[Bank-People]] |
 | 125 | A rate lasts 60 seconds. May the bank keep it longer for a person who needs a text read out or interpreted? | Yes, up to ten minutes for this person at a branch. The bank bears a change of the rate in that time | No. The person then has to use an agent for every payment with a rate | [[Accessible-Service]] |
 | 126 | A helper typed a customer's code because the bank had given a device that the customer could not use. The helper sent money that the customer did not want. Who bears the loss? | The bank, because it knew of the need. It can claim the money from the helper | The customer may bear it if sharing the code was grossly careless. A court could still decide against the bank | [[Accessible-Service]] |
+| 149 | How many levels of risk has a customer? | Two, ordinary and higher. Harmless customers get the ordinary checks | Three, with a lower one. It saves work, but each bank must then prove why a customer is harmless | [[Customer-Risk]] |
+| 150 | When does a bank look at several payments together? | Once a day, after the payments. Before the sending only if money that has just come in would leave again at once, on a new account or at the higher level. Such a payment can be late or refused although it is honest | Always after the payments. No payment is stopped for a pattern, and stolen money can be gone before anybody looks. EU guidelines ask for a check before the payment too where a bank is able, from 2028 | [[Customer-Risk]] |
 
 ## An instant payment without a result
 
@@ -264,6 +266,7 @@ No law that was read sets these values, except where the row says so. Some follo
 | Keys | Twelve months for a key, seven days in which the old and the new one both count, alerts 30 and seven days before the end, 30 minutes to call back after a report and ten minutes for the answer to a link check, see [[Bank-Keys]] |
 | People of a bank | A look through all rights every six months, ten business days of absence before a right is suspended, one year in which a former tie still counts, and 12 months before an auditor checks a former own area. The 12 months are a Moroccan rule and copied for BE and FR, see [[Bank-People]] |
 | Accessible service | Three offers and 30 days until a text counts as delivered, one minute of warning before a session ends, five business days for an interpreter, two business days for a visit after a helper learned the code, see [[Accessible-Service]] |
+| Risk of a customer | €10,000 or MAD 100,000 as the amount for the signs, €3,000 or MAD 30,000 at the higher level, seven signs with their numbers and days, one business day for the first look at an alert and 20 for the result, twelve months at the higher level after a report, a sample of 20 payments a month, see [[Customer-Risk]] |
 | Counting | “Days” alone are calendar days, and months end on the same number also at MA, where the contract must say so. After a death the heirs get the full period again, see [[Counting-Periods]] |
 
 ## Not in this list
