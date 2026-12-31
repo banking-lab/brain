@@ -2,7 +2,7 @@
 
 Research draft · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
-[[Clearing-Settlement]] says what the ordinary service does with a payment. It does not say who runs the service, how it starts, who may join and what happens if its store is lost. It also leaves open how a bank notices a payment that it never heard of, and how two banks can rehearse before they open. These rules propose an answer for the first release only: one ordinary service, BE and FR. Nothing here is approved. Nothing here changes a sentence of an approved rule, but the statement adds a message to what the approved [[Clearing-Settlement]] lets the service send. Whoever approves this note approves that addition. Public cases are in [[Service-Setup-Cases]].
+[[Clearing-Settlement]] says what the ordinary service does with a payment. It does not say who runs the service, how it starts, who may join and what happens if its store is lost. It also leaves open how a bank notices a payment that it never heard of, and how two banks can rehearse before they open. These rules propose an answer for the first release only: one ordinary service, BE and FR. Nothing here is approved. Nothing here changes a sentence of an approved rule, but the statement adds a message to what the approved [[Clearing-Settlement]] lets the service send. BOK-06 in [[Bank-Day]] already has the statement of midnight. Whoever approves this note approves the one after each pass. Public cases are in [[Service-Setup-Cases]].
 
 **Words.** The *service* is the ordinary service. A *run* is one use of the lab from its start to the end of its follow-up. The *statement* is a list that the service sends to a bank about its own position.
 
@@ -32,7 +32,7 @@ The service opens only if all of these are recorded:
 - one release and one version of its settings, with the calendar of open days and the three windows
 - the list of the banks that take part
 - a store that is empty, with a new number for this run that every record carries
-- for each bank the opening position, which that bank has confirmed with the same amount, currency and time
+- for each bank the opening position, which that bank has confirmed with the same amount, currency and time. This confirms the declaration. The bank books the money only from the notice of BOK-03
 - its key for each bank, and that of each bank, confirmed under KEY-02
 - the link check of KEY-07 with each bank, and the rehearsal under SVC-08
 
@@ -68,20 +68,20 @@ If a bank sends a question again with the same ID, the service answers with what
 
 ## The statement
 
-1. The service makes one for each bank after each pass, also after an empty one and one that it ran late, and one at midnight in Brussels at the end of each calendar day, which it sends by 00:15. That of midnight shows the position for the cut in [[Operating-Day]].
+1. The service makes one for each bank after each pass, also after an empty one and one that it ran late, and one at midnight in Brussels at the end of each calendar day, which it sends by 00:15. That of midnight shows the position for the cut of BOK-06 in [[Bank-Day]].
 2. For each bank the statements are numbered from 1 without a gap. Each names the time up to which it reaches and starts where the one before ended.
-3. It holds the first position, every change since then and the last position. A change shows its settlement ID or funding ID, its amount, whether it came or went, its time and, for a payment, the original references. It holds no name and no account number.
+3. It holds the first position, every change since then and the last position. A change shows its settlement ID or funding ID, its amount, whether it came or went, its time and, for a payment or Return, the references of the item and of the original, as BOK-06 asks. It holds no name and no account number.
 4. The service stores it in one step with the pass or the end of the day, and sends it until the delivery is proven. A repeat has the same number and content.
 5. It is an addition to the notices in [[Clearing-Settlement]] and replaces none of them. It is no answer under MSG-04 and moves no money.
 
 ## What a bank does with it
 
-1. The software compares each statement when it arrives. The number must be the next one, the first position must equal the last one before, and the changes must add up. If not, the bank asks for the missing or faulty statement at once and alerts operations.
+1. The software compares each statement when it arrives. The number must be the next one, the first position must equal the last one before, and the changes must add up. If not, the bank asks for the missing or faulty statement at once and alerts operations. For the statements during the day this is earlier than BOK-06 asks.
 2. If no statement has come 30 minutes after a window or after midnight, the bank asks for it and alerts operations. The question follows the **Outgoing inquiry sequence** in [[Message-Contracts]]: the same ID every 30 minutes until its delivery is proven, and after that the assigned operator decides on any further one. The 30 minutes are a proposed value.
 3. Each change must have a booking with the same settlement ID, and each booking at the service a change. A booking without a change is a conflict under REC-07.
-4. *A payment that arrived and that the bank never heard of.* A statement can overtake its item, so the bank waits one minute. Then it asks the service to deliver the stored item with this settlement ID again and books the money once to suspense under this ID, as **Unmatched money** in [[Message-Contracts]] says. When the item arrives, it debits suspense and credits the payee under SCT-05, or goes on with SCT-06, with the day of the settlement as value date. It never debits its settlement asset a second time for this ID. EXC-01 does not start yet, because the item is on its way and names the payee.
-5. *The item had arrived but was not used,* for example because it was isolated or the bank stopped before it stored it. The bank finishes that case with its two people under MSG-09. A bank confirms the receipt of a notice only when it is stored for good, so that a confirmed notice is never lost with the memory of a machine.
-6. If the item is not there 30 minutes after the question, a person gets the case. If the service says that it cannot deliver the item, EXC-01 begins. The case counts as overdue at the end of the day of settlement. What the bank owes the payee is SCT-10 and SCT-14.
+4. *A payment that arrived and that the bank never heard of.* A statement can overtake its item, so the bank waits one minute. Then it asks the service to deliver the stored item with this settlement ID again and books the money once to suspense under this ID, as **Unmatched money** in [[Message-Contracts]] and BOK-07 say. When the item arrives, it debits suspense and credits the payee under SCT-05 after the check of CHK-10, or goes on with SCT-06, with the day of the settlement as value date. It never debits its settlement asset a second time for this ID. EXC-01 does not start yet, because the item is on its way and names the payee. A Return follows BOK-07. If its amount and references match a payment whose settlement this bank has booked, SCT-06 applies at once from the line. If not, it waits in suspense. [[Bank-Day-Cases]] show a Return that matches and a payment whose item never comes.
+5. *The item had arrived but was not used,* for example because it was isolated or the bank stopped before it stored it. The money stands in suspense meanwhile, as in point 4. If the item is isolated, the bank does not ask for it again. It finishes that case with its two people under MSG-09. A bank confirms the receipt of a notice only when it is stored for good, so that a confirmed notice is never lost with the memory of a machine.
+6. If the item is not there 30 minutes after the question, a person gets the case. If the service says that it cannot deliver the item, or the item has not come by the end of the next open day after the statement, EXC-01 begins, as BOK-07 says. The case counts as overdue at the end of the day of settlement. What the bank owes the payee is SCT-10 and SCT-14.
 7. As long as such a change is open, the bank tells the other bank, which quotes the references, that the money has settled and is not yet credited. It does not know the payee yet. A customer who asks for a missing payment therefore hears that a payment has arrived that is not assigned yet and that the bank is checking it, without a name or an amount. It never answers that nothing arrived.
 8. The bank that sent a payment or a Return uses the same steps if it had no advice of the settlement. It asks for the stored advice and books SCT-05 or SCT-06 when advice and statement agree. If they do not agree, REC-07 applies.
 

@@ -2,6 +2,8 @@
 
 Draft for owner review · 2026-12-30 · Apply the shared evidence and failure rules in [[Business-Specifications]].
 
+For an ordinary euro payment between BE and FR and an account with one private holder, SEE-01 to SEE-06 in [[Payment-View]] take the place of these rules. This note adds what they leave to it.
+
 This note says what a person sees who opens an account online between two statements: the figures, the entries, the open payments and a result that is not known. [[Customer-Information]] owns the notices and the monthly statement. The first login, a lost login, the look of the screen and access through another provider that collects account data are outside this note. Sources and limits are in the part **The view between two statements** of [[Customer-Information-Evidence]]. Public cases are in [[Account-View-Cases]].
 
 **What the view is not.** It moves no money, decides nothing and proves nothing against the customer. It is information that the bank makes available. It does not replace a notice, a statement or the duty to send either.

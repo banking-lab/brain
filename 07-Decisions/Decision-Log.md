@@ -1,5 +1,69 @@
 # Decision log
 
+## 2026-12-30 — Rules for events handed to a person approved
+
+The owner approved the three rules for events that a person must handle in the first release by choosing “Approve the 3 rules”. They are HND-01 to HND-03 in [[Handed-Over-Cases]]. They had passed the independent review recorded below.
+
+The owner was told of these effects, and that the first five carry a legal risk. After the report of a death nobody can order from the account until the bank has checked the report, even if it was false. A payment that waits because of such a report, a stolen login or a stolen key can end unpaid, and the bank answers for it. A stolen login stays blocked even after a false report, until a rule for giving out a new one is approved. If another bank asks for money back, the answer is always no, even if the payee agrees. After a report about the key of the clearing service, a payee gets the money only once the service has confirmed it another way. If a payer reports a wrong payee before the payment is sent, it still goes out. An open case, such as the money of a dead holder, stays where it is until the full rule is approved.
+
+- Owner approved HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
+
+The line covers the three rules and their prerequisites at that revision only. The entry approves no other rule, among them the longer drafts that [[First-Release]] lists for each event, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the rules for events handed to a person
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined HND-01 to HND-03 in [[Handed-Over-Cases]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Handed-Over-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed HND-03 943f34f3a687bfb8e8fe56c4e40d86d2be3a2afe6edcfb82a95e33c5d097c9ef
+
+The line covers the three rules and their prerequisites at that revision only. The owner had not approved the three rules when this was recorded. No builder release follows.
+
+## 2026-12-30 — Rules for the customer side approved
+
+The owner approved 19 rules by choosing “Approve all 19 rules” on the question “Approve the 18 customer rules and the completed contract rule?”. They are NTC-01 to NTC-06 in [[Payment-Notices]], SEE-01 to SEE-06 in [[Payment-View]], CUS-01 to CUS-06 in [[First-Customers]] and INF-01 in [[Account-Contract]], completed with the French order. They had passed the independent review recorded below.
+
+The owner was told of these effects first, and that the first four carry a legal risk. A customer whose order or account is blocked reads the same neutral text and not the true reason. The bank names the payee as the payer typed the name. After a report of a stolen login the orders given with it since then wait, and the bank may owe the loss if one was real and misses its deadline. Only made-up people can get an account, and no other provider can look at an account or start a payment. The payer reads that the bank of the payee has the money and never that the payee was credited. A login is handed over only at the bank, and a customer who is locked out cannot order until the next visit. Five wrong attempts block a login for one hour, and five more until a visit.
+
+- Owner approved NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
+- Owner approved NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
+- Owner approved NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
+- Owner approved SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
+- Owner approved SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
+- Owner approved INF-01 031822b3a6911ca5761320ffb49e05c53ba4aebe6ffcff1db8d28fc556a8ce13
+
+Each line covers the rule and its prerequisites at that revision only. The first five cover the 18 new rules. The entry approves no other rule, among them the longer drafts in [[Customer-Information]], [[Account-View]], [[Account-Opening]], [[First-Logins]] and [[Lost-Logins]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the rules for the customer side
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined NTC-01 to NTC-06 in [[Payment-Notices]], SEE-01 to SEE-06 in [[Payment-View]], CUS-01 to CUS-06 in [[First-Customers]] and the completed INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Customer-Side-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed NTC-01 1487acb420f8d083ed61e45e2f7b1103f2b1e0c2a68f8bcf3ffd3d0a3f5dac49
+- Independent review passed NTC-04 526a789df30f269ff59efc8a4335c6654b3fb2a9ddcb5b9ed2a85ec1e5443da2
+- Independent review passed NTC-06 dbf5ad27ecc7306381e52d4c4d1dd0e5f8b08731e6d1d8d4829b04dbd99c8d54
+- Independent review passed SEE-05 b075cc7a0bb39fbc6fa969e803028ce221143f112f7bc6afb3323d64c240bb99
+- Independent review passed SEE-06 343980330dfdc37af19f20e66dc02a612025edf1254cac686650b4f167623665
+- Independent review passed INF-01 031822b3a6911ca5761320ffb49e05c53ba4aebe6ffcff1db8d28fc556a8ce13
+
+Each line covers the rule and its prerequisites at that revision only. The owner had not approved these rules when this was recorded. No builder release follows.
+
+## 2026-12-30 — Bank's books, day and money approved
+
+The owner approved the ten rules on the bank's books, day and money for an ordinary euro payment between BE and FR by choosing “Approve the 10 rules”. They are BOK-01 to BOK-10 in [[Bank-Day]]. They had passed the independent review recorded below.
+
+The owner was told of these effects, and that the first two carry a legal risk. The bank takes and sends orders although it has too little money at the service, so a payment can fail at 16:00 on the next open day, and the payer then gets the money back with the true reason. Money that arrives without its message waits until the message comes. Two people check the books of each day, and no check stops a payment. If a record is in doubt, the customer still gets a credit on time and the bank carries the amount. If too much was credited, nothing is taken back until a person decides. The service sends a daily statement and a notice of new money. The owner was also told that no law on bookkeeping or on how much money a bank must hold was searched. That search is the task `books-money-law` in the [work queue](../09-Research-Governance/Work-Queue.json).
+
+- Owner approved BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The entry approves no other rule, among them the earlier drafts in [[Bank-Own-Accounts]], [[Operating-Day]] and [[Settlement-Money]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+
+## 2026-12-30 — Independent review of the bank's books, day and money
+
+This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined BOK-01 to BOK-10 in [[Bank-Day]] for an ordinary euro payment between BE and FR. The last readings found nothing that must be fixed first. [[Bank-Day-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
+
+- Independent review passed BOK-05 6436356702d43a01078f49beae06db49aed7c34f1065634f581ee369a0bc1fdf
+
+The line covers the ten rules and their prerequisites at that revision only. The owner had not approved the ten rules when this was recorded. No builder release follows.
+
 ## 2026-12-30 — Rules for setting up a bank approved
 
 The owner approved eight rules by choosing “Approve the 8 rules” on the question “Approve the 8 rules for setting up a bank, its keys and the contract?”. They are SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. They had passed the independent review recorded below.
@@ -7,16 +71,16 @@ The owner approved eight rules by choosing “Approve the 8 rules” on the ques
 The owner was told of these effects first. One person can set up an empty bank alone, and others confirm most steps before it opens, which carries a legal risk. One administrator can stop a bank at once, and restarting needs two people. A message signed with a wrong key is set aside and not rejected, so the payer's money stays bound until people settle it. The present French order on the content of the contract could not be read, so the list may be incomplete for FR. The rules also contain the suggestions of questions 70 and 71 in [[Owner-Choices]], so the approval accepts them. The message to the owner named the first one. It did not name the second one, two people chosen in advance who step in when administrators are missing.
 
 - Owner approved KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
-- Owner approved INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
+- Withdrawn 2026-12-30, because the text of INF-01 changed after the French order was read. Owner approved INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
 
-Each line covers the rule and its prerequisites at that revision only. The entry approves no other rule, among them the drafts in [[Bank-Installation]] and [[Bank-Keys]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
+The owner then supplied the French order in force, and INF-01 was completed with it. Its approval no longer counts. The other seven rules stay approved through KEY-03. Each line covers the rule and its prerequisites at that revision only. The entry approves no other rule, among them the drafts in [[Bank-Installation]] and [[Bank-Keys]], no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
 
 ## 2026-12-30 — Independent review of the rules for setting up a bank
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined SYS-01, SYS-02, SYS-05 and CFG-07 in [[Bank-Administrators]], KEY-01 to KEY-03 in [[Signing-Keys]] and INF-01 in [[Account-Contract]]. The last readings found nothing that must be fixed first. [[Bank-Setup-Review]] owns the scope, the findings, what the owner should know and the known limits. Nothing was executed.
 
 - Independent review passed KEY-03 e46191f6d5613b3e7ff340d7d01e19736931dbbec9b24f5aa94be28cbed16adb
-- Independent review passed INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
+- Withdrawn 2026-12-30, because the text of INF-01 changed after the French order was read. Independent review passed INF-01 b48e182f9099aec0e82ab335394f847ac1028c5d4b043cf211c51777a5193a05
 
 Each line covers the rule and its prerequisites at that revision only. The owner had not approved the eight rules when this was recorded. No builder release follows.
 
@@ -93,9 +157,9 @@ The owner was told of three effects first. The payer can continue after any warn
 - Owner approved R1 411c5497b529f6c88a30d44be8c4257fd1fd7869d9d86bfb6a6777e860608d81
 - Owner approved R2 4ebe958def737ec0d595292db442cc1b6695c01ccc162afdafb7ff2d84749b49
 - Owner approved R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
-- Owner approved MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
-- Owner approved CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
-- Owner approved EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Owner approved MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Owner approved CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Owner approved EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
 
 Each line covers the rule and its prerequisites at that revision only. R1, R2 and R6 together include the 16 rules, MSG-09 the 13 message rules, and CLR-08 also CLR-01 to CLR-07 and CFG-02. The entry approves no other rule, among them CFG-04, ENT-03 to ENT-05 and ENT-10, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The notes still carry the heading of a draft for that reason.
 
@@ -106,9 +170,9 @@ This entry records a review, not an owner decision. Agent reviewers who did not 
 - Independent review passed R1 411c5497b529f6c88a30d44be8c4257fd1fd7869d9d86bfb6a6777e860608d81
 - Independent review passed R2 4ebe958def737ec0d595292db442cc1b6695c01ccc162afdafb7ff2d84749b49
 - Independent review passed R6 386701bc438ab904dedf65bc824269fefb03ccaff2e8a9a45093f4cf0216245f
-- Independent review passed MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
-- Independent review passed CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
-- Independent review passed EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Independent review passed MSG-09 a4211aa68b9e3f9b781e5c06746d4ce4d8c641a1f65060559c890f358272419f
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Independent review passed CLR-08 7a4a2c26395206de4090642bb77ee93ea47bc6f90ee03a6eb097d8b3568f5503
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Independent review passed EXC-01 4d8198ba424f130e03e31d20fa09917e33afe26bc0a5e524a0674b40a87c6e55
 
 Each line covers the rule and its prerequisites at that revision only. The owner had not approved the 16 rules or renewed the three approvals when this was recorded. No builder release follows.
 
@@ -116,7 +180,7 @@ Each line covers the rule and its prerequisites at that revision only. The owner
 
 The owner approved CLR-01 to CLR-08 in [[Clearing-Settlement]] and CFG-02 in [[Bank-Configuration]] by choosing “Approve the nine rules”. The rules had passed the independent review recorded below. The owner was told of three effects first. If the ordinary service is down past midnight, payments on their last day are rejected even if the money was there. Payments of BE go first, so one can fail for money that arrives seconds later. A bank short of money can miss the limit of three days for a Return. The owner was also told that the windows and the order are inventions of this lab, and was pointed to [[Clearing-Rules-Review]] for all effects and limits.
 
-- Owner approved CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Owner approved CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
 
 The line covers CLR-08 and its prerequisites at that revision only, which include CLR-01 to CLR-07 and CFG-02. The other prerequisites were already approved below. It approves no other rule, among them CFG-01, CFG-03 and CFG-04, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval. The two notes still carry the heading of a draft for that reason.
 
@@ -136,7 +200,7 @@ This decision establishes the deployment boundary. Supported release combination
 
 This entry records a review, not an owner decision. Agent reviewers who did not write the rules examined CLR-01 to CLR-08 in [[Clearing-Settlement]] and CFG-02 in [[Bank-Configuration]]. Two of them followed payments through the rewritten text without having seen an earlier version. One compared the external claims with the sources. The last readings found nothing that must be fixed first. [[Clearing-Rules-Review]] owns the findings, what the owner should know and the known limits. Nothing was executed.
 
-- Independent review passed CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Independent review passed CLR-08 a097b7cd1584f584a01ce4b5f0a03350d0ecab5ea7ba7103664d283385ece28b
 
 The line covers CLR-08 and its prerequisites at that revision only, which include CLR-01 to CLR-07 and CFG-02. The owner had not approved these nine rules when this was recorded. No builder release follows.
 
@@ -164,7 +228,7 @@ The third question named only a denied payment. That the bank also asks after it
 
 The owner approved EXC-01, EXC-04, EXC-05, EXC-07 and EXC-08 in [[Payment-Exception-Basics]] at the revisions below by choosing “Approve the five rules”. The rules had passed the second independent review recorded in the next entry. The owner was told of two findings first. The refund despite evidence of consent goes further than one Belgian order and a French recommendation ask. A customer who knowingly approved a payment but was deceived gets no refund, although some French courts are reported to give one. [[Exception-Basics-Review]] lists the other risks and the known limits the owner was pointed to.
 
-- Owner approved EXC-01 d368e8e97f7af17cd6d2fc190da67062916631e48ca43884025804eb730d7211
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Owner approved EXC-01 d368e8e97f7af17cd6d2fc190da67062916631e48ca43884025804eb730d7211
 - Owner approved EXC-04 01cb906b5afa3be83a422e8870b454c59217ef2ff3b96ea254d626f9dab54aa5
 - Owner approved EXC-05 e5343270cf92e3f90fbdb50ce137ed2cc1b83b3994b33a0ffb6b303a3b2b0e01
 - Owner approved EXC-07 e3f3efef3628759572351fb40db883a58dfb5e10f33db3b7b4b9e192d21df61d
@@ -176,7 +240,7 @@ The approval covers these five rules at those revisions only. Their prerequisite
 
 This entry records a review, not an owner decision. After the review below, a search found rulings on payments that a customer denies, see [[Disputed-Consent-Evidence]]. EXC-01, EXC-04, EXC-05, EXC-07 and EXC-08 share one note, and its text was corrected before the owner had answered the request for approval, so that request was withdrawn. A new reader who had seen no earlier version and the source reviewer read the corrected text until nothing was left that must be fixed. [[Exception-Basics-Review]] owns the findings and what the owner should know. Nothing was executed.
 
-- Independent review passed EXC-01 d368e8e97f7af17cd6d2fc190da67062916631e48ca43884025804eb730d7211
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Independent review passed EXC-01 d368e8e97f7af17cd6d2fc190da67062916631e48ca43884025804eb730d7211
 - Independent review passed EXC-04 01cb906b5afa3be83a422e8870b454c59217ef2ff3b96ea254d626f9dab54aa5
 - Independent review passed EXC-05 e5343270cf92e3f90fbdb50ce137ed2cc1b83b3994b33a0ffb6b303a3b2b0e01
 - Independent review passed EXC-07 e3f3efef3628759572351fb40db883a58dfb5e10f33db3b7b4b9e192d21df61d
@@ -212,7 +276,7 @@ No source sets the first and the fourth number. This entry approves no text of E
 
 The owner approved MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]] at the revision below. The choice offered was to approve the 13 rules as reviewed. The rules had passed the independent review recorded in the next entry. [[Message-Rules-Review]] lists the known limits the owner was pointed to.
 
-- Owner approved MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Owner approved MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 
 The approval covers MSG-09 and its prerequisites at that revision only. The nine operational evidence rules among them were already approved below. It approves no other rule that depends on these 13, no legal conclusion, no run and no handoff to builders. Any change to the text, its cases or its mapped sources needs a new review and a new approval.
 
@@ -220,7 +284,7 @@ The approval covers MSG-09 and its prerequisites at that revision only. The nine
 
 This entry records a review, not an owner decision. Five agent reviewers who proposed no wording examined MSG-01 to MSG-09, PRF-01 to PRF-03 and CFG-05 in [[Message-Contracts]] and [[Bank-Configuration]]. Four followed each order, message, request and sum of money from start to finish, the last without having seen an earlier version. One compared the external claims with the scheme documents. The last readings found nothing that must be fixed first. [[Message-Rules-Review]] owns the findings, the readings behind the final text and the known limits. Nothing was executed.
 
-- Independent review passed MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
+- Withdrawn 2026-12-30, replaced by the later approval of this rule set. Independent review passed MSG-09 bdfdda0c604b2e1e7d93f13ac64b8053e7ceee886fae99257fc46172d69aecb6
 
 The line covers MSG-09 and its prerequisites at that revision only. When this review was recorded the owner had not approved these 13 rules. The entry above holds the later approval. The approval of OPS-01 to OPS-09 below is unchanged. No builder release follows.
 

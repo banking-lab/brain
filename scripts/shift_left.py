@@ -176,7 +176,25 @@ def record_problems(fields, files, ids, exists=lambda name: False):
     return problems
 
 
-def check_diff(base, staged=False, root=ROOT):
+def queue_states(text):
+    """Map each task to its state. The handoff check reports a damaged queue."""
+    try:
+        return {t["id"]: t["state"] for t in json.loads(text) if isinstance(t["id"], str)}
+    except (ValueError, TypeError, KeyError):
+        return {}
+
+
+def check_queue(before, after, seen):
+    """Refuse a task that main has finished or removed. A merge of an older branch can bring it back."""
+    if not before:
+        return  # Main has no queue or a damaged one, and this change may repair it.
+    back = [k for k, state in after.items() if before.get(k) == "done" != state or k not in before and seen(k)]
+    if back:
+        raise ValueError("Main has finished or removed these tasks, and this change brings them back: " + ", ".join(back)
+                         + ". Take the row of main. Give further work a task with a new ID.")
+
+
+def check_diff(base, staged=False, root=ROOT, push=False):
     def git(*args):
         run = subprocess.run(["git", "-C", str(root), *args], stdout=subprocess.PIPE,
                              stderr=subprocess.PIPE, text=True, encoding="utf-8")
@@ -193,6 +211,13 @@ def check_diff(base, staged=False, root=ROOT):
     # First, so that a missing record below cannot hide it.
     import approvals
     approvals.warn(root, base, staged)
+    try:
+        approvals.keep(root, base, staged)
+    except approvals.Undone as error:
+        # Someone must read a new text before the owner can answer. The hosted check and the merge refuse it until then.
+        if not push:
+            raise
+        approvals.show_warnings([f"{error} You can push this for a review and the owner's answer. It cannot be merged before."], "Not mergeable")
     import reviewed
     reviewed.check(root, upstream, staged)
     listing = ["ls-files", "-z"] if staged else ["ls-tree", "-r", "-z", "--name-only", "HEAD"]
@@ -206,6 +231,10 @@ def check_diff(base, staged=False, root=ROOT):
     import parallel
     parallel.check_renewals(*({name: read(revision, [name]) for name in parallel.RENEWED}
                               for revision in (base, now)))
+
+    # The history of the base, so that a task that this branch adds itself is no hit.
+    check_queue(queue_states(read(base, [QUEUE])), queue_states(read(now, [QUEUE])),
+                lambda i: bool(git("log", "-1", "--format=%h", f'-G"id": *"{re.escape(i)}"', base, "--", QUEUE)))
 
     def key(fields):
         return tuple(tuple(words(f)) for f in fields)
@@ -297,6 +326,7 @@ def main():
     sub = cmd.add_parser("delivery")
     sub.add_argument("base")
     sub.add_argument("--staged", action="store_true")
+    sub.add_argument("--push", action="store_true", help="only warn about an approval that would end, because a push merges nothing")
     sub = cmd.add_parser("ids", help="next unused IDs and clashes with other branches")
     sub.add_argument("prefixes", nargs="+")
     sub = cmd.add_parser("changes", help="what changed since the recorded challenge of a gap")
@@ -313,7 +343,7 @@ def main():
             raise SystemExit(2)
         return
     if args.command == "delivery":
-        check_diff(args.base, args.staged)
+        check_diff(args.base, args.staged, push=args.push)
         return
     if args.command == "handoff":
         check_handoff(ROOT)

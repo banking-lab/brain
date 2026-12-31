@@ -4,6 +4,8 @@ Draft for owner review · 2026-12-30 · Apply the shared evidence and failure ru
 
 This note follows the people who run a bank: how a day starts, how it is closed, how one operator hands over to the next, and what a month and a year add. The dated steps come from other rules, unless the list says otherwise, and this note puts them in one list so that none is forgotten. The start, the close, the handover and their times are new here. No law was searched for them, because each duty with a legal ground stands in the note that owns it. All choices are proposals. Public cases are in [[Operating-Day-Cases]].
 
+For an ordinary payment between BE and FR in the first release, [[Bank-Day]] comes first. This note serves every other case and what those rules leave open.
+
 **The main idea.** The start and the close are checks and no gates. Payments, freezes, refunds, notices and deadlines go on at any hour and never wait for a person to start or close the day. A check that is not done opens a case and stops nothing by itself. A check that finds an error can stop bookings, but only those that OWN-01 and OWN-04 name.
 
 **Words.**

@@ -17,4 +17,5 @@ Draft for owner review · 2026-12-30 · These five rules say what a bank does wi
 - The split settles nothing. [[Knowledge-Gaps]] keeps G003 and G004 for the full rules. Those keep their text word for word, because the independent model in [[Verification-Model]] keeps a fingerprint of it.
 - With the full rules every result is the same as before the split. If the two texts seem to differ, that is a mistake. The case goes to REVIEW and the texts are corrected.
 - A rule for payments between BE and FR that only mentions what happens at MA depends on the rules here and does not wait. A rule still waits if it has to know who may commit, release or recover, or who bears a difference.
+- For an ordinary payment between BE and FR, BOK-04, BOK-06 and BOK-07 in [[Bank-Day]] come before BKS-06.
 - BKS-06 repeats only what holds for every bank. The comparison of the exchange tickets stays in BKS-03.
