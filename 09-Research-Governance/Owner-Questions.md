@@ -16,7 +16,7 @@ Give each reader one row per question and keep the last result. The result is `p
 
 | Question | Reader | Commit | Revision | Examined | Result | Risks for the owner |
 |---|---|---|---|---|---|---|
-| OQ003 | Reader of the twelfth to fifteenth checks | - | - | - | pending | - |
-| OQ003 | Reviewer of pull request 245 | - | - | - | pending | - |
+| OQ003 | Reader of the twelfth to fifteenth checks | 407e37c | c32b6ff3285aed9cd08694fbeffce43c0f70a49310b088e7b4ccebf565e7a5a6 | The law for BE, FR and MA and the exact words of both options | passed | If the bank pays back, it can lose the whole amount for good, and no highest amount is set. If it pays back, a dishonest payer and payee could get the money twice. If it pays back and a court later says it did not have to, it may not get the money back. Nobody checked whether Moroccan currency rules or the law on loans allow such a payment, and a change in the exchange rate can cost the bank more. If the bank waits, an honest customer can be without the money for months or for good. If it waits and a court later says it had to pay, it can owe more than the amount. |
+| OQ003 | Reviewer of pull request 245 | 407e37c | c32b6ff3285aed9cd08694fbeffce43c0f70a49310b088e7b4ccebf565e7a5a6 | Clear and fair words, and whether each option can become a rule | passed | It is not decided yet who bears a change in the exchange rate at the bank in Morocco. The other risks of this reader stand in the list above |
 
 Keep the rows after the answer. They show what it rested on. A new question gets a new ID, also about the same rules.
