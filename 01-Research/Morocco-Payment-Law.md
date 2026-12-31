@@ -2,7 +2,7 @@
 
 Research finding · 31 December 2026. G003 asks which bank may hold, release or take back money when a payment between MA and BE or FR has a gap in its data, its permission or its order. This note reads the words of the law on each part. It supports [[Resolution-Questions]] Q015 to Q017. No legal opinion, policy or approval.
 
-**Result.** The law answers the core of G003. One choice is left to the bank, how long it waits, and the owner has made it for missing data. Four questions of law stay open. What a bank owes when a payment never arrives is G018. When the payee at MA can use money that arrived, whether an order given online at MA can be withdrawn, and whether a bank at MA may send money back because of missing data, are G019.
+**Result.** The law answers the core of G003. One choice is left to the bank, how long it waits for missing data, and the owner has made it. Four questions of law stay open. What a bank owes when a payment never arrives is G018. When the payee at MA can use money that arrived, whether an order given online at MA can be withdrawn, and whether a bank at MA may send money back because of missing data, are G019.
 
 | Part | Answer | From |
 |---|---|---|
