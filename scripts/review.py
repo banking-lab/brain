@@ -12,7 +12,7 @@ QUESTIONS = {
     "proof": "Which issuer and event prove each state? Separate acceptance, settlement and availability. Try conflicting evidence.",
     "capacity": "Is this a fresh debit or consumption of this order’s own hold? Replay at zero available. Can a second order proceed while unresolved, after either result and across rollover? Check concurrent reservations.",
     "inquiry": "Trace non-delivery, a cached answer, forwarding and silence. Can a query delay restoration or duplicate dispatch?",
-    "recovery": "Reverse result and posting order. Replay after restart. What proves an error, a debt and the right to collect by this method? What prevents double booking?",
+    "recovery": "Reverse result and posting order. Replay after restart. What proves an error, a debt and the right to collect by this method? What prevents double booking? If a sentence gives money back, find every other sentence in any note that can do so for the same payment, and run each pair in both orders with amounts. What if the money is already back?",
     "consent": "Change the payee, limit or route between verification, authorization, receipt and dispatch. When must consent be renewed? Vary the channel, accepted terms and communicated revocation window.",
 }
 CONTROLS = {
@@ -76,6 +76,11 @@ def incomplete(cells):
 LEGAL_TEXT = r"(?:texts?|laws?|codes?|articles?|decrees?|circulars?|dahir|statutes|directives?|guidelines?|regulations?|sources?|S\d{3})"
 CONTAINS = "say|name|mention|state|cover|set|speak|define|give|fix|contain|answer|address|regulate|order"
 PROMPTS = {
+    "Money given back": (
+        (r"\b(refund\w*|re-?credit\w*|restor\w*|releas\w*|payable|return(?:s|ed)?)\b"
+         r"|\b(?:gives?|given|goes|go|gets?|comes?)\b[^.|]{0,40}\bback\b|\bcredits? the (?:[^.|]{1,20} to the )?(?:payer|payee|customer|account|deposit|estate)\b|\blift\w* (?:\w+ ){0,2}hold\b",),
+        "For each sentence that gives money back, find every other sentence in any note that can do so for "
+        "the same payment. Run each pair in both orders with amounts. What if the money is already back?"),
     "Lifecycle review": (
         (r"\b(account|mandate|access|entitlement)s?\b",
          r"\b(freez\w*|froz\w*|close[ds]?|closing|closure|revok\w*|suspend\w*|block\w*)\b"),

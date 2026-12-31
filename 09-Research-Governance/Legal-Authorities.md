@@ -16,7 +16,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E103 | G002 | BE | official | historical | 28 June 2018 adoption | Chamber PDF p. 39 | Justel returned challenge, S083 historical reproduction only |
 | E104 | G002 | FR | index | unconfirmed | L133-10 search excerpt | Légifrance chapter view inaccessible | S082 compilation blocked on retry. E122 verified underlying provision |
 | E105 | G014 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF pp. 229–236 | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
-| E117 | G002 | BE | official | unconfirmed | Through 4 August 2026 | Justel supplied PDF p. 232 | E220 and E222 found no later change in unofficial copies |
+| E117 | G002 | BE | official | applicable | 2026-12-29 | Justel supplied PDF p. 232, through 4 August 2026. E580 shows no later change in any text that Parliament voted | - |
 | E111 | G014 | DE | official | unconfirmed | Rolling edition for comparison | Ministry statute §675y | Compared with Article 89. German law outside both payer jurisdictions |
 | E119 | G014 | EU | official | unconfirmed | Future application | Council text Article 124 | Parliament status confirms signature only. Recheck published edition |
 | E120 | G014 | EU | official | unconfirmed | Future repeal | Article 48 in Council text | Compared successor application in Article 124. Recheck OJ dates |
@@ -26,17 +26,17 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E128 | G014 | FR | reproduction | historical | 2018 translation | Ministry PDF | JORFTEXT000032004939 and article pages blocked. Translation cannot confirm December law |
 | E133 | G014 | FR | official | applicable | 2026-12-29 | DILA LEGI Civil Code article histories, updates and deletion lists | - |
 | E134 | G003 | MA | official | applicable | 2026-12-29 | S066 1–14,19–22,69–85,95–99,227–229 | - |
-| E135 | G003 | MA | official | unconfirmed | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees. December coverage unconfirmed |
-| E136 | G003 | MA | official | unconfirmed | 2021 consolidation | S253 8–10,16–17 | CNASNU guides address freezing only |
+| E135 | G003 | MA | official | historical | 2019 compilation | S250 519–523 | Arabic January 2026 edition agrees, see E164 |
+| E136 | G003 | MA | official | unconfirmed | Edition of 2 September 2021 | S253 8–10,16–17 | S774 shows no vote since on a text that names this law. The texts themselves were not read |
 | E137 | G003 | EU | official | applicable | 2026-12-29 | S077 2(4),61,78–80,87,89 | - |
-| E138 | G003 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
+| E138 | G003 | BE | official | applicable | 2026-12-29 | S186 VII.2 and the articles of Book VII named in E584, through 4 August 2026. E584 shows no later change in any text that Parliament voted | - |
 | E139 | G003 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E140 | G003 | EU | official | applicable | 2026-12-29 | S270 4–13,23 | - |
 | E141 | G003 | MA | official | applicable | 2026-12-29 | S238 1,2,4,8 | - |
 | E157 | G003 | MA | official | unconfirmed | 2009 law | S254 23,43–44 | CNDP current formalities do not certify amendments |
 | E158 | G003 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
-| E159 | G003 | MA | reproduction | unconfirmed | APSF copy | S251 16/W/2026-arts1–3 | CMMB compilation predates amendment |
-| E160 | G003 | MA | reproduction | unconfirmed | CMMB through 2023 | S258 5/W/2017-arts27–29,43,45–47 | APSF amendment does not consolidate other provisions |
+| E159 | G003 | MA | official | unconfirmed | Signed 5 November 2026, applies from its signature | S251 16/W/2026-arts1–3 at Bank Al-Maghrib | Approval order and Official Bulletin required by Law 103-12 Article 24 not found. The Bulletin's site did not answer |
+| E160 | G003 | MA | official | unconfirmed | Compilation to the end of 2023 | S258 5/W/2017-arts27–29,43,45–47, same file as the central bank's S442 | S251 changes Articles 27 and 28. Its approval was not found, see E159. E583 holds the part that both versions share |
 | E161 | G003 | MA | official | applicable | 2026-12-29 | S245 CGI-art15 | - |
 | E162 | G003 | FR | official | unconfirmed | French treaty publication | S246 treaty-art16 | CGI cannot establish treaty entitlement |
 | E163 | G003 | EU | official | applicable | 2026-12-29 | S272 13,19,24,33,35,39 | - |
@@ -46,7 +46,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E174 | G004 | BE | official | unconfirmed | through 4 August | S186 VII.2,Book-VII | Transposition checked. Unofficial December text agrees on VII.2 §1, see [[Belgian-Update-Check]] |
 | E175 | G004 | FR | official | applicable | 2026-12-29 | S204 L133-1-IV,L133-22 | - |
 | E194 | G004 | MA | official | unconfirmed | 2018 letter | S241 LC2018/2-arts2–7 | BAM market index also lists amendments, verify consolidated pricing |
-| E164 | G003 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
+| E164 | G003 | MA | official | applicable | 2026-12-29 | S276 consolidated code of 29 January 2026, p. 144. Law 71.24 of the month before concerns cheques and bills of exchange only. S774 shows no later vote on a text that names the Code | - |
 | E202 | G004 | MA | official | unconfirmed | 29 January 2026 | Arabic consolidated code p 144 | French 2019 compilation agrees, verify later amendments |
 | E165 | G003 | EU | official | applicable | 2026-12-29 | GDPR Chapter V | - |
 | E166 | G003 | BE | official | unconfirmed | Bilateral BE and MA, entry 30 April 2009 | UNTS 2588 Art 12 | OECD status and national ministry searches do not confirm all later treaty changes |
@@ -57,9 +57,9 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E443 | G002 | BE | official | unconfirmed | Adopted texts of laws published through 29 December 2026 | S451 | The list of laws comes from the private index S327. Official issue pages were not requested |
 | E444 | G014 | BE | official | unconfirmed | Adopted texts of laws published through 29 December 2026 | S451 | The list of laws comes from the private index S327. Official issue pages were not requested |
 | E445 | G014 | BE | official | historical | 28 June 2018 adoption | S185 | S186 has the French wording and the unofficial S328 the Dutch wording. The published Dutch text was not read |
-| E223 | G015 | EU | official | unconfirmed | Consolidated 16 November 2026, later amendments not checked | S332 through the EU Publications Office | EUR-Lex page returned a browser challenge |
-| E224 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access |
-| E225 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S335 | Légifrance refused automated access |
+| E223 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E224 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E225 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
 | E226 | G015 | MA | official | unconfirmed | 2021 consolidation | S253 | Guidance S252 covers screening only |
 | E227 | G015 | MA | official | unconfirmed | 2019 consolidation | S250 | No later consolidation found |
 | E229 | G015 | EU | official | applicable | 2026-12-29 | S356 through the EU Publications Office | S051 as adopted gives the same Article 5d and recital 26 |
@@ -67,34 +67,34 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E231 | G015 | BE | reproduction | unconfirmed | Updated to 22 December 2026 | S337 | Official Justel page refused automated access |
 | E232 | G015 | FR | official | unconfirmed | 2022 ruling, later rulings not searched fully | S338 on the court's site | S334 gives the code text it applies |
 | E233 | G015 | FR | official | unconfirmed | 2003 ruling under the 1991 law, later rulings not searched fully | S339 on the court's site | S334 gives the current code text |
-| E241 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access. The text as adopted reads the same in Article 24 |
-| E242 | G015 | EU | official | unconfirmed | Consolidated 16 November 2026, later amendments not checked | S332 through the EU Publications Office | The 2014 text as adopted reads the same in Articles 6 and 7 |
-| E243 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access. S355 applies L523-1 in 2026 |
+| E241 | G015 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E242 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E243 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E247 | G015 | MA | official | unconfirmed | Ministry of Justice text of March 2026 | S350 | The official bulletin file 7485 opened but its text could not be extracted. S357 quotes the same articles |
 | E249 | G015 | BE | reproduction | unconfirmed | 2009 ruling, later rulings not searched fully | S352 in a law review | S336 on the official portal gives the later cited principle |
 | E252 | G015 | FR | reproduction | unconfirmed | 2026 ruling | S355 on a public case law site | The court site was not tried for this ruling |
 | E280 | G016 | FR | reproduction | unconfirmed | 2021 ruling, followed in 2022 and 2024 (E312 and E313) | S370 in full in the Juricaf copy | Court and Légifrance sites refused access |
-| E320 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access. Read in one consolidated edition |
-| E321 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access. No official copy of R. 211‑6 compared |
-| E322 | G015 | FR | reproduction | unconfirmed | Edition of December 2026, unofficial | S377 | Légifrance refused automated access |
+| E320 | G015 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E321 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E322 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
 | E323 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S403 | Official Justel page not retried |
 | E324 | G015 | MA | official | unconfirmed | 2019 consolidation | S250 | No later consolidation found |
-| E325 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S401 | S404 describes the same effect before the 2026 amendment |
+| E325 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S401 copy. See [[Official-Law-Check]] |
 | E326 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S400 | The reform bill was listed by a search but not compared |
 | E327 | G015 | MA | official | unconfirmed | 2023 consolidation | S402 | A second Ministry copy was listed but not compared |
 | E329 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
 | E370 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
-| E371 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S424 applies the same articles |
+| E371 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E372 | G015 | FR | reproduction | unconfirmed | 2022 ruling, later rulings not searched | S424 on a public case law site | The court site was not tried |
 | E373 | G015 | BE | official | unconfirmed | 2019 ruling, later rulings not searched fully | S420 on the official case law portal | S421 is consistent with it |
 | E374 | G015 | BE | official | unconfirmed | 2000 ruling, official summary | S421 on the official case law portal | S420 is consistent with it |
 | E375 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
-| E376 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | Légifrance refused automated access |
+| E376 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E377 | G015 | FR | reproduction | unconfirmed | October 2026 judgment, appeal not checked | S422 on a public case law site | The court site was not tried |
 | E378 | G015 | FR | reproduction | unconfirmed | 2023 ruling, appeal not checked | S423 on a public case law site | The court site was not tried |
 | E379 | G015 | FR | reproduction | unconfirmed | December 2026 ruling, appeal not checked | S425 on a public case law site | S377 gives the article it applies |
 | E380 | G015 | MA | official | unconfirmed | Ministry of Justice text of March 2026 | S350 | S357 quotes the same articles |
-| E381 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E381 | G015 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E390 | G016 | FR | reproduction | historical | 1988 ruling under the old code | S430 in full in the Juricaf copy | S433 follows the same article in 2024 |
 | E391 | G016 | FR | reproduction | historical | 1984 ruling under the old code | S431 in full in the Juricaf copy | S430 takes a narrower view |
 | E392 | G016 | FR | reproduction | unconfirmed | 2017 ruling | S432 in full in the Juricaf copy | Légifrance refused access on earlier attempts |
@@ -103,51 +103,51 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E399 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S373 | Articles 94 and 95. Flanders has its own code, which was not read |
 | E400 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Article XX.32. The official Justel page was not used |
 | E401 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Articles VII.32 and VII.43. The official Justel page was not used |
-| E402 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 | Légifrance refused access on earlier attempts |
-| E403 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 73 and 79. National law applies them |
-| E404 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Article 477. Légifrance refused access on earlier attempts |
+| E402 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
+| E403 | G016 | EU | official | applicable | 2026-12-29 | S077, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]]. National law applies them |
+| E404 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E405 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 490, 490/2 and 499/4. The official Justel page was not used |
-| E406 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
-| E407 | G017 | FR | reproduction | unconfirmed | Edition of 29 December 2026, unofficial | S377 | Articles L622-3 and L631-14. Légifrance refused access on earlier attempts |
+| E406 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
+| E407 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
 | E386 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
-| E560 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | None found that says otherwise |
-| E573 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | None found that says otherwise |
-| E383 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | S355 quotes L211-2 |
-| E422 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
-| E460 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
-| E461 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
+| E560 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E573 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E383 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E422 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E460 | G015 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E461 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E462 | G015 | BE | reproduction | unconfirmed | Unofficial text read on 29 December 2026 | S337 | Official Justel page not retried |
-| E463 | G015 | FR | reproduction | unconfirmed | Edition 19 December 2026, unofficial | S334 | No second source was read |
-| E474 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
-| E475 | G015 | EU | official | unconfirmed | Consolidated 16 November 2026, later amendments not searched | S332 through the EU Publications Office | EUR-Lex refused automated access |
-| E530 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
-| E531 | G015 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 from codes.droit.org | Unofficial reproduction |
-| E384 | G015 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused automated access |
-| E385 | G015 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
-| E408 | G016 | EU | official | unconfirmed | Consolidated 17 January 2025 | S077 | Articles 64, 71, 72 and 74. National law applies them |
+| E463 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E474 | G015 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E475 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E530 | G015 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E531 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E384 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
+| E385 | G015 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E408 | G016 | EU | official | applicable | 2026-12-29 | S077, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]]. National law applies them |
 | E409 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 4 August 2026 | S371 | Articles VII.41, VII.42 and VII.44. The official Justel page was not used |
-| E410 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 | Articles L133-19, L133-23 and L133-24. Légifrance refused access on earlier attempts |
+| E410 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
 | E411 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 2005, 2008 and 2009. The official Justel page was not used |
-| E412 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 1156, 2005, 2008 and 2009. Légifrance refused access on earlier attempts |
+| E412 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E414 | G016 | MA | official | unconfirmed | 2019 consolidation | S250 | Articles 509, 510, 519, 560 to 574, 584, 690 and 691. Complete list of later changes not confirmed |
 | E415 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Articles 417-1, 417-2, 794, 795, 798, 800 and 806 to 808. No newer consolidation found |
-| E418 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 730-3 and 1342-3. Légifrance refused access on earlier attempts |
+| E418 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E419 | G016 | MA | official | unconfirmed | 2021 consolidation | S380 | Article 240. No newer consolidation found |
 | E421 | G016 | EU | official | applicable | 2026-12-29 | S051 euro area credit institution after October 2025 | S069, question 60, is the Commission's own reading of the same article |
 | E425 | G016 | MA | official | unconfirmed | Collection updated to the end of 2023. Circular in force since 19 September 2019 | S442 | Articles 38, 40, 41, 43 and 55 to 58 of the model. The scanned Official Bulletin no. 6814 on the central bank's site agrees where compared, in circular Articles 1 to 4 and model Articles 20 to 28 and 57 to 66. Later changes not confirmed |
 | E426 | G016 | MA | official | unconfirmed | Collection updated to the end of 2023. Signed 19 May 2022, applicable after six months | S442 | Articles 5 to 8. Later changes not confirmed |
 | E427 | G017 | MA | official | unconfirmed | Collection updated to the end of 2023. Circular in force since 19 September 2019 | S442 | Articles 15 to 20 and 24 of the model. The scanned Official Bulletin no. 6814 on the central bank's site agrees on Article 24. Articles 15 to 19 were not compared. Later changes not confirmed |
-| E470 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 587, 600, 757 and 758-3. Légifrance refused access on earlier attempts |
+| E470 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E472 | G016 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 September 2021 and 1 July 2022 | S406 | Articles 3.148, 3.150, 3.159 and 4.17. The official Justel page was not used |
 | E476 | G016 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 July 2022 | S406 | Article 4.65 §§2 and 3. The official Justel page was not used |
 | E497 | G017 | FR | reproduction | unconfirmed | 2019 ruling, published in the Bulletin | S463 in full in the Juricaf copy | No later contrary ruling found in two searches. Légifrance refused access on earlier attempts |
 | E498 | G017 | FR | reproduction | unconfirmed | 2011 ruling under the 1992 decree | S464 in full in the Juricaf copy | R. 211‑22 of S334 keeps the rule on service |
-| E499 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 | Unofficial copy of R. 162‑4, R. 162‑9 and R. 211‑22 |
-| E500 | G017 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 | Unofficial copy of Articles 815-17 and 1538 |
-| E512 | G017 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E499 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
+| E500 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
+| E512 | G017 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E513 | G017 | BE | reproduction | unconfirmed | Unofficial text updated to 22 December 2026 | S337 | Articles 1452 and 1514. The official Justel page was not used |
 | E514 | G017 | BE | reproduction | unconfirmed | Unofficial text, in force since 1 January 2020 | S400 | Article 10. The official Justel page was not used |
-| E515 | G016 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 | Unofficial copy of Article 815-17 |
+| E515 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E532 | G017 | FR | reproduction | unconfirmed | 2009 ruling, published in the Bulletin | S468 in full in the Juricaf copy | S463 of 2019 leaves room for the rules between spouses. No later contrary ruling was found |
 | E533 | G017 | FR | reproduction | unconfirmed | 2001 ruling | S469 in the Juricaf copy | Article 1415 of S378 keeps the rule |
 | E484 | G016 | FR | reproduction | unconfirmed | Text as amended in 2019 | S457 from the guarantee fund | Article 6, IV. Légifrance refused access |
@@ -156,8 +156,8 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E416 | G016 | MA | reproduction | unconfirmed | 2012 rulings, further appeal not checked | S440 | Nos. 768 and 420 of 2012. Read on a private site |
 | E281 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | S186 is the official consolidation to the same date. An independent reviewer found the same text in the articles used |
 | E282 | G016 | BE | reproduction | historical | 2006 ruling under the 1997 law | S374 in the publishing journal | S375 reports the same facts. Later rulings not found in two searches |
-| E284 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Légifrance refused access on the pages tried |
-| E285 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Légifrance refused access on the pages tried |
+| E284 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
+| E285 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E286 | G016 | BE | reproduction | unconfirmed | Updated to 2 April 2026, unofficial | S372 | Official portal not retried. It refused access for G015 |
 | E287 | G016 | BE | reproduction | unconfirmed | Updated to 2 April 2026, unofficial. Regional rules not reviewed | S373 | S376 describes the same duty in practice |
 | E288 | G016 | MA | official | unconfirmed | 2019 consolidation. A 2026 law on cheques found, complete list of later changes not confirmed | S250 | S392 and S393 checked for later changes |
@@ -169,8 +169,8 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E302 | G016 | FR | reproduction | unconfirmed | 2010 ruling | S388 in the Juricaf copy | No later confirmation found |
 | E312 | G016 | FR | reproduction | unconfirmed | 2022 ruling, partly quashed in 2024 | S396 in the Juricaf copy | The quashing covers incoming credits only |
 | E313 | G016 | FR | reproduction | unconfirmed | 2024 ruling, later appeal ruling not found | S397 in the Juricaf copy | Court and Légifrance sites refused access |
-| E314 | G016 | EU | official | unconfirmed | 2015 text as adopted, later amendments not checked | S398 through the EU Publications Office | Applies to cross-border cases |
-| E315 | G016 | FR | reproduction | unconfirmed | Edition of 29 December 2026 | S335 in an unofficial edition | Légifrance refused access |
+| E314 | G016 | EU | official | applicable | 2026-12-29 | S398, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
+| E315 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
 | E316 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026 | S371 in an unofficial edition | The official Justel page was not used |
 | E330 | G017 | BE | reproduction | unconfirmed | Unofficial, in force since 2023 | S405 | The official Justel page was not used |
 | E331 | G017 | BE | reproduction | unconfirmed | Unofficial, in force since 1 July 2022 | S406 | The official page was not used. Compared with the repealed Article 1240ter |
@@ -178,36 +178,36 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E333 | G017 | FR | reproduction | historical | 1992 ruling under the old code | S408 in full in the Juricaf copy | Article 1310 of S378 keeps the rule. Légifrance refused access on earlier attempts |
 | E334 | G017 | FR | reproduction | historical | 1999 ruling under the old code | S409 in full in the Juricaf copy | It cites the 1990 ruling. Légifrance refused access on earlier attempts |
 | E335 | G017 | FR | reproduction | unconfirmed | 2009 ruling | S410 in full in the Juricaf copy | No later contrary ruling found in one search. Légifrance refused access on earlier attempts |
-| E342 | G017 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 427 and 1309 to 1311. Légifrance refused access on earlier attempts |
+| E342 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E343 | G017 | MA | reproduction | unconfirmed | Consolidated 18 March 2021 | S380 from the ministry site | Articles 153 and 801 conflict. No later version compared |
 | E344 | G017 | MA | reproduction | unconfirmed | Consolidated 19 December 2019 | S250 from the ministry site | Articles 490, 503 and 521. Changes of 2026 not compared in full |
 | E345 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S373 | Federal text. Regional versions were not compared |
 | E351 | G017 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Article XX.110 for a co-holder. The official page was not used |
-| E352 | G017 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Article L641-9 for a co-holder. Légifrance refused access on earlier attempts |
-| E353 | G017 | FR | reproduction | unconfirmed | Unofficial edition | S335 | Article L133-8 for a co-holder. Légifrance refused access on earlier attempts |
-| E356 | G016 | FR | reproduction | unconfirmed | Edition 25 December 2026, unofficial | S378 | Articles 444, 730-4 and 1939. Légifrance refused access on earlier attempts |
+| E352 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
+| E353 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |
+| E356 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E357 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Articles 492/3, 493 and 1939. The official Justel page was not used |
-| E358 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Article L641-9 as changed in 2022. Légifrance refused access on earlier attempts |
+| E358 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
 | E359 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Article XX.110, paragraph 3. The official page was not used |
 | E362 | G016 | MA | reproduction | unconfirmed | Consolidated 4 February 2016 | S417 from the ministry site | Articles 212 to 228. Amendments after 2016 were not checked |
 | E363 | G016 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Article 1940. The official Justel page was not used |
 | E364 | G016 | BE | reproduction | unconfirmed | Updated to 4 August 2026, unofficial | S371 | Articles XX.111 and XX.112. The official page was not used |
-| E365 | G016 | FR | reproduction | unconfirmed | Edition 29 December 2026, unofficial | S377 | Articles L622-13, L632-1 and L632-2. Légifrance refused access on earlier attempts |
+| E365 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S377 copy. See [[Official-Law-Check]] |
 | E366 | G016 | MA | reproduction | unconfirmed | Consolidated 19 December 2019 | S250 from the ministry site | Articles 712 to 715. Later changes not compared in full |
 | E367 | G017 | EU | official | applicable | 2026-12-29 | S077 Article 80 | - |
 | E368 | G017 | MA | reproduction | unconfirmed | Consolidated 4 February 2016 | S417 from the ministry site | Article 275. Amendments after 2016 were not checked |
 | E369 | G017 | BE | reproduction | unconfirmed | Unofficial, updated to 2 April 2026 | S372 | Article 499/7. The official Justel page was not used |
-| E535 | G017 | EU | official | unconfirmed | Consolidated 1 May 2025, later amendments not searched | S346 through the EU Publications Office | EUR-Lex refused automated access |
+| E535 | G017 | EU | official | applicable | 2026-12-29 | S346, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E536 | G017 | BE | reproduction | unconfirmed | Text shown as in force since 1 January 2023, later changes not searched | S474 unofficial consolidation | S227 is the official enacted text of the same book |
 | E537 | G017 | BE | reproduction | unconfirmed | Text shown as in force since 1 January 2023, later changes not searched | S474 unofficial consolidation | S227 is the official enacted text of the same book |
 | E538 | G017 | BE | reproduction | unconfirmed | Articles 14 and 15 as changed in 2011, later changes not searched | S475 unofficial consolidation | Official text not opened |
-| E539 | G017 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 unofficial reproduction | S204 official archive holds the same articles, checked under E133 |
-| E555 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S334 unofficial reproduction | Légifrance refused automated access |
+| E539 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
+| E555 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E556 | G017 | MA | official | unconfirmed | Consolidated 18 March 2021, later amendments not reviewed | Copy saved earlier on this date from the ministry's portal, which refused a later connection | WIPO Lex link returned a web page and not the text |
 | E557 | G016 | FR | reproduction | historical | Ruling of 2011 on its own facts | S480 Juricaf copy | Official site not opened. S347 cites the same article for bank accounts |
-| E559 | G016 | FR | reproduction | unconfirmed | Edition of 25 December 2026 | S378 | Unofficial copy of Article 882 |
+| E559 | G016 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S378 copy. See [[Official-Law-Check]] |
 | E563 | G017 | FR | reproduction | historical | Ruling of 2010 under the old consumer code | S483 copy of the French commission | Later appeal not checked |
-| E564 | G017 | FR | reproduction | unconfirmed | Edition of 19 December 2026 | S484 | Unofficial copy of named articles |
+| E564 | G017 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Read in the official text. See [[Official-Law-Check]] |
 | E565 | G017 | FR | reproduction | historical | Ruling of 2009 under the old consumer code | S490 copy of the French commission | Later appeal not checked |
 | E572 | G017 | FR | reproduction | historical | Ruling of 2009 under the old consumer code | S490 copy of the French commission | Later appeal not checked |
 | E567 | G017 | BE | reproduction | unconfirmed | Consolidation read on 29 December 2026 | S486 | Unofficial French text |
@@ -216,3 +216,26 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E542 | G017 | FR | reproduction | historical | Ruling on its own facts | S476 Juricaf copy | Official site not opened |
 | E543 | G017 | FR | reproduction | historical | Ruling on its own facts | S477 Juricaf copy | Official site not opened |
 | E544 | G017 | FR | reproduction | historical | Ruling on its own facts | S478 Juricaf copy | Official site not opened |
+| E581 | G003 | MA | official | unconfirmed | Signed 20 December 2024, applies from its signature | S772 3/W/2024 at Bank Al-Maghrib | Approval order not found. It leaves Articles 27 to 29 alone |
+| E582 | G003 | MA | index | unconfirmed | Titles voted through 29 December 2026 | S774 | The House of Representatives refused automated reading |
+| E583 | G003 | MA | official | applicable | 2026-12-29 | S258 5/W/2017 Article 29, and of Article 27 the payer's name and address or other identifying detail, the account or reference and the purpose. S251 and S772 leave these as they are, and S773 shows no other change | - |
+| E579 | G002 | EU | official | applicable | 2026-12-29 | S770 Article 5a(4)(b), (5) and (6). S760 lists no later amending act. In force for sending by banks of the euro area since 9 October 2025 | - |
+| E580 | G002 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E584 | G003 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
+| E585 | G002 | EU | official | unconfirmed | Future application | Council text Articles 52, 120 and 124 | Signed on 16 December 2026, not found as published. Article 5a stays as it is |
+| E586 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
+| E587 | G003 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |
+| E588 | G003 | BE | official | applicable | 2026-12-29 | S186 through 4 August 2026. E584 shows no later change in any text that Parliament voted | - |
+| E589 | G003 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
+| E590 | G003 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
+| E591 | G003 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E592 | G018 | EU | official | applicable | 2026-12-29 | S077, consolidated edition of 17 January 2025 | - |
+| E593 | G018 | BE | official | applicable | 2026-12-29 | S186 through 4 August 2026. [[Belgian-Bill-Check]] shows no later change in any text that Parliament voted | - |
+| E594 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
+| E595 | G018 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
+| E596 | G003 | EU | official | applicable | 2026-12-29 | S776, applicable since 30 December 2024. The Publications Office lists no amendment and two corrections, of the German title and the Spanish text | - |
+| E597 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E598 | G019 | MA | official | applicable | 2026-12-29 | S276, edition of 29 January 2026. E582 shows no later title that names the Code | - |
+| E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of January 2026 was not read for these two articles |
+| E600 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
+| E601 | G019 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |

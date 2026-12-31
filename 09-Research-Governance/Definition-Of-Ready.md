@@ -18,17 +18,36 @@ For discretionary choices inspect the dated comparison required by [[Decision-Re
 - Run the scoped check in [[Draft-Review]]. Inspect the prose it identifies and resolve missing prerequisites and case evidence.
 - Trace the public examples and their asserted outcomes to each rule in the set. Record objections and resolution evidence. Only observed execution may be reported as a test result.
 - Run the workflow in [[Research-Methodology]]. For example, `python3 scripts/research.py --ready INS-07` prints the included IDs, revision and blockers. Record independent review only when it occurred. Owner approval must be explicit and cover that exact set.
+- Ask the owner only after every reader has returned a written result for the exact revisions that the question covers. List each reader with the commit, the revision and what that reader examined, also for parts that somebody else wrote. A pass of an earlier text does not count until its reader confirms the final one. If the text changes after the question, tell the owner what is new and ask again.
 
 ## Record an actual decision
 
-In the dated [[Decision-Log]] entry identify the reviewer, owner decision, rationale, evidence and exact scope. After independent review or approval respectively, record the applicable line with the placeholders replaced. These lines illustrate the format only.
+In the dated [[Decision-Log]] entry identify the reviewer, owner decision, rationale, evidence and exact scope. After independent review or approval respectively, record the applicable line with the placeholders replaced. For a review follow **Record a review** in [[Blocker-Resolution]]. These lines illustrate the format only.
 
 ```text
 - Independent review passed RULE_ID REVISION
 - Owner approved RULE_ID REVISION
 ```
 
-The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Remove an active attestation on withdrawal by marking the historical line withdrawn and record the reason. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
+The revision printed by the command covers the rule and prerequisite rows, owning and public example notes and mapped source rows with their citing domain notes. A change to those inputs requires a new review and decision. Re-evaluate indirect changes to prose, business decisions and external evidence manually. The digest detects edits, not reviewer identity. The checker cannot authorize a handoff.
+
+## End an approval
+
+An approval counts while the log holds its line and its review line for the revision that the present files give. The delivery check refuses a change that undoes an approval which counts on main. If it stops yours, take the first of these that fits:
+
+1. Undo that part. A remark in the row of a mapped source counts, and so does another link to that source in any note outside the decision and governance folders. To say who read a source or where else it is used, write its number, without the link, in a note that no approval covers, or in the pull request.
+2. If the content must change, get a new review of the new text and the owner's own answer to it. Push the text first, so that both can read it. `finish.py` then warns and opens the pull request, and its hosted check fails until the answer is recorded. Add both as new lines. Keep the old ones and mark them as withdrawn, so that they cannot count again if the old text returns. The log starts with the newest entry, so compare the revision and not the place of a line. A new checking date in the row of a mapped source counts as a change too. If you checked a source again and it is the same, record that in [[Source-Rechecks]] instead.
+3. If the approval must end before that, keep its line and put the date and the reason before it as shown here. One edit can end several approvals, and each needs its own line. Tell the owner in the pull request and in the same turn:
+
+```text
+- Withdrawn YYYY-MM-DD, REASON. Owner approved RULE_ID REVISION
+```
+
+Mark a review line in the same way. The check wants a date that has come and a reason of at least three words, and it refuses taking a mark off. An approval that the owner gives again needs a new line. A script cannot tell a harmless remark from a new limit of a source, so the whole row counts towards the revision.
+
+## Move on with a careful result
+
+Where finished research found no clear legal answer, the owner may pick a careful lab result. [[Careful-Results]] holds the method, the table and the conditions. Run `python3 -B scripts/research.py --design RULE` with the actual ID. Exit 0 means that the set is reviewed, approved and complete apart from legal questions that such a result covers. It is good for design only. --ready still names the open question and the mark, and stays blocked. A design must show the mark wherever it uses the rule.
 
 ## Separate assessments
 

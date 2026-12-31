@@ -1,6 +1,6 @@
 """Offline Banking Lab research inventory and scoped readiness checks."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -10,22 +10,23 @@ import sys
 if __package__:
     from . import spec_checks, spec_mutations
     from .blockers import Blockers, COMMANDS
-    from .decision_research import DecisionResearch
+    from .decision_research import DecisionResearch, RULE
+    from .careful import Careful, MARK
     from .dimensions import Dimensions
     from .review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 else:
     import spec_checks, spec_mutations
     from blockers import Blockers, COMMANDS
-    from decision_research import DecisionResearch
+    from decision_research import DecisionResearch, RULE
+    from careful import Careful, MARK
     from dimensions import Dimensions
     from review import CONTROLS, QUESTIONS, UNSEARCHED, case_rows, cues, draft_questions, example_notes, incomplete, print_prompts
 
 ROOT = Path(__file__).resolve().parents[1]
-RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 URL = re.compile(r"\]\((https?://[^)]+)\)")
 AREAS = ("00-Vision", "01-Research", "02-Domain-Knowledge", "03-Product-Requirements",
          "04-Architecture", "05-Specifications", "06-Evaluation-Strategy", "08-Roadmap")
-SKILLS = "ingest-directive shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
+SKILLS = "ingest-directive manage-product shift-left research-law interpret-law review-contracts challenge-legal-opinion assess-legal-risk research-technology research-domain verify-sources extract-business-rules review-specification analyze-gaps analyze-impact assess-readiness classify-uncertainty assess-evidence-sufficiency research-implementations design-experiment challenge-hypotheses resolve-blocker".split()
 
 # Shaped like rule IDs in these notes but naming something else.
 NON_RULES = {
@@ -40,6 +41,13 @@ ID = re.compile(r"\b(?:" + RULE + r"|[SG][0-9]{3,})\b")
 
 def items(cell):
     return set() if cell == "-" else set(cell.split())
+
+
+def widest(roots):
+    """Name the rules that most others depend on. A rule can wait for several, so freeing one of them may free nothing."""
+    count = Counter(rule for group in roots for rule in group)
+    top = sorted(count, key=lambda rule: (-count[rule], rule))[:3]
+    return f" Most depend on {', '.join(f'{rule} ({count[rule]})' for rule in top)}." if top else ""
 
 
 def closure(seeds, edges):
@@ -101,6 +109,7 @@ class Audit:
         self.decisions = DecisionResearch(self)
         self.blockers = Blockers(self)
         self.dimensions = Dimensions(self)
+        self.careful = Careful(self)
         self.verification = None
         if not self.errors and (self.defs.keys() & spec_checks.ROOTS.keys()
                                 or (self.gov / "Verification-Model.md").exists()):
@@ -152,8 +161,56 @@ class Audit:
             data[key] = cells[1:]
         return data
 
+    def source_revision(self, key):
+        """Name the present row of a source. A recheck counts only for the row that its reader compared."""
+        return sha256("\n".join([key, *self.sources[key]]).encode()).hexdigest()
+
+    def rechecks(self):
+        """Read who opened a source again without a reason to change its row. Rows of earlier texts stay as history.
+
+        A doubtful record must never leave a changed source in use, so only an unchanged result needs the exact row."""
+        confirmed, changed = {}, {}
+        # Files from before this table have none. The vault check stops its removal, and approvals.py the removal of a row.
+        path = self.gov / "Source-Rechecks.md"
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        table = self.table("Source-Rechecks", "Recheck", 6) if text else {}
+        for number, line in enumerate(text.splitlines(), 1):
+            if not line.startswith("|") and "|" in line and re.search(r"\bS\d+ +\d{4}-\d\d?-\d\d?\b", line) or (
+                    re.search(r"[0-9a-f]{64}", line) and line.strip("| ").split("|")[0].strip() not in table):
+                self.errors.append(f"Source-Rechecks:{number} looks like a record but is no row of the table")
+        present = {self.source_revision(key): key for key in self.sources} if table else {}
+        self.old_rechecks = []
+        for key, (reader, result, revision, compared, finding) in table.items():
+            source, _, day = key.partition(" ")
+            try:
+                when = date.fromisoformat(day)
+                if when > self.today or source not in self.sources or day != when.isoformat():
+                    raise ValueError
+            except ValueError:
+                self.errors.append(f"Source-Rechecks {key} needs a registered source and a date that has come, as in S001 2027-01-28")
+                continue
+            if result not in {"unchanged", "changed", "unavailable", "withdrawn"} or not re.fullmatch("[0-9a-f]{64}", revision):
+                self.errors.append(f"Source-Rechecks {key} invalid result or revision")
+                continue
+            if "-" in (reader, compared, finding):
+                self.errors.append(f"Source-Rechecks {key} must name the reader, the passages compared and the finding")
+                continue
+            if present.get(revision, source) != source:
+                self.errors.append(f"Source-Rechecks {key} holds the revision of {present[revision]}")
+                continue
+            exact = revision in present
+            if not exact:
+                self.old_rechecks.append(key)
+            if result == "changed" and (exact or self.sources[source][1] < day):
+                changed[source] = max(when, changed.get(source, when))
+            elif result == "unchanged" and exact:
+                confirmed[source] = max(when, confirmed.get(source, when))
+        return confirmed, changed
+
     def check_sources(self):
         registered = set()
+        confirmed, changed = self.rechecks()
+        self.due = {}
         for key, (label, checked, days, status, scope) in self.sources.items():
             link = URL.findall(label)
             if not re.fullmatch(r"S[0-9]{3,}", key) or len(link) != 1:
@@ -183,7 +240,8 @@ class Audit:
                 when = date.fromisoformat(checked)
                 if when > self.today:
                     raise ValueError
-                due = when + timedelta(days=int(days))
+                due = max(when, confirmed.get(key, when)) + timedelta(days=int(days))
+                self.due[key] = f"{due}, last recheck {confirmed.get(key, 'none')}"
             except (ValueError, OverflowError):
                 self.errors.append(f"{key} invalid checked date or review interval")
                 continue
@@ -193,6 +251,9 @@ class Audit:
                 self.source_issues[key] = status
             if self.today >= due:
                 self.source_issues[key] = f"review due {due}"
+            # Only a new row answers this. A later look that finds nothing new does not.
+            if key in changed:
+                self.source_issues[key] = f"content changed, found {changed[key]}"
             if status == "verified" and (scope == "-" or checked == "-"):
                 self.errors.append(f"{key} verified without scope")
         for url in sorted(self.urls.keys() - registered):
@@ -262,7 +323,7 @@ class Audit:
 
         for rid in sorted(self.drafts.keys() & self.matrix.keys()):
             _, text = self.drafts[rid]
-            required = cues(text) | {"outcome"}
+            required = cues(MARK.sub("", text)) | {"outcome"}
             if self.matrix[rid][1] in {"external", "mixed"}:
                 required.add("authority")
             self.missing[rid] = required - covered[rid]
@@ -364,6 +425,14 @@ class Audit:
                 "open_gaps": {"direct": sorted(near), "only_via_prerequisites": dict(sorted(via.items())),
                               "evidence_records": sorted(recorded), "survey_background": sorted(sources - recorded)}}
 
+    def waiting(self):
+        """Return the rules that no open gap names but that depend on one it names, each with those rules.
+
+        They count as blocked too. A total per gap that leaves them out looks small while most of the rules wait."""
+        named = {r for r in self.defs if self.blocks[r] & self.gaps.keys()}
+        found = {r: closure([r], self.dependencies) & named for r in self.defs.keys() - named}
+        return {r: roots for r, roots in found.items() if roots}
+
     def print_forms(self, sources):
         """Ask by source form. The rule's wording cannot show that its source is a scan."""
         marked = sorted(s for s in sources if self.forms.get(s, set()) & {"scan", "amending"})
@@ -393,7 +462,8 @@ class Audit:
 
     def verified_inputs(self, rid):
         """List what the verification part of an attested revision rests on."""
-        return [part for groups in [self.verified_groups(rid)] if groups for part in self.verification.parts(groups)]
+        return [part for groups in [self.verified_groups(rid)] if groups
+                for part in self.verification.parts(groups, closure([rid], self.dependencies))]
 
     def revision(self, rid):
         return sha256("\n".join(text for *_, texts in self.inputs(rid) for text in texts).encode()).hexdigest()
@@ -405,7 +475,7 @@ class Audit:
     def attested(self, rid):
         """Return the revision that a review or approval names."""
         revision, groups = self.revision(rid), self.verified_groups(rid)
-        return spec_checks.digest(revision + self.verification.fingerprint(groups)) if groups else revision
+        return spec_checks.digest(revision + self.verification.fingerprint(groups, closure([rid], self.dependencies))) if groups else revision
 
     def control_cases(self, rid):
         scope = sorted(closure([rid], self.dependencies))
@@ -433,6 +503,11 @@ class Audit:
                 reasons.append(f"missing {label.lower()} for this revision")
         return revision, reasons
 
+    def ready(self):
+        """Return the rules that pass. Without an approval line none can, and working out every other revision takes minutes."""
+        named = {line.split()[3] for line in self.log.splitlines() if re.match(r"- Owner approved \S+ ", line)}
+        return [rid for rid in self.defs if rid in named and not self.readiness(rid)[1]]
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -449,6 +524,8 @@ def main(argv=None):
     mode.add_argument("--controls", metavar="RULE",
                       help="locate operational cases within one rule and its prerequisites")
     mode.add_argument("--ready", metavar="RULE")
+    mode.add_argument("--design", metavar="RULE",
+                      help="check whether a rule can move on with careful results that are not legally confirmed")
     mode.add_argument("--review", nargs="?", const="*", metavar="RULE",
                       help="review all drafts or one rule and its prerequisites before approval")
     for flag in ("invariants", "mutations"):
@@ -564,6 +641,8 @@ def main(argv=None):
             print("Open gaps with an Evidence-Search record of it:", ", ".join(gaps["evidence_records"]) or "none found")
             print("Background in a survey for open gaps:", ", ".join(gaps["survey_background"]) or "none found")
             audit.print_forms({key})
+            print("Next check due:", audit.due.get(key, "unknown"))
+            print("Revision of this row for Source-Rechecks:", audit.source_revision(key))
         for rid, flags in links["direct_flags"].items():
             print(f"Direct flags {rid}:", ", ".join(flags))
         print("Named or cited in domain notes:", ", ".join(links["named_or_cited_in"]) or "none found")
@@ -575,6 +654,10 @@ def main(argv=None):
             print(f"{name}:", ", ".join(links[name]) or "none found")
         print("Unlinked rules are leads, not dependencies. " + UNSEARCHED)
         return 0
+    if args.design:
+        if args.design not in audit.defs:
+            parser.error("unknown rule")
+        return 0 if audit.careful.report(args.design, closure([args.design], audit.dependencies)) else 2
     if args.ready:
         if args.ready not in audit.defs:
             parser.error("unknown rule")
@@ -594,22 +677,29 @@ def main(argv=None):
                   or audit.blockers.interpretation.tasks(gap) else "recorded", "| --interpret", gap)
         print("BLOCKED\n" + "\n".join(reasons) if reasons else "Recorded checks passed. Confirm human authorization before handoff.")
         return 2 if reasons else 0
+    waiting = audit.waiting()
     for gap in sorted(audit.gaps):
         route, flags = audit.decisions.check(gap)
         status = audit.blockers.register[gap][3] if gap in audit.blockers.register else "unclassified"
         tasks, waits = audit.blockers.work(gap)
         challenge = "pending" if gap not in audit.blockers.register or audit.blockers.review_flags(gap) else "recorded"
-        print(f"{gap} {route} / {status} | challenge: {challenge} | research blockers: {len(flags)} | work: {len(tasks)} | dependencies: {len(waits)} | --work {gap} | --resolve {gap}")
+        named = {r for r in audit.defs if gap in audit.blocks[r]}
+        through = sum(bool(roots & named) for roots in waiting.values())
+        print(f"{gap} {route} / {status} | challenge: {challenge} | research blockers: {len(flags)} | work: {len(tasks)} | dependencies: {len(waits)} | rules: {len(named)} and {through} through them | --work {gap} | --resolve {gap}")
     if args.details:
         for key, problem in sorted(audit.source_issues.items()):
             print(key, problem)
         for key in sorted(audit.defs):
             print(key, ", ".join(sorted(audit.blocks[key])) or "no direct evidence flags")
+    print(f"Rules named by an open gap: {sum(bool(audit.blocks[r] & audit.gaps.keys()) for r in audit.defs)}. "
+          f"Rules that wait only because they depend on one of these: {len(waiting)}.{widest(waiting.values())}")
+    if audit.old_rechecks:
+        print("Source-Rechecks of an earlier registry row:", ", ".join(audit.old_rechecks) + ". Correct a new one that stands here.")
     print(f"{sum(bool(v) for v in audit.missing.values())} rules lack structured review evidence. "
           "Run --review for draft questions and prose locations.")
     print(f"{len(audit.source_issues)} sources need review, "
           f"{sum(row[-1] == '-' for row in audit.matrix.values())} rules lack indexed examples, "
-          f"{sum(not audit.readiness(r)[1] for r in audit.defs)} rule scopes pass recorded readiness checks.")
+          f"{len(audit.ready())} rule scopes pass recorded readiness checks.")
     return 0
 
 

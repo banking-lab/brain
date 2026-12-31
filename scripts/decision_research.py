@@ -6,6 +6,7 @@ import json
 import re
 import unicodedata
 
+RULE = r"(?:[A-Z]{2,8}-[0-9]{2,}|R[1-9][0-9]*)"
 LAYERS = ("law", "guidance", "scheme", "operator", "standard", "bank")
 STATES = {"binding", "discretion", "context", "excluded", "searched", "unavailable", "pending"}
 ROUTES = {"research", "conflict", "requirement", "choice"}
