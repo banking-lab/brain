@@ -8,7 +8,7 @@ Before you add a row:
 
 1. Run `python3 -B scripts/research.py --impact S001` with the actual ID. It names the rules that use the source and prints the revision of its row.
 2. Open the source at its registered address on the day you record. Read the edition, effective dates, amendments and every passage that the citing notes rely on. A search result, a cached copy, a summary or an earlier note does not count.
-3. Ask whether a newer text changes this one. Look first in the registry for an amending source on the same subject, then at the issuer for later editions, amendments and notices. An unchanged page says nothing about a text that somebody published elsewhere. If one changes a passage that the rules rely on, the result is changed.
+3. Ask whether a newer text changes this one. Look first in [[Source-Changes]] and the registry for a source that changes it, then at the issuer for later editions, amendments and notices. An unchanged page says nothing about a text that somebody published elsewhere. If one changes a passage that the rules rely on, the result is changed.
 4. Compare the passages with the claims in the row and in the citing notes. Follow [Verify sources](../.agents/skills/verify-sources/SKILL.md).
 5. Name the passages you compared, one by one, and where you looked for a newer text. "All read" is no record. Write what you found, including a new date or notice that changes nothing for the rules.
 

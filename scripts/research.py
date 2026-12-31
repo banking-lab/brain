@@ -533,6 +533,8 @@ def main(argv=None):
                           help="check public " + flag + " globally or at a modeled end-to-end rule")
     mode.add_argument("--interactions", metavar="RULE",
                       help="find public triggers with interacting events outside the named sample")
+    mode.add_argument("--amended", action="store_true",
+                      help="list citations of an article that a newer source changes, in notes that do not name it")
     mode.add_argument("--ask", metavar="QUESTION",
                       help="print a question for the owner once every named reader has passed its text")
     mode.add_argument("--details", action="store_true")
@@ -550,6 +552,15 @@ def main(argv=None):
         return 1
     print(f"{args.as_of} | {len(audit.defs)} rules | {len(audit.sources)} sources | "
           f"{len(audit.gaps)} open gaps | structural checks passed")
+    if args.amended:
+        import amended
+        look = amended.Citations(ROOT, audit)
+        lines = amended.describe(look.found)
+        print("\n".join(look.problems + lines))
+        print(f"{len(lines)} places to check. A listed one may still be right, and a citation without a source ID is not listed.")
+        if look.unsorted:
+            print("Amending sources without a row in Source-Changes:", ", ".join(look.unsorted))
+        return 1 if look.problems else 2 if lines or look.unsorted else 0
     verification = audit.verification
     if args.ask:
         import asking
