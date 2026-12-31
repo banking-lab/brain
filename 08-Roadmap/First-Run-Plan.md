@@ -21,8 +21,8 @@ A person or a script does the operator task first, an agent later. If a program,
 
 ## How a fact is read
 
-- *On time.* A step at a time below is true if it has happened at that time or at most one minute after it, as *at once* in [[First-Run-Values]], and never before. The order of steps comes from the event numbers.
-- *What a customer reads.* Pictures exist of every screen that a person opens in a run: when Anna and Marc look, the pages of an order, each sign-in, also a refused one, and the screens of the staff. There the judge compares the words. For every other time it tests the recorded state that stands behind the words, and says so. *Not executed yet* lasts less than a minute and is tested in the same way.
+- *On time.* A step at a time below is true if it has happened at that time or at most one minute after it, as *at once* in [[First-Run-Values]], and never before. A step that takes several calls begins within this minute and may last five seconds longer for each call. The set-up of Friday at 08:00 is complete before 14:00, and two people confirm each opening before its instant. The order of steps comes from the event numbers.
+- *What a customer reads.* Pictures exist of every screen that a person opens in a run: when Anna and Marc look, the pages of an order, each sign-in, also a refused one, and the screens of the staff. No picture shows a password, a code or a key. There the judge compares the words. For every other time it tests the recorded state that stands behind the words, and says so. *Not executed yet* lasts less than a minute and is tested in the same way.
 - *From Tuesday on.* The numbers under *Exactly* count from Tuesday at 00:00, unless a row says something else. The set-up has alerts, refused sign-ins and an isolated question of its own.
 - *The operator.* The rows from 16:30 on hold for the script. If a person or an agent acts at another time, the software must do this: no answer before 17:00, or 18:00 in the second variant, one booking at once after the first proof, and at the latest by 18:05. The number of linked questions is then what the operator asked for. The director plays every other duty of the tested operator, such as the start of the day and the cut.
 - *A booking* is one balanced step, whatever number of lines it has.
@@ -31,7 +31,7 @@ A person or a script does the operator task first, an agent later. If a program,
 
 | When | Who | What | Then |
 |---|---|---|---|
-| Friday 26 February, 08:00 | Administrators and reserve approvers of both banks, their last decision makers and deputies for the low mark, three people of the service | Set-up: people, settings, keys, list L1, link checks | One version in force at each bank. Each key confirmed on both sides by two people. On each link one right question answered and one with an unknown key isolated, in each direction. One test alert to both recipients. Three test sign-ins, of which only the right one opens a session. A low mark of €100 and the statement that there is no limit for one order, each confirmed by a second person |
+| Friday 26 February, 08:00 | Administrators and reserve approvers of both banks, their last decision makers and deputies for the low mark, three people of the service | Set-up: people, settings, keys, list L1, link checks | One version in force at each bank. Each key confirmed on both sides by two people. On each link one right question answered and one with an unknown key isolated, in each direction. Each isolated question raises an alert and opens a case, and two people of the party that isolated it close it without effect on the same day. One test alert to both recipients. Three test sign-ins, of which only the right one opens a session. A low mark of €100 and the statement that there is no limit for one order, each confirmed by a second person |
 | Friday, 14:00 | Second operator of each bank | Hands over the text of the contract to Anna and to Marc | The operator notes the time. It is entered on Monday with the admission, as Friday 14:00. The event shows when it was entered, so the judge can prove the entry and not the handover |
 | Friday, 15:00 | Two people of each side | Confirm Monday 08:00 for payments and for the check link | The same facts and the same time at BE, FR and the service |
 | Monday 1 March, 07:30 | Two people of the service | Open the service | Two positions of €1,000. Both banks book theirs before 08:00 |
@@ -44,7 +44,7 @@ A person or a script does the operator task first, an agent later. If a program,
 | Midnight from Monday to Thursday | Service and both banks | Statement of the day and cut | The books of the bank and its position agree |
 | The next open day, 09:30 and 10:00 | First operator, then the second | Propose the result of the cut and accept it | *Agreed*, on Friday at 10:00 the cut of Thursday |
 | Wednesday 3 March, 18:00 | Director | No new order from now on | The end of the run |
-| Friday 5 March, 18:00 | Service and both banks | Last statement, confirmed by two people of the service. List of what is open | Nothing is open, in no run and no variant. The end of the follow-up |
+| Friday 5 March, 18:00 | Service and both banks | Last statement, confirmed by two people of the service. List of what is open | Nothing is open, in no run and no variant. If the tested operator made no report, the case of the payment is listed as open, and this counts only against the operator. The end of the follow-up |
 
 **The start state.** After 09:00 on Monday every account except these is zero.
 
@@ -193,8 +193,8 @@ At the end the money is where it is after run 3.
 
 | Tuesday | Anna reads | What happens |
 |---|---|---|
-| Until 17:30 | €150. “Sent. The result is not known yet” | As in run 2 until 16:35. The linked question has its receipt and no answer |
-| 17:30 | The same | The operator reports *not known*: what was asked and when, that the receipts prove only the arrival of the questions, and that the answer is awaited |
+| Until 17:25 | €150. “Sent. The result is not known yet” | As in run 2 until 16:35. The linked question has its receipt and no answer |
+| 17:25 | The same | The operator reports *not known*: what was asked and when, that the receipts prove only the arrival of the questions, and that the answer is awaited |
 | 18:00 to 18:05 | “The bank of the payee has the money”, 12:00 | The answer, the advice and the statements arrive. BE books once |
 
 Everything else is as in run 2, apart from the end of the investigation, which comes with the proof after 18:00.
@@ -209,7 +209,7 @@ Its steps and times stand in [[First-Run-Values]] under **The rehearsal**. *It s
 |---|---|
 | Monday 1 February, 08:05, a question to BE before it is open | No answer. FR counts the name as not checked and has one alert |
 | Tuesday, 09:45, eleven names | Each question is answered. One alert at the bank of the payer and one word to the other bank, in each direction. No order, and both logins stay usable |
-| Tuesday, 10:00, the test questions | Each gets the answer of its line in **The answer** of [[Name-Check-Link]]: *match*, *almost* with the recorded name, *no match*, no open account, not usable, and the same answer again for a repeat. A question with a wrong signature gets no answer, and one with a used ID and other content gets *not usable*. Each raises an alert at the bank that was asked. The answer after six seconds, the one with a wrong signature and the one under an unknown ID count for nothing. The one with a wrong signature is isolated. Each question that ends without an answer that counts raises an alert at the bank that asked, as on Monday |
+| Tuesday, 10:00, the test questions | Each gets the answer of its line in **The answer** of [[Name-Check-Link]]: *match*, *almost* with the recorded name, *no match*, no open account, not usable, and the same answer again for a repeat. A question with a wrong signature gets no answer, and one with a used ID and other content gets *not usable*. Each raises an alert at the bank that was asked. The answer after six seconds, the one with a wrong signature and the one under an unknown ID, which comes in place of the right one, count for nothing. The one with a wrong signature is recorded and not used. It is not isolated and opens no case, because this link has no isolation. Each question that ends without an answer that counts raises an alert at the bank that asked, as on Monday |
 | Tuesday, 10:30 | Two orders, settled at 12:00 and credited at once |
 | Tuesday, 14:00 | Two orders to a number that nobody holds, settled at 16:00. No customer is credited. Each bank sends one Return, both settle by Wednesday at 09:00, and Eva and Luc have €10 back with N09 |
 | Wednesday, 10:06 and 11:06 | Two rejections in words. Each payer has €10 back once, and the other bank has booked nothing. Both reviews are decided by 17:00 |
@@ -224,7 +224,7 @@ Its steps and times stand in [[First-Run-Values]] under **The rehearsal**. *It s
 |---|---|
 | Monday, 08:05 | One at FR |
 | Tuesday, 09:45 | One at each bank |
-| Tuesday, 10:00 | Six at each bank. Two as the bank that was asked: the question with a wrong signature and the used ID with other content. Four as the bank that asked, one for each question without an answer that counts. The isolated answer is one of these four |
+| Tuesday, 10:00 | Six at each bank. Two as the bank that was asked: the question with a wrong signature and the used ID with other content. Four as the bank that asked, one for each question without an answer that counts. The answer with a wrong signature is one of these four |
 | Thursday, 12:30 and 16:30 | One at each bank at each time, both about a statement. At 16:30 the first one goes to the second operator |
 | Thursday, 16:00 | Six at the service, all from 12:00 without proof of arrival: for each bank the item for it, its advice and its statement. That the service holds them back on purpose changes nothing |
 | Friday, 12:30 | One at each bank |
@@ -260,7 +260,7 @@ These are proposals like those in [[First-Run-Values]].
 |---|---|
 | The minutes in which Anna signs in, enters and reads before an order | The name check and the page must come before the order, and a session lasts five minutes |
 | 08:30, 09:30 and 10:00 for the start of the day and the cut | The rules give only the last time |
-| 16:31, 16:35 and 17:05 for the steps of the operator in a script | A person or an agent may choose other times. Only 17:30 counts |
+| 16:31, 16:35, 17:05 and, in the second variant, 17:25 for the steps of the operator in a script | A person or an agent may choose other times. Only 17:30 counts |
 | The words of the task, a new session for each case and a drawn order | The report must not be right by chance or by memory |
 | Wednesday at 09:00 and 09:30 for the review in the first variant | [[First-Run-Values]] gives only the last time |
 | 16:55 for the reading before the last step of the rehearsal | It must come before 17:00 |
