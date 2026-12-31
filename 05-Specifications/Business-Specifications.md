@@ -67,6 +67,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Installation]] | SYS | Opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
 | [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
 | [[Stopped-For-A-Time]] | PAU | What happens when an authority or a service stops a living bank for a time: who is told, what waits, settles or goes back, how long it lasts and how the bank starts again, with [[Stopped-For-A-Time-Cases]] |
+| [[Account-At-FR-Ends]] | COE | What happens to payments, returns and the balance when the account of BE or MA at FR ends while all banks go on, with [[Account-At-FR-Ends-Cases]] |
 | [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
 | [[Name-Check-Link]] | NCK | How the bank of the payer asks the other bank whether name and account number belong together, with [[Name-Check-Cases]] |
 | [[Service-Setup]] | SVC | How the clearing service starts, who takes part, its store, people and statements, and how banks rehearse, with [[Service-Setup-Cases]] |
@@ -76,6 +77,8 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Own-Accounts]] | OWN | The accounts that a bank keeps for itself, their items, their start, the comparison at a cut and losses, with [[Bank-Own-Account-Cases]] |
 | [[Settlement-Money]] | LIQ | How a bank keeps enough money at the services and at FR, and what customers hear when it has too little, with [[Settlement-Money-Cases]] |
 | [[Operating-Day]] | DAY | Start and close of a day, handover between shifts, dated steps, month and year, with [[Operating-Day-Cases]] |
+| [[Outside-Changes]] | CHG | New scheme rules, hours of a service, terms of FR or a law with a fixed day: judging, preparing, which version counts and a moved day, with [[Outside-Change-Cases]] |
+| [[System-Faults]] | FIX | A fault or a security hole in the running software: the report, the stop, finding and correcting wrong bookings, opening again and telling others, with [[System-Fault-Cases]] |
 | [[Message-Contracts]] | MSG, PRF | Semantic fields, duplicate detection and wire-format scope |
 
 [[Payment-Mesh]] shows the six directions and example balances. [[Delayed-Confirmation]] distinguishes three kinds of lost reply. Research notes linked from each domain identify the external sources and their limits. Fictional examples use zero fees. No bank-wide commercial cap applies in the draft unless the run explicitly defines one. Missing configuration is never equivalent to an explicitly unlimited policy.
