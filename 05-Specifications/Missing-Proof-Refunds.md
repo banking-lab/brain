@@ -26,7 +26,7 @@ Draft for owner review · 2026-12-31 · This rule says when a private customer o
 
 - *Written down* means the reason, the fact that shows it, who decided and when. It counts if it is written down by the end of the day for the refund. If nobody has decided by then, it still counts until the end of the last day for the last decision maker. A doubt, a wish to wait for the service or many cases at once is no reason.
 - *The proof has arrived.* It must show that the payee's bank got the money, also if it got it late. SCT-14 then says what the bank owes for the delay.
-- *A wrong account number.* The bank shows that the customer gave it. At BE it also shows whether an automatic check of the number was possible and what it showed. If a check was possible and nobody made it, this reason does not hold until a person has settled who answers for the wrong number, see [[Ordinary-Liability]].
+- *A wrong account number.* The bank shows that the customer gave it. At BE it also shows whether an automatic check of the number was possible and what it showed. If a check was possible and nobody made it, this reason does not hold until a person has settled who answers for the wrong number. The owner's words do not name this limit. It rests on the reading of Belgian law in [[Ordinary-Liability]], and the owner is told of it before SCT-23 is approved.
 - *An event that the bank could not avoid.* The bank shows the event, that it was outside the banks and the clearing service, and that it stopped this payment.
 - *Another law.* The record names it. A restriction on the account alone does not forbid the refund. ACC-26 credits the money, and the restriction then covers it.
 - *Tell the customer* on the day of the decision that the bank keeps the money, why, and how to complain, unless a law forbids it. The owner's words do not name this.
@@ -39,8 +39,8 @@ Draft for owner review · 2026-12-31 · This rule says when a private customer o
 3. *The search goes on.* The questions of SCT-21 and SCT-07 do not end with the refund.
 4. *The proof comes later.* The customer keeps the money, and the bank debits nothing by itself. If the payee was credited, the bank asks for the money as UNF-06 says. If only the payee's bank got it, the bank asks that bank and not the customer. While nobody knows whether the payee was credited, the bank does not ask the customer either. It puts the question to the payee's bank under UNF-06.
 5. *The money comes back.* It first covers what the bank is still missing. The customer gets the rest.
-6. *The payment failed after all.* SCT-18 clears the exposure with the money that comes back. The customer gets nothing more.
-7. *Nothing is ever proven.* The exposure stays, and EXC-13 gives it a day on which a person decides about it.
+6. *The payment failed after all.* No money left the bank for good, and SCT-18 clears the payable against the exposure. The customer gets nothing more.
+7. *Nothing is ever proven.* If not even the arrival at the payee's bank is ever proven, the exposure stays, and the case goes to EXC-13 in [[Payment-Exceptions]] for a day on which a person decides about it.
 
 ## Withdrawal of an order given late
 
@@ -57,7 +57,7 @@ A private customer is a person who ordered the payment for private purposes. SCT
 - companies and other business customers, because they can agree on other terms, and a sole trader who pays for the business
 - a payment for which a restored copy of the books still shows a hold and no debit
 
-A payment with MA that never arrives follows UNF-09 in [[Unfinished-Payments]] with the days that the owner chose in [[Morocco-Lab-Choices]].
+A payment with MA follows the rules in [[Unfinished-Payments]] and, once the payee's bank is proven to have the money, UNF-09 in [[Morocco-Lab-Choices]].
 
 A failure that is proven is not covered either. SCT-04 gives that money back at once.
 
