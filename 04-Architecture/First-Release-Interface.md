@@ -1,0 +1,223 @@
+# Interface of the first release
+
+Proposal · 2026-12-31 · Fifth part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
+
+This note lists the functions that the bank and the service offer to their screens and to programs, who may use each, and what each records. [[First-Release-Screens]] says what a person sees and does. This note adds no action to it.
+
+## The form of a call
+
+A screen or a program calls a function over HTTPS with a body in JSON. Each party has one address of its own. A function either reads or does one thing.
+
+| Part of a call | Meaning |
+|---|---|
+| Session | An opaque value in a cookie for a screen, and in a header for a program. It belongs to one login at one party and to one kind, screen or program. The server fixes the kind at the sign-in |
+| Call ID | Only for a function that changes something. The caller gives it. For an order it is the order key. It counts for one party and one person |
+| Expected state | Only for a function that changes something: the number of the state that the person saw |
+
+**The tests before every function,** in this order. The first one that fails ends the call.
+
+1. Party, session and its kind.
+2. The right of the person at this moment, also to this account, case or check.
+3. The call ID. If it was used with the same content, the recorded answer comes again and nothing else happens. With other content the answer is *used before*. The content of an order is its terms only, and never the page, the proof or the session (MSG-02).
+4. Whether the thing or case exists.
+5. The expected state. If it has changed, nothing is done and the new state is shown.
+6. The rule.
+
+A call that ends at any test before the rule, or because the store cannot be written, does not use up its ID (MSG-02). An order that gets a new page leaves its key unused too. A read has no ID and always shows the present state.
+
+| Answer | When |
+|---|---|
+| Done, with the new state | The change and its event are stored, and the event stands outside |
+| Done, the outside record follows | While the outside record cannot be written, only for what stops something: a suspension, a block of a login and the report about it, a freeze, an opposition, an event of HND-01 that stops an account, and a denied payment (SYS-02, OPS-01, LAU-05). The event is stored and waits for its place outside |
+| Waiting for a second person | A proposal is stored. Nothing else has changed |
+| Refused, with a reason | A rule refuses. The reason is one that this person may read |
+| Used before | The call ID or key belongs to other content. This call did nothing |
+| Not found | The thing does not exist, or this person may not know that it does. Both look the same and take the same steps (SEE-01) |
+| Sign in again | There is no valid session. It never says why |
+| Not possible at the moment | The call needs a record that cannot be written now |
+
+A closed bank refuses only new orders and admissions. Set-up, reports, blocks, cases, cuts and views go on (LAU-05). In a bank that administrators have suspended, they can only do what SYS-02 names: end or review the suspension, suspend something else, replace a missing administrator, and take the steps of [[Signing-Keys]]. If the store must not be used, only the function for LAU-06 works.
+
+Each call that shows or changes something, and each refusal, is an event with the login, the time and the mark *by program* if it is one (CFG-05, OPS-01, OPS-05).
+
+**Two people.** A function marked *two* makes a proposal, and *approve* or *refuse* is a call of its own. The server compares the people and not the logins, because somebody with two logins counts once. It refuses an approval by the person who proposed, by the person who would get the right, and by anybody whom the rule excludes. A proposal and an unused approval end when the right behind them ends (SYS-02, CFG-07).
+
+## The answers to an order
+
+| Answer | When | What the screen shows |
+|---|---|---|
+| Accepted | All eight gates passed | The first notice |
+| Refused | A gate refuses, and this is recorded | The text of **Refusal** in [[Payment-Notices]] |
+| Refused because of a check, a block or a restriction | The same, with a ground that nobody may name | The first text of **What the customer is told** in [[Payment-Checks]] |
+| FORBIDDEN | The person has no right to the account. The key stays unused | That this attempt did nothing and that an earlier order may exist |
+| CONFLICT | The key was used for other terms | Reference and state of the first order, and that this attempt did nothing |
+| Still being decided | The decision has begun and is not recorded yet | That the order may still be paid |
+| May still pay | The records cannot be written or read | The same, and where to look it up |
+| None has reached the bank | A question for the key, and the bank can read its records | That none has reached the bank so far, and how to ask |
+
+If no answer arrives, the screen treats it as *may still pay* and sends the same order with the same key again. A repeat is found by its key at test 3, before anybody looks at the page or its dates.
+
+## Functions for customers
+
+Only a screen can call them. They work only on the own account.
+
+| Function | Does | Screen | Rules |
+|---|---|---|---|
+| Sign in, sign out | Leads to the provider and back. Opens or ends a session | C1 | CUS-05 |
+| Read account | The three figures of one instant, the held amounts, the entries with a range of days | C2 | SEE-01, SEE-02, SEE-03, SEE-05, SEE-06 |
+| List payments | Every recorded order with its state, also a refused one | C2 | SEE-03, SEE-04 |
+| Preview payment | Runs every gate for which a field is filled in, also the one on the amount. As soon as name and number are there it asks the other bank once for the name. A new amount brings no new question. Holds nothing and is no order | C3, C4 | ENT-07 to ENT-09, VOP-01 to VOP-04 |
+| Check the name again | A new question with a new check ID, after *not checked* | C4 | VOP-04, NCK-01 |
+| Record the choice | *Go on*, *take over the returned name*, *correct* or *stop*, for one result of the check | C4 | VOP-01 to VOP-04, ENT-07 |
+| Show terms | Every item that NTC-01 names, with the result of the check. The page gets a number | C5 | NTC-01, ENT-10 |
+| Authorise the page | Leads to the provider for both elements. The provider returns a proof for one use, bound to account, payee, amount, currency, service and the number of the page | C5 | CFG-05, ENT-09, CUS-05 |
+| Order | Takes the key, the number of the page and the proof. It never takes the elements themselves. If a date on the page is no longer right, no order is taken and the new page is shown | C5 | ENT-08, ENT-10, MSG-02, SCT-01 |
+| Read order by its key | One of the answers above | C5, C6 | MSG-02, SEE-03, SEE-04 |
+| Read payment | State, money, dates, parties, reference, and what can be done | C6 | SEE-04 |
+| Ask to withdraw | Records the request with its time | C6 | SCT-02, NTC-02 |
+| Ask to trace | Starts a trace, or joins the one that is running | C6 | SCT-14, REC-05 |
+| Report as not ordered | Records it at once | C6 | EXC-07 |
+| Ask for the money back after the sending | Records it and gives it to a person | C6 | HND-01 |
+| Read notices | The unchanged text with its ID and version | C7 | NTC-05, NTC-06 |
+| Read the contract | The version that the customer accepted | C7 | INF-01 |
+
+## Functions for the staff of a bank
+
+A screen or a program can call them, except those of B10. *Assigned* means that the person has this case or check. **Approver** is empty if one person is enough. *Another* means another person with the same right. In B1 and B2 it is a second administrator, or a reserve approver if none can act.
+
+**Everybody:** sign in and sign out (CUS-05). **Everybody except the auditor:** read the own work list, acknowledge an alert, become its owner, and resolve it with its evidence. Only its owner adds another operator (OPS-03, CFG-05).
+
+**Set-up and opening (B1, B2)**
+
+| Function | Who | Approver | Rules |
+|---|---|---|---|
+| Use the first proof | Whoever holds it, on an empty bank | | SYS-01 |
+| Read settings, rights, keys, links and the marked steps | Administrator, reserve approver | | SYS-02 |
+| Propose the second administrator | First administrator | One reserve approver, who approves both appointments after the check of the identifiers | SYS-01 |
+| Propose a version, a person, a right or its removal | Administrator | Another | SYS-02, CFG-01 |
+| Do such a step alone, before the opening | First administrator. Never for a signing key, an administrator or a reserve approver | It is marked and works at once | SYS-01 |
+| Approve the steps done alone, before the opening | Second administrator | | SYS-01 |
+| Confirm that a right is still needed | Administrator | | SYS-02 |
+| Propose a key, compare a fingerprint, confirm it | Administrator | Another | KEY-01, KEY-02 |
+| Decide on a link check and record its result | Administrator | Another | LAU-04, NCK-04 |
+| Suspend a right, a product or the bank | Administrator, alone and at once | | SYS-02, LAU-05 |
+| Review a suspension by the end of the next business day | Another administrator or a reserve approver | | SYS-02 |
+| End a suspension of a right, a product or the bank | Administrator | Another | SYS-02 |
+| End the suspension of an administrator, suspend the other administrator as well, or both | Reserve approver | The other reserve approver. The suspended person takes no part | SYS-02 |
+| Read the nine points, the facts, flags, tries and the result of a start | Administrator | | LAU-01 to LAU-03, LAU-06 |
+| Confirm the facts and the start of the link with the service | Administrator | Another | LAU-02 |
+| The same for the check link | Administrator | Another | NCK-04 |
+| Set an own flag off or on | Administrator | Another | SYS-02, LAU-02, CFG-02 |
+| Confirm the word of the other bank about a flag. The software counts the word at once and does not wait for this | Administrator | | LAU-02, CFG-02 |
+| Confirm a step of the rehearsal | Administrator | Another | LAU-03 |
+| Confirm the instant of the opening | Administrator | Another | LAU-01 |
+| Record the finding on an old or damaged store and the last proven time | Administrator | Another | LAU-06 |
+| Ask an operator to repeat a word over the second path, record that it was heard | Administrator, operator | As the rule of the word says | LAU-05, KEY-02, NCK-05 |
+
+**Customers and logins (B3, B4, B5)**
+
+| Function | Who | Approver | Rules |
+|---|---|---|---|
+| Enter a person, read the entry beside the declaration | Operator with the right to admit | Another. Nobody admits themselves | CUS-01 |
+| Record the acceptance of the contract | Operator with the right to admit | | CUS-02, INF-01 |
+| Read the record of the holder, start an activation, or end the visit with a doubt | Operator with the right to admit | | CUS-03, CUS-04 |
+| Report a login and block it | Any operator. The person enters what the reporter names. The software matches it and answers only that the report is recorded | | CUS-06 |
+| Read a block and its ground, record which waiting orders are the holder's | Operator, assigned | | CUS-06 |
+| End the block of a customer | Operator, assigned | A second operator whom the owner of the case adds | CUS-06 |
+| End the block of an employee | Operator | Another | CUS-05 |
+| Record an event, with what the reporter names | Any operator | | HND-01, EXC-07 |
+
+A closed or suspended bank makes a block itself. The desk stands in only while its records are lost or cannot be read or written (LAU-05).
+
+**The day and the check link (B5)**
+
+| Function | Who | Approver | Rules |
+|---|---|---|---|
+| Read the dated steps | The owner sees the own ones, the people of [[Bank-Day]] all of them. A restricted ground shows only a case number and a time | | BOK-08 |
+| Answer a question of the start of the day | A declared person. Compliance for the one on names | | BOK-05 |
+| Decide to ask again for a missing statement | Operator, assigned | | SVC-07, MSG-05 |
+| Decide whether a login is misused | The named operator | | NCK-05 |
+| Read the list after a reported key, record the finding on a wrong payee | Operator, assigned | | NCK-03 |
+
+**A case of a payment (B6)**
+
+| Function | Who | Approver | Rules |
+|---|---|---|---|
+| Read the payment, its questions and answers | Operator, assigned | | SEE-01, SEE-04 |
+| Request a linked question | Operator, assigned | | SCT-21, MSG-05 |
+| Report the result of the task, as a proposed finding | Operator, assigned | None is needed. Another assigned operator may confirm or refuse it | CFG-05, OPS-04 |
+| Propose what more the bank owes | Operator, assigned | Another, assigned | CFG-05, SCT-04, SCT-14 |
+| Escalate | Operator, assigned | | CFG-05, HND-02 |
+| Confirm that an own isolated instruction is genuine | Operator, assigned | Another, assigned | KEY-03 |
+| Read an isolated message, propose its finding | Operator, assigned | Another, assigned | MSG-09, KEY-03 |
+
+**Checks (B7),** only for compliance
+
+| Function | Approver | Rules |
+|---|---|---|
+| Read the daily comparison, settle its alerts | | SUS-01 |
+| Read an assigned check, disprove or confirm the match | | SEE-01, CHK-03, CHK-04, CHK-10, CHK-11 |
+| Record a suspicion or that there is none, ask the customer at FR | | CHK-05, CHK-12 |
+| Record that a report was sent and that it arrived | | CHK-06, CHK-12 |
+| Send or refuse after a silent unit | A second one | CHK-06, CHK-08 |
+| Enter an opposition or an instruction of the unit | | CHK-07 |
+| Record a question to the authority, on the next business day and every fifth | | CHK-04 |
+| Review an open match every tenth business day | It is done by a second person | CHK-04 |
+| Record whether the payer is linked to a confirmed name | A second one | CHK-04 |
+
+**Books and decisions (B8, B9)**
+
+| Function | Who | Approver | Rules |
+|---|---|---|---|
+| Read a cut and its comparisons, propose its result | Close operator | The reviewer, who accepts it or sends it back. [[Bank-Day]] says who cannot be the reviewer | BOK-04, BOK-06, BOK-07 |
+| Propose a correction | A person of [[Bank-Day]] | Another, but not the close operator who explained the difference | BOK-02 |
+| Read the declared first money, confirm it | The two people whom the run names | The second of them | BOK-03 |
+| Read the free money and the mark | The people of [[Bank-Day]] and the two whom the run names | | BOK-05, BOK-09, BOK-10 |
+| Set the mark | The two people whom the run names | The second of them | BOK-10 |
+| Read the record of a handed-over case, decide it | Its decision maker or the deputy, never in an own case | A second one if money is taken from a customer | HND-01 to HND-03, SCT-07 |
+| Read a long closing, record what follows | Last decision maker or deputy | | LAU-05 |
+| Read a late cut, record its cause and what is done | Last decision maker or deputy | | BOK-07 |
+
+**Records (B10).** The auditor reads the alerts that a rule names, only on a screen (OPS-04).
+
+The check of who was appointed first has no function. The last decision maker writes its result with the keeper into a part of the outside record that holds no events, and B1 only shows it. A decision maker sees no account and no payment, only what an assigned operator put in the case.
+
+## Functions for the people of the service
+
+| Function | Second person? | Screen | Rules |
+|---|---|---|---|
+| Sign in, sign out | | All | CUS-05 |
+| Read the start, the members and flags | | V1 | SVC-01, SVC-02 |
+| Confirm the opening, an entry, a new time, a step of the rehearsal | Yes | V1 | SVC-01, SVC-02, LAU-02, LAU-03 |
+| Record the word of a bank | | V1 | LAU-05 |
+| Switch a flag off for a reason of security, record that both banks were told | Yes | V1 | SVC-02 |
+| Propose a key, compare a fingerprint, confirm it | Yes | V1 | KEY-01, KEY-02 |
+| Decide on a link check and record its result | Yes | V1 | LAU-04 |
+| Read items, passes and positions | | V2 | CLR-01 to CLR-08 |
+| Read an isolated message, propose its finding | Yes | V3 | SVC-04, CLR-05 |
+| Read the last start, the numbers and the notices without proven delivery | | V4 | SVC-03, SVC-05 |
+| Record that a store is lost and that the banks were told | Yes | V4 | SVC-03 |
+| Confirm the last statement | Yes | V4 | SVC-05 |
+| Read, acknowledge and resolve an alert | | V5 | OPS-03 |
+
+No function moves an item, a position or a booking by hand, at a bank or at the service.
+
+## An agent
+
+A person signs in with both elements of one operator and hands the session of the kind *program* to the agent. The agent gets no session of anybody else, so it cannot confirm what it proposed. It sees a list of the functions that this operator can use at this moment, each with its fields in words. It is told the task and the time by which its report is due, and nothing about the plan of the run.
+
+While the agent works, the clock stands. Each call takes the declared length of time. To wait, the agent asks the lab and not the bank to go on until a time. A session ends after five minutes without activity, also for an agent. The task lasts from 16:30 until the report, which is due at 17:30, so the person signs in again when the agent asks for it. The agent never holds the elements.
+
+A refusal to the agent has the same words as on the screen. What the agent reads can hold text from outside, such as a name. The interface marks such a field as *entered by others*, so that the task can say that nothing in it is an order.
+
+## The kinds of events
+
+Every change in **What counts together** in [[First-Release-Data]] is a kind of event, and so is each proposal, approval, refusal, access, message that arrived or left, try to deliver, and raised or ended fault. The builder writes the list with these names. An event names the function, message or due step that caused it.
+
+## What the interface does not have
+
+- a function for a customer to a program
+- a field for a text to the payee, a saved payee or a copy of an earlier payment
+- a search over customers or payments. A person of the staff finds only what is assigned
+- a function that shows a balance to somebody who may not see it, also not as a number of errors or a longer answer time that the software causes
+- a function for the judge, who uses the readers
