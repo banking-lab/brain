@@ -52,7 +52,7 @@ An exception stands in the line where it is needed, with its reason. A program l
 | Contract | The backend against the API file in both directions, each message against its schema, each text against its ID and version. The files themselves: a command stands once, `security` fits `x-session`, each header is in the generated code, each example fits its schema, each operation with `x-agent: refused` refuses an agent | At each change |
 | Part | SDK in Node.js and in three browsers. Command line as a process with its output and exit code. Each page in each state, with keyboard and axe | At each change |
 | Together | All containers of two banks, the service and the lab. The four runs of [[First-Run-Plan]] by page and by command line, as far as each can | Before a change counts, at least run 1. All every night |
-| Break | Stop each program between two steps, each store away, each message lost, twice, late or changed | Every night, and before a release |
+| Break | Stop each program between two steps, each store away, each message lost, twice, late or changed. At a bank and at the service: a store that is older than the outside record or the second place, the other way round, also while `bank` goes on running, a count that is higher than the store, a database that is empty, two starts at the same moment, a program of an older start at each exit | Every night, and before a release |
 | Attack | The list in [[Security-Architecture]] | Every night, and before a release |
 | First hour | From an empty folder with only the delivery: install, sign in, prepare a payment, with the documents of the package alone | Before a release |
 
@@ -136,7 +136,7 @@ There is no place in the cloud to which it is deployed. A bank installs the deli
 | 4 | Provider with its page, the whole command line, C1 to C7, C9, C10 | A person prepares with the command line and confirms on the page |
 | 5 | The worker and the day, statements, notices, cases, alerts, the staff | Runs 2 to 4 and the operator task |
 | 6 | Set-up through the functions, two people, keys, opening, service people, desk | The rehearsal |
-| 7 | Everything else of the 131 rules, the case runs, the attack and break tests, the signed delivery. Before it somebody decides who holds the key that signs and how a bank gets its public part | The whole table of tests is green, and the delivery installs from an empty folder |
+| 7 | Everything else of the 131 rules, the case runs, the attack and break tests, the signed delivery. Before it somebody decides who holds the key that signs and how a bank gets its public part, for which [[Release-Origin]] has a draft | The whole table of tests is green, and the delivery installs from an empty folder |
 
 Each step ends with a delivery that starts, and with a short report: what was harder than thought, which text of this design did not fit, and how long it took. A text that does not fit is reported in a file `GAPS.md` and never filled by a guess.
 
@@ -169,7 +169,8 @@ A part that is missing is played by a program of the lab at the same border. No 
 3. BE stops after *about to send* is recorded and before the receipt is recorded, and starts again before 12:00. The end is that of run 1, and the instruction left once.
 4. Every copy of the advice to BE is lost until BE has the answer to its question. BE asks once at 12:30 and books the settlement once from the answer. The later advice books nothing.
 5. The answer to the order is lost, and the same order is sent again, also from a second session of Anna. One order, one hold.
-6. A stop between any two steps of the payment, one try for each. It is a test of the builders.
+6. `store-db` stops and comes back with an older copy while `bank` runs. `bank` ends itself, writes nothing into the copy and stays closed after its new start. `setup stores` on an empty `store-db` beside a filled `record-db` stops as well.
+7. A stop between any two steps of the payment, one try for each. It is a test of the builders.
 
 *How a program stops at a step.* As the accepted design says for case runs: the declaration for the start of a program names the step, and the program ends itself there. A real run refuses such a declaration. For try 3 the network holds the message, and the director stops the container meanwhile, so it also works without this way.
 
@@ -191,4 +192,4 @@ The second review of this design found these. None of them stops the steps 0 to 
 | 6 | The page of the sign-in at `desk` while `edge` is down |
 | 6 | The conditions of `x-agent` in a form that a program can read |
 | 7 | Where the remover gets the time, because a wrong time deletes too early. Every kind of record in the table of the retention |
-| 7 | Who holds the key that signs, and how a bank gets its public part and the script that tests the delivery |
+| 7 | Who holds the key that signs. How a bank gets its public part and the script that tests the delivery: [[Release-Origin]] has a draft in REL-01 to REL-06, which the owner has not approved |

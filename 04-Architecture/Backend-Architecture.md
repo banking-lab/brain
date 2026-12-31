@@ -127,7 +127,9 @@ A program never uses a shortcut that stops it on a missing value. Lints forbid t
 | `worker` | No. `bank` gives the open job out again | It writes nothing, and a result counts once for its job |
 | `edge`, `telemetry` | No | They hold nothing |
 | `remover`, `setup` | No. They run once and end | |
-| `store-db`, `record-db`, `desk-db` | No. **When something fails** in the accepted note says what happens meanwhile | |
+| `store-db`, `record-db`, `desk-db` | No, if it comes back with the same content. **When something fails** in the accepted note says what happens meanwhile. If it comes back with other content, see below | |
+
+**A database that comes back is compared first.** It could be an older copy, and [[Bank-Start]] would find that only at a start of `bank`. So `bank` keeps in memory the run, the party, the last number and the last check value that it wrote. On every new connection to `store-db` it compares the four before the next step. If they differ, it ends itself. The party then starts with a new number, and LAU-06 at a bank or SVC-03 at the service decides whether it may go on. If the connection broke during a commit, the last number may be higher by this one step, and `bank` looks at that event before it goes on. `recorder` does the same with `record-db`: a last number below the one that it entered ends the party in the same way. `desk` does it with its last line.
 
 At a bank Docker starts a container again that ended by itself, and never one that somebody stopped. In a run Docker starts none again. The director does it, so that the record says why.
 

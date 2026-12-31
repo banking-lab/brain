@@ -31,6 +31,8 @@ No fact has two owners. A copy says from where it comes and how far it reaches.
 
 Each is a PostgreSQL server of its own with its own files, passwords and keeper. No program holds the password of a keeper. Each program gets its password as a file and connects with TLS.
 
+**The place of the signer** is no database. It is a folder on the disk that only `signer` can read and write, with the secret part of each key and the highest number of a start, as [[First-Release-Data]] says. No copy ever takes this folder, because KEY-01 forbids a secret part in a readable copy. If a secret part is lost, nothing brings it back. KEY-01 then asks for a new key, and a new key needs a new link check, which this release does not offer during a run (LAU-04). So nothing more leaves on this link. If only the number of the start is lost, `signer` signs nothing until `bank` has given it a new one.
+
 ## How data is stored
 
 | Kind | Form | Why |
@@ -176,7 +178,7 @@ The function for events was tried. Those for the other kinds of records follow i
 
 ## Copies
 
-A copy of a store is made by its keeper with the tools of PostgreSQL, at the times that a run declares, and is tested by putting it back in an empty server. LAU-06 decides whether a bank may start with it. A real bank would need a constant copy at a second place, and rules on how much it may lose. This release has none, and says so.
+A copy of a store is made by its keeper with the tools of PostgreSQL, at the times that a run declares, and is tested by putting it back in an empty server. It never holds the folder of `signer` or the folder of the secrets. LAU-06 decides whether a bank may start with it. A real bank would need a constant copy at a second place, and rules on how much it may lose. This release has none, and says so.
 
 ## Changing the tables
 

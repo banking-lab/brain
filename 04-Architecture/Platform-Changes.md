@@ -103,4 +103,4 @@ All are approved. In the tries the name always matches and no list has a hit. Th
 - how much work the building is
 - how long eight days of a run take with the outside record after each step
 - whether a customer understands page C9
-- who holds the key that signs a delivery, and how a bank gets the public part. This is decided before step 7
+- who holds the key that signs a delivery, and how a bank gets the public part. This is decided before step 7. For the second question [[Release-Origin]] has a draft that is not approved

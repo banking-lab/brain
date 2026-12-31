@@ -2329,10 +2329,29 @@ components:
           $ref: '#/components/schemas/Iban'
         receivedAt:
           $ref: '#/components/schemas/Instant'
+          description: For an item or a cancellation, which a bank sent.
+        sentAt:
+          $ref: '#/components/schemas/Instant'
+          description: For a result, a funding event or a statement, which the service sent.
         state:
           type: string
+        lastWindow:
+          $ref: '#/components/schemas/Instant'
+          description: For an item that waits. The list is in the order of the next window.
         settlementId:
           $ref: '#/components/schemas/Id'
+        cancels:
+          $ref: '#/components/schemas/Id'
+          description: For a cancellation the message ID of the item that it names.
+        statementNumber:
+          type: integer
+          format: int64
+        statementDate:
+          $ref: '#/components/schemas/Day'
+        firstPosition:
+          $ref: '#/components/schemas/SignedCents'
+        lastPosition:
+          $ref: '#/components/schemas/SignedCents'
         said:
           type: string
         saidAt:
@@ -2341,8 +2360,61 @@ components:
       - id
       - kind
       - messageId
-      - receivedAt
       - state
+      allOf:
+      - if:
+          properties:
+            kind:
+              const: item
+          required:
+          - kind
+        then:
+          required:
+          - receivedAt
+          - amount
+          - payeeNumber
+      - if:
+          properties:
+            kind:
+              const: cancellation
+          required:
+          - kind
+        then:
+          required:
+          - receivedAt
+          - cancels
+      - if:
+          properties:
+            kind:
+              const: result
+          required:
+          - kind
+        then:
+          required:
+          - sentAt
+      - if:
+          properties:
+            kind:
+              const: funding
+          required:
+          - kind
+        then:
+          required:
+          - sentAt
+          - amount
+      - if:
+          properties:
+            kind:
+              const: statement
+          required:
+          - kind
+        then:
+          required:
+          - sentAt
+          - statementNumber
+          - statementDate
+          - firstPosition
+          - lastPosition
     KeyReport:
       type: object
       properties:
@@ -2732,8 +2804,15 @@ components:
           const: bank-word.confirm
         lineId:
           $ref: '#/components/schemas/Id'
+          description: The line that the word is about. It names the item by its time of receipt, because a message
+            ID could hit a genuine item. It is missing only for missing-in-list and question.
         bank:
           type: string
+        calledBackAt:
+          $ref: '#/components/schemas/Instant'
+        calledContact:
+          type: string
+          description: The recorded contact, and never a number that the caller gave.
         word:
           type: string
           enum:
@@ -2754,6 +2833,8 @@ components:
       required:
       - kind
       - bank
+      - calledBackAt
+      - calledContact
       - word
       - words
       - operators
@@ -2764,6 +2845,18 @@ components:
       - V3
       x-proposer: person of the service
       x-approver: a second person of the service, after a call back to the recorded contact
+      allOf:
+      - if:
+          properties:
+            word:
+              enum:
+              - missing-in-list
+              - question
+          required:
+          - word
+        else:
+          required:
+          - lineId
     ProposeFlagOffForSecurity:
       type: object
       description: 'Switches a flag off for a reason of security. Proposed by: person of the service. Approved by:
@@ -3387,6 +3480,12 @@ components:
           description: The page of the provider, where the person proves both elements.
       required:
       - redirectTo
+    SignedCents:
+      type: integer
+      format: int64
+      minimum: -9007199254740991
+      maximum: 9007199254740991
+      description: Whole cents, below zero for money that left.
     Word:
       type: object
       properties:

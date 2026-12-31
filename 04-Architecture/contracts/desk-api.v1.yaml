@@ -1257,6 +1257,12 @@ components:
           - cannot-say
           - please-cancel
           - question
+        itemReceivedAt:
+          $ref: '#/components/schemas/Instant'
+          description: The time of receipt of the item that the word is about. It is missing only for question.
+        calledBackAt:
+          $ref: '#/components/schemas/Instant'
+          description: When the recorded contact was called back. The line that confirms has it.
         words:
           type: string
         operators:

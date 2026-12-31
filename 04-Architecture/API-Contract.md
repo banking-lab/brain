@@ -158,6 +158,8 @@ A change of an approved rule can break a caller although no field changes, for e
 
 If `x-session` names only *screen*, the field `security` allows only the cookie. A check compares the two in every operation. Another check asks that a command stands only once in all files.
 
+Some fields are needed only for one kind of a thing, such as the item that a word of a bank is about. The files say so as a condition. The backend tests it and answers 400. The types of the SDK show such a field as one that may be missing, because Orval cannot carry a condition into a type.
+
 A check can therefore ask whether each rule, screen and command has its operation. On 31 December, 100 of the 131 approved rules had one in the files for people, and every screen had one. The other 31 work inside, without a call of a person, such as SCT-03 and the messages between the parties.
 
 ## Examples

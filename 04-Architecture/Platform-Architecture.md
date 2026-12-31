@@ -36,7 +36,7 @@ One API serves people, programs and agents. What a caller may do depends on the 
 | Program text | Writes it, tests it and keeps it | Gets none, and changes nothing |
 | Delivery | Two container images, two npm packages, the deployment files, and a signed list of all of them | Checks the list, installs, and starts them |
 | Differences between banks | Offers settings and a brand folder, each with a check | Chooses the values |
-| Database, telemetry, network | Names the tested version of each | Runs them and holds their passwords and copies |
+| Database, telemetry, network | Names the tested version of each | Runs them and holds their passwords and copies. No copy takes the folder of `signer` |
 | Own programs of a bank | Gives them the same SDK and API as everybody | May write them outside the product, with the rights of a person of its staff |
 
 BE and FR install the same delivery. The clearing service, the lab and the judge are no product for a bank and are not in it.
@@ -50,16 +50,16 @@ BE and FR install the same delivery. The clearing service, the lab and the judge
 | `sdk` | npm package | The SDK with its types and the documents of this version |
 | `cli` | npm package | The command `bank`, with the documents of this version |
 | `deployment` | Folder | A Compose file, a file of technical settings with every key explained, an example of a brand folder, and a schema for both |
-| `DELIVERY.json` and its signature | Files | Version, commit, version of the API, the check value of each item, the list of all libraries with their licences, and the tested versions of PostgreSQL and the telemetry collector |
+| `DELIVERY.json` and its signature | Files | A running number of the list, the last day on which it counts, the versions that are withdrawn, and for this release its version, commit, version of the API, the check value of each item, the list of all libraries with their licences, and the tested versions of PostgreSQL and the telemetry collector |
 
 *They cannot change the code.* Nobody can stop the owner of a computer from changing a file on it. The design does four other things:
 
 1. An image is started by its check value and never by a name such as *latest*. Its files are read-only, and its programs do not run as the administrator of the container.
-2. A small script tests every item against the signed list, on the computer of the bank and before anything starts. It needs only the tools of the operating system. It comes with the delivery, so whoever changes the delivery can change it too. The bank must therefore get the script, or its check value, by the same other way as the public key. The Compose file names each image by its check value, and Docker refuses another one.
-3. Every program tells its release and commit when it connects. The bank program refuses another release.
+2. A small script tests every item against the signed list, on the computer of the bank and before every start. It compares the Compose file, the images and the other files with the list, stops at a difference, and writes its result to a file that `bank` reads and enters as an event. It needs only the tools of the operating system. It comes with the delivery, so whoever changes the delivery can change it too. The bank must therefore get the script, or its check value, by the same other way as the public key. The Compose file names each image by its check value, and Docker refuses another one. The Compose file itself lies on the same disk, which is why the script tests it each time.
+3. Every program tells its release and commit when it connects. The bank program refuses another release. This finds an installation that was mixed by mistake. It proves nothing about a false program, because that one would say the right words.
 4. The backend trusts no client. A changed SDK is only another client.
 
-This finds a mistake and a delivery that was changed on its way. It does not stop somebody who controls the computer. Two things have to be settled before a delivery leaves the lab, and not for a trial: the bank must get the public key by another way than the delivery, and somebody must hold the secret key that signs. Both are open, see step 7 in [[Build-Quality]].
+This finds a mistake and a delivery that was changed on its way. It does not stop somebody who controls the computer. Two things have to be settled before a delivery leaves the lab, and not for a trial: the bank must get the public key by another way than the delivery, and somebody must hold the secret key that signs. The draft [[Release-Origin]] proposes an answer in REL-01 to REL-06: two ways that do not lead to the same place, two people who check, and what follows if a check fails. The running number, the last day and the withdrawn versions in `DELIVERY.json` are prepared for its REL-02. Nothing of it is approved, and who holds the secret key is still open, see step 7 in [[Build-Quality]].
 
 The packages and images are given to the lab as files. Nothing is published on npm or in a public registry unless the owner allows it. Before anything is published, the vendor must own the name of the npm scope. Otherwise a stranger could publish a package with the same name.
 
@@ -74,7 +74,7 @@ A bank runs these. Every program in Rust comes from the one image `backend`, and
 | `worker` | `backend` | Always | Works out batch jobs that `bank` hands to it |
 | `courier` | `backend` | Always | Takes and delivers messages |
 | `recorder` | `backend` | Always | Enters the events in the outside record |
-| `signer` | `backend` | Always | Holds the secret keys and signs |
+| `signer` | `backend` | Always | Holds the secret keys and signs. The only container of the image `backend` with a folder of its own that it can write, see [[Data-Architecture]] |
 | `desk` | `backend` | Always | Works without the store, and sends the alerts when another program stops |
 | `remover`, three of them | `backend` | When due | Deletes in one place what has expired |
 | `setup`, three commands | `backend` | Once each, in this order | See below |
@@ -83,9 +83,10 @@ A bank runs these. Every program in Rust comes from the one image `backend`, and
 
 **The set-up in order:**
 
-1. `setup secrets`, before any database: makes the passwords and certificates, and writes the root certificate of the party to a file that people can take. Each file belongs to the user of its one reader. Only this command may change the owner of a file, which every other container must not. It has no network, sees only the folder of the secrets and ends at once.
+1. `setup secrets`, before any database: makes the passwords and certificates, and writes the root certificate of the party to a file that people can take. Each file belongs to the user of its one reader. Only this command may change the owner of a file, which every other container must not. It has no network, sees only the folder of the secrets and ends at once. A second run makes only what is missing before the first start of the databases, and never replaces a secret that exists. If a secret is missing after that, it stops and names it. To replace one there is a command of its own, `setup secret replace` with one name.
 2. The three databases start for the first time and take the password of their keeper from its file.
 3. `setup stores`: makes the users of [[Data-Architecture]] with their passwords as the keeper. Then it brings the tables to this release as `bank_change` and writes run and party into the store.
+   It makes tables in an empty database only if none of the three databases holds an event or a line. If one is empty and another is not, a store was lost. Then it stops, changes nothing and says so in the words of LAU-06 at a bank or SVC-03 at the service. Otherwise a lost store would look like a new bank.
 4. `setup files`: tests the technical settings and the brand folder, and writes what `edge` serves.
 5. The other containers start. After a change of the settings, the brand or the release the command that belongs to it runs again while the bank stands still.
 
@@ -124,10 +125,11 @@ Work of each minute stays in `bank`: overdue items, signs of life, gaps in the e
 | Kind | Examples | Where | Who | Checked |
 |---|---|---|---|---|
 | Settings of the bank | Name, products, calendar, people, rights, flags, keys, values of the rules | In the store, by version and time | Two administrators, through the API | The rules decide, above all CFG-01 and SYS-02 |
-| Technical settings | Addresses, the place of a secret file, limits of memory, how much the logs say | One file, read at the start | Whoever runs the computers of the bank | A schema. An unknown key, a missing one or a value outside its range stops the start and names the key |
+| Technical settings | Own addresses, the place of a secret file, limits of memory, how much the logs say | One file, read at the start | Whoever runs the computers of the bank | A schema. An unknown key, a missing one or a value outside its range stops the start and names the key |
 | Brand | Logo, colours, a font, the address of the bank's own help page | One folder | The bank | `bank brand check`, and the same test in `setup files`, which writes what `edge` serves |
 
 - A secret is a file that only its program can read. It never stands in the technical settings, in a variable of the environment or in the image.
+- The address of another party is no technical setting. It is one of the facts that three sides confirm (LAU-02), stands in the store by version, and a new one asks for a new link check (LAU-04). If the network of the computers needs it in a file too, `bank` compares both at the start. If they differ, it treats the link as off and sends an alert.
 - A technical setting never changes what a rule decides. If a value of a rule could be set in both places, two people could be bypassed.
 - The brand cannot change a text of a notice, a warning or a contract, hide a line, or add a script. The name and the contact lines on every page come from the settings of the bank and not from the brand, so a page cannot name another bank than its contract.
 - A missing or wrong brand never closes a bank. The pages then use a plain look, and an alert says so.

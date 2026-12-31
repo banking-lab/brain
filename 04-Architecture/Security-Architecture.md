@@ -8,7 +8,7 @@ This note says whom each part trusts, how a session is protected, what an AI age
 
 | Part | Trusts | Does not trust |
 |---|---|---|
-| Backend | Its settings, the provider of its party for a proof, a message with a right signature for what its sender may say | A client, an address, a header, a trace, the word that a caller is an agent |
+| Backend | Its settings, the provider of its party for a proof, a message signed with a key that is current and not stopped, for what its sender may say | A client, an address, a header, a trace, the word that a caller is an agent |
 | SDK, command line, pages | The bank at the address that the person named, over TLS | Text of others in an answer |
 | Agent | Its task from the person | Everything that it reads at the bank |
 | Worker | The job from the bank | |
@@ -45,6 +45,9 @@ This note says whom each part trusts, how a session is protected, what an AI age
 | Start an old program beside the new one | The number of the start, refused by every exit | A refusal |
 | Change an image or a package | The test before the installation, and images that are started by their check value. Whoever controls the computer can go around both | The test, if somebody runs it again |
 | Bring a bad library into the build | See **Where the programs come from** | |
+| Sign messages with a stolen key | The signature is right, so nobody notices it at first. After a report the service stops the key for everything that it receives from then on, gives the owner the list of what the key signed, and a forged item can be cancelled before it settles (STK-01). What settled before the report stays settled, and a case follows. The secret part lies only at `signer` and in no copy | A report of the owner, an item that the owner never sent, the question about a result |
+| Bring a store back as an older copy | `bank` compares it at every new connection and ends itself. The start follows LAU-06 or SVC-03 | The comparison with the outside record and the count |
+| Give another party a new address in a file | The address comes from the confirmed facts in the store. A file that differs switches the link off | An alert at the start |
 | Flood the bank with calls | `edge` limits size, open connections and calls at one time for each session. More gets *not possible now* | Measurements of `edge` |
 
 ## An AI agent
@@ -75,7 +78,7 @@ What is left: an agent can tell what it read, and the backend cannot see it. No 
 
 ## Secrets
 
-`setup secrets` makes every secret on the computer of the bank: passwords, certificates, the first proof. None comes with the delivery, and no two installations share one. Each lies in a file that belongs to the user of the one program that reads it, and nobody else has a right to it. The password of a keeper is given only to its database and to `setup stores`. A changed secret needs a new start of the programs that use it. The keys that sign messages never leave the signer (KEY-01).
+`setup secrets` makes every secret on the computer of the bank, once: passwords, certificates, the first proof. It never replaces one that exists. None comes with the delivery, and no two installations share one. Each lies in a file that belongs to the user of the one program that reads it, and nobody else has a right to it. The password of a keeper is given only to its database and to `setup stores`. A changed secret needs a new start of the programs that use it. The keys that sign messages never leave the signer (KEY-01). They lie in a folder of its own that no copy takes, see [[Data-Architecture]].
 
 ## Where the programs come from
 
@@ -99,6 +102,8 @@ The builders write these as tests, against their own programs in the lab only:
 - a payee whose name is an order to an agent, a script or a command, through page, command line, notice and message
 - the same call ID with other content, two calls at the same moment, an old state
 - a way back with the `state` of another browser, another session, other terms, or a second time
+- a message signed with a reported key, received at the recorded time of the report and one millisecond before, a report that is written down at the desk while the service is closed, and a key that signs again after its stop
+- a changed Compose file, a changed image, and a list of a delivery whose last day has passed
 - every operation with `x-agent: refused` with a session of an agent
 - a page on another address that tries to call the bank from the browser of a signed-in person
 - a search for made-up names, numbers, tokens and keys in every log, trace, error and file
