@@ -1,6 +1,6 @@
 # Bank people public cases
 
-Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, each bank has the people in the table **Roles** of [[Bank-People]] and is open. All names are invented. 1 February 2027 is a Monday, and the banks open Monday to Friday. The owner has left every choice at its suggestion. See [[Bank-People-Evidence]] for sources.
+Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, each bank has the people in the table **Roles** of [[Bank-People]] and is open. All names are invented. 1 February 2027 is a Monday, and the banks open Monday to Friday. The secret items here come from cases outside [[Payment-Checks]] and [[Bank-Day]], whose approved texts let fewer people read them. The owner has left every choice at its suggestion. See [[Bank-People-Evidence]] for sources.
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|
