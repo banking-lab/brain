@@ -15,6 +15,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Outside-Requests]] | ASK | What a bank does with a tip about stolen money, a warning of another bank, a payee who asks where the money is or wants to give it back, an old statement, a confirmation and an auditor, with [[Outside-Request-Cases]] |
 | [[Freeze-Lists]] | LST | A list of frozen names from its publication to the last settled alert: watching, taking in, who is compared, what holds if something is missing, a name that leaves, and the report of MA, with [[Freeze-List-Cases]] |
 | [[Site-Loss]] | SIT | What a bank does when its main place burns, floods or cannot be entered: where copies stand, who decides to move, how only one place acts, what goes on meanwhile, who works from where, moving back and tests, with [[Site-Loss-Cases]] |
+| [[Service-Recovery]] | SVR | How a payment service of a later run gets its records back after a loss, what proves that nothing is missing, what becomes of payments without a result and how it opens again, with [[Service-Recovery-Cases]] |
 | [[Personal-Data]] | PDA | What a person can ask about their own data, what the bank does not show, corrections, how long data are kept and when they are erased, with [[Personal-Data-Cases]] |
 | [[Business-Account-Opening]] | BUS | How a company opens an account, who owns it and who signs, refusal, later changes, its end and an unused account, with [[Business-Account-Cases]] |
 | [[Sole-Trader-Accounts]] | TRD | How a person who trades in their own name opens a business account, how it is kept apart from a private one, creditors, death, insolvency and the end of the trade, with [[Sole-Trader-Cases]] |
@@ -44,6 +45,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Clearing-Settlement]] | CLR | Windows, queue order, cover, finality, lost notices and money going back, with [[Clearing-Cases]] |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
 | [[Unfinished-Payments]] | UNF | International payments without a result, that cannot be credited or that lack data about the payer, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
+| [[Morocco-Lab-Choices]] | UNF | A payment with Morocco that never arrives, and three open cases at the bank in Morocco, as the owner chose for the lab, with [[Morocco-Choice-Cases]] |
 | [[Ending-Accounts]] | END | Who may end an account, for which reason, with how much notice and in which form, with [[Ending-Account-Cases]] |
 | [[Moving-Abroad]] | MOV | Help for a private person who wants an account in another country: the list, the day, the balance and what can stand in the way, with [[Moving-Cases]] |
 | [[Bank-People]] | STF | The roles of the staff of a bank, joining, absence, leaving and conflicts, and what an auditor or an inspector may see, with [[Bank-People-Cases]] |

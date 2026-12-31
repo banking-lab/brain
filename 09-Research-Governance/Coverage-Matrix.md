@@ -355,6 +355,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | UNF-06 | [[Unfinished-Payments]] | policy | S051 | INS-19 SCT-18 UNF-03 ACC-26 CFG-05 ACC-34 EXC-09 | [[Unfinished-Payment-Cases]] |
 | UNF-07 | [[Unfinished-Payments]] | mixed | S077 S335 S250 S371 | UNF-01 SCT-01 SCT-02 MAD-16 EXC-09 SUS-10 MAD-17 UNF-03 UNF-06 | [[Unfinished-Payment-Cases]] |
 | UNF-08 | [[Unfinished-Payments]] | mixed | S776 S271 S258 S066 | UNF-01 UNF-03 UNF-05 COR-07 MAD-16 MAD-17 SUS-09 EXC-01 | [[Unfinished-Payment-Cases]] |
+| UNF-09 | [[Morocco-Lab-Choices]] | policy | S250 S335 S371 S762 | UNF-01 UNF-04 UNF-06 ACC-26 MAD-16 | [[Morocco-Choice-Cases]] |
+| UNF-10 | [[Morocco-Lab-Choices]] | policy | S250 S066 S258 | UNF-03 UNF-05 UNF-07 UNF-08 MAD-16 MAD-17 EXC-09 SUS-09 | [[Morocco-Choice-Cases]] |
 | END-01 | [[Ending-Accounts]] | mixed | S371 S335 S250 S442 S524 S526 | ACC-26 ACC-32 ACC-33 MND-02 MND-08 OPN-12 VOP-01 VOP-02 VOP-03 VOP-04 ACC-15 MND-03 | [[Ending-Account-Cases]] |
 | END-02 | [[Ending-Accounts]] | policy | S371 S335 S250 S442 S520 S258 | ACC-31 OPN-09 OPN-11 DRM-01 ACC-33 | [[Ending-Account-Cases]] |
 | END-03 | [[Ending-Accounts]] | mixed | S371 S330 S335 S521 S520 | ACC-08 ACC-31 OPN-11 DRM-01 SUS-09 | [[Ending-Account-Cases]] |
@@ -648,3 +650,13 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | RSK-07 | [[Customer-Risk]] | mixed | S520 S335 S258 S862 S865 S738 | RSK-06 SUS-03 SUS-05 SUS-09 DAT-07 STF-05 | [[Customer-Risk-Cases]] |
 | RSK-08 | [[Customer-Risk]] | mixed | S862 S864 S865 | RSK-06 SYS-02 STF-06 | [[Customer-Risk-Cases]] |
 | RSK-09 | [[Customer-Risk]] | mixed | S520 S335 S523 S660 S866 | PDA-03 PDA-04 AUQ-01 STF-06 STF-08 | [[Customer-Risk-Cases]] |
+| SVR-01 | [[Service-Recovery]] | policy | S873 S874 S875 | SVC-01 SVC-03 SVC-04 SIT-01 KEY-02 LAU-02 LAU-03 CLR-04 OPS-05 | [[Service-Recovery-Cases]] |
+| SVR-02 | [[Service-Recovery]] | policy | S872 | SVC-03 SVC-04 KEY-05 SCT-07 SCT-18 INS-18 CFG-02 | [[Service-Recovery-Cases]] |
+| SVR-03 | [[Service-Recovery]] | policy | S873 S874 | SVR-02 SVC-03 SIT-03 KEY-07 KEY-08 | [[Service-Recovery-Cases]] |
+| SVR-04 | [[Service-Recovery]] | policy | S872 S875 S830 | SVR-02 KEY-02 KEY-03 KEY-08 LAU-02 BOK-04 SVC-06 | [[Service-Recovery-Cases]] |
+| SVR-05 | [[Service-Recovery]] | policy | S872 S874 S875 | SVR-03 SVR-04 SVC-06 CLR-04 | [[Service-Recovery-Cases]] |
+| SVR-06 | [[Service-Recovery]] | policy | S874 S680 S830 | SVR-05 CLR-01 CLR-05 CLR-07 SCT-04 SCT-18 | [[Service-Recovery-Cases]] |
+| SVR-07 | [[Service-Recovery]] | policy | S872 | SVR-05 SVR-06 SVC-06 SVC-07 KEY-07 LAU-05 OPS-05 | [[Service-Recovery-Cases]] |
+| SVR-08 | [[Service-Recovery]] | policy | S872 | SVR-04 SVR-06 SVC-01 SVC-03 SVC-04 SVC-06 CLR-03 INS-18 INS-19 INS-23 | [[Service-Recovery-Cases]] |
+| SVR-09 | [[Service-Recovery]] | policy | - | SVR-02 SVR-07 REC-07 | [[Service-Recovery-Cases]] |
+| SVR-10 | [[Service-Recovery]] | policy | S873 S680 | SVR-04 SVR-05 SYS-08 FBK-07 SVC-03 | [[Service-Recovery-Cases]] |
