@@ -4,7 +4,7 @@ Draft for owner review · 2026-12-31 · These five rules say how an instant paym
 
 **Words.** *T* is the millisecond at which the payer's bank received the order. All times count from T, on the one clock of the run. The scheme sets five seconds as a goal and nine as the last moment for the result. This note records both as *targets*. *Usable* means that the payee can spend the money. The *question* is the message with which the service asks the payee's bank whether it accepts, and the *answer* is an acceptance or a refusal. The *proof of the credit* is a record of the payee's bank that repeats its acceptance and names the settlement ID, the account reference, the time at which the money became usable and the reference of the booking. A payment *may have left* if nobody can prove that its instruction never left the payer's bank.
 
-**Not covered.** A payment between two accounts of the same bank, a payment to or from MA, orders for a later date other than the payout or transfer of a whole balance that [[Moving-Abroad]] describes, packages, orders through another provider, fees and money going back.
+**Not covered.** A payment between two accounts of the same bank, which [[Same-Bank-Payments]] describes, a payment to or from MA, orders for a later date other than the payout or transfer of a whole balance that [[Moving-Abroad]] describes, packages, orders through another provider, fees and money going back.
 
 | Rule | Condition | Result |
 |---|---|---|

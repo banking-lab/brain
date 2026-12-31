@@ -27,6 +27,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Instant-Payment-Basics]] | INS | How an instant payment is sent, answered and credited until there is a result, with [[Instant-Payment-Cases]] |
 | [[Instant-Result-Basics]] | INS | What the payer's bank does with the result of an instant payment, whatever its use of a limit means, with [[Instant-Result-Cases]] |
 | [[Open-Payment-Limit]] | LIM | What an instant payment without a result does to the customer's daily limit, as the owner chose for the lab, with [[Open-Payment-Limit-Cases]] |
+| [[Same-Bank-Payments]] | LOC | When a payment inside one bank is carried out, which day it carries and which limit holds, also on a closed day, with [[Same-Bank-Payment-Cases]] |
 | [[Corridor-Basics]] | MAD COR BKS | What holds for payments with Morocco and for the comparison of books, whatever the answer to the open questions, with [[Corridor-Basic-Cases]] |
 | [[Account-Lifecycle]] | ACC, CFG | Restriction, closure and lost authority while a payment is outstanding, with the parts that wait for that answer and [[Lifecycle-Cases]] |
 | [[Account-Holder-Events]] | ACC | Death, incapacity, insolvency or closure by the bank while a payment is outstanding, with [[Holder-Event-Cases]] |
