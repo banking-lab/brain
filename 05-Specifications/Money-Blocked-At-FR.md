@@ -125,7 +125,7 @@ All days and hours that name no law are proposals, such as 17:00 and 12:00, the 
 
 ## Questions for the owner
 
-[[Owner-Choices]] holds them with a suggestion each, numbers 158 and 159. They concern a reservation on request, and what FR may do when it finds a wrong credit.
+[[Owner-Choices]] holds them with a suggestion each, numbers 164 and 165. They concern a reservation on request, and what FR may do when it finds a wrong credit.
 
 ## What stays open
 
