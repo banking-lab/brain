@@ -22,7 +22,7 @@ The other choices were five working days at BE and FR with three at MA, and to p
 
 The card was shown before the last check of its words was finished. That check found the chosen text unchanged and the other two options too loose. The card said “Five days” without “working”. It left out that a bank pays first only if payer and payee are clearly known, and that it must explain missing data to its supervisor. It named the permission at MA only beside the chosen option, although it applies to all three. The owner was told this right after the choice and asked to say so if it changes the answer.
 
-The law leaves the number open, see [[Morocco-Payment-Law]]. The choice approves no rule. UNF-05 still lets the bank at MA wait until day 10 and must follow it.
+The law leaves the number open, see [[Morocco-Payment-Law]]. The choice approves no rule. When it was made, UNF-05 let the bank at MA wait until day 10. UNF-08 now drafts the choice.
 
 ## 2026-12-31 — An instant payment without a result: it counts, and no new hold
 

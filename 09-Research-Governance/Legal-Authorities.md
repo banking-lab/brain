@@ -239,3 +239,13 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E599 | G019 | MA | official | historical | 2019 compilation | S250 Articles 329 and 330 | The Arabic edition of January 2026 was not read for these two articles |
 | E600 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E601 | G019 | MA | official | applicable | 2026-12-29 | S258 Article 29. S251 and S772 leave it as it is | - |
+| E602 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force on 30 December 2026 | - |
+| E603 | G018 | BE | reproduction | unconfirmed | Read on 31 December 2026 | S800 private copy | The official site refused automatic access. A second private copy was not compared |
+| E604 | G018 | BE | official | unconfirmed | From 1 September 2027 | S801, text of the Chamber | Not in force for this case |
+| E605 | G018 | MA | reproduction | unconfirmed | Copy of 2026 | S580 private copy | The ministry's site reset the connection |
+| E606 | G018 | EU | official | unconfirmed | Signed on 16 December 2026, not yet in force | S199, text of the Council | Not in force for this case |
+| E622 | G018 | BE | reproduction | unconfirmed | Text updated to 4 August 2026 | S371 private copy | S186 is the official edition. This article was not compared with it |
+| E623 | G018 | FR | official | applicable | 2026-12-29 | S762, article in force since 13 January 2018 | - |
+| E624 | G018 | BE | reproduction | unconfirmed | Read on 31 December 2026 | S814 private copy | The official site refused automatic access |
+| E625 | G018 | FR | official | applicable | 2026-12-29 | S762, articles in force since 1 October 2016 | - |
+| E626 | G018 | MA | reproduction | unconfirmed | Copy of 2026 | S580 private copy | The ministry's site reset the connection |

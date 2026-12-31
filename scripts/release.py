@@ -125,6 +125,23 @@ def changes(found, before):
     return [f"{name} against main: {' '.join(rules)}" for name, rules in lists if rules]
 
 
+# The parts of the specification that say what carries out each rule. The table of Behaviour lists cases by group and proves
+# no screen or part. The supplement counts from its first draft, because this line asks what nobody has written yet.
+TRACES = [f"03-Product-Requirements/First-Release-{name}.md" for name in ("Screens", "Parts", "Supplement")]
+
+
+def untraced(root, rules):
+    """Rules that no table of the specification names. A mention in prose shows no screen or part for them."""
+    try:
+        from .parallel import named_ids
+    except ImportError:
+        from parallel import named_ids
+    texts = [(root / path).read_text(encoding="utf-8") for path in TRACES if (root / path).is_file()]
+    if not texts:
+        return None
+    return sorted(set(rules) - named_ids("\n".join(line for text in texts for line in text.splitlines() if line.startswith("|"))))
+
+
 def main(argv=None, root=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rules", action="store_true", help="print the state of every rule in the list")
@@ -151,6 +168,10 @@ def main(argv=None, root=None):
           " rules that are not in the list and not approved.")
     along = sorted(builds_on(full, full, audit, state) & set(recognised))
     print(f"It also covers {len(along)} open rules that the release only has to recognise{': ' + ' '.join(along) if along else ''}.")
+    missing = untraced(root, full)
+    if missing is not None:
+        print(f"No table of the functional specification names {len(missing)} of the rules needed in full"
+              f"{': ' + ' '.join(missing) if missing else ''}.")
     before = on_main(root, audit.defs)
     print(f"The list holds {size(found)}. On main: {size(before) if before else 'unknown here'}.")
     for line in changes(found, before) if before else []:

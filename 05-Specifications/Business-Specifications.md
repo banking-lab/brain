@@ -41,7 +41,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Moroccan-Exchange-Controls]] | MAD | Service imports, exports, restrictions and recovery in [[Corridor-Cases]] |
 | [[Clearing-Settlement]] | CLR | Windows, queue order, cover, finality, lost notices and money going back, with [[Clearing-Cases]] |
 | [[Payment-Recovery]] | REC | Inquiry triggers, escalation and recovery authority |
-| [[Unfinished-Payments]] | UNF | International payments without a result or that cannot be credited, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
+| [[Unfinished-Payments]] | UNF | International payments without a result, that cannot be credited or that lack data about the payer, withdrawal before sending and payments that succeed after the money was given back, with [[Unfinished-Payment-Cases]] |
 | [[Ending-Accounts]] | END | Who may end an account, for which reason, with how much notice and in which form, with [[Ending-Account-Cases]] |
 | [[Branch-Orders]] | BRO | Orders that a holder gives at a branch, with [[Branch-Order-Cases]] |
 | [[Payment-Exception-Basics]] | EXC | Owner and inquiry for unmatched money, scheme limits of a recall and the refund law at BE and FR, with [[Exception-Basics-Cases]] |
@@ -66,6 +66,7 @@ Draft baseline · 2026-12-28 · The owner initiated the business specification p
 | [[Bank-Administrators]] | SYS, CFG | First administrator, changes by two people, a missing administrator and open work after the loss of a right, with [[Bank-Setup-Cases]] |
 | [[Bank-Installation]] | SYS | Opening a bank, identity provider, upgrade, going back, restored copies, joining the other banks and access of the vendor, with [[Installation-Cases]] |
 | [[Failed-Banks]] | FBK | What the other banks and the services do when one bank stops for good without notice, with [[Failed-Bank-Cases]] |
+| [[Stopped-For-A-Time]] | PAU | What happens when an authority or a service stops a living bank for a time: who is told, what waits, settles or goes back, how long it lasts and how the bank starts again, with [[Stopped-For-A-Time-Cases]] |
 | [[Withdrawn-Products]] | PRD | What happens to customers, orders and money when a bank withdraws a product, lowers a limit or closes a branch, with [[Withdrawn-Product-Cases]] |
 | [[Name-Check-Link]] | NCK | How the bank of the payer asks the other bank whether name and account number belong together, with [[Name-Check-Cases]] |
 | [[Service-Setup]] | SVC | How the clearing service starts, who takes part, its store, people and statements, and how banks rehearse, with [[Service-Setup-Cases]] |
