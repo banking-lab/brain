@@ -471,6 +471,14 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | FBK-07 | [[Failed-Banks]] | policy | S680 S383 S335 S084 | FBK-01 CFG-02 CLR-01 CLR-04 CLR-05 CLR-08 | [[Failed-Bank-Cases]] |
 | FBK-08 | [[Failed-Banks]] | policy | S683 S682 S084 | FBK-01 SUS-12 SUS-02 BKS-06 EXC-04 EXC-13 OPS-05 SYS-08 DAY-02 AUQ-01 | [[Failed-Bank-Cases]] |
 | FBK-09 | [[Failed-Banks]] | policy | S683 S160 | FBK-01 SYS-09 SYS-08 SCT-18 UNF-06 KEY-05 KEY-06 KEY-07 KEY-08 | [[Failed-Bank-Cases]] |
+| PAU-01 | [[Stopped-For-A-Time]] | policy | S816 S817 S442 S160 S077 S683 S335 | FBK-01 CFG-02 SVC-02 SYS-09 | [[Stopped-For-A-Time-Cases]] |
+| PAU-02 | [[Stopped-For-A-Time]] | policy | S683 S335 | PAU-01 SCT-03 CFG-04 INF-06 UNF-02 SYS-02 | [[Stopped-For-A-Time-Cases]] |
+| PAU-03 | [[Stopped-For-A-Time]] | policy | S816 S817 S442 | PAU-01 CLR-01 CLR-04 CLR-05 SCT-04 SCT-05 INS-17 | [[Stopped-For-A-Time-Cases]] |
+| PAU-04 | [[Stopped-For-A-Time]] | policy | S681 S683 S335 S160 | PAU-01 CLR-08 SCT-06 EXC-02 EXC-03 EXC-06 | [[Stopped-For-A-Time-Cases]] |
+| PAU-05 | [[Stopped-For-A-Time]] | policy | S442 S683 S335 | PAU-01 FBK-05 COR-01 CFG-03 UNF-03 | [[Stopped-For-A-Time-Cases]] |
+| PAU-06 | [[Stopped-For-A-Time]] | policy | S683 S335 S077 | PAU-02 SCT-13 LAU-05 INF-09 | [[Stopped-For-A-Time-Cases]] |
+| PAU-07 | [[Stopped-For-A-Time]] | policy | S816 S442 S681 | PAU-01 PAU-08 FBK-01 | [[Stopped-For-A-Time-Cases]] |
+| PAU-08 | [[Stopped-For-A-Time]] | policy | S816 S442 S683 | PAU-02 PAU-04 FBK-09 LAU-04 KEY-07 SYS-08 SVC-02 INF-09 | [[Stopped-For-A-Time-Cases]] |
 | PRD-01 | [[Withdrawn-Products]] | policy | S051 S356 S371 S335 | INF-02 CFG-02 SYS-02 OPN-09 | [[Withdrawn-Product-Cases]] |
 | PRD-02 | [[Withdrawn-Products]] | policy | S077 S371 S335 | PRD-01 INF-02 INF-09 SYS-09 MAD-13 MND-02 | [[Withdrawn-Product-Cases]] |
 | PRD-03 | [[Withdrawn-Products]] | policy | S077 S371 S335 S511 S684 | PRD-02 INF-02 END-02 END-03 | [[Withdrawn-Product-Cases]] |
