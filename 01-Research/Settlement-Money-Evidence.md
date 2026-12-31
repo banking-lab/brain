@@ -35,6 +35,6 @@ An independent reader, who knew no draft, found 31 situations without one clear 
 
 ## Limits
 
-- The rules of a real bank for its money during the day, and the rules of supervisors on it, were not read. Slides of S723 name Article 86 of the European directive on the supervision of banks. The lab models no supervision of money.
+- The rules of a real bank for its money during the day, and the rules of supervisors on it, were not read for this note. [[Bank-Books-Evidence]] reads some of them for BE and FR. Slides of S723 name Article 86 of the European directive on the supervision of banks. The lab models no supervision of money.
 - Moroccan rules on the euros that a bank may hold for itself were not read. The page of the central bank on the currency market was found, but not its circulars.
 - The low mark, the target, the factor for closed days, the limit of three targets and all hours are proposals of the lab. No source gives a number.
