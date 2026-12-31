@@ -35,6 +35,8 @@ The other rules start from an account that exists. This note covers the time bef
 
 **Prominent public office.** Every bank asks before opening whether the person holds such an office or is a close relative or associate of someone who does. If so, the person is checked only when the origin of the money and wealth is established and the opening is approved. At BE a senior manager approves, at FR a member of the executive body or someone it has authorised, and at MA the management body (S520 Art 41, S335 R. 561‑20‑2, S258 directive 2/W/2019 Art 7, with S253 Art 4 for relatives and associates). Closer monitoring follows. The office alone is no reason to refuse. The approval may be withheld only for the risk in point 3 of the list, with the same record. If it is still missing at the time limit, point 2 applies.
 
+**Risk.** Before the account opens it gets a level of risk under RSK-02 in [[Customer-Risk]]. The level alone is no reason to refuse or to wait. Only a customer of BE or FR with a link to a listed country can need an approval first. Point 8 of **The level at the start** there says when.
+
 **Personal data.** Before the person hands over any data, the bank gives the text of PDA-01 in [[Personal-Data]]. How long the data of a refused or lapsed request are kept is there too.
 
 **Tax residence.** The person signs a statement on where they are resident for tax. What it holds, and what follows if it is missing, is in **Tax residence** of [[Customer-Data]]. A person without it is not checked.
@@ -96,7 +98,7 @@ If the period at BE ends while the person is not checked, point 2 applies and a 
 
 Points 4 to 6 of the list no longer apply to a named bank.
 
-- **FR.** It must offer the basic services of S335 D. 312‑5‑1 free of charge. If point 2 applies it opens nothing and tells the Banque de France why (S335 L. 561‑8 and R. 312‑8‑1). If identity and purpose are established, but point 3 applies, the approval for a prominent public office is missing or withheld, or a possible freeze match is not settled, it opens nothing yet and escalates to REVIEW before the limit. L. 561‑8 names only identity and purpose. The naming lapses if the person does not answer within six months (R. 312‑7‑1).
+- **FR.** It must offer the basic services of S335 D. 312‑5‑1 free of charge. If point 2 applies it opens nothing and tells the Banque de France why (S335 L. 561‑8 and R. 312‑8‑1). If identity and purpose are established, but point 3 applies, the approval for a prominent public office or for a listed country is missing or withheld, or a possible freeze match is not settled, it opens nothing yet and escalates to REVIEW before the limit. L. 561‑8 names only identity and purpose. The naming lapses if the person does not answer within six months (R. 312‑7‑1).
 - **BE.** The decision of the complaints body binds the bank. If point 1, 2 or 3 applies, BE opens nothing, tells that body as far as secrecy allows and escalates the conflict to REVIEW at once. The texts do not say which duty prevails.
 - **MA.** If point 1, 2 or 3 applies, the bank opens nothing and tells Bank Al-Maghrib why, as far as secrecy allows. The bank may limit the account to cash services. The suggestion is not to use this limit, because the lab tests payments. If the limit is set, refuse transfer orders as a service that the account does not have.
 
