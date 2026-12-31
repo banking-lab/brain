@@ -36,7 +36,7 @@ def computed(audit, kind, key):
 def check(root, base, staged):
     """Each new record needs a commit that gives its revision and does not hold the record yet."""
     def at(revision):
-        return records(lambda path: parallel.show(root, revision, path).replace("\r\n", "\n"))
+        return records(lambda path: "\n".join(parallel.show(root, revision, path).splitlines()))
 
     missing = at("" if staged else "HEAD") - at(base) - at(parallel.git(root, "merge-base", base, "HEAD").strip())
     if not missing:
