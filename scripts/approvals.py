@@ -330,10 +330,16 @@ def warnings(root, base, tree):
 
 
 def starting(root, base, old, now, earlier, records, code):
-    """Name every set that counts as approved only since this change, or for a new text. The owner must have given each one."""
+    """Name every new approval of the present text, and every set that counts only since this change. The owner must have given each one."""
     # Easier checks in this change would count the old files as well, so the base answers for itself.
     before = set(on_main(root, base) if code else old.ready())
-    for rule in now.ready():
+    counting = set(now.ready())
+    for rule in sorted(r for r in records if r in now.matrix and r in now.defs and r not in counting):
+        # Later only the lifted block would show, and nobody would look for the owner's words any more.
+        if now.attested(rule) in records[rule]["Owner approved"] - earlier[rule]["Owner approved"]:
+            yield (f"This change records the owner's approval of {rule}. It does not count yet, because of: {'; '.join(now.readiness(rule)[1][:3])}. "
+                   "Check now that the owner gave it, for this text and in words of their own.")
+    for rule in sorted(counting):
         fresh = records[rule]["Owner approved"] - earlier[rule]["Owner approved"]
         if rule in before and not fresh:
             continue
@@ -344,7 +350,7 @@ def starting(root, base, old, now, earlier, records, code):
         else:
             why = old.readiness(rule)[1] if rule in old.matrix and rule in old.defs else []
             text += ("Its approval was recorded before, but it did not count, " + (f"because of: {'; '.join(why[:3])}. " if why else
-                     "and this change to scripts/ alters what counts. ") + "Check that the reason is really gone.")
+                     "and this change to scripts/ alters what counts. ") + "Check that the reason is really gone and that the log holds the owner's answer.")
         yield text
 
 
@@ -452,23 +458,22 @@ def rechecked(root, base, tree):
 
 
 def lapsing(root, days=14):
-    """Say which approvals stop counting within some days, or have stopped, because a source must be opened again."""
+    """Say which approved sets need a source opened again within some days, or needed it before, to count."""
     today = date.today()
     now, later = (research.Audit(root, today + timedelta(days=d)) for d in (0, days))
-    given, counting, still = recorded(now.log), set(now.ready()), set(later.ready())
+    given, still = recorded(now.log), set(later.ready())
     due, sets = {}, []
     for rule in sorted(given):
         if rule in still or rule not in now.matrix or rule not in now.defs or now.attested(rule) not in given[rule]["Owner approved"]:
             continue
         found = {source: later.source_issues[source][-10:] for r in research.closure([rule], later.dependencies) for source in later.evidence[r]
                  if later.source_issues.get(source, "").startswith("review due ")}
-        # A set that never counted cannot lapse. One that a due source stopped before still needs its reader.
-        if found and (rule in counting or any(" review due " in reason for reason in now.readiness(rule)[1])
-                      and now.attested(rule) in given[rule]["Independent review passed"]):
+        # A set that something else stops today, such as a changed source, needs these sources as well before it can count again.
+        if found and now.attested(rule) in given[rule]["Independent review passed"]:
             due |= found
             sets.append(rule)
     if sets:
-        yield (f"{len(sets)} approved set{'s stop' if len(sets) > 1 else ' stops'} counting by {today + timedelta(days=days)} or stopped before, because these sources must be opened again: "
+        yield (f"{len(sets)} approved set{'s do' if len(sets) > 1 else ' does'} not count on {today + timedelta(days=days)} unless these sources are opened again: "
                f"{', '.join(f'{source} by {day}' for source, day in sorted(due.items(), key=lambda item: (item[1], item[0])))}. Record each under "
                f"Source-Rechecks before that day. The sets: {', '.join(sets)}.")
 

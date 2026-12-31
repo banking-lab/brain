@@ -4,7 +4,7 @@ Records of a registered source that somebody opened again and found unchanged, c
 
 The owner chose this on 31 December 2026, see [[Decision-Log]]. It changes how long an approval lasts. Before, an approval stopped counting when a source became due, and a new date needed a new answer of the owner. With this table it stays valid without another question to the owner, for as long as every source is found unchanged. The checker sees the form of a record and never whether somebody read the source. The delivery check lists each new or edited record with its passages, its finding and the approved sets that rest on the source. The only guard is the reviewer of the pull request, who opens at least three of the recorded sources, or all if there are fewer, and compares them with the record.
 
-`python3 -B scripts/shift_left.py next` names the sources that are due within 14 days and the approved sets that would stop counting. The hosted run repeats it every day. Many sources have an interval of 30 days, so they come back every month.
+`python3 -B scripts/shift_left.py next` names the sources that are due within 14 days and the approved sets that need them, also those that something else stops today. The hosted run repeats it every day. Many sources have an interval of 30 days, so they come back every month.
 
 Before you add a row:
 
