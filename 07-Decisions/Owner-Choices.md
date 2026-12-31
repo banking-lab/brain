@@ -37,6 +37,7 @@ A question that was put to the owner stands here until it is answered, so that n
 | No. or subject | Asked on | What waits for it |
 |---|---|---|
 | 142, OQ003 | 31 December 2026 | UNF-04 and UNF-06 for a payment with Morocco that never arrives, G018. No release waits for it |
+| 146, 147, 148, OQ004 | 31 December 2026 | UNF-07, UNF-08, MAD-13, MAD-14 and G019 at MA. No release waits for it |
 
 ## What exists in the lab
 
