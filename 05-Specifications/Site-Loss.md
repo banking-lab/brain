@@ -38,7 +38,7 @@ A run may declare that a bank has one place only. At MA such a run tests a breac
 1. *What it holds.* What people do or hear while the store does not run or stands still: decisions, reports of a stolen login, orders to stop a payment, refunds and answers. Each entry has an ID of its own, with the person and the time.
 2. *Where it stands.* In two copies at different places, and neither depends on the main place. It is no part of the outside record. Its entries are no missing events, so LAU-06 does not take a healthy store for an older copy because of them.
 3. *Two lists.* If a cut line leaves a list on each side, two people compare the lists that they can reach before the store books or sends again. A list that is found later is compared like any other source.
-4. *Into the store once.* Each entry goes into the store under its ID after the start, before the bank opens or the store goes on. The store refuses a second one. From there it reaches the outside record like any other event, as **While a bank is closed** in [[Bank-Installation]] asks. Under **Restored copy** the list is a source outside the store.
+4. *Into the store once.* Each entry goes into the store under its ID after the start, before the bank delivers anything or opens, or the store goes on. The store refuses a second one. From there it reaches the outside record like any other event, as **While a bank is closed** in [[Bank-Installation]] asks. Under **Restored copy** the list is a source outside the store.
 5. *A lost list.* If both copies are lost, what they may have held counts as unexplained.
 6. *Secret entries,* such as a suspicion or a tip, stand in a part that only compliance reads.
 
