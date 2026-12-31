@@ -28,7 +28,7 @@
 
 For the order with a dead holder's login, Q037. The open data of DILA hold the rulings of the highest French court, published and unpublished, and some appeal rulings, archives of 8 November 2026. They were searched for a death together with the refund articles, and for payments after a death.
 
-**One ruling on this very case was found.** Court of Cassation, commercial chamber, 26 May 2010, 09-13.280, unpublished (S907). A holder died on 4 May 2003. On 6 and 7 May two transfers left the account, probably over the internet and with the holder's access codes. The family sued the bank for damages and lost. Nothing showed that the bank had been told of the death, and it could not know that a third person used the codes. The court found that the appeal judges had justified this.
+**One ruling close to this case was found.** Court of Cassation, commercial chamber, 26 May 2010, 09-13.280, unpublished (S907). A holder died on 4 May 2003. On 6 and 7 May two transfers went from his own account to a joint account that he had held with his partner. The first judges named the partner as the one who ordered and benefited. How the orders were given was never established. The judges thought that it was probably over the internet with the holder's access codes. The family sued the bank for damages and lost. It said that it had told the bank on 5 May and could not prove it. The first judges added that such a notice could have put the bank at fault. Nothing else showed that the bank knew, and it could not know that a third person used the codes. The court found that the appeal judges had justified this.
 
 | What it settles | What it leaves open |
 |---|---|

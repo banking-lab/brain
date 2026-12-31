@@ -15,7 +15,7 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E044 | G002 | EU | official | applicable | 2026-12-29 | S077 authorised orders | - |
 | E103 | G002 | BE | official | historical | 28 June 2018 adoption | Chamber PDF p. 39 | Justel returned challenge, S083 historical reproduction only |
 | E104 | G002 | FR | index | unconfirmed | L133-10 search excerpt | Légifrance chapter view inaccessible | S082 compilation blocked on retry. E122 verified underlying provision |
-| E105 | G014 | BE | official | applicable | 2026-12-29 | Justel supplied PDF pp. 229–236, through 4 August 2026. E675 shows no later change in any text that Parliament voted | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
+| E105 | G014 | BE | official | applicable | 2026-12-29 | Justel supplied PDF pp. 229–236, through 4 August 2026. E675 shows no later change in any text that Parliament voted. Royal decrees were checked by title only | 2018 text agrees on VII.55/3. E219 and E221 found no later change in unofficial copies |
 | E117 | G002 | BE | official | applicable | 2026-12-29 | Justel supplied PDF p. 232, through 4 August 2026. E580 shows no later change in any text that Parliament voted | - |
 | E111 | G014 | DE | official | unconfirmed | Rolling edition for comparison | Ministry statute §675y | Compared with Article 89. German law outside both payer jurisdictions |
 | E119 | G014 | EU | official | unconfirmed | Future application | Council text Article 124 | Parliament status confirms signature only. Recheck published edition |
@@ -277,6 +277,6 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E646 | G019 | MA | official | historical | Consolidated on 18 March 2021 | S380, official copy | A private copy that says it is of 2026 was not compared. No later change of the two articles was looked for |
 | E647 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
 | E648 | G019 | MA | official | applicable | 2026-12-29 | S066, in force since 1 January 2026 | - |
-| E674 | G014 | FR | official | applicable | 2026-12-29 | S904 Court of Cassation, commercial chamber, published. Orders of a deceived employee, other facts than here | Three rulings of the same day use the same words in paragraph 4 |
+| E674 | G014 | FR | official | applicable | 2026-12-29 | S904 Court of Cassation, commercial chamber, published. An order of July 2018, under the text before 6 August 2018 | Three rulings of the same day, 24-17.780, 24-18.534 and 24-19.776, say the same in paragraph 4 on orders of 2020 to 2022, under the present text |
 | E675 | G014 | BE | official | applicable | 2026-12-29 | S771 and the adopted texts, see [[Belgian-Bill-Check]]. The printed laws were not read | - |
 | E677 | G016 | FR | official | historical | Ruling of 2010 on payments of 2003, before the special payment rules | S907 Court of Cassation, commercial chamber, unpublished, official open data | Appeal ruling: Lyon, 15 January 2008, read only in the annex |
