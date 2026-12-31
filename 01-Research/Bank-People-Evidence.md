@@ -43,7 +43,7 @@ These bind BE and FR, and not MA.
 ## Where the texts leave a doubt
 
 - *A single report of a suspicion for the statutory auditor.* At FR one text opens everything and the other closes it. At BE and MA no exception was found. The draft sends the question to REVIEW and gives nothing until then.
-- *Registry.* S253 and S335 support approved rules, so their rows do not name the articles read here. They stand in the table above.
+- *Registry.* S253, S335, S442, S520 and S614 support approved rules, so their rows do not name the articles read here. The rows of S377 and S523 do not name them either. They stand in the table above.
 - *How few people.* No text gives a number. The 17 in the draft come from counting the steps in the notes that ask for several people, with one person away. Risk management and permanent checks apart from compliance are not among them, although S731 Article 35, S766 Article 13 and S442 circular 4/W/2014 ask for them, because no note gives them a task.
 - *Who is close.* The list is a proposal. The EU texts only speak of close relations and the closest family.
 - *A former own area at BE and FR.* No fixed time was found. The 12 months are the Moroccan rule.
