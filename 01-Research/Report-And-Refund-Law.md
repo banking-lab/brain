@@ -25,12 +25,14 @@ Under the first directive the refund of a payment without consent was tied to Ar
 
 The basis for liability without proof of arrival is Article 89(1) itself, and VII.55/3 §1 in Belgium. The bank is liable unless it can prove that the other bank received the money. The French article is built differently. L133-22 I makes the payer's bank responsible until the other bank has received the money, and does not say there who must prove it. It gives the money back for a payment that was carried out badly and does not name one that was not carried out.
 
+The highest French court adds that for a payment “non autorisée ou mal exécutée” only L133-18 to L133-24 apply, “à l'exclusion de tout régime alternatif de responsabilité résultant du droit national” (S840, paragraph 11, of 27 March 2024). The facts were orders that the customer denied, so the words on bad execution go beyond them. This makes the French question sharper: does “mal exécutée” cover a payment that was never carried out, read with Article 89(1), which names both? If it does, a refund follows L133-22 and general contract law is closed. If it does not, neither the refund rule nor this exclusion clearly reaches the case, and the basis for a refund in France is open.
+
 ## Three questions instead of one
 
 | Situation at the end of the next business day | What the texts settle | What stays open |
 |---|---|---|
 | The bank alone knows that proof is missing | Nothing for certain. On the reasoning above the user's own claim needs a report | Whether the bank must restore the money on its own initiative, and whether it must at least tell the payer |
-| The payer has reported in time | The bank is liable unless it can prove arrival. A refund that is due comes without delay and counts from the day of the debit at the latest | Whether missing proof alone makes the payment one that was not carried out, so that the refund is due at that moment |
+| The payer has reported in time | The bank is liable unless it can prove arrival. A refund that is due comes without delay and counts from the day of the debit at the latest | Whether missing proof alone makes the payment one that was not carried out, so that the refund is due at that moment. In France also whether a payment that was not carried out is one that was carried out badly |
 | The report is late, or the bank had not given the information | Missing information from the bank makes an exception under the directive and in France. Whether it lifts only the 13 months or the whole condition is open | Which language version of the Belgian law counts, see [[Belgian-Notice-Text]] |
 
 No ruling read here says that a bank may keep quiet. SCT-07 asks the service and starts the assessment without waiting for a report, and SCT-22 sends each of these cases to a person. Both fit all the readings above.
