@@ -68,6 +68,8 @@ When a clause leaves the trigger unclear, read the original instrument’s recit
 | E657 | G015 | EU | official | unconfirmed | Draft of 30 October 2026, not in force | S870, text of the Council | Not in force for this case |
 | E658 | G016 | LU | official | unconfirmed | Ruling of 2026 for comparison | S744, open data of the state | Luxembourg law outside the three countries |
 | E659 | G017 | LU | official | unconfirmed | Ruling of 2026 for comparison | S745, open data of the state | Luxembourg law outside the three countries |
+| E660 | G015 | EU | official | applicable | 2026-12-29 | S871, original directive | - |
+| E661 | G016 | FR | official | applicable | 2026-12-29 | S868 DILA LEGI | - |
 | E223 | G015 | EU | official | applicable | 2026-12-29 | S332, with later amending acts searched in S760 | No later change to the articles used. See [[Official-Law-Check]] |
 | E224 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S334 copy. See [[Official-Law-Check]] |
 | E225 | G015 | FR | official | applicable | 2026-12-29 | S762 DILA LEGI, the articles named in [[Evidence-Search]] | Same wording as the S335 copy. See [[Official-Law-Check]] |

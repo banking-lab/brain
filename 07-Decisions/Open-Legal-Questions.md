@@ -45,7 +45,7 @@ A careful result is a choice for a lab with made-up customers and no legal advic
 
 **Another way.** A person decides every case, also the ones for which the tables have a result. It is slower, and two similar cases can end differently.
 
-**What is settled.** An attachment gives no duty to call back a payment that is final at an officially recognised clearing service. While the payment still waits there, Belgian and French law point the same way, see [[Restriction-After-Sending-Evidence]]. Who bears the €50 in the end stays open.
+**What is settled.** Once a payment is final at an officially recognised clearing service, nobody can cancel it there any more, not even for an attachment. **What stays open:** whether the bank must cancel a payment that still waits, whether it must ask the payee's bank for the money afterwards, and who bears the €50. See [[Restriction-After-Sending-Evidence]].
 
 This choice contains question 52 in [[Owner-Choices]] as far as an attachment is concerned, with the exceptions named there. The tables are in [[Account-Lifecycle]], [[Account-Holder-Events]] and [[Joint-Account-Events]].
 
@@ -227,7 +227,7 @@ This is not the same list of 19. It joins and splits the recorded questions, who
 
 **For Belgium, France and Morocco, each for its own law**
 
-1. A customer with €200 orders €50 on Monday. A creditor claims €500, and the attachment reaches the bank on Tuesday, before the banks settle. (a) The bank debited the account on Monday. (b) It only holds the money. Does the attachment reach the €50? Must the bank ask the service to cancel the payment while that is possible, although the payment binds third parties as soon as it is in the system? What if the bank has not sent it yet, or sent it by mistake after the attachment? Is it different for a protective attachment, a tax attachment or a European account preservation order? (Q022)
+1. A customer with €200 orders €50 on Monday. A creditor claims €500, and the attachment reaches the bank on Tuesday, before the banks settle. (a) The bank debited the account on Monday. (b) It only holds the money. Does the attachment reach the €50? Must the bank ask the service to cancel the payment while that is possible? Must it ask the payee's bank for the money after the settlement? Which law decides if the service is in another country? What if the bank has not sent it yet, or sent it by mistake after the attachment? Is it different for a protective attachment, a tax attachment or a European account preservation order? (Q022)
 2. The same with an asset freeze of the payer on a UN, an EU or a national list. The bank confirms the match while the payment is under way. (Q022)
 3. The same with the death of the customer, and with a judgment that a person can no longer decide alone. The bank learns of it (a) before the sending, (b) between sending and settlement, (c) after the settlement. (Q030)
 4. The customer is a company. A judgment opens (a) a liquidation or bankruptcy, (b) a reorganisation in which the company keeps control. The €50 paid (c) an invoice from before the judgment, (d) a new one. May the debit stand? Can the bank claim the €50 from the payee, also if it knew? (Q031)
