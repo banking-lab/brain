@@ -595,9 +595,9 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | WRG-02 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S883 S442 | WRG-01 PER-01 | [[Reporting-A-Wrong-Cases]] |
 | WRG-03 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S883 S520 | WRG-01 WRG-02 STF-01 | [[Reporting-A-Wrong-Cases]] |
 | WRG-04 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S883 | WRG-02 WRG-03 STF-04 STF-06 PER-02 DLK-01 | [[Reporting-A-Wrong-Cases]] |
-| WRG-05 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S520 S442 | WRG-02 WRG-03 DLK-01 | [[Reporting-A-Wrong-Cases]] |
+| WRG-05 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S884 S888 S520 S442 | WRG-02 WRG-03 DLK-01 | [[Reporting-A-Wrong-Cases]] |
 | WRG-06 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S885 | WRG-02 WRG-05 STF-04 SYS-02 | [[Reporting-A-Wrong-Cases]] |
-| WRG-07 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S884 S660 | WRG-04 WRG-05 PDA-02 | [[Reporting-A-Wrong-Cases]] |
+| WRG-07 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S884 S888 S660 | WRG-04 WRG-05 PDA-02 | [[Reporting-A-Wrong-Cases]] |
 | WRG-08 | [[Reporting-A-Wrong]] | mixed | S880 S881 S882 S884 S660 | WRG-04 PDA-04 PDA-06 PER-02 OPS-05 | [[Reporting-A-Wrong-Cases]] |
 | ACS-01 | [[Accessible-Service]] | mixed | S585 S740 S442 S660 | INF-09 LGN-07 PDA-06 | [[Accessible-Service-Cases]] |
 | ACS-02 | [[Accessible-Service]] | mixed | S585 S442 S580 | ACS-01 BRO-01 BRO-03 OPN-11 | [[Accessible-Service-Cases]] |
