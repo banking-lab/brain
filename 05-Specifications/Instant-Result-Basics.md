@@ -12,7 +12,7 @@ Draft for owner review · 2026-12-30 · These three rules say what the payer's b
 
 ## How this fits the full rules
 
-- The split settles nothing. [[Knowledge-Gaps]] keeps G002 for INS-07, INS-08, LIM-01 and REC-02, and [[Instant-Transfers]] keeps its text word for word, because the independent model in [[Verification-Model]] keeps a fingerprint of it.
+- The split settles nothing. [[Knowledge-Gaps]] keeps G002 for INS-07, INS-08, LIM-01, LIM-03 and REC-02, and [[Instant-Transfers]] keeps its text word for word, because the independent model in [[Verification-Model]] keeps a fingerprint of it.
 - INS-06 and INS-14 share one row here. They differ only in the target of nine seconds, which INS-17 records.
 - With the full rules every result is the same as before the split. If the two texts seem to differ, that is a mistake. The case goes to REVIEW and the texts are corrected.
 - A rule that names only the three rules here does not wait for G002. It still waits if it has to know what a payment without a result does to a limit.
