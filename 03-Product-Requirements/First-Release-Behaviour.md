@@ -224,7 +224,7 @@ No rule says the following. Each is a proposal of this note, and the owner accep
 
 ## The exact texts
 
-**Names, contacts and small times** in [[First-Run-Values]] gives the values that this text needed. The exact words stand in three notes. A builder uses them as they are and invents none. The additions marked in [[First-Release-Agreements]] are still proposals.
+**Names, contacts and small times** in [[First-Run-Values]] gives the values that this text needed. The exact words stand in three notes. A builder uses them as they are and invents none. The owner also accepted the additions marked in [[First-Release-Agreements]], see [[Decision-Log]].
 
 | Text | Rule that says what it holds | Note |
 |---|---|---|
@@ -254,3 +254,5 @@ Each of the 130 rules that [[First-Release]] needs in full stands in a table of 
 | OPS | B5, B10, P16, P17 | [[Operational-Evidence]] |
 
 The cases are written examples. None has been run. The public case that names MSG-03 is about an instant payment. For an ordinary one the case of MSG-09 in [[Message-Trials]] sends an instruction with a field missing.
+
+STK-01 in [[Stolen-Key-Stop]] was approved after this specification and is the 131st rule. [[First-Release-Supplement]] adds what it and some small gaps need. The owner accepted it on 31 December 2026. Where it differs from this note, it counts.

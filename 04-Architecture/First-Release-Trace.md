@@ -1,12 +1,12 @@
 # Trace of the first release
 
-Proposal · 2026-12-31 · Last part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
+Accepted by the owner on 31 December 2026, see [[Decision-Log]] · Last part of the technical design of [[First-Release]]. It lets nobody build, and nothing here has been tried.
 
 This note follows each of the 131 rules that the release needs in full to the part that carries it out, to the check of the judge and to the place where it can be seen.
 
 ## How to read it
 
-- **Part.** The numbers are those of [[First-Release-Parts]]. For STK-01, which was approved later, they are a proposal, because a supplement to the specification is being written. [[First-Release-Architecture]] says which program holds each part, [[First-Release-Data]] where its facts are stored, and [[First-Release-Interface]] who may call it.
+- **Part.** The numbers are those of [[First-Release-Parts]]. For STK-01 they come from [[First-Release-Supplement]]. [[First-Release-Architecture]] says which program holds each part, [[First-Release-Data]] where its facts are stored, and [[First-Release-Interface]] who may call it.
 - **Checks.** The groups are those of [[First-Release-Judge]]. A rule can need several checks. The list with one line for each check is written before the judge is built and starts from this table.
 - **Seen in.** The set-up, the rehearsal and the four runs are those of [[First-Run-Values]]. It names the place where the main case of the rule arises. *Its public cases* means that no run brings it about. 34 rules are of this kind. Case runs show them, as [[First-Release-Judge]] says. [[First-Release-Behaviour]] names the notes with these cases.
 
@@ -142,7 +142,7 @@ A rule seen in a run is not thereby tested in full. Its other public cases are p
 | Events handed to a person | HND-01 | P16 | order of steps, time | its public cases |
 | Events handed to a person | HND-02 | P16 | time | its public cases |
 | Events handed to a person | HND-03 | P16 | people, time | its public cases |
-| Events handed to a person | STK-01 | P16, Q8 | once, order of steps, time, people, money | its public cases |
+| Events handed to a person | STK-01 | P9, P10, P11, P12, P14, P16, P19, Q2, Q3, Q4, Q5, Q6, Q8 | once, order of steps, time, people, money | its public cases |
 | Evidence for the judge | OPS-01 | P17 | order of steps, numbers | every run |
 | Evidence for the judge | OPS-02 | P17 | once, records | runs 1 and 2 |
 | Evidence for the judge | OPS-03 | P16 | time | run 2 |
