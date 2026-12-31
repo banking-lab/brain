@@ -18,7 +18,7 @@ Prepared 30 December 2026. Apart from **Already answered**, nothing here is deci
 | B | When does the payer get the held money back if an international payment has no result? | After four business days. That only days count on which all three banks are open is a proposal of the draft | [[Unfinished-Payments]] |
 | C | May businesses hold accounts? | Yes. Rules for an ordinary company and for a sole trader are drafted and not approved | [[Business-Account-Opening]], [[Sole-Trader-Accounts]], [[Account-Mandates]] |
 | 2 | Do overdrafts, direct debits, cards, cash and the deposit guarantee stay outside? | Yes, in the first version. Later versions are open | [[First-Release]] |
-| 61 | Which ways to use a bank come first? | For the first release, screens for customers and staff, plus a program interface with the same rights, so that an agent can do the operator task. How far it reaches is proposed in [[First-Release-Behaviour]]. The order of later ways is open | [[First-Release-Behaviour]] |
+| 61 | Which ways to use a bank come first? | For the first release, screens for customers and staff, plus a program interface with the same rights, so that an agent can do the operator task. The owner accepted how far it reaches with [[First-Release-Behaviour]], see [[Decision-Log]]. The order of later ways is open | [[First-Release-Behaviour]] |
 | D | How does the lab treat cases where no law or ruling gives a clear answer? | With a careful lab result that the owner picks from suggestions, marked as not legally confirmed | [[Careful-Results]] |
 
 Question A has three smaller parts that are still open:
