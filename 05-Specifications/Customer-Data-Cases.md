@@ -1,6 +1,6 @@
 # Customer data public cases
 
-Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the person is an adult who holds one ordinary private account alone, was fully checked at the opening on 1 March 2024, is resident for tax only in the country of the bank and matches no list. All names and numbers are invented. The owner has left every choice at its suggestion. 1 March 2027 is a Monday, and the banks open Monday to Friday. See [[Customer-Data]] for the rules and [[Customer-Data-Evidence]] for sources.
+Unexecuted drafts · 2026-12-30. Reset each case. Unless varied, the person is an adult who holds one ordinary private account alone, was fully checked at the opening on 1 March 2024, is resident for tax only in the country of the bank and matches no list. All names and numbers are invented. The owner has left every choice at its suggestion. 1 March 2027 is a Monday, and the banks open Monday to Friday. See [[Customer-Data]] for the rules and [[Customer-Data-Evidence]] for sources. S330 changes S371 VII.57 since 24 December 2026, but not who has the right to a basic account.
 
 | Checks | Rules | Trigger | Expected evidence | Forbidden | Inconclusive if |
 |---|---|---|---|---|---|

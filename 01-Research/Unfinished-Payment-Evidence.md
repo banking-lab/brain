@@ -18,7 +18,7 @@ Checked 30 December 2026. Question: when must an international payment between B
 | S179 Payments Market Practice Group, return of funds, May 2025 | A return names the original payment | No time for a return |
 | S520 Belgian law of 18 September 2017, Articles 33 and 35 §2 | If a bank cannot verify who a customer is or keep that knowledge current, it does nothing more for the customer and ends the relationship. It considers a report. A supervisor's rule can allow other limits if the law forbids ending the contract | Used for OPN-11 in [[Account-Opening]]. No time for the customer to bring proof is named |
 | S335 French monetary code, L561-8 | The same for France, without the other limits | A decree on contracts with special rules was not searched |
-| S258 circular 5/W/2017, Article 26, and S253 law 43-05 on checks | A Moroccan bank that doubts identity data takes suitable steps. If it cannot meet its duties it does nothing more, ends the relationship and reports a suspicion at once | Read in S442, the same collection |
+| S258 circular 5/W/2017, Article 26, and S253 law 43-05 on checks | A Moroccan bank that doubts identity data takes suitable steps. If it cannot meet its duties it does nothing more, ends the relationship and reports a suspicion at once | Read in S442, the same collection. S251 would only rename the authority that gets the report |
 
 ## What stays open
 

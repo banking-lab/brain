@@ -63,10 +63,11 @@ None of these points changes an approved rule. The two tensions above belong to 
 | S768 | Delegated Regulation (EU) 2015/61, consolidated text of 8 July 2022, Article 4 |
 | S769 | European Central Bank, sound practices for managing intraday liquidity risk, November 2024, pp. 1, 2, 7, 9, 10 and 12 |
 | S761 | Belgian law of 25 April 2014 on banks, as published on 7 May 2014, Article 21 and Annex I, Article 8 |
+| S731 | The same law, unofficial text updated to 3 December 2026, Article 21 only |
 
 ## Limits
 
-- **Open.** The Belgian law of 25 April 2014 was read only as published on 7 May 2014, in a private copy of the official journal. The official site refused the request for the present version, so later changes were not checked.
+- **Open.** Annex I of the Belgian law of 25 April 2014 was read only as published on 7 May 2014, in a private copy of the official journal. The official site refused the request for the present version. Article 21 was read on 31 December 2026 in an unofficial text updated to 3 December 2026 (S731). It still asks for separated functions, an adequate organisation of the books and internal control.
 - **Open.** The French articles on liquidity, 148 to 186, were read only as published in 2014. The present version could not be opened.
 - The Belgian royal decree of 23 September 1992 on the yearly accounts of banks and the French regulation 2014-07 on the accounts of banks were not read. They mainly concern the yearly accounts, which the lab does not make.
 - The French official site showed a stored summary of Articles 84 to 93. It agrees with the text of 2014 for Articles 84 and 85. Article 14 was read only as published in 2014.
