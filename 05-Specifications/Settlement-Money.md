@@ -20,7 +20,7 @@ For an ordinary payment between BE and FR in the first release, [[Bank-Day]] com
 
 | Rule | Condition | Proposed decision |
 |---|---|---|
-| LIQ-01 | A payment, return, answer or funding event changes a place, an order that will use it is accepted or ends unsent, or kept money is credited | Work out the cover and the free money of this place anew in the same durable step. Two orders never count the same euro. Never count money that is only expected, also not from a payment of the other bank at the same window. |
+| LIQ-01 | A payment, return, answer or funding event changes a place, an order that will use it is accepted or ends unsent, kept money is credited, or a block at FR starts, changes or ends | Work out the cover and the free money of this place anew in the same durable step. Two orders never count the same euro. Never count money that is only expected, also not from a payment of the other bank at the same window. |
 | LIQ-02 | A bank opens a place, or an open day begins | Set the low mark and the target under **How much**. |
 | LIQ-03 | Free money, together with what was asked for and has not come yet, is below the low mark. Test it at each change under LIQ-01 and when the low mark changes | Ask the source for more without waiting for a person. Follow **Asking for money**. |
 | LIQ-04 | The next day is no open day | Fill the places first. Follow **Before closed days**. |
@@ -88,7 +88,7 @@ Examples in [[Payment-Rules]], [[Business-Specifications]] and [[Corridor-Cases]
 2. The notice of INF-04, or of INF-06 if the order was never sent, says that the bank had too little money at the service or at FR, that the customer and the payee did nothing wrong, and what happened to the customer's money. If another restriction still holds the money, the notice does not call it free. It does not say only that “the other bank” or “the service” refused.
 3. The bank asks at once whether the customer still wants the payment, and says from when it can settle, if the bank knows that. A new payment needs a new order. The bank never sends the old one again.
 4. The bank opens a case for each such payment, and REVIEW decides without a complaint whether *Compensation* in [[Customer-Information]] applies, for example for a late fee or a worse exchange rate. At BE and FR a lack of own money is hardly an event outside the bank's control, but that is a reading. SCT-13 and SCT-14 keep their duties.
-5. Three failures for this reason at one place within five open days go to the last decision maker, who raises the smallest value of LIQ-02 or records why not.
+5. Three failures for this reason at one place within five open days, without those that a block at FR caused, go to the last decision maker, who raises the smallest value of LIQ-02 or records why not.
 
 ## What leaves first
 
@@ -107,7 +107,8 @@ Examples in [[Payment-Rules]], [[Business-Specifications]] and [[Corridor-Cases]
 3. *A stopped product.* The low mark stays, as long as payments can still arrive or must go back, see [[Withdrawn-Products]].
 4. *A service that is down.* Its money cannot be used elsewhere. Payments without a result still count against the free money, also if the payer already has the money back under INS-18.
 5. *FR is silent or has failed.* From the moment at which the bank records the silence, the software asks for no more money there, repeats no request and withdraws the open ones at the source. It starts again when FBK-09 allows new payments. [[Failed-Banks]] decides about the money and the payments that are left. In the same way FR books no money for a bank that it has recorded as silent (FBK-05). That bank closes its request when it learns of this.
-6. *A stop for another reason.* When a shortage ends, nothing opens that another rule has closed.
+6. *Blocked money at FR.* COR-11 in [[Money-Blocked-At-FR]] comes before LIQ-03 and LIQ-06. It says when the bank asks for no money and takes no order.
+7. *A stop for another reason.* When a shortage ends, nothing opens that another rule has closed.
 
 ## Questions for the owner
 

@@ -32,8 +32,8 @@ One row per rule definition. Read [[Specification-Standard]] before editing. The
 | COR-08 | [[Corridor-Basics]] | policy | S030 S066 S179 S026 S027 | COR-07 FX-02 FX-03 MSG-08 ACC-27 ACC-25 ACC-29 | [[Corridor-Basic-Cases]] |
 | COR-09 | [[Money-Blocked-At-FR]] | policy | S889 S890 S891 S892 S834 S835 | COR-07 LIQ-01 | [[Money-Blocked-At-FR-Cases]] |
 | COR-10 | [[Money-Blocked-At-FR]] | policy | S334 S335 S338 S332 S346 S348 S835 S890 S891 | COR-07 ACC-08 ACC-28 OWN-02 SUS-04 EXC-07 EXC-13 UNF-03 | [[Money-Blocked-At-FR-Cases]] |
-| COR-11 | [[Money-Blocked-At-FR]] | policy | S334 S338 S332 | COR-10 COR-02 COR-08 LIQ-01 LIQ-03 LIQ-07 CFG-03 UNF-05 | [[Money-Blocked-At-FR-Cases]] |
-| COR-12 | [[Money-Blocked-At-FR]] | policy | S334 S332 S893 | COR-10 ACC-08 OWN-02 OWN-03 OWN-04 LIQ-08 SYS-08 | [[Money-Blocked-At-FR-Cases]] |
+| COR-11 | [[Money-Blocked-At-FR]] | policy | S334 S338 S332 S422 | COR-10 COR-02 COR-08 LIQ-01 LIQ-03 LIQ-07 CFG-03 CFG-04 UNF-02 UNF-03 UNF-05 | [[Money-Blocked-At-FR-Cases]] |
+| COR-12 | [[Money-Blocked-At-FR]] | policy | S334 S332 S335 S893 | COR-10 ACC-08 OWN-02 OWN-03 OWN-04 LIQ-08 SYS-08 | [[Money-Blocked-At-FR-Cases]] |
 | ACC-01 | [[Payment-Entry]] | policy | S077 S078 S079 S084 | CFG-05 | [[Payment-Entry-Cases]] [[Delayed-Confirmation]] |
 | ACC-02 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
 | ACC-03 | [[Customer-Accounts]] | policy | - | CFG-05 | [[Delayed-Confirmation]] [[Ordinary-Payment-Cases]] |
