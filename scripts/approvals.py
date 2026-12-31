@@ -577,7 +577,7 @@ def held_up(root, base, tree):
 
 def without_example(root, base, tree):
     """Name the kinds of public case that a rule asks for and lacks only since this change. An older lack is left to the report."""
-    if not git(root, "diff", "--name-only", base, tree, "--", "0*.md", "scripts").strip():
+    if not git(root, "diff", "--name-only", base, tree, "--", "0*.md").strip():
         return
     old, now = (load(root, name, strict=False).missing for name in (base, tree))
     new = {rule: sorted(kinds - old.get(rule, set())) for rule, kinds in now.items() if kinds - old.get(rule, set())}
@@ -585,7 +585,7 @@ def without_example(root, base, tree):
         names = [f"{rule} ({', '.join(new[rule])})" for rule in sorted(new)]
         yield (f"By their own words these rules need a public case of a kind that they do not have, and this change adds the lack: {'; '.join(names[:12])}"
                f"{f' and {len(names) - 12} more' if len(names) > 12 else ''}. Add each to the example note of the rule. "
-               "`python3 -B scripts/research.py --review RULE` prints what each kind asks.")
+               "`python3 -B scripts/research.py --review RULE` prints what each kind asks, and without a rule it goes through all.")
 
 
 def amended_citations(root, base, tree):
